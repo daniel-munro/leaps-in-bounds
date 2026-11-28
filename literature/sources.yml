@@ -2965,7 +2965,7 @@ ozdemir-2026:
   date: "2026-10-26"
   doi: "https://doi.org/10.5281/zenodo.23673962"
   notes: "Not peer reviewed. Version 1 (https://doi.org/10.5281/zenodo.23670665) gives S(7) >= 1698, found by local search seeded from Rowley's 1696 colouring; version 2, the same day, adds S(12) >= 380 * 1698 + 148 = 645388 and WS(10) >= 42 * 1698 + 24 = 71340 by the templates of https://arxiv.org/abs/2112.03175, with explicit colourings. Says the search and checks were done with Claude (Anthropic)."
-  added_by: daniel-munro
+  added_by: arhancanli
 
 amaru-2026:
   string: "L. Amaru, New lower bounds for van der Waerden, Schur and weak Schur numbers, Zenodo, preprint."
