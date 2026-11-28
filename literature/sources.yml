@@ -7406,3 +7406,111 @@ quantavane-2026-book-ramsey:
   url: "https://quantavane.com/results/"
   notes: "Not peer reviewed. The news entry of 10 November 2026 reports a coloring of 28 points giving R(B5, B9) >= 29, and a later summary says it is built on two cycles of 14 and checked by three separate programs. The coloring itself isn't published (it isn't in the replays repository github.com/arhancanli/quantavane-replays); HITESH4577's later 28-vertex coloring (two layers of Z/14Z) passes this site's checker."
   added_by: daniel-munro
+
+# Moser's worm problem
+
+gross-1955:
+  string: "O. Gross, A search problem due to Bellman, RAND Research Memorandum RM-1603, U.S. Air Force Project RAND (12 September 1955)."
+  date: "1955-09-12"
+  url: "https://www.rand.org/pubs/research_memoranda/RM1603.html"
+  notes: "p. 3, on Bellman's lost-in-a-forest problem: an arc shorter than the diameter of a circle is covered by the circle centered at the arc's midpoint (by arc length), or, 'left as an exercise', at the midpoint of the chord joining its ends. So the disk of diameter 1 covers every unit arc. Movshovich (2025) credits the disk cover to Gross 1955."
+  added_by: daniel-munro
+
+wetzel-1973:
+  string: "J.E. Wetzel, Sectorial covers for curves of constant length, Canadian Mathematical Bulletin 16(3) (1973) 367-375."
+  date: "1973-09"
+  doi: "https://doi.org/10.4153/CMB-1973-058-8"
+  notes: "Received 1971-05-18. Theorem 1 (p. 367) is A. Meir's unpublished proof that every arc of length 1 lies in a closed semidisk of radius 1/2 (area π/8). Corollary 6 (p. 370) gives a sector of area less than 0.3451, and §5 and Theorem 11 (p. 375) a truncated sector of area less than 0.34423, and the lower bound 0.21946 from the unit segment and Schaer's broadworm. Wetzel's covers are displacement covers (rotations and translations only); the lower-bound argument holds with reflections too. Movshovich (2025) dates the lower bound to Schaer and Wetzel, Boxes for curves of constant length, Israel J. Math. 12 (1972) 257-265, which wasn't read; Gerriets and Poole (1974) and Norwood, Poole and Laidacker (1992) credit it to this paper."
+  added_by: daniel-munro
+
+gerriets-poole-1974:
+  string: "J. Gerriets and G. Poole, Convex regions which cover arcs of constant length, American Mathematical Monthly 81(1) (1974) 36-41."
+  date: "1974-01"
+  doi: "https://doi.org/10.2307/2318909"
+  notes: "Theorem 1: the rhombus with diagonals 1 and 1/√3 (area less than 0.28870) covers every arc of length 1; Theorem 2: truncated at one corner, it has area less than 0.28610. p. 37 recounts Gerriets's unpublished cover of area less than 0.32140 (a triangle and a half-ellipse) and cites an announcement, Poole and Gerriets, Minimum covers for arcs of constant length, Bull. Amer. Math. Soc. (to appear), which wasn't read."
+  added_by: daniel-munro
+
+norwood-poole-laidacker-1992:
+  string: "R. Norwood, G. Poole and M. Laidacker, The worm problem of Leo Moser, Discrete & Computational Geometry 7(2) (1992) 153-162."
+  date: "1992-02"
+  doi: "https://doi.org/10.1007/BF02187832"
+  notes: "Received 1989-12-11. Theorem 3.1: a convex region, a 60° sector of radius 1/2 with a 30-60-90 triangle joined to each side (Fig. 3.1), covers every arc of length 1 (by rotations and translations) and has area less than 0.27524. The abstract says the disk of diameter 1 is 'easy to show' to be a cover; Section 2 recounts the history."
+  added_by: daniel-munro
+
+khandhawit-sriswasdi-2007:
+  string: "T. Khandhawit and S. Sriswasdi, An improved lower bound for Moser's worm problem, arXiv:math/0701391 (2007, revised 2009)."
+  date: "2007-01-14"
+  url: "https://arxiv.org/abs/math/0701391"
+  notes: "Every convex cover has area at least 0.227498 (abstract; Theorems 1 and 2), from the convex hull of a unit segment, an arc with an equilateral triangle of side 1/2 as its hull and one with a square of side 1/3. Not published in a journal."
+  added_by: daniel-munro
+
+wang-2006:
+  string: "W. Wang, An improved upper bound for worm problem, Acta Mathematica Sinica (Chinese Series) 49(4) (2006) 835-846."
+  date: "2006"
+  doi: "https://doi.org/10.12386/A2006sxxb0103"
+  notes: "A convex cover of area 0.270911861, as reported by Deng (2026), p. 2; Keller (2026) gives 0.270912 and says the cover is convex. Not read directly."
+  added_by: daniel-munro
+
+khandhawit-pagonakis-sriswasdi-2011:
+  string: "T. Khandhawit, D. Pagonakis and S. Sriswasdi, Lower bound for convex hull area and universal cover problems, International Journal of Computational Geometry & Applications 23(3) (2013) 197-212, arXiv:1101.5638."
+  date: "2011-01-28"
+  url: "https://arxiv.org/abs/1101.5638"
+  doi: "https://doi.org/10.1142/S0218195913500076"
+  notes: "Every convex cover for unit arcs has area at least 0.232239 (abstract; Proposition 3.5), from a unit segment, a V-shaped and a U-shaped arc, and the broadworm."
+  added_by: daniel-munro
+
+norwood-poole-2003:
+  string: "R. Norwood and G. Poole, An improved upper bound for Leo Moser's worm problem, Discrete & Computational Geometry 29(3) (2003) 409-417."
+  date: "2003-01-30"
+  doi: "https://doi.org/10.1007/s00454-002-0774-3"
+  notes: "Received 2002-01-22; online 2003-01-30. The main result is a nonconvex cover of area 0.2604370 (rotations and translations only), which isn't a bound on the convex constant. Section 5, p. 417: making the cover convex with a straight boundary from (0, b) to (1/2, 0), t = 0.13505, gives a convex cover of area 0.2738086, which the authors say the same proof covers."
+  added_by: daniel-munro
+
+ploymaklam-wichiramala-2018:
+  string: "N. Ploymaklam and W. Wichiramala, A smaller cover of the Moser's worm problem, Chiang Mai Journal of Science 45(6) (2018) 2528-2533."
+  date: "2018"
+  notes: "Received 2015-02-03. The introduction (pp. 2528-2529) recounts the covers: the disk of radius 1/2 centered at the arc's midpoint (area 0.78540), which 'we can see easily' is a cover, Meir's semidisk, Wetzel's sector, and Gerriets's 0.3214 and Gerriets and Poole's 0.28610. Its own cover, of area 0.26007, isn't convex."
+  added_by: daniel-munro
+
+panraksa-wichiramala-2019:
+  string: "C. Panraksa and W. Wichiramala, Wetzel's sector covers unit arcs, Periodica Mathematica Hungarica 82(2) (2021) 213-222, arXiv:1907.07351."
+  date: "2019-07-17"
+  url: "https://arxiv.org/abs/1907.07351"
+  doi: "https://doi.org/10.1007/s10998-020-00354-x"
+  notes: "Theorem 3: a 30° sector of radius 1, of area π/12, contains a congruent copy of every unit arc, as Wetzel conjectured."
+  added_by: daniel-munro
+
+wichiramala-panraksa-2026:
+  string: "W. Wichiramala and C. Panraksa, Wetzel's 30-60-90 triangle covers unit arcs, arXiv:2606.14625 (2026)."
+  date: "2026-06-12"
+  url: "https://arxiv.org/abs/2606.14625"
+  notes: "Theorem 1: Wetzel's 30-60-90 triangle covers every unit arc, by a computer-assisted proof with interval certificates. Since every certified margin exceeds 1.0048, the triangle scaled by 1/1.0048 still covers, with area (24 + 19√3)/(216 · 1.0048²) = 0.260956... (abstract; Proposition 20). Not published in a journal."
+  added_by: daniel-munro
+
+mazur-2026:
+  string: "L. Mazur, A mixed-area lower bound for Moser's convex worm problem, ProofAtlas, unrefereed preprint, version of 2 September 2026."
+  date: "2026-09-02"
+  url: "https://proofatlas.ai/research/moser-worm-mixed-area-lower-bound/"
+  notes: "Theorem 1.2: every compact convex cover has area greater than 0.23743658226923856768, with or without reflections, from a unit segment, an equilateral two-link worm and a cap worm. AI-assisted (OpenAI GPT-5.6 Pro and Codex, as disclosed), with a Lean 4 formalization of the pointwise inequalities and final comparison (Lean v4.30.0-rc2, source commit c9254797b42c2a89acb00281c0822c7d6fc21923). Unrefereed."
+  added_by: daniel-munro
+
+deng-2026:
+  string: "Z. Deng, Balanced support calibrations for Moser's worm problem: exact certificate and bound of triangular cover, arXiv:2609.04591 (2026)."
+  date: "2026-09-04"
+  url: "https://arxiv.org/abs/2609.04591"
+  notes: "Corollary 7.2: a scaled isosceles triangle is a convex cover of area 11511821678274125/44639604443512928 = 0.257883595112076188..., by a certificate with Lean code and a Python replay. Covers use rotations and translations. Not published in a journal."
+  added_by: daniel-munro
+
+movshovich-2025:
+  string: "Y. Movshovich, Recent advances in the worm problem, European Journal of Mathematics 11 (2025) Article 71."
+  date: "2025-10-06"
+  doi: "https://doi.org/10.1007/s40879-025-00851-8"
+  notes: "Survey, received 2025-02-25. p. 3 lists the bounds on the convex constant up to 2020: 0.21946 (1972, Schaer and Wetzel) and 0.23223 (2011) below, and π/12 (2020), 0.27091 (Wang 2006), 0.27381 (Norwood and Poole 2003), 0.2887 (1974) and 0.34423 (1973) above. p. 1 credits the disk cover to Gross (1955) and the semidisk to Meir (1970)."
+  added_by: daniel-munro
+
+keller-2026:
+  string: "E. Keller, Improved bounds for universal convex covers of unit arcs, arXiv:2609.21968 (2026)."
+  date: "2026-09-18"
+  url: "https://arxiv.org/abs/2609.21968"
+  notes: "Theorem 1.1: the least area of a convex cover (reflections allowed) is at least 0.239 and at most 7170601298323360123534337/29109471743520000000000000 = 0.2463322372..., the area of an explicit quadrilateral (Theorem 4.1, Eq. 4.1). Both bounds are formalized in Lean 4 (theorem MoserWorm.bounds) at https://github.com/ethan-keller/moser-worm-improved-bounds, on Lean v4.33.1. Not published in a journal."
+  added_by: daniel-munro

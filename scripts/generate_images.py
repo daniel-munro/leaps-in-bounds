@@ -1868,6 +1868,90 @@ def render_lebesgue_cover(constant_id: str) -> Svg | None:
     return svg
 
 
+#######################
+# Moser's worm problem #
+#######################
+
+def keller_quadrilateral() -> list[tuple[Fraction, Fraction]]:
+    """Keller's convex cover for unit arcs (arXiv:2609.21968, Eq. 4.1): the
+    set {x : n_i · x <= h_i} with n_i = ((1 - s²)/(1 + s²), 2s/(1 + s²)),
+    as exact vertices, counterclockwise."""
+    sigmas = [Fraction(-631, 58), Fraction(-1), Fraction(7, 16), Fraction(37, 56)]
+    hs = [Fraction(0), Fraction(0), Fraction(130783, 250000), Fraction(446199, 1000000)]
+    normals = [((1 - s * s) / (1 + s * s), 2 * s / (1 + s * s)) for s in sigmas]
+    # Each vertex is where two sides meet: sides 1 and 0 at the origin, then
+    # clockwise 0 and 3, 3 and 2, 2 and 1
+    vertices = []
+    for i, j in ((1, 0), (0, 3), (3, 2), (2, 1)):
+        (a, b), (c, d) = normals[i], normals[j]
+        det = a * d - b * c
+        vertices.append(((hs[i] * d - b * hs[j]) / det, (a * hs[j] - hs[i] * c) / det))
+    for x, y in vertices:
+        check(all(n[0] * x + n[1] * y <= h for n, h in zip(normals, hs)), "Keller's quadrilateral: a vertex is outside")
+    return vertices[::-1]
+
+
+def render_moser_worm(constant_id: str) -> Svg | None:
+    """Keller's quadrilateral cover, checked against the bound's exact area,
+    holding three unit arcs, each checked to fit: a segment along the long
+    diagonal, and a semicircle and a right angle with arms of 1/2, placed by a
+    search."""
+    vertices = keller_quadrilateral()
+    area = sum(x0 * y1 - x1 * y0 for (x0, y0), (x1, y1) in zip(vertices, vertices[1:] + vertices[:1])) / 2
+    check(area == Fraction(7170601298323360123534337, 29109471743520000000000000),
+          f"{constant_id}: Keller's quadrilateral doesn't have the area of the bound")
+    quad = [(float(x), float(y)) for x, y in vertices]
+    sides = list(zip(quad, quad[1:] + quad[:1]))
+
+    def slack(points: Sequence[Sequence[float]]) -> float:
+        # Least distance inside the (counterclockwise) quadrilateral, negative if outside
+        return min(((q[0] - p[0]) * (y - p[1]) - (q[1] - p[1]) * (x - p[0])) / math.dist(p, q)
+                   for x, y in points for p, q in sides)
+
+    # A unit segment fits only near the long diagonal, of length about 1.0157:
+    # put it there, centered
+    a, b = max(((quad[0], quad[2]), (quad[1], quad[3])), key=lambda d: math.dist(*d))
+    (ax, ay), (bx, by) = a, b
+    t = (1 - 1 / math.dist(a, b)) / 2
+    segment = [(ax + t * (bx - ax), ay + t * (by - ay)), (bx + t * (ax - bx), by + t * (ay - by))]
+    # A semicircle and a right angle with arms of 1/2, each centered on its bounding box
+    k = 120
+    semicircle = [(math.cos(math.pi * i / k) / math.pi, math.sin(math.pi * i / k) / math.pi - 0.5 / math.pi) for i in range(k + 1)]
+    corner = [(-0.25, 0.25), (-0.25, -0.25), (0.25, -0.25)]
+    for worm in (segment, semicircle, corner):
+        check(abs(sum(math.dist(p, q) for p, q in zip(worm, worm[1:])) - 1) < 1e-3, f"{constant_id}: an arc isn't of length 1")
+
+    def place(worm: Sequence[tuple[float, float]], angle: float, cx: float, cy: float) -> list[tuple[float, float]]:
+        c, s = math.cos(angle), math.sin(angle)
+        return [(cx + c * x - s * y, cy + s * x + c * y) for x, y in worm]
+
+    xs, ys = [p[0] for p in quad], [p[1] for p in quad]
+    placed = [segment]
+    for worm in (semicircle, corner):
+        # The best placement on a grid, then refined by coordinate descent
+        f, *v = max((slack(place(worm, math.radians(a), x, y)), math.radians(a), x, y)
+                    for a in range(0, 360, 3)
+                    for x in [min(xs) + (max(xs) - min(xs)) * i / 30 for i in range(31)]
+                    for y in [min(ys) + (max(ys) - min(ys)) * i / 20 for i in range(21)])
+        step = [0.02, 0.01, 0.01]
+        while step[0] > 1e-6:
+            moves = [v[:d] + [v[d] + sign * step[d]] + v[d + 1:] for d in range(3) for sign in (1, -1)]
+            g, u = max((slack(place(worm, *u)), u) for u in moves)
+            if g > f:
+                f, v = g, u
+            else:
+                step = [x / 2 for x in step]
+        placed.append(place(worm, *v))
+    for worm in placed:
+        check(slack(worm) > 0, f"{constant_id}: an arc doesn't fit in the cover")
+
+    svg = Svg(min(xs), min(ys), max(xs), max(ys))
+    svg.add(svg.polygon(quad, fill=FILL, stroke=EDGE, stroke_width=2, stroke_linejoin="round"))
+    for i, worm in enumerate(placed):
+        svg.add(svg.polyline(worm, fill="none", stroke=PALETTE[i + 1], stroke_width=2, stroke_linecap="round", stroke_linejoin="round"))
+    return svg
+
+
 ############
 
 def ints(constant_id: str, prefix: str) -> list[int]:
@@ -1911,6 +1995,7 @@ FAMILIES: dict[str, tuple[str, Callable[[str], Svg | None]]] = {
     "tammes": ("tammes-", lambda c: render_tammes(c, *ints(c, "tammes-"))),
     "moving-sofa": ("moving-sofa", render_moving_sofa),
     "lebesgue-universal-cover": ("lebesgue-universal-cover", render_lebesgue_cover),
+    "moser-worm": ("moser-worm", render_moser_worm),
 }
 
 

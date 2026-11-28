@@ -29,6 +29,7 @@ from . import (
     kissing_number,
     lebesgue_cover,
     line_arrangement,
+    moser_worm,
     moving_sofa,
     multicolor_ramsey,
     no_three_in_line,
@@ -74,6 +75,7 @@ FAMILIES: dict[str, Family] = {
     **heilbronn.FAMILIES,
     **moving_sofa.FAMILIES,
     **lebesgue_cover.FAMILIES,
+    **moser_worm.FAMILIES,
 }
 
 

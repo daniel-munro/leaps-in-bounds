@@ -411,3 +411,14 @@ heilbronn-triangle:
   - "No records before Cantrell's 2006 configurations are known: Friedman's earliest archived page (2006-09-04) mentions none."
   - "Ethan Hendren posted AI-assisted computer proofs of optimality for n = 8, 9 and 10 on Zenodo (doi:10.5281/zenodo.24235151, first posted 2026-11-14; doi:10.5281/zenodo.24247460, 2026-11-15; doi:10.5281/zenodo.24426068, 2026-11-23), with exact replay checkers whose traces only the author has run so far, so they aren't recorded. Sudermann-Merx's n = 8 certificate (arXiv:2607.15021) is a floating-point MIP run with a 10^-4 gap, so it isn't recorded either."
   - "Stead's tables go to n = 100; only n <= 36 are tracked here."
+
+moser-worm:
+  status: complete
+  reviewed: 2026-11-28
+  sources: [wetzel-1973, gerriets-poole-1974, norwood-poole-laidacker-1992, norwood-poole-2003, ploymaklam-wichiramala-2018, panraksa-wichiramala-2019, movshovich-2025, deng-2026, keller-2026]
+  gaps:
+  - "Wang 2006 wasn't read (behind a CAPTCHA); its 0.270911861 is from Deng 2026, p. 2, and Movshovich 2025 and Keller 2026 give 0.27091 and 0.270912."
+  - "Movshovich 2025 dates the lower bound 0.21946 to Schaer and Wetzel, Boxes for curves of constant length, Israel J. Math. 12 (1972) 257-265, which wasn't read; Gerriets and Poole 1974 and Norwood, Poole and Laidacker 1992 credit it to Wetzel 1973, where it's derived. Jones and Schaer, The worm problem (Univ. of Calgary Research Paper 100, 1970), cited by Wetzel 1973, wasn't found."
+  - "Gerriets and Poole's rhombus may have been announced first in Poole and Gerriets, Minimum covers for arcs of constant length, Bull. Amer. Math. Soc. (1973), cited as to appear by Gerriets and Poole 1974; it wasn't read (ams.org refused automated access)."
+  - "Gerriets's unpublished 1972 cover of area less than 0.32140, described by Gerriets and Poole 1974 and Norwood, Poole and Laidacker 1992, isn't in the history. Meir's semidisk (π/8, about 1970 according to Movshovich 2025) is dated by Wetzel 1973, which first published it."
+  - "Nonconvex covers (Norwood and Poole 2003, 0.260437; Ploymaklam and Wichiramala 2018, 0.26007) and covers of closed curves are different problems and aren't tracked. Panraksa and Wichiramala, A one-sided chord trim of Wetzel's sector covers unit arcs (arXiv:2611.16204, 2026), gives a convex cover of area 0.2603092, which isn't a record."

@@ -1,0 +1,30 @@
+constant: moser-worm
+bound: upper
+value: \frac{7170601298323360123534337}{29109471743520000000000000}
+kind: lean
+lean:
+  url: https://github.com/ethan-keller/moser-worm-improved-bounds/blob/9a3394130fe4f7b1df6ffdeffda16601795d9ce4/MoserWorm/UpperBound/Main.lean
+  theorem: MoserWorm.upper_bound
+submitted_by: daniel-munro
+date: 2026-11-28
+source: keller-2026
+notes: >-
+  Ethan Keller's Lean 4 proof (Apache-2.0; Lean v4.33.1) that his quadrilateral Kquad, of area
+  areaK = 7170601298323360123534337/29109471743520000000000000 = 0.2463322372..., is a convex universal cover of
+  unit arcs, with reflections allowed, by a certificate checked in the kernel with decide +kernel (no
+  native_decide). It is far too large to check here: its compressed certificates are 22 MB, and checking them took
+  about an hour on 64 cores. Its plane is ℂ. Its definitions (MoserWorm/Common/Defs.lean) are copied verbatim into
+  LeapsInBounds.Proofs.MoserWormKeller, whose KellerUpper follows from the type of MoserWorm.upper_bound by
+  taking K = Kquad and unfolding areaK (a rational, cast to ℝ), and whose theorem upper proves
+  KellerUpper → RadicalUpperBound [(7170601298323360123534337, 1)] 29109471743520000000000000 here, along the
+  volume-preserving linear isometry from ℂ to EuclideanSpace ℝ (Fin 2) given by the orthonormal basis 1, i. That
+  transfer is checked here; Keller's theorem is attested. The transfer was written, and Keller's definitions
+  checked against it, by an AI agent (Claude Opus 5.5).
+attestation:
+  by: Ethan Keller (the proof's author)
+  checker: https://github.com/ethan-keller/moser-worm-improved-bounds/blob/9a3394130fe4f7b1df6ffdeffda16601795d9ce4/scripts/upper/verify.py
+  evidence: https://github.com/ethan-keller/moser-worm-improved-bounds/blob/9a3394130fe4f7b1df6ffdeffda16601795d9ce4/certificates/upper/manifest.json
+  command: python scripts/upper/verify.py --jobs N && lake build MoserWorm
+  notes: >-
+    Keller's README reports running the verifier, which checks the bound in the Lean kernel and audits its axioms
+    (only propext, Classical.choice and Quot.sound are allowed), in 59 min with 12 jobs on 64 cores.

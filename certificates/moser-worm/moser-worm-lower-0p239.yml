@@ -1,0 +1,28 @@
+constant: moser-worm
+bound: lower
+value: '0.239'
+kind: lean
+lean:
+  url: https://github.com/ethan-keller/moser-worm-improved-bounds/blob/9a3394130fe4f7b1df6ffdeffda16601795d9ce4/MoserWorm/LowerBound/Main.lean
+  theorem: MoserWorm.lower_bound
+submitted_by: daniel-munro
+date: 2026-11-28
+source: keller-2026
+notes: >-
+  Ethan Keller's Lean 4 proof (Apache-2.0; Lean v4.33.1) that every convex universal cover of unit arcs, with
+  reflections allowed, has area at least 0.239, by a certificate of interval and chord bounds checked in the
+  kernel with decide +kernel (no native_decide). It is far too large to check here: its compressed certificates
+  are 13 MB, and checking them took about 4 hours on 64 cores. Its plane is ℂ. Its definitions
+  (MoserWorm/Common/Defs.lean) are copied verbatim into LeapsInBounds.Proofs.MoserWormKeller, whose
+  KellerLower is the type of MoserWorm.lower_bound by definition, and whose theorem lower proves
+  KellerLower → RadicalLowerBound [(239, 1)] 1000 here, along the volume-preserving linear isometry from ℂ to
+  EuclideanSpace ℝ (Fin 2) given by the orthonormal basis 1, i. That transfer is checked here; Keller's theorem is
+  attested. The transfer was written, and Keller's definitions checked against it, by an AI agent (Claude Opus 5.5).
+attestation:
+  by: Ethan Keller (the proof's author)
+  checker: https://github.com/ethan-keller/moser-worm-improved-bounds/blob/9a3394130fe4f7b1df6ffdeffda16601795d9ce4/scripts/lower/verify.py
+  evidence: https://github.com/ethan-keller/moser-worm-improved-bounds/blob/9a3394130fe4f7b1df6ffdeffda16601795d9ce4/certificates/lower/manifest.json
+  command: python scripts/lower/verify.py --jobs N && lake build MoserWorm
+  notes: >-
+    Keller's README reports running the verifier, which checks the bound in the Lean kernel and audits its axioms
+    (only propext, Classical.choice and Quot.sound are allowed), in 3 h 56 min with 50 jobs on 64 cores.

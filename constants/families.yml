@@ -561,6 +561,17 @@ lebesgue-universal-cover:
   parameters: []
   added_by: daniel-munro
 
+moser-worm:
+  name: "Moser's worm problem"
+  description: "The worm constant is the smallest area of a convex set in the plane that contains a congruent copy (by rotations, translations and reflections) of every curve of length $1$. A disk of radius $1/2$ is such a cover, of area $\\pi/4$, since every point of the curve is within $1/2$ of the midpoint of its endpoints, and later covers are sectors, triangles and quadrilaterals."
+  external_ids:
+    msc: 52C15
+    wikipedia_en: "Moser's_worm_problem"
+  display_type: single
+  representative_image: moser-worm
+  parameters: []
+  added_by: daniel-munro
+
 tammes:
   name: "Tammes problem"
   description: "$T(n)$ is the largest possible least angle, in degrees, between two of $n$ points on a sphere: equivalently, the largest angular diameter of $n$ equal circles that can be packed on the sphere without overlapping."

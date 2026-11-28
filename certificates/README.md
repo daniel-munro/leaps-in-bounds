@@ -510,6 +510,15 @@ Formal statements are in [`formal/LeapsInBounds/Statements/LebesgueCover.lean`](
 
 Values are written as for disk covering, such as `'0.8440935944'`. Only Lean proofs are accepted, here or attested.
 
+### Moser's worm problem: `moser-worm`
+
+Formal statements are in [`formal/LeapsInBounds/Statements/MoserWorm.lean`](../formal/LeapsInBounds/Statements/MoserWorm.lean):
+
+- `RadicalLowerBound terms d` means the constant is at least `radical terms d`: every convex set that contains a congruent copy (by an isometry of the plane, reflections included) of every curve of length at most 1 has at least that area.
+- `RadicalUpperBound terms d` means it's at most `radical terms d`: some such convex set has at most that area.
+
+Values are written as for disk covering, such as `'0.239'`. Only Lean proofs are accepted, here or attested.
+
 ## Checking locally
 
 To run the checkers on certificates, give their IDs:
