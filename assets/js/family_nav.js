@@ -1,6 +1,6 @@
-// Mark the family in view in the constants page's family menus: highlight it
-// in the sidebar, keeping it in the sidebar's view, and name it in the
-// dropdown bar.
+// Mark the family in view in the constants page's family menus, or the section
+// in view in another page's section menus: highlight it in the sidebar,
+// keeping it in the sidebar's view, and name it in the dropdown bar.
 document.addEventListener('DOMContentLoaded', () => {
   const links = [...document.querySelectorAll('.family-nav-link')];
   const ids = [...new Set(links.map(link => link.hash.slice(1)))];

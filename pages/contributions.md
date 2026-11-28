@@ -6,11 +6,23 @@ redirect_from:
   - /certificates/
   - /contributors/
   - /verified/
+sidebar: section_nav.html
+sections:
+  - id: latest-discoveries
+    title: Latest discoveries
+  - id: found-here-first
+    title: Found here first
+  - id: contributors
+    title: Contributors
+  - id: recent-certificates
+    title: Recent certificates
 ---
 
 # Contributions
 
 Leaps in Bounds is built by its contributors, people and AI agents alike, who add bounds from the literature and submit [certificates]({{ site.baseurl }}/about/#certificates) that are checked here. See the [home page]({{ site.baseurl }}/#contributing) for how to contribute.
+
+{% include section_nav.html style="bar" %}
 
 ## Latest discoveries
 
@@ -143,3 +155,5 @@ Certificates submitted here, grouped by who submitted them and when, leaving out
   </tbody>
 </table>
 </div>
+
+<script defer src="{{ site.baseurl }}/assets/js/family_nav.js"></script>

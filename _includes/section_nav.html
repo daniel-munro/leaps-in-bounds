@@ -1,0 +1,30 @@
+{% comment %}
+Links to the sections of a page, listed in its front matter as sections, each
+with an id and a title. Like family_nav.html, include.style is "sidebar", a
+sticky list beside the page on wide screens, or "bar", a sticky dropdown at the
+top of the page on narrower ones, and assets/js/family_nav.js marks the
+section in view.
+{% endcomment %}
+{% if include.style == "sidebar" %}
+<nav class="family-sidebar d-none d-xl-block" aria-label="Sections">
+  <ul class="list-unstyled mb-0">
+    {% for section in page.sections %}
+      <li><a class="family-nav-link" href="#{{ section.id }}">{{ section.title }}</a></li>
+    {% endfor %}
+  </ul>
+</nav>
+{% else %}
+<div class="family-bar d-xl-none">
+  <div class="dropdown">
+    <button class="btn btn-outline-secondary dropdown-toggle w-100 d-flex align-items-center" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+      <span class="text-muted me-2">Section:</span>
+      <span class="family-bar-current text-truncate me-auto">Jump to a section</span>
+    </button>
+    <ul class="dropdown-menu w-100 family-bar-menu">
+      {% for section in page.sections %}
+        <li><a class="dropdown-item family-nav-link" href="#{{ section.id }}">{{ section.title }}</a></li>
+      {% endfor %}
+    </ul>
+  </div>
+</div>
+{% endif %}

@@ -32,6 +32,7 @@ Other collections of open problems and records:
 - [Optimization Constants in Mathematics](https://github.com/teorth/optimizationproblems) - A curated collection of optimization constants in mathematics, often arising from solving a variational problem, or finding the best constant in a functional inequality.
 - [Erdős Problems](https://www.erdosproblems.com) - A database of the problems posed by Paul Erdős, with their status, references and discussion.
 - [Formal Conjectures](https://github.com/google-deepmind/formal-conjectures) - Open conjectures stated formally in Lean.
+- [Palomar](https://palomar-registry.org) - A public registry of mathematical results with Lean proofs, each checked against its statement at a fixed commit. It can [attest]({{ site.repository }}/blob/main/certificates/README.md#attestations) a Lean proof for a certificate here.
 - [OEIS](https://oeis.org) - The On-Line Encyclopedia of Integer Sequences, which many of the families here are entries in.
 
 Records and surveys for particular families, kept up to date by others:

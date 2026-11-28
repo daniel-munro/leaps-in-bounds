@@ -3,6 +3,16 @@ layout: default
 ---
 
 {% assign constant = site.data.constants[page.id] %}
+{% assign family = site.data.families[constant.family] %}
+
+{% if family %}
+<nav aria-label="breadcrumb">
+  <ol class="breadcrumb small mb-2">
+    <li class="breadcrumb-item"><a href="{{ site.baseurl }}/constants/">Constants</a></li>
+    <li class="breadcrumb-item"><a href="{{ site.baseurl }}/constants/#{{ constant.family }}">{{ family.name }}</a></li>
+  </ol>
+</nav>
+{% endif %}
 
 <h1>{{ constant.name }}</h1>
 

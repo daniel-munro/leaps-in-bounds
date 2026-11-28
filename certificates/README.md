@@ -146,6 +146,16 @@ attestation:
 
 The certificate still needs its evidence in the format its family accepts: here if it's within the [size limit](#size-limit), and otherwise as a link, with its hash for a witness or pinned to a commit for a Lean proof. For a Lean proof, the checker is whatever checked the proof against its statement, such as a [Comparator](https://github.com/leanprover/comparator) configuration with the axioms allowed, and the command builds and checks it; a check by someone other than the proof's authors, with a statement written independently of their code, counts for more. If the checker ran on another file, give it as `evidence` and say in `notes` how it corresponds to the witness here, so a maintainer can confirm that they're the same object, which is usually quick. The `checker` and `evidence` links must point to a fixed commit, not a branch, so they can't change later.
 
+A Lean proof that can't be built here can be attested by [Palomar](https://palomar-registry.org), a public registry of Lean proofs. Palomar checks a proof at a fixed commit against a separate statement file with [Comparator](https://github.com/leanprover/comparator), replays it through the Lean kernel and an independent kernel, and allows only the same three axioms as here. For the statement file, copy the family's definitions from `formal/LeapsInBounds/Statements/`, so that the theorem matches the statement here exactly (see [above](#lean)), and link to the proof with `lean.url` at the commit Palomar registered. Once Palomar has registered the proof, attest it with the commit of Palomar's workflow from the entry's `verification.workflow_commit`, and give the entry's versioned link in `notes`:
+
+```yaml
+attestation:
+  by: Palomar
+  checker: https://github.com/PalomarRegistry/PalomarSubmission/blob/<workflow commit>/.github/workflows/submission.yml
+  command: Palomar's submission workflow (Comparator, with the Lean kernel and nanoda)
+  notes: Registered as https://palomar-registry.org/entry?id=PALOMAR-YYYY-MM-DD-NNNNNN&version=1
+```
+
 Running someone else's checker again doesn't make an attested bound verified, since that's one more attestation. To upgrade one, make it checkable here: a faster checker for its family, a smaller witness for the same bound (within the size limit), a generator for its witness, or a Lean proof. A new certificate equal to an attested one is accepted for this.
 
 ### For maintainers
