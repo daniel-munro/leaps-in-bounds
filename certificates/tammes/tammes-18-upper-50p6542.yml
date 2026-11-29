@@ -1,0 +1,27 @@
+constant: tammes-18
+bound: upper
+value: '50.6542'
+kind: lean
+lean:
+  url: https://github.com/yuiseki/LeanTammesProblem/blob/1dd8f49c74d82f730a890fc04d494f73797b311b/Solution.lean
+  theorem: LeanTammesProblem.tammes18_upper
+attestation:
+  by: Palomar
+  checker: https://github.com/PalomarRegistry/PalomarSubmission/blob/351a8fde2398f75215fc3e4ada37061d0ef4f151/.github/workflows/submission.yml
+  command: Palomar's submission workflow (Comparator, with the Lean kernel and nanoda)
+  notes: Registered as https://palomar-registry.org/entry?id=PALOMAR-2026-11-29-000030&version=1
+submitted_by: yuiseki
+date: 2026-11-29
+notes: >-
+  Found and proved by an AI agent, Claude Opus 5.5 (in Claude Code), directed by yuiseki. A
+  degree-8 Bachoc–Vallentin three-point semidefinite programming bound was solved numerically,
+  rounded to an exact rational certificate, and checked in the Lean kernel by `decide` (no
+  native_decide): every 18 unit vectors pairwise at angle at least θ satisfy
+  θ < arccos(317/500) ≈ 50.65414426° (`LeanTammesProblem.Tammes18.tammes_18_strict_upper_317_500`).
+  Then arccos(317/500) ≤ 50.6542° by Taylor bounds for sin and cos and Real.pi_gt_d20/pi_lt_d20
+  (`arccos_317_500_le_deg_506542`). The theorem `LeanTammesProblem.tammes18_upper` (Challenge.lean
+  and Solution.lean, Lean and Mathlib v4.35.0) states RadicalUpperBound 18 [(253271, 1)] 5000 with
+  the definitions of Statements/Tammes.lean and Statements/Radical.lean unfolded into Mathlib's
+  EuclideanSpace ℝ (Fin 3), norm and InnerProductGeometry.angle, so it matches the statement here
+  by Iff.rfl. The proof modules take about 1.3 MB, over the 500 kB limit, hence the attestation.
+  Improves Robinson (1961), 50.68095°.
