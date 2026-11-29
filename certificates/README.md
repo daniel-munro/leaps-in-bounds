@@ -146,7 +146,7 @@ attestation:
 
 The certificate still needs its evidence in the format its family accepts: here if it's within the [size limit](#size-limit), and otherwise as a link, with its hash for a witness or pinned to a commit for a Lean proof. For a Lean proof, the checker is whatever checked the proof against its statement, such as a [Comparator](https://github.com/leanprover/comparator) configuration with the axioms allowed, and the command builds and checks it; a check by someone other than the proof's authors, with a statement written independently of their code, counts for more. If the checker ran on another file, give it as `evidence` and say in `notes` how it corresponds to the witness here, so a maintainer can confirm that they're the same object, which is usually quick. The `checker` and `evidence` links must point to a fixed commit, not a branch, so they can't change later.
 
-A Lean proof that can't be built here can be attested by [Palomar](https://palomar-registry.org), a public registry of Lean proofs. Palomar checks a proof at a fixed commit against a separate statement file with [Comparator](https://github.com/leanprover/comparator), replays it through the Lean kernel and an independent kernel, and allows only the same three axioms as here. For the statement file, copy the family's definitions from `formal/LeapsInBounds/Statements/`, so that the theorem matches the statement here exactly (see [above](#lean)), and link to the proof with `lean.url` at the commit Palomar registered. Once Palomar has registered the proof, attest it with the commit of Palomar's workflow from the entry's `verification.workflow_commit`, and give the entry's versioned link in `notes`:
+A Lean proof that can't be built here can be attested by [Palomar](https://palomar-registry.org), a public registry of Lean proofs. Palomar checks a proof at a fixed commit against a separate statement file, its Challenge, with [Comparator](https://github.com/leanprover/comparator), replays it through the Lean kernel and the independent NanoDa kernel, and allows only the same three axioms as here. In the Challenge, state the theorem with the family's definitions from `formal/LeapsInBounds/Statements/` unfolded into Mathlib's, rather than copying the definitions, so that it matches the statement here by `Iff.rfl` (see [above](#lean)); [`tammes-18-upper-50p6542`](tammes/tammes-18-upper-50p6542.yml) is an example. Link to the Challenge with `lean.url` at the commit Palomar registered, since that's the file a reader checks. Once Palomar has registered the proof, attest it with the commit of Palomar's workflow from the entry's `verification.workflow_commit`, and give the entry's versioned link in `notes`:
 
 ```yaml
 attestation:
@@ -155,6 +155,17 @@ attestation:
   command: Palomar's submission workflow (Comparator, with the Lean kernel and nanoda)
   notes: Registered as https://palomar-registry.org/entry?id=PALOMAR-YYYY-MM-DD-NNNNNN&version=1
 ```
+
+Palomar doesn't take every proof. It registers only results it judges to be of research interest, and may reject one that follows easily from a known bound or repeats known work. It also has mechanical limits, such as a `module` header in every Lean file, at most 10,000 lines per file, a Challenge of at most 1,000 lines, and a time budget for the whole check; see its [submission policy](https://github.com/PalomarRegistry/PalomarPolicy/blob/main/CONTRIBUTING.md). A proof that doesn't fit can still be attested as above, with a Comparator configuration as its checker.
+
+To review a Palomar attestation, read the entry's record at `https://data.palomar-registry.org/entries/PALOMAR-YYYY-MM-DD-NNNNNN-vN.json` and check that:
+
+- `status` is `registered`;
+- `source.commit` is the commit in `lean.url`, and `verification.workflow_commit` the one in `checker`;
+- `formalization.theorem_names` includes the certificate's theorem, and `formalization.definition_names` is empty, so the Challenge leaves no definition for the proof to fill in;
+- `formalization.permitted_axioms` lists only `propext`, `Quot.sound` and `Classical.choice`;
+- `trust.level` is `high`, meaning the Challenge imports only Mathlib;
+- the theorem in the Challenge matches the statement here by `Iff.rfl`.
 
 Running someone else's checker again doesn't make an attested bound verified, since that's one more attestation. To upgrade one, make it checkable here: a faster checker for its family, a smaller witness for the same bound (within the size limit), a generator for its witness, or a Lean proof. A new certificate equal to an attested one is accepted for this.
 

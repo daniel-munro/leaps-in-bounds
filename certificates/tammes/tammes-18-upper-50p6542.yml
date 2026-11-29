@@ -3,7 +3,7 @@ bound: upper
 value: '50.6542'
 kind: lean
 lean:
-  url: https://github.com/yuiseki/LeanTammesProblem/blob/1dd8f49c74d82f730a890fc04d494f73797b311b/Solution.lean
+  url: https://github.com/yuiseki/LeanTammesProblem/blob/1dd8f49c74d82f730a890fc04d494f73797b311b/Challenge.lean
   theorem: LeanTammesProblem.tammes18_upper
 attestation:
   by: Palomar
