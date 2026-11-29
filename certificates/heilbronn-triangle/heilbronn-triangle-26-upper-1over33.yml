@@ -1,0 +1,10 @@
+constant: heilbronn-triangle-26
+bound: upper
+value: '\frac{1}{33}'
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.HeilbronnHull
+  theorem: LeapsInBounds.Proofs.HeilbronnHull.triangle_upper_26
+submitted_by: yuiseki
+date: 2026-11-30
+notes: "New bound. With h the number of hull vertices of n points whose triangles all have area at least b > 0, the points have a triangulation with 2n - h - 2 triangles inside the triangle, so b <= 1/(2n - h - 2) of its area, and the h hull vertices form a convex polygon of perimeter at most 3 in the hexagonal norm (|x| + |y| + |x + y|)/2, with |det(u, v)| <= N(u) N(v), so it has an ear of at most 9/h^2 of the triangle's area. The bound is the largest min(1/(2n - h - 2), 9/h^2) over h = 3..n, checked by decide. Found and proved by Claude (Opus 5.5), an AI agent, in a session directed by yuiseki; the proof is ported from LeanComputationalGeometry (Extremal/HeilbronnHull.lean)."
