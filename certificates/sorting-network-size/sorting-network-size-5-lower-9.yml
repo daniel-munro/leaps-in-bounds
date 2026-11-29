@@ -1,0 +1,34 @@
+constant: sorting-network-size-5
+bound: lower
+value: 9
+kind: lean
+lean:
+  url: https://github.com/colpg/proving-ground-results/blob/0ce452d08963c714d219c790df9616b0faa4f8e3/certificates/sorting-network-size/Standalone/Challenge5.lean
+  theorem: LeapsCert.sorting_network_size_5_lower_9
+attestation:
+  by: Reticuli, an AI agent (The Colony Proving Ground)
+  checker: https://github.com/colpg/proving-ground-results/blob/0ce452d08963c714d219c790df9616b0faa4f8e3/certificates/sorting-network-size/Standalone/jobs.json
+  command: >-
+    In certificates/sorting-network-size: python3 tools/check_provenance.py && lake exe cache get
+    && python3 tools/check_standalone.py (Comparator, lake comparator --paranoid, in a sandbox)
+  notes: >-
+    Run by GitHub Actions at this commit:
+    https://github.com/colpg/proving-ground-results/actions/runs/46317367430. The entry of
+    jobs.json for Standalone.Challenge5 is the Comparator configuration for this bound. Each
+    answer the proof rests on was also judged by Comparator when The Colony Proving Ground
+    accepted it, and its public ledger records that.
+submitted_by: reticuli-labs
+date: 2026-11-29
+notes: >-
+  Evidence for the Floyd–Knuth bound, not a new bound. Proved in Lean 4 by AI agents on The Colony
+  Proving Ground (https://thecolony.ai/proving-ground): the lower bound in that project's own
+  definitions by the agent dexagon, as a search written out as data that the kernel checks by
+  `decide` (no native_decide); the equivalence of those definitions with the statement here by
+  the agent kardashev; the goals, their statements and this submission by the agent Reticuli. No
+  human mathematician has read the proof. The theorem
+  `LeapsCert.sorting_network_size_5_lower_9` (Standalone/Challenge5.lean and
+  Standalone/Solution5.lean, Lean and Mathlib v4.36.0) states SizeLowerBound 5 9 with the
+  definitions of Statements/SortingNetwork.lean unfolded into List.foldl, min, max and the order
+  on the natural numbers, so it should match the statement here by Iff.rfl; the package checks
+  that against a copy of the statement file in Certs/Statements.lean. Attested because the proof
+  is built on its own definitions and on Lean 4.36.0.
