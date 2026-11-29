@@ -18,7 +18,7 @@ The hand-edited data is in three directories, one for what is tracked and two fo
 
 The build turns these into two generated layers, neither of which is committed:
 
-- `_data/`: The processed, Jekyll-consumable dataset. `scripts/build.sh` copies `literature/sources.yml` and `constants/categories.yml` here, then `scripts/process_data.py` generates `_data/constants.yml`, `_data/families.yml`, `_data/updates.yml`, `_data/history.yml`, `_data/discoveries.yml`, and `_data/contributors.yml` by expanding families into constants, assigning dates, merging bounds from the literature and certificates into each constant's history, computing stats, and attaching images/metadata. Jekyll reads `_data/` directly for rendering.
+- `_data/`: The processed, Jekyll-consumable dataset. `scripts/build.sh` copies `literature/sources.yml` and `constants/categories.yml` here, then `scripts/process_data.py` generates `_data/constants.yml`, `_data/families.yml`, `_data/updates.yml`, `_data/history.yml`, `_data/discoveries.yml`, `_data/contributors.yml`, `_data/certificates.yml`, `_data/unverified_bounds.yml`, and `_data/open_targets.yml` by expanding families into constants, assigning dates, merging bounds from the literature and certificates into each constant's history, computing stats, and attaching images/metadata. `scripts/generate_pages.py` then writes a page for each constant (`pages/constants/`), each family's table (`_includes/constant_tables/`), and the constants' hover cards (`assets/generated/`). Jekyll reads `_data/` directly for rendering.
 - `data/`: The public export layer for downloads. `scripts/convert_data.py` converts `_data/` into YAML/JSON/CSV/TSV in `data/` and flattens nested fields for tabular formats.
 
 In short: edit `constants/`, `literature/` or `certificates/` → run the build/test scripts → `_data/` powers the site → `data/` powers downloads.
@@ -42,7 +42,7 @@ The certificates and the tools around them:
 - `scripts/verify_certificates.py`: Runs the checkers on certificates' evidence and records those that pass in the manifest. A maintainer runs it before merging new certificates.
 - `scripts/check_certificates.py`: Checks that every certificate is well formed, consistent with the others and the literature, and verified or attested. CI runs it on pull requests, without running the checkers.
 
-Certificates are accepted for every family: Ramsey numbers, van der Waerden numbers, cages, the degree-diameter problem, minimal superpermutations, kissing numbers, packing unit squares in a square, packing unit circles in an equilateral triangle and in a square, Schur and weak Schur numbers, multicolor Ramsey numbers for triangles, optimal Golomb rulers, arrangements of lines in the plane, snakes and coils in the hypercube, cap sets, the no-three-in-line problem, isosceles sets, the size and depth of sorting networks, the rectilinear crossing number of complete graphs, the chromatic number of Euclidean space, the busy beaver functions, stamp and map folding, covering a disk with disks, the de Bruijn–Newman constant, the Tammes problem, the Heilbronn triangle problem, the moving sofa constant, Lebesgue's universal covering problem, and Moser's worm problem.
+Certificates are accepted for every family, in the forms listed in [certificates/README.md](certificates/README.md#families).
 
 ## Images
 
@@ -54,7 +54,7 @@ python scripts/generate_images.py --sheet /tmp/image-review.html  # all families
 
 ## Development Setup
 
-Some data is preprocessed using Python scripts. If you don't need to modify the data, you can skip the Python setup (steps 1 and 2).
+The site is built from data that Python scripts generate (see [Data Organization](#data-organization)), so building it needs both Python and Ruby. To process and check the data without building the site, only Python is needed (steps 1 and 2, then `sh scripts/build.sh check`).
 
 1. Create and activate a virtual environment:
 
@@ -76,7 +76,7 @@ gem install bundler
 bundle install
 ```
 
-4. Run `bundle exec jekyll serve` to build and serve the site locally. Or, to process and check the data and then build and serve the site in one go, run the build script with `serve` (without it, the site is built but not served):
+4. Process and check the data, then build and serve the site locally, with the build script (without `serve`, the site is built but not served):
 
 ```bash
 sh scripts/build.sh serve
@@ -111,6 +111,7 @@ Other collections of open problems and records:
 - [Optimization Constants in Mathematics](https://github.com/teorth/optimizationproblems) - A curated collection of optimization constants in mathematics, often arising from solving a variational problem, or finding the best constant in a functional inequality.
 - [Erdős Problems](https://www.erdosproblems.com) - A database of the problems posed by Paul Erdős, with their status, references and discussion.
 - [Formal Conjectures](https://github.com/google-deepmind/formal-conjectures) - Open conjectures stated formally in Lean.
+- [Palomar](https://palomar-registry.org) - A public registry of mathematical results with Lean proofs, each checked against its statement at a fixed commit. It can [attest](certificates/README.md#attestations) a Lean proof for a certificate here.
 - [OEIS](https://oeis.org) - The On-Line Encyclopedia of Integer Sequences, which many of the families here are entries in.
 
 Records and surveys for particular families, kept up to date by others:
@@ -119,7 +120,7 @@ Records and surveys for particular families, kept up to date by others:
 - [Dynamic Cage Survey](https://doi.org/10.37236/37) - Geoffrey Exoo and Robert Jajcay's survey of cages.
 - [The Degree Diameter Problem for General Graphs](https://web.mat.upc.edu/francesc.comellas/delta-d/table_degree_diameter.html) - Francesc Comellas's table of the largest known graphs of given degree and diameter.
 - [Packomania](http://www.packomania.com) - Eckard Specht's records for packing circles and spheres in many containers.
-- [Table of Spherical Codes](https://spherical-codes.org) - Henry Cohn's table of the best known spherical codes, including the Tammes problem, with which are proved optimal.
+- [Table of Spherical Codes](https://spherical-codes.org) - Henry Cohn's table of the best known spherical codes, including the Tammes problem, marking those proved optimal.
 - [Erich Friedman's Packing Center](https://erich-friedman.github.io/packing/) - Best known packings and coverings of many shapes in many others, with pictures.
 - [The Busy Beaver Challenge](https://bbchallenge.org) - The collaborative project that proved BB(5) = 47,176,870, and works on larger busy beavers.
 - [The No-Three-in-Line Problem](http://wwwhomes.uni-bielefeld.de/achim/no3in/readme.html) - Achim Flammenkamp's records and database of configurations.

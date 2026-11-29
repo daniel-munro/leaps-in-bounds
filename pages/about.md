@@ -41,6 +41,7 @@ Records and surveys for particular families, kept up to date by others:
 - [Dynamic Cage Survey](https://doi.org/10.37236/37) - Geoffrey Exoo and Robert Jajcay's survey of cages.
 - [The Degree Diameter Problem for General Graphs](https://web.mat.upc.edu/francesc.comellas/delta-d/table_degree_diameter.html) - Francesc Comellas's table of the largest known graphs of given degree and diameter.
 - [Packomania](http://www.packomania.com) - Eckard Specht's records for packing circles and spheres in many containers.
+- [Table of Spherical Codes](https://spherical-codes.org) - Henry Cohn's table of the best known spherical codes, including the Tammes problem, marking those proved optimal.
 - [Erich Friedman's Packing Center](https://erich-friedman.github.io/packing/) - Best known packings and coverings of many shapes in many others, with pictures.
 - [The Busy Beaver Challenge](https://bbchallenge.org) - The collaborative project that proved $BB(5) = 47{,}176{,}870$, and works on larger busy beavers.
 - [The No-Three-in-Line Problem](http://wwwhomes.uni-bielefeld.de/achim/no3in/readme.html) - Achim Flammenkamp's records and database of configurations.
