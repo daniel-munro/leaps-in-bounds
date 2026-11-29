@@ -7534,7 +7534,7 @@ lemmens-seidel-1973:
   string: "P. W. H. Lemmens, J. J. Seidel, Equiangular lines, J. Algebra 24 (1973) 494-512."
   date: "1973-03"
   doi: "https://doi.org/10.1016/0021-8693(73)90123-3"
-  notes: "Received 1971-10-08. Section 2 tabulates the best lower bounds known for 2 <= d <= 43, with their sources, including 64 lines in R^19 and 80 in R^20, and a footnote adding Taylor's 90 and Asche's 72. Theorem 3.4 (due to P. M. Neumann): 1/alpha is an odd integer when N > 2d. Theorem 3.5: the Gerzon bound d(d+1)/2. Theorem 3.7 combines the relative bound (Theorem 3.6, from van Lint and Seidel) over the possible angles, giving 30, 42, 51, 61, 76 and 96 for d = 14 and 16 to 20. Theorem 4.6: N(d) = 28 for 7 <= d <= 13, N(15) = 36, N(21) = 126, N(22) = 176 and N(23) = 276. Conjecture 5.8 would give N(d) = 276 for 23 <= d <= 41 and N(43) = 344."
+  notes: "Received 1971-10-08. Section 2 tabulates the best lower bounds known for 2 <= d <= 43, with their sources: among them 36 lines in R^15, from a symmetric Hadamard matrix of order 36 of Bussemaker and Seidel (1970), 40 in R^16, and 48 in R^17 (from Snover, a private communication). Its 64 lines in R^19 and 80 in R^20 are superseded by Taylor's and Asche's 90 and 72, which a footnote adds. Theorem 3.4 (due to P. M. Neumann): 1/alpha is an odd integer when N > 2d. Theorem 3.5: the Gerzon bound d(d+1)/2. Theorem 3.7 combines the relative bound (Theorem 3.6, from van Lint and Seidel) over the possible angles, giving 30, 42, 51, 61, 76 and 96 for d = 14 and 16 to 20. Theorem 4.6: N(d) = 28 for 7 <= d <= 13, N(15) = 36, N(21) = 126, N(22) = 176 and N(23) = 276. Conjecture 5.8 would give N(d) = 276 for 23 <= d <= 41 and N(43) = 344."
   added_by: daniel-munro
 
 taylor-1971:
@@ -7657,23 +7657,4 @@ zhou-2026:
   date: "2026-09-08"
   doi: "https://doi.org/10.13140/RG.2.2.25857.62560"
   notes: "Theorem 1.1: N(19) <= 73, computer-assisted (polynomial enumeration reducing 74 lines to one Seidel spectrum, then exact certificates). Unrefereed."
-  added_by: daniel-munro
-
-bussemaker-seidel-1970:
-  string: "F. C. Bussemaker, J. J. Seidel, Symmetric Hadamard matrices of order 36, Ann. New York Acad. Sci. 175 (1970) 66-79; Report 70-WSK-02, Technological University Eindhoven (1970)."
-  date: "1970"
-  notes: "Not read (bot check). Lemmens and Seidel (1973, Section 2) cite it for 36 equiangular lines in R^15."
-  added_by: daniel-munro
-
-delsarte-goethals-1969:
-  string: "Ph. Delsarte, J.-M. Goethals, Tri-weight codes and generalized Hadamard matrices, Inform. and Control 15 (1969) 196-206."
-  date: "1969"
-  doi: "https://doi.org/10.1016/S0019-9958(69)90411-2"
-  notes: "Not read (paywalled). Lemmens and Seidel (1973, Section 2) derive 64 equiangular lines in R^19 from a strongly regular graph on 64 vertices found here."
-  added_by: daniel-munro
-
-seidel-1969:
-  string: "J. J. Seidel, Strongly regular graphs, in: W. T. Tutte (ed.), Recent Progress in Combinatorics, Academic Press, New York (1969) 185-198."
-  date: "1969"
-  notes: "Not read; no copy could be found. Lemmens and Seidel (1973, Section 2) get 80 equiangular lines in R^20 by applying the construction on p. 196 to the affine plane AG(2, 4)."
   added_by: daniel-munro
