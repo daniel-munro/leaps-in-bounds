@@ -1,0 +1,12 @@
+constant: equiangular-lines-7
+bound: lower
+value: 28
+kind: witness
+witness:
+  format: graph6
+  data: '[???@|]ZbkNO^?fftttlkmma{{E][}mlZZYsvVMFNMX|\YizZUW{{xc}mlSfrreO'
+  lambda: 3
+submitted_by: daniel-munro
+date: 2026-11-29
+source: van-lint-seidel-1966
+notes: "The 28 vectors in R^8 with two entries -3 and six entries 1, which lie in the hyperplane orthogonal to the all-ones vector and have inner products ±8 and squared norm 24, so they span 28 lines in R^7 at angle arccos(1/3). Vertices are the pairs {i, j} of coordinates, adjacent when disjoint (inner product -8): the complement of the triangular graph T(8). Witness built and checked by Claude Opus 5.5, an AI agent."

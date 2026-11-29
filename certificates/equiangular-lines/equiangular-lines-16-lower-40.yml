@@ -1,0 +1,12 @@
+constant: equiangular-lines-16
+bound: lower
+value: 40
+kind: witness
+witness:
+  format: graph6
+  data: g?}KYOgEAQBAIG{?OMK?^OcobD?dQAHIOTBAHEPF_??OM?N_BbbOchICWcX?dPOoPHCeOTATGPGopPF_???A@oM?N_B_[[YCcchICWbCbGCiDPOoPHHGcqAgTATGPGpEEIG
+  lambda: 5
+submitted_by: daniel-munro
+date: 2026-11-29
+source: greaves-et-al-2014
+notes: 'The collinearity graph of the symplectic generalized quadrangle W(3) (vertices the 40 points of PG(3, 3), adjacent when orthogonal under the form x1 y2 - x2 y1 + x3 y4 - x4 y3), a strongly regular graph (40, 12, 2, 4), whose Seidel matrix has spectrum {[-5]^24, [7]^15, [15]^1} (Greaves et al. 2016, Section 5.2): 40 lines in R^16. Witness built and checked by Claude Opus 5.5, an AI agent.'

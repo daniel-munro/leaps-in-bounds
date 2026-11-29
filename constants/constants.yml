@@ -2216,3 +2216,13 @@ heilbronn-triangle-36:
   image:
     generated: heilbronn-triangle-36.svg
     alt_text: "The best known placement of 36 points in a triangle, with the smallest triangles they form shaded"
+
+equiangular-lines-2:
+  image:
+    generated: equiangular-lines-2.svg
+    alt_text: "Three lines through the center of a circle, at 60 degrees to each other"
+
+equiangular-lines-3:
+  image:
+    generated: equiangular-lines-3.svg
+    alt_text: "The six lines through opposite vertices of a regular icosahedron, drawn through a sphere, any two at the same angle; the halves behind the sphere are faint"

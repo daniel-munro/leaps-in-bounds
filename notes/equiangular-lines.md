@@ -1,0 +1,20 @@
+# Equiangular lines
+
+## Certificates here
+
+Lower bounds for d = 5 to 42 are certified by Seidel-matrix witnesses (graph6 plus `lambda`), built on 2026-11-29 from published constructions and checked with the family's checker:
+
+- d = 5, 6, 7 to 14: Petersen graph, Clebsch graph, and the 28 lines of E7 (vectors with two entries -3 and six entries 1), all with lambda = 3.
+- d = 15: complement of the Latin square graph of the cyclic Latin square of order 6, srg(36, 20, 10, 12); d = 16: collinearity graph of W(3), srg(40, 12, 2, 4). Both lambda = 5.
+- d = 17: Netto triple system on Z_19 (greaves-et-al-2014, Example 5.18).
+- d = 18: the matrix F_1 of greaves-et-al-2021 (Figure 1), read from the arXiv TeX source. Their Figures 2 to 4 give three more 57-line systems.
+- d = 19 to 23: all from the Witt design, with the octads generated as the lexicode of 8-subsets of {1,...,24} (as in lin-yu-2018). With f(E) = 4 e_E - 4 e_1 - e_Sigma for octads E containing 1: the 276 lines in R^23 are the 253 vectors f(E) plus e_Sigma - 4 e_1 - 8 e_i (i = 2..24); 176 of them are orthogonal to e_1 - e_2 (rank 22), and 126 of those are also orthogonal to the octad e_{2,3,4,5,9,16,19,22} (rank 21). The 90 and 72 lines are Lin and Yu's selections (orthogonality to e_1 - e_2, c_1, c_2, and e_1 - e_3 for 72).
+
+## Not yet certified
+
+- d = 43, 344 lines (taylor-1971): Taylor's unitary two-graph on the 344 points of the Hermitian unital in PG(2, 49). No data file was found; it would need generating from the description, for instance by computing the Seidel matrix of the two-graph from the Hermitian form over GF(49).
+- Upper bounds need Lean proofs. The recent ones are computer-assisted (characteristic-polynomial enumeration in greaves-et-al-2020, greaves-et-al-2021 and greaves-syatriadi-2022, with code at github.com/grwgrvs; lattice embeddings in djaljapayan-et-al-2026, code at github.com/Wideep886/Equiangular_Lines_Maxima), so formalizing them would be a large project.
+
+## Searches
+
+None yet. The only open constant in the table (if djaljapayan-et-al-2026 holds) is d = 42, 276 <= N(42) <= 288; 288 is the relative bound at angle arccos(1/7), so a better lower bound would need more than 276 lines at angle arccos(1/7) in R^42 (Lin and Yu found 248).

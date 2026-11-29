@@ -1,0 +1,11 @@
+constant: equiangular-lines-22
+bound: lower
+value: 176
+kind: witness
+witness:
+  format: graph6
+  file: equiangular-lines-22-lower-176.g6
+  lambda: 5
+submitted_by: daniel-munro
+date: 2026-11-29
+notes: The 176 of the 276 lines from the Witt design (see equiangular-lines-23-lower-276) whose vectors are orthogonal to e_1 - e_2, which span R^22, as Lin and Yu (arXiv:1801.04502, Section 3) note such subsets exist. Witness built and checked by Claude Opus 5.5, an AI agent.

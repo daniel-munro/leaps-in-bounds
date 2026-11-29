@@ -1,0 +1,11 @@
+constant: equiangular-lines-27
+bound: lower
+value: 276
+kind: witness
+witness:
+  format: graph6
+  file: equiangular-lines-276.g6
+  lambda: 5
+submitted_by: daniel-munro
+date: 2026-11-29
+notes: 'The 276 lines from the Witt design: with the octads taken as the lexicode of 8-subsets of {1,...,24}, the 253 vectors 4 e_E - 4 e_1 - e_Sigma for the octads E containing 1 (as in Lin and Yu, arXiv:1801.04502) and the 23 vectors e_Sigma - 4 e_1 - 8 e_i for i = 2,...,24, all orthogonal to 4 e_1 + e_Sigma, with squared norm 80 and inner products ±16. Vertices are adjacent when the inner product is negative. They span R^23, so they lie in R^27 too. Witness built and checked by Claude Opus 5.5, an AI agent.'

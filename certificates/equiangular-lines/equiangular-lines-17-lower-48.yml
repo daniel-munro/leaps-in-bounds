@@ -1,0 +1,12 @@
+constant: equiangular-lines-17
+bound: lower
+value: 48
+kind: witness
+witness:
+  format: graph6
+  data: oilCk~XA\dk]NXkrfuZf@]vBt^TNhyT]d}\a~x?LScn|xTWDmf^FDPtzqnHMYbzC?rmEVQrAlZJzA||LtwbK|HZXV|Jia~I\rM_PuCLr~P\[UZRR?HullZYBu]jKci{`XD~VQbyJrXmz[\{HtZQdFSf\[mqci|vySsFMhZoSz^i]wlQXjnyuoXttlJKyS
+  lambda: 5
+submitted_by: daniel-munro
+date: 2026-11-29
+source: greaves-et-al-2014
+notes: 'Greaves et al. (2016), Example 5.18: for the Netto triple system with blocks {4^i + j, 7 * 4^i + j, 11 * 4^i + j} mod 19, the vectors 6 e_B + e_1 - e_X for the 48 blocks B not containing 1 (writing 0 as 19), with inner products ±18 and squared norm 90. Vertices are adjacent when the inner product is negative. Witness built and checked by Claude Opus 5.5, an AI agent.'

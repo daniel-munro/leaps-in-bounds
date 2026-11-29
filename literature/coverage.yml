@@ -422,3 +422,14 @@ moser-worm:
   - "Gerriets and Poole's rhombus may have been announced first in Poole and Gerriets, Minimum covers for arcs of constant length, Bull. Amer. Math. Soc. (1973), cited as to appear by Gerriets and Poole 1974; it wasn't read (ams.org refused automated access)."
   - "Gerriets's unpublished 1972 cover of area less than 0.32140, described by Gerriets and Poole 1974 and Norwood, Poole and Laidacker 1992, isn't in the history. Meir's semidisk (π/8, about 1970 according to Movshovich 2025) is dated by Wetzel 1973, which first published it."
   - "Nonconvex covers (Norwood and Poole 2003, 0.260437; Ploymaklam and Wichiramala 2018, 0.26007) and covers of closed curves are different problems and aren't tracked. Panraksa and Wichiramala, A one-sided chord trim of Wetzel's sector covers unit arcs (arXiv:2611.16204, 2026), gives a convex cover of area 0.2603092, which isn't a record."
+equiangular-lines:
+  status: partial
+  reviewed: 2026-11-29
+  sources: [barg-yu-2013, greaves-et-al-2014, kao-yu-2022, greaves-syatriadi-2022, djaljapayan-et-al-2026]
+  gaps:
+  - "Lemmens-Seidel 1973 (paywalled), Haantjes 1948, Taylor 1971 (a 24 MB scanned thesis on ORA) and Goethals-Seidel 1970 weren't read. Their bounds are credited as later tables credit them: Lemmens-Seidel's from Barg-Yu (Table 1), Haantjes's from van Lint-Seidel (p. 336), and Taylor's and Goethals-Seidel's constructions (72, 90, 126, 176, 276 and 344 lines, and 48 lines in R^18) from Greaves et al. 2016, Lin-Yu, Szöllősi and Kao-Yu (Table A). Kao-Yu credit 40 lines in R^16 to Higman 1964 and 36 lines in R^15 to a regular two-graph in Bussemaker et al.; they're credited here to Lemmens-Seidel, the earliest source tabulated."
+  - "The lower bound 28 for d = 8 to 14, and 276 for d = 24 to 42, are carried up from d = 7 and d = 23 (lines in R^d lie in every larger space)."
+  - "N(19) <= 73 by X. Zhou (ResearchGate preprint, 2026-09-08, DOI 10.13140/RG.2.2.25857.62560) couldn't be read, so it isn't recorded; Djaljapayan-Liao-Yu cite it."
+  - "N(18) = 57, N(19) = 72 and N(20) = 90 rest on an unrefereed, computer-assisted preprint (Djaljapayan-Liao-Yu, 2026-11-25)."
+  - "Barg-Yu's semidefinite programming bounds (276 for d = 24 to 41, 288 and 344 for d = 42 and 43) were computed numerically; Yu (arXiv:1609.01036) and Cao-Koolen-Lin-Yu (arXiv:2003.07511, not read) made the parts at angle arccos(1/5) rigorous."
+  - "The family stops at d = 43, where every published table of lower and upper bounds stops. Upper bounds beyond (Barg-Yu Table 3, King-Tang, Glazyrin-Yu) are tabulated to d = 400, but lower bounds there would have to be compiled from general constructions (Taylor, Greaves et al. 2016 Section 2, de Caen 2000) that no source collects."

@@ -617,3 +617,19 @@ heilbronn-triangle:
   parameters: [n]
   parameter_values: [[[3, 36]]]
   added_by: daniel-munro
+
+equiangular-lines:
+  name: "Equiangular lines"
+  description: "$N(d)$ is the largest number of lines through the origin in $\\mathbb{R}^d$ such that every two of them meet at the same angle. Such lines are spanned by unit vectors whose inner products are all $\\pm\\alpha$ for some $\\alpha < 1$, and the signs form the Seidel matrix of a graph."
+  external_ids:
+    msc: 52C35
+    oeis: A002853
+    wikipedia_en: Equiangular_lines
+  display_type: sequence
+  representative_image: equiangular-lines-3
+  id_template: "equiangular-lines-{d}"
+  name_template: "Equiangular lines in $\\mathbb{{R}}^{{{d}}}$"
+  description_template: "The largest number of equiangular lines through the origin in $\\mathbb{{R}}^{{{d}}}$."
+  parameters: [d]
+  parameter_values: [[[2, 43]]]
+  added_by: daniel-munro

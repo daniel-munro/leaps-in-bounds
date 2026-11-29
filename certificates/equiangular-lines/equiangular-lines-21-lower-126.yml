@@ -1,0 +1,11 @@
+constant: equiangular-lines-21
+bound: lower
+value: 126
+kind: witness
+witness:
+  format: graph6
+  file: equiangular-lines-21-lower-126.g6
+  lambda: 5
+submitted_by: daniel-munro
+date: 2026-11-29
+notes: The 126 of the 276 lines from the Witt design (see equiangular-lines-23-lower-276) whose vectors are orthogonal to e_1 - e_2 and to e_{2,3,4,5,9,16,19,22} (an octad), which span R^21, as Lin and Yu (arXiv:1801.04502, Section 3) note such subsets exist. The two vectors were found by a search over differences of basis vectors, basis vectors and octads. Witness built and checked by Claude Opus 5.5, an AI agent.

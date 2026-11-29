@@ -1,0 +1,12 @@
+constant: equiangular-lines-19
+bound: lower
+value: 72
+kind: witness
+witness:
+  format: graph6
+  data: ~?@G?????C@?oK?_?_?HAPASPOPAH@KC@`AAI_?Cd?Ca_?@K_??D\z?Ijv@Gp~?SBuwDO\l@AWZkDD@wwAB@no?a^GlHa\TcPCM{IGaGtYBs?I}qC_O@v[WW_O\tIP_Afm`A_?K{x@H??P}MaQ?@W@zo@x}_@vg@}XKFPxMIKTBojCsycok]G]McPhkY?{b_LAyLhuC?VcsPG{H?FS|@@jg_CxKwcjAO?FH\aHikOBcXOtp?kGjGsJXsdaHf@RCxWUkAag{MGXDxb?y[`SFHPCaEPoudTOo`?UEfcN`oAg?pjKQMKbA_?[]WgKnGIC?LhGVWPFHMAviCHmgECJPU}sO`OPXgebanCdHKETRSHD{_wNA@bhAeBucRESw?gzCBYcYJGJIFEP?lrIGsTAIQu?EmPELDcd@hg?N{O`QEKLoh_?
+  lambda: 5
+submitted_by: daniel-munro
+date: 2026-11-29
+source: lin-yu-2018
+notes: 'Asche''s 72 lines, as in Lin and Yu (Example 2 of arXiv:1801.04502 v2): with the octads of the Witt design taken as the lexicode of 8-subsets of {1,...,24}, the vectors 4 e_E - 4 e_1 - e_Sigma for the octads E containing 1 that are orthogonal to e_1 - e_2, e_1 - e_3, 4 e_1 + e_Sigma, c_1 = e_{2,3,10,12,13,14,21,24} and c_2 = e_{2,3,6,7,18,19,22,23}. They have squared norm 80 and inner products ±16. Vertices are adjacent when the inner product is negative. Witness built and checked by Claude Opus 5.5, an AI agent.'

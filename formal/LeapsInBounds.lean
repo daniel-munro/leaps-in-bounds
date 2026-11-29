@@ -10,6 +10,7 @@ public import LeapsInBounds.Statements.CircleInTriangle
 public import LeapsInBounds.Statements.DeBruijnNewman
 public import LeapsInBounds.Statements.DegreeDiameter
 public import LeapsInBounds.Statements.DiskCovering
+public import LeapsInBounds.Statements.EquiangularLines
 public import LeapsInBounds.Statements.Folding
 public import LeapsInBounds.Statements.Golomb
 public import LeapsInBounds.Statements.Heilbronn

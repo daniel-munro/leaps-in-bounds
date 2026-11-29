@@ -22,6 +22,7 @@ from . import (
     debruijn_newman,
     degree_diameter,
     disk_covering,
+    equiangular_lines,
     folding,
     golomb,
     heilbronn,
@@ -76,6 +77,7 @@ FAMILIES: dict[str, Family] = {
     **moving_sofa.FAMILIES,
     **lebesgue_cover.FAMILIES,
     **moser_worm.FAMILIES,
+    **equiangular_lines.FAMILIES,
 }
 
 

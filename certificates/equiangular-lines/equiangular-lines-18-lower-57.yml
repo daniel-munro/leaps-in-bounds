@@ -1,0 +1,12 @@
+constant: equiangular-lines-18
+bound: lower
+value: 57
+kind: witness
+witness:
+  format: graph6
+  data: xKPQ{pSI|N]yjz[X[gAr|gh~LbYFXMGxhWZlwoDAeFaF@stK}x}NbNMfmt^@dd}wgmTRWQ^doPwYil_N@pl]csU~c?DbqoogfkjWa]d}hOptBJeyNOBo~?p}LGyTFmeNjq`?au}Gj{|gHwO}TtHlO^bwWMu{ZJjOwY|eRpahw{}a`ybKBirbO__ofV?cSubU|m]X@uGg?~leOrrLvFU?HD|fIwBiPc{gc\gFwoJyANInkcgCGedQfI_c\pGfEaSqHgQ?\E__OO?
+  lambda: 5
+submitted_by: daniel-munro
+date: 2026-11-29
+source: greaves-et-al-2021
+notes: The 57 columns of the 18 x 57 integer matrix F_1 of Greaves, Syatriadi and Yatsyna (Figure 1 of arXiv:2104.04330), with squared norm 10 and inner products ±2, read from the paper's TeX source. Vertices are adjacent when the inner product is negative. Witness built and checked by Claude Opus 5.5, an AI agent.

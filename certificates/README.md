@@ -530,6 +530,22 @@ Formal statements are in [`formal/LeapsInBounds/Statements/MoserWorm.lean`](../f
 
 Values are written as for disk covering, such as `'0.239'`. Only Lean proofs are accepted, here or attested.
 
+### Equiangular lines: `equiangular-lines-{d}`
+
+Formal statements are in [`formal/LeapsInBounds/Statements/EquiangularLines.lean`](../formal/LeapsInBounds/Statements/EquiangularLines.lean):
+
+- `LowerBound d k` means `N(d) >= k`: some `k` unit vectors in `R^d` have inner products whose absolute values are all the same number `a < 1`, so they span `k` distinct lines with the same angle between every two.
+- `UpperBound d k` means `N(d) <= k`: every such set of unit vectors has at most `k` vectors.
+
+Witnesses can certify lower bounds only. A witness for `N(d) >= k` is a graph on `k` vertices, in [graph6 or sparse6](#graph-witnesses), and an integer `lambda` at least 2, such that `lambda I + S` is positive semidefinite of rank at most `d`, where `S` is the graph's Seidel matrix: 0 on the diagonal, -1 for adjacent vertices and +1 for nonadjacent ones. Then `I + S / lambda` is the Gram matrix of `k` unit vectors in `R^d` with inner products `±1/lambda`, spanning lines at angle `arccos(1/lambda)`. The checker computes the rank exactly, by fraction-free elimination. Switching a vertex (complementing its edges to the other vertices) negates its vector, so any graph in the switching class will do. For example, the 28 lines in `R^7` at angle `arccos(1/3)`:
+
+```yaml
+witness:
+  format: graph6
+  data: '[???@|]ZbkNO^?fftttlkmma{{E][}mlZZYsvVMFNMX|\YizZUW{{xc}mlSfrreO'
+  lambda: 3
+```
+
 ## Checking locally
 
 To run the checkers on certificates, give their IDs:

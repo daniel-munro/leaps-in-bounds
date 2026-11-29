@@ -1,0 +1,12 @@
+constant: equiangular-lines-20
+bound: lower
+value: 90
+kind: witness
+witness:
+  format: graph6
+  data: ~?@Y?????A?OOA???O?O???CG??C??[foKxwHL{?x^?hVWAXZ_Wbl?`Ze?DEt_e@pwGqDfEAorT_A`w{?D@Y{??hfpGQGmxGQaPnIIAAN\GPG`LyH__TMkKGOONipS??X}Ocg?KFxcS?@A\wHc?A]KW?jn\MQg@T]xj?{HENwesFA_]vBw`giBlgFkJGRB\_tWFggNF?u_VOWL}?B{TCRxDhIuHkRikaGJXX`v`PCQ\`pEjO]_@mb`VuOcA?{jOMzbBCARHmBmhQK?VOyS|sGS?C{eHffGHG?FpMANpsQO?xdEJ?N]?NN{Qbs?M|?NrXWtH_yNHpPbZTAg]DWefSir`eDbpBps`b[eLLbOFc[Dkt@gVPlMo_DYmA{eaHF`GBFYGyfgGL\C?xRKfHfCdWQ?E[w_xJkPLTa?Mks[bIEmGD`DjhoXE`ZMckPKsy`wIWfJAt_SK|aTF`pBGnKWFEMNRcI_xIGcOkrSqMEsiiECGBUMIos{`{M?T?EJYULXaPpcWS?BkuBbrD@dx@O_@yoplHAzAGxHoU}Gh|O`Lt?o`YIrrcNuaCIAJLCs[XU`twchH_qiY`GnLCncF@wOK\GSomcq]saWqf?DFW_ZLBZSbPX@XOwqGBhpTmXPEagPQUo?mMPtqGpgkcgLL?BkpP~aCIOp`mDK??
+  lambda: 5
+submitted_by: daniel-munro
+date: 2026-11-29
+source: lin-yu-2018
+notes: 'Taylor''s 90 lines, as in Lin and Yu (Example 2 and Table 2 of arXiv:1801.04502 v2): with the octads of the Witt design taken as the lexicode of 8-subsets of {1,...,24}, the vectors 4 e_E - 4 e_1 - e_Sigma for the octads E containing 1 that are orthogonal to e_1 - e_2, 4 e_1 + e_Sigma, c_1 = e_{2,3,10,12,13,14,21,24} and c_2 = e_{2,3,6,7,18,19,22,23}. They have squared norm 80 and inner products ±16. Vertices are adjacent when the inner product is negative. Witness built and checked by Claude Opus 5.5, an AI agent.'

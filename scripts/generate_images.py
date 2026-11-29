@@ -1952,6 +1952,61 @@ def render_moser_worm(constant_id: str) -> Svg | None:
     return svg
 
 
+def render_equiangular_lines(constant_id: str, d: int) -> Svg | None:
+    """The most equiangular lines in the plane and in space: three lines at
+    60 degrees, and the six diagonals of the icosahedron, through a sphere,
+    with the halves behind it faint. The lines are checked to be equiangular
+    and as many as the constant's value."""
+    if d == 2:
+        units = [[math.cos(math.pi * k / 3), math.sin(math.pi * k / 3), 0.0] for k in range(3)]
+    elif d == 3:
+        phi = (1 + math.sqrt(5)) / 2
+        units = [[0.0, 1.0, phi], [0.0, 1.0, -phi], [1.0, phi, 0.0], [1.0, -phi, 0.0], [phi, 0.0, 1.0], [-phi, 0.0, 1.0]]
+        units = [[x / math.sqrt(1 + phi * phi) for x in v] for v in units]
+    else:
+        return None
+    check(len(units) == exact_value(constant_id), f"{constant_id}: not the most lines")
+    cosines = [abs(sum(a * b for a, b in zip(u, v))) for u, v in itertools.combinations(units, 2)]
+    check(max(cosines) - min(cosines) < 1e-12 and max(cosines) < 1, f"{constant_id}: lines aren't equiangular")
+
+    m = 1.08
+    svg = Svg(-m, -m, m, m)
+    if d == 2:
+        svg.add(svg.circle((0, 0), 1, fill=FILL, stroke=INK, stroke_width=1.5))
+        svg.add(svg.group((svg.line(u[:2], [-x for x in u[:2]]) for u in units),
+                          stroke=EDGE, stroke_width=2.5, stroke_linecap="round"))
+        svg.add(svg.group((svg.circle(p, 0.045) for u in units for p in (u[:2], [-x for x in u[:2]])), fill=EDGE))
+        return svg
+
+    def view(p: Sequence[float]) -> list[float]:
+        # Turn the icosahedron so that no vertex is on the rim
+        a, b = math.radians(14), math.radians(-22)
+        x, y, z = p
+        x, y = x * math.cos(a) - y * math.sin(a), x * math.sin(a) + y * math.cos(a)
+        y, z = y * math.cos(b) - z * math.sin(b), y * math.sin(b) + z * math.cos(b)
+        return [x, y, z]  # y is depth: negative is in front
+
+    ends = [view([s * x for x in u]) for u in units for s in (1, -1)]
+    back = [p for p in ends if p[1] > 0]
+    front = [p for p in ends if p[1] <= 0]
+    # Edges of the icosahedron join vertices at the least angle
+    edges = [(p, q) for p, q in itertools.combinations(ends, 2) if sum(a * b for a, b in zip(p, q)) > 0.4]
+    check(len(edges) == 30, f"{constant_id}: icosahedron should have 30 edges")
+    svg.defs.append('<radialGradient id="ball" cx="0.38" cy="0.32" r="0.8">'
+                    f'<stop offset="0" stop-color="white"/><stop offset="0.5" stop-color="{FILL}"/>'
+                    '<stop offset="1" stop-color="#9fb8d8"/></radialGradient>')
+    svg.add(svg.group((svg.line((p[0], p[2]), (q[0], q[2])) for p, q in edges if p[1] + q[1] > 0),
+                      stroke=MUTED, stroke_width=1))
+    svg.add(svg.group((svg.line((0, 0), (p[0], p[2])) for p in back), stroke=EDGE, stroke_width=2, stroke_opacity=0.45, stroke_linecap="round"))
+    svg.add(svg.group((svg.circle((p[0], p[2]), 0.035) for p in back), fill=EDGE, fill_opacity=0.45))
+    svg.add(svg.circle((0, 0), 1, fill="url(#ball)", fill_opacity=0.55, stroke=INK, stroke_width=1.5))
+    svg.add(svg.group((svg.line((p[0], p[2]), (q[0], q[2])) for p, q in edges if p[1] + q[1] <= 0),
+                      stroke=INK, stroke_width=0.75, stroke_opacity=0.35))
+    svg.add(svg.group((svg.line((0, 0), (p[0], p[2])) for p in front), stroke=EDGE, stroke_width=2.5, stroke_linecap="round"))
+    svg.add(svg.group((svg.circle((p[0], p[2]), 0.045) for p in front), fill=EDGE))
+    return svg
+
+
 ############
 
 def ints(constant_id: str, prefix: str) -> list[int]:
@@ -1996,6 +2051,7 @@ FAMILIES: dict[str, tuple[str, Callable[[str], Svg | None]]] = {
     "moving-sofa": ("moving-sofa", render_moving_sofa),
     "lebesgue-universal-cover": ("lebesgue-universal-cover", render_lebesgue_cover),
     "moser-worm": ("moser-worm", render_moser_worm),
+    "equiangular-lines": ("equiangular-lines-", lambda c: render_equiangular_lines(c, *ints(c, "equiangular-lines-"))),
 }
 
 

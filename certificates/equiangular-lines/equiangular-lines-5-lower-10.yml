@@ -1,0 +1,12 @@
+constant: equiangular-lines-5
+bound: lower
+value: 10
+kind: witness
+witness:
+  format: graph6
+  data: I?LRCecq?
+  lambda: 3
+submitted_by: daniel-munro
+date: 2026-11-29
+source: van-lint-seidel-1966
+notes: 'The Petersen graph (vertices the pairs from {1,...,5}, adjacent when disjoint), whose Seidel matrix has eigenvalues -3 and 3, each five times: 10 lines in R^5 at angle arccos(1/3). Witness built and checked by Claude Opus 5.5, an AI agent.'
