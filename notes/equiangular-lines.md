@@ -12,7 +12,7 @@ Lower bounds for d = 5 to 42 are certified by Seidel-matrix witnesses (graph6 pl
 
 ## Not yet certified
 
-- d = 43, 344 lines (taylor-1971): Taylor's unitary two-graph on the 344 points of the Hermitian unital in PG(2, 49). No data file was found; it would need generating from the description, for instance by computing the Seidel matrix of the two-graph from the Hermitian form over GF(49).
+- d = 43, 344 lines (taylor-1971, Chapter 4, Section 4): Taylor's unitary two-graph U(7) on the 344 points of the Hermitian unital in PG(2, 49). No data file was found; it would need generating from the description, for instance by computing the Seidel matrix of the two-graph from the Hermitian form over GF(49).
 - Upper bounds need Lean proofs. The recent ones are computer-assisted (characteristic-polynomial enumeration in greaves-et-al-2020, greaves-et-al-2021 and greaves-syatriadi-2022, with code at github.com/grwgrvs; lattice embeddings in djaljapayan-et-al-2026, code at github.com/Wideep886/Equiangular_Lines_Maxima), so formalizing them would be a large project.
 
 ## Searches
