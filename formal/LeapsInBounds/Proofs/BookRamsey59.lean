@@ -165,7 +165,7 @@ theorem deficit_symmetric (A : V → V → ℤ)
     rfl
   · have h' : j ≠ i := Ne.symm h
     unfold deficit
-    rw [if_neg h, if_neg h', hsym i j, common_symmetric A hsym i j]
+    rw [ite_eq_right h, ite_eq_right h', hsym i j, common_symmetric A hsym i j]
     ring
 
 theorem deficit_diagonal (A : V → V → ℤ)
@@ -180,7 +180,7 @@ theorem deficit_diagonal (A : V → V → ℤ)
     rw [hsym k i]
     rcases hbin i k with h | h <;> rw [h] <;> norm_num
   unfold deficit
-  rw [hloop i, hc, if_pos rfl]
+  rw [hloop i, hc, ite_eq_left rfl]
   ring
 
 theorem blue_common_on_nonedge (A : V → V → ℤ)
@@ -198,7 +198,7 @@ theorem blue_common_on_nonedge (A : V → V → ℤ)
     · by_cases hj : k = j
       · subst k
         simp [blueAdj, hne, Ne.symm hne, hzero, hz, hloop]
-      · simp only [blueAdj, if_neg (Ne.symm hi), if_neg hj, if_neg hi]
+      · simp only [blueAdj, ite_eq_right (Ne.symm hi), ite_eq_right hj, ite_eq_right hi]
         rw [hsym k j]
         ring
   unfold common deg
@@ -223,11 +223,11 @@ theorem deficit_nonnegative (A : V → V → ℤ)
     · have hb := hblue i j h hz
       rw [blue_common_on_nonedge A hsym hloop i j h hz] at hb
       unfold deficit
-      simp only [hz, zero_mul, if_neg h, add_zero]
+      simp only [hz, zero_mul, ite_eq_right h, add_zero]
       linarith
     · have hr := hred i j ho
       unfold deficit
-      simp only [ho, one_mul, if_neg h, add_zero]
+      simp only [ho, one_mul, ite_eq_right h, add_zero]
       linarith
 
 
@@ -396,7 +396,7 @@ theorem clean_commutator (A : V → V → ℤ)
     simp [clean_deficit_zero A hn i hc]
   have hz := clean_deficit_zero A hn i hc j
   have hr := common_expand A i j
-  rw [if_neg hne, hz] at hr
+  rw [ite_eq_right hne, hz] at hr
   rw [hc, he, hr] at h
   rcases hbin i j with ha | ha
   · rw [ha] at h ⊢
@@ -1117,10 +1117,10 @@ theorem edge_thresholds (A : V → V → ℤ)
   · have hc := clean_commutator A hs hb hn i j h hi
     obtain ⟨hlo, hhi⟩ := AE_bounds A hs hb hn i j
     constructor <;> intro ha
-    · rw [ha, if_pos rfl] at hc
+    · rw [ha, ite_eq_left rfl] at hc
       apply abs_le.mpr
       constructor <;> linarith only [hc, hlo, hhi]
-    · rw [ha, if_neg (by decide : (0 : ℤ) ≠ 1)] at hc
+    · rw [ha, ite_eq_right (by decide : (0 : ℤ) ≠ 1)] at hc
       apply abs_le.mpr
       constructor <;> linarith only [hc, hlo, hhi]
 
@@ -1258,7 +1258,7 @@ theorem actual_row_bounds (A : V → V → ℤ)
     by_cases h : i = j
     · subst i
       simp [hz]
-    · rw [if_neg h, sub_zero]
+    · rw [ite_eq_right h, sub_zero]
       rcases hb j i with h0 | h1
       · rw [h0, zero_mul]
         exact min_le_left _ _
@@ -1271,7 +1271,7 @@ theorem actual_row_bounds (A : V → V → ℤ)
     by_cases h : i = j
     · subst i
       simp [hz]
-    · rw [if_neg h, sub_zero]
+    · rw [ite_eq_right h, sub_zero]
       rcases hb j i with h0 | h1
       · rw [h0, zero_mul]
         exact le_max_left _ _
@@ -2025,7 +2025,7 @@ theorem case_I (A : V → V → ℤ)
       omega
     have h := he i j
     unfold deficit at h
-    rw [if_neg hne, hij, hd i, hd j] at h
+    rw [ite_eq_right hne, hij, hd i, hd j] at h
     linarith
   let f : V → V → V → ℤ := fun i j k => A i j * (A j k * A k i)
   obtain ⟨z, htr⟩ := cyclic_triple_multiple f
@@ -2116,7 +2116,7 @@ theorem cases_II_III_core (A : V → V → ℤ)
         subst v
         exact (Finset.disjoint_left.mp hdis hv hw)
       have hc := clean_commutator A hs hb hn v w hvne (hclean v hv).2
-      rw [hs v w, hvw, if_pos rfl, (hclean v hv).1,
+      rw [hs v w, hvw, ite_eq_left rfl, (hclean v hv).1,
         (hhigh w hw).1, (hhigh w hw).2] at hc
       norm_num at hc
       have hAE : AE A v w = 4 := by omega
@@ -2143,21 +2143,21 @@ theorem cases_II_III_core (A : V → V → ℤ)
         (if v ∈ C ∪ H then 0 else 1) := by
       intro v
       by_cases hv : v ∈ C ∪ H
-      · rw [if_pos hv, add_zero]
+      · rw [ite_eq_left hv, add_zero]
         rcases Finset.mem_union.mp hv with hc | hh
         · rcases hb w v with h | h
           · simp [h]
           · rw [h, hs v u, hforce v hc h]
             norm_num
         · simp [hno w hw v hh]
-      · rw [if_neg hv]
+      · rw [ite_eq_right hv]
         rcases hb w v with h | h <;> rcases hb v u with h' | h' <;> norm_num [h,h']
     have hle := Finset.sum_le_sum (s := (Finset.univ : Finset V)) (fun v _ => hterm v)
     rw [Finset.sum_add_distrib] at hle
     change deg A w ≤ common A w u + _ at hle
     have hed := hn w u
     unfold deficit at hed
-    rw [if_neg hwu, hno w hw u hu, (hhigh w hw).1, (hhigh u hu).1] at hed
+    rw [ite_eq_right hwu, hno w hw u hu, (hhigh w hw).1, (hhigh u hu).1] at hed
     rw [(hhigh w hw).1] at hle
     linarith only [hed, hle, hother]
   -- High-high deficits vanish; all of their deficit must be paid outside H.
@@ -2177,14 +2177,14 @@ theorem cases_II_III_core (A : V → V → ℤ)
       (∑ j ∈ H, deficit A i j) ≤ rowDeficit A i := by
     intro i
     by_cases hi : i ∈ H
-    · rw [if_pos hi, (hhigh i hi).2]
+    · rw [ite_eq_left hi, (hhigh i hi).2]
       have hz' : (∑ j ∈ H, deficit A i j) = 0 := by
         apply Finset.sum_eq_zero
         intro j hj
         exact hzero i hi j hj
       rw [hz']
       omega
-    · rw [if_neg hi, zero_add]
+    · rw [ite_eq_right hi, zero_add]
       unfold rowDeficit
       exact Finset.sum_le_sum_of_subset_of_nonneg (Finset.subset_univ H) (fun j _ _ => hn i j)
   have hsum := Finset.sum_le_sum (s := (Finset.univ : Finset V)) (fun i _ => hpoint i)
@@ -2220,18 +2220,18 @@ theorem case_V_core (A : V → V → ℤ)
     intro j
     by_cases hj : j ∈ L
     · have hj' : j ∉ H := fun h => Finset.disjoint_left.mp hdis hj h
-      rw [if_neg hj', shifted, (hl j hj).1]
+      rw [ite_eq_right hj', shifted, (hl j hj).1]
       by_cases hju : j = u
       · subst j
         simp [hz]
-      · rw [if_pos ⟨hj,hju⟩]
+      · rw [ite_eq_left ⟨hj,hju⟩]
         rcases hb u j with h | h <;> norm_num [h]
     · have hn : ¬(j ∈ L ∧ j ≠ u) := fun h => hj h.1
-      rw [if_neg hn, sub_zero]
+      rw [ite_eq_right hn, sub_zero]
       by_cases hj' : j ∈ H
-      · rw [if_pos hj', shifted, hh j hj', hs u j, hadj j hj' u hu]
+      · rw [ite_eq_left hj', shifted, hh j hj', hs u j, hadj j hj' u hu]
         norm_num
-      · rw [if_neg hj', shifted, hm j hj hj'] <;> norm_num
+      · rw [ite_eq_right hj', shifted, hm j hj hj'] <;> norm_num
   have hle := Finset.sum_le_sum (s := (Finset.univ : Finset V)) (fun j _ => hterm j)
   rw [Finset.sum_sub_distrib, sum_indicator H] at hle
   have herase : (∑ j : V, if j ∈ L ∧ j ≠ u then (1 : ℤ) else 0) =
@@ -2259,11 +2259,11 @@ theorem red_neighbor_in_large_class (A : V → V → ℤ)
   have hpoint : ∀ j : V, A w j ≤ (if j ∈ C then (0 : ℤ) else 1) := by
     intro j
     by_cases hj : j ∈ C
-    · rw [if_pos hj]
+    · rw [ite_eq_left hj]
       rcases hb w j with h0 | h1
       · omega
       · exact (h j hj h1).elim
-    · rw [if_neg hj]
+    · rw [ite_eq_right hj]
       rcases hb w j with h0 | h1 <;> omega
   have hs := Finset.sum_le_sum (s := (Finset.univ : Finset V)) (fun j _ => hpoint j)
   have hcomp : (∑ j : V, if j ∈ C then (0 : ℤ) else 1) = 29-(C.card : ℤ) := by
@@ -2320,7 +2320,7 @@ theorem mixed_cases (A : V → V → ℤ)
       have h2 := hh w hw
       omega
     have h := clean_commutator A hs hb hn v w hvne (hc v hv).2
-    rw [hs v w, hvw, if_pos rfl, (hc v hv).1, hh w hw] at h
+    rw [hs v w, hvw, ite_eq_left rfl, (hc v hv).1, hh w hw] at h
     norm_num at h
     have hu := (AE_bounds A hs hb hn v w).2
     omega
@@ -2334,7 +2334,7 @@ theorem mixed_cases (A : V → V → ℤ)
       have h2 := hl w hw
       omega
     have h := clean_commutator A hs hb hn v w hvne (hc v hv).2
-    rw [hs v w, hvw, if_pos rfl, (hc v hv).1, hl w hw] at h
+    rw [hs v w, hvw, ite_eq_left rfl, (hc v hv).1, hl w hw] at h
     norm_num at h
     have hlo := (AE_bounds A hs hb hn v w).1
     omega
@@ -2375,13 +2375,13 @@ theorem mixed_cases (A : V → V → ℤ)
     have hj' : j ∉ L := fun h => Finset.disjoint_left.mp hLH h hj
     have he := (heq i hi).2 j
     have hsj : shifted A j = 1 := by simp [shifted, hh j hj]
-    rw [hsj, if_neg hj'] at he
+    rw [hsj, ite_eq_right hj'] at he
     omega
   have hadj : ∀ i ∈ H, ∀ j ∈ L, A i j = 1 := by
     intro i hi j hj
     have he := (heq i hi).2 j
     have hsj : shifted A j = -1 := by simp [shifted, hl j hj]
-    rw [hsj, if_pos hj] at he
+    rw [hsj, ite_eq_left hj] at he
     omega
   by_cases hl2 : l = 2
   · rw [hl2] at hL hH hX hbudget
@@ -2481,7 +2481,7 @@ theorem case_VI (A : V → V → ℤ)
           by_cases hji : j=i
           · subst j
             simp [hz]
-          · rw [if_neg hji]
+          · rw [ite_eq_right hji]
             rcases hb i j with h | h <;> omega
         _ = 2 := by
           have hf : (∑ j ∈ L, if j=i then (0 : ℤ) else 1) =
@@ -2502,7 +2502,7 @@ theorem case_VI (A : V → V → ℤ)
       by_cases hki : k=i
       · subst k
         simp [hz]
-      · rw [if_neg hki]
+      · rw [ite_eq_right hki]
         rcases hb i k with h | h <;> omega
     have hsum : (∑ k ∈ L, ((if k=i then (0 : ℤ) else 1)-A i k)) = 0 := by
       rw [Finset.sum_sub_distrib]
@@ -2516,7 +2516,7 @@ theorem case_VI (A : V → V → ℤ)
       rw [hf, Finset.sum_sub_distrib]
       simp [hi,hL]
     have hle := Finset.single_le_sum hnon hj
-    rw [hsum, if_neg (Ne.symm hij)] at hle
+    rw [hsum, ite_eq_right (Ne.symm hij)] at hle
     rcases hb i j with h | h <;> omega
   have hqsum : (∑ i : V, q i) = 36 := by
     unfold q
@@ -2566,7 +2566,7 @@ theorem case_VI (A : V → V → ℤ)
       rw [deficit_diagonal A hs hz hb, hcommon_diag, (hl i hi).1]
       norm_num
     · unfold deficit
-      rw [if_neg hij, hcomplete i hi j hj hij]
+      rw [ite_eq_right hij, hcomplete i hi j hj hij]
       simp [hij]
       <;> ring
   have hEtotal : (∑ i ∈ L, ∑ j ∈ L, deficit A i j) = 60-∑ k : V, (q k)^2 := by
@@ -2601,7 +2601,7 @@ theorem case_VI (A : V → V → ℤ)
     intro i
     by_cases hi : i∈L
     · norm_num [hi,(hqL i hi).1]
-    · rw [if_neg hi, sub_zero]
+    · rw [ite_eq_right hi, sub_zero]
       nlinarith [mul_nonneg (show 0≤q i-1 by have h:=hqlo i; omega)
         (show 0≤3-q i by have h:=hqhi i; omega)]
   have hmoment_sum : (∑ i : V, (4*q i-3-(if i∈L then (1 : ℤ) else 0))) = 54 := by
@@ -2622,7 +2622,7 @@ theorem case_VI (A : V → V → ℤ)
       rw [Finset.sum_sub_distrib, hmoment_sum, hmeq]
       norm_num
     have hle := Finset.single_le_sum (s := (Finset.univ : Finset V)) (fun j _ => hnon j) (Finset.mem_univ i)
-    rw [hzero, if_neg hi] at hle
+    rw [hzero, ite_eq_right hi] at hle
     have hlo := hqlo i
     have hhi := hqhi i
     have hcases : q i = 1 ∨ q i = 2 ∨ q i = 3 := by omega
@@ -3020,7 +3020,7 @@ theorem alternating_sign {α : Type} (P Q : Equiv.Perm α) (a : α→ℤ)
     rw [← hn,hPa] at hc
     have heven : n%2=0 := by
       by_contra hn'
-      rw [if_neg hn'] at hc
+      rw [ite_eq_right hn'] at hc
       omega
     let k : ℤ := n/2
     have hk : n=2*k := by dsimp [k]; omega
@@ -3300,9 +3300,9 @@ theorem case_IV (A : V → V → ℤ)
     · exact ⟨hio,hm i hio,by omega,h1⟩
   have hAorow (j : V) : A o j=if j∈S then 1 else 0 := by
     by_cases hj : j∈S
-    · rw [if_pos hj,hs o j]
+    · rw [ite_eq_left hj,hs o j]
       exact (hSdata j hj).2.2.2
-    · rw [if_neg hj]
+    · rw [ite_eq_right hj]
       by_cases hjo : j=o
       · subst j; exact hz o
       · have hclean' : rowDeficit A j=0 := by by_contra h; exact hj ((hSmem j).mpr h)
@@ -3325,7 +3325,7 @@ theorem case_IV (A : V → V → ℤ)
     have ha : A o i=1 := by simp [hAorow,hi]
     have hcommon : common A o i=4 := by
       unfold deficit at hE
-      rw [if_neg hne,ha] at hE
+      rw [ite_eq_right hne,ha] at hE
       linarith
     have heq : common A o i=∑ j∈S,A i j := by
       unfold common

@@ -90,7 +90,7 @@ theorem lower_two : RadicalLowerBound 2 [(1, 1)] 1 := by
   rw [RadicalLowerBound, hv]
   intro r c hc
   by_contra hlt
-  push_neg at hlt
+  push Not at hlt
   obtain ⟨u, v, huv, hperp⟩ := exists_perp (c 0 0) (c 0 1)
   -- `±(u, v)` are too far from the first center, so both lie in the second disk
   have second (u v : ℝ) (huv : u ^ 2 + v ^ 2 = 1) (hperp : u * c 0 0 + v * c 0 1 = 0) :

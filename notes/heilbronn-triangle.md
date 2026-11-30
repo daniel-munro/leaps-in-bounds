@@ -2,6 +2,7 @@
 
 ## Status
 
+- Upper bounds for n = 9 to 36, where none was recorded, are proved in Lean (`Proofs/HeilbronnHull.lean`, 2026-11-30, by Claude): as for the square (see `notes/heilbronn-square.md`), but the ear bound uses the hexagonal norm N(u) = (|x| + |y| + |x + y|)/2, whose unit ball is the difference body of the triangle: a convex polygon in the triangle has N-perimeter at most 3 and |det(u, v)| <= N(u) N(v), so some ear has at most 9/h^2 of the triangle's area. The bounds are max over h of min(1/(2n - h - 2), 9/h^2): 1/8 for n = 9, 1/49 for n = 36.
 - Every lower bound for n = 3 to 36 is certified from the configurations in Stead's tables (`stead-heilbronn-triangle`), in the triangle (0, 0), (1, 0), (0, 1), with areas doubled to make them fractions of the triangle's area. For n = 4, 7 and 9 the 30-digit decimals there approximate simple fractions (the n = 9 configuration is on a 1/56 grid), and the certificates use the fractions, so they reach 1/3, 7/72 and 43/784 exactly.
 - See `notes/heilbronn-square.md` for the checker and rounding.
 
