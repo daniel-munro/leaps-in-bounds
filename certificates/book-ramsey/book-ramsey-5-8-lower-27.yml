@@ -1,0 +1,11 @@
+constant: book-ramsey-5-8
+bound: lower
+value: 27
+kind: witness
+witness:
+  format: graph6
+  data: YQjRPiYrRLUYUYLQBSgYd`iTBShBSk`iTGZdhBKicKqtGXdtGHdYcSq_
+submitted_by: kimu3-slime
+date: '2026-11-30'
+notes: 2-block circulant graph of order 26 over Z/13Z (beats monotonicity bound 25
+  from R(B_5, B_7) = 25, reaching within 1 of the Rousseau-Sheehan upper bound 28).
