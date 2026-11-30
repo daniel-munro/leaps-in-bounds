@@ -56,7 +56,7 @@ structure Arrangement (n : ℕ) where
   distinct : ∀ i j, i ≠ j → ∃ p : ℝ × ℝ, (line i).side p = 0 ∧ (line j).side p ≠ 0
 
 /-- The covectors of an arrangement: the sign vectors of all points. -/
-def Arrangement.covectors {n : ℕ} (A : Arrangement n) : Set (Fin n → SignType) :=
+noncomputable def Arrangement.covectors {n : ℕ} (A : Arrangement n) : Set (Fin n → SignType) :=
   Set.range fun p i => (A.line i).side p
 
 /-- `A` and `B` have the same combinatorial type: renumbering the lines of `A`
