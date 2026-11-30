@@ -1,0 +1,10 @@
+constant: book-ramsey-5-11
+bound: lower
+value: 32
+kind: witness
+witness:
+  format: graph6
+  data: '^lUk]Ja[PtBidKqEK`tcIUogl`SCjIETc`dXCkJgQsi_dxTkQBpUH`wDqWMSiR@qqHKFheOYLO?FwFw'
+submitted_by: yowayani517
+date: 2026-12-01
+notes: A graph on 31 vertices with 198 edges, built from 5 orbits of Z/6Z plus 1 extra vertex. The ends of every edge have at most 4 common neighbors and the ends of every non-edge have at most 10 common non-neighbors, so the graph has no B_5 and its complement has no B_11. Found by Claude Code (an AI agent) with simulated annealing over block-circulant graphs on a GPU.
