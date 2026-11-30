@@ -70,8 +70,8 @@ combi-wiki-degree-diameter:
   added_by: daniel-munro
 
 comellas-degree-diameter-table:
-  string: "Comellas, F. The (Degree, Diameter) Problem for Graphs (records table), last changed November 16, 2026"
-  date: "2026-11-16"
+  string: "Comellas, F. The (Degree, Diameter) Problem for Graphs (records table), last changed November 26, 2026, retrieved November 30, 2026"
+  date: "2026-11-26"
   url: "https://web.mat.upc.edu/francesc.comellas/delta-d/table_degree_diameter.html"
   added_by: daniel-munro
 
@@ -1656,6 +1656,41 @@ comellas-2026:
   url: "https://web.mat.upc.edu/francesc.comellas/delta-d/desc_g/desc_g7.html#67"
   notes: "A Cayley graph of degree 6 and diameter 7 on 20319 vertices, dated only by the year; it preceded Gupta's 20400 of September 8, 2026."
   added_by: daniel-munro
+
+comellas-2026-11-24:
+  string: "Francesc Comellas, November 24, 2026, as listed in his table of largest known (Δ,D)-graphs"
+  date: "2026-11-24"
+  url: "https://web.mat.upc.edu/francesc.comellas/delta-d/table_degree_diameter.html"
+  notes: "N(10,4) >= 2632, from the table cell and its legend. The (10,4) entry page still described the former 2629-vertex graph when this was recorded (2026-11-30), so no construction details were available."
+  added_by: nagayamath
+
+badaoui-vaughan-2026-11-26:
+  string: "Sami Hani Badaoui and Sarah Ellen Mary Vaughan, communicated to F. Comellas on November 26, 2026, as listed in his table of largest known (Δ,D)-graphs"
+  date: "2026-11-26"
+  url: "https://web.mat.upc.edu/francesc.comellas/delta-d/desc_g/desc_g5.html#145"
+  notes: "N(14,5) >= 95735 and N(15,5) >= 103207, both former results on the entry pages for those cells (#145 and #155), each obtained by modifying and augmenting Yugeswardeenoo's graph of November 23. Superseded the next day, so neither is the table's current entry."
+  added_by: nagayamath
+
+mizuno-2026-11-26:
+  string: "R. Mizuno, Degree/diameter graph constructions, GitHub repository rmizuno42/ddp (graph added November 26, 2026)"
+  date: "2026-11-26"
+  url: "https://github.com/rmizuno42/ddp"
+  notes: "N(11,2) >= 108, dated by the repository's results.json (added_on 2026-11-26) and commit history. Not in Comellas' table, which still listed 106 on November 26. The published edge list was checked here: 108 vertices, 594 edges, 11-regular, diameter exactly 2."
+  added_by: nagayamath
+
+de-messieres-2026-11-27:
+  string: "M. de Messieres, A 5-regular graph of diameter 3 on 76 vertices with automorphism group S5: n(5,3) >= 76, Zenodo, 27 November 2026."
+  date: "2026-11-27"
+  doi: "https://doi.org/10.5281/zenodo.24591010"
+  notes: "The first improvement on Exoo's 72 of 1998. Comellas' table lists the graph as the (5,3) entry, found November 27, 2026. The deposited adjacency list was checked here: 76 vertices, 190 edges, 5-regular, diameter exactly 3."
+  added_by: nagayamath
+
+yugeswardeenoo-2026-11-27:
+  string: "D. Yugeswardeenoo, Large graphs of given maximum degree and diameter (Degree-Diameter Problem): 6 constructions, 27 November 2026, Zenodo."
+  date: "2026-11-27"
+  doi: "https://doi.org/10.5281/zenodo.24593415"
+  notes: "(6,8) 80190, (6,10) 1407672, (7,8) 267512, (11,6) 191656, (14,5) 95790 and (15,5) 103434. The table's legend lists this deposit as (16,5) rather than (15,5); the deposit holds no (16,5) graph."
+  added_by: nagayamath
 
 # de Bruijn-Newman
 
