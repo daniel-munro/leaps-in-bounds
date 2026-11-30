@@ -1,0 +1,12 @@
+constant: equiangular-lines-43
+bound: lower
+value: 344
+kind: witness
+witness:
+  format: graph6
+  file: equiangular-lines-43-lower-344.g6
+  lambda: 7
+submitted_by: seshat1789
+date: 2026-12-01
+source: taylor-1971
+notes: "Taylor's unitary two-graph U(7), Chapter 4, Section 4. Codex constructed the graph from the isotropic lines in the Hermitian plane over GF(49), ordered by normalized coordinates. A pair is adjacent when its Hermitian product is a nonzero square. For the Seidel matrix S, the integer Gram matrix G = 7I + S satisfies G squared = 56G and has trace 2408, which gives rank 43."
