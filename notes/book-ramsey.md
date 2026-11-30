@@ -30,5 +30,5 @@ Searched the 14 off-diagonal pairs `(m, n)` with `m <= n <= 11` whose lower boun
 
 ## Remaining open blank cells in Table IXa (`n <= 11`)
 
-- Only two of the 14 blank lower-bound cells in Table IXa (`n <= 11`) remain at their monotonicity baseline: `(3, 10)` (`L_mono = 25`) and `(8, 11)` (`L_mono = 37`). `(4, 10)` now has `R(B_4, B_10) >= 28` (27-vertex 3-block circulant over `Z/9Z`, found with a tabu search; upper bound `30`). `(7, 10)` and `(7, 11)` aren't blank: `R(B_7, B_10) = 36` (Nikiforov and Rousseau 2004) and `R(B_7, B_11) >= 37` are already recorded.
+- Only one of the 14 blank lower-bound cells in Table IXa (`n <= 11`) remains at its monotonicity baseline: `(3, 10)` (`L_mono = 25`). `(4, 10)` now has `R(B_4, B_10) >= 28` (27-vertex 3-block circulant over `Z/9Z`, found with a tabu search; upper bound `30`), and `(8, 11)` has `R(B_8, B_11) >= 38` (37-vertex witness; upper bound `40`). `(7, 10)` and `(7, 11)` aren't blank: `R(B_7, B_10) = 36` (Nikiforov and Rousseau 2004) and `R(B_7, B_11) >= 37` are already recorded.
 - Five pairs `(3, 9)`, `(4, 8)`, `(5, 8)`, `(6, 9)`, and `(6, 11)` now sit at `upper - 1`; any further `+1` lower-bound construction or matching `upper - 1` UNSAT proof would determine the exact book Ramsey number.

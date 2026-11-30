@@ -6,5 +6,5 @@ witness:
   format: graph6
   data: 'dlSkiUdV@[axAx`[wVNAX[HewRNgmBsV?|DqFgms]AzG}Deg}Des^Ar\DokrGAywKcJJ_XWSVOXwOVSK[KJhBVBAyGYwwRS`Jb`lX?VV@Y~w??F~'
 submitted_by: yowayani517
-date: 2026-12-01
+date: 2026-11-30
 notes: A graph on 37 vertices with 306 edges, built from 4 orbits of Z/9Z plus 1 extra vertex. The ends of every edge have at most 7 common neighbors and the ends of every non-edge have at most 10 common non-neighbors, so the graph has no B_8 and its complement has no B_11. Found by Claude Code (an AI agent) with simulated annealing over block-circulant graphs on a GPU.
