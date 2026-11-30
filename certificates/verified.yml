@@ -247,6 +247,11 @@ book-ramsey-5-11-lower-31:
   checker: d3635a5a53aa71d6e66b4cdba9c6c110606c4b46
   verified_by: daniel-munro
   date: '2026-11-30'
+book-ramsey-5-11-lower-33:
+  sha256: e0b967229b16be53d8b0d011490f0a840d47958b3346c95624184bd6fcaec951
+  checker: 9a6d0a71322f326f50afb1d17a611531dadc5e2a
+  verified_by: daniel-munro
+  date: '2026-11-30'
 book-ramsey-5-8-lower-27:
   sha256: b6d561c2411e02d198d589cfb1c393cad045918b2233b02d969a7a79bf0880cd
   checker: d3635a5a53aa71d6e66b4cdba9c6c110606c4b46
