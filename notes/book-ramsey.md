@@ -28,7 +28,19 @@ Searched the 14 off-diagonal pairs `(m, n)` with `m <= n <= 11` whose lower boun
      - `R(B_5, B_11) >= 31` (`V = 30`, Cayley graph on the dihedral group `D_15`; upper bound `34`),
      - `R(B_7, B_9) >= 33` (`V = 32`, Cayley graph on `Z/4Z rtimes_3 Z/8Z`, first machine-checkable witness matching the literature bound `33`).
 
+## Block-circulant tabu search over all 65 constants (2026-12-01)
+
+An AI agent (Claude) searched every `(m, n)` with `m <= n <= 11`, from the upper bound minus one downwards, with three searches, each minimising the total excess of common neighbours (or common non-neighbours) over all pairs of vertices:
+
+- **Circulant graphs, exhaustively**, on `Z_v` for `v = 5..43`. Enough for every `R(B_1, B_n)` and the Paley cases; elsewhere 1 to 4 short of the records.
+- **Tabu search over all graphs** (single edge flips). Matches the records up to about 28 vertices, such as every `R(B_2, B_n)` and `R(B_3, B_n)` for `n <= 7`.
+- **Tabu search over block-circulant graphs**: `b` blocks of `k` vertices, each rotated by `Z_k`, plus 0 to 2 fixed vertices joined to all or none of each block, one variable per edge orbit (at most 200 variables), trying every decomposition `v = bk + f`, fewest variables first. Two blocks give most of the records from 22 vertices up; `(4, 6)` came from 3 blocks of 7 and `(7, 10)` from 5 blocks of 7.
+
+Together these matched the lower bound in the history for all 51 constants that had one, and witnesses for those without a certificate yet were submitted. They also gave `R(B_6, B_10) >= 33` from 4 blocks of `Z/8Z` (upper bound `34`), above the two-block `31` above.
+
+No witness one above a record was found for the six constants with a gap of 1 to their upper bound in the literature: `(4, 7)` on 22 vertices, `(5, 7)` on 25, `(4, 9)` on 27, `(7, 9)` on 33, `(7, 11)` and `(8, 10)` on 37 (two runs with different seeds, up to 12000 moves and 16 restarts per decomposition; the best for `(4, 7)` left 3 violated units).
+
 ## Remaining open blank cells in Table IXa (`n <= 11`)
 
-- Only one of the 14 blank lower-bound cells in Table IXa (`n <= 11`) remains at its monotonicity baseline: `(3, 10)` (`L_mono = 25`). `(4, 10)` now has `R(B_4, B_10) >= 28` (27-vertex 3-block circulant over `Z/9Z`, found with a tabu search; upper bound `30`), and `(8, 11)` has `R(B_8, B_11) >= 38` (37-vertex witness; upper bound `40`). `(7, 10)` and `(7, 11)` aren't blank: `R(B_7, B_10) = 36` (Nikiforov and Rousseau 2004) and `R(B_7, B_11) >= 37` are already recorded.
-- Five pairs `(3, 9)`, `(4, 8)`, `(5, 8)`, `(6, 9)`, and `(6, 11)` now sit at `upper - 1`; any further `+1` lower-bound construction or matching `upper - 1` UNSAT proof would determine the exact book Ramsey number.
+- Only one of the 14 blank lower-bound cells in Table IXa (`n <= 11`) remains at its monotonicity baseline: `(3, 10)` (`L_mono = 25`, now with a witness; the searches above found nothing on 25 vertices). `(4, 10)` now has `R(B_4, B_10) >= 28` (27-vertex 3-block circulant over `Z/9Z`, found with a tabu search; upper bound `30`), and `(8, 11)` has `R(B_8, B_11) >= 38` (37-vertex witness; upper bound `40`). `(7, 10)` and `(7, 11)` aren't blank: `R(B_7, B_10) = 36` (Nikiforov and Rousseau 2004) and `R(B_7, B_11) >= 37` are already recorded.
+- Six pairs `(3, 9)`, `(4, 8)`, `(5, 8)`, `(6, 9)`, `(6, 10)` and `(6, 11)` now sit at `upper - 1`; any further `+1` lower-bound construction or matching `upper - 1` UNSAT proof would determine the exact book Ramsey number.
