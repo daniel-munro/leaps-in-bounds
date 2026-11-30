@@ -33,7 +33,7 @@ MANIFEST_HEADER = """\
 # certificates/README.md. Each entry records the hash of the evidence that was
 # checked, the commit of the checkers used, who ran them, and when.
 """
-LEAN_IMPORT = re.compile(r"^import\s+(\S+)", re.MULTILINE)
+LEAN_IMPORT = re.compile(r"^(?:public\s+)?(?:meta\s+)?import\s+(?:all\s+)?(\S+)", re.MULTILINE)
 
 
 def evidence_files(cert: Mapping[str, Any]) -> list[pathlib.Path]:

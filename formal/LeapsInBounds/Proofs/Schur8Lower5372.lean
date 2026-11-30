@@ -232,10 +232,10 @@ theorem testBit_mask (l : List (Fin 8)) (k : ℕ) :
       by_cases h : c.val = k
       · have hd : ((1:ℕ) + 2 * l.foldr (fun c acc => (if c.val = k then 1 else 0) + 2 * acc) 0) / 2
             = l.foldr (fun c acc => (if c.val = k then 1 else 0) + 2 * acc) 0 := by omega
-        rw [if_pos h, hd, ih j hj', List.getD_cons_succ]
+        rw [ite_eq_left h, hd, ih j hj', List.getD_cons_succ]
       · have hd : ((0:ℕ) + 2 * l.foldr (fun c acc => (if c.val = k then 1 else 0) + 2 * acc) 0) / 2
             = l.foldr (fun c acc => (if c.val = k then 1 else 0) + 2 * acc) 0 := by omega
-        rw [if_neg h, hd, ih j hj', List.getD_cons_succ]
+        rw [ite_eq_right h, hd, ih j hj', List.getD_cons_succ]
 
 /-- Bit membership: integer `i` has color `k` iff bit `i - 1` of `maskOf k`
 is set (valid whenever `i - 1` is an index of `cert`). -/
