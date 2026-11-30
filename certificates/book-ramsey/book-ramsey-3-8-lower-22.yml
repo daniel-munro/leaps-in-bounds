@@ -1,0 +1,11 @@
+constant: book-ramsey-3-8
+bound: lower
+value: 22
+kind: witness
+witness:
+  format: graph6
+  data: 'ThfJLdXJGk`X@X?koJI@XgDfOJJOJHgDeY@X'
+submitted_by: kimu3-slime
+date: 2026-11-30
+notes: >-
+  Circulant graph of order 21 on Z/21Z with connection set {1, 4, 5, 7, 14, 16, 17, 20} (8-regular). Every edge has at most 2 common neighbors and every non-edge has at most 7 common non-neighbors, so it contains no B_3 and its complement contains no B_8. Found by exhaustive search over circulant graphs (with Gemini 4 Carbon); beats the monotonicity lower bound of 21 from R(B_2, B_8) = 21.

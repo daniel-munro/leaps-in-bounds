@@ -1,0 +1,11 @@
+constant: book-ramsey-4-8
+bound: lower
+value: 23
+kind: witness
+witness:
+  format: graph6
+  data: 'U?bFF`wN?{JgJhDs`\KJ`OnE`]M`UNObDsGpm`EG'
+submitted_by: kimu3-slime
+date: 2026-11-30
+notes: >-
+  Two-block circulant graph of order 22 on Z/11Z x {0, 1} with intra-block difference sets S_0 = {4, 5, 6, 7}, S_1 = {1, 5, 6, 10}, and cross-block difference set B = {4, 6, 7, 8, 10}. Contains no B_4, and its complement contains no B_8 (no 1-block circulant graph on 22 vertices has this property). Found by local search over two-block circulant graphs (with Gemini 4 Carbon); beats the monotonicity lower bound of 22 from R(B_4, B_7) >= 22.
