@@ -1,0 +1,12 @@
+constant: book-ramsey-4-8
+bound: lower
+value: 25
+kind: witness
+witness:
+  format: graph6
+  data: WQhR@_WBcIWCQrHxQ]QRqHNiQ\VagrtOW|UCfioeYjA[tEC
+submitted_by: kimu3-slime
+date: '2026-11-30'
+notes: 4-block circulant graph of order 24 over Z/6Z found via CaDiCaL SAT after 2-block
+  Z/12Z and 3-block Z/8Z were proved UNSAT (reaches within 1 of the Rousseau-Sheehan
+  upper bound 26).

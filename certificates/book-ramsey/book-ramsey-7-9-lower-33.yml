@@ -1,0 +1,12 @@
+constant: book-ramsey-7-9
+bound: lower
+value: 33
+kind: witness
+witness:
+  format: graph6
+  data: _?zTb`}nUu[wD}I|Hlc[w_VxAnPHl_pr_WD}HAnQCeuOK[w[WD}kcI|Y`HlfOK[wxp_VzZHAnTy`Hlb|?pr_
+submitted_by: kimu3-slime
+date: '2026-11-30'
+notes: Cayley graph of order 32 on the non-abelian semidirect product Z/4Z rtimes_3
+  Z/8Z, providing the first machine-checkable witness for the literature bound R(B_7,
+  B_9) >= 33.
