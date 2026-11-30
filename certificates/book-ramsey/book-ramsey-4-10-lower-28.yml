@@ -1,0 +1,10 @@
+constant: book-ramsey-4-10
+bound: lower
+value: 28
+kind: witness
+witness:
+  format: graph6
+  data: 'ZUWsuXeD?S?i?m_RGCt?eSEWgKqJUdDJRPAsYKUDgP[JQawJUaWDjPKPYsB?'
+submitted_by: yowayani517
+date: 2026-11-30
+notes: A 3-block circulant graph on 27 vertices (3 orbits of Z/9Z) with 135 edges. The ends of every edge have at most 3 common neighbors and the ends of every non-edge have at most 9 common non-neighbors, so the graph has no B_4 and its complement has no B_10. Found by Claude Code (an AI agent) with a tabu search over block-circulant graphs; a different 27-vertex witness (5 orbits of Z/5Z plus 2 extra vertices) was found independently by simulated annealing on a GPU.

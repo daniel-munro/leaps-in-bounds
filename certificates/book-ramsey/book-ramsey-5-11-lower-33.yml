@@ -1,0 +1,10 @@
+constant: book-ramsey-5-11
+bound: lower
+value: 33
+kind: witness
+witness:
+  format: graph6
+  data: '_Crb`oSA_IOSO[gMIB`O[BzQFUmEUnBJFoQx]ITHxhCbrRHUg]_J[LOqvASIVwA`hV_IfQN?TJQNOPLgFgKc'
+submitted_by: yowayani517
+date: 2026-12-01
+notes: A 4-block circulant graph on 32 vertices (4 orbits of Z/8Z) with 208 edges. The ends of every edge have at most 4 common neighbors and the ends of every non-edge have at most 10 common non-neighbors, so the graph has no B_5 and its complement has no B_11. Found by Claude Code (an AI agent) with a tabu search over block-circulant graphs.
