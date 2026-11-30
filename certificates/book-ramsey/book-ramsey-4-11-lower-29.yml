@@ -1,0 +1,11 @@
+constant: book-ramsey-4-11
+bound: lower
+value: 29
+kind: witness
+witness:
+  format: graph6
+  data: '[ltlk@@GG_`@@@?oshadLiC|THXVG[hdLIXrMSoGzR?@}aA`maAofP@[HoQR`MAQ'
+submitted_by: kimu3-slime
+date: '2026-11-30'
+notes: 4-block circulant graph of order 28 over Z/7Z (beats monotonicity bound 28
+  from R(B_2, B_11) = 28).
