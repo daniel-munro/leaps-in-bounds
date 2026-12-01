@@ -1,0 +1,11 @@
+constant: equiangular-lines-2
+bound: lower
+value: 3
+kind: witness
+witness:
+  format: graph6
+  data: Bw
+  lambda: 2
+submitted_by: himin397
+date: 2026-12-01
+notes: 'The complete graph K_3, whose Seidel matrix -(J - I) has eigenvalues -2 and 1 (twice), so 2I + S = 3I - J has rank 2: three lines in the plane at angle arccos(1/2), 60 degrees apart. Witness built and checked by Claude Fable 5.2, an AI agent.'

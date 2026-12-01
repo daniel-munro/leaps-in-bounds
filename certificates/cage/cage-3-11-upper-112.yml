@@ -1,0 +1,10 @@
+constant: cage-3-11
+bound: upper
+value: 112
+kind: witness
+witness:
+  format: sparse6
+  data: ':~?@ob_IBj`}]m??E@w?[_AGb_POT_Psx_R?p__WG_`OU_qGc_r?q`?WH`AiCKBMDD@]DGaUDIsMFFaeFGAaGC@mGC`eHJBYHJbUIB`iIFA]IIb]JCpYJFAYJJrMKB`aKGQMKJRMLCPYLFqMLIbQNHbYNIBQOJX?cLxCkVHChKhG`ca[qcq@_cqOtdPwvdQCudq[mdq_le@steAcjePsseQSnea?peaSkep{peqWj'
+submitted_by: himin397
+date: 2026-12-01
+notes: 'Excision from the Tutte 12-cage (the witness of cage-3-12-upper-126, same vertex numbering): delete the 6-vertex subtree on vertices [0, 15, 16, 63, 64, 65] (an edge and the four other neighbours of its ends), then suppress the 8 resulting vertices of degree 2 and renumber the remaining 112 vertices in increasing order. A cubic graph of girth 11 on 112 vertices. The subtree was found by trying the 6-vertex subtrees, by Claude Fable 5.2, an AI agent.'
