@@ -1786,16 +1786,22 @@ def spherical_covering(n: int) -> list[list[float]] | None:
 
 
 def render_spherical_covering(constant_id: str, n: int) -> Svg | None:
-    """The caps' centers on the sphere and the circles bounding the caps.
-    Points and circles on the far side are faint."""
-    points = spherical_covering(n)
-    value = exact_value(constant_id)
-    if points is None or value is None:
-        return None
-    r = covering_radius(points)
-    # Within the rounding of the six-decimal coordinates
-    check(len(points) == n and math.isclose(r, value, abs_tol=1e-4), f"{constant_id}: the covering doesn't match the value")
-    r = value
+    """The caps' centers on the sphere and the circles bounding the caps: a
+    known optimal covering, or else the witness for the upper bound. Points
+    and circles on the far side are faint."""
+    points, value = spherical_covering(n), exact_value(constant_id)
+    if points is not None and value is not None:
+        r = covering_radius(points)
+        # Within the rounding of the six-decimal coordinates
+        check(len(points) == n and math.isclose(r, value, abs_tol=1e-4), f"{constant_id}: the covering doesn't match the value")
+        r = value
+    else:
+        cert = witness(constant_id, "upper")
+        if cert is None:
+            return None
+        points = [[float(c) for c in v] for v in read_rational_vectors(read_witness_data(cert))]
+        r = covering_radius(points)
+        check(r <= cert["approx"] + 1e-9, f"{constant_id}: the caps don't cover the sphere")
 
     def view(p: Sequence[float]) -> list[float]:
         # Turn the sphere a little so that few points are exactly on the rim

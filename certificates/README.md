@@ -492,6 +492,17 @@ Values are written as for disk covering, such as `'57.13670307'` or `90`.
 
 Witnesses can certify lower bounds only, at a rational number of degrees. A witness for `T(n) >= a` uses `format: vectors`: `n` nonzero vectors in `ℝ³`, one per line as `x, y, z`, with rational coordinates written as integers, decimals or fractions `a/b`. They needn't have unit length: the points are the vectors scaled to it. The checker compares the cosine of the angle between each two vectors, exactly, with rational bounds on `cos(a°)` from interval arithmetic. That decides every pair unless the angle is exactly `a` and `cos(a°)` is irrational, which happens for an optimal configuration whose angle is the bound. So, except at `60`, `90`, `120` and `180` degrees, where `cos(a°)` is rational, round the angle down a little, in the eighth decimal place, say.
 
+### Covering a sphere with equal caps: `spherical-covering-{n}`
+
+Formal statements are in [`formal/LeapsInBounds/Statements/SphericalCovering.lean`](../formal/LeapsInBounds/Statements/SphericalCovering.lean), with angles in degrees:
+
+- `RadicalLowerBound n terms d` means `r(n) >= radical terms d`: no `n` caps of smaller angular radius cover the unit sphere.
+- `RadicalUpperBound n terms d` means `r(n) <= radical terms d`: some `n` caps of that angular radius cover it.
+
+Values are written as for disk covering, such as `'23.87875798'` or `90`.
+
+Witnesses can certify upper bounds only, at a rational number of degrees. A witness for `r(n) <= a` uses `format: vectors`: the `n` centers of the caps, one per line as `x, y, z`, with rational coordinates written as integers, decimals or fractions `a/b`, exactly on the unit sphere: `x² + y² + z² = 1`. Rational points are dense on the sphere, so any configuration can be moved onto it, for example by rounding each point's stereographic projection `(x/(1-z), y/(1-z))` to fractions and mapping it back with `(2X, 2Y, X² + Y² - 1)/(X² + Y² + 1)`. For `a < 90`, the checker finds the faces of the points' convex hull exactly and checks that each has the origin strictly on its inner side and a circumcircle of angular radius at most `a`, comparing with rational bounds on `cos(a°)` from interval arithmetic. That shows that every point of the sphere is within `a` degrees of a center. For `a >= 90`, it checks that the origin is in the convex hull. An optimal configuration has faces whose circumcircles have exactly its covering radius, so, except at `60` and `90` degrees, where `cos(a°)` is rational, round the angle up a little, in the eighth decimal place, say.
+
 ### The Heilbronn triangle problem: `heilbronn-square-{n}` and `heilbronn-triangle-{n}`
 
 Formal statements are in [`formal/LeapsInBounds/Statements/Heilbronn.lean`](../formal/LeapsInBounds/Statements/Heilbronn.lean):

@@ -42,7 +42,7 @@ The certificates and the tools around them:
 - `scripts/verify_certificates.py`: Runs the checkers on certificates' evidence and records those that pass in the manifest. A maintainer runs it before merging new certificates.
 - `scripts/check_certificates.py`: Checks that every certificate is well formed, consistent with the others and the literature, and verified or attested. CI runs it on pull requests, without running the checkers.
 
-Certificates are accepted for every family except covering a sphere with equal caps, in the forms listed in [certificates/README.md](certificates/README.md#families).
+Certificates are accepted for every family, in the forms listed in [certificates/README.md](certificates/README.md#families).
 
 ## Images
 
