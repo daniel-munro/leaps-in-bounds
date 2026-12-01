@@ -1,0 +1,10 @@
+constant: book-ramsey-3-10
+bound: lower
+value: 25
+kind: witness
+witness:
+  format: graph6
+  data: 'W?bFFbw^@{BwU_JOasGU`@YcAtKAtI@Ye_UhsATJOHSu_Qh'
+submitted_by: 'himin397'
+date: 2026-12-01
+notes: 'A block-circulant graph on 24 vertices: 2 blocks of 12 vertices (vertices 12b to 12b + 11 for block b), invariant under rotating every block by Z_12. Found by an AI agent (Claude, Fable 5.2) with a tabu search over its edge orbits, minimising the excess of common neighbours over all pairs. The ends of every edge have at most 1 common neighbours, and the ends of every non-edge at most 9 common non-neighbours. literature/bounds/book-ramsey.csv had no lower-bound row for this constant (as of 2026-11-30). Wesley (arXiv:2410.03625v2, Tables 1 to 3), Lidicky, McKinley, Pfender and Van Overberghe (arXiv:2407.07285v2, Table 1 and Appendix A) and the file list of Van Overberghe''s circulant-Ramsey repository (RamseyGraphs/Books) don''t list one either; the survey itself wasn''t checked, so this may not be new. The bound itself already follows from R(B_2,B_10) >= 25 by monotonicity; only the explicit witness is added here.'

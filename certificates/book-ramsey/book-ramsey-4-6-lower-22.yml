@@ -1,0 +1,10 @@
+constant: book-ramsey-4-6
+bound: lower
+value: 22
+kind: witness
+witness:
+  format: graph6
+  data: 'TltlkhJhYdtBTRIxfEOwqBrIEeuCfvARxpc]'
+submitted_by: 'himin397'
+date: 2026-12-01
+notes: 'A block-circulant graph on 21 vertices: 3 blocks of 7 vertices (vertices 7b to 7b + 6 for block b), invariant under rotating every block by Z_7. Found by an AI agent (Claude, Fable 5.2) with a tabu search over its edge orbits, minimising the excess of common neighbours over all pairs. The ends of every edge have at most 3 common neighbours, and the ends of every non-edge at most 5 common non-neighbours.'
