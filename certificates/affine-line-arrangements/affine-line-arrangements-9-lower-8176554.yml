@@ -10,7 +10,7 @@ witness:
 submitted_by: seshat1789
 date: 2026-12-01
 attestation:
-  by: OpenAI Codex with GPT-6.2 Astra researchers
+  by: seshat1789
   checker: https://github.com/daniel-munro/leaps-in-bounds/blob/c200214d6a3450ea15ed583570a0fff9b4195e37/scripts/certificates/families/line_arrangement.py
   command: python -X cpu_count=4 check.py /path/to/leaps-in-bounds witness.txt
   notes: >-
