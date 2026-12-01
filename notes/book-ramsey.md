@@ -63,7 +63,7 @@ No witness was found: 164 of the 220 ansatze are UNSAT and 56 timed out. `k x b 
 
 So every Cayley graph of these groups, every circulant, and every block-circulant graph with two blocks (plus 0 to 2 fixed vertices) is excluded at `upper - 1`; what's left are the ansatze with three or more blocks listed above, and graphs without such symmetry. These UNSAT results aren't certificates: an upper bound needs a Lean proof.
 
-The same search, one vertex above the current lower bound, for the eight pairs further from their upper bound also found no witness: 122 of 160 ansatze are UNSAT and 38 timed out.
+The same search, one vertex above the current lower bound, for eight more pairs also found no witness: 122 of 160 ansatze are UNSAT and 38 timed out.
 
 | Pair | Vertices | UNSAT | Timed out |
 | --- | --- | --- | --- |
@@ -76,7 +76,7 @@ The same search, one vertex above the current lower bound, for the eight pairs f
 | (5, 11) | 33 | 11 of 16 | `11x3+0`, `8x4+1`, `4x8+1`, `3x11+0`, `3x11+0 r` |
 | (8, 11) | 38 | 13 of 21 | `19x2+0`, `9x4+2`, `6x6+2`, `6x6+2 r`, `4x9+2`, `4x9+2 r`, `3x12+2`, `3x12+2 r` |
 
-In particular `(3, 10)` stays at its monotonicity baseline: no circulant, two-block or Cayley witness exists on 25 vertices.
+In particular `(3, 10)` stays at its monotonicity baseline: no circulant, two-block or Cayley witness exists on 25 vertices. Since `R(B_5, B_11) >= 33`, the `(5, 11)` row is also a search at `upper - 1`, like those in the first table.
 
 ## Remaining open blank cells in Table IXa (`n <= 11`)
 
