@@ -73,7 +73,15 @@ python scripts/research/emit_rational_eight_line_charts.py realization93_mat.zip
 
 The script clears each column's denominators by a positive factor, divides by its integer gcd, and checks all 84 signed determinants against the published chirotope. Each of the 460,778 rational matrices supplies nine choices of the line at infinity. Substituting its homogeneous equation as the new coordinate Z, then setting Z=1, gives eight affine equations. Each equation aX+bY=c is normalized to primitive integer coefficients, with its first nonzero normal coordinate positive. The final row consists of eight parallel lines. The output contains 4,147,003 rows, including equivalent markings, with 374,662,071 LF-terminated ASCII bytes and SHA-256 `b37af3b619e1f5af6fe7f9f04af17759d5c73270033b26ba281774d342c3f141`.
 
-The number of inequivalent rational types, 4,132,604, follows from the classified marking orbits and the five Perles orbits. The emitter reproduces the full chart stream; its digest does not deduplicate types. An independent consumer reproduced the complete output digest. The signed headers for all 460,779 matrices matched the separately published realizable-class catalog. An independent geometric check reconstructed the source signs from 153 charts. The unchanged line-arrangement checker evaluated 460 sampled rows (all nine markings of 51 rational matrices and the all-parallel row); every sampled orbit count matched the independent marking table. No exhaustive family-checker deduplication of the four-million-row stream was performed. The matrix archive is an input supplied by the reader. OpenAI GPT-6.2 Astra wrote the emitter.
+The classified marking orbits and the five Perles orbits give 4,132,604 rationally realizable types. Independently, the [accelerated family checker proposed in PR 172](https://github.com/daniel-munro/leaps-in-bounds/pull/172) evaluated all 4,147,003 emitted rows and found exactly **4,132,604 distinct canonical digests**. This full pass took 820 seconds with six workers. The SHA-256 of the eight-byte digests in source order was `45d12d6d2f697462c5004ea84c87076849e93e6c94e73a0a68f623c3c7cdb808`. The unmodified upstream checker separately evaluated 460 sampled rows, and its orbit count matched for all 51 sampled projective matrices. Another geometric check reconstructed the source signs from 153 charts. All 460,779 matrix headers matched the separately published sign catalog.
+
+The generated text file can also be streamed through the selected checkout's family canonicalizer from the repository root in its normal Python environment:
+
+```sh
+PYTHONPATH=scripts python -c 'import sys; from certificates.streaming import count_distinct, map_batches; from certificates.families.line_arrangement import type_digests; print(count_distinct(map_batches(type_digests, sys.stdin, 256, 8, False)))' < rational-eight-lines.txt
+```
+
+The expected result is `(4147003, 4132604)`. The reader supplies the authors' matrix archive. OpenAI Codex with GPT-6.2 Astra researchers wrote and checked the emitter.
 
 ## Bounds for nine to twelve real lines
 
