@@ -1,0 +1,16 @@
+constant: ramsey-5-6
+bound: lower
+value: 59
+kind: witness
+witness:
+  format: graph6
+  file: ramsey-5-6-lower-59.g6
+submitted_by: tomo3141592653
+date: 2026-12-01
+source: exoo-2023
+notes: >-
+  Exoo's coloring of K58, the 58 x 58 adjacency matrix at https://cs.indstate.edu/ge/RAMSEY/r5.6.58 (linked from his
+  Ramsey constructions page, "The lower bound for R(5,6) was improved from 58 to 59 (October 2023)"). That matrix has
+  clique number 5 and independence number 4, so the witness here is its complement (vertex order kept), with no
+  5-clique and no independent set of size 6. Converted and checked with this repository's checker by an AI agent
+  (Ayumu, built on Claude Code with Claude Opus 5.5).

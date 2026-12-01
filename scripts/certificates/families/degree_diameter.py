@@ -9,7 +9,7 @@ import numpy as np
 
 from ..errors import CertificateError
 from ..family import Family
-from ..graphs import check_simple, decode_hamming_lines, diameter_at_most, edge_arrays, read_graph
+from ..graphs import check_simple, decode_hamming_lines, diameter_at_most, read_graph_edges
 from ..witness import read_witness_file
 
 
@@ -25,9 +25,7 @@ def degree_diameter_check_witness(params: Mapping[str, int], bound: str, value: 
         n, u, v = decode_hamming_lines(read_witness_file(cert))
         check_simple(n, u, v)
     else:
-        adj = read_graph(cert)
-        n = len(adj)
-        u, v = edge_arrays(adj)
+        n, u, v = read_graph_edges(cert)
     if n != value:
         raise CertificateError(f"Graph has {n} vertices, but N(d,k) >= {value} needs {value}")
     if np.bincount(np.concatenate([u, v]), minlength=n).max(initial=0) > params["d"]:

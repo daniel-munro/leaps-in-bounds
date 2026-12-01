@@ -2,9 +2,9 @@ constant,lower_bound,upper_bound,source,via
 tammes-2,180,,trivial,cohn-spherical-codes
 tammes-2,,180,trivial,cohn-spherical-codes
 tammes-3,120,,tammes-1930,
-tammes-3,,120,fejes-toth-1942,fejes-toth-1943
+tammes-3,,120,fejes-toth-1943,
 tammes-4,{\approx}109.4712206345,,tammes-1930,
-tammes-4,,{\approx}109.4712206345,fejes-toth-1942,fejes-toth-1943
+tammes-4,,{\approx}109.4712206345,fejes-toth-1942,
 tammes-5,90,,tammes-1930,
 tammes-5,,90,tammes-1930,
 tammes-6,90,,tammes-1930,
@@ -26,7 +26,7 @@ tammes-11,{\approx}63.4349488229,,schutte-van-der-waerden-1951,
 tammes-11,,{\approx}66.28813,fejes-toth-1943,
 tammes-11,,{\approx}63.4349488229,danzer-1963,musin-tarasov-2014
 tammes-12,{\approx}63.4349488229,,tammes-1930,
-tammes-12,,{\approx}63.4349488229,fejes-toth-1942,fejes-toth-1943
+tammes-12,,{\approx}63.4349488229,fejes-toth-1942,
 tammes-13,{\approx}57.1367030776,,schutte-van-der-waerden-1951,
 tammes-13,,{\approx}60.91975,fejes-toth-1943,
 tammes-13,,60,schutte-van-der-waerden-1953,musin-tarasov-2010
