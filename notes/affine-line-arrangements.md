@@ -84,10 +84,10 @@ The table counts combinatorial types of distinct real affine lines, allowing par
 
 | Affine lines | Lower bound | Upper bound |
 |---:|---:|---:|
-| 9 | 826,986,303 | 946,108,464 |
-| 10 | 223,492,580,072 | 5,569,944,164,228 |
-| 11 | 74,375,713,018,912 | 133,705,301,310,658,358 |
-| 12 | 29,262,529,274,216,801 | 31,769,541,334,212,708,643,623 |
+| 9 | 868,501,384 | 946,108,464 |
+| 10 | 229,638,889,382 | 5,569,944,164,228 |
+| 11 | 75,525,795,717,106 | 133,705,301,310,658,358 |
+| 12 | 29,552,496,860,410,836 | 31,769,541,334,212,708,643,623 |
 
 ### Nine pseudolines and the straight-line upper bound
 
@@ -101,7 +101,21 @@ $$950{,}314{,}212-3{,}113{,}660+3{,}111{,}341-4{,}203{,}429=946{,}108{,}464.$$
 
 The signed certificates, all 314 coordinate witnesses and the canonical classification can be replayed from the published sources. The obstruction total includes every type admitting a nonrealizable nine-point deletion. [Specialization classification](https://github.com/seshat1789/leaps-in-bounds/tree/a90ce175156e42118fe9e9af084bf467872f449a/research/affine-lines/ten-point-specializations) · [Forbidden-deletion census](https://github.com/seshat1789/leaps-in-bounds/tree/5eaf5dcd8741fc115efd4021ea50c341196d3ff0/research/affine-lines/forbidden-deletions)
 
-One incidence family is settled completely. With at least five of the ten projective points on a line, there are 328,801 abstract classes. Exactly 328,590 admit rational coordinates, four require irrational coordinates and 207 are nonrealizable. These give 3,280,271 rational, 28 necessarily irrational and 2,046 nonrealizable choices of affine chart up to equivalence. Each irrational class has a Perles deletion. Counting extensions by unrestricted marked deletion independently reproduces every largest-flat subtotal. [Long-flat realizability classification](https://github.com/seshat1789/leaps-in-bounds/tree/e11402c1de37a6993919bc12b4edd35c33d248de/research/affine-lines/long-flat) · [Independent count by maximum flat](https://github.com/seshat1789/leaps-in-bounds/tree/5d5d6de004872e0b4b1fc66c7a86d2014575c362/research/affine-lines/maximum-flat)
+With at least five of the ten projective points on a line, there are 328,801 abstract classes. Exactly 328,590 admit rational coordinates, four require irrational coordinates and 207 are nonrealizable. These give 3,280,271 rational, 28 necessarily irrational and 2,046 nonrealizable choices of affine chart up to equivalence. Each irrational class has a Perles deletion. Counting extensions by unrestricted marked deletion independently reproduces every largest-flat subtotal. [Long-flat realizability classification](https://github.com/seshat1789/leaps-in-bounds/tree/e11402c1de37a6993919bc12b4edd35c33d248de/research/affine-lines/long-flat) · [Independent count by maximum flat](https://github.com/seshat1789/leaps-in-bounds/tree/5d5d6de004872e0b4b1fc66c7a86d2014575c362/research/affine-lines/maximum-flat)
+
+### Exact counts with up to three collinear triples
+
+For ten projective points, count the triples of labels whose determinant vanishes. With one to three such triples, a line contains at most three points. With three triples there are five incidence patterns, according to which triples meet at a label. The table counts signed projective types up to reorientation and relabeling. A marking distinguishes one of the ten labels as the affine horizon, up to symmetry.
+
+| Collinear triples | Rational projective types | Nonrealizable projective types | Realizable affine markings | Nonrealizable affine markings |
+|---:|---:|---:|---:|---:|
+| 1 | 2,437,321 | 2,452 | 24,367,151 | 24,427 |
+| 2 | 8,329,485 | 11,700 | 83,267,215 | 116,867 |
+| 3 | 16,324,303 | 33,425 | 163,225,781 | 333,875 |
+
+Every entry in the rational column has an independently checked integer homogeneous coordinate matrix. Every nonrealizable entry has an identified nonrealizable uniform resolution. For these types, realizability is therefore equivalent to realizability of every uniform resolution. In the forward direction, each triple has a point on neither of the other triple lines. Small displacements of these private points independently prescribe each of the zero-bracket signs while preserving all previously nonzero signs. The converse follows from the exhaustive signed classification. [Proof for uniform resolutions](https://github.com/seshat1789/leaps-in-bounds/blob/9e1ee6f48999c6d58820248638e53fa2773fb3c0/research/affine-lines/stratified-lift/resolutions.md) · [Three-triple obstruction certificates](https://github.com/seshat1789/leaps-in-bounds/tree/9e1ee6f48999c6d58820248638e53fa2773fb3c0/research/affine-lines/three-triple-obstructions)
+
+With one four-point line and every other triple independent, there are 183,709 rational projective types and 99 nonrealizable types. Distinguishing a horizon gives 1,832,014 real and 973 nonrealizable markings. [Four-point line census](https://github.com/seshat1789/leaps-in-bounds/tree/9e1ee6f48999c6d58820248638e53fa2773fb3c0/research/affine-lines/four-collinear)
 
 ### Real lower bounds from coordinates and choices of horizon
 
@@ -110,6 +124,8 @@ For each rational nine-point parent, take its FMM matrix, an independently const
 Re-marking counts further types obtained by choosing another horizon in a realized ten-point configuration. For a connected old parent P, observing v suffixes giving the same marked child (T,x) contributes at most 1/|Aut(T,x)| to the sum of v/|Aut(P)|. This follows by orbit–stabilizer on the signed extensions of P. Group the resulting weights by the child's collinear-triple hypergraph H and the incidence-automorphism orbit c of x. If c contains k labels, the accumulated weight W(H,c) is at most k times the sum of 1/|Aut(T)| over the realized configurations in H. Take the largest W(H,c)/k as a lower bound for that sum. Multiplying by the size of any other label orbit in H and rounding up then bounds how many affine markings it supplies. Sum disjoint incidence classes, retaining stronger directly counted sectors and the exact general-position total. [Re-marking calculation and independent checks](https://github.com/seshat1789/leaps-in-bounds/tree/23de2b8150df0ee4fcb2f2e675360dd1e6249d03/research/affine-lines/remarking) · [General-position counts](affine-line-arrangements-general-position.md)
 
 To pass from ten points to more, hold old multiple lines and their mutual intersections fixed. An old point on exactly one such line may move along it, and an unconstrained old point may move in an open neighborhood. Small generic moves preserve all old signs and avoid external triple concurrences involving a movable ordinary secant. At any remaining external concurrence, the participating old secants have pairwise disjoint sets of defining labels. Matching these sets bounds how many secants can meet. Euler's formula then gives guaranteed numbers of faces, edges and external vertices in each old incidence class. Adding one point in a face, an edge or a guaranteed ordinary intersection determines its new incidences and supplies a contribution to the marked weight of the larger class. Re-apply the marking argument. A later face insertion adds an isolated label, whose deletion multiplicity is the number of isolated labels of the child. These bounds use integer or rational arithmetic. [Incidence-resolved lifting proof and reproduction package](https://github.com/seshat1789/leaps-in-bounds/tree/637e1d7f29bb38231e10ac35a2f849bbdeee4306/research/affine-lines/incidence-lift)
+
+The refined calculation replaces the earlier lower estimates in each fully classified incidence stratum by its exact real marking count and its exact sum of reciprocal projective symmetry-group orders. This includes the one-, two- and three-triple rows, the four triples through one common point, and the isolated four-point line. It uses exact group masses for connected long-flat classes as well. Each incidence stratum enters the nine-line total once. Applying the same extension weights with these stronger inputs gives the table above. [Stratified counts, inputs and lift verification](https://github.com/seshat1789/leaps-in-bounds/tree/9e1ee6f48999c6d58820248638e53fa2773fb3c0/research/affine-lines/stratified-lift)
 
 ### Upper bounds for ten through twelve lines
 
