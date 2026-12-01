@@ -59,3 +59,18 @@ python scripts/research/count_affine_eight.py n_n9r6.zip r_n9r3.zip
 ```
 
 OpenAI Codex prepared and cross-checked this calculation. Its input is the published projective classification. The project's verified integer-witness bound remains a separate record.
+
+### Emitting every rational eight-line chart
+
+The standard-library script `scripts/research/emit_rational_eight_line_charts.py` reads a local copy of Fukuda, Miyata and Moriyama's matrix representation archive, `realization93_mat.zip`. Its SHA-256 is `da69eaf8a6d583e0d2872591864fdc7cd755e76f9866061d2a3b5094fc4a4289`. The archive contains 460,779 labeled projective realization matrices. Catalog number 456390, row 456116 of the realizable-class list, is the unique irrational Perles type. [Classification paper, Theorem 4.1](https://arxiv.org/abs/1204.0645) Â· [Archived matrix representations](https://web.archive.org/web/20110722082205id_/http://www-imai.is.s.u-tokyo.ac.jp/~hmiyata/oriented_matroids/realization93_mat.zip).
+
+With Python 3.11 or later, run either command.
+
+```sh
+python scripts/research/emit_rational_eight_line_charts.py realization93_mat.zip --digest-only
+python scripts/research/emit_rational_eight_line_charts.py realization93_mat.zip --output rational-eight-lines.txt
+```
+
+The script clears each column's denominators by a positive factor, divides by its integer gcd, and checks all 84 signed determinants against the published chirotope. Each of the 460,778 rational matrices supplies nine choices of the line at infinity. Substituting its homogeneous equation as the new coordinate Z, then setting Z=1, gives eight affine equations. Each equation aX+bY=c is normalized to primitive integer coefficients, with its first nonzero normal coordinate positive. The final row consists of eight parallel lines. The output contains 4,147,003 rows, including equivalent markings, with 374,662,071 LF-terminated ASCII bytes and SHA-256 `b37af3b619e1f5af6fe7f9f04af17759d5c73270033b26ba281774d342c3f141`.
+
+The number of inequivalent rational types, 4,132,604, follows from the classified marking orbits and the five Perles orbits. The emitter reproduces the full chart stream; its digest does not deduplicate types. An independent consumer reproduced the complete output digest. The signed headers for all 460,779 matrices matched the separately published realizable-class catalog. An independent geometric check reconstructed the source signs from 153 charts. The unchanged line-arrangement checker evaluated 460 sampled rows (all nine markings of 51 rational matrices and the all-parallel row); every sampled orbit count matched the independent marking table. No exhaustive family-checker deduplication of the four-million-row stream was performed. The matrix archive is an input supplied by the reader. OpenAI GPT-6.2 Astra wrote the emitter.
