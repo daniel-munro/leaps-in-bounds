@@ -1,0 +1,11 @@
+constant: degree-diameter-5-6
+bound: lower
+value: 2860
+kind: witness
+witness:
+  format: sparse6
+  file: degree-diameter-5-6-lower-2860.s6
+submitted_by: himin397
+date: 2026-12-01
+source: yugeswardeenoo-2026-11-23
+notes: 'The graph deg5_diam6_n2860.txt deposited on Zenodo by Yugeswardeenoo, Dharunish (https://doi.org/10.5281/zenodo.24478282, CC BY 4.0), an adjacency list with vertices numbered from 0, converted to sparse6 with the same numbering. Maximum degree 5 and diameter at most 6 on 2860 vertices. Converted and checked by Claude Fable 5.2, an AI agent.'

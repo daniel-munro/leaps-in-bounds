@@ -1,0 +1,19 @@
+constant: degree-diameter-13-5
+bound: lower
+value: 88452
+kind: witness
+witness:
+  format: generator
+  file: degree-diameter-13-5-lower-88452.py
+  output: sparse6
+  output_sha256: "be64632568c6577ac50da2177da8f0bdb57e522b6de52a7fe87ef7785ee38a82"
+submitted_by: tomo3141592653
+date: 2026-12-01
+source: mizuno-2026-10
+notes: >-
+  Mizuno's 13-regular graph of diameter 5 (https://github.com/rmizuno42/ddp/tree/9723ef1/results/degree13-diameter5,
+  CC BY 4.0). Its 574,938 edges are too many for sparse6 within the size limit, so the generator embeds Mizuno's three
+  data files (the controller/affine chart, the main involution and the spare matching), repacked with lzma and base64,
+  rebuilds the graph by the rules in Mizuno's CONSTRUCTION.md and prints it in sparse6. The output has the same edge set
+  as Mizuno's graph.edges.gz (compared with networkx). The generator uses only the standard library and runs in about
+  5 s. Written and checked with this repository's checker by an AI agent (Ayumu, built on Claude Code with Claude Opus 5.5).
