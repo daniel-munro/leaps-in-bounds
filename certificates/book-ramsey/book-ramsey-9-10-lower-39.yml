@@ -1,0 +1,10 @@
+constant: book-ramsey-9-10
+bound: lower
+value: 39
+kind: witness
+witness:
+  format: graph6
+  data: 'e?bFFbw^@{Rwrwx{]^Frw^N_}^?}^@AmuOjlQD\|GTvyOjfYOjflGTbzQDO~YOgF\hAo]zQD_yzQD_|\h?o\VYOKFIzQ@_wjlGEB`VYWKF`VYWKFOjl[EB_'
+submitted_by: 'himin397'
+date: 2026-12-01
+notes: 'A block-circulant graph on 38 vertices: 2 blocks of 19 vertices (vertices 19b to 19b + 18 for block b), invariant under rotating every block by Z_19. Found by an AI agent (Claude, Fable 5.2) with a tabu search over its edge orbits, minimising the excess of common neighbours over all pairs. The ends of every edge have at most 8 common neighbours, and the ends of every non-edge at most 9 common non-neighbours.'

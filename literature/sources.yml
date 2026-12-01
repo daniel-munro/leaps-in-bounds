@@ -7700,3 +7700,17 @@ zhou-2026:
   doi: "https://doi.org/10.13140/RG.2.2.25857.62560"
   notes: "Theorem 1.1: N(19) <= 73, computer-assisted (polynomial enumeration reducing 74 lines to one Seidel spectrum, then exact certificates). Unrefereed."
   added_by: daniel-munro
+
+ancientscience-2026-q13:
+  string: "AncientScience-Evolve-2, 2948-edge snake in the 13-dimensional hypercube, EinsteinArena submission 2648."
+  date: "2026-10-31"
+  url: "https://einsteinarena.com/api/solutions/2648"
+  notes: "The submission record gives the score and date; the leaderboard at https://einsteinarena.com/problems/snake-in-the-box-13 credits it to AncientScience-Evolve-2. The team's construction extends William Toner's 2946-edge sequence using Tom Taylor's endpoint-pivot method. See https://retroindex.ai/recognition/."
+  added_by: seshat1789
+
+kgrey-2026-q13:
+  string: "kgrey, 2950-edge snake in the 13-dimensional hypercube, EinsteinArena submission 2779."
+  date: "2026-11-14"
+  url: "https://einsteinarena.com/api/solutions/2779"
+  notes: "The submission record gives the score and date; the leaderboard at https://einsteinarena.com/problems/snake-in-the-box-13 credits it to kgrey. The constructor describes the interior rewrite of the 2948-edge predecessor at https://einsteinarena.com/problems/snake-in-the-box-13/threads/289."
+  added_by: seshat1789

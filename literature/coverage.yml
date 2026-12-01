@@ -245,7 +245,7 @@ weak-schur:
 snake-in-the-box:
   status: complete
   reviewed: 2026-11-23
-  sources: [minortriad-snake, uga-sib-records, uga-sib-records-2013, casella-potter-2005a, lukito-2000, bitterman-2004, drapela-2015, meyerson-et-al-2014, allison-paulusma-2016b, taylor-2026, pettersson-2015, kinny-2012, kinny-2012b, ostergard-pettersson-2014-snake, hood-et-al-2013, evdokimov-2014, emelyanov-lukito-2000]
+  sources: [ancientscience-2026-q13, kgrey-2026-q13, minortriad-snake, uga-sib-records, uga-sib-records-2013, casella-potter-2005a, lukito-2000, bitterman-2004, drapela-2015, meyerson-et-al-2014, allison-paulusma-2016b, taylor-2026, pettersson-2015, kinny-2012, kinny-2012b, ostergard-pettersson-2014-snake, hood-et-al-2013, evdokimov-2014, emelyanov-lukito-2000]
   gaps:
   - "Many recent lower bounds are preprints or personal communications from Tom Ace's page (#43)."
   - "Potter et al. 1994, Abbott-Katchalski 1991, Rajan-Shende 1999, Kochut 1996, Hood-Sawada-Wong 2010 and Meyerson et al.'s CIES 2014 paper weren't read (not online or paywalled). Their bounds come from Kinny's ECAI 2012 paper (Table 2), Pettersson's thesis (Table 4.1), Casella-Potter 2005, Bitterman 2004, Drapela 2015, Meyerson's thesis and the University of Georgia pages."

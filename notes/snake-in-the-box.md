@@ -5,6 +5,7 @@ Covers both `snake-in-the-box` and `coil-in-the-box`.
 ## Where the records are
 
 - Tom Ace's records page, https://www.minortriad.com/snake/, keeps the current records for n <= 13 and a dated log of updates (in the page's HTML comments). Its witnesses are 0-based hex transition sequences from vertex 0, which is the certificate format, and a coil's sequence includes its closing edge.
+- EinsteinArena's leaderboard, https://einsteinarena.com/problems/snake-in-the-box-13, had snakes in Q13 of 2948 and 2950 edges by November 2026, ahead of Tom Ace's page (2946). Each submission's record at `https://einsteinarena.com/api/solutions/<id>` gives its score and date but not its author, and the problem's threads describe the constructions.
 - Math-AI-Caltech/Snake-in-the-Box on GitHub has the records and large banks of snakes and coils for n = 9 to 13 from `orland-et-al-2026`.
 - `taylor-2026` constructs snakes for n = 14 to 20, but the site only goes up to n = 13 so far.
 - Wikipedia's table lagged the records page by months in 2026.

@@ -1,0 +1,10 @@
+constant: book-ramsey-1-8
+bound: lower
+value: 19
+kind: witness
+witness:
+  format: graph6
+  data: 'QlUilTTIgipTPTgiiIlPTTDUiIg'
+submitted_by: 'himin397'
+date: 2026-12-01
+notes: 'The circulant graph on Z_18 with connection set +-{1, 3, 5, 7}. Found by an AI agent (Claude, Fable 5.2) by an exhaustive search over the circulant graphs on 18 vertices. The ends of every edge have at most 0 common neighbours, and the ends of every non-edge at most 7 common non-neighbours.'
