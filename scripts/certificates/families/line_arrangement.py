@@ -7,6 +7,8 @@ import re
 from fractions import Fraction
 from typing import Any, Mapping
 
+import numpy as np
+
 from ..errors import CertificateError
 from ..family import Family
 from ..streaming import count_distinct, map_batches
@@ -67,30 +69,43 @@ def arrangement_covectors(lines: list[Line]) -> set[tuple[int, ...]]:
     """All covectors of an arrangement: those of the vertices, of a point on
     each edge, and of points on either side of each edge (every face is next to
     an edge)."""
-    n = len(lines)
-    on_line: list[set[Point]] = [set() for _ in range(n)]
-    for i, j in itertools.combinations(range(n), 2):
-        p = intersect_lines(lines[i], lines[j])
-        if p is not None:
-            on_line[i].add(p)
-            on_line[j].add(p)
     result = set()
     for i, (a, b, c) in enumerate(lines):
-        direction = (-b, a)
-        points = sorted(on_line[i], key=lambda p: p[0] * direction[0] + p[1] * direction[1])
-        result.update(sides(lines, p) for p in points)
-        if points:
-            first, last = points[0], points[-1]
-            samples = [(first[0] - direction[0], first[1] - direction[1]),
-                       (last[0] + direction[0], last[1] + direction[1])]
-            samples += [((p[0] + q[0]) / 2, (p[1] + q[1]) / 2) for p, q in zip(points, points[1:])]
-        else:
-            samples = [(Fraction(a * c, a * a + b * b), Fraction(b * c, a * a + b * b))]
-        for p in samples:
-            edge = sides(lines, p)
+        # On line i use the parameterization
+        # (x, y) = (c * (a, b) + t * (-b, a)) / (a*a + b*b).
+        # The signed value of another line has numerator offset + t * det.
+        normal_squared = a * a + b * b
+        current = [0] * len(lines)
+        crossings: dict[Fraction, list[tuple[int, int]]] = {}
+        for j, (other_a, other_b, other_c) in enumerate(lines):
+            if i == j:
+                continue
+            det = a * other_b - b * other_a
+            offset = c * (a * other_a + b * other_b) - other_c * normal_squared
+            if det == 0:
+                current[j] = sign(offset)  # Parallel lines have constant side.
+            else:
+                side_after = sign(det)
+                current[j] = -side_after
+                crossing = Fraction(-offset, det)
+                crossings.setdefault(crossing, []).append((j, side_after))
+
+        def record_edge() -> None:
+            # Crossing line i from the edge changes only its own coordinate.
+            edge = tuple(current)
             result.add(edge)
-            result.add(edge[:i] + (1,) + edge[i + 1:])
             result.add(edge[:i] + (-1,) + edge[i + 1:])
+            result.add(edge[:i] + (1,) + edge[i + 1:])
+
+        record_edge()
+        for _, changes in sorted(crossings.items()):
+            # Lines through a common vertex must vanish together.
+            for j, _ in changes:
+                current[j] = 0
+            result.add(tuple(current))
+            for j, side_after in changes:
+                current[j] = side_after
+            record_edge()
     return result
 
 
@@ -131,7 +146,7 @@ def arrangement_type(lines: list[Line]) -> tuple[tuple[int, ...], ...]:
     n = len(lines)
     covectors = arrangement_covectors(lines)
     ends = line_ends(lines)
-    best = None
+    walks: list[tuple[list[int], list[int]]] = []
     for start in range(2 * n):
         for direction in (1, -1):
             order: list[int] = []
@@ -144,10 +159,32 @@ def arrangement_type(lines: list[Line]) -> tuple[tuple[int, ...], ...]:
                     # The side to the left of the line, heading toward this
                     # end, comes after it counterclockwise.
                     signs[i] = direction * sign(-a * y + b * x)
-            form = tuple(sorted(tuple(v[i] * signs[i] for i in order) for v in covectors))
-            if best is None or form < best:
-                best = form
-    return best
+            walks.append((order, signs))
+
+    def covectors_for_walk(walk: tuple[list[int], list[int]]) -> tuple[tuple[int, ...], ...]:
+        order, signs = walk
+        return tuple(sorted(tuple(v[i] * signs[i] for i in order) for v in covectors))
+
+    if not walks:
+        return None
+    if n > 40:
+        return min(covectors_for_walk(walk) for walk in walks)
+
+    # Comparing a covector lexicographically is equivalent to comparing its
+    # balanced ternary key. Each place outweighs every possible difference
+    # in the trailing places. For n <= 40, (3**n - 1) // 2 fits in int64.
+    place_values = [3**i for i in reversed(range(n))]
+    weights = np.zeros((n, len(walks)), dtype=np.int64)
+    for column, (order, signs) in enumerate(walks):
+        for weight, i in zip(place_values, order):
+            weights[i, column] = weight * signs[i]
+
+    # One column per walk. Sorting the column corresponds to sorting that
+    # walk's covectors; lexsort compares columns using the first row first.
+    keys = np.asarray(list(covectors), dtype=np.int64) @ weights
+    keys.sort(axis=0)
+    first_walk = int(np.lexsort(keys[::-1])[0])
+    return covectors_for_walk(walks[first_walk])
 
 
 def general_line_ends(lines: list[Line]) -> list[tuple[int, tuple[int, int]]]:

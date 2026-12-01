@@ -53,12 +53,18 @@ Largest primes passing the Rabung filter (`m = 1`) for small cases: W(2,5) 37, W
 
 - W(4,6) >= 157211: Xu's recursion with `p = 139` and the W(2,6) witness, `139 * 1131` integers, plus 1 by greedy extension at the end. The record 157349 is `139 * 1132 + 1`: Monroe's Table 2 gives it as `1,132 x 139`, using W(2,6) = 1132 where Xu's theorem uses W(2,6) - 1, so it looks like an arithmetic slip rather than a construction (Monroe's v6 gave 157210 instead). W(5,6) >= 786741 is `5 * 157348 + 1`, from it. See `literature/coverage.yml`.
 - W(5,5) >= 88526: `blankenship-c-t-2018` with `p = 5` from W(4,5) >= 17706 (greedy extension added nothing). W(6,5) >= 88534 is the same coloring extended greedily with a sixth color. Records 98742 and 98755 (`komkov-2016`) are still unexplained (see below).
-- W(5,3) >= 121: tabu search (min-conflicts with incremental scores, in C) found a 5-coloring of 120 integers avoiding 3-term progressions in a few hundred thousand moves, but none of 125 integers in 15 minutes or 130 in 2 minutes (stalling at a few dozen conflicts). Blankenship with `p = 3` gives only 79. The record 171 came from a SAT solver.
+- W(5,3): tabu search over the interval found a 5-coloring of 120 integers in a few hundred thousand moves, but none of 125 integers in 15 minutes or 130 in 2 minutes (stalling at a few dozen conflicts). Blankenship with `p = 3` gives only 79. The record 171 is now reproduced through cyclic colorings (next section).
+
+## Cyclic colorings for 3-term progressions
+
+- W(5,3) >= 171, reproducing the record: tabu search (min-conflicts with incremental conflict counts, in C) over colorings of `Z_85`, requiring no monochromatic 3-term progression mod 85, finds one from a random start within a few million moves. Repeating it for 2 periods gives 170 integers, since 85 is odd. So the cyclic restriction is what makes it easy. Found by an AI agent (Claude).
+- Cyclic lengths behave irregularly with the same search: 5 colors work on `Z_85` but not on `Z_83`, `Z_87`, `Z_89` or `Z_91` (4 to 8 restarts of 3 to 5 million moves each, stalling at 21 or more conflicts), nor on `Z_86` with antipodal points also required to differ. 6 colors work on `Z_111` (222 integers, below the record) but not on `Z_95`, `Z_101`, `Z_105`, `Z_107`, `Z_109` or `Z_113` (4 to 18 conflicts left). 7 colors didn't work on any of 9 lengths tried between `Z_171` and `Z_195` (16 or more conflicts left).
+- None of 12 colorings of `Z_85` found this way extends beyond 170 integers at either end, in any rotation or reflection.
+- W(6,3): the `blankenship-c-t-2018` construction with `p = 3` on 4-colorings of 75 integers can't be extended by one integer at either end for any of 276 base colorings (doubled cyclic colorings of `Z_37` plus one integer): the new integer can only take a color shared by two residue classes, and all 1.2 million pairs of base colorings and color classes block it.
 
 ## Not yet reproduced
 
 - `W(4,6) >= 157349` (`monroe-2022`), `W(5,5) >= 98742` and `W(6,5) >= 98755` (`komkov-2016`): none fit `value - 2 = (k - 1) m p` with `r | p - 1`, or the product constructions above. Plain Rabung with `p = 31469` fails for `W(4,6)`.
-- `W(5,3) >= 171`: Monroe says it was found by a SAT solver, not a Rabung coloring.
 - Monroe's code and the primes his search found, but no colorings, are at https://github.com/hmonroe/vdw.
 
 ## Literature review (2026-11-23)

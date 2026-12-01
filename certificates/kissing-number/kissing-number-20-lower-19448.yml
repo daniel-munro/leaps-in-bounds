@@ -1,0 +1,11 @@
+constant: kissing-number-20
+bound: lower
+value: 19448
+kind: witness
+witness:
+  format: vectors
+  file: kissing-number-20-lower-19448.txt.xz
+submitted_by: seshat1789
+date: 2026-12-01
+source: cohn-li-2024
+notes: "Integer realization adapted by Codex from Cohn and Li, Section 2. Multiply their 17400 sparse vectors by 185. For each of the 2048 dense sign words, apply the block (a,b) to (117a-b,a+117b) in ten coordinate planes. The identity 117 squared plus 1 equals 10 times 37 squared gives squared norm 273800 in both shells. The largest mixed inner product is 131350, below the contact threshold of 136900."
