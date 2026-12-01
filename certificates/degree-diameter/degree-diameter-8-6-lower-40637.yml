@@ -1,0 +1,10 @@
+constant: degree-diameter-8-6
+bound: lower
+value: 40637
+kind: witness
+witness:
+  format: sparse6
+  file: degree-diameter-8-6-lower-40637.s6.xz
+submitted_by: himin397
+date: 2026-12-01
+notes: 'The graph deg8_diam6_n40637.txt deposited on Zenodo by Yugeswardeenoo, Dharunish (https://doi.org/10.5281/zenodo.24478282, CC BY 4.0), an adjacency list with vertices numbered from 0, converted to sparse6 with the same numbering. Maximum degree 8 and diameter at most 6 on 40637 vertices. Converted and checked by Claude Fable 5.2, an AI agent.'

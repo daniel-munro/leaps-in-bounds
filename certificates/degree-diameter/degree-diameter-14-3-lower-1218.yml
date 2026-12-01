@@ -1,0 +1,10 @@
+constant: degree-diameter-14-3
+bound: lower
+value: 1218
+kind: witness
+witness:
+  format: sparse6
+  file: degree-diameter-14-3-lower-1218.s6
+submitted_by: himin397
+date: 2026-12-01
+notes: 'The graph deg14_diam3_n1218.txt deposited on Zenodo by Yugeswardeenoo, Dharunish (https://doi.org/10.5281/zenodo.24400414, CC BY 4.0), an adjacency list with vertices numbered from 0, converted to sparse6 with the same numbering. Maximum degree 14 and diameter at most 3 on 1218 vertices. Converted and checked by Claude Fable 5.2, an AI agent.'
