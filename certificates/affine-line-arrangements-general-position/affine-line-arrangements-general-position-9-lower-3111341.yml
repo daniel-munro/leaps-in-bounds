@@ -1,0 +1,26 @@
+constant: affine-line-arrangements-general-position-9
+bound: lower
+value: 3111341
+kind: witness
+witness:
+  format: generator
+  file: affine-line-arrangements-general-position-9-lower-3111341.py
+  output: lines
+  output_sha256: 673c4cfe9489f10a8eb233b0eb3f65941913ed1318f11e215864dccdf75f6274
+source: christ-2011
+submitted_by: seshat1789
+date: 2026-12-01
+notes: >-
+  Completes the explicit witnesses for the 3111341 affine types already counted
+  in Tobias Christ's 2011 simple line arrangement database
+  (https://geometry.inf.ethz.ch/christt/linearr/). The first 3110345 rows are
+  byte-identical to the existing certificate's generator output. That search
+  was written by Claude Opus 5.5 and submitted by daniel-munro. GPT-6.2 Astra
+  compared its exact canonical forms with Christ's catalogue, recovered new
+  integer realizations from orientation signs by linear programming, and
+  grouped the 996 missing affine types by their projective closures. Marking
+  each possible line at infinity in 100 projective representatives recovers
+  exactly the missing types. Ninety-nine representatives give ten types each
+  and one gives six. The generator emits the distinct types using integer
+  projective transformations and the original canonical form. The full witness
+  has one row per arrangement, with a b c denoting a x + b y = c.
