@@ -1,0 +1,16 @@
+constant: degree-diameter-5-5
+bound: lower
+value: 660
+kind: witness
+witness:
+  format: sparse6
+  file: degree-diameter-5-5-lower-660.s6
+submitted_by: tomo3141592653
+date: 2026-12-01
+source: mizuno-2026-11
+notes: >-
+  Mizuno's graph from https://github.com/rmizuno42/ddp/blob/9723ef1/results/degree5-diameter5/certificate/graph.edges
+  (an edge list, vertices 0 to 659; the repository licenses its data under CC BY 4.0), converted to sparse6 with networkx; the vertex numbering is kept.
+  Before conversion it was checked with networkx to have maximum degree 5 and diameter 5. Mizuno's own construction
+  and verification are in the same directory. Converted and checked with this repository's checker by an AI agent
+  (Ayumu, built on Claude Code with Claude Opus 5.5).

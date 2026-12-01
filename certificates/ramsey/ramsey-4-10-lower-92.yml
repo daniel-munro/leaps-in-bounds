@@ -1,0 +1,15 @@
+constant: ramsey-4-10
+bound: lower
+value: 92
+kind: witness
+witness:
+  format: graph6
+  file: ramsey-4-10-lower-92.g6
+submitted_by: tomo3141592653
+date: 2026-12-01
+notes: >-
+  Circulant graph C91(1,2,4,8,14,16,17,23,27,28,32,34,35,37,45), with no 4-clique and no independent set of size 10: a circulant of the order
+  harborth-krause-2003 gives for R(4,10) > 91. It was found by a tabu search over symmetric distance sets (toggling one
+  pair {d, 91 - d} at a time, counting 4-cliques and independent 10-sets through vertex 0), not copied from the paper,
+  so it may differ from their graph. Found and checked with this repository's checker by an AI agent (Ayumu, built on
+  Claude Code with Claude Opus 5.5).

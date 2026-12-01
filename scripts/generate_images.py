@@ -322,7 +322,7 @@ def render_cage(constant_id: str, k: int, g: int) -> Svg | None:
     pos, edges = graph
     adj = adjacency(len(pos), edges)
     check(all(bin(a).count("1") == k for a in adj), f"{constant_id}: not {k}-regular")
-    check(girth(adj) == g, f"{constant_id}: girth is not {g}")
+    check(girth(len(adj), *edge_arrays(adj)) == g, f"{constant_id}: girth is not {g}")
     check(len(pos) == exact_value(constant_id), f"{constant_id}: {len(pos)} vertices is not the cage's order")
     n = len(pos)
     edge_width, vertex_radius = (2, 5) if n <= 10 else (1.5, 3.5) if n <= 30 else (0.75, 2.5) if n <= 70 else (0.6, 2)

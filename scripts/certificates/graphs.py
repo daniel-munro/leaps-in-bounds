@@ -70,36 +70,61 @@ def encode_graph6(adj: list[int]) -> str:
     return "".join(chr(v + 63) for v in values)
 
 
-def decode_sparse6(data: str) -> list[int]:
-    """Decode a sparse6 string into a list of adjacency bitsets.
+def decode_sparse6_edges(data: str) -> tuple[int, np.ndarray, np.ndarray]:
+    """Decode a sparse6 string into its number of vertices and arrays of edge
+    ends, u < v, with each edge once even if the data repeats it.
 
     The data is a sequence of (b, x) pairs, with b one bit and x enough bits
     for n - 1. Keeping a current vertex v: b = 1 increments v, then x > v
-    moves v to x, and otherwise gives the edge {x, v}. Padding is ignored.
+    moves v to x, and otherwise gives the edge {x, v}. Padding is ignored, as
+    is everything from the first pair in which x or the incremented v isn't a
+    vertex. Each pair sets v to max(v + b, x), so after a pair, v minus the
+    sum of the b's so far is the running maximum, from 0, of x minus the sum
+    of the b's up to its pair: all the v's are found at once, without
+    stepping through the pairs, and with memory linear in the length of the
+    data rather than quadratic in n.
     """
     data = data.strip()
     if data.startswith(">>sparse6<<"):
         data = data[len(">>sparse6<<"):]
     if not data.startswith(":"):
         raise CertificateError("sparse6 data must start with ':'")
-    n, values = decode_size(decode_values(data[1:], ""))
+    values = np.frombuffer(data[1:].strip().encode(), dtype=np.uint8).astype(np.int64) - 63
+    if not len(values) or values.min() < 0 or values.max() > 63:
+        raise CertificateError("Invalid sparse6 data")
+    head = values[:8].tolist()
+    n, rest = decode_size(head)
+    values = values[len(head) - len(rest):]
     k = max(1, (n - 1).bit_length())
-    bits = [(v >> (5 - i)) & 1 for v in values for i in range(6)]
+    # The 6 bits of each value, most significant first, in (k + 1)-bit pairs
+    bits = np.unpackbits(values.astype(np.uint8)[:, None], axis=1)[:, 2:].ravel()
+    pairs = len(bits) // (k + 1)
+    chunks = bits[:pairs * (k + 1)].reshape(pairs, k + 1)
+    b = chunks[:, 0].astype(np.int64)
+    x = np.zeros(pairs, dtype=np.int64)
+    for i in range(1, k + 1):
+        x = (x << 1) | chunks[:, i]
+    climbs = np.cumsum(b)
+    after = climbs + np.maximum.accumulate(np.maximum(x - climbs, 0))
+    # v incremented by b, before it's compared with x
+    v = np.concatenate([[0], after[:-1]]) + b
+    out_of_range = np.flatnonzero((x >= n) | (v >= n))
+    end = out_of_range[0] if len(out_of_range) else pairs
+    x, v = x[:end], v[:end]
+    if np.any(x == v):
+        raise CertificateError("sparse6 data contains a loop")
+    edges = x < v
+    ends = np.unique(np.stack([x[edges], v[edges]], axis=1), axis=0).reshape(-1, 2)
+    return n, ends[:, 0], ends[:, 1]
+
+
+def decode_sparse6(data: str) -> list[int]:
+    """Decode a sparse6 string into a list of adjacency bitsets."""
+    n, u, v = decode_sparse6_edges(data)
     adj = [0] * n
-    v = 0
-    for index in range(0, len(bits) - k, k + 1):
-        if bits[index]:
-            v += 1
-        x = int("".join(map(str, bits[index + 1:index + k + 1])), 2)
-        if x >= n or v >= n:
-            break
-        if x > v:
-            v = x
-        elif x == v:
-            raise CertificateError("sparse6 data contains a loop")
-        else:
-            adj[x] |= 1 << v
-            adj[v] |= 1 << x
+    for a, b in zip(u.tolist(), v.tolist()):
+        adj[a] |= 1 << b
+        adj[b] |= 1 << a
     return adj
 
 
@@ -135,6 +160,16 @@ def read_graph(cert: Mapping[str, Any]) -> list[int]:
     if fmt not in decoders:
         raise CertificateError("Graph witnesses must use format: graph6 or sparse6")
     return decoders[fmt](read_witness_data(cert))
+
+
+def read_graph_edges(cert: Mapping[str, Any]) -> tuple[int, np.ndarray, np.ndarray]:
+    """Decode a graph witness in graph6 or sparse6 format into its number of
+    vertices and arrays of edge ends, u < v. Unlike read_graph, this decodes
+    sparse6 without adjacency bitsets, so large sparse graphs fit in memory."""
+    if cert["witness"].get("format") == "sparse6":
+        return decode_sparse6_edges(read_witness_data(cert))
+    adj = read_graph(cert)
+    return len(adj), *edge_arrays(adj)
 
 
 def complement(adj: list[int]) -> list[int]:
@@ -243,30 +278,61 @@ def bits(mask: int) -> list[int]:
     return out
 
 
-def girth(adj: list[int]) -> float:
-    """Length of the shortest cycle, or infinity if the graph is acyclic.
+def girth(n: int, u: np.ndarray, v: np.ndarray, limit: float = float("inf")) -> float:
+    """Length of the shortest cycle of a simple graph given by arrays of edge
+    ends, or infinity if it is acyclic. Cycles longer than limit aren't looked
+    for: the result is exact if it is at most limit, and otherwise only known
+    to be more than limit.
 
-    BFS from each vertex: an edge within layer i closes a walk of length
-    2i + 1, and a vertex in layer i + 1 with two neighbors in layer i closes
-    one of length 2i + 2. Each such walk contains a cycle at most that long,
-    and every shortest cycle is found this way from one of its vertices.
+    Breadth-first search from each vertex: an edge within layer i closes a
+    walk of length 2i + 1, and a vertex in layer i + 1 with two neighbors in
+    layer i closes one of length 2i + 2. Each such walk contains a cycle at
+    most that long, and every shortest cycle is found this way from one of
+    its vertices. The searches run from 64 * words vertices at a time, as bits
+    of a row of words per vertex, and the neighbors of a layer are found
+    neighbor slot by slot, keeping the bits reached once (ones) and those
+    reached at least twice (twos).
     """
+    if not len(u):
+        return float("inf")
+    ends = np.concatenate([u, v])
+    degrees = np.bincount(ends, minlength=n)
+    order = np.argsort(ends, kind="stable")
+    slots = np.arange(len(ends)) - np.concatenate([[0], np.cumsum(degrees)[:-1]])[ends[order]]
+    # Row j of the table holds each vertex's jth neighbor, or n, a vertex with
+    # no bits, for vertices with fewer than j + 1 neighbors
+    table = np.full((int(degrees.max()), n), n, dtype=np.int64)
+    table[slots, ends[order]] = np.concatenate([v, u])[order]
+    words = min(8, -(-n // 64))
+    reached, layer = (np.zeros((n + 1, words), dtype=np.uint64) for _ in range(2))
+    ones, twos, both, neighbor = (np.empty((n, words), dtype=np.uint64) for _ in range(4))
     best = float("inf")
-    for source in range(len(adj)):
-        seen = layer = 1 << source
+    for first in range(0, n, 64 * words):
+        roots = np.arange(first, min(first + 64 * words, n))
+        positions = roots - first
+        reached.fill(0)
+        reached[roots, positions // 64] = np.left_shift(np.uint64(1), (positions % 64).astype(np.uint64))
+        layer[:] = reached
         depth = 0
-        while layer and 2 * depth + 1 < best:
-            if any(adj[v] & layer for v in bits(layer)):
+        while 2 * depth + 1 < best and 2 * depth + 1 <= limit:
+            ones.fill(0)
+            twos.fill(0)
+            for row in table:
+                np.take(layer, row, axis=0, out=neighbor)
+                np.bitwise_and(ones, neighbor, out=both)
+                twos |= both
+                ones |= neighbor
+            if np.any(np.bitwise_and(layer[:n], ones, out=both)):
                 best = 2 * depth + 1
                 break
-            next_layer = 0
-            for v in bits(layer):
-                new = adj[v] & ~seen
-                if new & next_layer:
-                    best = min(best, 2 * depth + 2)
-                next_layer |= new
-            seen |= next_layer
-            layer = next_layer
+            # The new layer, in place of ones
+            new = np.bitwise_and(ones, np.bitwise_not(reached[:n], out=both), out=ones)
+            if np.any(np.bitwise_and(twos, new, out=both)):
+                best = 2 * depth + 2
+            if not new.any():
+                break
+            reached[:n] |= new
+            layer[:n] = new
             depth += 1
     return best
 

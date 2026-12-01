@@ -1,0 +1,16 @@
+constant: ramsey-4-9
+bound: lower
+value: 73
+kind: witness
+witness:
+  format: graph6
+  file: ramsey-4-9-lower-73.g6
+submitted_by: tomo3141592653
+date: 2026-12-01
+source: exoo-2005
+notes: >-
+  Exoo's coloring of K72, the 72 x 72 adjacency matrix at https://cs.indstate.edu/ge/RAMSEY/r4.9.72 (linked from the
+  R(4,9) row of the table on his Ramsey constructions page, which prints "> 48" there, apparently a typo for 72). That
+  matrix has clique number 8 and independence number 3, so the witness here is its complement (vertex order kept), with
+  no 4-clique and no independent set of size 9. Converted and checked with this repository's checker by an AI agent
+  (Ayumu, built on Claude Code with Claude Opus 5.5).

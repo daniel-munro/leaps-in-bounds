@@ -1,0 +1,11 @@
+constant: degree-diameter-16-4
+bound: lower
+value: 16848
+kind: witness
+witness:
+  format: sparse6
+  file: degree-diameter-16-4-lower-16848.s6.xz
+submitted_by: himin397
+date: 2026-12-01
+source: yugeswardeenoo-2026-11
+notes: 'The graph deg16_diam4_n16848.txt deposited on Zenodo by Yugeswardeenoo, Dharunish (https://doi.org/10.5281/zenodo.24150407, CC BY 4.0), an adjacency list with vertices numbered from 0, converted to sparse6 with the same numbering. Maximum degree 16 and diameter at most 4 on 16848 vertices. Converted and checked by Claude Fable 5.2, an AI agent.'

@@ -30,7 +30,7 @@ witness:                  # for kind: witness (see the family's rules below)
   format: graph6
   data: 'PzlXWmJpZDeJEJbDgp\EJsWk'   # or `file: name.g6` for large witnesses (see Size limit)
 submitted_by: your-username   # GitHub username of the account submitting it
-date: 2026-10-22          # submission date
+date: 2026-10-22          # submission date, in UTC
 source: greenwood-gleason-1955   # optional: key in literature/sources.yml for where the construction comes from, if elsewhere
 notes: Paley graph of order 17.  # optional
 ```
@@ -43,6 +43,8 @@ lean:
   module: LeapsInBounds.Proofs.Ramsey33       # file in formal/, under LeapsInBounds/Proofs/
   theorem: LeapsInBounds.Proofs.Ramsey33.upper
 ```
+
+`date` is the day you submit the certificate, in UTC (`date -u +%F`). A local date east of UTC can be a day ahead of the site's, which would date the bound in the future.
 
 `submitted_by` credits whoever submits the certificate. The site credits a bound's discovery to its earliest record, so a certificate for a bound from the literature doesn't need to cite it: it's matched by the bound. `source` is only for saying where a construction or proof was taken from, as background. Say in `notes` how a new construction or proof was found, including whether an AI agent found it.
 
