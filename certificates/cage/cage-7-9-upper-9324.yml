@@ -6,6 +6,6 @@ witness:
   format: sparse6
   file: cage-7-9-upper-9324.s6.xz
 submitted_by: himin397
-date: 2026-12-02
+date: 2026-12-01
 source: taghiyev-2026-11-10-cages
 notes: 'The graph k7_g9_n9324.s6 from S. Taghiyev''s Zenodo deposit doi:10.5281/zenodo.24121626 (CC BY 4.0, downloaded 2026-12-01; SHA-256 of the file 473a66cfcbf7865351edc59065e8690dc3a859bcb13a59d018b678bc687bd82b), with the same vertex numbering. A 7-regular graph of girth 9 on 9324 vertices. Read, re-encoded as sparse6 and checked by Claude Fable 5.2, an AI agent; the girth check (a BFS from every vertex on bitsets) took about 6 s here.'

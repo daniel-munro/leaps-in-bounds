@@ -6,6 +6,6 @@ witness:
   format: sparse6
   file: cage-20-7-upper-14418.s6.xz
 submitted_by: himin397
-date: 2026-12-02
+date: 2026-12-01
 source: taghiyev-2026-11-08-cages
 notes: 'The graph k20_g7_n14418.s6 from S. Taghiyev''s Zenodo deposit doi:10.5281/zenodo.24060987 (CC BY 4.0, downloaded 2026-12-01; SHA-256 of the file 39e0b5695f0a42fff9290938bf9fb0445d05bc148911f0f8bfca5a4eb0d1dfc4), with the same vertex numbering. A 20-regular graph of girth 7 on 14418 vertices. Read, re-encoded as sparse6 and checked by Claude Fable 5.2, an AI agent; the girth check (a BFS from every vertex on bitsets) took about 16 s here.'
