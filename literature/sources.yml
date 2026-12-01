@@ -467,8 +467,9 @@ angeltveit-mckay-2018:
   added_by: daniel-munro
 
 exoo-2023:
-  string: "G. Exoo, Indiana State University, A Lower Bound for R(5, 6), manuscript (2023)."
-  date: "2023"
+  string: "G. Exoo, A Lower Bound for R(5,6), arXiv:2310.17099 (2023)."
+  date: "2023-10-26"
+  url: "https://arxiv.org/abs/2310.17099"
   notes: "[Ex25] in https://doi.org/10.37236/21"
   added_by: daniel-munro
 
@@ -1884,7 +1885,7 @@ exoo-et-al-2026:
 
 lazebnik-ustimenko-woldar-1997:
   string: "F. Lazebnik, V.A. Ustimenko and A.J. Woldar, New upper bounds on the order of cages, Electronic Journal of Combinatorics 4(2) (1997) #R13."
-  date: "1997"
+  date: "1996-11-21"
   url: "https://www.combinatorics.org/ojs/index.php/eljc/article/view/v4i2r13"
   notes: "[75] in https://doi.org/10.37236/37, Theorem 16: n(k,g) <= 2k q^(3g/4 - a) for k > 2 and g > 5, where q is the smallest odd prime power with k <= q and a = 4, 11/4, 7/2, 13/4 for g = 0, 1, 2, 3 (mod 4). The survey doesn't print values for these parameters; with q = 7 it gives n(6,9), n(6,10) <= 28812 and n(7,9), n(7,10) <= 33614."
   added_by: daniel-munro
