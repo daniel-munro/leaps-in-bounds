@@ -599,7 +599,7 @@ spherical-covering:
   description_template: "The smallest angular radius, in degrees, such that ${n}$ equal spherical caps of that radius can cover the sphere."
   parameters: [n]
   parameter_values: [[[2, 30]]]
-  added_by: daniel-munro
+  added_by: yuiseki
 
 heilbronn-square:
   name: "Heilbronn triangle problem in a square"
