@@ -1,0 +1,13 @@
+constant: degree-diameter-18-5
+bound: lower
+value: 204120
+kind: witness
+witness:
+  format: generator
+  file: degree-diameter-18-5-lower-204120.py
+  output: sparse6
+  output_sha256: 16a6c34c1f0057eff7be83c4a096609078d3c49247769844d68f058301237f0f
+submitted_by: ramuza0113-sketch
+date: 2026-12-01
+notes: >-
+  Strictly 18-regular simple graph of order 840 * 3^5 = 204120 and diameter 5 in the non-universal small-field regime rho = 6 > q + 1 = 4, constructed by routing the right Cayley controller Cay(PSL_2(7) x Z_5, S) (order 840) through the minimal layered Myhill-Nerode automaton of a rank-one perturbed GF(3)^5 route chart with 2978/3750 controllable reduced words. From K. Hashimoto (Zenodo DOI: 10.5281/zenodo.24732729; code/data DOI: 10.5281/zenodo.24732795). Found with AI-assisted (Google DeepMind Antigravity) GPU/CPU exploration and verified across all 204120^2 pairs by 64-source bitwise C++ BFS.

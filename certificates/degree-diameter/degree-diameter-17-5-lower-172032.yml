@@ -1,0 +1,13 @@
+constant: degree-diameter-17-5
+bound: lower
+value: 172032
+kind: witness
+witness:
+  format: generator
+  file: degree-diameter-17-5-lower-172032.py
+  output: sparse6
+  output_sha256: b9a25cf3484588ffeb057aa61e52dd6b4e1840962481833900f0614f091acd73
+submitted_by: ramuza0113-sketch
+date: 2026-12-01
+notes: >-
+  Strictly 17-regular simple graph of order 168 * 4^5 = 172032 and diameter 5, obtained by extending the 16-regular route-chart lift G(16, 5) with a collision-free passive 1-factor port along the base Klein involution (0 1)(2 3) with identity group voltage and fiber map I_5 (improving the previous 167680 non-regular false-twin bound). From K. Hashimoto (Zenodo DOI: 10.5281/zenodo.24732729; code/data DOI: 10.5281/zenodo.24732795). Found with AI-assisted (Google DeepMind Antigravity) exploration and verified across all 172032^2 pairs by 64-source bitwise C++ BFS.
