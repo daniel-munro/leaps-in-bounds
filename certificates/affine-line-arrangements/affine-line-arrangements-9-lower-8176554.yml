@@ -1,0 +1,30 @@
+constant: affine-line-arrangements-9
+bound: lower
+value: 8176554
+kind: witness
+witness:
+  format: generator
+  file: affine-line-arrangements-9-lower-8176554.py
+  output: lines
+  output_sha256: d5e55545be0c35a2ca648f4211aac6912e043d1eee39181b7dcc8f9a47976408
+submitted_by: seshat1789
+date: 2026-12-01
+attestation:
+  by: OpenAI Codex with GPT-6.2 Astra researchers
+  checker: https://github.com/daniel-munro/leaps-in-bounds/blob/c200214d6a3450ea15ed583570a0fff9b4195e37/scripts/certificates/families/line_arrangement.py
+  command: python -X cpu_count=4 check.py /path/to/leaps-in-bounds witness.txt
+  notes: >-
+    The unchanged upstream family function found 8,176,554 distinct types in
+    8,253,067 rows. The four-worker Windows replay took 5,121.5 seconds.
+    The standalone generator and a separately assembled reference gave the
+    same LF output. The wrapper, commands and complete digest receipts are in
+    https://github.com/seshat1789/leaps-in-bounds/tree/d40642518b28d12bf6c7635248b8dc9bea52f776/research/affine-lines/nine-line-witness
+notes: >-
+  The existing complete general-position generator contributes 3,111,341
+  types. An additional 5,065,213 types have parallel lines. In the dual
+  projective plane, start with integer representatives for all 4,381 uniform
+  realizable nine-point parents. Mark an open edge or a nonoriginal vertex
+  of the lines through their pairs of points. These marks give 3,485,154 and
+  1,580,059 distinct affine types, respectively. OpenAI Codex with GPT-6.2
+  Astra researchers constructed the additional witnesses from the Fukuda,
+  Miyata and Moriyama sign catalog and independently checked the marking orbits.
