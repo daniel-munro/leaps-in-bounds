@@ -3,9 +3,11 @@
 import re
 from typing import Any, Mapping
 
+import numpy as np
+
 from ..errors import CertificateError
 from ..family import Family
-from ..graphs import girth, read_graph
+from ..graphs import girth, read_graph_edges
 
 
 def cage_lean_statement(params: Mapping[str, int], bound: str, value: int) -> tuple[str, list[int]]:
@@ -16,13 +18,17 @@ def cage_lean_statement(params: Mapping[str, int], bound: str, value: int) -> tu
 def cage_check_witness(params: Mapping[str, int], bound: str, value: int, cert: Mapping[str, Any]) -> None:
     """n(k,g) <= value is witnessed by a k-regular graph of girth g on value
     vertices."""
-    adj = read_graph(cert)
-    if len(adj) != value:
-        raise CertificateError(f"Graph has {len(adj)} vertices, but n(k,g) <= {value} needs {value}")
-    if any(neighbors.bit_count() != params["k"] for neighbors in adj):
+    n, u, v = read_graph_edges(cert)
+    if n != value:
+        raise CertificateError(f"Graph has {n} vertices, but n(k,g) <= {value} needs {value}")
+    if np.any(np.bincount(np.concatenate([u, v]), minlength=n) != params["k"]):
         raise CertificateError(f"Graph is not {params['k']}-regular")
-    if girth(adj) != params["g"]:
-        raise CertificateError(f"Graph has girth {girth(adj)}, not {params['g']}")
+    # Cycles longer than g aren't looked for, so a girth above g isn't found exactly
+    found = girth(n, u, v, limit=params["g"])
+    if found < params["g"]:
+        raise CertificateError(f"Graph has girth {found}, not {params['g']}")
+    if found > params["g"]:
+        raise CertificateError(f"Graph has girth more than {params['g']}")
 
 
 FAMILIES = {

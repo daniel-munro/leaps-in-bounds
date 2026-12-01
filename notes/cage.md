@@ -110,3 +110,8 @@ An AI agent (Claude) built or imported witnesses for nine upper bounds from the 
 - **(3,9) 58, (3,13) 272, (3,15) 620:** imported from the SuiteSparse Matrix Collection, whose sequence AG-Monien/cage has 45 cage graphs as Matrix Market files (https://cise.ufl.edu/research/sparse/MM/AG-Monien/cage.tar.gz): `cage_3_9.1` (the first of its 18 graphs on 58 vertices), `cage_3_13` and `cage_3_15`. All 45 were checked for degree and girth. The others are already certified here or worse than the certificates here (its `cage_3_14` has 406 vertices, `cage_4_7` 76, `cage_8_5` 94 and `cage_9_5` 118), and its `cage_9_6` and `cage_10_6` have girth 4, not 6, so they aren't what their names say. Exoo's cage page has nothing for girth up to 16 beyond what was imported on 2026-11-14.
 
 Not done: H(5) for (6,12) 7812 and the larger generalized hexagons and quadrangles ((8,12) 39216 would be far slower to check, by a rough estimate); the 2(k^3 - 2k) graphs of Gács-Héger for (7,8), (11,8), (13,8) and (19,8), whose paper wasn't read.
+
+## D(5,7) and a faster girth check (2026-12-01)
+
+- **(7,10) 33614:** the Lazebnik-Ustimenko graph D(5,7), given as a generator, certifies the bound from Lazebnik, Ustimenko and Woldar 1997 (Theorem A with q = 7).
+- The girth check now runs a numpy bit-parallel search over edge arrays. The large certificates that took 12 to 172 s now take 0.1 to 2.1 s, and a 118,098-vertex D(5,9) checks in about 45 s at about 300 MB. So D(5,q) for (8,10) 104976 and (9,10) 118098 are now within reach, and the "Not done" cases above may be too.
