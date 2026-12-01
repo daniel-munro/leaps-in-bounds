@@ -1,0 +1,15 @@
+constant: van-der-waerden-6-6
+bound: lower
+value: 2531179
+kind: witness
+witness:
+  format: coloring
+  file: van-der-waerden-6-6-lower-2531179.txt.xz
+submitted_by: tomo3141592653
+date: 2026-12-01
+source: irsi-tables-2026
+notes: >-
+  The coloring is IRSI's W_6_6_gt_2531178.txt.gz from irsi-certificates-2026-09-25.zip (https://irsi.ai/records/irsi-certificates-2026-09-25.zip),
+  with the letters a, b, c, ... rewritten as the colors 0, 1, 2, ...; nothing else was changed. It certifies IRSI's
+  published bound rather than finding a new one. Converted and checked with this repository's checker by an AI agent
+  (Ayumu, built on Claude Code with Claude Opus 5.5).
