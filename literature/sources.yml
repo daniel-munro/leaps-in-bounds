@@ -6681,13 +6681,6 @@ kung-1970:
   notes: "Proposed in November 1969: among nine points in a unit square, some three form a triangle of area at most 1/8. Schwartz's solution: three points in a rectangle span at most half its area, and a quadrant contains three of the points; more generally, among 2pq + 1 points some three span at most 1/(2pq), from a p × q grid of rectangles. Goldberg 1972 (Section 2) states the bound H(n) <= 1/(n - 1) for n > 8 as obtained from this problem (an interior point, and the lines from it through the other points), but the solution printed here doesn't give it: it gives H(2pq + 1) <= 1/(2pq), so H(n) <= 1/(n - 1) only for odd n, where n - 1 = 2pq with p = 1. The even-n bounds are cited to Goldberg."
   added_by: daniel-munro
 
-trela-2026-fixed-polygon:
-  string: "D. Trela, The smallest vertex triangle in a fixed polygon, arXiv:2611.33233 (2026)."
-  date: "2026-11-24"
-  url: "https://arxiv.org/abs/2611.33233"
-  notes: "Theorem 1.1 proves that h points in convex position in the unit square determine a triangle of area at most 32/h^3. The Heilbronn-square bounds for n = 9 to 35 recorded here are corollaries not tabulated in the paper: combine this with the 2n-h-2 triangles in a triangulation of the hull of an n-point configuration with h hull vertices."
-  added_by: yuiseki
-
 de-comite-delahaye-2009:
   string: "F. De Comité and J.-P. Delahaye, Automated proofs in geometry: computing upper bounds for the Heilbronn problem for triangles, arXiv:0911.4375."
   date: "2009-11-23"
