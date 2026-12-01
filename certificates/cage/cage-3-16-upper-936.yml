@@ -6,6 +6,6 @@ witness:
   format: sparse6
   file: cage-3-16-upper-936.s6
 submitted_by: himin397
-date: 2026-12-02
+date: 2026-12-01
 source: exoo-et-al-2026
-notes: 'From n936_k3_g16.g6 (genLifts/data/graphs/cage/n936_k3_g16.g6 at commit 8031c913c757) in https://github.com/AGT-Kulak/smallRegGirthGraphs, the repository of Exoo, Goedgebeur, Jooken, Stubbe and Van den Eede for their paper (licensed GPL-3.0; read 2026-12-02), converted from graph6 to sparse6 with the same vertex numbering. A 3-regular graph of girth 16 on 936 vertices. Converted and checked by Claude Fable 5.2, an AI agent.'
+notes: 'From n936_k3_g16.g6 (genLifts/data/graphs/cage/n936_k3_g16.g6 at commit 8031c913c757) in https://github.com/AGT-Kulak/smallRegGirthGraphs, the repository of Exoo, Goedgebeur, Jooken, Stubbe and Van den Eede for their paper (licensed GPL-3.0; read 2026-12-01), converted from graph6 to sparse6 with the same vertex numbering. A 3-regular graph of girth 16 on 936 vertices. Converted and checked by Claude Fable 5.2, an AI agent.'
