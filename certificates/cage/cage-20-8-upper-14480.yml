@@ -1,0 +1,10 @@
+constant: cage-20-8
+bound: upper
+value: 14480
+kind: witness
+witness:
+  format: sparse6
+  file: cage-20-8-upper-14480.s6.xz
+submitted_by: himin397
+date: 2026-12-01
+notes: 'Incidence graph of the symplectic generalized quadrangle W(19): the points of PG(3,19) over the integers mod 19, and the lines totally isotropic for x0y1 - x1y0 + x2y3 - x3y2, a (20,8)-graph on 2(19^3+19^2+19+1) = 14480 vertices. Points are numbered in lexicographic order of their normalized coordinates, and lines in order of first appearance. Built from this classical description by Claude Fable 5.2, an AI agent. The girth check (a BFS from every vertex) took about 274 s here.'
