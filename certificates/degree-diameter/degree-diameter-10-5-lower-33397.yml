@@ -1,0 +1,11 @@
+constant: degree-diameter-10-5
+bound: lower
+value: 33397
+kind: witness
+witness:
+  format: sparse6
+  file: degree-diameter-10-5-lower-33397.s6.xz
+submitted_by: himin397
+date: 2026-12-02
+source: rajiv-2026-09a
+notes: 'The graph graph_d10k5_n33397.edges.xz in data-and-verification.zip of R. Rajiv''s Zenodo deposit https://doi.org/10.5281/zenodo.22907863 (CC BY 4.0, downloaded 2026-12-02; SHA-256 of the zip 9e1d75692a907fafa85209610161d92bb658ce3ec28e6387a98be1c3525ccb0a), an xz-compressed edge list with vertices numbered from 0, converted to sparse6 with the same numbering. Maximum degree 10 and diameter exactly 5 on 33397 vertices. Converted and checked by Claude Fable 5.2, an AI agent; the deposit''s own verifier wasn''t run.'
