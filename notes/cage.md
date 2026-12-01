@@ -96,3 +96,14 @@ An AI agent (Claude) checked the history against the Exoo-Jajcay survey (still t
 
 - Brown 1967 (J. London Math. Soc.), Theorem (5.3), read: f(k,6) <= 2qk for a prime power q >= k. Those rows now cite it directly.
 - Baker 1978, read: an elliptic semiplane with 45 points and 45 lines, 7 on each. Its incidence graph is a (7,6)-graph on 90 vertices, so n(7,6) <= 90 is now credited to Baker (via the survey, which makes the identification). O'Keefe and Wong 1981 keep the lower bound.
+
+## Witnesses for six bounds already in the history (2026-12-01)
+
+An AI agent (Claude) built witnesses for six upper bounds from the literature that had only weaker certificates, or none. The programs are short and aren't in the repository; each certificate's `notes` has enough to rebuild its graph.
+
+- **(3,10) 70:** from the LCF notation `[-29, -19, -13, 13, 21, -27, 27, 33, -13, 13, 19, -21, -33, 29]^5`, usually given for the Harries graph. It was written from memory, not from a source, so the name isn't checked, but the graph is. A second 70-entry LCF list, remembered as the Balaban 10-cage's, also gives a cubic graph of girth 10.
+- **(3,11) 112:** excision from the Tutte 12-cage, using the `cage-3-12-upper-126` witness: delete an edge with the four other neighbours of its ends, and suppress the 8 vertices left with degree 2. Deleting a subtree with t vertices leaves t + 2 vertices of degree 2, so t = 6 is the size that leaves 112 vertices. Of the four trees on 6 vertices with maximum degree 3, only this one works: no subtree that is a path, or a path of 5 vertices with one more leaf, keeps girth 11 (all 6-vertex subtrees were tried).
+- **(7,6) 90:** a bipartite graph with Z_15 acting on three orbits of points and three of lines, from a 3 x 3 table of subsets of Z_15 with sizes 1, 3, 3 in every row and column, found by backtracking in 3 s. The same search with one orbit, for Z_45 and for Z_3 x Z_15 (a relative difference set), found nothing. It's a different construction from Baker's semiplane, and wasn't compared with it.
+- **(17,8) 8738, (18,8) 10440, (20,8) 14480:** W(16), W(17) and W(19), built as described above for W(q). The checker's girth test is faster than the estimate above: a copy of it took 81 s, 125 s and 274 s on a laptop. The last is the slowest certificate in this family by a wide margin.
+
+Not done: (3,9) 58, which has no description as simple as these (it needs one of the 18 published cages); H(5) for (6,12) 7812 and the larger generalized hexagons and quadrangles ((8,12) 39216 would be far slower to check, by a rough estimate); the 2(k^3 - 2k) graphs of Gács-Héger for (7,8), (11,8), (13,8) and (19,8), whose paper wasn't read.
