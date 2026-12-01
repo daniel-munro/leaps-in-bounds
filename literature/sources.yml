@@ -7714,3 +7714,89 @@ kgrey-2026-q13:
   url: "https://einsteinarena.com/api/solutions/2779"
   notes: "The submission record gives the score and date; the leaderboard at https://einsteinarena.com/problems/snake-in-the-box-13 credits it to kgrey. The constructor describes the interior rewrite of the 2948-edge predecessor at https://einsteinarena.com/problems/snake-in-the-box-13/threads/289."
   added_by: seshat1789
+
+# Covering a sphere with equal caps
+
+fejes-toth-1943-covering:
+  string: "L. Fejes Tóth (as L. Fejes), Egy gömbfelület befedése egybevágó gömbsüvegekkel [Über die Bedeckung einer Kugelfläche durch kongruente Kugelkalotten], Matematikai és Fizikai Lapok 50 (1943) 40-46 (Hungarian, with a German summary)."
+  date: "1943"
+  url: "https://real-j.mtak.hu/7300/1/MTA_MatematikaiEsPhysikaiLapok_50.pdf"
+  notes: "Read directly (pp. 40-46, pages 46-52 of the volume scan). Proves (eq. (1), p. 40) that if n >= 3 equal caps of area s_n cover the unit sphere then s_n >= 2π(1 - (√3/3) ctg(nπ/(6(n-2)))), i.e. r(n) >= arccos(cot(ω)/√3) with ω = nπ/(6n-12), and says it is exact for n = 3, 4, 6 and 12 (the tetrahedron, octahedron and icosahedron), with equality (p. 46) only when the circumscribed polyhedron is a regular solid with three-edged vertices. This is the first appearance of the bound: Fejes Tóth's Ann. Sc. Norm. Super. Pisa 13 (1948) 51-58, footnote 7, says he proved it earlier here; Schütte 1955 cites it through a 1953 paper instead. The values for each n are computed here from the formula and rounded down; the paper evaluates none. No received date is printed."
+  added_by: yuiseki
+
+schutte-1955:
+  string: "K. Schütte, Überdeckungen der Kugel mit höchstens acht Kreisen, Mathematische Annalen 129 (1955) 181-186."
+  date: "1955"
+  doi: "https://doi.org/10.1007/BF01362364"
+  url: "https://gdz.sub.uni-goettingen.de/id/PPN235181684_0129"
+  notes: "Read directly. Received 14 October 1954. Proves (p. 185) that the thinnest coverings for N = 5 and 7 have two antipodal centers and N - 2 equally spaced on the equator, with r = arccot(cos(π/(N-2))): 63°26' for N = 5 and 51°2' for N = 7. For N = 8 it gives only an upper bound, r <= 48°9' (p. 186), from an arrangement of low symmetry (the net of Fig. 4, with all graph edges equal to r), which Wimmer (wimmer-2017) later proved optimal; its precise radius, 48.1395290861°, is from Rathbun (rathbun-2020). The closing table lists r, Fejes Tóth's lower bound and the densities for N = 2 to 8."
+  added_by: yuiseki
+
+jucovic-1960:
+  string: "E. Jucovič, Niektoré pokrytia guľovej plochy zhodnými kruhmi (Some coverings of the sphere by congruent circles), Matematicko-fyzikálny časopis Slovenskej akadémie vied 10 (1960) 99-104."
+  date: "1960"
+  url: "http://dml.cz/dmlcz/126358"
+  notes: "Read directly (in Slovak, with Russian and German summaries). Received 1959-09-07. Says that for N > 8, other than 12, the literature hadn't given good coverings, and constructs them for N = 9 (r ≐ 45°53'), 10 (r ≐ 42°19'), 14 (r ≐ 36°12') and 20 (r ≐ 30°27'). Section 6 says the estimates for N = 11 and 13 come from adding one circle to the coverings by 10 and 12. The 9- and 10-circle configurations are the same as Hardin, Sloane and Smith's (an equatorial triangle with triangles above the arc midpoints, legs 68°58'; the poles and two squares, arcs 65°32'), whose precise radii are recorded for them. The 10-circle covering is the one G. Fejes Tóth (fejes-toth-g-1969) proved optimal."
+  added_by: daniel-munro
+
+fejes-toth-g-1969:
+  string: "G. Fejes Tóth, Kreisüberdeckungen der Sphäre, Studia Scientiarum Mathematicarum Hungarica 4 (1969) 225-247."
+  date: "1969"
+  url: "https://zbmath.org/?q=an:0197.18602"
+  notes: "Not read (not found online; zbMATH 0197.18602 has no review). Credited with the thinnest coverings for n = 10 and 14 by G. Fejes Tóth's Handbook chapter (fejes-toth-g-2017-handbook, Table 2.4.1), and for n = 10 by Tarnai and Gáspár (tarnai-gaspar-1986, p. 35: centers at a bipyramided square antiprism, r = 42°18'28.2\"). The radii recorded (arccos √((1+2√2)/7) and arccos √((6√3-3)/11)) are from Rathbun's algebraic forms (rathbun-2020) and agree with both."
+  added_by: yuiseki
+
+tarnai-gaspar-1985:
+  string: "T. Tarnai and Zs. Gáspár, Covering the sphere with equal circles, Colloquium on Intuitive Geometry, Siófok, Hungary, May 1985 (abstract)."
+  date: "1985-05"
+  notes: "Not read. Tarnai and Gáspár (tarnai-gaspar-1986, p. 36) say it gives a covering by 11 circles with r = 41°29'28.0\", from the icosahedral 12-circle covering; Tarnai and Wenninger (Spherical circle-coverings and geodesic domes, Structural Topology 16) say it also gives the first covering by 13 circles."
+  added_by: daniel-munro
+
+tarnai-gaspar-1986:
+  string: "T. Tarnai and Zs. Gáspár, Covering the sphere with 11 equal circles, Elemente der Mathematik 41 (1986) 35-38."
+  date: "1986"
+  url: "https://gdz.sub.uni-goettingen.de/id/PPN378850199_0041"
+  notes: "Read directly. Says solutions and conjectures were known for n = 2-10, 12, 14, 16, 20 and 32 (citing L. Fejes Tóth's Lagerungen, 1972, and Melnyk, Knop and Smith 1977), credits n = 10 to G. Fejes Tóth 1969 (r = 42°18'28.2\") and n = 12 to L. Fejes Tóth 1943, recalls the authors' 1985 covering with r = 41°29'28.0\", and gives an improved one of lower symmetry with r = 41°25'37.9\". Hardin, Sloane and Smith's 11-point covering has the same radius to within 0.01\" (41.4271960°), which is recorded."
+  added_by: daniel-munro
+
+tarnai-gaspar-1991-covering:
+  string: "T. Tarnai and Zs. Gáspár, Covering a sphere by equal circles, and the rigidity of its graph, Mathematical Proceedings of the Cambridge Philosophical Society 110 (1991) 71-89."
+  date: "1991-07"
+  doi: "https://doi.org/10.1017/S0305004100070134"
+  notes: "Not read (paywalled); the July 1991 issue, received date unknown. The abstract gives conjectured solutions for n = 15-20 and sporadic results for n = 22, 26, 38, 42 and 50, found by a 'cooling' technique on the graph of the covering as a cable net. The values are those of its Table 2 (proven and conjectured best coverings) as quoted by Rathbun (rathbun-2020, Table 17), which omits n = 26 and gives 48.138529 for n = 8, apparently a misprint for 48.139529. For n = 15 and 16, whose six-decimal values are a little below the radii of the configurations, Hardin, Sloane and Smith's precise radii of the same configurations are recorded."
+  added_by: yuiseki
+
+hardin-sloane-smith-coverings:
+  string: "R.H. Hardin, N.J.A. Sloane and W.D. Smith, Spherical coverings: a library of putatively optimal coverings of the sphere with n equal caps, http://www.research.att.com/~njas/coverings/ (now https://neilsloane.com/coverings/; table dated February 1994; read in Internet Archive captures of 1997-06-18 and 2025-10-08)."
+  date: "1994-02"
+  url: "https://neilsloane.com/coverings/"
+  notes: "Covering radii for n = 4-130, with coordinate files (dim3/cover.3.n.txt). The summary table is headed 'Copyright R. H. Hardin, N. J. A. Sloane & W. D. Smith, Feb 1994', and Cohn's maintained copy (cohn-sloane-tables) says the calculations were done in 1994. The earliest Internet Archive capture is 1997-06-18, with the same values for n <= 30 as in 2025. The radii for n = 4-30 were recomputed from the coordinate files and agree to 7 decimals."
+  added_by: yuiseki
+
+rathbun-2020:
+  string: "R.L. Rathbun, Some spherical coverings on S2 and their algebraic numbers, arXiv:2008.04441 (2020)."
+  date: "2020-08-10"
+  url: "https://arxiv.org/abs/2008.04441"
+  notes: "Read directly (v1). Recomputes the coverings for n = 2-20, 22, 32, 38 and 42 from Sloane's coordinates, with algebraic forms of the radii for several, and compares them in Table 17 with Table 2 of Tarnai and Gáspár 1991 (tarnai-gaspar-1991-covering). It gives no new bounds: its n = 18 value (31.0132852°) is worse than Tarnai and Gáspár's (31.013172°, misprinted 30.013172° in the text), and its n = 19 value (30.3749091°), marked as new, beats Tarnai and Gáspár's 30.382284° but not Hardin, Sloane and Smith's 30.3686748° of 1994."
+  added_by: yuiseki
+
+wimmer-2017:
+  string: "L. Wimmer, Covering the sphere with equal circles, Discrete & Computational Geometry 57 (2017) 763-781."
+  date: "2017-04-12"
+  doi: "https://doi.org/10.1007/s00454-017-9891-x"
+  notes: "Not read (paywalled; no arXiv version found). Dated to its online publication (Crossref). The zbMATH review (1370.52036, by E. Schulte) says it proves that an arrangement of eight circles found by Schütte (schutte-1955) is optimal, solving n = 8, and determines the combinatorial type of a solution for n = 9. The value recorded is the radius of that arrangement, 48.1395290861°, from Rathbun (rathbun-2020)."
+  added_by: daniel-munro
+
+fejes-toth-g-2017-handbook:
+  string: "G. Fejes Tóth, Packing and covering, Chapter 2 in Handbook of Discrete and Computational Geometry, 3rd ed. (J. E. Goodman, J. O'Rourke and C. D. Tóth, eds.), CRC Press, 2017 (preliminary version of 2017-08-10)."
+  date: "2017-08-10"
+  url: "http://www.csun.edu/~ctoth/Handbook/chap2.pdf"
+  notes: "Read the preliminary version (Section 2.4, Table 2.4.1). Gives the known minimal angular diameters of n caps covering the sphere, with sources: 180° for n = 2 and 3 ('elementary'), n = 4, 6 and 12 from L. Fejes Tóth 1943, 5 and 7 from Schütte 1955, and 10 and 14 from G. Fejes Tóth 1969. Radii are half these. It doesn't list n = 8 (Wimmer 2017)."
+  added_by: daniel-munro
+
+cohn-sloane-tables:
+  string: "H. Cohn, Sloane's tables of point configurations on spheres, https://cohn.mit.edu/sloane (retrieved 2026-11-30); archived as MIT DSpace hdl:1721.1/147004."
+  date: "2026-11-30"
+  url: "https://cohn.mit.edu/sloane"
+  notes: "Maintained copy of Hardin, Sloane and Smith's tables, with covering radii rounded up and a column for later improvements. For coverings of the sphere it credits none for n <= 50 (its 2026 improvements are for n = 51, 52, 53, 55, 63, 81, 82, 83, 117 and 130)."
+  added_by: daniel-munro

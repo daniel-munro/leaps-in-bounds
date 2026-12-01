@@ -378,6 +378,19 @@ lebesgue-universal-cover:
   - "Duff 1980 (C. R. Math. Rep. Acad. Sci. Canada 2, 37-42) gives a smaller non-convex cover, of area 0.84413570 according to Gibbs 2014; the non-convex variant isn't tracked."
 
 
+spherical-covering:
+  status: partial
+  reviewed: 2026-11-30
+  sources: [fejes-toth-g-2017-handbook, hardin-sloane-smith-coverings, cohn-sloane-tables, rathbun-2020, fejes-toth-1943-covering, schutte-1955, jucovic-1960, tarnai-gaspar-1986]
+  gaps:
+  - "Tarnai and Gáspár 1991 (Math. Proc. Cambridge Philos. Soc. 110, 71-89) is paywalled and read only through Rathbun's Table 17, which omits n = 26 and gives 48.138529 for n = 8 (apparently a misprint for 48.139529). Its received date, its account of which n were proved, and its 26-circle covering aren't known."
+  - "G. Fejes Tóth 1969 (Studia Sci. Math. Hungar. 4, 225-247) isn't online; its solutions for n = 10 and 14 are cited through the Handbook and Tarnai and Gáspár 1986. Whether it has other coverings or lower bounds isn't known."
+  - "Wimmer 2017 (DCG 57, 763-781), which solves n = 8, is paywalled; the result is from its zbMATH review and the value from Rathbun's algebraic form of Schütte's arrangement."
+  - "Tarnai and Gáspár's 1985 Intuitive Geometry abstract, L. Fejes Tóth's Lagerungen (2nd ed. 1972), Melnyk, Knop and Smith 1977 (Can. J. Chem. 55, 1745-1761) and Tarnai and Gáspár 1999 (Proc. R. Soc. A 455, 4131-4143) weren't read. Tarnai and Gáspár 1986 say coverings were conjectured before 1986 for n = 16, 20 and 32, citing the book and Melnyk et al.; the one for 16, and any for n = 21-30 before Hardin, Sloane and Smith 1994, aren't recorded. The 13-circle covering is credited to Tarnai and Gáspár 1991, though Tarnai and Wenninger say it first appeared in the 1985 abstract."
+  - "Schütte's (n = 8) and Jucovič's (n = 9, 10) configurations are recorded with the precise radii of the same configurations from Rathbun and Hardin, Sloane and Smith; the papers give 48°9', 45°53' and 42°19'. Jucovič's r(11) <= r(10) and r(13) <= r(12), by adding one circle, are recorded because the paper states them."
+  - "Lower bounds for n other than 2-8, 10, 12 and 14 come only from L. Fejes Tóth's 1943 inequality, computed here and rounded down. No later bound for a specific n <= 30 was found (zbMATH, arXiv and web searches to 2026-11-30)."
+  - "Hardin, Sloane and Smith's library is dated to the February 1994 copyright line of its table; the earliest Internet Archive capture is 1997-06-18."
+
 tammes:
   status: complete
   reviewed: 2026-11-23

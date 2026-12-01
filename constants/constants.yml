@@ -1877,6 +1877,56 @@ tammes-30:
     generated: tammes-30.svg
     alt_text: "30 points on a sphere with the largest least angle known, and arcs joining the pairs at the least angle; points on the far side are faint"
 
+spherical-covering-2:
+  image:
+    generated: spherical-covering-2.svg
+    alt_text: "2 antipodal points on a sphere, each the center of a hemisphere, which cover the sphere; points and circles on the far side are faint"
+
+spherical-covering-3:
+  image:
+    generated: spherical-covering-3.svg
+    alt_text: "3 points equally spaced on the equator of a sphere, each the center of a hemisphere, which cover the sphere; points and circles on the far side are faint"
+
+spherical-covering-4:
+  image:
+    generated: spherical-covering-4.svg
+    alt_text: "The 4 vertices of a regular tetrahedron on a sphere, with the caps of radius 70.53° around them, which cover the sphere; points and circles on the far side are faint"
+
+spherical-covering-5:
+  image:
+    generated: spherical-covering-5.svg
+    alt_text: "The two poles and 3 points equally spaced on the equator of a sphere, with the caps of radius 63.43° around them, which cover the sphere; points and circles on the far side are faint"
+
+spherical-covering-6:
+  image:
+    generated: spherical-covering-6.svg
+    alt_text: "The 6 vertices of a regular octahedron on a sphere, with the caps of radius 54.74° around them, which cover the sphere; points and circles on the far side are faint"
+
+spherical-covering-7:
+  image:
+    generated: spherical-covering-7.svg
+    alt_text: "The two poles and 5 points equally spaced on the equator of a sphere, with the caps of radius 51.03° around them, which cover the sphere; points and circles on the far side are faint"
+
+spherical-covering-8:
+  image:
+    generated: spherical-covering-8.svg
+    alt_text: "Schütte's 8 points on a sphere, with the caps of radius 48.14° around them, which cover the sphere; points and circles on the far side are faint"
+
+spherical-covering-10:
+  image:
+    generated: spherical-covering-10.svg
+    alt_text: "10 points on a sphere at the vertices of a square antiprism and its two poles, with the caps of radius 42.31° around them, which cover the sphere; points and circles on the far side are faint"
+
+spherical-covering-12:
+  image:
+    generated: spherical-covering-12.svg
+    alt_text: "The 12 vertices of a regular icosahedron on a sphere, with the caps of radius 37.38° around them, which cover the sphere; points and circles on the far side are faint"
+
+spherical-covering-14:
+  image:
+    generated: spherical-covering-14.svg
+    alt_text: "14 points on a sphere, with the caps of radius 34.94° around them, which cover the sphere; points and circles on the far side are faint"
+
 heilbronn-square-3:
   image:
     generated: heilbronn-square-3.svg
