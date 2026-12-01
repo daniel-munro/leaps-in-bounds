@@ -1,0 +1,27 @@
+constant: affine-line-arrangements-8
+bound: lower
+value: 958571
+kind: witness
+witness:
+  format: generator
+  file: affine-line-arrangements-8-lower-958571.py
+  output: lines
+  output_sha256: 4496126c3009d8d82dd4c446aef2c04653cc7e5af13dc38acb42ffe99957e682
+submitted_by: seshat1789
+date: 2026-12-01
+notes: >-
+  Explicit integer realizations for each affine type whose projective
+  completion has at most two triple points and no point of higher
+  multiplicity. GPT-6.2 Astra computed the realizations from the rank-three,
+  nine-element realizable chirotopes classified by Fukuda, Miyata and
+  Moriyama (2013, https://arxiv.org/abs/1204.0645). The coordinates solve
+  orientation and collinearity constraints derived from those sign tables.
+  The generator stores 4381 projective types in general position and
+  74837 with two collinear triples in the dual. Resolving one collinearity
+  in selected representatives gives all 27696 single-triple types. Assigning
+  each of the nine lines the role of the line at infinity in turn emits
+  962226 integer arrangements. The 958571 distinct affine types comprise
+  38609 from general position, 248455 from one projective triple, and
+  671507 from two. Repetitions arise when a symmetry relates choices of
+  the line at infinity. This is an explicit witness for part of the full
+  classification.

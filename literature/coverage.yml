@@ -195,7 +195,7 @@ affine-line-arrangements:
   sources: [oeis-a241600-lines-on-plane, finschi-2001, forcey-2025, finschi-catalog, bjorner-et-al-1993]
   gaps:
   - "Grünbaum, Arrangements and Spreads (1972), p. 4, cited by A241600, wasn't read (the archive.org copy is lending-only); it may give the counts for up to 4 or 5 lines before Finschi 2001."
-  - "No literature lower bound for 8 or more lines is recorded. One of 460780 follows from the 460779 realizable rank-3 oriented matroids on 9 elements (Fukuda, Miyata and Moriyama 2012), plus all lines parallel, and Finschi's 4134940 could be lowered by at least 274 for the non-realizable ones, but no source states either."
+  - "No literature lower bound for 8 or more lines is recorded. The 460779 realizable rank-3 oriented matroids on 9 elements (Fukuda, Miyata and Moriyama 2012) would imply one of 460780 for 8 lines, but the certificate for 958571 already exceeds it. Finschi's 4134940 could be lowered by at least 274 for the non-realizable ones, but no source states it."
   notes: "The family counts combinatorial types (see the formal statement), which is what Finschi's abstract types bound. A241600 is defined by rigid isotopy; its terms for up to 7 lines were computed as types, and the upper bounds for 8 or more lines bound A241600 only if isotopy classes and types agree there. Cutler, Karlsson and Sloane (arXiv:2511.15864, v4 2026-07-18), Forcey (arXiv:2504.11461) and the A241600 history were checked, with nothing new; A241600(8) = 4134940 was proposed on OEIS in May 2025 and withdrawn."
 
 affine-line-arrangements-general-position:
@@ -245,7 +245,7 @@ weak-schur:
 snake-in-the-box:
   status: complete
   reviewed: 2026-11-23
-  sources: [minortriad-snake, uga-sib-records, uga-sib-records-2013, casella-potter-2005a, lukito-2000, bitterman-2004, drapela-2015, meyerson-et-al-2014, allison-paulusma-2016b, taylor-2026, pettersson-2015, kinny-2012, kinny-2012b, ostergard-pettersson-2014-snake, hood-et-al-2013, evdokimov-2014, emelyanov-lukito-2000]
+  sources: [ancientscience-2026-q13, kgrey-2026-q13, minortriad-snake, uga-sib-records, uga-sib-records-2013, casella-potter-2005a, lukito-2000, bitterman-2004, drapela-2015, meyerson-et-al-2014, allison-paulusma-2016b, taylor-2026, pettersson-2015, kinny-2012, kinny-2012b, ostergard-pettersson-2014-snake, hood-et-al-2013, evdokimov-2014, emelyanov-lukito-2000]
   gaps:
   - "Many recent lower bounds are preprints or personal communications from Tom Ace's page (#43)."
   - "Potter et al. 1994, Abbott-Katchalski 1991, Rajan-Shende 1999, Kochut 1996, Hood-Sawada-Wong 2010 and Meyerson et al.'s CIES 2014 paper weren't read (not online or paywalled). Their bounds come from Kinny's ECAI 2012 paper (Table 2), Pettersson's thesis (Table 4.1), Casella-Potter 2005, Bitterman 2004, Drapela 2015, Meyerson's thesis and the University of Georgia pages."

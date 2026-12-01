@@ -1,0 +1,10 @@
+constant: van-der-waerden-5-3
+bound: lower
+value: 171
+kind: witness
+witness:
+  format: coloring
+  data: '43010140032213313102323122044300303240403442110220204121201143324424213434233100411414301014003221331310232312204430030324040344211022020412120114332442421343423310041141'
+submitted_by: 'himin397'
+date: 2026-12-01
+notes: 'A 5-coloring of Z_85 with no monochromatic 3-term arithmetic progression mod 85, repeated for 2 periods. Since 85 is odd, a 3-term progression in 0..169 whose difference is not divisible by 85 reduces to three distinct residues in progression mod 85, and no difference divisible by 85 fits in 170 integers. Found by an AI agent (Claude, Fable 5.2) with a tabu search (min-conflicts with incremental conflict counts) over colorings of Z_85, from a random coloring. It matches the bound of heule-2009.'

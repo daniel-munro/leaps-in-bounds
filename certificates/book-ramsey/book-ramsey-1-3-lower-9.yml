@@ -1,0 +1,10 @@
+constant: book-ramsey-1-3
+bound: lower
+value: 9
+kind: witness
+witness:
+  format: graph6
+  data: 'GSV@Z?'
+submitted_by: 'himin397'
+date: 2026-12-01
+notes: 'Found by an AI agent (Claude, Fable 5.2) with a tabu search over the graphs on 8 vertices (single edge flips), minimising the excess of common neighbours over all pairs. The ends of every edge have at most 0 common neighbours, and the ends of every non-edge at most 2 common non-neighbours.'

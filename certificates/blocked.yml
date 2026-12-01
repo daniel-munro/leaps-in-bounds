@@ -10,7 +10,7 @@
 #
 # A search that fell short of a record belongs in notes/<family>.md, not here.
 
-- constants: [kissing-number-17, kissing-number-18, kissing-number-19, kissing-number-20, kissing-number-21]
+- constants: [kissing-number-19, kissing-number-21]
   bound: lower
   reason: needs-format
   checked: 2026-10-30
