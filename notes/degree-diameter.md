@@ -91,7 +91,7 @@ An AI agent (Claude) converted 20 adjacency lists from six of Yugeswardeenoo's Z
 - The DOIs in `literature/sources.yml` for these deposits are sometimes Zenodo's concept DOI. The files are under the version's own record id (for example 23624117 resolves to version 23691325, and 23936152 to 23936153), which is what `https://zenodo.org/api/records/<id>` returns in `id`.
 - de Messieres' deposit (zenodo.23176213) now holds only the (5,7) graph on 5894 vertices, so his (7,4) 684 wasn't available from its latest version. Graphs above 45,000 vertices and the Cayley parameter files (`.json`) weren't tried.
 
-## Rajiv's deposited graphs imported (2026-12-02)
+## Rajiv's deposited graphs imported (2026-12-01)
 
 An AI agent (Claude) converted nine graphs from five of Rajiv's Zenodo deposits (zenodo.22907863, 22928337, 23052995, 23057003 and 23788455; all CC BY 4.0) to sparse6, keeping the vertex numbering. Each deposit has a `data-and-verification.zip` holding the graphs as edge lists (`graph_*.edges` or `.edges.xz`) or as adjacency lists with line i giving the neighbours of vertex i (`.adj` or `.adj.xz`). Each graph was checked for maximum degree and for diameter at most k, and also that its diameter isn't at most k - 1. The deposits' own verifiers weren't run.
 

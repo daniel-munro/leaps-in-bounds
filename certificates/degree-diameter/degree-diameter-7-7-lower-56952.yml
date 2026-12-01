@@ -6,6 +6,6 @@ witness:
   format: sparse6
   file: degree-diameter-7-7-lower-56952.s6.xz
 submitted_by: himin397
-date: 2026-12-02
+date: 2026-12-01
 source: rajiv-2026-09b
-notes: 'The graph graph_d7_k7_n56952.adj.xz in data-and-verification.zip of R. Rajiv''s Zenodo deposit https://doi.org/10.5281/zenodo.22928337 (CC BY 4.0, downloaded 2026-12-02; SHA-256 of the zip 299d8d43ace5a433f562089202978c8d9c58f21eb458bf601bb1f0ea37aded41), an xz-compressed list with one line of neighbours per vertex with vertices numbered from 0, converted to sparse6 with the same numbering. Maximum degree 7 and diameter exactly 7 on 56952 vertices. Converted and checked by Claude Fable 5.2, an AI agent; the deposit''s own verifier wasn''t run.'
+notes: 'The graph graph_d7_k7_n56952.adj.xz in data-and-verification.zip of R. Rajiv''s Zenodo deposit https://doi.org/10.5281/zenodo.22928337 (CC BY 4.0, downloaded 2026-12-01; SHA-256 of the zip 299d8d43ace5a433f562089202978c8d9c58f21eb458bf601bb1f0ea37aded41), an xz-compressed list with one line of neighbours per vertex with vertices numbered from 0, converted to sparse6 with the same numbering. Maximum degree 7 and diameter exactly 7 on 56952 vertices. Converted and checked by Claude Fable 5.2, an AI agent; the deposit''s own verifier wasn''t run.'
