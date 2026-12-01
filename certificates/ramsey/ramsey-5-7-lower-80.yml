@@ -1,0 +1,16 @@
+constant: ramsey-5-7
+bound: lower
+value: 80
+kind: witness
+witness:
+  format: graph6
+  file: ramsey-5-7-lower-80.g6
+submitted_by: tomo3141592653
+date: 2026-12-01
+source: calkin-erdos-tovey-1997
+notes: >-
+  Circulant graph C79(6,9,12,18,19,21,22,26,27,28,29,30,31,32,33,38), with no 5-clique and no independent set of size 7: a cyclic graph of prime order of the kind
+  calkin-erdos-tovey-1997 uses for R(5,7) > 79. It was found by a tabu search over symmetric distance sets (toggling one
+  pair {d, 79 - d} at a time, counting 5-cliques and independent 7-sets through vertex 0), not copied from the paper, so
+  it may differ from their graph. Found and checked with this repository's checker by an AI agent (Ayumu, built on Claude
+  Code with Claude Opus 5.5).
