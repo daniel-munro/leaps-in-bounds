@@ -467,8 +467,9 @@ angeltveit-mckay-2018:
   added_by: daniel-munro
 
 exoo-2023:
-  string: "G. Exoo, Indiana State University, A Lower Bound for R(5, 6), manuscript (2023)."
-  date: "2023"
+  string: "G. Exoo, A Lower Bound for R(5,6), arXiv:2310.17099 (2023)."
+  date: "2023-10-26"
+  url: "https://arxiv.org/abs/2310.17099"
   notes: "[Ex25] in https://doi.org/10.37236/21"
   added_by: daniel-munro
 
@@ -1884,7 +1885,7 @@ exoo-et-al-2026:
 
 lazebnik-ustimenko-woldar-1997:
   string: "F. Lazebnik, V.A. Ustimenko and A.J. Woldar, New upper bounds on the order of cages, Electronic Journal of Combinatorics 4(2) (1997) #R13."
-  date: "1997"
+  date: "1996-11-21"
   url: "https://www.combinatorics.org/ojs/index.php/eljc/article/view/v4i2r13"
   notes: "[75] in https://doi.org/10.37236/37, Theorem 16: n(k,g) <= 2k q^(3g/4 - a) for k > 2 and g > 5, where q is the smallest odd prime power with k <= q and a = 4, 11/4, 7/2, 13/4 for g = 0, 1, 2, 3 (mod 4). The survey doesn't print values for these parameters; with q = 7 it gives n(6,9), n(6,10) <= 28812 and n(7,9), n(7,10) <= 33614."
   added_by: daniel-munro
@@ -2593,9 +2594,51 @@ halfar-2026-11-11:
   notes: "Pantone's construction of W-0099 with a different choice of square flips. Checked by the Almanac on 2026-11-11."
   added_by: daniel-munro
 
+djokovic-2026-11-26:
+  string: "S. Djokovic, n = 9 superpermutation of length 408,705, Superpermutation Almanac word W-0192 (2026-11-26)."
+  date: "2026-11-26"
+  url: "https://superpermutations.com/w/W-0192"
+  notes: "A lifted K = 7 loop selection with a lower floor than W-0103, finished by iterated local search. Checked by the Almanac on 2026-11-26 (02:16 UTC)."
+  added_by: daniel-munro
+
+pantone-2026-11-26:
+  string: "J. Pantone, n = 9 superpermutation of length 408,702, Superpermutation Almanac word W-0202 (2026-11-26)."
+  date: "2026-11-26"
+  url: "https://superpermutations.com/w/W-0202"
+  notes: "Eight rows of the selection recovered from Djokovic's W-0192 changed, completed with Halfar's construction and local search. Checked by the Almanac on 2026-11-26 (10:38 UTC)."
+  added_by: daniel-munro
+
+shin-2026-11-27:
+  string: "J. Shin, n = 9 superpermutation of length 408,699, Superpermutation Almanac word W-0205 (2026-11-27)."
+  date: "2026-11-27"
+  url: "https://superpermutations.com/w/W-0205"
+  notes: "Submitted without a description. Checked by the Almanac on 2026-11-27 (00:46 UTC)."
+  added_by: daniel-munro
+
+djokovic-2026-11-27:
+  string: "S. Djokovic, n = 9 superpermutation of length 408,698, Superpermutation Almanac word W-0206 (2026-11-27)."
+  date: "2026-11-27"
+  url: "https://superpermutations.com/w/W-0206"
+  notes: "W-0205's layout moved onto Djokovic's balanced K = 7 selection. Checked by the Almanac on 2026-11-27 (05:23 UTC)."
+  added_by: daniel-munro
+
+tholsh-2026-11-29:
+  string: "Tholsh (GitHub), n = 9 superpermutation of length 408,695, Superpermutation Almanac word W-0237 (2026-11-29)."
+  date: "2026-11-29"
+  url: "https://superpermutations.com/w/W-0237"
+  notes: "A new selection tiling the seven-symbol occupation space with cells from icosahedral (A5) relations among Djokovic's operators. Checked by the Almanac on 2026-11-29 (03:55 UTC)."
+  added_by: daniel-munro
+
+halfar-2026-11-29:
+  string: "J. Halfar, n = 9 superpermutation of length 408,691, Superpermutation Almanac word W-0245 (2026-11-29)."
+  date: "2026-11-29"
+  url: "https://superpermutations.com/w/W-0245"
+  notes: "A search over changes to Tholsh's W-0237 tiling, each candidate's completion solved exactly; every permutation occurs exactly once. Checked by the Almanac on 2026-11-29 (22:09 UTC). Earlier the same day Halfar submitted W-0239, of length 408,692."
+  added_by: daniel-munro
+
 superpermutation-almanac:
-  string: "The Superpermutation Almanac (retrieved 2026-11-19)."
-  date: "2026-11-19"
+  string: "The Superpermutation Almanac (retrieved 2026-12-01)."
+  date: "2026-12-01"
   url: "https://superpermutations.com/"
   notes: "J. Pantone's database of superpermutation bounds for n = 3 to 14, launched 2026-11-10. It checks words automatically and builds Lean proofs, and its JSON API (/api/records, /api/bounds, /api/words, /api/events) lists every bound with its credit, date and evidence."
   added_by: daniel-munro
@@ -3142,6 +3185,29 @@ forcey-2025:
   url: "https://arxiv.org/abs/2504.11461"
   notes: "Open Problem 14 (p. 18) gives 4134940 for 8 lines, from Finschi's table, which counts abstract types including non-stretchable ones."
   added_by: daniel-munro
+
+finschi-fukuda-2003:
+  string: "L. Finschi and K. Fukuda, Combinatorial generation of small point configurations and hyperplane arrangements, in Discrete and Computational Geometry: The Goodman-Pollack Festschrift, Algorithms and Combinatorics 25, Springer, 2003, pp. 425-440."
+  date: "2003"
+  doi: "https://doi.org/10.1007/978-3-642-55566-4_19"
+  url: "https://www.cs.mcgill.ca/~fukuda/download/paper/cgspc020924.pdf"
+  notes: "Table 3 (number of abstract dissection types) gives 4134939 for d = 2, n + 1 = 9 among all abstract dissection types, the count already in finschi-2001."
+  added_by: seshat1789
+
+fukuda-miyata-moriyama-2012:
+  string: "K. Fukuda, H. Miyata and S. Moriyama, Complete enumeration of small realizable oriented matroids, Discrete Comput. Geom. 49 (2013) 359-381, arXiv:1204.0645."
+  date: "2012-04-03"
+  doi: "https://doi.org/10.1007/s00454-012-9470-0"
+  url: "https://arxiv.org/abs/1204.0645"
+  notes: "Theorem 1.1(b): of the 461053 reorientation classes in OM(3,9), 460779 are realizable and 274 aren't. Section 4 and Theorem 4.1: realizations were found for 460778, and the remaining one, Perles' configuration, is the only irrational one in OM(3,9). With the line at infinity, these bound the combinatorial types of 8 affine lines, but the paper doesn't state such a bound."
+  added_by: seshat1789
+
+pak-wilson-2014:
+  string: "I. Pak and S. Wilson, Geometric realizations of polyhedral complexes, preprint."
+  date: "2014"
+  url: "https://www.math.ucla.edu/~pak/papers/Fary-full31.pdf"
+  notes: "Lemma 3.1 (p. 4) and Figure 1 give the 9-point Perles configuration and its collinearities, and say it's irrational, citing Grünbaum. Undated; dated by the PDF's last-modified date (2014-11-23), since no arXiv version or journal publication was found."
+  added_by: seshat1789
 
 christ-2011:
   string: "T. Christ, Discrete Descriptions of Geometric Objects, Dissertation, ETH Zürich, 2011, with the Database of Combinatorially Different Simple Line Arrangements."
@@ -6185,9 +6251,10 @@ tammes-1930:
   added_by: daniel-munro
 
 fejes-toth-1942:
-  string: "L. Fejes Tóth, Die regulären Polyeder als Lösungen von Extremalaufgaben, Matematikai és Természettudományi Értesítő 61 (1942) 471-478 (Hungarian, with a German summary)."
+  string: "L. Fejes Tóth (as L. Fejes), A szabályos testek, mint szélsőértékfeladatok megoldásai [Die regulären Polyeder als Lösungen von Extremalaufgaben], Matematikai és Természettudományi Értesítő 61 (1942) 471-477 (Hungarian, with a German summary)."
   date: "1942"
-  notes: "Not read. Cited by Fejes Tóth (fejes-toth-1943, footnote 1, as in press in December 1942) for the solutions for N = 3, 4, 6 and 12 and the remark that T(5) = T(6), and that the cube and dodecahedron are not extremal; by Rutishauser (rutishauser-1945, which gives pages 471-477) for the values for the tetrahedron, octahedron, cube, icosahedron and dodecahedron. Fejes Tóth 1948 (Ann. Sc. Norm. Super. Pisa 13, 51-58) gives the volume and year. The publication date within 1942-1943 isn't confirmed."
+  url: "https://real-j.mtak.hu/4480/1/MatematikaiTermTudErtesito_61.pdf"
+  notes: "Read directly (pp. 471-477, pages 493-499 of the volume scan). Presented to Class III of the Hungarian Academy on 23 November 1942 (p. 476); no received date is printed. Fejes Tóth's December 1942 note (fejes-toth-1943) cites it as in press, and the volume includes papers presented as late as 21 December 1942. States (p. 473) that for n = 4, 6 and 12 the best arrangements are the vertices of the regular tetrahedron, octahedron and icosahedron, and that for n = 8 and 20 they aren't the cube and dodecahedron. N = 4 and 6 get short arguments (p. 473); N = 12 is proved in full (pp. 473-475). Footnote 4 (p. 473) notes that any 5 points have least chord at most √2, so T(5) = 90°, which Tammes 1930 already argued. Pp. 475-476 improve on the cube and dodecahedron by rotating faces, with no values given; Rutishauser (rutishauser-1945) gives their values. The paper doesn't treat n = 3 and has no general inequality: that first appears in fejes-toth-1943."
   added_by: daniel-munro
 
 rutishauser-1945:

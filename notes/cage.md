@@ -70,6 +70,8 @@ The m needed grows roughly like `W^0.64`, where W is the number of closed non-ba
 
 An AI agent (Claude) converted the adjacency lists on Geoffrey Exoo's cage page (https://isu.indstate.edu/ge/CAGES/) to sparse6: (3,14) 384, (3,16) 960, (4,7) 67, (4,9) 275, (4,10) 384, (5,10) 1458, (7,7) 640, (7,8) 672, (10,5) 126, (12,5) 203, (13,5) 240. Each checked in under 10 s. The newer records from exoo-et-al-2026 (such as (3,16) 936, (4,9) 270, (4,10) 320) and House of Graphs weren't tried.
 
+Update (2026-12-01): an AI agent (Claude) imported seven of those newer records from the authors' repository, https://github.com/AGT-Kulak/smallRegGirthGraphs (commit 8031c913c757; the repository is licensed GPL-3.0): (3,16) 936, (4,10) 320, (5,9) 1116, (8,7) 774, (10,7) 1608, (12,7) 2890 and (14,7) 4716. Its files are graph6. Each of the four girth-7 files holds many graphs (100 in the (14,7) file), and the first was taken. Each graph was converted to sparse6 with the same vertex numbering and checked for regularity and girth, in at most 3 s. Not imported: (4,9) 270, for which no file was found among the repository's cage and record graphs (its two zip archives of other graph classes weren't opened); the (6,11) 7783 graphs; and a (5,9) graph on 1056 vertices (checked: 5-regular, girth 9), which is below the 1116 in the history and needs a row there first. The House of Graphs cages page couldn't be read by a program (it is rendered by JavaScript).
+
 ## Literature review (2026-11-23)
 
 An AI agent (Claude) checked the history against the Exoo-Jajcay survey (still the 2013-07-26 revision of DS16), Exoo et al. 2026 (arXiv v2, Table 2), Biggs 1998 (Historical Notes), De la Cruz-Pizaña 2026 (Table 1, lower bounds) and Abajo et al. 2019 (Table 1, girth 5), and searched arXiv and the journals for results after 2013.
@@ -108,6 +110,11 @@ An AI agent (Claude) built or imported witnesses for nine upper bounds from the 
 - **(3,9) 58, (3,13) 272, (3,15) 620:** imported from the SuiteSparse Matrix Collection, whose sequence AG-Monien/cage has 45 cage graphs as Matrix Market files (https://cise.ufl.edu/research/sparse/MM/AG-Monien/cage.tar.gz): `cage_3_9.1` (the first of its 18 graphs on 58 vertices), `cage_3_13` and `cage_3_15`. All 45 were checked for degree and girth. The others are already certified here or worse than the certificates here (its `cage_3_14` has 406 vertices, `cage_4_7` 76, `cage_8_5` 94 and `cage_9_5` 118), and its `cage_9_6` and `cage_10_6` have girth 4, not 6, so they aren't what their names say. Exoo's cage page has nothing for girth up to 16 beyond what was imported on 2026-11-14.
 
 Not done: H(5) for (6,12) 7812 and the larger generalized hexagons and quadrangles ((8,12) 39216 would be far slower to check, by a rough estimate); the 2(k^3 - 2k) graphs of Gács-Héger for (7,8), (11,8), (13,8) and (19,8), whose paper wasn't read.
+
+## D(5,7) and a faster girth check (2026-12-01)
+
+- **(7,10) 33614:** the Lazebnik-Ustimenko graph D(5,7), given as a generator, certifies the bound from Lazebnik, Ustimenko and Woldar 1997 (Theorem A with q = 7).
+- The girth check now runs a numpy bit-parallel search over edge arrays. The large certificates that took 12 to 172 s now take 0.1 to 2.1 s, and a 118,098-vertex D(5,9) checks in about 45 s at about 300 MB. So D(5,q) for (8,10) 104976 and (9,10) 118098 are now within reach, and the "Not done" cases above may be too.
 
 ## Taghiyev's Zenodo graphs imported (2026-12-02)
 
