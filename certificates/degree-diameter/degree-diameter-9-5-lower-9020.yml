@@ -1,0 +1,19 @@
+constant: degree-diameter-9-5
+bound: lower
+value: 9020
+kind: witness
+witness:
+  format: generator
+  file: degree-diameter-9-5-lower-9020.py
+  output: sparse6
+  output_sha256: "4535fefd57ebcc05399f4ee692a182a559f326d856631f9d3f382e8f12701b9a"
+submitted_by: tomo3141592653
+date: 2026-12-01
+source: bhakar-2026-10
+notes: >-
+  Bhakar's metacyclic cayley graph, rebuilt from its construction.json
+  (https://github.com/f4t4nt/degree-diameter-graphs/blob/937a820/graphs/deg9/dia5/construction.json, reproduced in
+  the generator) with Bhakar's group convention (x^i y^j has index i + N j, y x y^-1 = x^r) and printed in sparse6.
+  The output has the same 40590 edges, with the same vertex numbering, as Bhakar's edge list in that directory (compared
+  with networkx). The generator uses only the standard library. Written and checked with this repository's checker by
+  an AI agent (Ayumu, built on Claude Code with Claude Opus 5.5).

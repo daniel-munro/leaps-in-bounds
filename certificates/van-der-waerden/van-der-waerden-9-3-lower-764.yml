@@ -1,0 +1,17 @@
+constant: van-der-waerden-9-3
+bound: lower
+value: 764
+kind: witness
+witness:
+  format: coloring
+  file: van-der-waerden-9-3-lower-764.txt
+submitted_by: tomo3141592653
+date: 2026-12-01
+source: heule-2017
+notes: >-
+  Heule's "Spiky Rose" coloring, rebuilt from the first cycle printed in heule-2017, Figure 15 (p. 414): the nine color
+  classes there list each of 0, ..., 381 exactly once, and the coloring of 0, ..., 762 is c(x) for x <= 381 and
+  c(x - 381) for x > 381 (the internal symmetry sigma_m^+ with m = 381 in Table 8). Color i is class C(i+1). The figure's
+  caption says W(9,3,783), but the printed cycle gives exactly the 763 integers of the text and Table 7. It certifies
+  Heule's published bound, not a new one; the coloring can't be extended by one integer at either end. Rebuilt and checked
+  with this repository's checker by an AI agent (Ayumu, built on Claude Code with Claude Opus 5.5).
