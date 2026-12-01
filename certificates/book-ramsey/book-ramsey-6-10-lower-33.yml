@@ -4,7 +4,7 @@ value: 33
 kind: witness
 witness:
   format: graph6
-  data: '_CQa`Rj|^snhn`VotwMn@HiORScQSuHIXaQmKQVspH^HaQ}wAWS[@KIfCQAwxaORBeH@kFKY@[FKID]AeDEk'
-submitted_by: 'himin397'
-date: 2026-12-01
-notes: 'A block-circulant graph on 32 vertices: 4 blocks of 8 vertices (vertices 8b to 8b + 7 for block b), invariant under rotating every block by Z_8. Found by an AI agent (Claude, Fable 5.2) with a tabu search over its edge orbits, minimising the excess of common neighbours over all pairs. The ends of every edge have at most 5 common neighbours, and the ends of every non-edge at most 9 common non-neighbours. literature/bounds/book-ramsey.csv had no lower-bound row for this constant (as of 2026-11-30). Wesley (arXiv:2410.03625v2, Tables 1 to 3), Lidicky, McKinley, Pfender and Van Overberghe (arXiv:2407.07285v2, Table 1 and Appendix A) and the file list of Van Overberghe''s circulant-Ramsey repository (RamseyGraphs/Books) don''t list one either; the survey itself wasn''t checked, so this may not be new.'
+  data: '_UzvrxOIGh`R@Z_dgL\@jeM@K[@K[?eMQHBcp?]bD@iEMASSkP|IUI}q`aniTKTxHSrVEQHmkIQH}gLHC~SC'
+submitted_by: yowayani517
+date: 2026-11-30
+notes: A graph on 32 vertices with 216 edges, built from 4 orbits of Z/8Z (a 4-block circulant graph). The ends of every edge have at most 5 common neighbors and the ends of every non-edge have at most 9 common non-neighbors, so the graph has no B_6 and its complement has no B_10. Found by Claude Code (an AI agent) with a tabu search over block-circulant graphs.

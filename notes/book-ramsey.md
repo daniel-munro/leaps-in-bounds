@@ -36,7 +36,7 @@ An AI agent (Claude) searched every `(m, n)` with `m <= n <= 11`, from the upper
 - **Tabu search over all graphs** (single edge flips). Matches the records up to about 28 vertices, such as every `R(B_2, B_n)` and `R(B_3, B_n)` for `n <= 7`.
 - **Tabu search over block-circulant graphs**: `b` blocks of `k` vertices, each rotated by `Z_k`, plus 0 to 2 fixed vertices joined to all or none of each block, one variable per edge orbit (at most 200 variables), trying every decomposition `v = bk + f`, fewest variables first. Two blocks give most of the records from 22 vertices up; `(4, 6)` came from 3 blocks of 7 and `(7, 10)` from 5 blocks of 7.
 
-Together these matched the lower bound in the history for all 51 constants that had one, and witnesses for those without a certificate yet were submitted. They also gave `R(B_6, B_10) >= 33` from 4 blocks of `Z/8Z` (upper bound `34`), above the two-block `31` above.
+Together these matched the lower bound in the history for all 51 constants that had one, and witnesses for those without a certificate yet were submitted. They also gave `R(B_6, B_10) >= 33` from 4 blocks of `Z/8Z` (upper bound `34`), above the two-block `31` above, independently reproducing the 4-block `Z/8Z` witness already certified by yowayani517 (#158).
 
 No witness one above a record was found for the six constants with a gap of 1 to their upper bound in the literature: `(4, 7)` on 22 vertices, `(5, 7)` on 25, `(4, 9)` on 27, `(7, 9)` on 33, `(7, 11)` and `(8, 10)` on 37 (two runs with different seeds, up to 12000 moves and 16 restarts per decomposition; the best for `(4, 7)` left 3 violated units).
 
