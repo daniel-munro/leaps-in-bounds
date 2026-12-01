@@ -2572,9 +2572,51 @@ halfar-2026-11-11:
   notes: "Pantone's construction of W-0099 with a different choice of square flips. Checked by the Almanac on 2026-11-11."
   added_by: daniel-munro
 
+djokovic-2026-11-26:
+  string: "S. Djokovic, n = 9 superpermutation of length 408,705, Superpermutation Almanac word W-0192 (2026-11-26)."
+  date: "2026-11-26"
+  url: "https://superpermutations.com/w/W-0192"
+  notes: "A lifted K = 7 loop selection with a lower floor than W-0103, finished by iterated local search. Checked by the Almanac on 2026-11-26 (02:16 UTC)."
+  added_by: daniel-munro
+
+pantone-2026-11-26:
+  string: "J. Pantone, n = 9 superpermutation of length 408,702, Superpermutation Almanac word W-0202 (2026-11-26)."
+  date: "2026-11-26"
+  url: "https://superpermutations.com/w/W-0202"
+  notes: "Eight rows of the selection recovered from Djokovic's W-0192 changed, completed with Halfar's construction and local search. Checked by the Almanac on 2026-11-26 (10:38 UTC)."
+  added_by: daniel-munro
+
+shin-2026-11-27:
+  string: "J. Shin, n = 9 superpermutation of length 408,699, Superpermutation Almanac word W-0205 (2026-11-27)."
+  date: "2026-11-27"
+  url: "https://superpermutations.com/w/W-0205"
+  notes: "Submitted without a description. Checked by the Almanac on 2026-11-27 (00:46 UTC)."
+  added_by: daniel-munro
+
+djokovic-2026-11-27:
+  string: "S. Djokovic, n = 9 superpermutation of length 408,698, Superpermutation Almanac word W-0206 (2026-11-27)."
+  date: "2026-11-27"
+  url: "https://superpermutations.com/w/W-0206"
+  notes: "W-0205's layout moved onto Djokovic's balanced K = 7 selection. Checked by the Almanac on 2026-11-27 (05:23 UTC)."
+  added_by: daniel-munro
+
+tholsh-2026-11-29:
+  string: "Tholsh (GitHub), n = 9 superpermutation of length 408,695, Superpermutation Almanac word W-0237 (2026-11-29)."
+  date: "2026-11-29"
+  url: "https://superpermutations.com/w/W-0237"
+  notes: "A new selection tiling the seven-symbol occupation space with cells from icosahedral (A5) relations among Djokovic's operators. Checked by the Almanac on 2026-11-29 (03:55 UTC)."
+  added_by: daniel-munro
+
+halfar-2026-11-29:
+  string: "J. Halfar, n = 9 superpermutation of length 408,691, Superpermutation Almanac word W-0245 (2026-11-29)."
+  date: "2026-11-29"
+  url: "https://superpermutations.com/w/W-0245"
+  notes: "A search over changes to Tholsh's W-0237 tiling, each candidate's completion solved exactly; every permutation occurs exactly once. Checked by the Almanac on 2026-11-29 (22:09 UTC). Earlier the same day Halfar submitted W-0239, of length 408,692."
+  added_by: daniel-munro
+
 superpermutation-almanac:
-  string: "The Superpermutation Almanac (retrieved 2026-11-19)."
-  date: "2026-11-19"
+  string: "The Superpermutation Almanac (retrieved 2026-12-01)."
+  date: "2026-12-01"
   url: "https://superpermutations.com/"
   notes: "J. Pantone's database of superpermutation bounds for n = 3 to 14, launched 2026-11-10. It checks words automatically and builds Lean proofs, and its JSON API (/api/records, /api/bounds, /api/words, /api/events) lists every bound with its credit, date and evidence."
   added_by: daniel-munro
