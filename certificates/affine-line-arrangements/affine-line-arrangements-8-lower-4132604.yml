@@ -1,0 +1,20 @@
+constant: affine-line-arrangements-8
+bound: lower
+value: 4132604
+kind: witness
+witness:
+  format: generator
+  file: affine-line-arrangements-8-lower-4132604.py
+  output: lines
+  output_sha256: 0142e60ea21c7ff7eb0ff543aee49a54cd8f0a62db4b03d4094e09d3f6b9e555
+submitted_by: seshat1789
+date: 2026-12-01
+notes: >-
+  Integer witnesses for all rationally realizable types of eight affine
+  lines in the Fukuda, Miyata and Moriyama classification (arXiv:1204.0645).
+  To construct the projective representatives, OpenAI Codex with GPT-6.2
+  Astra researchers reconstructed integer coordinates from determinant signs.
+  Secant placements on 19,947 eight-point seeds realize 460,473 nine-point
+  types. A further 305 explicit integer realizations complete the rational
+  catalog. Taking each line as infinity in turn and adding the all-parallel
+  arrangement gives 4,147,003 rows, including equivalent markings.
