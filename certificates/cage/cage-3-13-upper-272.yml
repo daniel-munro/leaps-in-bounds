@@ -1,0 +1,10 @@
+constant: cage-3-13
+bound: upper
+value: 272
+kind: witness
+witness:
+  format: sparse6
+  data: ':~?CO_A?GA_M@GD_Y@wG_eAg@?m?G@_yBwO`E@oQ`MDGT_sDgB`aEWY`mFG\`yFw__GGWWaMHGdaYHwgaeIgCAm@WlayJw^A[KGlbIKwsbULgvbaMWEBiAG{buGOuByAX?cEOhBcQPXEc]N@GcAQhJcqEPL_gFGJdASXQc[R`RdATXUd]UHXdiUx[_oVWMd}WHHDcWWaeMXHd`OXgL_}YXiemZHleyZxod{[XhaW[wdCEC@C`E\wtFa]XoFS]hvfq^WnFy^y?gE_iB`G`HfgY[a?G]DOgamaiJeWbIHcsbhKEiD`l`]chWHMdIKH?dYQh]eHQHeXQYhmfI\e_fgbiAgX{IISQb`g`ydiYhwiIOiIEiiiykiudqmf_jwZJAFQ\jIkwkIolHbjYlxNJaFaTjiMqzfCnI|jyny]KAH@VaA`RBgOoRAkMpjFe?qGrHoqY_kmrJLkOrhRE{rwhEEsYpLIsxkLQgRGgGaixL]uIPLWuWqkwuzLLIJbTck^i^L}MR\MAja~mIK@EMMcrZcKhrdcGXGsG}VRggKyZilOxrjgyzZmm}{HyGk{WvDWihTLwzwwCSuXGnYirvj_vGyfOeRyfK}Bxdo}ieNuNZJN}zc?fWks@gCeB~i_oG}El@HIIspx]MMbRKO]YBpNYpboNygazdg^QudkZasj[nblmk|sJ'
+submitted_by: himin397
+date: 2026-12-01
+notes: 'The graph cage_3_13 from the sequence AG-Monien/cage (45 graphs) in the SuiteSparse Matrix Collection, read from the Matrix Market files at https://cise.ufl.edu/research/sparse/MM/AG-Monien/cage.tar.gz (downloaded 2026-12-01), with the same vertex numbering (from 0). A 3-regular graph of girth 13 on 272 vertices. Converted to sparse6 and checked by Claude Fable 5.2, an AI agent.'

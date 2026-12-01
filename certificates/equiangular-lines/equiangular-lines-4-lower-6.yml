@@ -1,0 +1,11 @@
+constant: equiangular-lines-4
+bound: lower
+value: 6
+kind: witness
+witness:
+  format: graph6
+  data: EhEG
+  lambda: 3
+submitted_by: himin397
+date: 2026-12-01
+notes: 'The 6-cycle, whose Seidel matrix has eigenvalues -3 (twice), 1 (three times) and 3, so 3I + S has rank 4: 6 lines in R^4 at angle arccos(1/3). Found by an exhaustive search over graphs on 6 vertices and integer lambda from 2 to 7, and checked, by Claude Fable 5.2, an AI agent.'
