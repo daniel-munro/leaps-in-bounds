@@ -6187,9 +6187,10 @@ tammes-1930:
   added_by: daniel-munro
 
 fejes-toth-1942:
-  string: "L. Fejes Tóth, Die regulären Polyeder als Lösungen von Extremalaufgaben, Matematikai és Természettudományi Értesítő 61 (1942) 471-478 (Hungarian, with a German summary)."
+  string: "L. Fejes Tóth (as L. Fejes), A szabályos testek, mint szélsőértékfeladatok megoldásai [Die regulären Polyeder als Lösungen von Extremalaufgaben], Matematikai és Természettudományi Értesítő 61 (1942) 471-477 (Hungarian, with a German summary)."
   date: "1942"
-  notes: "Not read. Cited by Fejes Tóth (fejes-toth-1943, footnote 1, as in press in December 1942) for the solutions for N = 3, 4, 6 and 12 and the remark that T(5) = T(6), and that the cube and dodecahedron are not extremal; by Rutishauser (rutishauser-1945, which gives pages 471-477) for the values for the tetrahedron, octahedron, cube, icosahedron and dodecahedron. Fejes Tóth 1948 (Ann. Sc. Norm. Super. Pisa 13, 51-58) gives the volume and year. The publication date within 1942-1943 isn't confirmed."
+  url: "https://real-j.mtak.hu/4480/1/MatematikaiTermTudErtesito_61.pdf"
+  notes: "Read directly (pp. 471-477, pages 493-499 of the volume scan). Presented to Class III of the Hungarian Academy on 23 November 1942 (p. 476); no received date is printed. Fejes Tóth's December 1942 note (fejes-toth-1943) cites it as in press, and the volume includes papers presented as late as 21 December 1942. States (p. 473) that for n = 4, 6 and 12 the best arrangements are the vertices of the regular tetrahedron, octahedron and icosahedron, and that for n = 8 and 20 they aren't the cube and dodecahedron. N = 4 and 6 get short arguments (p. 473); N = 12 is proved in full (pp. 473-475). Footnote 4 (p. 473) notes that any 5 points have least chord at most √2, so T(5) = 90°, which Tammes 1930 already argued. Pp. 475-476 improve on the cube and dodecahedron by rotating faces, with no values given; Rutishauser (rutishauser-1945) gives their values. The paper doesn't treat n = 3 and has no general inequality: that first appears in fejes-toth-1943."
   added_by: daniel-munro
 
 rutishauser-1945:
