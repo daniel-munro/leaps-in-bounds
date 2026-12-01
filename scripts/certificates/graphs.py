@@ -145,7 +145,31 @@ def complement(adj: list[int]) -> list[int]:
 
 def has_clique(adj: list[int], k: int) -> bool:
     """Check whether a graph has a clique with k vertices."""
+    if k > 0 and not is_circulant(adj):
+        # Renumbering the vertices gives an isomorphic graph, with the same
+        # cliques, in which the colouring bound prunes more of the search
+        adj = relabel(adj, degeneracy_order(adj))
     return any(clique_search(adj, candidates, needed) for candidates, needed in clique_roots(adj, k))
+
+
+def degeneracy_order(adj: list[int]) -> list[int]:
+    """The vertices, most connected first: the reverse of the order in which
+    repeatedly removing a vertex of least degree among those left removes
+    them. Colouring in this order tends to use few colours, and the clique
+    search tries the last-coloured vertices, of least degree, first."""
+    left = (1 << len(adj)) - 1
+    removed = []
+    while left:
+        v = min(bits(left), key=lambda u: (adj[u] & left).bit_count())
+        removed.append(v)
+        left &= ~(1 << v)
+    return removed[::-1]
+
+
+def relabel(adj: list[int], order: list[int]) -> list[int]:
+    """The graph with order[i] renumbered as vertex i."""
+    position = {v: i for i, v in enumerate(order)}
+    return [sum(1 << position[u] for u in bits(adj[v])) for v in order]
 
 
 def clique_roots(adj: list[int], k: int) -> list[tuple[int, int]]:

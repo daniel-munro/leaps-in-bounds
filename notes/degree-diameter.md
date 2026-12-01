@@ -52,3 +52,31 @@ The 2026 history for d <= 16 was rebuilt from the entry pages of Comellas' table
 - Comellas' table now covers only degrees 3 to 16. For 17 to 20 the history is Loz-Pineda-Villavicencio 2010 (via the Combinatorics Wiki), PolarStar, Isham et al. and Rajiv's papers.
 - Kerem Ozdemir's Zenodo record 23685374 (diameter-2 Cayley graphs for degrees 18 to 20 and more) improves only the Cayley table, not the general one.
 - Second pass (same day), with the PDFs: Loz-Pineda-Villavicencio's Tables 1-9 match every d = 17-20 value here, including N(20,9) >= 12,951,451,931 (Table 8), so that value isn't a Wiki transcription error even though it equals Loz-Širáň's old (16,10) number. The paper is dated by its Advance Access (2009-11-04). Its (17,2) graph of order 274 is the EFH-Brown graph, now credited to Erdős-Fajtlowicz-Hoffman 1980. Bannai-Ito 1981 states the defect-1 nonexistence (for regular graphs) only in a closing remark, without a full proof; Jørgensen 1992, Conde-Gimbert 2009 and Miller-Pineda-Villavicencio 2009 confirm the upper bounds credited to them, now dated by their online or received dates.
+
+## Literature review (2026-11-30)
+
+A one-week follow-up to the 2026-11-23 review, covering what appeared after it. Comellas' table had been rebuilt on November 26 (file dated November 27), and his nine per-diameter entry pages are each dated separately: diameters 3, 5 and 8 were refreshed on November 29, diameter 9 on November 28, 2 on November 25, and 4, 6, 7 and 10 between November 23 and 24. Reading all nine, rather than only the main table, is what turned up the steps below; the main table shows one value per cell, so a record that was beaten within a day appears only in that cell's "Former result" chain.
+
+Six new records and two older missing steps were added:
+
+| (d,k) | order | found by | date |
+|---|---|---|---|
+| (11,2) | 108 | Mizuno (GitHub) | Nov 26 |
+| (5,3) | 76 | de Messieres (Zenodo) | Nov 27 |
+| (10,4) | 2632 | Comellas (table) | Nov 24 |
+| (14,5) | 95735 → 95790 | Badaoui-Vaughan → Yugeswardeenoo | Nov 26, Nov 27 |
+| (15,5) | 103207 → 103434 | Badaoui-Vaughan → Yugeswardeenoo | Nov 26, Nov 27 |
+| (6,8) 80190, (6,10) 1407672, (7,8) 267512, (11,6) 191656 | | Yugeswardeenoo (Zenodo) | Nov 27 |
+| (12,4) | 5184 | Amarel et al. (LANL, URSA) | Sep 18 |
+| (7,9) | 1227774 | Yugeswardeenoo | Oct 7 |
+
+Things worth knowing for the next review:
+
+- **Mizuno's (11,2) = 108 is not in Comellas' table**, which still listed 106 on November 26. His `results.json` marks it `exceeds_table` and dates it 2026-11-26, matching the commit; every other result in that repository matches or is below the table. The graph is small enough to check directly, and it does check out: 108 vertices, 594 edges, 11-regular, diameter exactly 2 (`results/degree11-diameter2/certificate/graph.edges`). It is the one record here found outside the table's own channel, so the table alone would have missed it — worth checking the repository each time. It would also make an easy certificate.
+- de Messieres' (5,3) = 76 was likewise checked from the deposited adjacency list: 76 vertices, 190 edges, 5-regular, diameter 3. Note its file is in the table's "raw adjacency list" format (first vertex of each row is adjacent to the rest), not the implicit one; read as implicit it looks 6-regular. It is the first improvement on Exoo's 72 since 1998.
+- The two steps that had been missed were both findable only in the entry-page chains. **(12,4) 5184** is from the LANL/URSA team, whose source (`amarel-et-al-2026`) was already here for their (16,4) 16384 of the same day — only one of their two graphs had a row. **(7,9) 1227774** is Yugeswardeenoo's voltage lift over Z_51 ⋉ Z_12037, and 2 × 51 × 12037 = 1,227,774 confirms the order.
+- Comellas' table legend lists Yugeswardeenoo's November 27 deposit as `(6,8), (6,10), (7,8), (11,6), (14,5), (16,5)`; the deposit (doi:10.5281/zenodo.24593415) holds six graphs and the last is **(15,5)**, not (16,5). The (16,5) entry is unchanged at 159744.
+- The (8,6) entry page shows 40537, which is a typo: the table says 40637 and Yugeswardeenoo's November 23 deposit contains `deg8_diam6_n40637.txt`. The (6,6) page still shows the long-known 8802 typo for 8082. Entry-page orders are worth cross-checking against the author's own file names.
+- Taghiyev's 19 records of November 10 were re-checked against `graphs.json` in doi:10.5281/zenodo.24121859: all 19 are in the history, and there is no newer version of that deposit.
+- Nothing new on arXiv: the only degree-diameter-adjacent preprint since the last review is "An improved Moore bound for girths seven and eleven" (arXiv:2611.26037, 2026-11-19), which is about girth, so it belongs to the cage family. Bhakar's repository has had no commits since 2026-10-27.
+- **combinatoricswiki.org is no longer usable.** It serves a Sectigo certificate for `*.grahameerskine.co.uk`, so the degree-diameter page can't be fetched, and the newest Wayback snapshot is 2026-11-15. Degrees 17 to 20, which Comellas' table does not cover, therefore rest on the Loz-Pineda-Villavicencio PDFs, PolarStar, Isham et al. and Rajiv's Zenodo papers (newest 2026-10-30). Zenodo's full-text search is close to useless for finding these deposits — searching author surnames returns unrelated work for every contributor except Yugeswardeenoo, whose name is rare enough. The reliable route is the table legend plus each author's own DOI series.

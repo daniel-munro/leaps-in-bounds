@@ -70,8 +70,8 @@ combi-wiki-degree-diameter:
   added_by: daniel-munro
 
 comellas-degree-diameter-table:
-  string: "Comellas, F. The (Degree, Diameter) Problem for Graphs (records table), last changed November 16, 2026"
-  date: "2026-11-16"
+  string: "Comellas, F. The (Degree, Diameter) Problem for Graphs (records table), last changed November 26, 2026, retrieved November 30, 2026"
+  date: "2026-11-26"
   url: "https://web.mat.upc.edu/francesc.comellas/delta-d/table_degree_diameter.html"
   added_by: daniel-munro
 
@@ -1656,6 +1656,41 @@ comellas-2026:
   url: "https://web.mat.upc.edu/francesc.comellas/delta-d/desc_g/desc_g7.html#67"
   notes: "A Cayley graph of degree 6 and diameter 7 on 20319 vertices, dated only by the year; it preceded Gupta's 20400 of September 8, 2026."
   added_by: daniel-munro
+
+comellas-2026-11-24:
+  string: "Francesc Comellas, November 24, 2026, as listed in his table of largest known (Δ,D)-graphs"
+  date: "2026-11-24"
+  url: "https://web.mat.upc.edu/francesc.comellas/delta-d/table_degree_diameter.html"
+  notes: "N(10,4) >= 2632, from the table cell and its legend. The (10,4) entry page still described the former 2629-vertex graph when this was recorded (2026-11-30), so no construction details were available."
+  added_by: nagayamath
+
+badaoui-vaughan-2026-11-26:
+  string: "Sami Hani Badaoui and Sarah Ellen Mary Vaughan, communicated to F. Comellas on November 26, 2026, as listed in his table of largest known (Δ,D)-graphs"
+  date: "2026-11-26"
+  url: "https://web.mat.upc.edu/francesc.comellas/delta-d/desc_g/desc_g5.html#145"
+  notes: "N(14,5) >= 95735 and N(15,5) >= 103207, both former results on the entry pages for those cells (#145 and #155), each obtained by modifying and augmenting Yugeswardeenoo's graph of November 23. Superseded the next day, so neither is the table's current entry."
+  added_by: nagayamath
+
+mizuno-2026-11-26:
+  string: "R. Mizuno, Degree/diameter graph constructions, GitHub repository rmizuno42/ddp (graph added November 26, 2026)"
+  date: "2026-11-26"
+  url: "https://github.com/rmizuno42/ddp"
+  notes: "N(11,2) >= 108, dated by the repository's results.json (added_on 2026-11-26) and commit history. Not in Comellas' table, which still listed 106 on November 26. The published edge list was checked here: 108 vertices, 594 edges, 11-regular, diameter exactly 2."
+  added_by: nagayamath
+
+de-messieres-2026-11-27:
+  string: "M. de Messieres, A 5-regular graph of diameter 3 on 76 vertices with automorphism group S5: n(5,3) >= 76, Zenodo, 27 November 2026."
+  date: "2026-11-27"
+  doi: "https://doi.org/10.5281/zenodo.24591010"
+  notes: "The first improvement on Exoo's 72 of 1998. Comellas' table lists the graph as the (5,3) entry, found November 27, 2026. The deposited adjacency list was checked here: 76 vertices, 190 edges, 5-regular, diameter exactly 3."
+  added_by: nagayamath
+
+yugeswardeenoo-2026-11-27:
+  string: "D. Yugeswardeenoo, Large graphs of given maximum degree and diameter (Degree-Diameter Problem): 6 constructions, 27 November 2026, Zenodo."
+  date: "2026-11-27"
+  doi: "https://doi.org/10.5281/zenodo.24593415"
+  notes: "(6,8) 80190, (6,10) 1407672, (7,8) 267512, (11,6) 191656, (14,5) 95790 and (15,5) 103434. The table's legend lists this deposit as (16,5) rather than (15,5); the deposit holds no (16,5) graph."
+  added_by: nagayamath
 
 # de Bruijn-Newman
 
@@ -5952,9 +5987,16 @@ eliahou-revuelta-2020:
 masbatin-2026:
   string: "L. Masbatin (Shelk-dev) with Claude (Anthropic), Lean proof that R_4(3) <= 62 implies upper bounds on S(k) for odd k, formal/LeapsInBounds/Proofs/SchurFromRamsey.lean, Leaps in Bounds pull request #135 (2026-11-28)."
   date: "2026-11-28"
-  url: "https://github.com/daniel-munro/leaps-in-bounds/blob/0436339d6020e1d8898fd792c272fb277c0b1ac4/formal/LeapsInBounds/Proofs/SchurFromRamsey.lean"
-  notes: "Conditional bounds. The theorems schur_7_of_ramsey_4_62, schur_9_of_ramsey_4_62, schur_11_of_ramsey_4_62 and schur_13_of_ramsey_4_62 prove, from the hypothesis R_4(3) <= 62 (Fettes, Kramer and Radziszowski 2004, which isn't formalized), S(7) <= 12853, S(9) <= 925921, S(11) <= 101852301 and S(13) <= 15888960673, stated with this site's definitions in formal/LeapsInBounds/Statements/ and depending only on the standard axioms (checked by daniel-munro with #print axioms). The argument: by the Greenwood-Gleason recurrence from 62, R_k(3) has an even upper bound n for even k; in a Schur coloring of 1, ..., N, seen as a coloring of the differences of 0, ..., N, the middle vertex has an even number of neighbors in each color, so at most n - 2, giving S(k + 1) <= (k + 1)(n - 2) + 1. The implication is checked in Lean, the hypothesis is only cited, so these can't be certificates. The bounds for 7 and 9 colors came in commit 7eeeecd and those for 11 and 13 in 0436339, both on 2026-11-28. Found and formalized by Claude (AI agent, Anthropic), working with Lucas Masbatin."
-  added_by: daniel-munro
+  url: "https://github.com/daniel-munro/leaps-in-bounds/blob/e998203609fae402bcc7a0b7622e1258529c515a/formal/LeapsInBounds/Proofs/SchurFromRamsey.lean"
+  notes: "Conditional bounds. The theorems schur_7_of_ramsey_4_62, schur_9_of_ramsey_4_62, schur_11_of_ramsey_4_62 and schur_13_of_ramsey_4_62 prove, from the hypothesis R_4(3) <= 62 (Fettes, Kramer and Radziszowski 2004, which isn't formalized), S(7) <= 12853, S(9) <= 925921, S(11) <= 101852301 and S(13) <= 15888960673, stated with this site's definitions in formal/LeapsInBounds/Statements/ and depending only on the standard axioms (checked by daniel-munro with #print axioms). The argument: by the Greenwood-Gleason recurrence from 62, R_k(3) has an even upper bound n for even k; in a Schur coloring of 1, ..., N, seen as a coloring of the differences of 0, ..., N, the middle vertex has an even number of neighbors in each color, so at most n - 2, giving S(k + 1) <= (k + 1)(n - 2) + 1. The implication is checked in Lean, the hypothesis is only cited, so these can't be certificates. Submitted in pull request #135 and merged as commit e998203 on 2026-11-28. Found and formalized by Claude (AI agent, Anthropic), working with Lucas Masbatin. Written up in masbatin-2026a (Theorem 5.19 and Corollary 5.20)."
+  added_by: Shelk-dev
+
+masbatin-2026a:
+  string: "L. Masbatin, Schur and weak Schur numbers: state of the art, ten new lower bounds, five new templates, and new upper bounds on both, with WS(k) ≤ 2⌊k!e⌋ − 2, Zenodo, preprint."
+  date: "2026-11-30"
+  doi: "https://doi.org/10.5281/zenodo.24688855"
+  notes: "Not peer reviewed. Write-up of the certificates submitted here on 2026-11-28 (pull requests 134 and 135). Lower bounds: S(8) >= 5845 (Theorem 3.3) and S(10) >= 62373 (Theorem 3.4) from new colorings, and Table 5 for the bounds that follow, S(13) >= 2221248, S(14) >= 7282660, WS(9) >= 23382, WS(10) >= 75993, WS(11) >= 249494, WS(14) >= 8884994 and R_8(3) >= 5847; WS(12) >= 818354 and WS(13) >= 2703154 in the same table are 4 S(k) + 2 applied to S(11) >= 204588 and S(12) >= 675788, which are other authors' bounds. Upper bounds: WS(k) <= 2 floor(k! e) - 2 for every k >= 1 (Theorem 5.1, formalized in Lean), with the values for k <= 14 in Table 3; it improves the earlier bounds from k = 5 on. Theorem 5.19 and Corollary 5.20 are the conditional bounds on S(7), S(9), S(11) and S(13) recorded under masbatin-2026. The paper also gives five templates, among them S(k + 7) >= 4095 S(k) + 1750. Its companion package has the ten colorings and a checker. The searches, constructions and proofs were obtained with an AI system (Claude, Anthropic) working under the direction of the author."
+  added_by: Shelk-dev
 
 guy-2004:
   string: "R.K. Guy, Unsolved Problems in Number Theory, 3rd ed., Problem Books in Mathematics, Springer, New York (2004)."

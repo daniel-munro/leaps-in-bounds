@@ -1,0 +1,18 @@
+constant: degree-diameter-11-2
+bound: lower
+value: 108
+kind: witness
+witness:
+  format: sparse6
+  file: degree-diameter-11-2-lower-108.s6
+submitted_by: nagayamath
+date: 2026-11-30
+source: mizuno-2026-11-26
+notes: >-
+  An 11-regular graph on 108 vertices with 594 edges and diameter 2, found by
+  Ryosuke Mizuno and published in his GitHub repository rmizuno42/ddp on
+  November 26, 2026, as results/degree11-diameter2/certificate/graph.edges.
+  Seventeen fixed vertices and thirteen fibres of seven points, joined by
+  cyclic matching shifts; his write-up gives the full automorphism group as
+  C6 x AGL(1,7), of order 252. Downloaded from that repository and converted to
+  sparse6 by an AI agent (Claude), which did not find the graph.

@@ -1,0 +1,11 @@
+constant: book-ramsey-5-10
+bound: lower
+value: 30
+kind: witness
+witness:
+  format: graph6
+  data: \lSkiUdcMOKaKaET@fSKYOtg`jQp`lWopUKMIt`ojuBPTkEpPkeWgurUGLko?~w?~w??C
+submitted_by: kimu3-slime
+date: '2026-11-30'
+notes: Graph of order 29 constructed from 3 Z/9Z-orbits plus 2 fixed apex vertices
+  via CaDiCaL SAT (beats monotonicity bound 29 from R(B_5, B_9) = 29).

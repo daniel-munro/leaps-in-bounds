@@ -1,0 +1,20 @@
+constant: circle-in-square-12
+bound: lower
+value: '2+\frac{15\sqrt{34}}{17}'
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.CircleInSquare12
+  theorem: LeapsInBounds.Proofs.CircleInSquare12.lower_twelve
+submitted_by: cxh1145147
+date: 2026-11-29
+notes: >-
+  Rescaling a strictly smaller packing of 12 unit circles into [0, 15]^2
+  gives pairwise squared distances > 34. The six-point strip obstruction
+  limits the populations in the 3x3 grid. Diagonal sub-boxes for the
+  two-point cells and square symmetry reduce the remaining grids to 250
+  cases. Lean checks a 10-bit stream for each case. At a leaf the stream either
+  reaches a distance contradiction or reduces to a radius-1/4
+  l_infinity neighborhood of the optimal lattice, where a five-round
+  exact integer secant-dual certificate gives a contradiction.
+  This compresses the earlier 250-tree proof from PackingResearch.
+  Developed with AI assistance from Gemini 4 Neon and OpenAI Codex.

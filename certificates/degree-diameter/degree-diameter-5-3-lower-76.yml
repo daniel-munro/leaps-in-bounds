@@ -1,0 +1,19 @@
+constant: degree-diameter-5-3
+bound: lower
+value: 76
+kind: witness
+witness:
+  format: sparse6
+  file: degree-diameter-5-3-lower-76.s6
+submitted_by: nagayamath
+date: 2026-11-30
+source: de-messieres-2026-11-27
+notes: >-
+  A 5-regular graph on 76 vertices with 190 edges and diameter 3, found by
+  Michel de Messieres and deposited on Zenodo (doi:10.5281/zenodo.24591010) on
+  November 27, 2026, as graph_5_3_n76.adjlist.txt. Built from the symmetric
+  group S5 acting on five points, with automorphism group exactly S5 and vertex
+  orbits of sizes 1, 5, 5, 5, 20 and 40. The deposited file is in the raw
+  adjacency-list format of Comellas's table, where the first vertex of each row
+  is adjacent to the others; downloaded and converted to sparse6 by an AI agent
+  (Claude), which did not find the graph.

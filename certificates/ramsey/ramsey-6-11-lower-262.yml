@@ -1,0 +1,16 @@
+constant: ramsey-6-11
+bound: lower
+value: 262
+kind: witness
+witness:
+  format: graph6
+  file: ramsey-6-11-lower-262.g6
+submitted_by: WillyNilsson
+date: 2026-11-30
+source: tatarevic-2020
+notes: >-
+  Milos Tatarevic published the 261-vertex construction in 2020 as graphs/g611.261.
+  Starting from his matrix at commit f3e9b7009f78ce24ddbc140df5141725bb85a7fa,
+  OpenAI ChatGPT (GPT-6 Astra Pro) converted its off-diagonal zeros into the edges
+  of this graph6 witness so the smaller forbidden clique is the first color.
+  Received by email; added by daniel-munro.
