@@ -1,0 +1,11 @@
+constant: cage-4-10
+bound: upper
+value: 320
+kind: witness
+witness:
+  format: sparse6
+  file: cage-4-10-upper-320.s6
+submitted_by: himin397
+date: 2026-12-02
+source: exoo-et-al-2026
+notes: 'From n320_k4_g10.g6 (genLifts/data/graphs/cage/n320_k4_g10.g6 at commit 8031c913c757) in https://github.com/AGT-Kulak/smallRegGirthGraphs, the repository of Exoo, Goedgebeur, Jooken, Stubbe and Van den Eede for their paper (licensed GPL-3.0; read 2026-12-02), converted from graph6 to sparse6 with the same vertex numbering. A 4-regular graph of girth 10 on 320 vertices. Converted and checked by Claude Fable 5.2, an AI agent.'

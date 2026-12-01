@@ -1,0 +1,11 @@
+constant: cage-12-7
+bound: upper
+value: 2890
+kind: witness
+witness:
+  format: sparse6
+  file: cage-12-7-upper-2890.s6
+submitted_by: himin397
+date: 2026-12-02
+source: exoo-et-al-2026
+notes: 'From the first graph in k12_g7_n2890.g6 (excision/graphs/recordGraphs/k12_g7_n2890.g6 at commit 8031c913c757) in https://github.com/AGT-Kulak/smallRegGirthGraphs, the repository of Exoo, Goedgebeur, Jooken, Stubbe and Van den Eede for their paper (licensed GPL-3.0; read 2026-12-02), converted from graph6 to sparse6 with the same vertex numbering. A 12-regular graph of girth 7 on 2890 vertices. Converted and checked by Claude Fable 5.2, an AI agent.'

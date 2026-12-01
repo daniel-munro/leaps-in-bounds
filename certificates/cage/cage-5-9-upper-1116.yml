@@ -1,0 +1,11 @@
+constant: cage-5-9
+bound: upper
+value: 1116
+kind: witness
+witness:
+  format: sparse6
+  file: cage-5-9-upper-1116.s6
+submitted_by: himin397
+date: 2026-12-02
+source: exoo-et-al-2026
+notes: 'From n1116_k5_g9.g6 (genLifts/data/graphs/cage/n1116_k5_g9.g6 at commit 8031c913c757) in https://github.com/AGT-Kulak/smallRegGirthGraphs, the repository of Exoo, Goedgebeur, Jooken, Stubbe and Van den Eede for their paper (licensed GPL-3.0; read 2026-12-02), converted from graph6 to sparse6 with the same vertex numbering. A 5-regular graph of girth 9 on 1116 vertices. Converted and checked by Claude Fable 5.2, an AI agent.'
