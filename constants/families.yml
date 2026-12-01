@@ -587,6 +587,20 @@ tammes:
   parameter_values: [[[2, 30]]]
   added_by: daniel-munro
 
+spherical-covering:
+  name: "Covering a sphere with equal caps"
+  description: "$r(n)$ is the smallest angular radius, in degrees, such that $n$ closed spherical caps of that radius can cover the sphere: equivalently, the smallest possible largest angle from a point of the sphere to the nearest of $n$ points on it. It's the covering counterpart of the Tammes problem."
+  external_ids:
+    msc: 52C17
+  display_type: sequence
+  representative_image: spherical-covering-14
+  id_template: "spherical-covering-{n}"
+  name_template: "Covering a sphere with ${n}$ caps"
+  description_template: "The smallest angular radius, in degrees, such that ${n}$ equal spherical caps of that radius can cover the sphere."
+  parameters: [n]
+  parameter_values: [[[2, 30]]]
+  added_by: yuiseki
+
 heilbronn-square:
   name: "Heilbronn triangle problem in a square"
   description: "$H(n)$ is the largest possible area of the smallest triangle formed by three of $n$ points in a unit square."

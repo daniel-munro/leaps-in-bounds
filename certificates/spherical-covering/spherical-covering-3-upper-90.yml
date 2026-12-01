@@ -1,0 +1,13 @@
+constant: spherical-covering-3
+bound: upper
+value: '90'
+kind: witness
+witness:
+  format: vectors
+  data: |
+    1, 0, 0
+    -3/5, 4/5, 0
+    -3/5, -4/5, 0
+submitted_by: daniel-munro
+date: 2026-11-30
+notes: "Three points on the equator with the origin inside their triangle, whose hemispheres cover the sphere."

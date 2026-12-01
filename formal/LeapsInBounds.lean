@@ -28,6 +28,7 @@ public import LeapsInBounds.Statements.RectilinearCrossing
 public import LeapsInBounds.Statements.Schur
 public import LeapsInBounds.Statements.SnakeInTheBox
 public import LeapsInBounds.Statements.SortingNetwork
+public import LeapsInBounds.Statements.SphericalCovering
 public import LeapsInBounds.Statements.SquarePacking
 public import LeapsInBounds.Statements.Superpermutation
 public import LeapsInBounds.Statements.Tammes

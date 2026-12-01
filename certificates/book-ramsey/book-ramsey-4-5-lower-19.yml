@@ -1,0 +1,10 @@
+constant: book-ramsey-4-5
+bound: lower
+value: 19
+kind: witness
+witness:
+  format: graph6
+  data: 'QwmcheJtbFJFPBqGfgraaFasDro'
+submitted_by: 'himin397'
+date: 2026-12-01
+notes: 'Found by an AI agent (Claude, Fable 5.2) with a tabu search over the graphs on 18 vertices (single edge flips), minimising the excess of common neighbours over all pairs. The ends of every edge have at most 3 common neighbours, and the ends of every non-edge at most 4 common non-neighbours.'

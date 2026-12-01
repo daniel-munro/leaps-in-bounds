@@ -1,0 +1,11 @@
+constant: kissing-number-17
+bound: lower
+value: 5730
+kind: witness
+witness:
+  format: vectors
+  file: kissing-number-17-lower-5730.txt.xz
+submitted_by: seshat1789
+date: 2026-12-01
+source: cohn-li-2024
+notes: "Cohn and Li, Section 3. Scale their coordinates by 3 and replace the terminal coordinate a times sqrt(2) by the pair (a, a). A size-six clique of Reed-Muller cosets in C10 and a disjoint translate supply the two 192-word codes. Codex constructed and independently checked the integer witness."

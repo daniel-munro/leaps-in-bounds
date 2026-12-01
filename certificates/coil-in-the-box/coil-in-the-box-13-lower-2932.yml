@@ -1,0 +1,11 @@
+constant: coil-in-the-box-13
+bound: lower
+value: 2932
+kind: witness
+witness:
+  format: transitions
+  file: coil-in-the-box-13-lower-2932.txt
+submitted_by: seshat1789
+date: 2026-11-30
+source: gustafson-2026
+notes: "Jonathan Gustafson's sequence co13 on Tom Ace's records page, https://www.minortriad.com/snake/, retrieved 2026-12-01. Codex transcribed the sequence and checked the closing edge and every pair of vertices."

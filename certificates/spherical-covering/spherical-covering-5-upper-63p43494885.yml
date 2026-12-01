@@ -1,0 +1,16 @@
+constant: spherical-covering-5
+bound: upper
+value: '63.43494885'
+kind: witness
+witness:
+  format: vectors
+  data: |
+    0, 0, -1
+    -570577673481982536634/2084468905137294762635, -21251484582153711524034/22095370394455324483931, -24358458876189/110476851972276622419655
+    1078182289837312628385582/1111741953993821906597539, 271096149273962224802106/1111741953993821906597539, -1080742629571919/1111741953993821906597539
+    -174245491516263399216/250322017550766433369, 179720953583442790656/250322017550766433369, -106137396263/250322017550766433369
+    0, 0, 1
+submitted_by: daniel-munro
+date: 2026-11-30
+source: schutte-1955
+notes: "The best known covering, from Hardin, Sloane and Smith's library (neilsloane.com/coverings, dim3/cover.3.5.txt, read in the Internet Archive), moved to exactly rational points of the unit sphere by rounding each point's stereographic projection to fractions with denominators up to 10^6, with the angle rounded up to 63.43494885, just above the covering radius of these points, about 63.4349488485°. Prepared with Claude Code (Claude Opus 5.5)."

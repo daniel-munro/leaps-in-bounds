@@ -4,6 +4,8 @@
 # status: complete (every improvement in the sources below, up to the review
 #   date, is recorded with its original source where it could be found, except
 #   the gaps listed) or partial (otherwise; the gaps say what's missing).
+#   complete means the search was done, not that every source was read:
+#   sources that couldn't be read are gaps.
 # reviewed: when the literature was last searched. A later review only needs
 #   what appeared after this date.
 # sources: surveys, tables and databases read through for the review, by their
@@ -195,7 +197,7 @@ affine-line-arrangements:
   sources: [oeis-a241600-lines-on-plane, finschi-2001, forcey-2025, finschi-catalog, bjorner-et-al-1993]
   gaps:
   - "Grünbaum, Arrangements and Spreads (1972), p. 4, cited by A241600, wasn't read (the archive.org copy is lending-only); it may give the counts for up to 4 or 5 lines before Finschi 2001."
-  - "No literature lower bound for 8 or more lines is recorded. One of 460780 follows from the 460779 realizable rank-3 oriented matroids on 9 elements (Fukuda, Miyata and Moriyama 2012), plus all lines parallel, and Finschi's 4134940 could be lowered by at least 274 for the non-realizable ones, but no source states either."
+  - "No literature lower bound for 8 or more lines is recorded. The 460779 realizable rank-3 oriented matroids on 9 elements (Fukuda, Miyata and Moriyama 2012) would imply one of 460780 for 8 lines, but the certificate for 958571 already exceeds it. Finschi's 4134940 could be lowered by at least 274 for the non-realizable ones, but no source states it."
   notes: "The family counts combinatorial types (see the formal statement), which is what Finschi's abstract types bound. A241600 is defined by rigid isotopy; its terms for up to 7 lines were computed as types, and the upper bounds for 8 or more lines bound A241600 only if isotopy classes and types agree there. Cutler, Karlsson and Sloane (arXiv:2511.15864, v4 2026-07-18), Forcey (arXiv:2504.11461) and the A241600 history were checked, with nothing new; A241600(8) = 4134940 was proposed on OEIS in May 2025 and withdrawn."
 
 affine-line-arrangements-general-position:
@@ -245,7 +247,7 @@ weak-schur:
 snake-in-the-box:
   status: complete
   reviewed: 2026-11-23
-  sources: [minortriad-snake, uga-sib-records, uga-sib-records-2013, casella-potter-2005a, lukito-2000, bitterman-2004, drapela-2015, meyerson-et-al-2014, allison-paulusma-2016b, taylor-2026, pettersson-2015, kinny-2012, kinny-2012b, ostergard-pettersson-2014-snake, hood-et-al-2013, evdokimov-2014, emelyanov-lukito-2000]
+  sources: [ancientscience-2026-q13, kgrey-2026-q13, minortriad-snake, uga-sib-records, uga-sib-records-2013, casella-potter-2005a, lukito-2000, bitterman-2004, drapela-2015, meyerson-et-al-2014, allison-paulusma-2016b, taylor-2026, pettersson-2015, kinny-2012, kinny-2012b, ostergard-pettersson-2014-snake, hood-et-al-2013, evdokimov-2014, emelyanov-lukito-2000]
   gaps:
   - "Many recent lower bounds are preprints or personal communications from Tom Ace's page (#43)."
   - "Potter et al. 1994, Abbott-Katchalski 1991, Rajan-Shende 1999, Kochut 1996, Hood-Sawada-Wong 2010 and Meyerson et al.'s CIES 2014 paper weren't read (not online or paywalled). Their bounds come from Kinny's ECAI 2012 paper (Table 2), Pettersson's thesis (Table 4.1), Casella-Potter 2005, Bitterman 2004, Drapela 2015, Meyerson's thesis and the University of Georgia pages."
@@ -377,6 +379,18 @@ lebesgue-universal-cover:
   - "Gibbs, A new slant on Lebesgue's universal covering problem (arXiv:1401.8217, 2014), claims a proved upper bound of 0.844113 (0.8441121 at a slant angle of 0.54°, Section 8). It isn't recorded: Baez, Bagdasaryan and Gibbs 2015, with Gibbs as an author, claim only 0.8441153 a year later, and Gibbs 2018 describes the 2014 paper as a computational study."
   - "Duff 1980 (C. R. Math. Rep. Acad. Sci. Canada 2, 37-42) gives a smaller non-convex cover, of area 0.84413570 according to Gibbs 2014; the non-convex variant isn't tracked."
 
+
+spherical-covering:
+  status: complete
+  reviewed: 2026-11-30
+  sources: [fejes-toth-g-2017-handbook, tarnai-gaspar-1991-covering, hardin-sloane-smith-coverings, cohn-sloane-tables, rathbun-2020, fejes-toth-1943-covering, schutte-1955, jucovic-1960, tarnai-gaspar-1986, wimmer-2017]
+  gaps:
+  - "G. Fejes Tóth 1969 (Studia Sci. Math. Hungar. 4, 225-247) isn't online. Its solutions for n = 10 and 14 are cited through the Handbook and Tarnai and Gáspár 1986, and its 16-circle covering through Tarnai and Gáspár 1991. Whether it has other coverings for n <= 30, or lower bounds, isn't known."
+  - "Tarnai and Gáspár's 1985 colloquium paper (Colloq. Math. Soc. János Bolyai 48, 545-550), L. Fejes Tóth's Lagerungen (2nd ed. 1972) and Tarnai and Gáspár 1999 (Proc. R. Soc. A 455, 4131-4143) weren't read. The 1985 paper's 11- and 13-circle coverings are cited through Tarnai and Gáspár 1986 and 1991. Coverings for n = 21-30 before Hardin, Sloane and Smith 1994, other than Tarnai and Gáspár's for 22 and 26, aren't known."
+  - "Melnyk, Knop and Smith 1977 (Can. J. Chem. 55, 1745-1761) was read: it surveys which n were solved or conjectured but gives no radii, so it isn't cited."
+  - "Schütte's (n = 8) and Jucovič's (n = 9, 10) configurations are recorded with the precise radii of the same configurations from Rathbun and Hardin, Sloane and Smith; the papers give 48°9', 45°53' and 42°19'. Jucovič's r(11) <= r(10) and r(13) <= r(12), by adding one circle, are recorded because the paper states them."
+  - "Lower bounds for n other than 2-8, 10, 12 and 14 come only from L. Fejes Tóth's 1943 inequality, computed here and rounded down. No later bound for a specific n <= 30 was found (zbMATH, arXiv and web searches to 2026-11-30); Wimmer 2017 determines only the combinatorial type of the solution for n = 9."
+  - "Hardin, Sloane and Smith's library is dated to the February 1994 copyright line of its table; the earliest Internet Archive capture is 1997-06-18."
 
 tammes:
   status: complete

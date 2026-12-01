@@ -1728,6 +1728,145 @@ def render_tammes(constant_id: str, n: int) -> Svg | None:
     return svg
 
 
+def covering_radius(points: Sequence[Sequence[float]]) -> float:
+    """The covering radius, in degrees, of points on the unit sphere: the
+    largest angle from a point of the sphere to the nearest of them. It's
+    reached at a vertex of their spherical Voronoi diagram, the pole of the
+    circle through three of the points that has none of them inside."""
+    if len(points) == 2:  # Antipodal points: the equator is 90° from both
+        check(math.isclose(sum(x * y for x, y in zip(*points)), -1), "two points that aren't antipodal don't cover the sphere")
+        return 90.0
+    best = 0.0
+    for a, b, c in itertools.combinations(points, 3):
+        u, v = [x - y for x, y in zip(b, a)], [x - y for x, y in zip(c, a)]
+        normal = [u[1] * v[2] - u[2] * v[1], u[2] * v[0] - u[0] * v[2], u[0] * v[1] - u[1] * v[0]]
+        length = math.sqrt(sum(x * x for x in normal))
+        if length < 1e-12:
+            continue
+        for sign in (1, -1):
+            pole = [sign * x / length for x in normal]
+            cos = sum(x * y for x, y in zip(pole, a))
+            if all(sum(x * y for x, y in zip(pole, p)) <= cos + 1e-9 for p in points):
+                best = max(best, math.degrees(math.acos(max(-1.0, min(1.0, cos)))))
+    return best
+
+
+def spherical_covering(n: int) -> list[list[float]] | None:
+    """Coverings of the sphere by n equal caps that are known to be optimal,
+    as the caps' centers. For n = 8, 10 and 14 they're Hardin, Sloane and
+    Smith's coverings (neilsloane.com/coverings), to six decimals."""
+    phi = (1 + math.sqrt(5)) / 2
+    equator = lambda k: [[math.cos(2 * math.pi * i / k), math.sin(2 * math.pi * i / k), 0] for i in range(k)]
+    configurations = {
+        2: [[0, 0, 1], [0, 0, -1]],
+        3: equator(3),
+        4: [[1, 1, 1], [1, -1, -1], [-1, 1, -1], [-1, -1, 1]],
+        # Schütte: the poles and n - 2 points on the equator
+        5: [[0, 0, 1], [0, 0, -1]] + equator(3),
+        6: [[s * (i == k) for k in range(3)] for i in range(3) for s in (1, -1)],
+        7: [[0, 0, 1], [0, 0, -1]] + equator(5),
+        8: [[-0.063566, -0.728177, 0.682435], [-0.198955, 0.549124, -0.811714], [0.644461, 0.010473, 0.764566],
+            [-0.499328, 0.635703, 0.588688], [-0.206944, -0.752839, -0.624826], [0.761849, -0.456650, -0.459409],
+            [-0.997148, -0.068413, 0.031870], [0.559631, 0.810779, -0.171609]],
+        10: [[-0.521407, 0.575998, -0.629572], [0.448743, 0.879184, 0.160201], [-0.576903, 0.684330, 0.445955],
+             [-0.525521, -0.344639, 0.777850], [0.525521, 0.344639, -0.777850], [0.468322, 0.071631, 0.880650],
+             [-0.903678, -0.357139, -0.236257], [0.956763, -0.290489, -0.014821], [-0.013387, -0.593676, -0.804593],
+             [0.141547, -0.969839, 0.198437]],
+        12: [v for a, b in itertools.product((1, -1), repeat=2)
+             for v in ([0, a, b * phi], [a, b * phi, 0], [b * phi, 0, a])],
+        14: [[0.403970, -0.417255, -0.814068], [-0.272244, 0.362863, -0.891187], [-0.969361, -0.042478, -0.241938],
+             [0.186345, 0.964949, -0.184797], [-0.666544, 0.047972, 0.743920], [-0.656668, 0.754066, -0.013134],
+             [0.716664, 0.379288, -0.585264], [0.000703, 0.629610, 0.776911], [0.919242, -0.384783, 0.083282],
+             [0.272244, -0.362863, 0.891187], [-0.540898, -0.750043, 0.380611], [0.251995, -0.966421, 0.050292],
+             [-0.439042, -0.628138, -0.642405], [0.793596, 0.413232, 0.446592]],
+    }
+    if n not in configurations:
+        return None
+    return [[c / math.sqrt(sum(x * x for x in v)) for c in v] for v in configurations[n]]
+
+
+def render_spherical_covering(constant_id: str, n: int) -> Svg | None:
+    """The caps' centers on the sphere and the circles bounding the caps: a
+    known optimal covering, or else the witness for the upper bound. Points
+    and circles on the far side are faint."""
+    points, value = spherical_covering(n), exact_value(constant_id)
+    if points is not None and value is not None:
+        r = covering_radius(points)
+        # Within the rounding of the six-decimal coordinates
+        check(len(points) == n and math.isclose(r, value, abs_tol=1e-4), f"{constant_id}: the covering doesn't match the value")
+        r = value
+    else:
+        cert = witness(constant_id, "upper")
+        if cert is None:
+            return None
+        points = [[float(c) for c in v] for v in read_rational_vectors(read_witness_data(cert))]
+        r = covering_radius(points)
+        check(r <= cert["approx"] + 1e-9, f"{constant_id}: the caps don't cover the sphere")
+
+    def view(p: Sequence[float]) -> list[float]:
+        # Turn the sphere a little so that few points are exactly on the rim
+        a, b = math.radians(20), math.radians(-25)
+        x, y, z = p
+        x, y = x * math.cos(a) - y * math.sin(a), x * math.sin(a) + y * math.cos(a)
+        y, z = y * math.cos(b) - z * math.sin(b), y * math.sin(b) + z * math.cos(b)
+        return [x, y, z]  # y is depth: negative is in front
+
+    # Turn the point nearest the front to face the viewer, a little off center,
+    # so that its cap is seen whole: rotate it to the direction that the view
+    # takes to (0.25, -1, 0.3), about their common normal (Rodrigues)
+    target = [0.25, -1.0, 0.3]
+    a, b = math.radians(20), math.radians(-25)
+    x, y, z = target
+    y, z = y * math.cos(-b) - z * math.sin(-b), y * math.sin(-b) + z * math.cos(-b)
+    x, y = x * math.cos(-a) - y * math.sin(-a), x * math.sin(-a) + y * math.cos(-a)
+    target = [c / math.sqrt(x * x + y * y + z * z) for c in (x, y, z)]
+    start = min(points, key=lambda p: view(p)[1])
+    k = [start[1] * target[2] - start[2] * target[1], start[2] * target[0] - start[0] * target[2],
+         start[0] * target[1] - start[1] * target[0]]
+    sin_t, cos_t = math.sqrt(sum(c * c for c in k)), sum(p * q for p, q in zip(start, target))
+    if sin_t > 1e-12:
+        k = [c / sin_t for c in k]
+
+        def turn(v: Sequence[float]) -> list[float]:
+            kv = sum(p * q for p, q in zip(k, v))
+            cross = [k[1] * v[2] - k[2] * v[1], k[2] * v[0] - k[0] * v[2], k[0] * v[1] - k[1] * v[0]]
+            return [v[i] * cos_t + cross[i] * sin_t + k[i] * kv * (1 - cos_t) for i in range(3)]
+        points = [turn(p) for p in points]
+
+    m = 1.08
+    svg = Svg(-m, -m, m, m)
+    svg.defs.append('<radialGradient id="ball" cx="0.38" cy="0.32" r="0.8">'
+                    f'<stop offset="0" stop-color="white"/><stop offset="0.5" stop-color="{FILL}"/>'
+                    '<stop offset="1" stop-color="#9fb8d8"/></radialGradient>')
+    svg.add(svg.circle((0, 0), 1, fill="url(#ball)", stroke=INK, stroke_width=1.5))
+    back, front = [], []
+    t = math.radians(r)
+    for p in points:
+        # Two unit vectors orthogonal to p, spanning the plane of the circle
+        q = [1.0, 0.0, 0.0] if abs(p[0]) < 0.9 else [0.0, 1.0, 0.0]
+        u = [p[1] * q[2] - p[2] * q[1], p[2] * q[0] - p[0] * q[2], p[0] * q[1] - p[1] * q[0]]
+        u = [x / math.sqrt(sum(y * y for y in u)) for x in u]
+        v = [p[1] * u[2] - p[2] * u[1], p[2] * u[0] - p[0] * u[2], p[0] * u[1] - p[1] * u[0]]
+        circle = [view([p[i] * math.cos(t) + (u[i] * math.cos(s) + v[i] * math.sin(s)) * math.sin(t) for i in range(3)])
+                  for s in (2 * math.pi * k / 96 for k in range(97))]
+        # Split the circle where it crosses the rim, so each part is all front or back
+        part = [circle[0]]
+        for a, b in zip(circle, circle[1:]):
+            if (a[1] < 0) != (b[1] < 0):
+                (front if a[1] < 0 else back).append(part)
+                part = [a]
+            part.append(b)
+        (front if part[-1][1] < 0 else back).append(part)
+    svg.add(svg.group((svg.polyline([(p[0], p[2]) for p in part]) for part in back),
+                      fill="none", stroke=EDGE, stroke_width=1, stroke_opacity=0.3, stroke_linecap="round"))
+    dots = [view(p) for p in points]
+    svg.add(svg.group((svg.circle((p[0], p[2]), 0.035) for p in dots if p[1] >= 0), fill=EDGE, fill_opacity=0.3))
+    svg.add(svg.group((svg.polyline([(p[0], p[2]) for p in part]) for part in front),
+                      fill="none", stroke=EDGE, stroke_width=1.75, stroke_linecap="round"))
+    svg.add(svg.group((svg.circle((p[0], p[2]), 0.045) for p in dots if p[1] < 0), fill=PALETTE[1], stroke="white", stroke_width=1))
+    return svg
+
+
 ##############
 # Moving sofa #
 ##############
@@ -2048,6 +2187,7 @@ FAMILIES: dict[str, tuple[str, Callable[[str], Svg | None]]] = {
     "heilbronn-square": ("heilbronn-square-", lambda c: render_heilbronn(c, *ints(c, "heilbronn-square-"), region="square")),
     "heilbronn-triangle": ("heilbronn-triangle-", lambda c: render_heilbronn(c, *ints(c, "heilbronn-triangle-"), region="triangle")),
     "tammes": ("tammes-", lambda c: render_tammes(c, *ints(c, "tammes-"))),
+    "spherical-covering": ("spherical-covering-", lambda c: render_spherical_covering(c, *ints(c, "spherical-covering-"))),
     "moving-sofa": ("moving-sofa", render_moving_sofa),
     "lebesgue-universal-cover": ("lebesgue-universal-cover", render_lebesgue_cover),
     "moser-worm": ("moser-worm", render_moser_worm),
