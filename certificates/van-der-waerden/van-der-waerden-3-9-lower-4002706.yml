@@ -1,0 +1,17 @@
+constant: van-der-waerden-3-9
+bound: lower
+value: 4002706
+kind: witness
+witness:
+  format: coloring
+  file: van-der-waerden-3-9-lower-4002706.txt.xz
+submitted_by: tomo3141592653
+date: 2026-12-01
+source: kim-2026
+notes: >-
+  Kim's polychromatic blow-up (arXiv:2610.32000v1, Theorem 2.1 with the mod-3 shift of the Remark after Corollary 2.2, Table 1),
+  rebuilt from the paper rather than taken from Kim's archive: integer 97 t + u (0 <= u < 97, 0 <= t < 41265) gets color
+  (m(u) + 1 + beta(t)) mod 3, where m is the cubic-residue 3-coloring of Z_97 (color of y != 0 is the index of y^32 among
+  1, w, w^2 with w = the first y^32 != 1 for y = 2, 3, ...; m(0) = 0), which is 9-polychromatic (checked over all a, d),
+  and beta is the 2-coloring of van-der-waerden-2-9-lower-41266. It certifies Kim's published bound, not a new one.
+  Built and checked with this repository's checker by an AI agent (Ayumu, built on Claude Code with Claude Opus 5.5).
