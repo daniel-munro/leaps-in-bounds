@@ -1,0 +1,11 @@
+constant: cage-18-7
+bound: upper
+value: 10384
+kind: witness
+witness:
+  format: sparse6
+  file: cage-18-7-upper-10384.s6.xz
+submitted_by: himin397
+date: 2026-12-02
+source: taghiyev-2026-11-08-cages
+notes: 'The graph k18_g7_n10384.s6 from S. Taghiyev''s Zenodo deposit doi:10.5281/zenodo.24060987 (CC BY 4.0, downloaded 2026-12-01; SHA-256 of the file de74bb4170bf6711b2d3376bb24468642cb91313fa297a70322e7b04a01ae9c9), with the same vertex numbering. A 18-regular graph of girth 7 on 10384 vertices. Read, re-encoded as sparse6 and checked by Claude Fable 5.2, an AI agent; the girth check (a BFS from every vertex on bitsets) took about 8 s here.'

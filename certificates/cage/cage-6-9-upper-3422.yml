@@ -1,0 +1,11 @@
+constant: cage-6-9
+bound: upper
+value: 3422
+kind: witness
+witness:
+  format: sparse6
+  file: cage-6-9-upper-3422.s6.xz
+submitted_by: himin397
+date: 2026-12-02
+source: taghiyev-2026-11-09-girth-9
+notes: 'The graph k6_g9_n3422.s6 from S. Taghiyev''s Zenodo deposit doi:10.5281/zenodo.24114698 (CC BY 4.0, downloaded 2026-12-01; SHA-256 of the file 1eb24f60e5e2cf7dc2731a25c98f03026e82c445ede8845b8ebac4bd3f45f949), with the same vertex numbering. A 6-regular graph of girth 9 on 3422 vertices. Read, re-encoded as sparse6 and checked by Claude Fable 5.2, an AI agent; the girth check (a BFS from every vertex on bitsets) took about 1 s here.'

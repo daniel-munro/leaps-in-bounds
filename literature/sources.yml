@@ -2261,6 +2261,27 @@ delacruz-pizana-2025:
   notes: "Exhaustive computer search: n(3,14) >= 262, n(3,15) >= 388, n(4,9) >= 165, n(5,7) >= 110 and n(8,5) >= 69 (Section 5). Table 1 summarizes the lower bounds in the literature with references and years. Dated by the Procedia paper (doi:10.1016/j.procs.2025.10.335, online 2025-11, not read); the EJC paper was submitted 2025-08-06."
   added_by: daniel-munro
 
+taghiyev-2026-11-08-cages:
+  string: "S. Taghiyev, Upper Bounds on the Cage Problems (8,11), (10,11), (15,7), (16,7), (18,7) and (20,7), Zenodo, 8 November 2026."
+  date: "2026-11-08"
+  doi: "https://doi.org/10.5281/zenodo.24060987"
+  notes: "Six graphs as sparse6 files: (15,7) 7488, (16,7) 8039, (18,7) 10384, (20,7) 14418, (8,11) 39177 and (10,11) 132811. The deposit says the search used AI models. The four girth-7 files were downloaded on 2026-12-01 and checked here (order, regularity, and girth by a BFS from every vertex). The two girth-11 files weren't downloaded, so they have no rows."
+  added_by: himin397
+
+taghiyev-2026-11-09-girth-9:
+  string: "S. Taghiyev, Regular graphs of girth 9: certificates for k = 6, ..., 20, Zenodo, 9 November 2026 (second version 10 November 2026)."
+  date: "2026-11-09"
+  doi: "https://doi.org/10.5281/zenodo.24093420"
+  notes: "Fifteen graphs as sparse6 files, one for each k = 6..20. Dated by the first version (doi:10.5281/zenodo.24093421, published 2026-11-09). The second version (doi:10.5281/zenodo.24114698, 2026-11-10) says k = 6..9 are unchanged and replaces k = 10..20 with smaller graphs. Zenodo lists the same sizes and MD5 checksums for the (6,9) 3422 and (7,9) 12246 files in both versions, under different file names. Those two were downloaded from the second version on 2026-12-01 and checked here. The graphs for k = 8..20 (38871 to 4691556 vertices in the second version) weren't downloaded, so they have no rows. The deposit says the search used AI models."
+  added_by: himin397
+
+taghiyev-2026-11-10-cages:
+  string: "S. Taghiyev, Ten new record solutions for the Cage Problem, Zenodo, 10 November 2026."
+  date: "2026-11-10"
+  doi: "https://doi.org/10.5281/zenodo.24121626"
+  notes: "Ten graphs as sparse6 files: (15,7) 7136, (16,7) 7920, (16,8) 8064, (5,11) 2656, (6,11) 7780, (9,11) 74368, (7,9) 9324, (6,10) 6250, (4,13) 6757 and (4,14) 9792. Eight were downloaded on 2026-12-01 and checked here. (16,8) 8064 has no row, since bamberg-bishnoi-royle-2017 already gives 8032; the deposit compares it with 8092. The (9,11) file wasn't downloaded, so it has no row. The deposit says the search used AI models."
+  added_by: himin397
+
 # Disk covering problem
 
 bezdek-1983:
