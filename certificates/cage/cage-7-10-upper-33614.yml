@@ -1,0 +1,19 @@
+constant: cage-7-10
+bound: upper
+value: 33614
+kind: witness
+witness:
+  format: generator
+  file: cage-7-10-upper-33614.py
+  output: sparse6
+  output_sha256: "ec9bfcab4f76a295db3f525bf1b8b1e5d59e4887e53974aa2235a339c1fdd3ac"
+submitted_by: tomo3141592653
+date: 2026-12-01
+source: lazebnik-ustimenko-woldar-1997
+notes: >-
+  The Lazebnik-Ustimenko graph D(5, 7) (= CD(5, 7), connected for n = 5): bipartite on points and lines in GF(7)^5,
+  with the adjacency relations (6) of lazebnik-ustimenko-woldar-1997 for n = 5. It is 7-regular on 2 * 7^5 = 33614
+  vertices, the order in that paper's Theorem A for k = 7, g = 10. The theorem itself goes through Erdős-Sachs (a graph of
+  girth at least g gives one of girth exactly g, no larger), but this graph already has girth exactly 10, which the
+  checker verifies. Written and checked with this repository's checker by an AI agent (Ayumu, built on Claude Code with
+  Claude Opus 5.5).

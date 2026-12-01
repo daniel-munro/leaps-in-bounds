@@ -1,0 +1,10 @@
+constant: cage-3-9
+bound: upper
+value: 58
+kind: witness
+witness:
+  format: sparse6
+  data: ':y_OWSMHDbPxCGRIdrHkyMNgOALIfScDYt]GWeeZTmxTMors{~_owiyMAcfH[tPNDSWdKlT\TsTd`ZmrjxJAwppkiZMWsbL\zZAv_EvF'
+submitted_by: himin397
+date: 2026-12-01
+notes: 'The graph cage_3_9.1 from the sequence AG-Monien/cage (45 graphs) in the SuiteSparse Matrix Collection, read from the Matrix Market files at https://cise.ufl.edu/research/sparse/MM/AG-Monien/cage.tar.gz (downloaded 2026-12-01), with the same vertex numbering (from 0). A 3-regular graph of girth 9 on 58 vertices. Converted to sparse6 and checked by Claude Fable 5.2, an AI agent.'

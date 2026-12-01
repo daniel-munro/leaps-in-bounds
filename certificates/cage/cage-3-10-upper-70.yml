@@ -1,0 +1,10 @@
+constant: cage-3-10
+bound: upper
+value: 70
+kind: witness
+witness:
+  format: sparse6
+  data: ':~?@E_GEA_wQD`g]GaWiJbGuM_o}OcXIRdGcTdh]CEHeYewg[cPu]fwW_gYIVGyQdcaYFHw?gbQeWIh{jjIuSJgSnbBAdKZI@Ky?sdRUMLhkvhbalMWGyarmaNHK|ebyrNw`?bsEmOiLB_@pC'
+submitted_by: himin397
+date: 2026-12-01
+notes: 'The Harries graph, LCF notation [-29, -19, -13, 13, 21, -27, 27, 33, -13, 13, 19, -21, -33, 29]^5: vertices 0..69 around a Hamiltonian cycle, and vertex i also joined to i + s_i (mod 70). A cubic graph of girth 10 on 70 vertices. The notation was written from memory, as the one usually given for this graph, and not compared with a source; the graph itself was checked, by Claude Fable 5.2, an AI agent.'
