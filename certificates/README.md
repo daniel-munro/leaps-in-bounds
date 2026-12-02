@@ -472,7 +472,10 @@ Formal statements are in [`formal/LeapsInBounds/Statements/DiskCovering.lean`](.
 
 Values are written as for [circle packing](#packing-unit-circles-in-an-equilateral-triangle-circle-in-equilateral-n), and can also be decimals, such as `'0.6094'` (quoted, so that it's read as text).
 
-Witnesses can certify upper bounds only. A witness for `r(n) <= v` uses `format: points`: the `n` centers, one per line as `x, y`, with rational coordinates written as integers, decimals or `\frac{a}{b}`. The radius must have a rational square. The checker covers the square `[-1, 1]²` with smaller and smaller squares, until each one misses the unit disk or lies in one of the disks, all with exact rational arithmetic. This finishes when the disks cover the unit disk with some room to spare, but not when they cover it only just, as optimal coverings do at the points where three boundaries meet. So a witness can only certify a radius slightly above the optimum of its configuration: round the radius up, in the sixth or seventh decimal place.
+A witness for an upper bound gives the `n` centers, one per line as `x, y`. Two formats are supported.
+
+- `format: points` accepts rational centers and a positive radius with rational square. Exact subdivision of the bounding square works when the covering has room to spare. Round the radius up slightly when using this format for a tight configuration.
+- `format: voronoi` accepts exact coordinates and a positive radius in the same radical notation as the bound. It also checks tight coverings. The checker tests circumcenters of site triples in the unit disk, intersections of site bisectors with its boundary, and boundary points opposite each site. Squared distances and signs are compared exactly. There are at most a constant times `n⁴` arithmetic operations.
 
 ### The de Bruijn–Newman constant: `debruijn-newman`
 
@@ -612,5 +615,5 @@ The bounds are marked with their reason in [`unverified_bounds.json`](https://le
 
 ## Known gaps
 
-- Values are integers, decimals or sums of rational multiples of square roots for now. Other real values, such as most known square packings and disk coverings, will need more general exact arithmetic (such as nested square roots or roots of polynomials). Disk covering witnesses are checked with rational arithmetic, so they can only certify radii slightly above an optimal covering's, not the optimum itself.
+- Values are integers, decimals or sums of rational multiples of square roots for now. Other real values, such as most known square packings and disk coverings, will need more general exact arithmetic (such as nested square roots or roots of polynomials).
 - Kissing number witnesses must have integer coordinates (up to scaling). Some record configurations, such as those in dimensions 17 to 21, need irrational coordinates, so they can't be submitted yet.
