@@ -27,9 +27,10 @@
   reason: needs-format
   checked: 2026-12-02
   detail: >-
-    For these records an exact set of centers and a radius supported by the
-    voronoi witness format are still needed. The points format requires slack
-    at the boundary. See notes/disk-covering.md for coordinate availability.
+    The records' radii aren't sums of rational multiples of square roots, or
+    their exact centers aren't published, so the voronoi format can't state
+    them. The points format can only certify a radius rounded up from a tight
+    covering's (#74). See notes/disk-covering.md for coordinate availability.
 
 - constants: [circle-in-square-10, circle-in-square-11, circle-in-square-13, circle-in-square-17,
     circle-in-square-19, circle-in-square-21, circle-in-square-22, circle-in-square-31,
