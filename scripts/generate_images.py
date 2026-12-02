@@ -37,6 +37,7 @@ from typing import Any, Callable, Iterable, Sequence
 
 import yaml
 
+from certificates.families.book_ramsey import largest_book
 from certificates.families.cap_set import is_cap, read_ternary_points
 from certificates.families.golomb import read_marks
 from certificates.families.isosceles_set import affine_dimension, is_isosceles_set, read_radical_points
@@ -49,7 +50,7 @@ from certificates.families.snake_in_the_box import is_snake, read_transitions, t
 from certificates.families.sorting_network import network_depth, read_comparators
 from certificates.families.tammes import read_rational_vectors
 from certificates.geometry import no_three_collinear, read_points
-from certificates.graphs import diameter_at_most, edge_arrays, girth, read_graph
+from certificates.graphs import complement, diameter_at_most, edge_arrays, girth, read_graph
 from certificates.loading import load_certificates
 from certificates.values import Radical
 from certificates.witness import read_witness_data
@@ -353,6 +354,13 @@ def render_ramsey(constant_id: str, r: int, s: int) -> Svg | None:
         adj = read_graph(cert)
         if len(adj) > 20:  # denser drawings are a blur
             return None
+    return draw_two_coloring(adj)
+
+
+def draw_two_coloring(adj: list[int]) -> Svg:
+    """The edges of a complete graph colored by a graph: its edges in the
+    first color and its non-edges in the second, with the vertices on a
+    circle."""
     n = len(adj)
     pos = on_circle(n)
     pairs = [(u, v) for u in range(n) for v in range(u + 1, n)]
@@ -366,6 +374,23 @@ def render_ramsey(constant_id: str, r: int, s: int) -> Svg | None:
     radius = 5 if n <= 10 else 3.5 if n <= 20 else 2.5
     svg.add(svg.group((svg.circle(p, radius / svg.scale) for p in pos), fill=INK, stroke="white", stroke_width=1))
     return svg
+
+
+def render_book_ramsey(constant_id: str, m: int, n: int) -> Svg | None:
+    """A two-coloring of the edges of K_{R-1} with no book B_m in the first
+    color (edges of the witness graph) and no B_n in the second, for the
+    constants known exactly."""
+    value = exact_value(constant_id)
+    cert = witness(constant_id, "lower")
+    if value is None or cert is None:
+        return None
+    adj = read_graph(cert)
+    if len(adj) > 20:  # denser drawings are a blur
+        return None
+    check(len(adj) == value - 1, f"{constant_id}: {len(adj)} vertices is not the value minus 1")
+    check(largest_book(adj) < m, f"{constant_id}: the first color contains B_{m}")
+    check(largest_book(complement(adj)) < n, f"{constant_id}: the second color contains B_{n}")
+    return draw_two_coloring(adj)
 
 
 def render_multicolor_ramsey(constant_id: str, k: int) -> Svg | None:
@@ -2188,6 +2213,7 @@ def ints(constant_id: str, prefix: str) -> list[int]:
 # Each family maps a constant ID to an image, or None if it can't draw that one
 FAMILIES: dict[str, tuple[str, Callable[[str], Svg | None]]] = {
     "ramsey": ("ramsey-", lambda c: render_ramsey(c, *ints(c, "ramsey-"))),
+    "book-ramsey": ("book-ramsey-", lambda c: render_book_ramsey(c, *ints(c, "book-ramsey-"))),
     "van-der-waerden": ("van-der-waerden-", lambda c: render_van_der_waerden(c, *ints(c, "van-der-waerden-"))),
     "cage": ("cage-", lambda c: render_cage(c, *ints(c, "cage-"))),
     "degree-diameter": ("degree-diameter-", lambda c: render_degree_diameter(c, *ints(c, "degree-diameter-"))),

@@ -1,0 +1,17 @@
+constant: cage-10-12
+bound: upper
+value: 132860
+kind: witness
+witness:
+  format: generator
+  file: cage-10-12-upper-132860.py
+  output: sparse6
+  output_sha256: "e34272db7a3927a042e036f1aebf17498cb6d96122bb87e7b0e79096345bff3a"
+submitted_by: seshat1789
+date: 2026-12-02
+source: benson-1966
+notes: >-
+  The point-line incidence graph of the split Cayley hexagon H(9), realizing
+  Benson's 1966 bound. Constructed over GF(9) using projective trace-zero
+  nilpotent points in the split octonions and two-dimensional zero-product
+  subspaces as lines. Certificate prepared with OpenAI Codex.

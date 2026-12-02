@@ -1,0 +1,15 @@
+constant: cage-6-12
+bound: upper
+value: 7812
+kind: witness
+witness:
+  format: sparse6
+  file: cage-6-12-upper-7812.s6
+submitted_by: seshat1789
+date: 2026-12-02
+source: benson-1966
+notes: >-
+  The point-line incidence graph of the split Cayley hexagon H(5), realizing
+  Benson's 1966 bound. Constructed over F_5 using projective trace-zero
+  nilpotent points in the split octonions and two-dimensional zero-product
+  subspaces as lines. Certificate prepared with OpenAI Codex.

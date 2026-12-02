@@ -14,6 +14,7 @@ An AI agent (Claude) added first verified upper bounds for many `cage-{k}-{g}`. 
   - `k = q`: delete from W(q) the points collinear with a point P and the lines meeting a line L through P. This leaves a q-regular graph of girth 8 on `2q^3` vertices.
   - k = 15: also remove a perfect matching. This verified but was then dropped as too slow (see below).
 - **Girth 12, k = q+1:** the incidence graph of the split Cayley hexagon H(q). Points are on `X0X4 + X1X5 + X2X6 = X3^2`, and lines are the lines on it with `p12=p34, p54=p32, p20=p35, p65=p30, p01=p36, p46=p31`. The last equation is often misremembered as `p46=p03`, which gives the wrong number of lines. These give 126, 728 and 2730, matching the literature.
+- **Girth 12, later (December 2026):** H(5), H(7), H(8) and H(9) were certified separately for k = 6, 8, 9 and 10. Those graphs were built from the split octonions, and H(9) has a generator that builds it from the quadric in PG(6,9). Each one meets the Moore bound, so these four cages are exact. (7,12) ≤ 31556 is the 7-regular induced subgraph of the H(7) incidence graph from the 1-good structure of Bamberg, Bishnoi and Royle. Not yet tried: the (10,12) generator over GF(11) would give (12,12) ≤ 354312, matching the Moore bound. Bamberg, Bishnoi and Royle's (11,12) ≤ 314116 is still uncertified.
 
 ### Cyclic voltage lifts (everything else)
 
