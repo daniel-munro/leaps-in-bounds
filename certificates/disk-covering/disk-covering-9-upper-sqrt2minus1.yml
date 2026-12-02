@@ -1,0 +1,24 @@
+constant: disk-covering-9
+bound: upper
+value: '\sqrt{2}-1'
+kind: witness
+witness:
+  format: voronoi
+  data: |
+    0, 0
+    \frac{\sqrt{2}}{2}, 1-\frac{\sqrt{2}}{2}
+    -\frac{\sqrt{2}}{2}, 1-\frac{\sqrt{2}}{2}
+    \frac{\sqrt{2}}{2}, -1+\frac{\sqrt{2}}{2}
+    -\frac{\sqrt{2}}{2}, -1+\frac{\sqrt{2}}{2}
+    1-\frac{\sqrt{2}}{2}, \frac{\sqrt{2}}{2}
+    1-\frac{\sqrt{2}}{2}, -\frac{\sqrt{2}}{2}
+    -1+\frac{\sqrt{2}}{2}, \frac{\sqrt{2}}{2}
+    -1+\frac{\sqrt{2}}{2}, -\frac{\sqrt{2}}{2}
+submitted_by: seshat1789
+date: 2026-12-02
+notes: >-
+  Certifies the catalogue's upper bound credited to Nagy (1975). Place
+  one center at the origin. The other eight centers are the signed
+  coordinate permutations of (1/sqrt(2), 1-1/sqrt(2)). OpenAI Codex
+  derived the centers by balancing the inner and outer contacts of the
+  regular octagonal ring and verified them with GPT-6.2 Astra.
