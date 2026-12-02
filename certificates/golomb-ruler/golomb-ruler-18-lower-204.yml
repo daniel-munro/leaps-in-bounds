@@ -1,0 +1,10 @@
+constant: golomb-ruler-18
+bound: lower
+value: 204
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.GolombDual.LowerSmall
+  theorem: LeapsInBounds.Proofs.GolombDual.LowerSmall.lower_18
+submitted_by: NeoKazuya
+date: 2026-12-02
+notes: Polymatroid LP-dual lower bound (7 weighted row-interval sets, M = 45, dual sum 9136 > 45 * 203), reusing GolombWindowFive.pair_sum_lower; upgrades the verified Lean counting bound from 153 to 204. LP dual and Lean 4 proof produced by AI agents.

@@ -1,0 +1,11 @@
+constant: book-ramsey-8-10
+bound: upper
+value: 37
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.BookRamseyGap2
+  theorem: LeapsInBounds.Proofs.BookRamseyGap2.upper_8_10
+submitted_by: NeoKazuya
+date: 2026-12-02
+source: kalfus-lidicky-2026
+notes: Codegree saturation and ZMod 41 nilpotence-trace obstruction instantiating R(B_{n-2}, B_n) <= 4n - 3 (Kalfus and Lidický, arXiv:2606.05629, Theorem 1; general theorem by Dai and Lin, arXiv:2606.07214, Theorem 1.2). Formalized in Lean 4 by an AI agent (GPT) following the published proof; verification rerun by an AI agent (Claude).

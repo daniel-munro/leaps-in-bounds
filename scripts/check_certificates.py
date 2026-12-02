@@ -181,9 +181,9 @@ def main() -> None:
     args = parser.parse_args()
 
     with open("constants/families.yml") as file:
-        families = yaml.safe_load(file)
+        families = yaml.load(file, Loader=yaml.CSafeLoader)
     with open("literature/sources.yml") as file:
-        sources = yaml.safe_load(file)
+        sources = yaml.load(file, Loader=yaml.CSafeLoader)
     constants = get_constants(families)
     assign_updates_and_values(constants, load_updates("literature/bounds", sources))
 
