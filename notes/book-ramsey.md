@@ -76,7 +76,7 @@ The same search, one vertex above the current lower bound, for eight more pairs 
 | (5, 11) | 33 | 11 of 16 | `11x3+0`, `8x4+1`, `4x8+1`, `3x11+0`, `3x11+0 r` |
 | (8, 11) | 38 | 13 of 21 | `19x2+0`, `9x4+2`, `6x6+2`, `6x6+2 r`, `4x9+2`, `4x9+2 r`, `3x12+2`, `3x12+2 r` |
 
-In particular `(3, 10)` stays at its monotonicity baseline: no circulant, two-block or Cayley witness exists on 25 vertices. Since `R(B_5, B_11) >= 33`, the `(5, 11)` row is also a search at `upper - 1`, like those in the first table.
+In particular `(3, 10)` stays at its monotonicity baseline: no circulant, two-block or Cayley witness exists on 25 vertices. Since `R(B_5, B_11) >= 33`, the `(5, 11)` row was also a search at `upper - 1`, like those in the first table. That cell is now exact: `R(B_5, B_11) = 33` (see below).
 
 ## Parity-Goodman upper bounds (gaps 3 and 4) and further negative searches (2026-12-02)
 
@@ -129,6 +129,10 @@ Neither general family (`upperBound_sub_four` or `upperBound_sub_three`) was fou
 Sources inspected: `ejc-ds1-small-ramsey-numbers` rev. #18 (section 5.3 and Tables IXa/IXb read in full); targeted inspection of theorem statements, tables, and discussion in `black-leven-radziszowski-2011`, `lidicky-pfender-2017`, `lidicky-mckinley-pfender-van-overberghe-2024`, `wesley-2024`, `nikiforov-rousseau-2004` (and arXiv:math/0405141), Nikiforov-Rousseau-Schelp (CPC 14, 2005), Chen-Lin-You (JGT 101, 2022, arXiv:2103.05814), Dai-Lin (arXiv:2606.07214 v1/v2), Kalfus-Lidicky (arXiv:2606.05629), and 2026 OpenAlex forward citations (arXiv:2608.23691, 2609.03478, 2610.36522, 2610.38515). Parsons's refinement (as reproduced in `nikiforov-rousseau-2004`) equals `2(m + n) + 2` throughout this regime, and the classical square-parameter family `R(B_{k^2-2}, B_{k^2+1}) = 4k^2` (for qualifying `k = 3^a 2^{a+b-1}`) lies on the excluded `n - 1 = k^2` locus.
 
 **Principal limitation:** full scans of `rousseau-sheehan-1978`, `faudree-rousseau-sheehan-1982`, and Faudree-Rousseau-Sheehan's *More from the Good Book* (Congressus Numerantium XXI, 1978) were not obtained. Those papers were checked via publisher abstracts, the page-level notes in `literature/sources.yml`, and secondary citations; every theorem, equality clause, and remark in those originals could not be audited directly. Because the codegree-rigidity-to-spectrum method is classical in spirit (and public at gap two since June 2026), independent rediscovery is plausible; the conservative verdict is "not found in the literature inspected."
+
+## `R(B_5, B_11) <= 33` in Lean (2026-12-02)
+
+`formal/LeapsInBounds/Proofs/BookRamsey511.lean` proves `R(B_5, B_11) <= 33`, which with the existing 32-vertex lower-bound witness makes `R(B_5, B_11) = 33`. It adapts the counting method of `BookRamsey59.lean`: in a hypothetical 33-vertex coloring, it bounds the variation of the red degrees (at most `21`) and counts weighted red triangles, and it excludes the saturated regular cases by trace arguments modulo `37` (red degree `14`) and modulo `23` (red degree `16`). It is a symbolic proof, with no large kernel computation.
 
 ## Remaining open blank cells in Table IXa (`n <= 11`)
 
