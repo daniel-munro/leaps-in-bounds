@@ -1,0 +1,22 @@
+constant: cage-15-9
+bound: upper
+value: 742586
+kind: witness
+witness:
+  format: sparse6
+  url: https://zenodo.org/records/24114698/files/k15_g9_n742586.s6
+  sha256: 9ba89e8013570484bb8f104e5a35ded4a67c004a9d1291ffeab22ad837cb99d7
+submitted_by: daniel-munro
+date: 2026-12-01
+source: taghiyev-2026-11-10-girth-9
+attestation:
+  by: daniel-munro
+  checker: https://github.com/daniel-munro/leaps-in-bounds/blob/62f36d856328188db8864aa111f63cb4ca5d92a3/scripts/certificates/families/cage.py
+  command: cage_check_witness from scripts/certificates/families/cage.py, called with k = 15, g = 9 and the downloaded file as a sparse6 witness
+  notes: >-
+    The family's own checker, at the commit linked, passed the file in 2281 s on a laptop.
+    The file is over the size limit even with xz.
+notes: >-
+  A 15-regular graph of girth 9 on 742586 vertices, from S. Taghiyev's Zenodo deposit
+  (second version, doi:10.5281/zenodo.24114698; CC BY 4.0, downloaded 2026-12-01; the MD5 checksum matches the one Zenodo lists).
+  Checked by Claude Opus 5.5, an AI agent.

@@ -1,0 +1,11 @@
+constant: cage-5-9
+bound: upper
+value: 1056
+kind: witness
+witness:
+  format: sparse6
+  file: cage-5-9-upper-1056.s6
+submitted_by: daniel-munro
+date: 2026-12-01
+source: exoo-et-al-2026-v3
+notes: 'From n1056_k5_g9.g6 (genLifts/data/graphs/cage/n1056_k5_g9.g6 at commit 8031c913c757) in https://github.com/AGT-Kulak/smallRegGirthGraphs, the repository of Exoo, Goedgebeur, Jooken, Stubbe and Van den Eede for their paper (licensed GPL-3.0; read 2026-12-01), converted from graph6 to sparse6 with the same vertex numbering. A 5-regular graph of girth 9 on 1056 vertices; version 3 of the paper (arXiv:2511.07247v3, Fig. 4f) gives a graph of this order as a lift over SmallGroup(264,12), which this file wasn''t compared with. Converted and checked by Claude Opus 5.5, an AI agent; the girth check (a BFS from every vertex on bitsets) took under 0.1 s here.'

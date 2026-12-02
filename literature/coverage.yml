@@ -105,7 +105,7 @@ cage:
   - "Not obtained, so credited from secondary sources: Robertson 1964 ((4,5) = 19), Balaban 1973 ((3,11) 112), Hoare 1983 ((3,13) 272, (3,14) 406, both confirmed by Biggs 1989), Eroh-Schwenk 1999 (girth-5 excess 2 for 5 <= k <= 11) and Schwenk's 2008 talk."
   - "n(7,6) <= 90 is credited to Baker 1978, whose elliptic semiplane (45 points, 45 lines, 7 per line and point) has a 90-vertex 7-regular incidence graph of girth 6; Baker doesn't state the graph, which the Exoo-Jajcay survey (2.1.13) identifies with O'Keefe and Wong's 1981 cage."
   - "Credited to the 2013 survey as the first public source found: Exoo's (10,5) 124, (11,5) 154 and (13,5) 230, and (15,12) 1957376, which the survey attributes to Araujo-Pardo, Balbuena and Héger 2010 though that paper gives 1958400."
-  - "Record graphs posted without a paper (House of Graphs personal communications from Jooken, Canli and Poláček) aren't in the history; see notes/cage.md. They could be checked as certificates. Of Taghiyev's Zenodo deposits (2026-11), fourteen graphs were checked and added on 2026-12-01; (8,11) 39177, (9,11) 74368, (10,11) 132811 and the girth-9 graphs for k = 8..20 weren't."
+  - "Record graphs posted without a paper (House of Graphs personal communications from Jooken, Canli and Poláček) aren't in the history; see notes/cage.md. They could be checked as certificates. Taghiyev's Zenodo deposits (2026-11) are in the history (except (16,8) 8064, above Bamberg-Bishnoi-Royle's 8032); the girth-9 graphs for k >= 16 weren't downloaded or checked."
 
 debruijn-newman:
   status: complete
