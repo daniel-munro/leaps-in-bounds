@@ -1,6 +1,7 @@
 """Utilities for working with mathematical constant values."""
 
 import os
+import re
 import requests
 import hashlib
 import time
@@ -10,6 +11,11 @@ import io
 from sympy.parsing.latex import parse_latex
 from sympy import N, Symbol, pi
 from typing import Any, MutableMapping
+
+
+# Values simple enough to compute without sympy's slow LaTeX parser
+DECIMAL_PATTERN = re.compile(r"-?\d+(\.\d+)?")
+FRACTION_PATTERN = re.compile(r"\\frac\{(\d+)\}\{(\d+)\}")
 
 
 class Value:
@@ -62,8 +68,18 @@ class Value:
                 while latex_str.startswith(symbol):
                     latex_str = latex_str[len(symbol):]
             
-            expr = parse_latex(latex_str).subs(Symbol('pi'), pi)  # \pi is read as a symbol
-            decimal_approx = float(f"{float(N(expr)):.7g}")  # Keep 7 significant digits
+            fraction = FRACTION_PATTERN.fullmatch(latex_str)
+            if DECIMAL_PATTERN.fullmatch(latex_str):
+                exact = float(latex_str)
+            elif fraction:
+                try:
+                    exact = int(fraction[1]) / int(fraction[2])
+                except OverflowError:
+                    exact = float('inf')
+            else:
+                expr = parse_latex(latex_str).subs(Symbol('pi'), pi)  # \pi is read as a symbol
+                exact = float(N(expr))
+            decimal_approx = float(f"{exact:.7g}")  # Keep 7 significant digits
             if decimal_approx == float('inf') or decimal_approx == float('-inf'):
                 return None
             return decimal_approx

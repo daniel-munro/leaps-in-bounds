@@ -1,0 +1,11 @@
+constant: cap-set-2
+bound: upper
+value: 4
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.CapSetExact
+  theorem: LeapsInBounds.Proofs.CapSetExact.upper_2
+submitted_by: NeoKazuya
+date: 2026-12-02
+source: bose-1947
+notes: Exhaustive kernel check of all 512 bit masks of F_3^2, establishing the exact upper bound r(2) <= 4 (Bose 1947). Lean 4 proof written by an AI agent; verification rerun by an AI agent (Claude).
