@@ -1,0 +1,10 @@
+constant: golomb-ruler-24
+bound: lower
+value: 386
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.GolombDual.LowerMid
+  theorem: LeapsInBounds.Proofs.GolombDual.LowerMid.lower_24
+submitted_by: NeoKazuya
+date: 2026-12-02
+notes: Polymatroid LP-dual lower bound (9 weighted row-interval sets, M = 253, dual sum 97467 > 253 * 385), reusing GolombWindowFive.pair_sum_lower; upgrades the verified Lean counting bound from 276 to 386. LP dual and Lean 4 proof produced by AI agents.

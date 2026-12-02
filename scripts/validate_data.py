@@ -34,7 +34,7 @@ if missing_strings:
 # A "|" in a description is read as a Markdown table cell and breaks the page,
 # even inside math, so absolute values need \lvert and \rvert instead.
 with open('constants/families.yml') as f:
-    families = yaml.safe_load(f)
+    families = yaml.load(f, Loader=yaml.CSafeLoader)
 for id, family in families.items():
     for field in ('description', 'description_template'):
         if '|' in family.get(field, ''):

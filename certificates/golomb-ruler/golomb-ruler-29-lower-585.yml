@@ -1,0 +1,10 @@
+constant: golomb-ruler-29
+bound: lower
+value: 585
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.GolombDual.Lower29
+  theorem: LeapsInBounds.Proofs.GolombDual.Lower29.lower_29
+submitted_by: NeoKazuya
+date: 2026-12-02
+notes: Polymatroid LP-dual lower bound (10 weighted row-interval sets, M = 496, dual sum 289675 > 496 * 584), reusing GolombWindowFive.pair_sum_lower. Strictly improves the verified Lean bound 578 without relying on OGR-28 (which gives G(29) >= 586 in the literature). LP dual and Lean 4 proof produced by AI agents.

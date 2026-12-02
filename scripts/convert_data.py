@@ -15,28 +15,28 @@ def flatten_value_dict(data_dict: MutableMapping[str, Any], field_name: str) -> 
     del data_dict[field_name]
 
 with open("_data/constants.yml", "r") as file:
-    constants = yaml.safe_load(file)
+    constants = yaml.load(file, Loader=yaml.CSafeLoader)
 
 with open("_data/families.yml", "r") as file:
-    families = yaml.safe_load(file)
+    families = yaml.load(file, Loader=yaml.CSafeLoader)
 
 with open("_data/sources.yml", "r") as file:
-    sources = yaml.safe_load(file)
+    sources = yaml.load(file, Loader=yaml.CSafeLoader)
 
 with open("_data/updates.yml", "r") as file:
-    updates = yaml.safe_load(file)
+    updates = yaml.load(file, Loader=yaml.CSafeLoader)
 
 with open("_data/unverified_bounds.yml", "r") as file:
-    unverified = yaml.safe_load(file)
+    unverified = yaml.load(file, Loader=yaml.CSafeLoader)
 
 with open("_data/certificates.yml", "r") as file:
-    certificates = yaml.safe_load(file)
+    certificates = yaml.load(file, Loader=yaml.CSafeLoader)
 
 with open("_data/open_targets.yml", "r") as file:
-    targets = yaml.safe_load(file)
+    targets = yaml.load(file, Loader=yaml.CSafeLoader)
 
 with open("_data/history.yml", "r") as file:
-    history = yaml.safe_load(file)
+    history = yaml.load(file, Loader=yaml.CSafeLoader)
 
 # Remove extraneous fields
 for cert in certificates:
@@ -56,28 +56,28 @@ for family in families.values():
 
 # Export nested data structures to YAML
 with open("data/constants.yml", "w") as f:
-    yaml.dump(constants, f, sort_keys=False)
+    yaml.dump(constants, f, sort_keys=False, Dumper=yaml.CDumper)
 
 with open("data/families.yml", "w") as f:
-    yaml.dump(families, f, sort_keys=False)
+    yaml.dump(families, f, sort_keys=False, Dumper=yaml.CDumper)
 
 with open("data/sources.yml", "w") as f:
-    yaml.dump(sources, f, sort_keys=False)
+    yaml.dump(sources, f, sort_keys=False, Dumper=yaml.CDumper)
 
 with open("data/updates.yml", "w") as f:
-    yaml.dump(updates, f, sort_keys=False)
+    yaml.dump(updates, f, sort_keys=False, Dumper=yaml.CDumper)
 
 with open("data/unverified_bounds.yml", "w") as f:
-    yaml.dump(unverified, f, sort_keys=False)
+    yaml.dump(unverified, f, sort_keys=False, Dumper=yaml.CDumper)
 
 with open("data/certificates.yml", "w") as f:
-    yaml.dump(certificates, f, sort_keys=False)
+    yaml.dump(certificates, f, sort_keys=False, Dumper=yaml.CDumper)
 
 with open("data/open_targets.yml", "w") as f:
-    yaml.dump(targets, f, sort_keys=False)
+    yaml.dump(targets, f, sort_keys=False, Dumper=yaml.CDumper)
 
 with open("data/history.yml", "w") as f:
-    yaml.dump(history, f, sort_keys=False)
+    yaml.dump(history, f, sort_keys=False, Dumper=yaml.CDumper)
 
 # Export nested data structures to JSON
 with open("data/constants.json", "w") as f:
