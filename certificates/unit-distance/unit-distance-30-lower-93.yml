@@ -1,0 +1,10 @@
+constant: unit-distance-30
+bound: lower
+value: 93
+kind: witness
+witness:
+  format: points
+  file: unit-distance-30-lower-93.txt
+submitted_by: daniel-munro
+date: 2026-12-02
+notes: "Found by Claude Opus 5.5 (an AI agent): the Minkowski sum of three unit triangles in the Moser lattice, a 27-point embedding of the Hamming graph H(3, 3) with 81 unit distances, extended by 3 more lattice points, each chosen exhaustively to add the most unit distances. The points lie in the Moser lattice, the integer combinations of 1, ω₁, ω₃ and ω₁ω₃, where ω₁ = e^{iπ/3} and ω₃ = (5 + i√11)/6."

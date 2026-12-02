@@ -559,6 +559,21 @@ witness:
   lambda: 3
 ```
 
+### Erdős unit distance problem: `unit-distance-{n}`
+
+Formal statements are in [`formal/LeapsInBounds/Statements/UnitDistance.lean`](../formal/LeapsInBounds/Statements/UnitDistance.lean):
+
+- `LowerBound n k` means `u(n) >= k`: some `n` distinct points in the plane have at least `k` pairs at distance exactly 1.
+- `UpperBound n k` means `u(n) <= k`: every `n` distinct points in the plane have at most `k` such pairs.
+
+Witnesses can certify lower bounds only. A witness uses `format: points`: `n` distinct points, one per line as `x, y`, with coordinates written as sums of rational multiples of square roots, as for isosceles sets, such as `\frac{5}{6}, \frac{\sqrt{11}}{6}`. The checker counts the pairs whose squared distance is exactly 1. The densest known configurations for small `n` lie in the Moser lattice, whose points have coordinates in `Q(√3, √11)`. For example, `u(3) >= 3`:
+
+```
+0, 0
+1, 0
+\frac{1}{2}, \frac{\sqrt{3}}{2}
+```
+
 ## Checking locally
 
 To run the checkers on certificates, give their IDs:

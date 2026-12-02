@@ -647,3 +647,20 @@ equiangular-lines:
   parameters: [d]
   parameter_values: [[[2, 43]]]
   added_by: daniel-munro
+
+unit-distance:
+  name: "Erdős unit distance problem"
+  description: "$u(n)$ is the largest number of pairs of points at distance exactly 1 among $n$ points in the plane: the most edges of a unit distance graph on $n$ vertices. Erdős asked in 1946 how fast it grows. It's at most $O(n^{4/3})$ (Spencer, Szemerédi and Trotter), and in 2026 a team at OpenAI, and then Sawin with the explicit exponent $1.014$, showed that it's at least $n^{1+c}$ for infinitely many $n$, disproving Erdős's conjecture of $n^{1+o(1)}$. Exact values are known only for small $n$. For each $n \\le 30$, one of the densest known configurations lies in the Moser lattice: the integer combinations of the unit vectors $1$, $\\omega_1$, $\\omega_3$ and $\\omega_1 \\omega_3$, where $\\omega_1$ is at angle 60° and $\\omega_3$ at angle $\\arccos(5/6)$."
+  external_ids:
+    mathworld: ErdosUnitDistanceProblem
+    msc: 52C10
+    oeis: A186705
+    wikipedia_en: Unit_distance_graph
+  display_type: sequence
+  representative_image: unit-distance-9
+  id_template: "unit-distance-{n}"
+  name_template: "Unit distances among ${n}$ points"
+  description_template: "The largest number of pairs at distance exactly 1 among ${n}$ points in the plane."
+  parameters: [n]
+  parameter_values: [[[2, 30]]]
+  added_by: yuiseki

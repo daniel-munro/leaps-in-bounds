@@ -43,6 +43,7 @@ from . import (
     square_packing,
     superpermutation,
     tammes,
+    unit_distance,
     van_der_waerden,
 )
 
@@ -80,6 +81,7 @@ FAMILIES: dict[str, Family] = {
     **lebesgue_cover.FAMILIES,
     **moser_worm.FAMILIES,
     **equiangular_lines.FAMILIES,
+    **unit_distance.FAMILIES,
 }
 
 
