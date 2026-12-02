@@ -1315,6 +1315,13 @@ yugeswardeenoo-2026-11:
   doi: "https://doi.org/10.5281/zenodo.24150407"
   added_by: bargainlandz-code
 
+hashimoto-2026-12:
+  string: "K. Hashimoto, Generalized Route-Chart Lifts, Algebraic Universality Obstructions, and Infinite Families for the Degree-Diameter Problem, Zenodo preprint, December 2026."
+  date: "2026-12-01"
+  doi: "https://doi.org/10.5281/zenodo.24732729"
+  notes: "Writes up the author's certificates for N(20,3) >= 2816, N(16,5) >= 172032, N(17,5) >= 172032, N(18,5) >= 204120 and N(20,5) >= 525000, stated in the abstract. The PDF is dated December 2, 2026; Zenodo lists the record as created 2026-12-01 at 23:21 UTC. Lean and C++ verification code: https://doi.org/10.5281/zenodo.24732795."
+  added_by: ramuza0113-sketch
+
 lakhotia-et-al-2023:
   string: "K. Lakhotia, L. Monroe, K. Isham, M. Besta, N. Blach, T. Hoefler and F. Petrini, PolarStar: Expanding the Scalability Horizon of Diameter-3 Networks, SPAA 2024, arXiv:2302.07217."
   date: "2023-02-14"
@@ -7902,4 +7909,39 @@ cohn-sloane-tables:
   date: "2026-11-30"
   url: "https://cohn.mit.edu/sloane"
   notes: "Maintained copy of Hardin, Sloane and Smith's tables, with covering radii rounded up and a column for later improvements. For coverings of the sphere it credits none for n <= 50 (its 2026 improvements are for n = 51, 52, 53, 55, 63, 81, 82, 83, 117 and 130)."
+  added_by: daniel-munro
+
+# Erdős unit distance problem
+schade-1993:
+  string: "C. Schade, Exakte maximale Anzahlen gleicher Abstände, thesis, 1993."
+  date: "1993"
+  notes: "Not read; cited as in Ágoston and Pálvölgyi 2020 and Alexeev, Mixon and Parshall 2024, who credit it with u(n) for n <= 14 and with bounds for n <= 30. Ágoston and Pálvölgyi's Table 1 gives its lower bounds for 15 <= n <= 28 and its upper bounds for n <= 21 (u(n) <= floor(n u(n-1) / (n-2)), with further tricks where marked). Engel et al. 2024 cite an unofficial English translation by P. Ágoston (2024), Exact maximum numbers of equal distances."
+  added_by: yuiseki
+
+agoston-palvolgyi-2020:
+  string: "P. Ágoston and D. Pálvölgyi, An improved constant factor for the unit distance problem, Studia Sci. Math. Hungar. 59 (2022) 40-57, arXiv:2006.06285."
+  date: "2020-06-11"
+  url: "https://arxiv.org/abs/2006.06285"
+  notes: "Section 6, Table 1 (the same in arXiv v1 and v3): bounds on u(n) for n <= 30, with Schade's values for n <= 14 and the graphs for n >= 15 credited to Schade, except those for n = 29 and 30. Proves u(15) = 37 (Section 7), and the bold upper bounds for 22 <= n <= 30 and lower bounds 89 and 93 for n = 29 and 30 are new."
+  added_by: yuiseki
+
+alexeev-mixon-parshall-2024:
+  string: "B. Alexeev, D. G. Mixon and H. Parshall, The Erdős unit distance problem for small point sets, arXiv:2412.11914."
+  date: "2024-12-16"
+  url: "https://arxiv.org/abs/2412.11914"
+  notes: "Theorem 1.1 (the same in v1 and v2): u(n) for 16 <= n <= 21 (41, 43, 46, 50, 54, 57), and upper bounds 61, 66, 72, 78, 84, 90, 96, 103 and 110 for 22 <= n <= 30, by computer enumeration of graphs free of Globus and Parshall's forbidden subgraphs. Also enumerates all the densest unit distance graphs for n <= 21."
+  added_by: yuiseki
+
+engel-et-al-2024:
+  string: "P. Engel, O. Hammond-Lee, Y. Su, D. Varga and P. Zsámboki, Diverse beam search to find densest-known planar unit distance graphs, arXiv:2406.15317."
+  date: "2024-06-21"
+  url: "https://arxiv.org/abs/2406.15317"
+  notes: "A beam search in the Moser lattice that finds all the densest known unit distance graphs for n <= 30, with no new records there, and lower bounds for 30 < n <= 100. Code and database at https://codeberg.org/zsamboki/dbs-udg."
+  added_by: yuiseki
+
+oeis-a186705:
+  string: "OEIS A186705, The Erdős unit distance problem, https://oeis.org/A186705 (retrieved 2026-12-02)."
+  date: "2026-12-02"
+  url: "https://oeis.org/A186705"
+  notes: "Lists u(n) for n <= 21, from Alexeev, Mixon and Parshall."
   added_by: daniel-munro

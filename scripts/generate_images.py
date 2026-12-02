@@ -2091,6 +2091,39 @@ def render_moser_worm(constant_id: str) -> Svg | None:
     return svg
 
 
+def render_unit_distance(constant_id: str, n: int) -> Svg | None:
+    """The witness points, with a segment for each pair at distance 1, which
+    are counted exactly and checked against the bound."""
+    cert = witness(constant_id, "lower")
+    if cert is None:
+        return None
+    exact = read_points(read_witness_data(cert))
+    check(len(exact) == n, f"{constant_id}: expected {n} points")
+    edges = [(i, j) for i, j in itertools.combinations(range(n), 2)
+             if (exact[i][0] - exact[j][0]) * (exact[i][0] - exact[j][0])
+             + (exact[i][1] - exact[j][1]) * (exact[i][1] - exact[j][1]) == 1]
+    check(len(edges) >= cert["value"], f"{constant_id}: fewer unit distances than the bound")
+    pos = [(float(x), float(y)) for x, y in exact]
+    # Turn the drawing so that its widest direction is horizontal
+    cx, cy = sum(p[0] for p in pos) / n, sum(p[1] for p in pos) / n
+    sxx = sum((p[0] - cx) ** 2 for p in pos)
+    syy = sum((p[1] - cy) ** 2 for p in pos)
+    sxy = sum((p[0] - cx) * (p[1] - cy) for p in pos)
+    a = -0.5 * math.atan2(2 * sxy, sxx - syy)
+    # Then by the least angle that makes an edge horizontal, which squares up symmetric drawings
+    turns = [-math.atan2(pos[j][1] - pos[i][1], pos[j][0] - pos[i][0]) for i, j in edges]
+    a += min(((b - a + math.pi / 2) % math.pi - math.pi / 2 for b in turns), key=abs, default=0)
+    pos = [((p[0] - cx) * math.cos(a) - (p[1] - cy) * math.sin(a), (p[0] - cx) * math.sin(a) + (p[1] - cy) * math.cos(a)) for p in pos]
+    xs, ys = [p[0] for p in pos], [p[1] for p in pos]
+    m = 0.08 * max(max(xs) - min(xs), max(ys) - min(ys), 1)
+    svg = Svg(min(xs) - m, min(ys) - m, max(xs) + m, max(ys) + m)
+    width, radius = (1.5, 4.5) if n <= 15 else (1.2, 3.5)
+    svg.add(svg.group((svg.line(pos[i], pos[j]) for i, j in edges),
+                      stroke=EDGE, stroke_width=width, stroke_linecap="round"))
+    svg.add(svg.group((svg.circle(p, radius / svg.scale) for p in pos), fill=INK, stroke="white", stroke_width=1))
+    return svg
+
+
 def render_equiangular_lines(constant_id: str, d: int) -> Svg | None:
     """The most equiangular lines in the plane and in space: three lines at
     60 degrees, and the six diagonals of the icosahedron, through a sphere,
@@ -2192,6 +2225,7 @@ FAMILIES: dict[str, tuple[str, Callable[[str], Svg | None]]] = {
     "lebesgue-universal-cover": ("lebesgue-universal-cover", render_lebesgue_cover),
     "moser-worm": ("moser-worm", render_moser_worm),
     "equiangular-lines": ("equiangular-lines-", lambda c: render_equiangular_lines(c, *ints(c, "equiangular-lines-"))),
+    "unit-distance": ("unit-distance-", lambda c: render_unit_distance(c, *ints(c, "unit-distance-"))),
 }
 
 

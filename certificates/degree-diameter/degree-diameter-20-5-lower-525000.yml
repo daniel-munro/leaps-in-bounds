@@ -1,0 +1,13 @@
+constant: degree-diameter-20-5
+bound: lower
+value: 525000
+kind: witness
+witness:
+  format: generator
+  file: degree-diameter-20-5-lower-525000.py
+  output: sparse6
+  output_sha256: 026f82c49540f5d8e299debdebb59f8c52493eef99ca0d7049b4b6d4040efc6f
+submitted_by: ramuza0113-sketch
+date: 2026-12-01
+notes: >-
+  Strictly 20-regular simple graph of order 168 * 5^5 = 525000 and diameter 5, constructed by lifting the 168-vertex 4-base metacyclic controller over Z_7 |x_4 Z_6 via a universal GF(5)^5 route chart (324/324 reduced words nonsingular). From K. Hashimoto (Zenodo DOI: 10.5281/zenodo.24732729; code/data DOI: 10.5281/zenodo.24732795). Found with AI-assisted (Google DeepMind Antigravity) GPU/CPU search and verified across all 525000^2 pairs by 64-source bitwise C++ BFS.

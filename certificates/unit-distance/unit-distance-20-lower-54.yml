@@ -1,0 +1,10 @@
+constant: unit-distance-20
+bound: lower
+value: 54
+kind: witness
+witness:
+  format: points
+  file: unit-distance-20-lower-54.txt
+submitted_by: daniel-munro
+date: 2026-12-02
+notes: "Found by Claude Opus 5.5 (an AI agent), by a beam search over the Moser lattice, as in Engel et al. (arXiv:2406.15317), adding one point at a time and deleting points in backward passes. The points lie in the Moser lattice, the integer combinations of 1, ω₁, ω₃ and ω₁ω₃, where ω₁ = e^{iπ/3} and ω₃ = (5 + i√11)/6."

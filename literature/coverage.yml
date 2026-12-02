@@ -451,3 +451,12 @@ equiangular-lines:
   - "N(18) = 57, N(19) <= 73, N(19) = 72 and N(20) = 90 rest on unrefereed, computer-assisted preprints (Zhou, 2026-09-08; Djaljapayan-Liao-Yu, 2026-11-25). Zhou cites Gossett, Jiang, Teets and Wellner (March 2026) and Ge and Liu (revised 2026-09-03) as still giving 72 to 74 for d = 19; they weren't read."
   - "Barg-Yu's semidefinite programming bounds (276 for d = 24 to 41, 288 and 344 for d = 42 and 43) were computed numerically; Yu (arXiv:1609.01036) proved the parts at angle arccos(1/5) behind them, and Cao, Koolen, Lin and Yu (arXiv:2003.07511, Theorem 2.2) proved Lemmens and Seidel's Conjecture 5.8 (276 lines at that angle for 23 <= d <= 185)."
   - "The family stops at d = 43, as Lemmens and Seidel's table and every later one do. Upper bounds beyond (Barg-Yu Table 3, King-Tang, Glazyrin-Yu) are tabulated to d = 400, but lower bounds there would have to be compiled from general constructions (Taylor, Greaves et al. 2016 Section 2, de Caen 2000) that no source collects."
+unit-distance:
+  status: complete
+  reviewed: 2026-12-02
+  sources: [agoston-palvolgyi-2020, alexeev-mixon-parshall-2024, engel-et-al-2024, oeis-a186705]
+  gaps:
+  - "Schade's 1993 thesis (Exakte maximale Anzahlen gleicher Abstände) wasn't read: no online copy was found, and no copy could be obtained. Its bounds are recorded as Ágoston and Pálvölgyi's Table 1 credits them: u(n) for 4 <= n <= 14, the lower bounds for 15 <= n <= 28 and the upper bounds for 16 <= n <= 21. Its upper bounds for n = 15 and 22-30, and lower bounds for n = 29 and 30, which Ágoston and Pálvölgyi improved, aren't known, so their steps are missing. P. Ágoston's unofficial English translation (2024, cited by Engel et al.) wasn't found either."
+  - "Values for small n before Schade weren't found. Brass, Moser and Pach, Research Problems in Discrete Geometry (2005), p. 183, cited by OEIS, couldn't be obtained, so neither it nor the earlier sources it may give were read; a search for Harborth's work on small cases found nothing. u(2) = 1 and u(3) = 3 are recorded as trivial."
+  - "Engel et al. 2024 give lower bounds for 30 < n <= 100, which no source pairs with upper bounds other than general ones, so the family stops at n = 30 as Ágoston and Pálvölgyi's and Alexeev, Mixon and Parshall's tables do."
+  - "The asymptotic results in the family description (Alon et al., arXiv:2605.20695, and Sawin, arXiv:2605.20579, both 2026-05-20) were read only in their abstracts; they don't bound u(n) for n <= 30."
