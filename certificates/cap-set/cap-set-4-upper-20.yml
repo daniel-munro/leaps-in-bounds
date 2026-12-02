@@ -1,0 +1,11 @@
+constant: cap-set-4
+bound: upper
+value: 20
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.CapSetExact
+  theorem: LeapsInBounds.Proofs.CapSetExact.upper_4
+submitted_by: NeoKazuya
+date: 2026-12-02
+source: pellegrino-1970
+notes: Hyperplane slicing forces a 9-cap slice in any 21-point cap of F_3^4; affine equivalence normalizes it to the standard paraboloid and kernel-checked case analysis bounds the remaining two layers by 11, establishing r(4) <= 20 (Pellegrino 1970). Lean 4 proof written by an AI agent; verification rerun by an AI agent (Claude).
