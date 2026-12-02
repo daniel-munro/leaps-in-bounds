@@ -1,0 +1,10 @@
+constant: book-ramsey-8-11
+bound: upper
+value: 39
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.BookRamseyGap34
+  theorem: LeapsInBounds.Proofs.BookRamseyGap34.upper_8_11
+submitted_by: NeoKazuya
+date: 2026-12-02
+notes: Codegree deficit parity and real spectral irrationality give R(B_{n-3}, B_n) <= 4n - 5 for n >= 4 with n - 1 nonsquare (here 10), extending the rigidity method of Dai and Lin (arXiv:2606.07214). No earlier statement or covering theorem was found in the literature inspected (full scans of Rousseau-Sheehan 1978 and Faudree-Rousseau-Sheehan 1982 were not available). Argument proposed by an AI agent (Gemini) and formalized by an AI agent (GPT); verification rerun by an AI agent (Claude).

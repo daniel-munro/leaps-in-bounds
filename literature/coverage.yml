@@ -30,12 +30,13 @@ ramsey:
 book-ramsey:
   status: complete
   reviewed: 2026-11-26
-  sources: [ejc-ds1-small-ramsey-numbers, ejc-ds1-r17-small-ramsey-numbers, ejc-ds1-r16-small-ramsey-numbers, ejc-ds1-r13-small-ramsey-numbers, ejc-ds1-r11-small-ramsey-numbers, ejc-ds1-r1-small-ramsey-numbers, rousseau-sheehan-1978, faudree-rousseau-sheehan-1982, lidicky-mckinley-pfender-2024, lidicky-mckinley-pfender-van-overberghe-2024, wesley-2024, nikiforov-rousseau-2004, black-leven-radziszowski-2011, van-overberghe-2024, quantavane-2026-book-ramsey]
+  sources: [ejc-ds1-small-ramsey-numbers, ejc-ds1-r17-small-ramsey-numbers, ejc-ds1-r16-small-ramsey-numbers, ejc-ds1-r13-small-ramsey-numbers, ejc-ds1-r11-small-ramsey-numbers, ejc-ds1-r1-small-ramsey-numbers, rousseau-sheehan-1978, faudree-rousseau-sheehan-1982, lidicky-mckinley-pfender-2024, lidicky-mckinley-pfender-van-overberghe-2024, wesley-2024, nikiforov-rousseau-2004, black-leven-radziszowski-2011, van-overberghe-2024, quantavane-2026-book-ramsey, kalfus-lidicky-2026, dai-lin-2026]
   gaps:
   - "Table IXa of revision #18 checked cell by cell against the original sources, with the book sections of revisions #1, #11, #12, #13, #15, #16 and #17 to date the steps, and Van Overberghe's circulant-Ramsey commits of 2024-07-15 and 2024-09-30. Rousseau and Sheehan 1978 gives general theorems and few explicit values, so most of its rows (including upper bounds for the 14 pairs left blank in the table) are corollaries, as its notes say. Lower bounds implied only by monotonicity aren't recorded."
   - "R(B7, B11) >= 37, from the (36, 15, 6, 6) strongly regular graph (survey item 5.3(l)), has no source: neither Rousseau and Sheehan 1978 nor Faudree, Rousseau and Sheehan 1982 gives it, and it first appears in revision #16's table."
   - "Van Overberghe's personal communications (VO1) are known only through the survey: revision #17's values have constructions in his repository, but R(B5, B9) >= 28 (revision #18) has none. Quantavane's 28-point coloring for R(B5, B9) >= 29 isn't public."
   - "Rousseau's 2006 personal communication: Black, Leven and Radziszowski say it gave 17 <= R(B2, B6) <= 18, while the survey says it gave R(B2, B6) = 17; only the lower bound is credited to it. Wesley's 2023 thesis is dated by year only."
+  - "Faudree, Rousseau and Sheehan, More from the Good Book (Congressus Numerantium XXI, 1978) wasn't found online or otherwise. It could state upper bounds for pairs with n - m = 3 or 4, which would predate the certified records R(B4, B8) <= 25, R(B5, B8) <= 27, R(B6, B9) <= 31, R(B6, B10) <= 33 and R(B8, B11) <= 39 (2026-12-02); the survey's tables give nothing stronger than 2(m + n) + 2 for these."
   - "Earlier lower bounds not recorded since others reached the same values first: Ghebleh et al. 2024 (R(B3, B6) >= 17, R(B4, B5) >= 18), Lidický, McKinley and Pfender's and Wesley's bounds that matched Van Overberghe's, and Shao, Xu, Bao and Pan's R(B2, B3) = 11 (Clancy 1977)."
 
 square-packing:
@@ -212,11 +213,11 @@ affine-line-arrangements-general-position:
 golomb-ruler:
   status: complete
   reviewed: 2026-11-19
-  sources: [shearer-golomb-table, babcock-1953, atkinson-hassenklover-1984, golomb-1972, garry-vanderschel-1998, distributed-net-ogr-24, distributed-net-ogr-25, distributed-net-ogr-26, distributed-net-ogr-27, distributed-net-ogr-28, wikipedia-golomb-ruler]
+  sources: [shearer-golomb-table, babcock-1953, atkinson-hassenklover-1984, golomb-1972, garry-vanderschel-1998, distributed-net-ogr-24, distributed-net-ogr-25, distributed-net-ogr-26, distributed-net-ogr-27, distributed-net-ogr-28, wikipedia-golomb-ruler, carter-obryant-tao-2026, dogon-rokicki-2016, hou-zhao-2026]
   gaps:
   - "Robinson and Bernstein 1967, Robinson 1979 and 1983, Shearer 1990, Dollas, Rankin and McCracken 1998, Atkinson, Santoro and Urrutia 1986 (IEEE) and Gardner's June 1972 column weren't read (paywalled); their bounds are taken from Shearer's table and Golomb's 1972 letter. Robinson and Bernstein tabulate rulers for 3 to 24 marks, which may include intermediate upper bounds (for 9, 13, 15 to 17 or 22 marks) not recorded here, and possibly the proofs for 5 to 7 marks that Shearer dates '1967?'."
   - "The completion dates of the Garry-Vanderschel searches for 20, 22 and 23 marks aren't confirmed: Shearer gives '1997?' for 20, and the archived site only anticipates end of April 1999 for 22 and June 1999 for 23. The searches for 14 to 16 (1985-86), 17 and 18 (Sibert 1993, unpublished) and 19 marks (1993-94) are dated by their later publications."
-  - "The lower bounds 560 and 605 for 29 and 30 marks are Lemma 1 of Atkinson and Hassenklover evaluated at t = 3 and t = 4, not stated there. Monotonicity (Dimitromanolakis 2002, p. 8) with OGR-28 would give G(29) >= 586 and G(30) >= 587, but no source states them. LP lower bounds (Hansen, Jaumard and Meyer; Meyer and Jaumard 2006) weren't checked."
+  - "The lower bounds 560 and 605 for 29 and 30 marks are Lemma 1 of Atkinson and Hassenklover evaluated at t = 3 and t = 4, not stated there. Carter, O'Bryant and Tao (2026-10-26, arXiv:2610.36207) state G(29) >= 586 from OGR-28 in the proof of Corollary 1.1. Corollary 1.1 evaluated at k = 30 gives G(30) >= 612, which isn't stated there and is below the verified 630. LP lower bounds (Hansen, Jaumard and Meyer; Meyer and Jaumard 2006) weren't checked."
 
 schur:
   status: complete
