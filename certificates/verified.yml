@@ -397,6 +397,11 @@ book-ramsey-4-8-lower-25:
   checker: d3635a5a53aa71d6e66b4cdba9c6c110606c4b46
   verified_by: daniel-munro
   date: '2026-11-30'
+book-ramsey-4-8-upper-25:
+  sha256: 21b59dec923b8071040f985f9364ffb3dd812fb60375ae21b8883b3696d28688
+  checker: 4f8d7147b236e4b5300f41681de1f16fb4a0986c
+  verified_by: daniel-munro
+  date: '2026-12-02'
 book-ramsey-4-9-lower-27:
   sha256: 63e33feed1cbfc875efa0141c22e30545d46cd17030950656cdff4175caa9a7e
   checker: 698b88a78e6ef5cdd9c3c2849b91879d3615fdbc
@@ -437,6 +442,11 @@ book-ramsey-5-8-lower-27:
   checker: d3635a5a53aa71d6e66b4cdba9c6c110606c4b46
   verified_by: daniel-munro
   date: '2026-11-30'
+book-ramsey-5-8-upper-27:
+  sha256: 3e0a1e534c6efaafa8b4d88ef5db656a03f8b79dc015017c64ddd7be13bf4a05
+  checker: 4f8d7147b236e4b5300f41681de1f16fb4a0986c
+  verified_by: daniel-munro
+  date: '2026-12-02'
 book-ramsey-5-9-lower-29:
   sha256: 753bed2861bcdbcce357c4daad7697e7cc18831b8282bfbd6df0cd161da23ae4
   checker: a9dafea362508a130e60d5ba51ed6f29140fd01b
@@ -457,6 +467,11 @@ book-ramsey-6-10-lower-33:
   checker: df73d94ecb4f5642457b4c5cbe44bab2aeedd0c4
   verified_by: daniel-munro
   date: '2026-11-30'
+book-ramsey-6-10-upper-33:
+  sha256: ab2c533dd84f10a1d77c2d3b9ea736df3d982da696a0ffd7ea4af63064196e7c
+  checker: 4f8d7147b236e4b5300f41681de1f16fb4a0986c
+  verified_by: daniel-munro
+  date: '2026-12-02'
 book-ramsey-6-11-lower-35:
   sha256: 9b528de782bb538b4717df7a3584a4344f0fc32d71cfe81bb302c7904eee17e3
   checker: d3635a5a53aa71d6e66b4cdba9c6c110606c4b46
@@ -482,6 +497,11 @@ book-ramsey-6-9-lower-31:
   checker: d3635a5a53aa71d6e66b4cdba9c6c110606c4b46
   verified_by: daniel-munro
   date: '2026-11-30'
+book-ramsey-6-9-upper-31:
+  sha256: 00954ccbdb6c0c1ccf3b144ad1d4a1b10a053437195d1c3f0c3373588fb0aab3
+  checker: 4f8d7147b236e4b5300f41681de1f16fb4a0986c
+  verified_by: daniel-munro
+  date: '2026-12-02'
 book-ramsey-7-10-lower-36:
   sha256: ac842979737c9cb9f7e264268480d73a36c33533aee6e864194897f47d665ee2
   checker: 698b88a78e6ef5cdd9c3c2849b91879d3615fdbc

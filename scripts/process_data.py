@@ -33,10 +33,10 @@ from utils import Value, QuotedString, process_constant_images
 
 
 def quoted_string_representer(dumper: yaml.Dumper, data: QuotedString) -> Any:
-    return dumper.represent_scalar('tag:yaml.org,2002:str', data, style="'")
+    return dumper.represent_scalar('tag:yaml.org,2002:str', str(data), style="'")
 
 # Register the representer
-yaml.add_representer(QuotedString, quoted_string_representer)
+yaml.add_representer(QuotedString, quoted_string_representer, Dumper=yaml.CDumper)
 
 
 def load_updates(
@@ -793,7 +793,7 @@ def write_constants(constants: dict[str, dict[str, Any]], filename: str) -> None
             if event["evidence"]["value"] is not None:
                 event["evidence"]["value"] = event["evidence"]["value"].to_dict()
     with open(filename, "w") as file:
-        yaml.dump(constants, file, sort_keys=False)
+        yaml.dump(constants, file, sort_keys=False, Dumper=yaml.CDumper)
 
 
 def write_families(families: dict[str, dict[str, Any]], filename: str) -> None:
@@ -801,25 +801,25 @@ def write_families(families: dict[str, dict[str, Any]], filename: str) -> None:
     # Set compact list representer
     def compact_lists_representer(dumper, data):
         return dumper.represent_sequence('tag:yaml.org,2002:seq', data, flow_style=True)
-    yaml.add_representer(list, compact_lists_representer)
+    yaml.add_representer(list, compact_lists_representer, Dumper=yaml.CDumper)
     # Write families with compact lists
     with open(filename, "w") as file:
-        yaml.dump(families, file, sort_keys=False)
+        yaml.dump(families, file, sort_keys=False, Dumper=yaml.CDumper)
     # Restore default list representer
     default_representer = yaml.representer.SafeRepresenter.represent_list
-    yaml.add_representer(list, default_representer)
+    yaml.add_representer(list, default_representer, Dumper=yaml.CDumper)
 
 
 def main() -> None:
     with open("constants/families.yml", "r") as file:
-        families = yaml.safe_load(file)
+        families = yaml.load(file, Loader=yaml.CSafeLoader)
 
     with open("_data/sources.yml", "r") as file:
-        sources = yaml.safe_load(file)
+        sources = yaml.load(file, Loader=yaml.CSafeLoader)
 
     # Load source data for constants (for image metadata)
     with open('constants/constants.yml', 'r') as file:
-        constants_metadata = yaml.safe_load(file) or {}
+        constants_metadata = yaml.load(file, Loader=yaml.CSafeLoader) or {}
 
     updates = load_updates("literature/bounds", sources)
 
@@ -840,32 +840,32 @@ def main() -> None:
     attach_certificates(constants, certificates, load_manifest())
     build_histories(constants)
     with open("_data/unverified_bounds.yml", "w") as file:
-        yaml.dump(find_unverified_bounds(constants, blocked), file, sort_keys=False)
+        yaml.dump(find_unverified_bounds(constants, blocked), file, sort_keys=False, Dumper=yaml.CDumper)
     with open("_data/open_targets.yml", "w") as file:
-        yaml.dump(find_open_targets(constants), file, sort_keys=False)
+        yaml.dump(find_open_targets(constants), file, sort_keys=False, Dumper=yaml.CDumper)
     certificate_rows = list_certificates(constants)
     with open("_data/certificates.yml", "w") as file:
-        yaml.dump(certificate_rows, file, sort_keys=False)
+        yaml.dump(certificate_rows, file, sort_keys=False, Dumper=yaml.CDumper)
     with open("_data/history.yml", "w") as file:
-        yaml.dump(list_history(constants), file, sort_keys=False)
+        yaml.dump(list_history(constants), file, sort_keys=False, Dumper=yaml.CDumper)
     with open("_data/discoveries.yml", "w") as file:
-        yaml.dump(list_discoveries(constants), file, sort_keys=False)
+        yaml.dump(list_discoveries(constants), file, sort_keys=False, Dumper=yaml.CDumper)
 
     with open("_data/contributors.yml", "w") as file:
-        yaml.dump(list_contributors(constants, families, sources, updates, certificate_rows), file, sort_keys=False)
+        yaml.dump(list_contributors(constants, families, sources, updates, certificate_rows), file, sort_keys=False, Dumper=yaml.CDumper)
 
     # Save combined updates for download
     for update in updates:
         update["value"] = update["value"].to_dict()
     with open("_data/updates.yml", "w") as file:
-        yaml.dump(updates, file, sort_keys=False)
+        yaml.dump(updates, file, sort_keys=False, Dumper=yaml.CDumper)
 
     # Save constants for download
     write_constants(constants, "_data/constants.yml")
 
     # Add category to each family
     with open("constants/categories.yml", "r") as file:
-        categories = yaml.safe_load(file)
+        categories = yaml.load(file, Loader=yaml.CSafeLoader)
     for category in categories:
         for family_id in category["families"]:
             families[family_id]["category"] = f"{category['msc']} {category['name']}"
