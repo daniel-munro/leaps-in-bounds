@@ -19,18 +19,18 @@
     witnesses must have integer coordinates up to scaling (#26). Lattice
     witnesses certify weaker bounds.
 
-- constants: [disk-covering-5, disk-covering-6, disk-covering-8, disk-covering-9, disk-covering-10,
+- constants: [disk-covering-5, disk-covering-6, disk-covering-8, disk-covering-10,
     disk-covering-11, disk-covering-12, disk-covering-13, disk-covering-14, disk-covering-15,
-    disk-covering-16, disk-covering-17, disk-covering-18, disk-covering-19, disk-covering-20,
-    disk-covering-21, disk-covering-22, disk-covering-23, disk-covering-24, disk-covering-25]
+    disk-covering-16, disk-covering-17, disk-covering-18, disk-covering-20,
+    disk-covering-21, disk-covering-22, disk-covering-23, disk-covering-24]
   bound: upper
   reason: needs-format
-  checked: 2026-11-16
+  checked: 2026-12-02
   detail: >-
-    Coverings are checked with rational arithmetic, so a witness can only
-    certify a radius slightly above an optimal covering's, not the record
-    itself (#74). Certifying the records needs exact arithmetic for algebraic
-    radii.
+    The records' radii aren't sums of rational multiples of square roots, or
+    their exact centers aren't published, so the voronoi format can't state
+    them. The points format can only certify a radius rounded up from a tight
+    covering's (#74). See notes/disk-covering.md for coordinate availability.
 
 - constants: [circle-in-square-10, circle-in-square-11, circle-in-square-13, circle-in-square-17,
     circle-in-square-19, circle-in-square-21, circle-in-square-22, circle-in-square-31,

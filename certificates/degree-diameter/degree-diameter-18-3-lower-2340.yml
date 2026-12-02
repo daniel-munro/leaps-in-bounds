@@ -1,0 +1,16 @@
+constant: degree-diameter-18-3
+bound: lower
+value: 2340
+kind: witness
+source: isham-et-al-2026
+witness:
+  format: sparse6
+  file: degree-diameter-18-3-lower-2340.s6
+submitted_by: seshat1789
+date: 2026-12-02
+notes: >-
+  Implements the q=8, degree-18 case of Isham, Lakhotia, Monroe and Petrini.
+  OpenAI Codex (GPT-6.2 Astra) restored a loop at each vertex of degree eight
+  in the 585-vertex polarity graph in degree-diameter-9-3-lower-585, took its
+  direct product with a four-vertex path looped at both ends, and removed the
+  resulting loops. The submitted graph was checked directly.

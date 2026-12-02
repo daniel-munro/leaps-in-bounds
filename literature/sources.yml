@@ -2975,6 +2975,27 @@ distributed-net-ogr-28:
   notes: "The project stats, https://stats.distributed.net/projects.php?project_id=28, stop at blocks received as of 2022-11-21; the announcement gives no completion date."
   added_by: daniel-munro
 
+carter-obryant-tao-2026:
+  string: "D. Carter, K. O'Bryant and T. Tao, On the diameter and distribution of Sidon sets, arXiv:2610.36207."
+  date: "2026-10-26"
+  url: "https://arxiv.org/abs/2610.36207"
+  notes: "The proof of Corollary 1.1 states that G(28) = 585 (from distributed-net-ogr-28) implies every 29-element Sidon set (Golomb ruler) has diameter at least 586. For k >= 30, Corollary 1.1 gives diam(A) >= k^2 (1 / (1 + 0.945 / sqrt(k)) - 0.945 / sqrt(k)) - 1; evaluated at k = 30 this gives G(30) >= 612, which the paper doesn't state."
+  added_by: NeoKazuya
+
+dogon-rokicki-2016:
+  string: "G. Dogon and T. Rokicki, Larger Golomb Rulers, Gathering 4 Gardner 12 Exchange Book, Vol. 1 (2016) 155-166; data at cube20.org/golomb."
+  date: "2016"
+  url: "https://cube20.org/golomb/"
+  notes: "Extends Shearer's projective and affine plane constructions to 40,000 marks. Their table (golomb-all-00 on the site, read 2026-12-02) gives 623 for 29 marks and 680 for 30 marks, the same as Shearer's table, so it adds no bounds here. The Exchange Book chapter itself wasn't read, and the site gives no date."
+  added_by: daniel-munro
+
+hou-zhao-2026:
+  string: "J. Hou and H. Zhao, An Improved Upper Bound for Finite Sidon Sets via Vector-Valued Smoothing, arXiv:2607.01169."
+  date: "2026-07-01"
+  url: "https://arxiv.org/abs/2607.01169"
+  notes: "Proves that a Sidon subset of {0, ..., N - 1} has at most N^(1/2) + 0.94349 N^(1/4) + O(1) elements. The bound is asymptotic and gives no length for a given number of marks, so it adds no bounds here (abstract read, v1 to v3)."
+  added_by: daniel-munro
+
 # Schur numbers
 
 schur-1916:
@@ -7544,6 +7565,20 @@ van-overberghe-2026:
   date: "2026-04-24"
   notes: "Table IXa of revision #18 credits VO1 with R(B5, B9) >= 28, which isn't in revision #17 or in the constructions in https://github.com/Steven-VO/circulant-Ramsey. Dated by the survey."
   added_by: daniel-munro
+
+kalfus-lidicky-2026:
+  string: "J. Kalfus and B. Lidický, An automated proof that R(B_8, B_{10}) = 37, arXiv:2606.05629."
+  date: "2026-06-04"
+  url: "https://arxiv.org/abs/2606.05629"
+  notes: "Theorem 1 proves R(B8, B10) <= 37 via Goodman's triangle identity, regularity and SRG rigidity, and a ZMod 41 nilpotence-trace argument (with a Lean 4.29 formalization in the arXiv ancillary files using native_decide), giving R(B8, B10) = 37 with the existing lower bound. Appeared one day before Dai and Lin (arXiv:2606.07214)."
+  added_by: NeoKazuya
+
+dai-lin-2026:
+  string: "L. Dai and Q. Lin, Book Ramsey numbers via algebraic constructions, arXiv:2606.07214."
+  date: "2026-06-05"
+  url: "https://arxiv.org/abs/2606.07214"
+  notes: "Theorem 1.2 (Section 4.1, present in v1 on 2026-06-05 and v2 on 2026-10-13) proves R(B_{n-2}, B_n) <= 4n - 3 for all integers n >= 3 with n != 6, removing Rousseau and Sheehan's n = 2 (mod 3) restriction. This gives R(B5, B7) <= 25 and R(B7, B9) <= 33 (making both exact with existing lower bounds), and also proves R(B8, B10) <= 37 one day after Kalfus and Lidický (arXiv:2606.05629)."
+  added_by: NeoKazuya
 
 hitesh4577-2026-book-ramsey:
   string: "HITESH4577, Book-Ramsey-5-9: Exact determination of R(B₅,B₉) = 29, v1.0.0, Zenodo software release, 2026-11-26."
