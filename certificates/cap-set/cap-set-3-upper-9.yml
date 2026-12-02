@@ -1,0 +1,11 @@
+constant: cap-set-3
+bound: upper
+value: 9
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.CapSetExact
+  theorem: LeapsInBounds.Proofs.CapSetExact.upper_3
+submitted_by: NeoKazuya
+date: 2026-12-02
+source: bose-1947
+notes: Double counting ordered pairs across the 13 parallel plane families of F_3^3 (each plane holds at most 4 points, so 10 points would require 360 pair incidences against a capacity of 338), establishing r(3) <= 9 (Bose 1947). Lean 4 proof written by an AI agent; verification rerun by an AI agent (Claude).

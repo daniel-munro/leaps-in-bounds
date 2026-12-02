@@ -1,0 +1,17 @@
+constant: schur-11
+bound: lower
+value: 204588
+kind: witness
+source: mckenna-2026
+witness:
+  format: coloring
+  file: schur-11-lower-204588.txt.xz
+submitted_by: seshat1789
+date: 2026-12-02
+notes: >-
+  Certifies McKenna's published lower bound. OpenAI Codex (GPT-6.2 Astra)
+  recovered the underlying strong coloring from the repository's verified
+  weak-schur-12-lower-818354 witness, assembled by Claude with Lucas Masbatin
+  using Rowley's weak-Schur construction. Take the colors at positions 4i for
+  i = 1,...,204588 and relabel the symbols 1 through b as 0 through a.
+  The strong Schur checker tests all sums, including repeated summands.
