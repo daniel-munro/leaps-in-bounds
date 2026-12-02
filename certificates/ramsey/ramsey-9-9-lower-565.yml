@@ -1,0 +1,15 @@
+constant: ramsey-9-9
+bound: lower
+value: 565
+kind: witness
+witness:
+  format: graph6
+  file: ramsey-9-9-lower-565.g6
+submitted_by: tomo3141592653
+date: 2026-12-02
+notes: >-
+  Shearer's and Mathon's doubling of the Paley graph of order 281 (Radziszowski's survey DS1, item 2.3.i: if the
+  Paley graph Q_p contains no K_k then R(k+1,k+1) >= 2p+3). Vertices are the 2(p+1) = 564 classes of nonzero
+  vectors (a, b) in F_281^2 modulo multiplication by the nonzero squares; [a, b] ~ [c, d] when bc - ad is a nonzero
+  square or zero. The graph is 282-regular with clique number 8 and independence number 8. Reproduces the known
+  bound R(9,9) >= 565 (Mathon 1987, Shearer 1986); not a new record. Built by an AI agent (Claude, as Ayumu).
