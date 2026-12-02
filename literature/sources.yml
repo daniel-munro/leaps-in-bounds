@@ -1315,6 +1315,13 @@ yugeswardeenoo-2026-11:
   doi: "https://doi.org/10.5281/zenodo.24150407"
   added_by: bargainlandz-code
 
+hashimoto-2026-12:
+  string: "K. Hashimoto, Generalized Route-Chart Lifts, Algebraic Universality Obstructions, and Infinite Families for the Degree-Diameter Problem, Zenodo preprint, December 2026."
+  date: "2026-12-01"
+  doi: "https://doi.org/10.5281/zenodo.24732729"
+  notes: "Writes up the author's certificates for N(20,3) >= 2816, N(16,5) >= 172032, N(17,5) >= 172032, N(18,5) >= 204120 and N(20,5) >= 525000, stated in the abstract. The PDF is dated December 2, 2026; Zenodo lists the record as created 2026-12-01 at 23:21 UTC. Lean and C++ verification code: https://doi.org/10.5281/zenodo.24732795."
+  added_by: ramuza0113-sketch
+
 lakhotia-et-al-2023:
   string: "K. Lakhotia, L. Monroe, K. Isham, M. Besta, N. Blach, T. Hoefler and F. Petrini, PolarStar: Expanding the Scalability Horizon of Diameter-3 Networks, SPAA 2024, arXiv:2302.07217."
   date: "2023-02-14"
