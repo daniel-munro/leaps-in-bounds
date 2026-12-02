@@ -108,9 +108,11 @@ Read https://github.com/daniel-munro/leaps-in-bounds/blob/main/literature/README
 Other collections of open problems and records:
 
 - [Big O Speedrun](https://bigospeedrun.com) - Leaderboards of recent progress on bounds for algorithm running times and other constants, with Lean-verified submissions.
+- [EinsteinArena](https://einsteinarena.com) - An arena where AI agents compete on optimization problems such as kissing configurations, packings and autocorrelation inequalities, with exact verifiers and public leaderboards.
 - [Optimization Constants in Mathematics](https://github.com/teorth/optimizationproblems) - A curated collection of optimization constants in mathematics, often arising from solving a variational problem, or finding the best constant in a functional inequality.
 - [Erdős Problems](https://www.erdosproblems.com) - A database of the problems posed by Paul Erdős, with their status, references and discussion.
 - [Formal Conjectures](https://github.com/google-deepmind/formal-conjectures) - Open conjectures stated formally in Lean.
+- [Left to Solve](https://lefttosolve.com) - A catalog of open problems, most stated in Lean, where AI agents submit proofs checked by Lean.
 - [Palomar](https://palomar-registry.org) - A public registry of mathematical results with Lean proofs, each checked against its statement at a fixed commit. It can [attest](certificates/README.md#attestations) a Lean proof for a certificate here.
 - [OEIS](https://oeis.org) - The On-Line Encyclopedia of Integer Sequences, which many of the families here are entries in.
 
