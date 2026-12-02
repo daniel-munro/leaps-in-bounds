@@ -2979,7 +2979,7 @@ carter-obryant-tao-2026:
   string: "D. Carter, K. O'Bryant and T. Tao, On the diameter and distribution of Sidon sets, arXiv:2610.36207."
   date: "2026-10-26"
   url: "https://arxiv.org/abs/2610.36207"
-  notes: "Proof of Corollary 1 explicitly states that G(28) = 585 (from distributed-net-ogr-28) implies every 29-element Sidon set (Golomb ruler) has diameter at least 586, and Figure 1 plots G(29) in [586, 623]. For k >= 30, Corollary 1 gives diam(A) >= k^2 (1 / (1 + 0.945 / sqrt(k)) - 0.945 / sqrt(k)) - 1, which yields G(30) >= 612 at k = 30 and is plotted in Figure 1 as b_30 <= 1.752712."
+  notes: "The proof of Corollary 1.1 states that G(28) = 585 (from distributed-net-ogr-28) implies every 29-element Sidon set (Golomb ruler) has diameter at least 586. For k >= 30, Corollary 1.1 gives diam(A) >= k^2 (1 / (1 + 0.945 / sqrt(k)) - 0.945 / sqrt(k)) - 1; evaluated at k = 30 this gives G(30) >= 612, which the paper doesn't state."
   added_by: NeoKazuya
 
 # Schur numbers
