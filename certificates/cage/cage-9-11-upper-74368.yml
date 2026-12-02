@@ -1,0 +1,11 @@
+constant: cage-9-11
+bound: upper
+value: 74368
+kind: witness
+witness:
+  format: sparse6
+  file: cage-9-11-upper-74368.s6.xz
+submitted_by: daniel-munro
+date: 2026-12-01
+source: taghiyev-2026-11-10-cages
+notes: 'The graph k9_g11_n74368.s6 from S. Taghiyev''s Zenodo deposit doi:10.5281/zenodo.24121626 (CC BY 4.0, downloaded 2026-12-01; SHA-256 of the file a6a6edbd9de0f19cd45b00b2447f5232633a97227b6169b82fb0bf9c4726020a), with the same vertex numbering. A 9-regular graph of girth 11 on 74368 vertices, which the deposit describes as the split Cayley hexagon H(8) with 530 vertices removed from a ball of radius 3 and their remaining neighbours joined in pairs. Read, re-encoded as sparse6 and checked by Claude Opus 5.5, an AI agent; the girth check (a BFS from every vertex on bitsets) took about 17 s here.'
