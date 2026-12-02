@@ -1,0 +1,13 @@
+constant: book-ramsey-5-8
+bound: upper
+value: 27
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.BookNearDiagonal.BookUpper
+  theorem: BookUpper.upper_5_8
+submitted_by: SatoriYoukai
+date: 2026-12-02
+notes: >-
+  The proof rules out an avoiding coloring by counting monochromatic
+  triangles and constraining vertex degrees. The research and Lean
+  formalization were AI-assisted.

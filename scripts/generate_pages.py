@@ -274,10 +274,10 @@ def generate_card_html(
     return ''.join(html)
 
 with open("_data/constants.yml", "r") as file:
-    constants = yaml.safe_load(file)
+    constants = yaml.load(file, Loader=yaml.CSafeLoader)
 
 with open("_data/sources.yml", "r") as file:
-    sources = yaml.safe_load(file)
+    sources = yaml.load(file, Loader=yaml.CSafeLoader)
 
 # Hover cards, loaded by the constants page when first needed
 os.makedirs("assets/generated", exist_ok=True)
@@ -298,7 +298,7 @@ for id, constant in constants.items():
         file.write("---\n")
 
 with open("_data/families.yml", "r") as file:
-    families = yaml.safe_load(file)
+    families = yaml.load(file, Loader=yaml.CSafeLoader)
 
 os.makedirs("_includes/constant_tables", exist_ok=True)
 
