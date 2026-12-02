@@ -6,7 +6,7 @@ witness:
   format: graph6
   file: ramsey-9-10-lower-565.g6
 submitted_by: tomo3141592653
-date: 2026-12-03
+date: 2026-12-02
 notes: >-
   The same graph as ramsey-9-9-lower-565: the Shearer-Mathon doubling of the Paley graph of order 281 (564 vertices,
   clique number 8, independence number 8), so it has no K9 and no independent set of size 10. Improves the certified
