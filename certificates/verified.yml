@@ -5322,6 +5322,11 @@ disk-covering-1-upper-1:
   checker: 188e206ae293886f7c74ee34337f1fae091bed37
   verified_by: daniel-munro
   date: '2026-11-15'
+disk-covering-19-upper-sqrt13over13:
+  sha256: 8a74f6e918c83eb0546d3292d15217d7a32cb473b0a79d55a50f8995f5b4cdee
+  checker: ccda4a9a4140b85fc9d47359aeaad7be3cc9d865
+  verified_by: daniel-munro
+  date: '2026-12-02'
 disk-covering-2-lower-1:
   sha256: a8ad78cf103937c8a303b9c8f58a3f62371d9505ad6f4a234a828f3c02c83111
   checker: cf089e20a2e5000824405badf61bdc643e469c9a
@@ -5357,6 +5362,11 @@ disk-covering-25-lower-1over5:
   checker: 900d324d6eb129987b26fa1ab701dbcf82c08bd1
   verified_by: daniel-munro
   date: '2026-11-16'
+disk-covering-25-upper-invsqrt6plussqrt3:
+  sha256: fb3b960b4824f6a8ecf27eedfb462df7ebd719a2aa7a1023ed46154a612901f8
+  checker: ccda4a9a4140b85fc9d47359aeaad7be3cc9d865
+  verified_by: daniel-munro
+  date: '2026-12-02'
 disk-covering-3-upper-sqrt3over2:
   sha256: 7731033b7b479212d8278fa51bd4b6591f0447e68675a213be35c87d3f6e33b2
   checker: cf089e20a2e5000824405badf61bdc643e469c9a
@@ -5372,6 +5382,11 @@ disk-covering-7-upper-1over2:
   checker: cf089e20a2e5000824405badf61bdc643e469c9a
   verified_by: daniel-munro
   date: '2026-11-30'
+disk-covering-9-upper-sqrt2minus1:
+  sha256: 57224f665a5bf2277b003418d5334a55ec965623e45aaa39a13e2dbc2b3b5ef9
+  checker: ccda4a9a4140b85fc9d47359aeaad7be3cc9d865
+  verified_by: daniel-munro
+  date: '2026-12-02'
 equiangular-lines-10-lower-28:
   sha256: 3ae265c34739bcb08e566bde27eb180e0e2592c277fa9cf75c87cba393839b3e
   checker: 4e92d71d5dfb64ba0af58aa9ce90694ee6a13e2d
