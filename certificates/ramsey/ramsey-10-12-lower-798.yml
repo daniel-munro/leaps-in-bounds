@@ -1,0 +1,13 @@
+constant: ramsey-10-12
+bound: lower
+value: 798
+kind: witness
+witness:
+  format: graph6
+  file: ramsey-10-12-lower-798.g6
+submitted_by: tomo3141592653
+date: 2026-12-03
+notes: >-
+  The same graph as ramsey-10-10-lower-798: the Paley graph of order 797, with clique number 9 and independence
+  number 9, so it has no K10 and no independent set of size 12. Improves the certified value; the literature bound is
+  larger. Built by an AI agent (Claude, as Ayumu).
