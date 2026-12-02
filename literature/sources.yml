@@ -7545,6 +7545,20 @@ van-overberghe-2026:
   notes: "Table IXa of revision #18 credits VO1 with R(B5, B9) >= 28, which isn't in revision #17 or in the constructions in https://github.com/Steven-VO/circulant-Ramsey. Dated by the survey."
   added_by: daniel-munro
 
+kalfus-lidicky-2026:
+  string: "J. Kalfus and B. Lidický, An automated proof that R(B_8, B_{10}) = 37, arXiv:2606.05629."
+  date: "2026-06-04"
+  url: "https://arxiv.org/abs/2606.05629"
+  notes: "Theorem 1 proves R(B8, B10) <= 37 via Goodman's triangle identity, regularity and SRG rigidity, and a ZMod 41 nilpotence-trace argument (with a Lean 4.29 formalization in the arXiv ancillary files using native_decide), giving R(B8, B10) = 37 with the existing lower bound. Appeared one day before Dai and Lin (arXiv:2606.07214)."
+  added_by: NeoKazuya
+
+dai-lin-2026:
+  string: "L. Dai and Q. Lin, Book Ramsey numbers via algebraic constructions, arXiv:2606.07214."
+  date: "2026-06-05"
+  url: "https://arxiv.org/abs/2606.07214"
+  notes: "Theorem 1.2 (Section 4.1, present in v1 on 2026-06-05 and v2 on 2026-10-13) proves R(B_{n-2}, B_n) <= 4n - 3 for all integers n >= 3 with n != 6, removing Rousseau and Sheehan's n = 2 (mod 3) restriction. This gives R(B5, B7) <= 25 and R(B7, B9) <= 33 (making both exact with existing lower bounds), and also proves R(B8, B10) <= 37 one day after Kalfus and Lidický (arXiv:2606.05629)."
+  added_by: NeoKazuya
+
 hitesh4577-2026-book-ramsey:
   string: "HITESH4577, Book-Ramsey-5-9: Exact determination of R(B₅,B₉) = 29, v1.0.0, Zenodo software release, 2026-11-26."
   date: "2026-11-26"
