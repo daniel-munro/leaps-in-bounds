@@ -1,0 +1,11 @@
+constant: book-ramsey-5-7
+bound: upper
+value: 25
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.BookRamseyGap2
+  theorem: LeapsInBounds.Proofs.BookRamseyGap2.upper_5_7
+submitted_by: NeoKazuya
+date: 2026-12-02
+source: dai-lin-2026
+notes: Codegree saturation and ZMod 29 nilpotence-trace obstruction instantiating R(B_{n-2}, B_n) <= 4n - 3 (Dai and Lin, arXiv:2606.07214, Theorem 1.2; ZMod q step following Kalfus and Lidický, arXiv:2606.05629). Formalized in Lean 4 by an AI agent (GPT) following the published proof; verification rerun by an AI agent (Claude).

@@ -3,12 +3,13 @@
 import math
 import re
 from fractions import Fraction
+from itertools import combinations
 from typing import Any, Mapping
 
 from ..errors import CertificateError
 from ..family import Family
 from ..geometry import read_points
-from ..values import parse_radical
+from ..values import Radical, parse_radical
 from ..witness import read_witness_data
 
 
@@ -24,19 +25,97 @@ MAX_COVERING_SQUARES = 2_000_000
 MAX_COVERING_DEPTH = 60
 
 
+def signed_root_sum(a: Radical, b: Radical, radicand: Radical) -> int:
+    """Sign of a + b sqrt(radicand), for a nonnegative real radicand."""
+    sa, sb = a.sign(), b.sign()
+    if radicand == 0 or sb == 0:
+        return sa
+    if sa == 0 or sa == sb:
+        return sb
+    return sa * (a * a - b * b * radicand).sign()
+
+
+def check_voronoi(centers: list[tuple[Radical, Radical]], radius: Radical) -> None:
+    """Check all possible maxima of the distance to the nearest center.
+
+    On each closed Voronoi cell the squared distance to its site is strictly
+    convex. An interior maximum in the unit disk must therefore be a vertex
+    of the cell: on an edge (or inside the cell) there is a segment through
+    the point. Each vertex is equidistant from three noncollinear sites.
+    On the unit circle, a cell changes only at intersections with pairwise
+    bisectors. Within an arc, distance to a nonzero site takes its maximum
+    at an endpoint or opposite the site. Distance to the zero site is
+    constant. One fixed point covers the case of a whole constant circle.
+    Extra candidates from bisectors outside their cells are harmless: each
+    point is tested against *all* centers.
+    """
+    sites = [(x, y, x*x + y*y) for x, y in dict.fromkeys(centers)]
+    r2 = radius * radius
+    zero, one = Radical(), Radical.sqrt(1)
+
+    def boundary(ox, oy, vx, vy, radicand, den):
+        # A point (o + v sqrt(radicand)) / den of norm one, den > 0.
+        for x, y, norm in sites:
+            a = 2 * (x*ox + y*oy) - den * (1 + norm - r2)
+            b = 2 * (x*vx + y*vy)
+            if signed_root_sum(a, b, radicand) >= 0:
+                return
+        raise CertificateError("An uncovered point lies on the unit circle")
+
+    boundary(one, zero, zero, zero, zero, one)
+    for x, y, norm in sites:
+        if norm != 0:
+            boundary(zero, zero, -x, -y, norm, norm)
+
+    for i, (x, y, norm) in enumerate(sites):
+        bisectors = []
+        for u, v, s in sites[i+1:]:
+            # The perpendicular bisector is a X + b Y = h.
+            a, b, h = 2 * (u-x), 2 * (v-y), s-norm
+            bisectors.append((a, b, h))
+            den = a*a + b*b
+            radicand = den - h*h
+            if radicand.sign() >= 0:
+                boundary(h*a, h*b, -b, a, radicand, den)
+                boundary(h*a, h*b, b, -a, radicand, den)
+
+        for (a, b, h), (c, d, k) in combinations(bisectors, 2):
+            det = a*d - b*c
+            if det == 0:
+                continue
+            px, py = h*d - b*k, a*k - h*c
+            if (px*px + py*py - det*det).sign() > 0:
+                continue
+            for u, v, _ in sites:
+                dx, dy = px - det*u, py - det*v
+                if (dx*dx + dy*dy - r2*det*det).sign() <= 0:
+                    break
+            else:
+                raise CertificateError("An uncovered circumcenter lies in the unit disk")
+
+
 def disk_covering_check_witness(params: Mapping[str, int], bound: str, value: int | str, cert: Mapping[str, Any]) -> None:
     """r(n) <= value is witnessed by n centers such that the closed disks of
     radius value around them cover the closed unit disk.
 
-    The checker covers the square [-1, 1]² with squares, splitting each one
+    The voronoi format checks the critical points of the distance to the
+    closest center exactly. For the points format, the checker covers
+    the square [-1, 1]² with squares, splitting each one
     into four until it misses the unit disk or lies in one of the disks, all
     with exact rational arithmetic. This always finishes when the disks cover
     the unit disk with a little room to spare, but not when they cover it only
     just, as at the points where an optimal covering is tight: for those, the
     radius has to be rounded up.
     """
+    if cert["witness"].get("format") == "voronoi":
+        centers = read_points(read_witness_data(cert))
+        radius = parse_radical(value)
+        if radius.sign() <= 0 or len(centers) != params["n"]:
+            raise CertificateError(f"Expected a positive radius and {params['n']} centers")
+        check_voronoi(centers, radius)
+        return
     if cert["witness"].get("format") != "points":
-        raise CertificateError("Disk covering witnesses must use format: points")
+        raise CertificateError("Disk covering witnesses must use format: points or voronoi")
     r_squared = parse_radical(value) * parse_radical(value)
     if set(r_squared.terms) - {1} or parse_radical(value).sign() <= 0:
         raise CertificateError("The radius must be positive with a rational square")

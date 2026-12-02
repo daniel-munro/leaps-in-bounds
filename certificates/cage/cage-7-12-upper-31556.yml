@@ -1,0 +1,14 @@
+constant: cage-7-12
+bound: upper
+value: 31556
+kind: witness
+witness:
+  format: sparse6
+  file: cage-7-12-upper-31556.s6.xz
+submitted_by: seshat1789
+date: 2026-12-02
+source: bamberg-bishnoi-royle-2017
+notes: >-
+  The 7-regular induced subgraph of the incidence graph of H(7) obtained
+  from the 1-good structure of Bamberg, Bishnoi and Royle (Theorem 5.1).
+  Both parts have 15,778 vertices. Certificate prepared with OpenAI Codex.

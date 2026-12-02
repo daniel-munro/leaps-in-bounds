@@ -68,7 +68,7 @@ def load_coverage(families: Mapping[str, Any], sources: Mapping[str, Any]) -> di
     """
     if not COVERAGE_PATH.exists():
         return {}
-    data = yaml.safe_load(COVERAGE_PATH.read_text()) or {}
+    data = yaml.load(COVERAGE_PATH.read_text(), Loader=yaml.CSafeLoader) or {}
     if not isinstance(data, dict):
         raise ValueError(f"{COVERAGE_PATH.name}: must map family IDs to entries")
     allowed = {"status", "reviewed", "sources", "gaps", "notes"}
@@ -109,7 +109,7 @@ def load_blocked(constants: Mapping[str, Any]) -> dict[tuple[str, str], dict[str
     """
     if not BLOCKED_PATH.exists():
         return {}
-    data = yaml.safe_load(BLOCKED_PATH.read_text()) or []
+    data = yaml.load(BLOCKED_PATH.read_text(), Loader=yaml.CSafeLoader) or []
     if not isinstance(data, list):
         raise ValueError(f"{BLOCKED_PATH.name}: must be a list of entries")
     allowed = {"constants", "bound", "reason", "checked", "detail"}
@@ -172,7 +172,7 @@ def report(family_filter: str | None) -> None:
     unverified = load_built("unverified_bounds")
     history = load_built("history")
     constants = load_built("constants")
-    sources = yaml.safe_load((ROOT / "literature" / "sources.yml").read_text())
+    sources = yaml.load((ROOT / "literature" / "sources.yml").read_text(), Loader=yaml.CSafeLoader)
     coverage = load_coverage(families, sources)
     today = datetime.date.today()
 

@@ -98,7 +98,7 @@ def main() -> int:
     if not NOTES.exists():
         return 0
     with open(ROOT / 'constants' / 'families.yml') as f:
-        families = set(yaml.safe_load(f))
+        families = set(yaml.load(f, Loader=yaml.CSafeLoader))
     allowed = {'README.md', 'general.md'} | {f'{g}.md' for g in families}
 
     errors: list[str] = []
