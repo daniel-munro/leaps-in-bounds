@@ -8,7 +8,7 @@ witness:
 submitted_by: tomo3141592653
 date: 2026-12-02
 notes: >-
-  Shearer's and Mathon's doubling of the Paley graph of order 281 (Radziszowski's survey DS1, item 2.3.i: if the
+  Shearer's and Mathon's doubling of the Paley graph of order 281 (Radziszowski's survey DS1, item 2.3.j: if the
   Paley graph Q_p contains no K_k then R(k+1,k+1) >= 2p+3). Vertices are the 2(p+1) = 564 classes of nonzero
   vectors (a, b) in F_281^2 modulo multiplication by the nonzero squares; [a, b] ~ [c, d] when bc - ad is a nonzero
   square or zero. The graph is 282-regular with clique number 8 and independence number 8. Reproduces the known
