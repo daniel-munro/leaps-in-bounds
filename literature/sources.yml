@@ -2982,6 +2982,20 @@ carter-obryant-tao-2026:
   notes: "The proof of Corollary 1.1 states that G(28) = 585 (from distributed-net-ogr-28) implies every 29-element Sidon set (Golomb ruler) has diameter at least 586. For k >= 30, Corollary 1.1 gives diam(A) >= k^2 (1 / (1 + 0.945 / sqrt(k)) - 0.945 / sqrt(k)) - 1; evaluated at k = 30 this gives G(30) >= 612, which the paper doesn't state."
   added_by: NeoKazuya
 
+dogon-rokicki-2016:
+  string: "G. Dogon and T. Rokicki, Larger Golomb Rulers, Gathering 4 Gardner 12 Exchange Book, Vol. 1 (2016) 155-166; data at cube20.org/golomb."
+  date: "2016"
+  url: "https://cube20.org/golomb/"
+  notes: "Extends Shearer's projective and affine plane constructions to 40,000 marks. Their table (golomb-all-00 on the site, read 2026-12-02) gives 623 for 29 marks and 680 for 30 marks, the same as Shearer's table, so it adds no bounds here. The Exchange Book chapter itself wasn't read, and the site gives no date."
+  added_by: daniel-munro
+
+hou-zhao-2026:
+  string: "J. Hou and H. Zhao, An Improved Upper Bound for Finite Sidon Sets via Vector-Valued Smoothing, arXiv:2607.01169."
+  date: "2026-07-01"
+  url: "https://arxiv.org/abs/2607.01169"
+  notes: "Proves that a Sidon subset of {0, ..., N - 1} has at most N^(1/2) + 0.94349 N^(1/4) + O(1) elements. The bound is asymptotic and gives no length for a given number of marks, so it adds no bounds here (abstract read, v1 to v3)."
+  added_by: daniel-munro
+
 # Schur numbers
 
 schur-1916:
