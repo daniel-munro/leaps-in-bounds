@@ -267,7 +267,7 @@ The group is `Z_M` ⋊ `Z_N` with elements `[x, y]` and the product that [Comell
 [x, y] * [u, v] = [(x + u) mod M, (y r^u + v) mod N]
 ```
 
-It has order `M N` when `r^M = 1 (mod N)`, which is what makes the product associative. The other convention, which twists the other coordinate, is also in circulation, including in [`notes/degree-diameter.md`](../notes/degree-diameter.md); a connection set written under it is rejected rather than taken as a different graph.
+It has order `M N` when `r^M = 1 (mod N)`, which is what makes the product associative. The other convention, which twists the other coordinate, is also in circulation, including in [`notes/degree-diameter.md`](../notes/degree-diameter.md); a connection set written under it usually fails the checks below, and one that passes them is checked as the graph it describes under this convention.
 
 `connection_set` is the whole set, one `[x, y]` per neighbor of the identity. Published tables and deposits give half of it, leaving the inverses implicit and any self-inverse generator in a field of its own, so they have to be completed: the inverse of `[u, v]` is `[-u mod M, -v r^(-u) mod N]`. The checker requires `r^M = 1 (mod N)`, that `M N` is the claimed bound, and that the set holds at most `d` distinct elements of `Z_M × Z_N`, excluding the identity and closed under inverses. Together those make the graph a simple undirected Cayley graph of degree at most `d`.
 
