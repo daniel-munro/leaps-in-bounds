@@ -1,0 +1,18 @@
+constant: degree-diameter-20-8
+bound: lower
+value: 1051819147
+kind: witness
+witness:
+  format: cayley-metacyclic
+  data:
+    M: 307
+    N: 3426121
+    r: 438349
+    connection_set: [[9, 1858457], [35, 2567043], [43, 1202637], [44, 860311], [46, 1089429], [75, 3034155],
+                     [91, 2777057], [103, 1695236], [118, 1440756], [139, 3242281], [168, 2116636], [189, 1051930],
+                     [204, 3256912], [216, 441803], [232, 134246], [261, 2172818], [263, 855640], [264, 535757],
+                     [272, 1782682], [298, 648600]]
+submitted_by: himin397
+date: 2026-12-03
+source: rajiv-2026-10
+notes: 'A Cayley graph of the metacyclic group of order 307 x 3426121 = 1051819147, 20-regular with diameter 8, found by R. Rajiv, the current record. From witnesses/mc_d20_k8_n1051819147.json in data-and-verification.zip of the Zenodo deposit https://doi.org/10.5281/zenodo.23788455 (CC BY 4.0; SHA-256 of the zip ff4bf0e29a2b0a9877b259c1d4ed82b209aa04d735231d687f2edc4dc4aa180e), which gives the group as Z_m x|_t Z_q with m = 3426121, q = 307, t = 2148742, the product (a1, b1)(a2, b2) = (a1 + t^b1 a2, b1 + b2), and the whole connection set as integers a + m b. This format has [x, y][u, v] = [x + u, y r^u + v], so here M = q, N = m, r is the inverse of t modulo m, and each (a, b) became [b, a r^b mod m], which is an isomorphism of the two groups. A search from the identity in the deposit''s own convention gives the layer sizes [1, 20, 380, 7220, 137180, 2602790, 48241404, 591488544, 409341608], and the same search on the converted witness gives the same sizes. Converted and checked by Claude Fable 5.2, an AI agent; the deposit''s own verifier wasn''t run.'

@@ -1,0 +1,16 @@
+constant: degree-diameter-8-9
+bound: lower
+value: 4601361
+kind: witness
+witness:
+  format: cayley-metacyclic
+  data:
+    M: 93
+    N: 49477
+    r: 26482
+    connection_set: [[8, 23707], [14, 8839], [21, 3575], [25, 45333], [68, 25019], [72, 41754],
+                     [79, 40953], [85, 29713]]
+submitted_by: himin397
+date: 2026-12-03
+source: bhakar-2026-10-24
+notes: 'A Cayley graph of the metacyclic group of order 93 x 49477 = 4601361, 8-regular with diameter 9, found by Nishant Bhakar, the current record. From https://github.com/f4t4nt/degree-diameter-graphs/blob/937a820/graphs/deg8/dia9/construction.json (SHA-256 6d11cfb5de804bc6f85481ee5c3d02f0924c69d5571e88be1c393a08feeb992d), which gives the group as <x, y | x^49477 = y^93 = 1, y x y^-1 = x^19070> and 4 generators x^a y^b, without their inverses; the inverses were added to complete the 8. In that repository the product is x^i y^j x^a y^b = x^(i + r^j a) y^(j + b), where this format has [x, y][u, v] = [x + u, y r^u + v], so M and N are the repository''s, r here is the inverse of the repository''s r modulo N, and each x^a y^b became [b, a r^b mod N], which is an isomorphism of the two groups. A search from the identity in the repository''s convention gives the layer sizes [1, 8, 56, 392, 2744, 19186, 132232, 823908, 2760716, 862118], the same as the profile in the verification.txt next to the construction, and the same search on the converted witness gives the same sizes. Converted and checked by Claude Fable 5.2, an AI agent; the repository''s own verifier wasn''t run.'

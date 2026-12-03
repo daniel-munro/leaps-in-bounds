@@ -1,0 +1,17 @@
+constant: degree-diameter-17-9
+bound: lower
+value: 3970800200
+kind: witness
+witness:
+  format: cayley-metacyclic
+  data:
+    M: 200
+    N: 19854001
+    r: 5414832
+    connection_set: [[33, 11399964], [59, 13957169], [60, 11961683], [70, 1290582], [76, 13276851], [87, 18453766],
+                     [89, 16179245], [94, 14401608], [100, 6674569], [106, 15826240], [111, 3393443], [113, 12671875],
+                     [124, 11322759], [130, 9056200], [140, 10892732], [141, 5859374], [167, 11538167]]
+submitted_by: himin397
+date: 2026-12-03
+source: rajiv-2026-10
+notes: 'A Cayley graph of the metacyclic group of order 200 x 19854001 = 3970800200, 17-regular with diameter 9, found by R. Rajiv, the current record. From witnesses/mc_d17_k9_n3970800200.json in data-and-verification.zip of the Zenodo deposit https://doi.org/10.5281/zenodo.23788455 (CC BY 4.0; SHA-256 of the zip ff4bf0e29a2b0a9877b259c1d4ed82b209aa04d735231d687f2edc4dc4aa180e), which gives the group as Z_m x|_t Z_q with m = 19854001, q = 200, t = 8726084, the product (a1, b1)(a2, b2) = (a1 + t^b1 a2, b1 + b2), and the whole connection set as integers a + m b. This format has [x, y][u, v] = [x + u, y r^u + v], so here M = q, N = m, r is the inverse of t modulo m, and each (a, b) became [b, a r^b mod m], which is an isomorphism of the two groups. A search from the identity in the deposit''s own convention gives the layer sizes [1, 17, 272, 4352, 69632, 1113919, 17776939, 273656135, 2509730812, 1168448121], and the same search on the converted witness gives the same sizes. Converted and checked by Claude Fable 5.2, an AI agent; the deposit''s own verifier wasn''t run.'
