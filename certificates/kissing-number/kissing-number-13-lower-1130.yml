@@ -1,0 +1,18 @@
+constant: kissing-number-13
+bound: lower
+value: 1130
+kind: witness
+witness:
+  format: vectors
+  file: kissing-number-13-lower-1130.txt
+submitted_by: himin397
+date: 2026-12-03
+source: leech-sloane-1971
+notes: >-
+  The local arrangement P13a of Leech and Sloane (1971, sections 2.6 and 4.3), with coordinates doubled, so that
+  the squared norm is 16. The central layer is the 840 contacts of P12a around a hexad c of the (12, 144, 4)
+  code made of the Steiner system S(5, 6, 12) and twelve loose codewords: the 24 vectors with one entry 4 or -4,
+  and the 16 sign choices of entries 2 or -2 on c + c' for each of the 51 codewords c' at distance 4 from c.
+  Each of the two adjacent layers has 144 vectors, with first twelve entries 1 or -1 given by the codewords and
+  last entry 2 (or -2). The last two vectors, with last entry 4 or -4, are two layers away. Built by a script
+  written with an AI agent (Claude Code), and checked separately with integer arithmetic.
