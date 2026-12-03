@@ -1,0 +1,19 @@
+constant: kissing-number-12
+bound: lower
+value: 840
+kind: witness
+witness:
+  format: vectors
+  file: kissing-number-12-lower-840.txt
+submitted_by: himin397
+date: 2026-12-03
+notes: >-
+  The 840-point code in 12 dimensions from Henry Cohn's table of spherical codes
+  (https://spherical-codes.org/code/12/840, credited there to Vadim Borisov, 2026), rounded to integers. The
+  table gives it in floating point, with largest cosine 0.498995651605, so it has slack below 1/2 and needs no
+  exact coordinates: each point x was replaced by an integer point of squared norm 10^10 within 5.26 of 100000
+  x, found by moving eight of the rounded coordinates by at most 3 each until the last one came out an integer.
+  The largest inner product is 4990468055, below 5000000000. The coordinate file as downloaded on 2026-12-03
+  (https://spherical-codes.org/coordinates/12/840) has SHA-256
+  32fa68b9a493330e883cb31693a0c18e9ec33afbc947946f2af2abe271c695c1. The bound 840 itself goes back to Leech and
+  Sloane (1970); this configuration is the table's, not necessarily theirs.
