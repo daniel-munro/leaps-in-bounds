@@ -8,3 +8,9 @@
 ## Published superpermutations imported (Nov 2026)
 
 The superpermutators repository (github.com/superpermutators/superperm, `superpermutations/<n>/`) keeps the record strings, and certificates now use them for L(6) <= 872, L(7) <= 5906, L(8) <= 46173 and L(9) <= 408966. For n = 8 it has strings shorter than Egan's 46205, added in 2026: 46204 (Raudvere), 46188 and 46173/46174, now in the literature data. No string of length 5905 for n = 7 (Teodorescu, on the Google Group) was in the repository when checked, so that bound is still unverified. It is now on the Superpermutation Almanac (https://superpermutations.com) as W-0021, with raw text at https://superpermutations.com/w/W-0021/download/text, and the Almanac's /api/words also has the n = 9 records 408719 (W-0099) and 408717 (W-0103), which aren't in the superpermutators repository. All of these could be certified as witnesses. L(6) = 872 is now proved (`gheorghe-2026` and later Lean proofs), so the n = 6 lower bound needs a Lean certificate rather than a witness.
+
+## Almanac words imported (2026-12-03)
+
+An AI agent (Claude) imported two words from the Superpermutation Almanac (its data are CC BY 4.0), from the raw text at `/w/<id>/download/text`: W-0021 for L(7) <= 5905 (Teodorescu) and W-0245 for L(9) <= 408691 (Halfar). The Almanac writes a word on the symbols 0 to n - 1 and the checker here wants 1 to n, so each symbol was shifted by one. Before that, the SHA-256 of each downloaded word was compared with the one in `/api/words/<id>`; both match. The n = 9 word is 25 kB as xz.
+
+The Almanac has since listed two shorter words for n = 9, W-0267 (408690, Echols, 2026-12-01) and W-0270 (408689, Echols, 2026-12-02). They aren't in the history yet, so they aren't part of this import; both were downloaded and pass the same check.

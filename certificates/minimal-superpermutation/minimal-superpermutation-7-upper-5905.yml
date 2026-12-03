@@ -1,0 +1,11 @@
+constant: minimal-superpermutation-7
+bound: upper
+value: 5905
+kind: witness
+witness:
+  format: string
+  file: minimal-superpermutation-7-upper-5905.txt
+submitted_by: himin397
+date: 2026-12-03
+source: teodorescu-2026
+notes: 'The word W-0021 of the Superpermutation Almanac (https://superpermutations.com/w/W-0021; the Almanac''s data are CC BY 4.0), found by Andrei Teodorescu, downloaded on 2026-12-03 from https://superpermutations.com/w/W-0021/download/text (SHA-256 of the downloaded word ad3203800b59628a7e8c00cb19f21a9a35c4a208689bb1ca4d55e18a742c48e5), with its symbols 0 to 6 relabelled 1 to 7. Length 5905; all 5040 permutations occur in it. Imported and checked by Claude Fable 5.2, an AI agent.'
