@@ -2660,9 +2660,23 @@ halfar-2026-11-29:
   notes: "A search over changes to Tholsh's W-0237 tiling, each candidate's completion solved exactly; every permutation occurs exactly once. Checked by the Almanac on 2026-11-29 (22:09 UTC). Earlier the same day Halfar submitted W-0239, of length 408,692."
   added_by: daniel-munro
 
-superpermutation-almanac:
-  string: "The Superpermutation Almanac (retrieved 2026-12-01)."
+echols-2026-12-01:
+  string: "W. Echols, n = 9 superpermutation of length 408,690, Superpermutation Almanac word W-0267 (2026-12-01)."
   date: "2026-12-01"
+  url: "https://superpermutations.com/w/W-0267"
+  notes: "The selection of Halfar's W-0245 unchanged, with its closed trails cut and joined again so that one copy of a permutation that a trail contains twice is left out. The Almanac's note says it was found by an AI model (Fable 5.2). Received by the Almanac on 2026-12-01 (18:41 UTC). The word was downloaded and checked here."
+  added_by: himin397
+
+echols-2026-12-02:
+  string: "W. Echols, n = 9 superpermutation of length 408,689, Superpermutation Almanac word W-0270 (2026-12-02)."
+  date: "2026-12-02"
+  url: "https://superpermutations.com/w/W-0270"
+  notes: "The same selection, continuing from the 408,690 word: an exact exchange search that also switches the orientation of groups of walks. The Almanac's note says it was found by an AI agent (Orchestrator (Neon)). Received by the Almanac on 2026-12-02 (07:57 UTC). The word was downloaded and checked here."
+  added_by: himin397
+
+superpermutation-almanac:
+  string: "The Superpermutation Almanac (retrieved 2026-12-03)."
+  date: "2026-12-03"
   url: "https://superpermutations.com/"
   notes: "J. Pantone's database of superpermutation bounds for n = 3 to 14, launched 2026-11-10. It checks words automatically and builds Lean proofs, and its JSON API (/api/records, /api/bounds, /api/words, /api/events) lists every bound with its credit, date and evidence."
   added_by: daniel-munro

@@ -1,0 +1,11 @@
+constant: minimal-superpermutation-9
+bound: upper
+value: 408689
+kind: witness
+witness:
+  format: string
+  file: minimal-superpermutation-9-upper-408689.txt.xz
+submitted_by: himin397
+date: 2026-12-03
+source: echols-2026-12-02
+notes: 'The word W-0270 of the Superpermutation Almanac (https://superpermutations.com/w/W-0270; the Almanac''s data are CC BY 4.0), found by William Echols, downloaded on 2026-12-03 from https://superpermutations.com/w/W-0270/download/text (SHA-256 of the downloaded word 9b9ae3fa2ea3329c5b22e13d39d5017d41fa2cfd0139bbfbc388eec49b714cc3), with its symbols 0 to 8 relabelled 1 to 9. Length 408689; all 362880 permutations occur in it. Imported and checked by Claude Fable 5.2, an AI agent.'
