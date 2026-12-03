@@ -1,0 +1,27 @@
+constant: spherical-covering-18
+bound: lower
+value: '30.33'
+kind: lean
+lean:
+  url: https://github.com/yuiseki/LeanSphericalCovering/blob/c8d40e3e78c140c05797cd34ba5dbb7c2ae7bfd9/Challenge.lean
+  theorem: LeanSphericalCovering.covering18_lower
+attestation:
+  by: Palomar
+  checker: https://github.com/PalomarRegistry/PalomarSubmission/blob/351a8fde2398f75215fc3e4ada37061d0ef4f151/.github/workflows/submission.yml
+  command: Palomar's submission workflow (Comparator, with the Lean kernel, nanoda and con-ron)
+  notes: Registered as https://palomar-registry.org/entry?id=PALOMAR-2026-12-03-000016&version=1
+submitted_by: yuiseki
+date: 2026-12-03
+notes: >-
+  Found and proved by an AI agent, Google Gemini 4 Neon Medium, directed by yuiseki. The
+  proof perturbs a covering by 18 caps into general position and triangulates the sphere by
+  the facets of the convex hull of the centres. Girard's theorem ties each triangle's area
+  to its angles, the angles at each vertex sum to 2π, and affine area-angle inequalities,
+  checked in Lean by an exact rational envelope-certificate checker, together with integer
+  vertex degrees contradict the total area 4π below the threshold, giving r(18) >= 30.33°. The theorem
+  `LeanSphericalCovering.covering18_lower` (Challenge.lean and Solution.lean, Lean and Mathlib
+  v4.35.0) states RadicalLowerBound 18 [(3033, 1)] 100 with the definitions of
+  Statements/SphericalCovering.lean and Statements/Radical.lean unfolded into Mathlib's
+  EuclideanSpace ℝ (Fin 3), norm and InnerProductGeometry.angle, so it matches the statement
+  here by Iff.rfl. The proof modules, ported from LeanGeodesy, take about 0.94 MB, over the
+  500 kB limit, and use Lean v4.35.0, hence the attestation. Improves Fejes Tóth (1943), about 30.2238044183°.
