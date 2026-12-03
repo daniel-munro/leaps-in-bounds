@@ -54,7 +54,9 @@ The checker now renumbers a non-circulant graph's vertices before the clique sea
 
 Theorem 9 of `xu-xie-e-r-2004`, R(2k-1, l) >= 4R(k, l-1) - 3, builds a witness from four copies of a verified (k, l-1)-graph, so any certified (k, l-1) bound gives a certificate for (2k-1, l) at once. Six were certified this way from witnesses already on the site: R(8,9) >= 317, R(7,11) >= 405, R(7,12) >= 405, R(7,13) >= 509, R(7,14) >= 553 and R(9,11) >= 593, on 316 to 592 vertices. R(7,14) >= 553 is above any lower bound recorded in the literature here; the others are at or below the literature values. The graphs aren't circulant, so the checker does a full clique search, taking from about a minute (R(8,9)) to tens of minutes each.
 
-Not yet tried: R(7,15) >= 589 from ramsey-4-14-lower-148, and R(9,12) >= 729 from ramsey-5-11-lower-183 (Kuznetsov's bound, on 728 vertices, probably slow to check). The 552- and 592-vertex graphs above also give R(7,15) >= 553 and R(9,12) >= 593 directly.
+Two more followed on 2026-12-03 (#221): R(6,15) >= 401 from ramsey-5-8-lower-101 and R(8,11) >= 457 from ramsey-6-7-lower-115, on 400 and 456 vertices, both equal to the literature values. The same contributor built R(7,15) >= 589 (from ramsey-4-14-lower-148), R(8,13) >= 817 and R(8,15) >= 873, on 588 to 872 vertices, but their checks didn't finish within an hour on their machine, so they weren't submitted. They could come as attested certificates.
+
+Not yet tried: R(9,12) >= 729 from ramsey-5-11-lower-183 (Kuznetsov's bound, on 728 vertices, probably slow to check). The 552- and 592-vertex graphs above also give R(7,15) >= 553 and R(9,12) >= 593 directly.
 
 ## Witnesses carried over to larger parameters (2026-12-03)
 

@@ -1,0 +1,15 @@
+constant: book-ramsey-3-9
+bound: upper
+value: 25
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.BookRamsey39
+  theorem: LeapsInBounds.Proofs.BookRamsey39.book_ramsey_3_9_upper
+submitted_by: tre1d
+date: 2026-12-03
+notes: >-
+  Codex developed and formalized this upper bound in the Record Hunting project.
+  For a coloring avoiding both books, a bound on degree variation forces exactly
+  500 ordered red triangles. Cyclic symmetry makes that count divisible by three.
+  This meets the public lower bound from the 24-vertex construction submitted
+  by kimu3-slime.
