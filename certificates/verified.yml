@@ -9217,6 +9217,11 @@ ramsey-6-14-lower-262:
   checker: 5af057d28c18484643637ed3cb84d61047407389
   verified_by: daniel-munro
   date: '2026-11-11'
+ramsey-6-14-lower-334:
+  sha256: e7175ed524dac938eb0117914d6a3d035cd05f604c9cc6d50fe44ea9397bfaea
+  checker: 8e1567315363ac57352609e0fe982be38591c65e
+  verified_by: daniel-munro
+  date: '2026-12-02'
 ramsey-6-14-upper-7742:
   sha256: fec29fad5efb8fbcfd9b77713d5a53d8d304ef475ff67011134f697455a8892b
   checker: 5af057d28c18484643637ed3cb84d61047407389
@@ -9367,6 +9372,11 @@ ramsey-7-15-lower-405:
   checker: 5af057d28c18484643637ed3cb84d61047407389
   verified_by: daniel-munro
   date: '2026-11-11'
+ramsey-7-15-lower-553:
+  sha256: 68f22d42d632bb1af5b8658b539501569e7f2a5f766645f105854d9997af11b0
+  checker: 8e1567315363ac57352609e0fe982be38591c65e
+  verified_by: daniel-munro
+  date: '2026-12-02'
 ramsey-7-15-upper-34890:
   sha256: b0521f4adecc8f0283b57c61ca7578446da29613e06dffe0384074e575d13578
   checker: 5af057d28c18484643637ed3cb84d61047407389
@@ -9457,6 +9467,11 @@ ramsey-8-14-lower-454:
   checker: 5af057d28c18484643637ed3cb84d61047407389
   verified_by: daniel-munro
   date: '2026-11-11'
+ramsey-8-14-lower-553:
+  sha256: 65cec74693e6495b1adf8348a298a486174d9a7e6e8a2034ca9ae4d58ea29fbb
+  checker: 8e1567315363ac57352609e0fe982be38591c65e
+  verified_by: daniel-munro
+  date: '2026-12-02'
 ramsey-8-14-upper-69218:
   sha256: 07111b10e4a6c3591def85220621859df9bb4b20751ad4e7bc7f050c966c1174
   checker: 5af057d28c18484643637ed3cb84d61047407389
