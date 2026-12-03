@@ -1,0 +1,20 @@
+constant: kissing-number-14
+bound: lower
+value: 1582
+kind: witness
+witness:
+  format: vectors
+  file: kissing-number-14-lower-1582.txt
+submitted_by: himin397
+date: 2026-12-03
+source: leech-sloane-1971
+notes: >-
+  The local arrangement P14b of Leech and Sloane (1971, section 4.3), with coordinates doubled, so that the
+  squared norm is 16. The paper's last coordinate is a multiple of the square root of 3; here it is divided by
+  that root and written three times, which keeps every inner product and the dimension of the span, so the
+  vectors have 16 coordinates and span 14 dimensions. The central layer is P13b: the 26 vectors with one entry 4
+  or -4, and the 16 sign choices of entries 2 or -2 on each of the 65 tetrads of the Steiner system S(3, 4, 14)
+  that avoid one point. Each of the two adjacent layers has 256 vectors, with first 13 entries 1 or -1 given by
+  the shortened Hamming (13, 256, 4) code on one side and by its translate by 1100000000000 on the other. The
+  outer layers have the 4 vectors with first entry 2 or -2 and last three entries all 2 or all -2. Built by a
+  script written with an AI agent (Claude Code), and checked separately with integer arithmetic.

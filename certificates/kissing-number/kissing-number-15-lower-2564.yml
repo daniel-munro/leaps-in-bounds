@@ -1,0 +1,21 @@
+constant: kissing-number-15
+bound: lower
+value: 2564
+kind: witness
+witness:
+  format: vectors
+  file: kissing-number-15-lower-2564.txt
+submitted_by: himin397
+date: 2026-12-03
+source: leech-sloane-1971
+notes: >-
+  The local arrangement P15a of Leech and Sloane (1971, section 4.3), with coordinates doubled, so that the
+  squared norm is 16. The paper's last coordinate is a multiple of the square root of 2; here it is divided by
+  that root and written twice, which keeps every inner product and the dimension of the span, so the vectors
+  have 16 coordinates and span 15 dimensions. The central layer is P14a: the 28 vectors with one entry 4 or -4,
+  and the 16 sign choices of entries 2 or -2 on each of the 91 tetrads of the Steiner system S(3, 4, 14). Each
+  of the two adjacent layers has 512 vectors, with first 14 entries 1 or -1 given by the shortened Hamming (14,
+  512, 4) code on one side and by its translate by 11000000000000 on the other. The outer layers have the 56
+  vectors with entries 2 or -2 on one of the seven pairs of coordinates (1, 2), (3, 4), ..., (13, 14) and last
+  two entries both 2 or both -2. Built by a script written with an AI agent (Claude Code), and checked
+  separately with integer arithmetic.
