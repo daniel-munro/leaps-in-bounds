@@ -1,0 +1,11 @@
+constant: degree-diameter-6-8
+bound: lower
+value: 80190
+kind: witness
+witness:
+  format: sparse6
+  file: degree-diameter-6-8-lower-80190.s6.xz
+submitted_by: himin397
+date: 2026-12-03
+source: yugeswardeenoo-2026-11-27
+notes: 'The current record. The graph deg6_diam8_n80190.txt in Dharunish Yugeswardeenoo''s Zenodo deposit https://doi.org/10.5281/zenodo.24593415 (CC BY 4.0) (SHA-256 of the file 88e326d2f744b208e42a9ae4b9e8a214f53534960c8e92bb6a076d1cb6a81ec8), given as one line per vertex, the vertex followed by its neighbours with vertices numbered from 0, converted to sparse6 after renumbering the vertices in breadth-first order from vertex 0, taking neighbours in increasing order of their original number, which makes the file compress better (the idea is from the (12,5) certificate on 41699 vertices). Maximum degree 6 and diameter exactly 8 on 80190 vertices, checked on the original numbering; the renumbered graph was decoded again and compared with it edge by edge. Converted and checked by Claude Fable 5.2, an AI agent; the checker that comes with the source wasn''t run.'

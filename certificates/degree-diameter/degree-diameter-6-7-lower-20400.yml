@@ -1,0 +1,11 @@
+constant: degree-diameter-6-7
+bound: lower
+value: 20400
+kind: witness
+witness:
+  format: sparse6
+  file: degree-diameter-6-7-lower-20400.s6.xz
+submitted_by: himin397
+date: 2026-12-03
+source: gupta-2026-09
+notes: 'The current record. The graph N6_7_20400.edges, the edge list of Rithwik Gupta''s graph linked from the diameter 7 entry page of Francesc Comellas'' table (https://web.mat.upc.edu/francesc.comellas/delta-d/desc_g/desc_g7.html) (SHA-256 of the file 14ce2a5e3155a415dbca954bff31063e9e348364db8a0f27ecbe4b00ffb45a4a), given as one edge per line with vertices numbered from 0, converted to sparse6 after renumbering the vertices in breadth-first order from vertex 0, taking neighbours in increasing order of their original number, which makes the file compress better (the idea is from the (12,5) certificate on 41699 vertices). Maximum degree 6 and diameter exactly 7 on 20400 vertices, checked on the original numbering; the renumbered graph was decoded again and compared with it edge by edge. Converted and checked by Claude Fable 5.2, an AI agent; the checker that comes with the source wasn''t run.'

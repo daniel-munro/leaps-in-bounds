@@ -165,3 +165,21 @@ Other things worth knowing:
 - Records above `MAX_CAYLEY_VERTICES` in the same files, so not certified: Rajiv's (18,9) 6645271633, (19,9) 10829019852, (20,9) 16669570133, (17,10) 50125320600, (18,10) 90017766839 and (19,10) 120461699776.
 - Below the record but far above the certified 4000, and not done here: Bhakar's (6,10) 1394189, (7,8) 264440, (7,10) 6641680, (8,7) 139679, (9,8) 1961370, (9,10) 89543818, (10,7) 624690, (11,9) 81961120, (13,7) 3691038 and (13,8) 36275160, and Rajiv's (14,8) 65017283. The records for those constants are Yugeswardeenoo's. Rajiv's (14,5) 61887 is also above the certified 4000, but the certified (13,5) graph on 88452 vertices would be a better witness for (14,5).
 - The deposits' and the repository's own verifiers weren't run.
+
+## Five record graphs as sparse6, two after renumbering (2026-12-03)
+
+The (12,5) certificate on 41699 vertices fits the size limit because its vertices were renumbered in breadth-first order. An AI agent (Claude) went through the records that come as explicit lists and weren't certified, with the same renumbering, and five fit:
+
+| (d,k) | order | source file | xz of sparse6, original numbering | renumbered |
+|---|---|---|---|---|
+| (6,7) | 20400 | Gupta, edge list on the diameter 7 entry page of Comellas' table | not measured | 109920 |
+| (6,8) | 80190 | Yugeswardeenoo, zenodo.24593415 | 543292 | 419108 |
+| (7,4) | 684 | de Messieres, zenodo.23167440 | not measured | 3376 |
+| (12,5) | 42352 | Yugeswardeenoo, zenodo.24150407 | 528456 | 495108 |
+| (14,4) | 9720 | Bhakar, f4t4nt/degree-diameter-graphs at 937a820 | not measured | 110080 |
+
+The order is the one a breadth-first search from vertex 0 visits the vertices in, taking neighbours in increasing order of their original number. Each graph was checked on its original numbering for maximum degree and diameter exactly k, and the renumbered sparse6 was decoded and compared with the original edge by edge. (12,5) 42352 was the one left out of the 2026-12-01 import for being 529 kB; it is now 496 kB with its YAML file, so it has little room to spare. (6,7), (7,4) and (14,4) would have fitted without renumbering and were only never converted.
+
+- **(7,4) 684 is in version 3 of de Messieres' deposit only** (zenodo.23167440, `graph_7_4_n684.txt`). Each version of that deposit holds only the graphs it adds: version 4 (zenodo.23176213, the one `de-messieres-2026-10` cites) has the (5,7) graph alone, and version 5 the two (13,3) graphs. Zenodo lists all versions under the concept record 23113462.
+- The (6,8) adjacency list has its vertices in no visible order: no block size dividing 80190 makes the neighbours of a block of consecutive vertices land in common blocks. So if the graph is a lift, its structure would have to be recovered from the graph itself, and it is certified as a plain list.
+- Not tried: other roots or orders (reverse Cuthill-McKee, or ordering by orbits if the automorphism group were known), which might bring larger ones under the limit. Of the uncertified records known to have files, the next smallest is (14,5) 95790 (zenodo.24593415), which has up to 2.8 times the edges of (6,8).
