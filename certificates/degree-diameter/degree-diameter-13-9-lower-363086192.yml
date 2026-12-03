@@ -1,0 +1,25 @@
+constant: degree-diameter-13-9
+bound: lower
+value: 363086192
+kind: witness
+witness:
+  format: cayley-metacyclic
+  data:
+    M: 112
+    N: 3241841
+    r: 712487
+    connection_set: [[3, 1460723], [21, 669382], [25, 1203640], [37, 2230992], [39, 21977], [50, 2716678],
+                      [56, 578780], [62, 1146967], [73, 2056537], [75, 1309953], [87, 1959591], [91, 2003561],
+                      [109, 1131844]]
+submitted_by: nagayamath
+date: 2026-12-03
+source: taghiyev-2026
+notes: >-
+  A Cayley graph of the metacyclic group of order 112 x 3241841 = 363,086,192, 13-regular with
+  diameter 9, found by Samir Taghiyev and deposited on Zenodo (doi:10.5281/zenodo.24121859), the
+  current record. M, N, r and half the connection set come from graphs.json in that deposit,
+  with the self-inverse generator it lists separately for this odd degree; the inverses were
+  added to complete the 13. The search from the identity reproduces the deposit's own distance
+  distribution [1, 13, 156, 1872, 22462, 269192, 3210110, 36267501, 232443456, 90871429].
+  Transcribed and checked by an AI agent (Claude Opus 5) in a session directed by nagayamath;
+  neither found the graph.

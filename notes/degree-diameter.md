@@ -27,7 +27,7 @@ At order exactly 4000, 10⁶ tries failed for (4,9), (5,7), (8,5) and (12,4), so
 
 ## Ideas
 
-- A faster checker, such as numpy, or BFS from one vertex for a Cayley graph given by its group and generators, would lift the cap. Most of these constants would then go up to whatever the checker can handle.
+- A witness format for voltage lifts would reach records that `cayley-metacyclic` can't. Comellas' description pages present Yugeswardeenoo's entries as lifts over groups rather than Cayley graphs, and a lift of a base graph B over a group G has one orbit per vertex of B, so the diameter follows from |V(B)| searches instead of n, the same saving this format gets with |V(B)| = 1.
 - The small-k constants (k = 3 and 4 with d ≥ 10) and (5,6), (7,5) are the ones where better constructions matter, because the records are within reach of the cap. Options: other group families (semidirect products with non-cyclic kernels, as in Loz's and the Exoo tables), hill-climbing on the connection set instead of independent random tries, and known algebraic constructions for diameter 3, such as voltage graphs over Brown polarity graphs.
 - Cartesian products of existing witnesses (degrees add and diameters add) and undirected Kautz graphs were much worse than random Cayley graphs here, so they weren't used.
 
@@ -100,3 +100,45 @@ An AI agent (Claude) converted nine graphs from five of Rajiv's Zenodo deposits 
 - Not tried: the 20 graphs above 60,000 vertices that come as files, the smallest being (14,5) 61887, and the Cayley graphs of metacyclic groups given only by parameters (`witnesses/mc_*.json`), which include the records at diameters 7 to 10 for degrees 17 to 19 and at diameters 8 to 10 for degree 20. Rajiv's deposit of August 2026 (zenodo.22073603), the source of (20,5) 450000, wasn't downloaded.
 - Later the same day, the 17 graphs below the record were compared with the best certified lower bounds. Only (12,5) 38167 beats one, the 4000 of a metacyclic Cayley graph; the other 16 are at or below a bound certified since: (5,6) 2794, (5,7) 5824, (6,3) 119, (7,3) 170, (8,5) 5334, (8,6) 39792, (10,4) 2556, (11,5) 35203, (13,4) 6611, (13,5) 44232, (14,3) 1088 and 1201, (14,4) 8288, (15,3) 1539, (15,4) 11780 and (20,4) 35328. The 10-5 zip also has `graph_d10k5_n33397_regular.edges.xz`, a second (10,5) graph on 33397 vertices.
 - Instead of 38167, (12,5) is certified at 41699, from Rajiv's later deposit zenodo.23056128 (`graph_d12k5_n41699.edges.xz`). As sparse6 with its own numbering it's 501 kB even with xz, over the size limit, so its vertices were renumbered in breadth-first order from vertex 0 (neighbours in increasing order), which brings it to 461 kB. Checked for maximum degree 12 and diameter exactly 5, in about 18 s. The same deposit's (11,5) 36563 and (13,5) 50750 are below the certified 37631 and 88452.
+
+## Cayley witnesses for the metacyclic records (2026-12-03)
+
+At diameters 7 to 10, 58 of the 72 constants were certified at exactly 4000 vertices, the cap of the old random search, including all 19 that Taghiyev's deposit covers, while the records themselves run to billions. The gap was the witness formats, not the mathematics: a sparse6 file for a graph of millions of vertices is far over the 500 kB limit, and the all-pairs BFS in `diameter_at_most` runs k rounds over all the edges for each batch of 512 source vertices, so its work grows with n². That put the ceiling at the 525,000 vertices of (20,5), the largest verified lower bound here, which needs a generator to stay inside the size limit at all. So `cayley-metacyclic` was added, a witness that gives the group and the connection set instead of the edges (see certificates/README.md).
+
+The records are almost all Cayley graphs of metacyclic groups, and a Cayley graph is vertex-transitive, so every vertex has the same eccentricity and **one search from the identity settles the diameter**. The edges are never built; the numbering and the group law are in certificates/README.md.
+
+Measured on Taghiyev's 19 graphs (doi:10.5281/zenodo.24121859), with the layer sizes checked against the `layers` field of its `graphs.json` every time:
+
+| (d,k) | order | time | peak memory |
+|---|---|---|---|
+| (12,7) | 2,116,115 | 0.1 s | 0.10 GB |
+| (10,8) | 4,526,349 | 0.2 s | 0.11 GB |
+| (8,10) | 27,061,815 | 1.0 s | 0.16 GB |
+| (10,10) | 266,149,831 | 11.8 s | 0.54 GB |
+| (12,10) | 1,693,378,199 | 99.0 s | 1.94 GB |
+| (16,9) | 2,345,664,957 | 144.9 s | 2.45 GB |
+| (13,10) | 3,792,687,274 | 233.0 s | 4.09 GB |
+
+Resident peak from `/usr/bin/time -l`, one process per graph, so the interpreter and numpy are in the figures: 1.08 bytes a vertex at the top of the range. They come from a laptop, so read the times as indicative and the memory as the firm number. `CAYLEY_CHUNK` sets the part that isn't the per-vertex array, and it trades against numpy call overhead rather than against the work: at `1 << 22`, (13,10) took 195.9 s and 5.13 GB and (15,9) 75.7 s against 93.2 s, while groups below 300M vertices ran the same either way. It is `1 << 19` because a witness has about an hour to be checked and the memory is what decides whether a group can be searched at all.
+
+A bitset was measured rather than assumed. It needs three of them, for the visited set and the two frontiers, and the
+frontier then has to be unpacked instead of found by scanning for a level, so it saves less than the array sizes suggest:
+
+| vertices | one byte each | three bitsets |
+|---|---|---|
+| 19,230,227 | 0.8 s, 180 MiB | 1.3 s, 183 MiB |
+| 179,451,819 | 8.1 s, 313 MiB | 12.8 s, 240 MiB |
+| 266,149,831 | 11.6 s, 521 MiB | 18.8 s, 405 MiB |
+| 1,693,378,199 | 95.5 s, 1853 MiB | 136.4 s, 1068 MiB |
+
+Bits cost 1.4 to 1.6 times the time at every size, while the memory they save grows with n: nothing, a fifth, a fifth, 42%. A
+micro-benchmark on uniformly random indices said bits were faster, which is wrong for this search, whose images aren't uniform.
+The byte is kept because it is faster throughout, because storing the level in it is what removes the frontier array, and because
+bit arithmetic is harder to review in a checker. At the top of the range that costs about 1.8 GB, which is the trade to revisit
+if the limit needs raising.
+
+Worth knowing for the next review:
+
+- **The group law has two conventions in circulation.** Comellas' description pages give [x, y] × [u, v] = [(x+u) mod m, (y·a^u + v) mod n], which is the one the format fixes and the one Taghiyev's deposit uses; the search notes at the top of this file use the other, (a, b)(c, e) = (a + r^b c, b + e), which twists the other coordinate. Neither source warns about the other. Reading a witness under the wrong one is caught: of the 16 certificates here, 15 fail r^M = 1 (mod N) if the coordinates are swapped, and (12,8), which doesn't, fails the ranges allowed for r and for the elements. Multiplying on the other side is harmless, since a connection set closed under inverses makes g ↦ g⁻¹ an isomorphism between the two Cayley graphs.
+- **This only reaches records that are Cayley graphs of a semidirect product of two cyclic groups, with published parameters.** Taghiyev's deposit gives them for all 19 of its graphs: it lists half the connection set in `gens` plus, for odd degree, a self-inverse generator in `inv`, and each set here was rebuilt from those and compared with the transcription. Of the 19, 16 were certified this way, all of them replacing a 4000; the other three, (14,10) 8,053,596,813, (15,10) 16,027,646,852 and (16,10) 29,980,608,233, are above `MAX_CAYLEY_VERTICES`, needing 8, 16 and 30 GB at a byte per element. That is a memory limit, not a limit of the format. Rajiv's and Bhakar's metacyclic graphs are the next ones this format can take. The two records it cannot reach at all, (12,7) 2,219,399 and (16,7) 15,234,375, are Yugeswardeenoo's; Comellas' description pages don't cover those two, but the entries of his they do cover are voltage lifts over other groups rather than Cayley graphs, one "constructed as a two-copy voltage lift over the semidirect product Z11 ⋊265 Z268". Algebraic, but a lift would need its own format, and what these two are has not been established here.
+- The implementation was reconciled against the existing path: for metacyclic Cayley graphs small enough to list (1,550 to 4,100 vertices, 8 random instances in three groups), the edges were built explicitly, `diameter_at_most` gave the true diameter d, and the new search agreed, reporting eccentricity at most d but not at most d − 1.

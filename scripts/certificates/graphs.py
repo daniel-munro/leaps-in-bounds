@@ -432,3 +432,119 @@ def decode_hamming_lines(data: bytes) -> tuple[int, np.ndarray, np.ndarray]:
     clone_u = np.repeat(lines + np.arange(clones), base_degrees[sources])
     clone_v = np.concatenate([base_neighbors[base_starts[s]:base_starts[s + 1]] for s in sources] or [np.zeros(0, np.int64)])
     return count, np.concatenate([u, clone_u]), np.concatenate([v, clone_v])
+
+
+# Cayley graphs of metacyclic groups, given by the group and connection set
+# rather than by their edges: the most vertices the eccentricity scan below
+# will hold a byte of state for, so about this many bytes of memory.
+MAX_CAYLEY_VERTICES = 4_000_000_000
+# Elements scanned at a time. The scan's temporaries are proportional to this
+# rather than to the group, so it sets what the search costs beyond the byte
+# per element: about 300 MB at a group of four billion. Larger chunks only
+# save numpy calls, and buy little: 1 << 22 checked that group 13% faster but
+# 1.2 GB larger. Memory is the scarcer of the two, since a witness has about
+# an hour to be checked, so this errs towards the smaller working set.
+CAYLEY_CHUNK = 1 << 19
+
+
+def is_integer(value: Any) -> bool:
+    """Whether a value read from YAML is an integer, not a bool, which Python
+    counts as an int."""
+    return isinstance(value, int) and not isinstance(value, bool)
+
+
+def read_cayley_metacyclic(cert: Mapping[str, Any]) -> tuple[int, int, int, list[tuple[int, int]]]:
+    """Read a cayley-metacyclic witness (see certificates/README.md) and check
+    that it gives a group and a connection set for a simple undirected Cayley
+    graph: returning M, N, r and the connection set.
+
+    The group is Z_M (x)_r Z_N with [x, y] * [u, v] = [(x + u) mod M,
+    (y r^u + v) mod N], which this requires r^M = 1 (mod N) for: nothing
+    weaker makes the product associative once M is at least 2."""
+    data = cert["witness"].get("data")
+    if not isinstance(data, dict):
+        raise CertificateError("cayley-metacyclic witness needs data: a mapping with M, N, r and connection_set")
+    missing = [key for key in ["M", "N", "r", "connection_set"] if key not in data]
+    if missing:
+        raise CertificateError(f"cayley-metacyclic witness is missing {', '.join(missing)}")
+    if not all(is_integer(data[key]) and data[key] >= 1 for key in ["M", "N"]):
+        raise CertificateError("cayley-metacyclic M and N must be positive integers")
+    M, N = data["M"], data["N"]
+    if not is_integer(data["r"]) or not 0 <= data["r"] < N:
+        raise CertificateError(f"cayley-metacyclic r must be an integer with 0 <= r < N = {N}")
+    r = data["r"]
+    # 1 % N rather than 1, so that the trivial N = 1 isn't rejected
+    if pow(r, M, N) != 1 % N:
+        raise CertificateError(f"cayley-metacyclic needs r^M = 1 (mod N) for a group, but {r}^{M} = {pow(r, M, N)} (mod {N})")
+    elements = data["connection_set"]
+    if not isinstance(elements, list) or not all(
+        isinstance(s, list) and len(s) == 2 and all(is_integer(c) for c in s) for s in elements
+    ):
+        raise CertificateError("cayley-metacyclic connection_set must be a list of [x, y] pairs of integers")
+    S = [(u, v) for u, v in elements]
+    if any(not 0 <= u < M or not 0 <= v < N for u, v in S):
+        raise CertificateError(f"cayley-metacyclic connection_set has an element outside Z_{M} x Z_{N}")
+    if len(set(S)) != len(S):
+        raise CertificateError("cayley-metacyclic connection_set repeats an element")
+    if (0, 0) in S:
+        raise CertificateError("cayley-metacyclic connection_set must not contain the identity, which would be a loop")
+    # [u, v]^-1 = [-u, -v r^-u], so that [u, v] * [u, v]^-1 = [0, 0]
+    inverses = {((-u) % M, (-v * pow(r, (-u) % M, N)) % N) for u, v in S}
+    if inverses != set(S):
+        raise CertificateError("cayley-metacyclic connection_set must be closed under inverses, so that the graph is undirected")
+    return M, N, r, S
+
+
+def cayley_metacyclic_eccentricity_at_most(M: int, N: int, r: int, S: list[tuple[int, int]], k: int) -> bool:
+    """Check whether every element of Z_M (x)_r Z_N is within distance k of the
+    identity in the Cayley graph on the connection set S.
+
+    A Cayley graph is vertex-transitive, since left multiplication by any group
+    element is an automorphism, so every vertex has the same eccentricity and
+    the diameter is the eccentricity of the identity. One search therefore
+    settles the diameter, and the edges are never needed: element [x, y] is
+    numbered x N + y, and its neighbor along [u, v] is [(x + u) mod M,
+    (y r^u + v) mod N], where r^u mod N is a constant of the generator.
+
+    Breadth-first search by levels, scanning the elements a chunk at a time, so
+    that the memory is one byte per element and a bounded working set rather
+    than a frontier that can hold a large share of the group."""
+    n = M * N
+    if n > MAX_CAYLEY_VERTICES:
+        raise CertificateError(
+            f"cayley-metacyclic witness has {n} elements, more than the {MAX_CAYLEY_VERTICES} that can be searched here"
+        )
+    if k >= np.iinfo(np.uint8).max:
+        raise CertificateError(f"cayley-metacyclic witness needs a diameter below {np.iinfo(np.uint8).max}")
+    # The step below multiplies two residues mod N in int64, so refuse an N
+    # whose square could overflow rather than search the wrong graph
+    if N * N > np.iinfo(np.int64).max:
+        raise CertificateError(f"cayley-metacyclic witness has N = {N}, too large to multiply residues in 64 bits")
+    # Distance from the identity plus one, so that 0 means not yet reached
+    seen = np.zeros(n, dtype=np.uint8)
+    seen[0] = 1
+    reached = 1
+    steps = [(u, pow(r, u, N), v) for u, v in S]
+    for level in range(1, k + 1):
+        if reached == n:
+            break
+        for start in range(0, n, CAYLEY_CHUNK):
+            front = np.flatnonzero(seen[start:min(start + CAYLEY_CHUNK, n)] == level)
+            if not front.size:
+                continue
+            x, y = np.divmod(front.astype(np.int64) + start, N)
+            for u, power, v in steps:
+                # x + u is below 2M, so one conditional subtraction reduces it.
+                # out is the same array as the input, so the elements the
+                # condition skips keep x + u; a separate output would leave
+                # them uninitialised.
+                shifted = x + u
+                np.subtract(shifted, M, out=shifted, where=shifted >= M)
+                image = shifted * N + (y * power + v) % N
+                # Only elements not yet reached: writing over an earlier level
+                # would expand them again and overstate their distance.
+                seen[image[seen[image] == 0]] = level + 1
+        before, reached = reached, int(np.count_nonzero(seen))
+        if reached == before:
+            break
+    return reached == n

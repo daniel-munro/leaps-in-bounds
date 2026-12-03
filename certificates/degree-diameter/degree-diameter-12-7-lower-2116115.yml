@@ -1,0 +1,23 @@
+constant: degree-diameter-12-7
+bound: lower
+value: 2116115
+kind: witness
+witness:
+  format: cayley-metacyclic
+  data:
+    M: 115
+    N: 18401
+    r: 10648
+    connection_set: [[3, 10700], [11, 10007], [22, 1938], [26, 10574], [45, 4042], [54, 7621], [61, 17047],
+                      [70, 6993], [89, 10488], [93, 8468], [104, 8914], [112, 15101]]
+submitted_by: nagayamath
+date: 2026-12-03
+source: taghiyev-2026
+notes: >-
+  A Cayley graph of the metacyclic group of order 115 x 18401 = 2,116,115, 12-regular with
+  diameter 7, found by Samir Taghiyev and deposited on Zenodo (doi:10.5281/zenodo.24121859),
+  below the record of 2,219,399. M, N, r and half the connection set come from graphs.json in
+  that deposit, one element per inverse pair; the inverses were added to complete it. The search
+  from the identity reproduces the deposit's own distance distribution [1, 12, 132, 1452, 15934,
+  167848, 1162656, 768080]. Transcribed and checked by an AI agent (Claude Opus 5) in a session
+  directed by nagayamath; neither found the graph.

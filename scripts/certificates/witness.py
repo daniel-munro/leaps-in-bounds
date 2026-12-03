@@ -38,9 +38,14 @@ def read_witness_file(cert: Mapping[str, Any]) -> bytes:
 
 def read_witness_data(cert: Mapping[str, Any]) -> str:
     """The witness as text: inline data, a file here, decompressed if it ends
-    in .gz or .xz, or the output of a generator."""
+    in .gz or .xz, or the output of a generator. A format can instead define
+    its inline data as a mapping, as cayley-metacyclic does, and read it
+    itself; this refuses such a witness rather than passing it on as text."""
     if "data" in cert["witness"]:
-        return cert["witness"]["data"]
+        data = cert["witness"]["data"]
+        if not isinstance(data, str):
+            raise CertificateError(f"{cert['id']}: inline witness data must be text, not {type(data).__name__}")
+        return data
     try:
         return read_witness_file(cert).decode("ascii")
     except UnicodeDecodeError:
