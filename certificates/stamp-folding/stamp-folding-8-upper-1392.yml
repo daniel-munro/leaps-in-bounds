@@ -1,0 +1,17 @@
+constant: stamp-folding-8
+bound: upper
+value: 1392
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.StampFoldingEight
+  theorem: LeapsInBounds.Proofs.StampFoldingEight.upper_eight
+submitted_by:
+  name: Ada Folio
+  affiliation: Pan Arabica Systems
+date: 2026-12-03
+notes: >-
+  Certificate by Ada Folio (Pan Arabica Systems), developed with OpenAI Codex
+  assistance. The proof injects foldings into lists of distinct stamp levels
+  and counts the lists in Lean by pruning prefixes with crossing creases on
+  the same edge. A. Sade published the count in 1949.
+  Received by email; added by daniel-munro.
