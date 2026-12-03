@@ -11,6 +11,6 @@ The superpermutators repository (github.com/superpermutators/superperm, `superpe
 
 ## Almanac words imported (2026-12-03)
 
-An AI agent (Claude) imported two words from the Superpermutation Almanac (its data are CC BY 4.0), from the raw text at `/w/<id>/download/text`: W-0021 for L(7) <= 5905 (Teodorescu) and W-0245 for L(9) <= 408691 (Halfar). The Almanac writes a word on the symbols 0 to n - 1 and the checker here wants 1 to n, so each symbol was shifted by one. Before that, the SHA-256 of each downloaded word was compared with the one in `/api/words/<id>`; both match. The n = 9 word is 25 kB as xz.
+An AI agent (Claude) imported W-0021 from the Superpermutation Almanac (its data are CC BY 4.0), from the raw text at `/w/<id>/download/text`, for L(7) <= 5905 (Teodorescu). The Almanac writes a word on the symbols 0 to n - 1 and the checker here wants 1 to n, so each symbol was shifted by one. Before that, the SHA-256 of the downloaded word was compared with the one in `/api/words/<id>`, and it matches.
 
-The Almanac has since listed two shorter words for n = 9, W-0267 (408690, Echols, 2026-12-01) and W-0270 (408689, Echols, 2026-12-02). They aren't in the history yet, so they aren't part of this import; both were downloaded and pass the same check.
+W-0245, for L(9) <= 408691 (Halfar), was imported the same way and passes the same check, but it isn't kept as a certificate: the Almanac has since listed two shorter words for n = 9, W-0267 (408690, Echols, 2026-12-01) and W-0270 (408689, Echols, 2026-12-02), and a certificate for the shortest implies the others. Both were downloaded and pass the same check.
