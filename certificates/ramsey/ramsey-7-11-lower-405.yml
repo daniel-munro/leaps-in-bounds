@@ -1,0 +1,18 @@
+constant: ramsey-7-11
+bound: lower
+value: 405
+kind: witness
+witness:
+  format: graph6
+  file: ramsey-7-11-lower-405.g6
+submitted_by: tomo3141592653
+date: 2026-12-02
+source: xu-xie-e-r-2004
+notes: >-
+  The construction of Theorem 9 of Xu, Xie, Exoo and Radziszowski (Electron. J. Combin. 11 (2004) #R35), R(2k-1, l) >=
+  4R(k, l-1) - 3 with k = 6, l = 7, applied to G = the (6,6)-graph on 101 vertices of ramsey-6-6-lower-102: four
+  copies U1..U4 of G, each with the edges of G; between U1 or U2 and U3 or U4, (i, x) ~ (i', y) when x = y or xy is an
+  edge of G; between U1 and U2 and between U3 and U4, (i, x) ~ (i', y) when x != y. This graph on 404 vertices has no
+  K11 and no independent set of size 7; the certificate is its complement (no K7, no independent set of size 11).
+  R(7,11) >= 405 follows directly from this theorem and the bound in ramsey-6-6; it is not a new mathematical result.
+  Built by an AI agent (Claude, as Ayumu).
