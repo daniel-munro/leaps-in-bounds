@@ -497,6 +497,19 @@ def render_circle_in_square(constant_id: str, n: int) -> Svg | None:
     return svg
 
 
+def render_circle_in_circle(constant_id: str, n: int) -> Svg | None:
+    """The witness packing of n unit circles in a circle."""
+    cert = witness(constant_id, "upper")
+    if cert is None:
+        return None
+    r = cert["approx"]
+    centers = [(float(x), float(y)) for x, y in read_points(read_witness_data(cert))]
+    svg = Svg(-r, -r, r, r)
+    svg.add(svg.group((svg.circle(c, 1) for c in centers), fill=FILL, stroke=EDGE, stroke_width=1.5))
+    svg.add(svg.circle((0, 0), r, fill="none", stroke=INK, stroke_width=2))
+    return svg
+
+
 def render_heilbronn(constant_id: str, n: int, region: str) -> Svg | None:
     """The witness points in the square or triangle, with the smallest
     triangles they form shaded. The triangle is drawn equilateral, by the
@@ -2218,6 +2231,7 @@ FAMILIES: dict[str, tuple[str, Callable[[str], Svg | None]]] = {
     "cage": ("cage-", lambda c: render_cage(c, *ints(c, "cage-"))),
     "degree-diameter": ("degree-diameter-", lambda c: render_degree_diameter(c, *ints(c, "degree-diameter-"))),
     "circle-in-equilateral": ("circle-in-equilateral-", lambda c: render_circle_in_equilateral(c, *ints(c, "circle-in-equilateral-"))),
+    "circle-in-circle": ("circle-in-circle-", lambda c: render_circle_in_circle(c, *ints(c, "circle-in-circle-"))),
     "circle-in-square": ("circle-in-square-", lambda c: render_circle_in_square(c, *ints(c, "circle-in-square-"))),
     "disk-covering": ("disk-covering-", lambda c: render_disk_covering(c, *ints(c, "disk-covering-"))),
     "square-packing": ("square-packing-in-square-", lambda c: render_square_packing(c, *ints(c, "square-packing-in-square-"))),

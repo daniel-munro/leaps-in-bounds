@@ -321,6 +321,17 @@ Values are written as for [circle packing in a triangle](#packing-unit-circles-i
 
 Witnesses can certify upper bounds only. A witness for `s(n) <= v` uses `format: points`: the `n` centers, one per line as `x, y`, with coordinates in the same form as values. The checker decides exactly, without rounding, that each center lies in `[1, v - 1]²` and is at distance at least 2 from the other centers. Most optimal packings have sides that aren't sums of square roots; for these, a witness can round the centers to decimals and the side up, certifying a value just above the optimum.
 
+### Packing unit circles in a circle: `circle-in-circle-{n}`
+
+Formal statements are in [`formal/LeapsInBounds/Statements/CircleInCircle.lean`](../formal/LeapsInBounds/Statements/CircleInCircle.lean). A packing of `n` unit circles in a circle of radius `R` places `n` closed unit disks inside the closed disk of radius `R` centered at the origin, with pairwise disjoint interiors.
+
+- `RadicalLowerBound n terms d` means `R(n) >= radical terms d`: no packing of `n` unit circles fits in a circle of smaller radius.
+- `RadicalUpperBound n terms d` means `R(n) <= radical terms d`: `n` unit circles can be packed in a circle of that radius.
+
+Values are written as for [circle packing in a square](#packing-unit-circles-in-a-square-circle-in-square-n), including decimals. Sources such as Packomania often give `r(n) = 1/R(n)`, the radius of `n` equal circles in a unit circle.
+
+Witnesses can certify upper bounds only. A witness for `R(n) <= v` uses `format: points`: the `n` centers, one per line as `x, y`, with coordinates in the same form as values. The checker decides exactly, without rounding, that each center is at distance at most `v - 1` from the origin and at least 2 from the other centers. As for the square, a witness for a packing whose radius isn't a sum of square roots can round the centers to decimals and the radius up.
+
 ### Schur numbers: `schur-{k}` and `weak-schur-{k}`
 
 Formal statements are in [`formal/LeapsInBounds/Statements/Schur.lean`](../formal/LeapsInBounds/Statements/Schur.lean):

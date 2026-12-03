@@ -1,0 +1,10 @@
+constant: circle-in-circle-1
+bound: lower
+value: 1
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.CircleInCircleBasic
+  theorem: LeapsInBounds.Proofs.CircleInCircleBasic.lower_one
+submitted_by: daniel-munro
+date: 2026-12-03
+notes: A unit disk in a circle of radius R has its center within R - 1 of the circle's center, so R >= 1. Proved by Claude Opus 5.5 (an AI agent).

@@ -7982,3 +7982,137 @@ oeis-a186705:
   url: "https://oeis.org/A186705"
   notes: "Lists u(n) for n <= 21, from Alexeev, Mixon and Parshall."
   added_by: daniel-munro
+
+packomania-cci:
+  string: "E. Specht, The best known packings of equal circles in a circle (complete up to N = 2600), Packomania (last updated 2026-11-30, retrieved 2026-12-02)."
+  date: "2026-12-02"
+  url: "http://www.packomania.com/cci/cci.html"
+  notes: "Gives the radius r of n equal circles in a unit circle, so R(n) = 1/r (its 'ratio' column, to 10 decimals). Marks n <= 13 and n = 19 as proven (bold radii), not 14 to 18, and credits the packings of 14, 16 and 20 to Goldberg (1971), 15 and 18 to Kravitz (1967), 17 and 21 to 24 to Reis (1975), and 25 to 35 to Graham et al. (1998). Its update history records Zii Fave's announcement of computer-assisted proofs for n = 15 on 2026-10-11. No packing for n <= 36 has improved since Graham et al. (1998) and Lubachevsky and Graham (1997). The decimal values in this family's bounds file for 10, 12, 14, 16, 17 and 20 to 36 are Packomania's ratios for the same packings, rounded outward to 9 decimals (up for upper bounds, down for lower bounds)."
+  added_by: yuiseki
+
+friedman-circles-in-circles:
+  string: "Circles in Circles, Erich Friedman, Erich's Packing Center (retrieved 2026-12-02)."
+  date: "2026-12-02"
+  url: "https://erich-friedman.github.io/packing/cirincir/"
+  notes: "Shows n <= 20 with the container radius r. Calls 1 to 4 trivial, and credits proofs to Graham 1968 (5, 6, 7), Braaksma 1963 (8), Pirl 1969 (9, 10), Melissen 1994 (11), F. Fodor 2003 (13) and 1999 (19), Ekanayake and LaFountain 2024 (14), Peleg Michael 2026 (15, 16) and 'Lean and Mathlib' 2026 (18). It lists no proof for 12 (Fodor 2000), 17 or 20."
+  added_by: daniel-munro
+
+wikipedia-circle-in-circle:
+  string: "Circle packing in a circle - Wikipedia (revision of 2026-11-26)."
+  date: "2026-11-26"
+  url: "https://en.wikipedia.org/wiki/Circle_packing_in_a_circle"
+  notes: "Table for n <= 20: proofs for n <= 14 and 19; 15 to 18 and 20 listed as conjectured (15 and 18 attributed to Pirl, 16 and 20 to Goldberg, 17 to Reis)."
+  added_by: daniel-munro
+
+kravitz-1967:
+  string: "S. Kravitz, Packing cylinders into cylindrical containers, Mathematics Magazine 40(2) (1967) 65-71."
+  date: "1967-03"
+  doi: "https://doi.org/10.1080/0025570X.1967.11975768"
+  notes: "Not read (paywalled). Gives packings of up to 19 circles according to Graham et al. (1998), or n = 2 to 16 according to Fodor (2000, 2003), without proofs. Fodor (2000) says Pirl (1969) proved Kravitz's arrangements optimal for n <= 9 and found a better one for n = 10, and that the optimal packings of 12 (Fodor 2000) and 13 (Fodor 2003) are those Kravitz conjectured. Packomania and Friedman also credit the packings of 15 and 18 to Kravitz. Graham et al. note that the value of R/r in Kravitz's Fig. 11 should end in 6, not 4."
+  added_by: yuiseki
+
+graham-1968:
+  string: "H. S. M. Coxeter, M. G. Greening and R. L. Graham, Sets of points with given maximum separation (solution to Problem E1921), American Mathematical Monthly 75(2) (1968) 192-193."
+  date: "1968-02"
+  doi: "https://doi.org/10.2307/2315913"
+  notes: "Not read (paywalled). Graham's solution proves the optimal packings of up to 7 circles according to Graham et al. (1998) and Friedman's page, or up to 6 according to Fodor (2000, 2003), who also cite Crilly and Suen (Math. Gazette 71, 1987) for 6 and 7."
+  added_by: yuiseki
+
+pirl-1969:
+  string: "U. Pirl, Der Mindestabstand von n in der Einheitskreisscheibe gelegenen Punkten, Mathematische Nachrichten 40 (1969) 111-124."
+  date: "1969"
+  doi: "https://doi.org/10.1002/mana.19690400110"
+  notes: "Not read (paywalled). Proves the optimal packings of up to 10 circles and gives conjectured packings of up to 19 (Graham et al. 1998; Fodor 2000), including the optimal packing of 10, which improved Kravitz's, and those of 11 and 19 later proved optimal by Melissen (1994) and Fodor (1999). Its packings of 14, 16 and 17 were improved by Goldberg (1971); their values aren't known here."
+  added_by: yuiseki
+
+goldberg-1971:
+  string: "M. Goldberg, Packing of 14, 16, 17 and 20 circles in a circle, Mathematics Magazine 44(3) (1971) 134-139."
+  date: "1971-05"
+  doi: "https://doi.org/10.1080/0025570X.1971.11976122"
+  notes: "Not read (paywalled). Improves the packings of 14, 16 and 17 and gives one of 20 (Graham et al. 1998; Fodor 2000). Packomania credits it with the best known packings of 14, 16 and 20, so their values are taken from Packomania; its packing of 17 (improved by Reis 1975) has no known value here."
+  added_by: yuiseki
+
+reis-1975:
+  string: "G. E. Reis, Dense packing of equal circles within a circle, Mathematics Magazine 48(1) (1975) 33-37."
+  date: "1975-01"
+  doi: "https://doi.org/10.1080/0025570X.1975.11976434"
+  notes: "Not read (paywalled). Packings of up to 25 circles found with a mechanical device, improving Goldberg's packing of 17 (Graham et al. 1998; Fodor 2000). Its packings of 17 and 21 to 24 are those in Graham et al.'s Table 1 (which credits 21 to 24 to Reis); its packing of 25 had d = 0.420093512 (Graham et al., p. 151), R = 1 + 2/d, rounded up here."
+  added_by: yuiseki
+
+melissen-1994b:
+  string: "H. Melissen, Densest packings of eleven congruent circles in a circle, Geometriae Dedicata 50 (1994) 15-25."
+  date: "1994-03"
+  doi: "https://doi.org/10.1007/BF01263647"
+  notes: "Read through its zbMATH review (Zbl 0810.52013): proves that the minimum distance of eleven points in a unit disk is at most 2 sin(π/9), so R(11) = 1 + 1/sin(π/9), with two optimal configurations."
+  added_by: yuiseki
+
+lubachevsky-graham-1997:
+  string: "B. D. Lubachevsky and R. L. Graham, Curved hexagonal packings of equal disks in a circle, Discrete & Computational Geometry 18 (1997) 179-194, arXiv:math/0406098."
+  date: "1997-09"
+  url: "https://arxiv.org/abs/math/0406098"
+  doi: "https://doi.org/10.1007/PL00009314"
+  notes: "Curved hexagonal packings of 3k(k+1)+1 disks, and new packings of 36, 38, 60, 62, 90 and 92 disks (Fig. 7.1: 36 disks, D/d = 6.7467537934242). Graham et al. (1998) take their packing of 36 from here."
+  added_by: daniel-munro
+
+graham-et-al-1998:
+  string: "R. L. Graham, B. D. Lubachevsky, K. J. Nurmela and P. R. J. Östergård, Dense packings of congruent circles in a circle, Discrete Mathematics 181 (1998) 139-154."
+  date: "1998-02"
+  url: "https://mathweb.ucsd.edu/~ronspubs/98_01_circles.pdf"
+  doi: "https://doi.org/10.1016/S0012-365X(97)00050-2"
+  notes: "Received 1996-02-05, published 1998-02. Section 2 surveys earlier results (Kravitz, Graham, Pirl, Goldberg, Reis, Melissen); Table 1 gives the best packings found for up to 65 circles as the minimum distance d of n points in a unit circle, R = 1 + 2/d. New for 25 to 35 (21 to 24 are Reis's, 36 to 38 Lubachevsky and Graham's); for 31, d = 1/sqrt(7), so R = 1 + 2 sqrt(7). The decimal bounds from it are Packomania's ratios for the same packings (agreeing with Table 1's d to its 9 digits), rounded up."
+  added_by: yuiseki
+
+fodor-1999:
+  string: "F. Fodor, The densest packing of 19 congruent circles in a circle, Geometriae Dedicata 74 (1999) 139-145."
+  date: "1999-01"
+  doi: "https://doi.org/10.1023/A:1005091317243"
+  notes: "Not read (paywalled). Proves Pirl's conjectured packing of 19 circles optimal (Fodor 2000), R(19) = 1 + sqrt(2) + sqrt(6)."
+  added_by: yuiseki
+
+fodor-2000:
+  string: "F. Fodor, The densest packing of 12 congruent circles in a circle, Beiträge zur Algebra und Geometrie 41(2) (2000) 401-409."
+  date: "2000"
+  url: "https://www.maths.tcd.ie/EMIS/journals/BAG/vol.41/no.2/9.html"
+  notes: "Received 1998-10-20. Theorem 1: 12 points with mutual distances at least 1 need a circle of radius 1.5148..., 1/(sqrt(3) x0) with x0 the smallest positive root of a quintic, so R(12) = 4.0296...; the optimal packing is Kravitz's. The introduction surveys earlier results: Kravitz (1967) gave packings for n = 2 to 16, Pirl (1969) proved them optimal for n <= 9 and found the optimum for 10, and conjectured packings for 11 to 19; Melissen (1994) and Fodor (1999) proved Pirl's conjectures for 11 and 19."
+  added_by: yuiseki
+
+fodor-2003:
+  string: "F. Fodor, The densest packing of 13 congruent circles in a circle, Beiträge zur Algebra und Geometrie 44(2) (2003) 431-440."
+  date: "2003"
+  url: "https://www.maths.tcd.ie/EMIS/journals/BAG/vol.44/no.2/b44h2fod.pdf"
+  notes: "Received 2002-01-15. Theorem 1: 13 points with mutual distances at least 1 need a circle of radius (1 + sqrt(5))/2, so R(13) = 2 + sqrt(5); the optimal configurations are Kravitz's conjecture."
+  added_by: yuiseki
+
+fodor-2003-14:
+  string: "F. Fodor, Packing of 14 congruent circles in a circle, Studies of the University of Žilina, Mathematical Series 16(1) (2003) 25-34."
+  date: "2003"
+  notes: "Read through its zbMATH review (Zbl 1057.52010): the smallest circle holding 14 points with mutual distance at least 1 has radius 1.6642..., so R(14) = 4.3284...; the lower bound here is Packomania's value for Goldberg's packing, rounded down. Not online. Ekanayake and LaFountain (2024) cite it as the first proof for 14."
+  added_by: daniel-munro
+
+ekanayake-lafountain-2024:
+  string: "D. B. Ekanayake and D. J. LaFountain, Tight partitions for packing circles in a circle, Italian Journal of Pure and Applied Mathematics 51 (2024) 115-136."
+  date: "2024"
+  url: "https://ijpam.uniud.it/online_issue/202451/10%20Ekanayake-LaFountain.pdf"
+  notes: "Accepted 2023-03-03. An independent proof that the best known packing of 14 circles is optimal (Theorem 4.1; container radius 4.328), after Fodor (2003). It calls the optimum the one Pirl conjectured, while Graham et al. (1998) and Packomania say Goldberg (1971) improved Pirl's packing of 14."
+  added_by: yuiseki
+
+michael-2026:
+  string: "Peleg Michael, circle-packing-lean: formally verified (Lean 4 + Mathlib) optimality proofs for packing 15, 16 and 18 equal circles in a circle, GitHub repository (n = 15 and 16 in the first commit, 2026-10-10; n = 18 added 2026-10-11)."
+  date: "2026-10-10"
+  url: "https://github.com/peleg773/circle-packing-lean/tree/d2a2d68281b7b2e1fd4e1258ade2013c1318d139"
+  notes: "Lean theorems circle_packing_15, circle_packing_16 and circle_packing_18 (in lean_proof/CirclePacking/Final.lean, Final16.lean and Final18.lean) state the optimal radius, an explicit packing attaining it and that no packing fits in a smaller circle; R(15) = 1 + sqrt(6 + 2/sqrt(5) + 4 sqrt(1 + 2/sqrt(5))), R(16) = 4.61542559487319... (from the largest real root of a degree-90 integer polynomial) and R(18) = 1 + sqrt(2) + sqrt(6). The branch-and-bound certificates are checked with native_decide. Lean v4.35.0-rc4, Mathlib v4.35.0-rc4. Developed with AI assistance (Claude Code). Friedman's page credits 15 and 16 to Peleg Michael and 18 to 'Lean and Mathlib'. Its proof of 18 came after nor's (2026-10-10), which the repository's README already cited when 18 was added, so it has no row here."
+  added_by: daniel-munro
+
+nor-2026:
+  string: "nor, Equal circles in a circle: optimal radii for 15, 16, 17, 18, and 20 circles, paper and verification code, https://nor-git.pages.dev/circle-packing/ (mirrored at github.com/norxornor/circle-packing), with the blog post 'Optimal packings of 15-20 equal circles in a circle' (2026-10-11)."
+  date: "2026-10-10"
+  url: "https://github.com/norxornor/circle-packing/tree/fd228786cc5d"
+  notes: "Theorem 1.1: computer-assisted proofs, in exact rational arithmetic, that the classical packings of 15, 16, 17, 18 and 20 circles are optimal (R(17) = 4.792033748..., R(20) = 5.122320737... to the nearest 1e-9). Dated by the first commit of the mirror (2026-10-10T23:25 UTC); the blog post is dated 2026-10-11, and Peleg Michael's repository cited the work by 2026-10-11T08:56 UTC. Its proofs of 15 and 16 came hours after Michael's (2026-10-10T17:34 UTC), so only 17, 18 and 20 have rows here. The blog post says the proofs were found by an LLM (GPT-6 Astra) with the author's steering and rewriting, checked by hand and with LLMs, and that long proofs like these may have subtle errors; not peer reviewed."
+  added_by: daniel-munro
+
+zii-fave-2026:
+  string: "Zii Fave, Optimal packing of fifteen equal disks in a circle: an exact computer-assisted and Lean-verified proof, in the GitHub repository ziifave/unequal-circle-proof (manuscript of 2026-10-12)."
+  date: "2026-10-12"
+  url: "https://github.com/ziifave/unequal-circle-proof/tree/6c5e195d5570/problems/packing-15-equal-disks-in-a-circle"
+  notes: "Proves R(15) = 1 + sqrt(1 + (2 + cot(π/5))^2), with a rational certificate checker and a Lean theorem using native_decide. Packomania announced it on 2026-10-11. The version of 2026-10-09 called itself a candidate proof without independent review, so it's dated by the first unhedged version, after Michael (2026-10-10), and has no row here."
+  added_by: daniel-munro
