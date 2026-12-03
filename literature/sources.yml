@@ -8008,42 +8008,42 @@ kravitz-1967:
   string: "S. Kravitz, Packing cylinders into cylindrical containers, Mathematics Magazine 40(2) (1967) 65-71."
   date: "1967-03"
   doi: "https://doi.org/10.1080/0025570X.1967.11975768"
-  notes: "Not read (paywalled). Gives packings of up to 19 circles according to Graham et al. (1998), or n = 2 to 16 according to Fodor (2000, 2003), without proofs. Fodor (2000) says Pirl (1969) proved Kravitz's arrangements optimal for n <= 9 and found a better one for n = 10, and that the optimal packings of 12 (Fodor 2000) and 13 (Fodor 2003) are those Kravitz conjectured. Packomania and Friedman also credit the packings of 15 and 18 to Kravitz. Graham et al. note that the value of R/r in Kravitz's Fig. 11 should end in 6, not 4."
+  notes: "Gives packings of n = 2 to 19 circles, without proofs (Table I and Figs. 2 to 17), as R/r: 2 to 9 and 11 (1 + csc 20°), 13 (2 + sqrt(5)), 15 and 17 to 19 (1 + sqrt(2) + sqrt(6)) were later proved optimal or are the best known; 10 (1 + 2 sqrt(2)), 14 (4.3738), 16 (4.7013), 17 (4.8637, two circles removed from 19) and 20 (5.1786, from Goldberg 1971) were improved. The value 4.0294 given for 12 is below the optimum 4.029602 of the same configuration (Graham et al. 1998 note it should end in 6), so the optimum is recorded."
   added_by: yuiseki
 
 graham-1968:
-  string: "H. S. M. Coxeter, M. G. Greening and R. L. Graham, Sets of points with given maximum separation (solution to Problem E1921), American Mathematical Monthly 75(2) (1968) 192-193."
+  string: "H. S. M. Coxeter, M. G. Greening, R. L. Graham and J. Rätz, Sets of points with given minimum separation (Problem E1921 and solutions), American Mathematical Monthly 75(2) (1968) 192-193."
   date: "1968-02"
   doi: "https://doi.org/10.2307/2315913"
-  notes: "Not read (paywalled). Graham's solution proves the optimal packings of up to 7 circles according to Graham et al. (1998) and Friedman's page, or up to 6 according to Fodor (2000, 2003), who also cite Crilly and Suen (Math. Gazette 71, 1987) for 6 and 7."
+  notes: "Graham's solution proves that among k points in a unit disk two are at most max(1, 2 sin(π/k)) apart, best possible for 2 <= k <= 7, which gives R(n) = 1 + 1/sin(π/n) for n <= 6 and R(7) = 3. Greening's solution shows R(4) >= 1 + sqrt(2)."
   added_by: yuiseki
 
 pirl-1969:
   string: "U. Pirl, Der Mindestabstand von n in der Einheitskreisscheibe gelegenen Punkten, Mathematische Nachrichten 40 (1969) 111-124."
   date: "1969"
   doi: "https://doi.org/10.1002/mana.19690400110"
-  notes: "Not read (paywalled). Proves the optimal packings of up to 10 circles and gives conjectured packings of up to 19 (Graham et al. 1998; Fodor 2000), including the optimal packing of 10, which improved Kravitz's, and those of 11 and 19 later proved optimal by Melissen (1994) and Fodor (1999). Its packings of 14, 16 and 17 were improved by Goldberg (1971); their values aren't known here."
+  notes: "Received 1967-01-27. Proves the optimal packings for n <= 10 (independently of Kravitz 1967 and Graham 1968, which it doesn't cite), and conjectures packings for 11 to 13, 18 and 19 that match Kravitz's (12 with d = 0.6601...). Gives worse packings of 14 to 16 but a better one of 17 than Kravitz's: d = 1/(2 cos(π/11)), R = 1 + 4 cos(π/11). Upper bounds on the minimum distance D_n, as lower bounds on R = 1 + 2/D: D_11, D_12 < 0.71075, D_13 <= 2 sin(π/9), D_14 <= 0.667, D_15, D_16, D_17 <= 2 sin(π/10), D_18 <= 0.576, D_19 <= 2 sin(π/11), D_20 <= 0.541... and D_21 <= 0.519 (p. 123-124); decimal ones are rounded down here."
   added_by: yuiseki
 
 goldberg-1971:
   string: "M. Goldberg, Packing of 14, 16, 17 and 20 circles in a circle, Mathematics Magazine 44(3) (1971) 134-139."
   date: "1971-05"
   doi: "https://doi.org/10.1080/0025570X.1971.11976122"
-  notes: "Not read (paywalled). Improves the packings of 14, 16 and 17 and gives one of 20 (Graham et al. 1998; Fodor 2000). Packomania credits it with the best known packings of 14, 16 and 20, so their values are taken from Packomania; its packing of 17 (improved by Reis 1975) has no known value here."
+  notes: "Improves Kravitz's packings of 14 (to D/d = 4.3284), 16 (4.6154), 17 (4.8085) and 20 (5.1223), missing Pirl's 1969 packing of 17. Its packings of 14, 16 and 20 are still the best known, so their values are Packomania's for the same packings, more precise than the paper's four decimals. It mentions an unpublished packing of 14 by Kravitz with D/d = 4.3328."
   added_by: yuiseki
 
 reis-1975:
   string: "G. E. Reis, Dense packing of equal circles within a circle, Mathematics Magazine 48(1) (1975) 33-37."
   date: "1975-01"
   doi: "https://doi.org/10.1080/0025570X.1975.11976434"
-  notes: "Not read (paywalled). Packings of up to 25 circles found with a mechanical device, improving Goldberg's packing of 17 (Graham et al. 1998; Fodor 2000). Its packings of 17 and 21 to 24 are those in Graham et al.'s Table 1 (which credits 21 to 24 to Reis); its packing of 25 had d = 0.420093512 (Graham et al., p. 151), R = 1 + 2/d, rounded up here."
+  notes: "Packings of 17 (D/d = 4.7920337483, improving Goldberg's) and 21 to 25, found with a camera iris diaphragm and plastic cylinders, with ten-decimal values and coordinates. 21 to 24 are still the best known; 25 (5.7608447666) was improved by Graham et al. (1998). The work is from a 1973 Sandia report (SLA-73-0683), which wasn't found."
   added_by: yuiseki
 
 melissen-1994b:
   string: "H. Melissen, Densest packings of eleven congruent circles in a circle, Geometriae Dedicata 50 (1994) 15-25."
   date: "1994-03"
   doi: "https://doi.org/10.1007/BF01263647"
-  notes: "Read through its zbMATH review (Zbl 0810.52013): proves that the minimum distance of eleven points in a unit disk is at most 2 sin(π/9), so R(11) = 1 + 1/sin(π/9), with two optimal configurations."
+  notes: "Received 1992-08-24. Proves that the minimum distance of eleven points in a unit disk is at most 2 sin(π/9), so R(11) = 1 + 1/sin(π/9), with two optimal configurations: Kravitz's (1967) and one Pirl (1969) pointed out."
   added_by: yuiseki
 
 lubachevsky-graham-1997:
@@ -8066,7 +8066,7 @@ fodor-1999:
   string: "F. Fodor, The densest packing of 19 congruent circles in a circle, Geometriae Dedicata 74 (1999) 139-145."
   date: "1999-01"
   doi: "https://doi.org/10.1023/A:1005091317243"
-  notes: "Not read (paywalled). Proves Pirl's conjectured packing of 19 circles optimal (Fodor 2000), R(19) = 1 + sqrt(2) + sqrt(6)."
+  notes: "Received 1997-12-10. Proves that the packing of 19 circles of Kravitz (1967) and Pirl (1969) is the unique optimum, R(19) = 1 + sqrt(2) + sqrt(6), with a method of Bateman and Erdős (1951)."
   added_by: yuiseki
 
 fodor-2000:
@@ -8115,4 +8115,11 @@ zii-fave-2026:
   date: "2026-10-12"
   url: "https://github.com/ziifave/unequal-circle-proof/tree/6c5e195d5570/problems/packing-15-equal-disks-in-a-circle"
   notes: "Proves R(15) = 1 + sqrt(1 + (2 + cot(π/5))^2), with a rational certificate checker and a Lean theorem using native_decide. Packomania announced it on 2026-10-11. The version of 2026-10-09 called itself a candidate proof without independent review, so it's dated by the first unhedged version, after Michael (2026-10-10), and has no row here."
+  added_by: daniel-munro
+
+bateman-erdos-1951:
+  string: "P. Bateman and P. Erdős, Geometrical extrema suggested by a lemma of Besicovitch, American Mathematical Monthly 58(5) (1951) 306-314."
+  date: "1951-05"
+  url: "https://renyi.hu/~p_erdos/1951-03.pdf"
+  notes: "Studies points in a disk with one at the center. Its example of 19 points (the center, 6 at distance 1 and 12 at distance 2 cos 15°, mutually at least 1 apart) is the optimal packing of 19 circles, R = 1 + 4 cos 15° = 1 + sqrt(2) + sqrt(6), though stated for the other problem (r(19) <= 2 cos 15°)."
   added_by: daniel-munro
