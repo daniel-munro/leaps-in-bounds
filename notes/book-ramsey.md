@@ -138,3 +138,9 @@ Sources inspected: `ejc-ds1-small-ramsey-numbers` rev. #18 (section 5.3 and Tabl
 
 - Only one of the 14 blank lower-bound cells in Table IXa (`n <= 11`) remains at its monotonicity baseline: `(3, 10)` (`L_mono = 25`, now with a witness; the searches above found nothing on 25 vertices). `(4, 10)` now has `R(B_4, B_10) >= 28` (27-vertex 3-block circulant over `Z/9Z`, found with a tabu search; upper bound `30`), and `(8, 11)` has `R(B_8, B_11) >= 38` (37-vertex witness; upper bound `39` from `BookRamseyGap34.lean`, down from `40`). `(7, 10)` and `(7, 11)` aren't blank: `R(B_7, B_10) = 36` (`nikiforov-rousseau-2004`) and `R(B_7, B_11) >= 37` are already recorded.
 - `(4, 8) = 25`, `(5, 8) = 27`, `(6, 9) = 31` and `(6, 10) = 33` are now exact (cell-specific Lean proofs in `formal/LeapsInBounds/Proofs/BookNearDiagonal/`; they are also corollaries in `BookRamseyGap34.lean`). Three pairs `(3, 9)`, `(6, 11)` and `(8, 11)` sit at `upper - 1`; any further `+1` lower-bound construction or matching `upper - 1` upper-bound proof would determine the exact book Ramsey number.
+
+## A divisibility obstruction for three and nine pages
+
+In a coloring on 25 vertices avoiding both books, let \(Q=\sum_v(d_R(v)-11)^2\) and let \(S\) count ordered red triangles. Counting gives \(Q\le25\) and \(475+Q\le S\le20Q\). Thus \(475\le19Q\), so \(Q=25\) and \(S=500\). Cyclic rotation partitions ordered red triangles into triples, contradicting \(3\mid S\).
+
+The upper certificate [book-ramsey-3-9-upper-25](../certificates/book-ramsey/book-ramsey-3-9-upper-25.yml) meets the checked lower bound from kimu3-slime's 24-vertex construction.
