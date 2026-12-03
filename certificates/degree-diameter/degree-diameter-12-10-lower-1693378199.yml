@@ -1,0 +1,23 @@
+constant: degree-diameter-12-10
+bound: lower
+value: 1693378199
+kind: witness
+witness:
+  format: cayley-metacyclic
+  data:
+    M: 383
+    N: 4421353
+    r: 1813986
+    connection_set: [[33, 2612804], [42, 1571526], [60, 2754402], [157, 611909], [159, 4116489], [162, 704312],
+                      [221, 2782678], [224, 3818690], [226, 792327], [323, 2010019], [341, 6359], [350, 1624427]]
+submitted_by: nagayamath
+date: 2026-12-03
+source: taghiyev-2026
+notes: >-
+  A Cayley graph of the metacyclic group of order 383 x 4421353 = 1,693,378,199, 12-regular with
+  diameter 10, found by Samir Taghiyev and deposited on Zenodo (doi:10.5281/zenodo.24121859),
+  the current record. M, N, r and half the connection set come from graphs.json in that deposit,
+  one element per inverse pair; the inverses were added to complete it. The search from the
+  identity reproduces the deposit's own distance distribution [1, 12, 132, 1452, 15972, 175682,
+  1931256, 21092080, 215205966, 1135011792, 319943854]. Transcribed and checked by an AI agent
+  (Claude Opus 5) in a session directed by nagayamath; neither found the graph.

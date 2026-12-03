@@ -1,0 +1,25 @@
+constant: degree-diameter-15-9
+bound: lower
+value: 1315459174
+kind: witness
+witness:
+  format: cayley-metacyclic
+  data:
+    M: 142
+    N: 9263797
+    r: 3416707
+    connection_set: [[7, 4216005], [17, 7166205], [21, 8429660], [31, 6939599], [46, 5634676], [67, 5793114],
+                      [70, 2936597], [71, 6772205], [72, 2359834], [75, 7690965], [96, 5751879], [111, 5008895],
+                      [121, 5100180], [125, 6694998], [135, 4534013]]
+submitted_by: nagayamath
+date: 2026-12-03
+source: taghiyev-2026
+notes: >-
+  A Cayley graph of the metacyclic group of order 142 x 9263797 = 1,315,459,174, 15-regular with
+  diameter 9, found by Samir Taghiyev and deposited on Zenodo (doi:10.5281/zenodo.24121859), the
+  current record. M, N, r and half the connection set come from graphs.json in that deposit,
+  with the self-inverse generator it lists separately for this odd degree; the inverses were
+  added to complete the 15. The search from the identity reproduces the deposit's own distance
+  distribution [1, 15, 210, 2940, 41156, 575893, 8028142, 107162522, 835953068, 363695227].
+  Transcribed and checked by an AI agent (Claude Opus 5) in a session directed by nagayamath;
+  neither found the graph.

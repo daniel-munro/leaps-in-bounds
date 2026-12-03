@@ -1,0 +1,24 @@
+constant: degree-diameter-14-9
+bound: lower
+value: 710495621
+kind: witness
+witness:
+  format: cayley-metacyclic
+  data:
+    M: 319
+    N: 2227259
+    r: 620027
+    connection_set: [[3, 2133444], [8, 1301582], [18, 1827264], [25, 1830180], [32, 478772], [55, 974851],
+                      [124, 1629731], [195, 1215243], [264, 557826], [287, 1268308], [294, 407704], [301, 365560],
+                      [311, 1417075], [316, 150096]]
+submitted_by: nagayamath
+date: 2026-12-03
+source: taghiyev-2026
+notes: >-
+  A Cayley graph of the metacyclic group of order 319 x 2227259 = 710,495,621, 14-regular with
+  diameter 9, found by Samir Taghiyev and deposited on Zenodo (doi:10.5281/zenodo.24121859), the
+  current record. M, N, r and half the connection set come from graphs.json in that deposit, one
+  element per inverse pair; the inverses were added to complete it. The search from the identity
+  reproduces the deposit's own distance distribution [1, 14, 182, 2366, 30758, 399754, 5176840,
+  63946796, 454611928, 186326982]. Transcribed and checked by an AI agent (Claude Opus 5) in a
+  session directed by nagayamath; neither found the graph.

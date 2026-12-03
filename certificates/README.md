@@ -248,6 +248,31 @@ Graphs too large for sparse6 within the [size limit](#size-limit) can use `forma
 
 The checker reconstructs the graph and checks that it's simple, as well as its degrees and diameter.
 
+Graphs with too many vertices to list at all, which at these diameters means most of the records, can use `format: cayley-metacyclic` if they are Cayley graphs of a split metacyclic group: a semidirect product of two cyclic groups, which is what the deposits and tables here mean by metacyclic. A metacyclic group that isn't a semidirect product, such as the quaternion group, has no such presentation and doesn't fit. The witness is the group and the connection set, as inline `data`, so its size doesn't grow with the graph:
+
+```yaml
+witness:
+  format: cayley-metacyclic
+  data:
+    M: 115
+    N: 18401
+    r: 10648
+    connection_set: [[3, 10700], [11, 10007], [22, 1938], [26, 10574], [45, 4042], [54, 7621],
+                     [61, 17047], [70, 6993], [89, 10488], [93, 8468], [104, 8914], [112, 15101]]
+```
+
+The group is `Z_M` ⋊ `Z_N` with elements `[x, y]` and the product that [Comellas' description pages](https://web.mat.upc.edu/francesc.comellas/delta-d/desc_g/desc_g9.html) give for these records:
+
+```
+[x, y] * [u, v] = [(x + u) mod M, (y r^u + v) mod N]
+```
+
+It has order `M N` when `r^M = 1 (mod N)`, which is what makes the product associative. The other convention, which twists the other coordinate, is also in circulation, including in [`notes/degree-diameter.md`](../notes/degree-diameter.md); a connection set written under it usually fails the checks below, and one that passes them is checked as the graph it describes under this convention.
+
+`connection_set` is the whole set, one `[x, y]` per neighbor of the identity. Published tables and deposits give half of it, leaving the inverses implicit and any self-inverse generator in a field of its own, so they have to be completed: the inverse of `[u, v]` is `[-u mod M, -v r^(-u) mod N]`. The checker requires `r^M = 1 (mod N)`, that `M N` is the claimed bound, and that the set holds at most `d` distinct elements of `Z_M × Z_N`, excluding the identity and closed under inverses. Together those make the graph a simple undirected Cayley graph of degree at most `d`.
+
+It then searches from the identity alone, which settles the diameter: a Cayley graph is vertex-transitive, since left multiplication by a group element is an automorphism, so every vertex has the same eccentricity. The edges are never built and the search holds one byte of state per element, so it needs about the vertex count in bytes plus a working set of under 300 MB. `MAX_CAYLEY_VERTICES` in `scripts/certificates/graphs.py` refuses more than four billion vertices, which caps any witness in this format at about 4 GB and a few minutes: the largest here, 3,792,687,274 vertices, takes 4.1 GB and four minutes, and 266,149,831 vertices takes 0.54 GB and 12 seconds.
+
 ### Minimal superpermutations: `minimal-superpermutation-{n}`
 
 Formal statements are in [`formal/LeapsInBounds/Statements/Superpermutation.lean`](../formal/LeapsInBounds/Statements/Superpermutation.lean):

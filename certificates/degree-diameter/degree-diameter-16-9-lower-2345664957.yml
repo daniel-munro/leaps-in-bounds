@@ -1,0 +1,24 @@
+constant: degree-diameter-16-9
+bound: lower
+value: 2345664957
+kind: witness
+witness:
+  format: cayley-metacyclic
+  data:
+    M: 771
+    N: 3042367
+    r: 1539829
+    connection_set: [[1, 1876534], [69, 25256], [158, 2209467], [213, 1650640], [238, 1694148], [315, 1869103],
+                      [330, 748209], [365, 3040989], [406, 2463044], [441, 716373], [456, 1968599], [533, 638989],
+                      [558, 2787103], [613, 1780656], [702, 2941319], [770, 2432096]]
+submitted_by: nagayamath
+date: 2026-12-03
+source: taghiyev-2026
+notes: >-
+  A Cayley graph of the metacyclic group of order 771 x 3042367 = 2,345,664,957, 16-regular with
+  diameter 9, found by Samir Taghiyev and deposited on Zenodo (doi:10.5281/zenodo.24121859), the
+  current record. M, N, r and half the connection set come from graphs.json in that deposit, one
+  element per inverse pair; the inverses were added to complete it. The search from the identity
+  reproduces the deposit's own distance distribution [1, 16, 240, 3600, 54000, 809850, 12114762,
+  174356526, 1484701842, 673624120]. Transcribed and checked by an AI agent (Claude Opus 5) in a
+  session directed by nagayamath; neither found the graph.

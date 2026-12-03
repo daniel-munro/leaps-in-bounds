@@ -1,0 +1,23 @@
+constant: degree-diameter-12-9
+bound: lower
+value: 179451819
+kind: witness
+witness:
+  format: cayley-metacyclic
+  data:
+    M: 207
+    N: 866917
+    r: 777072
+    connection_set: [[14, 162540], [63, 597459], [84, 441762], [88, 258029], [101, 421143], [103, 169117],
+                      [104, 540399], [106, 448337], [119, 542500], [123, 621477], [144, 466710], [193, 167426]]
+submitted_by: nagayamath
+date: 2026-12-03
+source: taghiyev-2026
+notes: >-
+  A Cayley graph of the metacyclic group of order 207 x 866917 = 179,451,819, 12-regular with
+  diameter 9, found by Samir Taghiyev and deposited on Zenodo (doi:10.5281/zenodo.24121859), the
+  current record. M, N, r and half the connection set come from graphs.json in that deposit, one
+  element per inverse pair; the inverses were added to complete it. The search from the identity
+  reproduces the deposit's own distance distribution [1, 12, 132, 1452, 15972, 175640, 1921406,
+  19818792, 114703786, 42814626]. Transcribed and checked by an AI agent (Claude Opus 5) in a
+  session directed by nagayamath; neither found the graph.

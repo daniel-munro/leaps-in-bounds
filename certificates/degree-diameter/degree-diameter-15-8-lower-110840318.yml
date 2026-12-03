@@ -1,0 +1,25 @@
+constant: degree-diameter-15-8
+bound: lower
+value: 110840318
+kind: witness
+witness:
+  format: cayley-metacyclic
+  data:
+    M: 158
+    N: 701521
+    r: 441280
+    connection_set: [[6, 163852], [7, 45537], [16, 67074], [22, 430408], [24, 464386], [55, 504518], [58, 549669],
+                      [79, 482474], [100, 155466], [103, 47165], [134, 479776], [136, 198234], [142, 183176],
+                      [151, 625394], [152, 503568]]
+submitted_by: nagayamath
+date: 2026-12-03
+source: taghiyev-2026
+notes: >-
+  A Cayley graph of the metacyclic group of order 158 x 701521 = 110,840,318, 15-regular with
+  diameter 8, found by Samir Taghiyev and deposited on Zenodo (doi:10.5281/zenodo.24121859), the
+  current record. M, N, r and half the connection set come from graphs.json in that deposit,
+  with the self-inverse generator it lists separately for this odd degree; the inverses were
+  added to complete the 15. The search from the identity reproduces the deposit's own distance
+  distribution [1, 15, 210, 2940, 41160, 574652, 7738128, 65480044, 37003168]. Transcribed and
+  checked by an AI agent (Claude Opus 5) in a session directed by nagayamath; neither found the
+  graph.
