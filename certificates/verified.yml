@@ -7897,6 +7897,11 @@ minimal-superpermutation-7-lower-5046:
   checker: 5af057d28c18484643637ed3cb84d61047407389
   verified_by: daniel-munro
   date: '2026-11-11'
+minimal-superpermutation-7-upper-5905:
+  sha256: ed4b1787cc0a549ec6459197315b7047f044da4e840113e32ce8e0f32f7f3dfa
+  checker: e633cbd6474b3257d618f26d40356c9c295cdea7
+  verified_by: daniel-munro
+  date: '2026-12-03'
 minimal-superpermutation-7-upper-5906:
   sha256: cd1e7df22b0ca75dc8c38d2f1102efdb5a44f106e6c9b5e980ba94c23006e717
   checker: 87539d40b795e76fec6ade609f9ca099b926dac9
