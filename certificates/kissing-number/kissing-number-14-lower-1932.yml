@@ -1,0 +1,21 @@
+constant: kissing-number-14
+bound: lower
+value: 1932
+kind: witness
+witness:
+  format: vectors
+  file: kissing-number-14-lower-1932.txt
+submitted_by: himin397
+date: 2026-12-03
+source: ganzhinov-2022
+notes: >-
+  Ganzhinov's configuration (arXiv:2207.08266, section 5.5), with C^7 written as R^14 (seven real parts, then
+  seven imaginary parts) and scaled by twice the square root of 2, so that the squared norm is 8. Take the E7
+  roots as the vectors with one entry 2 or -2 and the 112 vectors with entries 1 or -1 off a cyclic shift of the
+  positions 1, 2, 4, and split them into nine cross polytopes: B0, the 14 with one nonzero entry, and B1 to B8.
+  The configuration is the 1512 vectors (v ; w) with v and w in the same polytope and w not v or -v, the 252
+  vectors (r ; r) and (r ; -r) for roots r, and the 168 vectors with two entries 2 or -2, both among the first
+  seven coordinates or both among the last seven. The paper doesn't list B1 to B8: a search found 64 ways to
+  split the 56 lines into eight sets of seven orthogonal lines, all 64 give a valid configuration, and this is
+  the first. Built by a script written with an AI agent (Claude Code), and checked separately with integer
+  arithmetic.
