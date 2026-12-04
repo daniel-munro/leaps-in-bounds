@@ -61,3 +61,12 @@ Not yet tried: R(9,12) >= 729 from ramsey-5-11-lower-183 (Kuznetsov's bound, on 
 ## Witnesses carried over to larger parameters (2026-12-03)
 
 A (k, l)-graph is also a (k', l')-graph for any k' >= k and l' >= l, so each certified witness was compared with the certificates of every constant above it in both parameters. Three gave a better certified bound without being weaker than any literature bound recorded here: R(6,14) >= 334 from Kuznetsov's R(6,13) graph (literature here: 294), and R(7,15) >= 553 and R(8,14) >= 553 from the 552-vertex R(7,14) graph (no literature lower bound recorded). The other carry-overs were either no better than an existing certificate or weaker than the literature, such as R(9,12) >= 593 (Kuznetsov: 729). The same comparison for upper bounds, and for the other families where a witness carries over unchanged or with a trivial edit (van der Waerden, degree-diameter, Schur, packings and coverings by adding or removing a point, kissing and equiangular configurations in a higher dimension), found nothing better than the existing certificates or literature. Cages don't carry over: the statement fixes the girth exactly.
+
+## Cremer's graphs certified (2026-12-04)
+
+An AI agent (Claude) certified R(6,8) >= 135 and R(8,10) >= 345 with Cremer's graphs, the graph6 files of release v1.1.0 of his repository, unchanged (`cremer-2026b`, CC BY 4.0). Each was compared entry by entry with the adjacency matrix in the same release, whose SHA-256 matches the README.
+
+They are far faster to check than the R(7,12) timing above suggested: on a laptop the clique search took 0.1 s for the 134-vertex graph and 27 s for the 344-vertex one (2 s for the 8-clique, 25 s for the independent set of size 10), and the whole certificate check 5 s and 31 s. As a sanity check, the same search does find a 5-clique and an independent set of size 7 in the 134-vertex graph.
+
+- Cremer's second 344-vertex graph (`n344-gpt-6.1-sol-2`) and the four 343-vertex graphs of release v1.0.0 (`cremer-2026a`, R(8,10) >= 344) weren't added, since the 345 certificate covers them.
+- Still not tried: Jang's R(7,12) >= 420 and Google Research's R(7,13) >= 513, R(9,11) >= 617 and R(10,12) >= 856. Given the times above, a timing run of the checker on each would be worth doing before assuming they're too slow.
