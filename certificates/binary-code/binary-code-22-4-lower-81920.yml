@@ -1,0 +1,30 @@
+constant: binary-code-22-4
+bound: lower
+value: 81920
+kind: witness
+witness:
+  format: codewords
+  data: |
+    0000001001111111111111
+    0001111110111111111111
+    0010000011111111111110
+    0010011110111111111110
+    0100001111101111111111
+    0101101011111111111111
+    0110101111111111111110
+    0111011011111111111110
+    1001101111111111111110
+    1010011011111111111111
+    1011110011111111111110
+    1100011110111111111111
+    1110001011101111111110
+    1110100011111111111111
+    1111001111111111111111
+    1111100110111111111110
+  symmetries:
+  - [1, 15, -14, 16, -17, 18, -19, -20, 21, -3, 2, 5, -4, 6, 7, 8, -9, -10, 11, 13, 12, 22]
+  - [1, -7, -6, -19, 18, -20, 21, 12, 13, 14, 15, -17, 16, 9, 8, -10, 11, 2, -3, -4, 5, 22]
+submitted_by: daniel-munro
+date: 2026-12-04
+source: laaksonen-ostergard-2016
+notes: Laaksonen and Östergård's (21, 81920, 3) code (arXiv:1604.06022v1), extended by a parity bit. Their group acts on 42 coordinates, the 21 of a word and their complements, so its two generators are signed permutations of the 21 coordinates, here with the parity coordinate complemented when an odd number of coordinates are; the seeds are the first 21 coordinates of their 16 orbit representatives, with a parity bit.

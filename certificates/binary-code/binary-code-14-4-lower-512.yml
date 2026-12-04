@@ -1,0 +1,21 @@
+constant: binary-code-14-4
+bound: lower
+value: 512
+kind: witness
+witness:
+  format: codewords
+  data: |
+    00000000000000
+  symmetries:
+  - [-1, 2, -3, 4, 5, 6, -7, 8, 9, 10, 11, 12, -13, 14]
+  - [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, -11, -12, -13, -14]
+  - [1, 2, 3, 4, 5, 6, -7, 8, 9, -10, 11, -12, -13, 14]
+  - [1, 2, 3, 4, 5, 6, 7, 8, -9, -10, 11, 12, -13, -14]
+  - [1, 2, 3, 4, 5, 6, 7, -8, 9, -10, 11, -12, 13, -14]
+  - [1, 2, -3, 4, 5, -6, 7, 8, 9, 10, 11, -12, -13, 14]
+  - [1, 2, 3, 4, -5, -6, 7, 8, 9, 10, 11, 12, -13, -14]
+  - [1, 2, 3, -4, 5, -6, 7, 8, 9, 10, 11, -12, 13, -14]
+  - [1, -2, 3, 4, 5, -6, 7, 8, 9, -10, 11, 12, 13, -14]
+submitted_by: daniel-munro
+date: 2026-12-04
+notes: 'The extended Hamming code of length 16, shortened to length 14: a linear [14, 9, 4] code, given as the zero word and translations by a basis.'

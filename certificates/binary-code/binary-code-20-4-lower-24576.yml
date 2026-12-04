@@ -1,0 +1,17 @@
+constant: binary-code-20-4
+bound: lower
+value: 24576
+kind: witness
+witness:
+  format: codewords
+  file: binary-code-20-4-lower-24576.txt
+  symmetries:
+  - [1, 2, 3, 4, 5, 6, 7, 8, -9, -10, -11, -12, -13, -14, -15, 16, 17, 18, 19, -20]
+  - [1, 2, 3, -4, -5, -6, -7, -8, 9, 10, 11, 12, 13, 14, 15, -16, 17, 18, 19, 20]
+  - [1, 2, -3, 4, 5, 6, -7, -8, 9, 10, 11, 12, 13, 14, 15, 16, -17, 18, 19, 20]
+  - [1, -2, 3, 4, -5, -6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, -18, 19, 20]
+  - [-1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, -12, -13, -14, 15, 16, 17, 18, -19, -20]
+submitted_by: daniel-munro
+date: 2026-12-04
+source: milshtein-2026
+notes: Milshtein's (19, 24576, 3) code, a union of 768 cosets of a linear code of dimension 5, extended by a parity bit. The coset leaders, here the seeds, and the basis, here the symmetries, are from his Zenodo record (doi:10.5281/zenodo.21633500), each with a parity bit added.

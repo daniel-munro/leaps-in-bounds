@@ -1,0 +1,11 @@
+constant: binary-code-25-12
+bound: lower
+value: 52
+kind: witness
+witness:
+  format: codewords
+  file: binary-code-25-12-lower-52.txt
+submitted_by: daniel-munro
+date: 2026-12-04
+source: sloane-seidel-1970
+notes: 'From the Paley conference matrix of order 26: with Q the 25 x 25 matrix of quadratic characters chi(y - x) over GF(25) (built as GF(5)[x]/(x^2 + x + 2)), the rows of (J + Q)/2 and (J - Q)/2 with zero diagonals, and the all-zero and all-one words.'

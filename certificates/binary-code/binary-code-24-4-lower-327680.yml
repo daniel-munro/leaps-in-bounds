@@ -1,0 +1,30 @@
+constant: binary-code-24-4
+bound: lower
+value: 327680
+kind: witness
+witness:
+  format: codewords
+  data: |
+    000000000001011111111111
+    000000010111111111111111
+    000101111111111111111111
+    001001011111011111111111
+    001100100111111111111111
+    010100000111011111111111
+    010110010101111111111111
+    011000110111011111111111
+    100001010101011111111111
+    100101001111011111111111
+    101001000011011111111111
+    101010010101111111111111
+    110000100111111111111111
+    110101010011011111111111
+    111010010011011111111111
+    111111011111011111111111
+  symmetries:
+  - [12, 11, -9, -10, 3, 4, 1, 2, -7, -8, -5, -6, 24, 23, -21, -22, 15, 16, 13, 14, -19, -20, -17, -18]
+  - [-11, -12, -9, 10, 8, 7, 6, 5, 3, -4, -1, -2, -23, -24, -21, 22, 20, 19, 18, 17, 15, -16, -13, -14]
+submitted_by: daniel-munro
+date: 2026-12-04
+source: laaksonen-ostergard-2016-v3
+notes: Laaksonen and Östergård's (24, 327680, 4) code (arXiv:1604.06022v3, Section 3.2). Their group acts on 48 coordinates, the 24 of a word and their complements, so its two generators are signed permutations of the 24 coordinates; the seeds are the first 24 coordinates of their 16 orbit representatives. The second generator as printed lacks the 2-cycle (23 37) that its pairing of each coordinate i with its complement i + 24 requires, as the image of (11 25) in the second copy of their group; it is restored here.

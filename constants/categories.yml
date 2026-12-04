@@ -78,3 +78,8 @@
   families:
     - sorting-network-depth
     - sorting-network-size
+
+- msc: "94B"
+  name: "Theory of error-correcting codes and error-detecting codes"
+  families:
+    - binary-code

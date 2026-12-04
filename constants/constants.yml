@@ -2816,3 +2816,253 @@ book-ramsey-5-5:
   image:
     generated: book-ramsey-5-5.svg
     alt_text: "Coloring of the edges of the complete graph on 20 vertices with no blue book of 5 triangles sharing an edge and no orange one"
+
+binary-code-6-4:
+  image:
+    generated: binary-code-6-4.svg
+    alt_text: "Binary code of 4 words of length 6, any two differing in at least 4 positions, drawn as a grid with one row per word and a filled square for each 1"
+
+binary-code-7-4:
+  image:
+    generated: binary-code-7-4.svg
+    alt_text: "Binary code of 8 words of length 7, any two differing in at least 4 positions, drawn as a grid with one row per word and a filled square for each 1"
+
+binary-code-8-4:
+  image:
+    generated: binary-code-8-4.svg
+    alt_text: "Binary code of 16 words of length 8, any two differing in at least 4 positions, drawn as a grid with one row per word and a filled square for each 1"
+
+binary-code-9-4:
+  image:
+    generated: binary-code-9-4.svg
+    alt_text: "Binary code of 20 words of length 9, any two differing in at least 4 positions, drawn as a grid with one row per word and a filled square for each 1"
+
+binary-code-9-6:
+  image:
+    generated: binary-code-9-6.svg
+    alt_text: "Binary code of 4 words of length 9, any two differing in at least 6 positions, drawn as a grid with one row per word and a filled square for each 1"
+
+binary-code-10-4:
+  image:
+    generated: binary-code-10-4.svg
+    alt_text: "Binary code of 40 words of length 10, any two differing in at least 4 positions, drawn as a grid with one row per word and a filled square for each 1"
+
+binary-code-10-6:
+  image:
+    generated: binary-code-10-6.svg
+    alt_text: "Binary code of 6 words of length 10, any two differing in at least 6 positions, drawn as a grid with one row per word and a filled square for each 1"
+
+binary-code-11-4:
+  image:
+    generated: binary-code-11-4.svg
+    alt_text: "Binary code of 72 words of length 11, any two differing in at least 4 positions, drawn as a grid with one row per word and a filled square for each 1"
+
+binary-code-11-6:
+  image:
+    generated: binary-code-11-6.svg
+    alt_text: "Binary code of 12 words of length 11, any two differing in at least 6 positions, drawn as a grid with one row per word and a filled square for each 1"
+
+binary-code-12-4:
+  image:
+    generated: binary-code-12-4.svg
+    alt_text: "Binary code of 144 words of length 12, any two differing in at least 4 positions, drawn as a grid with one row per word and a filled square for each 1"
+
+binary-code-12-6:
+  image:
+    generated: binary-code-12-6.svg
+    alt_text: "Binary code of 24 words of length 12, any two differing in at least 6 positions, drawn as a grid with one row per word and a filled square for each 1"
+
+binary-code-12-8:
+  image:
+    generated: binary-code-12-8.svg
+    alt_text: "Binary code of 4 words of length 12, any two differing in at least 8 positions, drawn as a grid with one row per word and a filled square for each 1"
+
+binary-code-13-6:
+  image:
+    generated: binary-code-13-6.svg
+    alt_text: "Binary code of 32 words of length 13, any two differing in at least 6 positions, drawn as a grid with one row per word and a filled square for each 1"
+
+binary-code-13-8:
+  image:
+    generated: binary-code-13-8.svg
+    alt_text: "Binary code of 4 words of length 13, any two differing in at least 8 positions, drawn as a grid with one row per word and a filled square for each 1"
+
+binary-code-14-6:
+  image:
+    generated: binary-code-14-6.svg
+    alt_text: "Binary code of 64 words of length 14, any two differing in at least 6 positions, drawn as a grid with one row per word and a filled square for each 1"
+
+binary-code-14-8:
+  image:
+    generated: binary-code-14-8.svg
+    alt_text: "Binary code of 8 words of length 14, any two differing in at least 8 positions, drawn as a grid with one row per word and a filled square for each 1"
+
+binary-code-15-6:
+  image:
+    generated: binary-code-15-6.svg
+    alt_text: "Binary code of 128 words of length 15, any two differing in at least 6 positions, drawn as a grid with one row per word and a filled square for each 1"
+
+binary-code-15-8:
+  image:
+    generated: binary-code-15-8.svg
+    alt_text: "Binary code of 16 words of length 15, any two differing in at least 8 positions, drawn as a grid with one row per word and a filled square for each 1"
+
+binary-code-15-10:
+  image:
+    generated: binary-code-15-10.svg
+    alt_text: "Binary code of 4 words of length 15, any two differing in at least 10 positions, drawn as a grid with one row per word and a filled square for each 1"
+
+binary-code-16-8:
+  image:
+    generated: binary-code-16-8.svg
+    alt_text: "Binary code of 32 words of length 16, any two differing in at least 8 positions, drawn as a grid with one row per word and a filled square for each 1"
+
+binary-code-16-10:
+  image:
+    generated: binary-code-16-10.svg
+    alt_text: "Binary code of 4 words of length 16, any two differing in at least 10 positions, drawn as a grid with one row per word and a filled square for each 1"
+
+binary-code-17-10:
+  image:
+    generated: binary-code-17-10.svg
+    alt_text: "Binary code of 6 words of length 17, any two differing in at least 10 positions, drawn as a grid with one row per word and a filled square for each 1"
+
+binary-code-18-8:
+  image:
+    generated: binary-code-18-8.svg
+    alt_text: "Binary code of 64 words of length 18, any two differing in at least 8 positions, drawn as a grid with one row per word and a filled square for each 1"
+
+binary-code-18-10:
+  image:
+    generated: binary-code-18-10.svg
+    alt_text: "Binary code of 10 words of length 18, any two differing in at least 10 positions, drawn as a grid with one row per word and a filled square for each 1"
+
+binary-code-18-12:
+  image:
+    generated: binary-code-18-12.svg
+    alt_text: "Binary code of 4 words of length 18, any two differing in at least 12 positions, drawn as a grid with one row per word and a filled square for each 1"
+
+binary-code-19-10:
+  image:
+    generated: binary-code-19-10.svg
+    alt_text: "Binary code of 20 words of length 19, any two differing in at least 10 positions, drawn as a grid with one row per word and a filled square for each 1"
+
+binary-code-19-12:
+  image:
+    generated: binary-code-19-12.svg
+    alt_text: "Binary code of 4 words of length 19, any two differing in at least 12 positions, drawn as a grid with one row per word and a filled square for each 1"
+
+binary-code-20-10:
+  image:
+    generated: binary-code-20-10.svg
+    alt_text: "Binary code of 40 words of length 20, any two differing in at least 10 positions, drawn as a grid with one row per word and a filled square for each 1"
+
+binary-code-20-12:
+  image:
+    generated: binary-code-20-12.svg
+    alt_text: "Binary code of 6 words of length 20, any two differing in at least 12 positions, drawn as a grid with one row per word and a filled square for each 1"
+
+binary-code-21-12:
+  image:
+    generated: binary-code-21-12.svg
+    alt_text: "Binary code of 8 words of length 21, any two differing in at least 12 positions, drawn as a grid with one row per word and a filled square for each 1"
+
+binary-code-21-14:
+  image:
+    generated: binary-code-21-14.svg
+    alt_text: "Binary code of 4 words of length 21, any two differing in at least 14 positions, drawn as a grid with one row per word and a filled square for each 1"
+
+binary-code-22-12:
+  image:
+    generated: binary-code-22-12.svg
+    alt_text: "Binary code of 12 words of length 22, any two differing in at least 12 positions, drawn as a grid with one row per word and a filled square for each 1"
+
+binary-code-22-14:
+  image:
+    generated: binary-code-22-14.svg
+    alt_text: "Binary code of 4 words of length 22, any two differing in at least 14 positions, drawn as a grid with one row per word and a filled square for each 1"
+
+binary-code-23-10:
+  image:
+    generated: binary-code-23-10.svg
+    alt_text: "Binary code of 84 words of length 23, any two differing in at least 10 positions, drawn as a grid with one row per word and a filled square for each 1"
+
+binary-code-23-12:
+  image:
+    generated: binary-code-23-12.svg
+    alt_text: "Binary code of 24 words of length 23, any two differing in at least 12 positions, drawn as a grid with one row per word and a filled square for each 1"
+
+binary-code-23-14:
+  image:
+    generated: binary-code-23-14.svg
+    alt_text: "Binary code of 4 words of length 23, any two differing in at least 14 positions, drawn as a grid with one row per word and a filled square for each 1"
+
+binary-code-24-12:
+  image:
+    generated: binary-code-24-12.svg
+    alt_text: "Binary code of 48 words of length 24, any two differing in at least 12 positions, drawn as a grid with one row per word and a filled square for each 1"
+
+binary-code-24-14:
+  image:
+    generated: binary-code-24-14.svg
+    alt_text: "Binary code of 6 words of length 24, any two differing in at least 14 positions, drawn as a grid with one row per word and a filled square for each 1"
+
+binary-code-24-16:
+  image:
+    generated: binary-code-24-16.svg
+    alt_text: "Binary code of 4 words of length 24, any two differing in at least 16 positions, drawn as a grid with one row per word and a filled square for each 1"
+
+binary-code-25-12:
+  image:
+    generated: binary-code-25-12.svg
+    alt_text: "Binary code of 52 words of length 25, any two differing in at least 12 positions, drawn as a grid with one row per word and a filled square for each 1"
+
+binary-code-25-14:
+  image:
+    generated: binary-code-25-14.svg
+    alt_text: "Binary code of 8 words of length 25, any two differing in at least 14 positions, drawn as a grid with one row per word and a filled square for each 1"
+
+binary-code-25-16:
+  image:
+    generated: binary-code-25-16.svg
+    alt_text: "Binary code of 4 words of length 25, any two differing in at least 16 positions, drawn as a grid with one row per word and a filled square for each 1"
+
+binary-code-26-12:
+  image:
+    generated: binary-code-26-12.svg
+    alt_text: "Binary code of 65 words of length 26, any two differing in at least 12 positions, drawn as a grid with one row per word and a filled square for each 1"
+
+binary-code-26-14:
+  image:
+    generated: binary-code-26-14.svg
+    alt_text: "Binary code of 14 words of length 26, any two differing in at least 14 positions, drawn as a grid with one row per word and a filled square for each 1"
+
+binary-code-26-16:
+  image:
+    generated: binary-code-26-16.svg
+    alt_text: "Binary code of 4 words of length 26, any two differing in at least 16 positions, drawn as a grid with one row per word and a filled square for each 1"
+
+binary-code-27-14:
+  image:
+    generated: binary-code-27-14.svg
+    alt_text: "Binary code of 28 words of length 27, any two differing in at least 14 positions, drawn as a grid with one row per word and a filled square for each 1"
+
+binary-code-27-16:
+  image:
+    generated: binary-code-27-16.svg
+    alt_text: "Binary code of 6 words of length 27, any two differing in at least 16 positions, drawn as a grid with one row per word and a filled square for each 1"
+
+binary-code-28-14:
+  image:
+    generated: binary-code-28-14.svg
+    alt_text: "Binary code of 56 words of length 28, any two differing in at least 14 positions, drawn as a grid with one row per word and a filled square for each 1"
+
+binary-code-28-16:
+  image:
+    generated: binary-code-28-16.svg
+    alt_text: "Binary code of 8 words of length 28, any two differing in at least 16 positions, drawn as a grid with one row per word and a filled square for each 1"
+
+binary-code-22-10:
+  image:
+    generated: binary-code-22-10.svg
+    alt_text: "Binary code of 64 words of length 22, any two differing in at least 10 positions, drawn as a grid with one row per word and a filled square for each 1"

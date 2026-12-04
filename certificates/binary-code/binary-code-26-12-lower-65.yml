@@ -1,0 +1,11 @@
+constant: binary-code-26-12
+bound: lower
+value: 65
+kind: witness
+witness:
+  format: codewords
+  file: binary-code-26-12-lower-65.txt
+submitted_by: daniel-munro
+date: 2026-12-04
+source: ota-osa-harada-2026
+notes: The (25, 65, 11) code of Ota, Osa and Harada (arXiv:2610.11609, Section 4, where its codewords are listed as integers, read here as 25-bit binary numbers), extended by a parity bit.

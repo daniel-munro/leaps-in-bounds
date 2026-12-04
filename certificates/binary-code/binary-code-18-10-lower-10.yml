@@ -1,0 +1,20 @@
+constant: binary-code-18-10
+bound: lower
+value: 10
+kind: witness
+witness:
+  format: codewords
+  data: |
+    000000000000000000
+    000110110011110101
+    001101100111101010
+    011011001111010100
+    011110101000011011
+    100001101100111101
+    101000011011001111
+    110011110101000011
+    110110011110101000
+    111101010000110110
+submitted_by: daniel-munro
+date: 2026-12-04
+notes: 'The Hadamard code of the Paley Hadamard matrix of order 20 (from q = 19), shortened twice: 10 words of length 18.'

@@ -147,3 +147,22 @@
     (15,9) on 742586 vertices, so each would take hours. They're described as
     built from the split Cayley hexagon H(q), so a generator for that
     construction could certify them, or they could be attested.
+
+- constants: [binary-code-21-6, binary-code-25-6, binary-code-26-6, binary-code-27-6,
+    binary-code-28-6, binary-code-28-12]
+  bound: lower
+  reason: unpublished
+  checked: 2026-12-04
+  detail: >-
+    Zhiyang Chen's codes (A(21,6) >= 3072, A(27,6) >= 81920, A(28,6) >=
+    139264, A(28,12) >= 192, and by shortening A(25,6) >= 20480 and
+    A(26,6) >= 40960) were sent to Brouwer by email in October 2026; no
+    paper, preprint or repository with them was found.
+
+- constants: [binary-code-26-8]
+  bound: lower
+  reason: unpublished
+  checked: 2026-12-04
+  detail: >-
+    A(26,8) >= 4104 is Henk van der Zee's, a personal communication to
+    Brouwer (2012); no published construction was found.

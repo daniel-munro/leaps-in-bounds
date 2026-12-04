@@ -613,6 +613,32 @@ Witnesses can certify lower bounds only. A witness uses `format: points`: `n` di
 \frac{1}{2}, \frac{\sqrt{3}}{2}
 ```
 
+### Binary codes: `binary-code-{n}-{d}`
+
+Formal statements are in [`formal/LeapsInBounds/Statements/BinaryCode.lean`](../formal/LeapsInBounds/Statements/BinaryCode.lean). A binary code of length `n` and minimum distance `d` is a set of words in `{0, 1}^n`, any two of them differing in at least `d` coordinates. Only even `d` is tracked, since `A(n, 2e - 1) = A(n + 1, 2e)`.
+
+- `LowerBound n d k` means `A(n, d) >= k`: some binary code of length `n` and minimum distance at least `d` has at least `k` words.
+- `UpperBound n d k` means `A(n, d) <= k`: every such code has at most `k` words.
+
+Witnesses can certify lower bounds only. A witness for `A(n, d) >= k` uses `format: codewords`: distinct words of `n` digits `0` or `1`, separated by whitespace, with every two at Hamming distance at least `d`. For example, `A(6, 4) >= 4`:
+
+```
+000000 001111 110011 111100
+```
+
+Large codes can be given as a few seed words and a list of `symmetries`, as for [kissing numbers](#kissing-numbers-kissing-number-n): signed permutations of the coordinates, each written as a list `s` of the numbers `±1` to `±n` in some order, mapping `x` to the word whose `i`-th coordinate is `x[|s[i]|]`, complemented if `s[i]` is negative. These are exactly the maps that preserve Hamming distance. The code is then every image of the seeds under repeated symmetries, and must have exactly `k` words. The checker only measures the distances from the seeds to every codeword, since any two codewords are the image of a seed and a codeword under one symmetry. A linear code is the zero word with a symmetry for each row `v` of a generator matrix, complementing the coordinates where `v` is 1, and a union of cosets of a linear code takes a seed for each coset. For example, the extended Hamming code of length 8, `A(8, 4) >= 16`:
+
+```yaml
+witness:
+  format: codewords
+  data: '00000000'
+  symmetries:
+  - [-1, -2, -3, -4, 5, 6, 7, 8]     # add 11110000
+  - [-1, -2, 3, 4, -5, -6, 7, 8]     # add 11001100
+  - [-1, 2, -3, 4, -5, 6, -7, 8]     # add 10101010
+  - [-1, -2, -3, -4, -5, -6, -7, -8]   # add 11111111
+```
+
 ## Checking locally
 
 To run the checkers on certificates, give their IDs:

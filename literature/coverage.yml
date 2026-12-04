@@ -472,3 +472,15 @@ unit-distance:
   - "Values for small n before Schade weren't found. Brass, Moser and Pach, Research Problems in Discrete Geometry (2005), p. 183, cited by OEIS, couldn't be obtained, so neither it nor the earlier sources it may give were read; a search for Harborth's work on small cases found nothing. u(2) = 1 and u(3) = 3 are recorded as trivial."
   - "Engel et al. 2024 give lower bounds for 30 < n <= 100, which no source pairs with upper bounds other than general ones, so the family stops at n = 30 as Ágoston and Pálvölgyi's and Alexeev, Mixon and Parshall's tables do."
   - "The asymptotic results in the family description (Alon et al., arXiv:2605.20695, and Sawin, arXiv:2605.20579, both 2026-05-20) were read only in their abstracts; they don't bound u(n) for n <= 30."
+binary-code:
+  status: complete
+  reviewed: 2026-12-03
+  sources: [brouwer-binary-codes-table, best-et-al-1976, agrell-vardy-zeger-2001, agrell-vardy-zeger-tables, litsyn-rains-sloane-table]
+  gaps:
+  - "Pre-1978 bounds cite the 1976 preprint of Best et al. (Mathematisch Centrum ZN 66/76), whose handwritten Table 1 was read; the published 1978 table wasn't read and may differ (the preprint's A(11,4) <= 80 has a smudged digit and may be 79). Classical originals (Hamming, Golay, Julin, Nordstrom-Robinson, Sloane-Reddy-Chen) aren't cited separately."
+  - "Lower bounds for n = 25 to 28 credit the originals named in the Litsyn-Rains-Sloane table (Hamming 1950, Golay 1949, Karlin 1969, Sloane-Seidel 1970, Helgert-Stinaff 1973, Piret 1980, Chen 1991, Kaikkonen 1998), which weren't read; the d = 6 sizes also follow from shortened extended BCH codes, so chen-1991 probably dates them too late. Ota, Osa and Harada credit A(26,12) >= 64 to Levenshtein 1960."
+  - "Not read, credited as Brouwer or Agrell, Vardy and Zeger give them: the IEEE papers, which couldn't be obtained (Johnson 1971, the published Best et al. 1978, Best 1980, Hämäläinen 1988, Kaikkonen 1989, Östergård-Baicheva-Kolev 1999, Mounits-Etzion-Litsyn 2002, Elssel-Zimmermann 2005, Östergård 2011, the published Gijswijt-Mittelmann-Schrijver 2012), the theses of van Pul 1982 and Honkala 1987, Etzion 1991 (as described in Covering Codes), and the Mounits-Etzion-Litsyn 2001 preprint."
+  - "A(25,10) >= 176, in Brouwer's table by 2001, is credited by the Litsyn-Rains-Sloane table to Kaikkonen (1997 preprint), but his published paper gives 166; the 176 row cites the Litsyn-Rains-Sloane table itself."
+  - "Personal communications to Brouwer: Gijswijt-Schrijver 2009, van der Zee 2012, Sanchez 2026 (no row: Milshtein's arXiv:2610.23626 has A(18,4) >= 6144 a day earlier) and Chen 2026. A(25,6) >= 20480 and A(26,6) >= 40960, which Brouwer doesn't explain, are credited to Chen as shortenings of A(27,6) >= 81920."
+  - "Left out: A(28,10) <= 3170 (in Brouwer's table 2010-2013, with no source), Schrijver's A(26,10) <= 859 (personal communication, 2004; his paper gives 886), and Tseng, Lai and Yu's A(19,4) <= 13087, which they showed only numerically."
+  - "arXiv was searched through 2026-12-03, finding nothing newer than Brouwer's version of 2026-11-22."

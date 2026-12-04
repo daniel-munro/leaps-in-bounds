@@ -1,0 +1,18 @@
+constant: binary-code-25-14
+bound: lower
+value: 8
+kind: witness
+witness:
+  format: codewords
+  data: |
+    0001010000011100111101101
+    0011111011001001100100010
+    0110001111000100010111100
+    0111100011110010011000111
+    1000010111010011111010000
+    1001101110100100101011011
+    1100111100100011000100101
+    1110000000001111001001010
+submitted_by: daniel-munro
+date: 2026-12-04
+notes: Found by simulated annealing (random words, flipping bits to remove pairs at distance less than 14), run by Claude Opus 5.5.

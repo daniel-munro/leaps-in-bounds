@@ -1,0 +1,22 @@
+constant: binary-code-11-6
+bound: lower
+value: 12
+kind: witness
+witness:
+  format: codewords
+  data: |
+    00000000000
+    00010110111
+    00101101110
+    01011011100
+    01101110001
+    01110001011
+    10001011011
+    10110111000
+    10111000101
+    11000101101
+    11011100010
+    11100010110
+submitted_by: daniel-munro
+date: 2026-12-04
+notes: 'The rows of the Paley Hadamard matrix of order 12 (from q = 11), normalized to start with +1, without their first coordinate: the Hadamard code with 24 words, shortened to 12 words of length 11.'
