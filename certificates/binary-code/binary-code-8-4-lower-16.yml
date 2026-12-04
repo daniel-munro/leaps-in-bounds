@@ -1,0 +1,26 @@
+constant: binary-code-8-4
+bound: lower
+value: 16
+kind: witness
+witness:
+  format: codewords
+  data: |
+    00000000
+    00001111
+    00110011
+    00111100
+    01010101
+    01011010
+    01100110
+    01101001
+    10010110
+    10011001
+    10100101
+    10101010
+    11000011
+    11001100
+    11110000
+    11111111
+submitted_by: daniel-munro
+date: 2026-12-04
+notes: 'The extended Hamming code of length 8, shortened to length 8: a linear [8, 4, 4] code.'

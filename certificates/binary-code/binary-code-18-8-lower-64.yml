@@ -1,0 +1,10 @@
+constant: binary-code-18-8
+bound: lower
+value: 64
+kind: witness
+witness:
+  format: codewords
+  file: binary-code-18-8-lower-64.txt
+submitted_by: daniel-munro
+date: 2026-12-04
+notes: 'The extended binary Golay code, shortened to length 18: a linear [18, 6, 8] code.'

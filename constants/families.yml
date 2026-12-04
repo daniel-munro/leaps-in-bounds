@@ -680,3 +680,20 @@ unit-distance:
   parameters: [n]
   parameter_values: [[[2, 30]]]
   added_by: yuiseki
+
+binary-code:
+  name: "Binary codes"
+  description: "$A(n,d)$ is the largest number of binary words of length $n$, any two of them at Hamming distance at least $d$: they differ in at least $d$ coordinates. Such a code corrects up to $\\lfloor (d-1)/2 \\rfloor$ errors. Adding a parity bit shows that $A(n,2e-1) = A(n+1,2e)$, so only even $d$ is tracked, and the values are trivial when $3d/2 > n$, which are left out. Lower bounds come from constructions, many found by computer, and upper bounds from linear and semidefinite programming. The table follows Brouwer's, which goes back to Best, Brouwer, MacWilliams, Odlyzko and Sloane (1978)."
+  external_ids:
+    msc: 94B65
+    wikipedia_en: Block_code
+  display_type: grid
+  display_rows: [6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28]
+  display_columns: [4, 6, 8, 10, 12, 14, 16]
+  representative_image: binary-code-8-4
+  id_template: "binary-code-{n}-{d}"
+  name_template: "Binary codes $A({n},{d})$"
+  description_template: "The largest number of binary words of length ${n}$ with pairwise Hamming distance at least ${d}$."
+  parameters: [n, d]
+  parameter_values: [[[6, 28], 4], [[9, 28], 6], [[12, 28], 8], [[15, 28], 10], [[18, 28], 12], [[21, 28], 14], [[24, 28], 16]]
+  added_by: daniel-munro

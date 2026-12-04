@@ -1,0 +1,23 @@
+constant: binary-code-22-10
+bound: lower
+value: 64
+kind: witness
+witness:
+  format: codewords
+  data: |
+    0000000000000000000000
+    0001011011010101100001
+    0010101110000011110001
+    0101011010101010010001
+    0110000111111001000001
+    1000010001101111000011
+    1010010101010010100101
+    1101001100000110100011
+  symmetries:
+  - [-1, -2, -3, -4, -5, -6, -7, -8, -9, -10, 11, 12, 13, 14, 15, 16, 17, 18, -19, 20, 21, -22]
+  - [-1, -2, -3, -4, -5, 6, 7, 8, 9, 10, -11, -12, -13, -14, -15, 16, 17, 18, 19, -20, 21, -22]
+  - [-1, -2, -3, 4, 5, -6, -7, 8, 9, 10, -11, -12, 13, 14, 15, -16, -17, -18, 19, 20, -21, -22]
+submitted_by: daniel-munro
+date: 2026-12-04
+source: ostergard-2003
+notes: 'Östergård''s (21, 64, 9) code (Designs, Codes and Cryptography 36 (2005) 327-329), a union of 8 cosets of a linear [21, 3, 11] code, extended by a parity bit: his coset leaders, here the seeds, and generator matrix, here the symmetries, each with a parity bit added.'

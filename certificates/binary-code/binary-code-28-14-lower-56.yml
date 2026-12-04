@@ -1,0 +1,10 @@
+constant: binary-code-28-14
+bound: lower
+value: 56
+kind: witness
+witness:
+  format: codewords
+  file: binary-code-28-14-lower-56.txt
+submitted_by: daniel-munro
+date: 2026-12-04
+notes: 'The rows of the second Paley Hadamard matrix of order 28 (from q = 13) and their negatives, as binary words: the Hadamard code with 56 words and minimum distance 14.'

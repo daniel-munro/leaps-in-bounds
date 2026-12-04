@@ -1,0 +1,13 @@
+constant: binary-code-17-6
+bound: lower
+value: 258
+kind: witness
+witness:
+  format: codewords
+  file: binary-code-17-6-lower-258.txt
+  symmetries:
+  - [-1, -2, -3, -4, -5, -6, -7, -8, -9, -10, -11, -12, -13, -14, -15, -16, 17]
+submitted_by: daniel-munro
+date: 2026-12-04
+source: milshtein-2019
+notes: 'Milshtein''s (16, 258, 5) code (Cryptography and Communications 12 (2020) 71-75, Table 1): his 129 words, here as seeds read from hexadecimal with a parity bit added, and their complements, given by the symmetry that complements the first 16 coordinates (which keeps the parity bit).'

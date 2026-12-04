@@ -1,0 +1,10 @@
+constant: binary-code-15-6
+bound: lower
+value: 128
+kind: witness
+witness:
+  format: codewords
+  file: binary-code-15-6-lower-128.txt
+submitted_by: daniel-munro
+date: 2026-12-04
+notes: 'The Nordstrom-Robinson code, built as the Gray image of the octacode (see binary-code-16-6-lower-256), shortened 1 time: the words with 0 at a coordinate, without it.'
