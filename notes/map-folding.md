@@ -25,3 +25,11 @@ Generators (`format: generator`) written by an AI agent (Claude Opus 5.5) print 
 - A faster generator for the exact counts: the Python search is the limit for maps (about 100,000 foldings a second). Keeping the partial stack as bytes of cell numbers instead of a string of digits gave the same output only 16% faster; 5 × 5, 3 × 8 and 2 × 12 need maybe 3 to 5 times faster, such as a search that updates the nesting of the creases on each edge as cells are inserted rather than rescanning the stack.
 - A Lean proof of `count m n >= 2 * count 1 m * count 1 n` (the product construction above) would give much better lower bounds from the stamp counts, once those are proved in Lean.
 - As for stamps, upper bounds need a verified counting procedure in Lean.
+
+## Verified enumeration by relative-rank insertion
+
+A second proof develops an exact count for the trusted map folding predicate via canonical cyclic cuts, insertion by relative rank, and disjoint groups of frontier states. Each cell is inserted at a gap of the existing stack. Interval tests compare the gap and the older endpoint with the interval of the older crease. The larger cases use a natural-number bit set for the allowed gaps. All equivalences, including transposition and the finite partition, have Lean proofs.
+
+It extends the enumeration and packed modules of the 2 × 2 to 3 × 3 Lean certificates above. The independent C++ enumerator and generated Lean tables agree with the counts reported by Lunnon (1971). The Colony published prior upper bound proofs including Dexagon's 2 × 5 and 3 × 4 results. This code does not incorporate their source.
+
+- Exact values certified locally using the unchanged registry checker for 2 × 5 = 1,980, 2 × 6 = 10,512, 2 × 7 = 60,788, 2 × 8 = 320,896, 4 × 4 = 300,608.
