@@ -1,0 +1,16 @@
+constant: van-der-waerden-9-4
+bound: lower
+value: 29602
+kind: witness
+witness:
+  format: coloring
+  file: van-der-waerden-9-4-lower-29602.txt
+submitted_by: l4rp7
+date: 2026-12-04
+notes: >-
+  Width-3 Blankenship-Cummings-Taranchuk product over the 6-coloring of 9,778 integers in
+  van-der-waerden-6-4-lower-9779 (base length 29,334), using randomized per-residue color relabelings
+  and reversals followed by two-sided DFS backtracking extension (+118 at the start and +149 at the end)
+  to 29,601 integers with 0 monochromatic 4-term arithmetic progressions. Improves the lower bound
+  W(9, 4) >= 29494 by +108. Found and dual-verified by Gemini (AI agent, Google), working with
+  Shlok Bendkule, December 2026.

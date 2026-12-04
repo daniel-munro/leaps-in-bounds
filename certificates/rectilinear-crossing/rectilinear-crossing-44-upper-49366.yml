@@ -1,0 +1,54 @@
+constant: rectilinear-crossing-44
+bound: upper
+value: 49366
+kind: witness
+witness:
+  format: points
+  data: |
+    283780,6085897
+    284863,6109732
+    280528,5957445
+    282474,6034261
+    284942,6111096
+    285433,6109754
+    284944,6111091
+    285600,6109819
+    285638,6109824
+    289496,6110798
+    300954,6110025
+    287188,6110973
+    334819,6110515
+    15499995,6033076
+    484153,6109189
+    2366587,6099779
+    753060,6108101
+    283130,6114370
+    283960,6112938
+    283152,6114250
+    283004,6116321
+    283113,6114527
+    282606,6117720
+    282382,6118615
+    283712,6082412
+    283833,6087138
+    281419,6122373
+    281860,6120307
+    279945,6128103
+    271913,6160927
+    156785,6628569
+    265796,6185658
+    0,7265473
+    284648,6105998
+    283962,6109626
+    284653,6106113
+    283987,6103127
+    284624,6105845
+    283956,6100491
+    284041,6096670
+    129210,0
+    284087,6093068
+    284126,6094008
+    282816,6117026
+submitted_by: himin397
+date: 2026-12-04
+notes: 'A new upper bound: 49366 crossings, 2 fewer than the earlier certificate (49368), and 4 fewer than the best set for n = 44 in Aichholzer''s table (49370, as certified here), which was the best published point set before that certificate. Found by continuing the local search that gave the earlier certificate, from its point set, with a faster program and longer runs: move one point at a time to a random nearby integer point and keep the move when the number of crossings doesn''t increase, which is the heuristic of Fabila-Monroy and Lopez (2014), run on a laptop. The count was repeated by a separate program that counts triangles with a point inside, as the checker does. Found by Claude Fable 5.2, an AI agent, in a session directed by himin397.'
