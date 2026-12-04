@@ -8137,3 +8137,38 @@ bateman-erdos-1951:
   url: "https://renyi.hu/~p_erdos/1951-03.pdf"
   notes: "Studies points in a disk with one at the center. Its example of 19 points (the center, 6 at distance 1 and 12 at distance 2 cos 15°, mutually at least 1 apart) is the optimal packing of 19 circles, R = 1 + 4 cos 15° = 1 + sqrt(2) + sqrt(6), though stated for the other problem (r(19) <= 2 cos 15°)."
   added_by: daniel-munro
+
+polacek-hog-2026:
+  string: "P. Poláček, October 2026 construction for the (3,16) cage problem, posted by House of Graphs."
+  date: "2026-10-21"
+  url: "https://houseofgraphs.org/meta-directory/cages"
+  notes: "Dated by the public update on House of Graphs."
+  added_by: gimdusun384-ops
+
+jooken-hog-2026:
+  string: "J. Jooken, November 2026 constructions for the cage problem, posted by House of Graphs."
+  date: "2026-11-07"
+  url: "https://houseofgraphs.org/meta-directory/cages"
+  notes: "Dated by the public update on House of Graphs."
+  added_by: gimdusun384-ops
+
+stubbe-hog-2026:
+  string: "L. Stubbe, November 2026 constructions for the cage problem, posted by House of Graphs."
+  date: "2026-11-27"
+  url: "https://houseofgraphs.org/meta-directory/cages"
+  notes: "Dated by the public update on House of Graphs."
+  added_by: gimdusun384-ops
+
+saint-hog-2026:
+  string: "P. Saint, Two new record graphs for the cage problem, as posted by House of Graphs."
+  date: "2026-11-25"
+  url: "https://houseofgraphs.org/meta-directory/cages"
+  notes: "Dated by the public update on House of Graphs."
+  added_by: gimdusun384-ops
+
+millions-hog-2026:
+  string: "M. Millions, Six regular graphs of girth 7 below the listed cage upper bounds, as posted by House of Graphs."
+  date: "2026-11-30"
+  url: "https://houseofgraphs.org/meta-directory/cages"
+  notes: "Dated by the public update on House of Graphs."
+  added_by: gimdusun384-ops
