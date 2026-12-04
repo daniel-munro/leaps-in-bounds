@@ -8533,3 +8533,17 @@ hashimoto-2026-spherical-codes:
   url: "https://github.com/ramuza0113-sketch/kissing-spherical-lean4"
   notes: "Tables 3 and 4: exact-rational SDD-SOS three-point SDP upper bounds verified with 0/1 polynomial residuals over Q in verify_all_certificates.py (archived at doi:10.5281/zenodo.24816068): tau(13) <= 2063, tau(14) <= 3173, tau(17) <= 10974 (d = 21) and Tammes upper bounds on S^2 for N = 16..23 (d = 12, 13), with 5-decimal degree ceilings certified in exact Fraction arithmetic."
   added_by: ramuza0113-sketch
+
+chee-kiah-purkayastha-wang-2012:
+  string: "Y. M. Chee, H. M. Kiah, P. Purkayastha, and C. Wang, Cross-Bifix-Free Codes Within a Constant Factor of Optimality, IEEE Transactions on Information Theory 59 (2013), 4668–4674, arXiv:1209.0236."
+  date: "2012-09-03"
+  url: "https://arxiv.org/abs/1209.0236"
+  notes: "Construction S_k(n), Section III. The length-30 lower bound appears in Table I; the length-31 to length-33 lower bounds are evaluations of the same construction."
+  added_by: Govindest
+mathlab-nonoverlapping-2026:
+  string: "MathLab, Binary non-overlapping codes of lengths 30–33: exact optimization and enumeration, reproducibility archive, v0.2.0, Zenodo (2026)."
+  date: "2026-12-04"
+  doi: "https://doi.org/10.5281/zenodo.24841553"
+  url: "https://zenodo.org/records/24841553"
+  notes: "Main theorem and first table. The upper bounds are externally certified by two exact search implementations documented in the archive. Substantive AI contributions are disclosed in the archive. The literature records carry no platform-verification claim."
+  added_by: Govindest

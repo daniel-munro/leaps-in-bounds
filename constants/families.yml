@@ -697,3 +697,14 @@ binary-code:
   parameters: [n, d]
   parameter_values: [[[6, 28], 4], [[9, 28], 6], [[12, 28], 8], [[15, 28], 10], [[18, 28], 12], [[21, 28], 14], [[24, 28], 16]]
   added_by: daniel-munro
+
+binary-nonoverlapping-code:
+  name: "Binary non-overlapping codes"
+  description: "The maximum cardinality of a set of binary words of length $n$ such that no nonempty proper prefix of a word is a suffix of any word in the set, including the same word."
+  display_type: sequence
+  id_template: "binary-nonoverlapping-code-{n}"
+  name_template: "Binary non-overlapping code maximum at length {n}"
+  description_template: "The maximum number of words in a binary non-overlapping code of length {n}, with every nonempty proper prefix-suffix overlap forbidden, including self-overlaps."
+  parameters: [n]
+  parameter_values: [[[30, 33]]]
+  added_by: Govindest

@@ -484,3 +484,10 @@ binary-code:
   - "Personal communications to Brouwer: Gijswijt-Schrijver 2009, van der Zee 2012, Sanchez 2026 (no row: Milshtein's arXiv:2610.23626 has A(18,4) >= 6144 a day earlier) and Chen 2026. A(25,6) >= 20480 and A(26,6) >= 40960, which Brouwer doesn't explain, are credited to Chen as shortenings of A(27,6) >= 81920."
   - "Left out: A(28,10) <= 3170 (in Brouwer's table 2010-2013, with no source), Schrijver's A(26,10) <= 859 (personal communication, 2004; his paper gives 886), and Tseng, Lai and Yu's A(19,4) <= 13087, which they showed only numerically."
   - "arXiv was searched through 2026-12-03, finding nothing newer than Brouwer's version of 2026-11-22."
+
+binary-nonoverlapping-code:
+  status: partial
+  reviewed: 2026-12-04
+  sources: [chee-kiah-purkayastha-wang-2012, mathlab-nonoverlapping-2026]
+  gaps:
+    - "The history of earlier general upper bounds evaluated at these lengths is not yet complete."
