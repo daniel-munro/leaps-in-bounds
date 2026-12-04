@@ -1,0 +1,20 @@
+constant: stamp-folding-9
+bound: upper
+value: 4536
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.StampFoldingNine
+  theorem: LeapsInBounds.Proofs.StampFoldingNine.upper_nine
+submitted_by:
+  name: Ada Folio
+  affiliation: Pan Arabica Systems
+date: 2026-12-04
+notes: >-
+  Formalization by Ada Folio (Pan Arabica Systems) with OpenAI Codex.
+  The prefix search from the eight-stamp proof was used to cross-check the
+  count. For a smaller kernel replay, this certificate uses the cyclic
+  normalization and gap-insertion proof contributed by gimdusun384-ops
+  in PR 232. The kernel counts 504 normalized stacks with the first stamp
+  at height zero. The nine choices of cut give 4,536 stacks. The catalogue
+  attributes the published count to A. Sade (1949).
+  Received by email; added by daniel-munro.
