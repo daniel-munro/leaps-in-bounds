@@ -1,0 +1,56 @@
+constant: rectilinear-crossing-46
+bound: upper
+value: 59462
+kind: witness
+witness:
+  format: points
+  data: |
+    2021061,287274
+    2015068,46012
+    2038374,823606
+    2040921,821890
+    2038611,823508
+    2042069,822082
+    2042333,822151
+    2041846,821927
+    2044477,822567
+    2047444,822050
+    2043611,822731
+    2060491,822119
+    2319621,815099
+    2079606,821549
+    4291010,763233
+    2876340,800531
+    2030494,826431
+    2034121,825216
+    2030590,826302
+    2029655,829298
+    2030352,826649
+    2026256,832280
+    2026065,832450
+    2027032,831728
+    2024183,834045
+    2022542,836022
+    2024531,833626
+    2005316,853274
+    1981863,877232
+    1728086,1134997
+    1941617,918174
+    0,2889972
+    2036560,818169
+    2034084,821542
+    2036605,818293
+    2034064,816320
+    2036555,818164
+    2033989,812355
+    2034056,811594
+    2013921,0
+    2034125,803108
+    2033803,801128
+    2034831,807438
+    2032541,741914
+    2030464,659641
+    2037941,821766
+submitted_by: himin397
+date: 2026-12-04
+notes: 'A new upper bound: 59462 crossings, 1 fewer than the best point set known before, which had 59463 (the best set for n = 46 in Aichholzer''s table, as certified here). Found by local search from that set: move one point at a time to a random nearby integer point and keep the move when the number of crossings doesn''t increase, which is the heuristic of Fabila-Monroy and Lopez (2014), run on a laptop. The count was repeated by a separate program that counts triangles with a point inside, as the checker does. Found by Claude Fable 5.2, an AI agent, in a session directed by himin397.'
