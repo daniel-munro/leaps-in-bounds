@@ -8523,7 +8523,7 @@ xia-2026-bounds:
   string: "H. Xia, Research notes on sixteen new bounds and exact values: certificates and commitments, Zenodo research note, November 2026."
   date: "2026-11-28"
   doi: "https://doi.org/10.5281/zenodo.24618870"
-  notes: "Exact three-point SDP upper bounds for the Tammes problem on S^2 at N = 17, 18, 19, 21 (degrees d = 10, 12), and rectilinear crossing numbers cr(K65) <= 249,950 and cr(K87) <= 828,123 with point sets attached. Also states degree-diameter, affine line arrangement and map folding results not recorded here."
+  notes: "Upper bounds for the Tammes problem on S^2 at N = 17, 18, 19, 21 (exact three-point SDP certificates, degrees d = 10, 12); rectilinear crossing numbers cr(K65) <= 249,950 and cr(K87) <= 828,123 (point sets attached); degree-diameter N(19,7) >= 44,085,528 and N(20,7) >= 63,195,150 (Cayley graphs attached); and exact values, with the evidence given only as SHA-256 commitments until a later paper: a(8) = 4,132,609 affine line arrangements, and map folding counts for 5 x 9, 4 x 11, 6 x 8, 5 x 10, 4 x 12 and 3 x 15."
   added_by: ramuza0113-sketch
 
 hashimoto-2026-spherical-codes:
