@@ -1,0 +1,51 @@
+constant: rectilinear-crossing-40
+bound: upper
+value: 33068
+kind: witness
+witness:
+  format: points
+  data: |
+    261391,1100055
+    1048791,553326
+    303963,916571
+    220836,1260490
+    1252811,548477
+    731144,562579
+    204073,274077
+    -245989,-307622
+    1852,2585
+    277185,1041117
+    -142766,-179142
+    296659,975621
+    1039308,553379
+    982048,554926
+    173447,196457
+    83965,106553
+    300947,940128
+    755450,561768
+    302477,925307
+    827997,558804
+    193390,245656
+    350242,376080
+    580568,567966
+    578214,569497
+    450324,623679
+    335437,672780
+    325821,887336
+    328352,650435
+    506196,505793
+    342951,470807
+    344860,473515
+    503001,503069
+    285376,1005001
+    29925,34705
+    370438,791468
+    627908,525600
+    351301,361887
+    649762,537333
+    134492,157048
+    962762,553378
+submitted_by: himin397
+date: 2026-12-04
+source: chappell-2026-rcn-records
+notes: "The point set n040.asc from Rhys Chappell's GitHub repository rhyschappell/rcn-records (commit c711665, 2026-08-04), with its points copied unchanged. The repository's README says its sets were found by an autoresearch-style search with an AI model (Fable 5). An AI agent (Claude Fable 5.2), in a session directed by himin397, downloaded the file and repeated the count with a program that counts triangles with a point inside."

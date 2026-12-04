@@ -8533,3 +8533,10 @@ hashimoto-2026-spherical-codes:
   url: "https://github.com/ramuza0113-sketch/kissing-spherical-lean4"
   notes: "Tables 3 and 4: exact-rational SDD-SOS three-point SDP upper bounds verified with 0/1 polynomial residuals over Q in verify_all_certificates.py (archived at doi:10.5281/zenodo.24816068): tau(13) <= 2063, tau(14) <= 3173, tau(17) <= 10974 (d = 21) and Tammes upper bounds on S^2 for N = 16..23 (d = 12, 13), with 5-decimal degree ceilings certified in exact Fraction arithmetic."
   added_by: ramuza0113-sketch
+
+chappell-2026-rcn-records:
+  string: "R. Chappell, Improved upper bounds for the rectilinear crossing number of K_n, GitHub repository rhyschappell/rcn-records (August 4, 2026)"
+  date: "2026-08-04"
+  url: "https://github.com/rhyschappell/rcn-records"
+  notes: "A point set for each n from 3 to 100, improving 58 of the values in Aichholzer's table by 1 to 124 crossings (1002 in all), dated by the repository's only commit (c711665). The README says they were found by an autoresearch-style search with an AI model (Fable 5): remove a point and re-insert it at the best position found. The 73 sets for 28 <= n <= 100 were recounted here on 2026-12-04 and match the repository's table. Cited by xia-2026-bounds."
+  added_by: himin397
