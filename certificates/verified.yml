@@ -13982,6 +13982,11 @@ van-der-waerden-10-4-lower-48900:
   checker: 82948b18fe7fef18e54e743bcd509a3134155e26
   verified_by: daniel-munro
   date: '2026-11-28'
+van-der-waerden-10-4-lower-48903:
+  sha256: a06bb9edf65fb23eb4ad2e7bd4c36da75a26436ad6137542d89c175aec36279d
+  checker: bc699d61f4b87bb71841100a14e141c38e144f49
+  verified_by: daniel-munro
+  date: '2026-12-04'
 van-der-waerden-2-10-lower-103475:
   sha256: c373b212df21bd6a96c12d23a092d995cbc5a3fc690360cc7bfb3333e2ee0387
   checker: 0c795a5fe43ff18c5c0e79e8fa9f596ff5a4b746
@@ -14352,6 +14357,11 @@ van-der-waerden-8-4-lower-11868:
   checker: 82948b18fe7fef18e54e743bcd509a3134155e26
   verified_by: daniel-munro
   date: '2026-11-28'
+van-der-waerden-8-4-lower-14504:
+  sha256: 7dea9e5344c0e6bd1daea131eb71004aa83c047395fcf6ebb76ee8b84ec33a3f
+  checker: bc699d61f4b87bb71841100a14e141c38e144f49
+  verified_by: daniel-munro
+  date: '2026-12-04'
 van-der-waerden-9-3-lower-764:
   sha256: c4981704dd48efe4bceaf946401bbd15a9c2574f8777f53c8fed1835ea3d8a53
   checker: 8d6e354f7433b06feba375275c0ee85848d9ebee
@@ -14362,6 +14372,11 @@ van-der-waerden-9-4-lower-29494:
   checker: 82948b18fe7fef18e54e743bcd509a3134155e26
   verified_by: daniel-munro
   date: '2026-11-28'
+van-der-waerden-9-4-lower-29602:
+  sha256: f0f270201ccf119862031385326f42b498a0a7c29cfa3f7a3474e070a7e053b5
+  checker: bc699d61f4b87bb71841100a14e141c38e144f49
+  verified_by: daniel-munro
+  date: '2026-12-04'
 weak-schur-1-lower-2:
   sha256: f70156dc4470cf5129af8cab9394e4c64a947657054a28c7ee6abce82d8b800d
   checker: 0c795a5fe43ff18c5c0e79e8fa9f596ff5a4b746
