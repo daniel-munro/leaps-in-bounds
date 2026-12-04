@@ -23,7 +23,7 @@ Generators (`format: generator`) written by an AI agent (Claude Opus 5.5) print 
 
 - A faster generator for the exact counts: the Python search is the limit for maps (about 100,000 foldings a second). Keeping the partial stack as bytes of cell numbers instead of a string of digits gave the same output only 16% faster; 5 × 5, 3 × 8 and 2 × 12 need maybe 3 to 5 times faster, such as a search that updates the nesting of the creases on each edge as cells are inserted rather than rescanning the stack.
 - A Lean proof of `count m n >= 2 * count 1 m * count 1 n` (the product construction above) would give much better lower bounds from the stamp counts, once those are proved in Lean.
-- More Lean upper bounds from the counting procedure below: the next are 3 × 4, 3 × 5 and 2 × 9. The contributor's replay times grow with the count: about 4.5 minutes for 2 × 8 and 5 minutes for 4 × 4, split into blocks of frontier states that Lake builds in parallel.
+- More Lean upper bounds from the counting procedure below: the next is 2 × 9 (3 × 4 and 3 × 5 are done). The contributor's replay times grow with the count: about 4.5 minutes for 2 × 8 and 5 minutes for 4 × 4, split into blocks of frontier states that Lake builds in parallel.
 
 ## Verified enumeration by relative-rank insertion
 
