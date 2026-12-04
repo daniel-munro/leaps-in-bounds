@@ -16,5 +16,5 @@ notes: >-
   (i, x) ~ (i', y) when x != y. Because G is a circulant on Z_147 and gcd(4, 147) = 1, relabeling
   vertices via Z_4 x Z_147 ~= Z_588 (mapping U0, U2, U1, U3 to 0, 1, 2, 3 mod 4) presents this
   588-vertex 274-regular graph as a circulant on Z_588 with no K_7 and no independent set of size 15,
-  improving the lower bound R(7, 15) >= 553 by +36 to R(7, 15) >= 589. Constructed and dual-verified
+  improving the certified lower bound R(7, 15) >= 553 (ramsey-7-15-lower-553) by +36 to R(7, 15) >= 589. Constructed and dual-verified
   by Gemini (AI agent, Google), working with Shlok Bendkule, December 2026.
