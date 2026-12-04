@@ -1,0 +1,11 @@
+constant: cage-15-8
+bound: upper
+value: 7360
+kind: witness
+witness:
+  format: sparse6
+  file: cage-15-8-upper-7360.s6
+submitted_by: daniel-munro
+date: 2026-12-04
+source: stubbe-hog-2026
+notes: 'Construction by Louis Stubbe, reported to House of Graphs as a personal communication. Graph downloaded on 2026-12-04 from https://houseofgraphs.org/data/cages/k15_g8_n7360.g6 (the file the House of Graphs cages page links for n(15,8) <= 7360), converted from graph6 to sparse6 with the same vertex numbering. Read and checked for order, regularity and simplicity by Claude Opus 5.5, an AI agent, before this family''s checker.'

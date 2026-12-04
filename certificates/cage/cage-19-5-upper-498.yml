@@ -1,0 +1,11 @@
+constant: cage-19-5
+bound: upper
+value: 498
+kind: witness
+witness:
+  format: sparse6
+  file: cage-19-5-upper-498.s6
+submitted_by: daniel-munro
+date: 2026-12-04
+source: stubbe-hog-2026
+notes: 'Construction by Louis Stubbe, reported to House of Graphs as a personal communication. Graph downloaded on 2026-12-04 from https://houseofgraphs.org/data/cages/k19_g5_n498.g6 (the file the House of Graphs cages page links for n(19,5) <= 498), converted from graph6 to sparse6 with the same vertex numbering. Read and checked for order, regularity and simplicity by Claude Opus 5.5, an AI agent, before this family''s checker.'
