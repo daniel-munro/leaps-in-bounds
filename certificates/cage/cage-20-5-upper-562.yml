@@ -1,0 +1,11 @@
+constant: cage-20-5
+bound: upper
+value: 562
+kind: witness
+witness:
+  format: sparse6
+  file: cage-20-5-upper-562.s6
+submitted_by: daniel-munro
+date: 2026-12-04
+source: stubbe-hog-2026
+notes: 'Construction by Louis Stubbe, reported to House of Graphs as a personal communication. Graph downloaded on 2026-12-04 from https://houseofgraphs.org/data/cages/k20_g5_n562.g6 (the file the House of Graphs cages page links for n(20,5) <= 562), converted from graph6 to sparse6 with the same vertex numbering. Read and checked for order, regularity and simplicity by Claude Opus 5.5, an AI agent, before this family''s checker.'
