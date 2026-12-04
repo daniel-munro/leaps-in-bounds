@@ -2442,6 +2442,11 @@ cage-3-16-upper-960:
   checker: 87539d40b795e76fec6ade609f9ca099b926dac9
   verified_by: daniel-munro
   date: '2026-11-14'
+cage-3-17-upper-2048:
+  sha256: 26d7de9bb45f93a7ef2ca0b845c6857f547f41f33c3dc4d1f751cfe71b794046
+  checker: e1ced17fe3bb1ef516bd4141e1bb406b49744a5e
+  verified_by: daniel-munro
+  date: '2026-12-04'
 cage-3-3-lower-4:
   sha256: b3f0ea9e555e45806153d2096ebc4c06269b8fe8eef3b51bd0d9fdd61395434a
   checker: 0c795a5fe43ff18c5c0e79e8fa9f596ff5a4b746
