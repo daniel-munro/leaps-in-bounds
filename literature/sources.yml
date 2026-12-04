@@ -2308,38 +2308,38 @@ taghiyev-2026-11-10-cages:
   added_by: himin397
 
 polacek-hog-2026:
-  string: "P. Poláček, October 2026 construction for the (3,16) cage problem, posted by House of Graphs."
+  string: "P. Poláček, personal communication to House of Graphs, October 2026, listed in its table of cage records."
   date: "2026-10-21"
   url: "https://houseofgraphs.org/meta-directory/cages"
-  notes: "Dated by the public update on House of Graphs."
+  notes: "Dated by the House of Graphs list of recent updates: 2026-10-21, n(3,16) <= 702 (reference P26, personal communication, October 2026)."
   added_by: gimdusun384-ops
 
 jooken-hog-2026:
-  string: "J. Jooken, November 2026 constructions for the cage problem, posted by House of Graphs."
+  string: "J. Jooken, personal communication to House of Graphs, November 2026, listed in its table of cage records."
   date: "2026-11-07"
   url: "https://houseofgraphs.org/meta-directory/cages"
-  notes: "Dated by the public update on House of Graphs."
+  notes: "Dated by the House of Graphs list of recent updates: 2026-11-07, n(7,7) <= 588, n(7,8) <= 630, n(11,7) <= 2464, n(11,8) <= 2574, n(13,7) <= 4134, n(13,8) <= 4290, n(19,7) <= 13224 and n(19,8) <= 13566 (reference Joo26, personal communication, November 2026)."
   added_by: gimdusun384-ops
 
 stubbe-hog-2026:
-  string: "L. Stubbe, November 2026 constructions for the cage problem, posted by House of Graphs."
+  string: "L. Stubbe, personal communication to House of Graphs, November 2026, listed in its table of cage records."
   date: "2026-11-27"
   url: "https://houseofgraphs.org/meta-directory/cages"
-  notes: "Dated by the public update on House of Graphs."
+  notes: "Dated by the House of Graphs list of recent updates: 2026-11-27, n(4,11) <= 712, n(4,13) <= 5720, n(4,14) <= 9744, n(6,7) <= 288, n(7,7) <= 546, n(8,7) <= 755, n(11,7) <= 2376, n(13,7) <= 4004 and others for degrees 15 to 20 (reference Stu26, personal communication, November 2026)."
   added_by: gimdusun384-ops
 
 saint-hog-2026:
-  string: "P. Saint, Two new record graphs for the cage problem, as posted by House of Graphs."
+  string: "P. Saint, Two new record graphs for the cage problem: n(6,9) <= 3420 and n(6,10) <= 4896, Zenodo, 25 November 2026."
   date: "2026-11-25"
-  url: "https://houseofgraphs.org/meta-directory/cages"
-  notes: "Dated by the public update on House of Graphs."
+  doi: "https://doi.org/10.5281/zenodo.24522113"
+  notes: "Cayley graphs of PSL(2,19) (girth 9, 3420 vertices) and PGL(2,17) (girth 10, 4896 vertices), with recipes and the graphs. Read the Zenodo record (published 2026-11-25). House of Graphs lists both on the same day (reference Sai26)."
   added_by: gimdusun384-ops
 
 millions-hog-2026:
-  string: "M. Millions, Six regular graphs of girth 7 below the listed cage upper bounds, as posted by House of Graphs."
+  string: "M. Millions, Six regular graphs of girth 7 below the listed cage upper bounds for degrees 8, 10, 12, 14, 18 and 20, Zenodo, 30 November 2026."
   date: "2026-11-30"
-  url: "https://houseofgraphs.org/meta-directory/cages"
-  notes: "Dated by the public update on House of Graphs."
+  doi: "https://doi.org/10.5281/zenodo.24695543"
+  notes: "Graphs cut from the incidence graphs of symplectic generalised quadrangles: (8,7) 755, (10,7) 1560, (12,7) 2823, (14,7) 4612, (18,7) 10190 and (20,7) 14232, with Lean proofs and a Python checker. Read the Zenodo record (published 2026-11-30). (8,7) 755 and (18,7) 10190 were listed three days earlier by stubbe-hog-2026, so House of Graphs (reference Mi26) credits only the other four. The deposit says the work was done by AI sessions under the author's direction."
   added_by: gimdusun384-ops
 
 # Disk covering problem
