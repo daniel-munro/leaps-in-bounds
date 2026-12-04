@@ -1,0 +1,15 @@
+constant: map-folding-4-4
+bound: upper
+value: 300608
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.MapFoldingParallel.FourByFour
+  theorem: LeapsInBounds.Proofs.MapFoldingParallel.FourByFour.upper_4_4
+submitted_by: gimdusun384-ops
+date: 2026-12-04
+notes: >-
+  Developed with OpenAI Codex from the preceding map-folding study.
+  The proof computes the exact cardinality by relative-rank insertion,
+  tests the admissible intervals for each new crease, normalizes cyclic
+  shifts of the heights, and kernel-checks disjoint groups of frontier states.
+  The bound matches W. F. Lunnon's published count.
