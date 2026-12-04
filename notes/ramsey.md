@@ -54,7 +54,7 @@ The checker now renumbers a non-circulant graph's vertices before the clique sea
 
 Theorem 9 of `xu-xie-e-r-2004`, R(2k-1, l) >= 4R(k, l-1) - 3, builds a witness from four copies of a verified (k, l-1)-graph, so any certified (k, l-1) bound gives a certificate for (2k-1, l) at once. Six were certified this way from witnesses already on the site: R(8,9) >= 317, R(7,11) >= 405, R(7,12) >= 405, R(7,13) >= 509, R(7,14) >= 553 and R(9,11) >= 593, on 316 to 592 vertices. R(7,14) >= 553 is above any lower bound recorded in the literature here; the others are at or below the literature values. The graphs aren't circulant, so the checker does a full clique search, taking from about a minute (R(8,9)) to tens of minutes each.
 
-Two more followed on 2026-12-03 (#221): R(6,15) >= 401 from ramsey-5-8-lower-101 and R(8,11) >= 457 from ramsey-6-7-lower-115, on 400 and 456 vertices, both equal to the literature values. The same contributor built R(7,15) >= 589 (from ramsey-4-14-lower-148), R(8,13) >= 817 and R(8,15) >= 873, on 588 to 872 vertices, but their checks didn't finish within an hour on their machine, so they weren't submitted. They could come as attested certificates.
+Two more followed on 2026-12-03 (#221): R(6,15) >= 401 from ramsey-5-8-lower-101 and R(8,11) >= 457 from ramsey-6-7-lower-115, on 400 and 456 vertices, both equal to the literature values. The same contributor built R(7,15) >= 589 (from ramsey-4-14-lower-148), R(8,13) >= 817 and R(8,15) >= 873, on 588 to 872 vertices, but their checks didn't finish within an hour on their machine, so they weren't submitted. They could come as attested certificates. (R(7,15) >= 589 was certified later; see below.)
 
 Not yet tried: R(9,12) >= 729 from ramsey-5-11-lower-183 (Kuznetsov's bound, on 728 vertices, probably slow to check). The 552- and 592-vertex graphs above also give R(7,15) >= 553 and R(9,12) >= 593 directly.
 
@@ -70,3 +70,7 @@ They are far faster to check than the R(7,12) timing above suggested: on a lapto
 
 - Cremer's second 344-vertex graph (`n344-gpt-6.1-sol-2`) and the four 343-vertex graphs of release v1.0.0 (`cremer-2026a`, R(8,10) >= 344) weren't added, since the 345 certificate covers them.
 - Still not tried: Jang's R(7,12) >= 420 and Google Research's R(7,13) >= 513, R(9,11) >= 617 and R(10,12) >= 856. Given the times above, a timing run of the checker on each would be worth doing before assuming they're too slow.
+
+## R(7,15) >= 589 as a circulant (2026-12-04)
+
+R(7,15) >= 589 (#241) is the Theorem 9 graph built from ramsey-4-14-lower-148, relabelled so that the checker sees a circulant. The base graph is a circulant on Z_147, and gcd(4, 147) = 1, so labelling vertex x of copy U_i by the element of Z_588 congruent to x mod 147 and to j mod 4, where U0, U2, U1, U3 have j = 0, 1, 2, 3, makes the 588-vertex graph a circulant on Z_588. The checker's circulant path then took about 44 s, where the full clique search hadn't finished within an hour (#221). The same relabelling should work for any doubling whose base witness is a circulant of odd order; it can't apply to R(8,13) >= 817 or R(8,15) >= 873, whose base graphs have 204 and 218 vertices.
