@@ -2321,6 +2321,13 @@ jooken-hog-2026:
   notes: "Dated by the House of Graphs list of recent updates: 2026-11-07, n(7,7) <= 588, n(7,8) <= 630, n(11,7) <= 2464, n(11,8) <= 2574, n(13,7) <= 4134, n(13,8) <= 4290, n(19,7) <= 13224 and n(19,8) <= 13566 (reference Joo26, personal communication, November 2026)."
   added_by: gimdusun384-ops
 
+canli-hog-2026:
+  string: "A. Canli, personal communication to House of Graphs, November 2026, listed in its table of cage records."
+  date: "2026-11-13"
+  url: "https://houseofgraphs.org/meta-directory/cages"
+  notes: "Dated by the House of Graphs list of recent updates: 2026-11-13, n(8,7) <= 768, n(10,7) <= 1570, n(12,7) <= 2856, n(14,7) <= 4662, n(18,7) <= 10260 and n(20,7) <= 14300 (reference C26, personal communication, November 2026). millions-hog-2026 credits the construction to A. Canli's repositories github.com/arhancanli/quantavane-cage-8-7 and github.com/arhancanli/quantavane-records, which weren't read."
+  added_by: daniel-munro
+
 stubbe-hog-2026:
   string: "L. Stubbe, personal communication to House of Graphs, November 2026, listed in its table of cage records."
   date: "2026-11-27"
