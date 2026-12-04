@@ -35,6 +35,7 @@ import pathlib
 from fractions import Fraction
 from typing import Any, Callable, Iterable, Sequence
 
+import numpy as np
 import yaml
 
 from certificates.families.binary_code import minimum_distance_from, orbit_closure as code_orbit_closure, read_codewords, read_symmetries as read_code_symmetries
@@ -50,6 +51,7 @@ from certificates.families.schur import has_monochromatic_sum
 from certificates.families.snake_in_the_box import is_snake, read_transitions, transition_vertices
 from certificates.families.sorting_network import network_depth, read_comparators
 from certificates.families.tammes import read_rational_vectors
+from certificates.families.ternary_covering_code import covered_syndromes, read_ternary_words
 from certificates.geometry import no_three_collinear, read_points
 from certificates.graphs import complement, diameter_at_most, edge_arrays, girth, read_graph
 from certificates.loading import load_certificates
@@ -2246,6 +2248,38 @@ def render_binary_code(constant_id: str, n: int, d: int) -> Svg | None:
     return svg
 
 
+def render_ternary_covering_code(constant_id: str, n: int, R: int) -> Svg | None:
+    """The codewords of the best known covering code, one per row in increasing
+    order, with a square colored by each coordinate's value (gray for 0), in
+    side-by-side blocks of rows when there are many. Drawn only for codes of at
+    most 2048 coordinates in all."""
+    cert = witness(constant_id, "upper")
+    if cert is None or cert["value"] * n > 2048:
+        return None
+    seeds = read_ternary_words(read_witness_data(cert), n)
+    gens = read_ternary_words(cert["witness"].get("linear", []), n)
+    span = np.zeros((1, n), dtype=np.int64)
+    for g in gens:
+        span = np.unique(np.concatenate([(span + a * g) % 3 for a in range(3)]), axis=0)
+    code = np.unique(((seeds[:, None, :] + span[None, :, :]) % 3).reshape(-1, n), axis=0)
+    check(len(code) == cert["value"], f"{constant_id}: wrong number of codewords")
+    check(covered_syndromes(code, np.eye(n, dtype=np.int64), R).all(), f"{constant_id}: not a covering")
+    blocks = 1 if len(code) <= 3 * n else round(math.sqrt(len(code) / n))
+    rows = math.ceil(len(code) / blocks)
+    gap = 1.0
+    width = blocks * n + (blocks - 1) * gap
+    svg = Svg(0, 0, width, rows)
+    cells: list[list[str]] = [[], [], []]
+    for k, word in enumerate(code):
+        x0, y = (k // rows) * (n + gap), rows - 1 - k % rows
+        for i, v in enumerate(word):
+            cells[v].append(svg.rect(x0 + i + 0.06, y + 0.06, 0.88, 0.88))
+    radius = 1.5 if svg.scale >= 10 else 0.5
+    for v, color in enumerate([MUTED, PALETTE[0], PALETTE[1]]):
+        svg.add(svg.group(cells[v], fill=color, rx=radius))
+    return svg
+
+
 ############
 
 def ints(constant_id: str, prefix: str) -> list[int]:
@@ -2296,6 +2330,7 @@ FAMILIES: dict[str, tuple[str, Callable[[str], Svg | None]]] = {
     "equiangular-lines": ("equiangular-lines-", lambda c: render_equiangular_lines(c, *ints(c, "equiangular-lines-"))),
     "unit-distance": ("unit-distance-", lambda c: render_unit_distance(c, *ints(c, "unit-distance-"))),
     "binary-code": ("binary-code-", lambda c: render_binary_code(c, *ints(c, "binary-code-"))),
+    "ternary-covering-code": ("ternary-covering-code-", lambda c: render_ternary_covering_code(c, *ints(c, "ternary-covering-code-"))),
 }
 
 
