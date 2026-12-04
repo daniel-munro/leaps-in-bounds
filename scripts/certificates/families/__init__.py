@@ -12,6 +12,7 @@ from ..errors import CertificateError
 from ..family import Family
 from ..generator import GeneratorOutput, generated_witness
 from . import (
+    binary_code,
     book_ramsey,
     busy_beaver,
     cage,
@@ -84,6 +85,7 @@ FAMILIES: dict[str, Family] = {
     **moser_worm.FAMILIES,
     **equiangular_lines.FAMILIES,
     **unit_distance.FAMILIES,
+    **binary_code.FAMILIES,
 }
 
 
