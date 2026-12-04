@@ -1,0 +1,18 @@
+constant: binary-code-14-8
+bound: lower
+value: 8
+kind: witness
+witness:
+  format: codewords
+  data: |
+    00000000000000
+    00000011111111
+    00111100001111
+    00111111110000
+    11001100110011
+    11001111001100
+    11110000111100
+    11110011000011
+submitted_by: daniel-munro
+date: 2026-12-04
+notes: 'The first-order Reed-Muller code RM(1, 4) shortened to length 14: a linear [14, 3, 8] code.'

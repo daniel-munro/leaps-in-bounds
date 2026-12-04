@@ -2307,6 +2307,41 @@ taghiyev-2026-11-10-cages:
   notes: "Ten graphs as sparse6 files: (15,7) 7136, (16,7) 7920, (16,8) 8064, (5,11) 2656, (6,11) 7780, (9,11) 74368, (7,9) 9324, (6,10) 6250, (4,13) 6757 and (4,14) 9792. Nine were downloaded on 2026-12-01 and checked here. (16,8) 8064 has no row, since bamberg-bishnoi-royle-2017 already gives 8032; the deposit compares it with 8092. Its file wasn't downloaded. The deposit says the search used AI models."
   added_by: himin397
 
+polacek-hog-2026:
+  string: "P. Poláček, October 2026 construction for the (3,16) cage problem, posted by House of Graphs."
+  date: "2026-10-21"
+  url: "https://houseofgraphs.org/meta-directory/cages"
+  notes: "Dated by the public update on House of Graphs."
+  added_by: gimdusun384-ops
+
+jooken-hog-2026:
+  string: "J. Jooken, November 2026 constructions for the cage problem, posted by House of Graphs."
+  date: "2026-11-07"
+  url: "https://houseofgraphs.org/meta-directory/cages"
+  notes: "Dated by the public update on House of Graphs."
+  added_by: gimdusun384-ops
+
+stubbe-hog-2026:
+  string: "L. Stubbe, November 2026 constructions for the cage problem, posted by House of Graphs."
+  date: "2026-11-27"
+  url: "https://houseofgraphs.org/meta-directory/cages"
+  notes: "Dated by the public update on House of Graphs."
+  added_by: gimdusun384-ops
+
+saint-hog-2026:
+  string: "P. Saint, Two new record graphs for the cage problem, as posted by House of Graphs."
+  date: "2026-11-25"
+  url: "https://houseofgraphs.org/meta-directory/cages"
+  notes: "Dated by the public update on House of Graphs."
+  added_by: gimdusun384-ops
+
+millions-hog-2026:
+  string: "M. Millions, Six regular graphs of girth 7 below the listed cage upper bounds, as posted by House of Graphs."
+  date: "2026-11-30"
+  url: "https://houseofgraphs.org/meta-directory/cages"
+  notes: "Dated by the public update on House of Graphs."
+  added_by: gimdusun384-ops
+
 # Disk covering problem
 
 bezdek-1983:
@@ -8138,37 +8173,341 @@ bateman-erdos-1951:
   notes: "Studies points in a disk with one at the center. Its example of 19 points (the center, 6 at distance 1 and 12 at distance 2 cos 15°, mutually at least 1 apart) is the optimal packing of 19 circles, R = 1 + 4 cos 15° = 1 + sqrt(2) + sqrt(6), though stated for the other problem (r(19) <= 2 cos 15°)."
   added_by: daniel-munro
 
-polacek-hog-2026:
-  string: "P. Poláček, October 2026 construction for the (3,16) cage problem, posted by House of Graphs."
+# Binary codes A(n,d)
+
+brouwer-binary-codes-table:
+  string: "A.E. Brouwer, Small binary codes: Table of general binary codes, https://aeb.win.tue.nl/codes/binary-1.html (formerly www.win.tue.nl/~aeb/codes/binary-1.html), version of 2026-11-22, read through the Internet Archive, with earlier versions from 2001-04-10 on."
+  date: "2026-11-22"
+  url: "https://web.archive.org/web/20261122183428/https://aeb.win.tue.nl/codes/binary-1.html"
+  notes: "An updated version of Table I of Best, Brouwer, MacWilliams, Odlyzko and Sloane (1978), with columns for d > 10, which it calls rather trivial, and n = 25 to 28 taken from Agrell, Vardy and Zeger (2001). The text below the table lists the improvements since 1978 with their sources. Versions from 2001-04-10 to 2026-11-22 (21 snapshots) were compared to date changes. It doesn't explain A(17,4) >= 3072, A(19,4) >= 12288 (Milshtein, arXiv:2610.23626), A(23,4) >= 163840 (Laaksonen and Östergård, arXiv:1604.06022v3), A(25,6) >= 20480 and A(26,6) >= 40960 (shortenings of Chen's A(27,6) >= 81920), A(25,10) >= 176 and A(26,10) >= 270 (Kaikkonen 1998, per the Litsyn-Rains-Sloane table), or A(28,10) <= 3170, shown from 2010 to 2013."
+  added_by: daniel-munro
+
+litsyn-rains-sloane-table:
+  string: "S. Litsyn, E.M. Rains and N.J.A. Sloane, Table of Nonlinear Binary Codes, http://www.eng.tau.ac.il/~litsyn/tableand/ (last updated 1999-11-24), read through the Internet Archive (version of 2001-05-01)."
+  date: "1999-11-24"
+  url: "https://web.archive.org/web/20010501212123/http://www.eng.tau.ac.il:80/~litsyn/tableand/"
+  notes: "Lower bounds on A(n,d) for odd d, with the construction type and a reference for each, based on Litsyn's table in the Handbook of Coding Theory (1998). Agrell, Vardy and Zeger (2001) copied their lower bounds for n <= 28 from it. References: https://web.archive.org/web/20010411024130/http://www.eng.tau.ac.il:80/~litsyn/tableand/refs.html."
+  added_by: daniel-munro
+
+agrell-vardy-zeger-tables:
+  string: "E. Agrell, A. Vardy and K. Zeger, Tables of binary block codes: Bounds for unrestricted binary codes, electronic supplement to their 2001 paper, https://webfiles.portal.chalmers.se/s2/research/kit/bounds/unr.html (retrieved 2026-12-03; last updated 2004-07-08), with the version of 2001-06-20 read through the Internet Archive."
+  date: "2004-07-08"
+  url: "https://webfiles.portal.chalmers.se/s2/research/kit/bounds/unr.html"
+  notes: "Table history: web version of the 2001 paper's table published 2001-03-02; 6 updates from the Mounits-Etzion-Litsyn preprint included 2001-06-01; 10 from its published version 2003-10-28; 11 from Schrijver's Terwilliger algebra preprint (April 2004) 2004-07-08. Superscripts give the method of each upper bound (M for Mounits-Etzion-Litsyn). No longer updated."
+  added_by: daniel-munro
+
+best-et-al-1976:
+  string: "M.R. Best, A.E. Brouwer, F.J. MacWilliams, A.M. Odlyzko and N.J.A. Sloane, Bounds for binary codes of length less than 25, Mathematisch Centrum report ZN 66/76 (1976); published in IEEE Transactions on Information Theory 24 (1978) 81-93."
+  date: "1976"
+  url: "https://ir.cwi.nl/pub/6624/6624D.pdf"
+  doi: "https://doi.org/10.1109/TIT.1978.1055827"
+  notes: "Read the preprint (CWI repository; the published version wasn't available). Table 1 (p. 23) gives A(n,d) for n <= 24 and d = 4 to 10, with a key: Hamming, Golay, Julin and Sloane-Whitehead, Nordstrom-Robinson, Sloane-Reddy-Chen, Alltop and Hadamard codes for lower bounds, Theorems 4, 6 and 9 and linear programming for upper bounds. Theorem 9: A(17,8) = 36 or 37. The published table may differ in places: Brouwer's table, an updated version of the published one, agrees with the preprint wherever no later improvement is listed. Its A(24,4) <= 344636 is weaker than Johnson's 344308 (1971), which Agrell, Vardy and Zeger say later tables overlooked, so it has no row."
+  added_by: daniel-munro
+
+johnson-1971:
+  string: "S.M. Johnson, On upper bounds for unrestricted binary error-correcting codes, IEEE Transactions on Information Theory 17 (1971) 466-478."
+  date: "1971-07"
+  doi: "https://doi.org/10.1109/TIT.1971.1054656"
+  notes: "Not read. Agrell, Vardy and Zeger (2001, Section II) say A(24,4) <= 344308 was known to Johnson (Table I) in 1971 but was overlooked in later tables."
+  added_by: daniel-munro
+
+hamming-1950:
+  string: "R.W. Hamming, Error detecting and error correcting codes, Bell System Technical Journal 29 (1950) 147-160."
+  date: "1950-04"
+  doi: "https://doi.org/10.1002/j.1538-7305.1950.tb00463.x"
+  notes: "Not read. Credited through the Litsyn-Rains-Sloane table for the shortened Hamming codes giving A(n,4) >= 2^(n-6) for n = 25 to 28."
+  added_by: daniel-munro
+
+golay-1949:
+  string: "M.J.E. Golay, Notes on digital coding, Proceedings of the IRE 37 (1949) 657."
+  date: "1949-06"
+  notes: "Not read. Credited through the Litsyn-Rains-Sloane table for A(24,7) >= 4096 (the Golay code), hence A(25,8) >= 4096."
+  added_by: daniel-munro
+
+karlin-1969:
+  string: "M. Karlin, New binary coding results by circulants, IEEE Transactions on Information Theory 15 (1969) 81-92."
+  date: "1969-01"
+  doi: "https://doi.org/10.1109/TIT.1969.1054261"
+  notes: "Not read. Credited through the Litsyn-Rains-Sloane table for a [27,14,7] code, hence A(26,8) >= 4096, A(27,8) >= 8192 and A(28,8) >= 16384."
+  added_by: daniel-munro
+
+sloane-seidel-1970:
+  string: "N.J.A. Sloane and J.J. Seidel, A new family of nonlinear codes obtained from conference matrices, Annals of the New York Academy of Sciences 175 (1970) 363-365."
+  date: "1970-09"
+  doi: "https://doi.org/10.1111/j.1749-6632.1970.tb56492.x"
+  notes: "Not read. Credited through the Litsyn-Rains-Sloane table for A(24,11) >= 52, hence A(25,12) >= 52. Date is the month of the issue (September 1970)."
+  added_by: daniel-munro
+
+helgert-stinaff-1973:
+  string: "H.J. Helgert and R.D. Stinaff, Minimum-distance bounds for binary linear codes, IEEE Transactions on Information Theory 19 (1973) 344-356."
+  date: "1973-05"
+  doi: "https://doi.org/10.1109/TIT.1973.1055009"
+  notes: "Not read. Credited through the Litsyn-Rains-Sloane table for a [26,7,11] code, hence A(26,12) >= 64 and A(27,12) >= 128. Ota, Osa and Harada (2026) credit A(26,12) >= 64 to Levenshtein's lexicodes (1960) instead."
+  added_by: daniel-munro
+
+piret-1980:
+  string: "P. Piret, Good linear codes of length 27 and 28, IEEE Transactions on Information Theory 26 (1980) 227."
+  date: "1980-03"
+  doi: "https://doi.org/10.1109/TIT.1980.1056161"
+  notes: "Not read. Credited through the Litsyn-Rains-Sloane table for a cyclic [27,10,9] code, hence A(27,10) >= 512 and A(28,10) >= 1024."
+  added_by: daniel-munro
+
+chen-1991:
+  string: "C.L. Chen, Construction of some binary linear codes of minimum distance five, IEEE Transactions on Information Theory 37 (1991) 1429-1432."
+  date: "1991-09"
+  doi: "https://doi.org/10.1109/18.133262"
+  notes: "Not read. Credited through the Litsyn-Rains-Sloane table for a [33,23,5] code, whose shortenings give A(n,6) >= 2^(n-11) for n = 25 to 28. The same sizes follow from shortened extended BCH codes [32,21,6], so these bounds are probably much older than 1991."
+  added_by: daniel-munro
+
+best-1980:
+  string: "M.R. Best, Binary codes with a minimum distance of four, IEEE Transactions on Information Theory 26 (1980) 738-742."
+  date: "1980-11"
+  doi: "https://doi.org/10.1109/TIT.1980.1056269"
+  notes: "Not read (paywalled). Brouwer's table credits it with A(10,4) = 40 (the Best code) and A(20,4) >= 20480."
+  added_by: daniel-munro
+
+van-pul-1982:
+  string: "C.L.M. van Pul, On bounds on codes, Master's thesis, Department of Mathematics and Computing Science, Eindhoven University of Technology, August 1982."
+  date: "1982-08"
+  notes: "Not read. Agrell, Vardy and Zeger (2001, Section II) and Brouwer's table credit it (pp. 32-39) with A(18,8) <= 72, A(21,10) <= 48 and A(22,10) <= 88, by linear programming with constraints derived for these parameters."
+  added_by: daniel-munro
+
+romanov-1983:
+  string: "A.M. Romanov, New binary codes with minimal distance 3 (in Russian), Problemy Peredachi Informatsii 19:3 (1983) 101-102."
+  date: "1983"
+  url: "https://www.mathnet.ru/eng/ppi1192"
+  notes: "Received 1982-11-23. Theorem 1: a (16, 2720, 3) code, so A(17,4) >= 2720, built with the |u|v| construction from words of length 9 of weight 0, 3, 6, 9 (using 7 disjoint Steiner triple systems S(9,3,2)) and cosets of the (7,16,3) Hamming code. It improves the Sloane-Whitehead code (2560 words)."
+  added_by: daniel-munro
+
+honkala-1987:
+  string: "I. Honkala, Bounds for binary constant weight and covering codes, Licentiate thesis, Department of Mathematics, University of Turku, March 1987."
+  date: "1987-03"
+  notes: "Not read. Agrell, Vardy and Zeger (2001, Section II) and Brouwer's table credit it (pp. 25-27) with A(25,12) <= 56 and A(26,12) <= 98."
+  added_by: daniel-munro
+
+hamalainen-1988:
+  string: "H.O. Hämäläinen, Two new binary codes with minimum distance three, IEEE Transactions on Information Theory 34 (1988) 875."
+  date: "1988-07"
+  doi: "https://doi.org/10.1109/18.9787"
+  notes: "Not read (paywalled). Brouwer's table credits it with A(19,4) >= 10496 (an (18, 10496, 3) code)."
+  added_by: daniel-munro
+
+kaikkonen-1989:
+  string: "M.K. Kaikkonen, A new four-error-correcting code of length 20, IEEE Transactions on Information Theory 35 (1989) 1344."
+  date: "1989-11"
+  doi: "https://doi.org/10.1109/18.45298"
+  notes: "Not read (paywalled). Brouwer's table credits it with A(21,10) >= 42 (a (20, 42, 9) code)."
+  added_by: daniel-munro
+
+etzion-1991:
+  string: "T. Etzion, a (17, 5312, 3) code (1991), described in G. Cohen, I. Honkala, S. Litsyn and A. Lobstein, Covering Codes, North-Holland (1997) p. 58."
+  date: "1991"
+  notes: "Not read. Brouwer's table credits Etzion with A(18,4) >= 5312 (1991), with the description in Covering Codes; the Litsyn-Rains-Sloane table cites a personal communication of 1992. Date is the year only."
+  added_by: daniel-munro
+
+kaikkonen-1998:
+  string: "M.K. Kaikkonen, Codes from affine permutation groups, Designs, Codes and Cryptography 15 (1998) 183-186."
+  date: "1998-11"
+  doi: "https://doi.org/10.1023/A:1008315701179"
+  notes: "Read. Table 1 gives codes from affine permutation groups proving A(22,10) >= 50, A(23,10) >= 76, A(25,10) >= 166, A(26,10) >= 270, A(29,10) >= 1460 and A(28,12) >= 178 (received 1997-05-01). The Litsyn-Rains-Sloane table credits it, citing a 1997 preprint, with A(25,10) >= 176 rather than 166; Brouwer's table had 176 by 2001, so the 176 row cites that table as its source."
+  added_by: daniel-munro
+
+ostergard-baicheva-kolev-1999:
+  string: "P.R.J. Östergård, T. Baicheva and E. Kolev, Optimal binary one-error-correcting codes of length 10 have 72 codewords, IEEE Transactions on Information Theory 45 (1999) 1229-1231."
+  date: "1999-05"
+  doi: "https://doi.org/10.1109/18.761273"
+  notes: "Not read (paywalled). Agrell, Vardy and Zeger (2001) and Brouwer's table credit it with A(11,4) <= 72 and A(12,4) <= 144, by computer search."
+  added_by: daniel-munro
+
+agrell-vardy-zeger-2001:
+  string: "E. Agrell, A. Vardy and K. Zeger, A table of upper bounds for binary codes, IEEE Transactions on Information Theory 47 (2001) 3004-3006."
+  date: "2001-03-02"
+  url: "https://publications.lib.chalmers.se/records/fulltext/14987/local_14987.pdf"
+  doi: "https://doi.org/10.1109/18.959279"
+  notes: "Submitted 2001-02-28; dated by the web version of its table (2001-03-02, per the table history of the authors' web tables); published November 2001. Read the Chalmers copy. Table I: bounds on A(n,d) for n <= 28, with new upper bounds A(21,4) <= 43689, A(22,4) <= 87378, A(22,6) <= 6941 and A(23,4) <= 173491, and all upper bounds for n = 25 to 28 (lower bounds taken from Litsyn's table). Section II credits A(24,4) <= 344308 to Johnson (1971), A(18,8) <= 72, A(21,10) <= 48 and A(22,10) <= 88 to van Pul (1982), A(25,12) <= 56 and A(26,12) <= 98 to Honkala (1987), and A(11,4) <= 72 and A(12,4) <= 144 to Östergård, Baicheva and Kolev (1999)."
+  added_by: daniel-munro
+
+mounits-etzion-litsyn-2001:
+  string: "B. Mounits, T. Etzion and S. Litsyn, Improved upper bounds on sizes of codes, preprint, May 2001."
+  date: "2001-05"
+  notes: "Not read (not online). Brouwer's table and the Agrell-Vardy-Zeger web tables (updates of 2001-06-01) credit it with A(23,4) <= 173015, A(26,6) <= 84260, A(27,6) <= 157286, A(25,8) <= 5557, A(26,8) <= 9673 and A(26,10) <= 990. Published as mounits-etzion-litsyn-2002."
+  added_by: daniel-munro
+
+mounits-etzion-litsyn-2002:
+  string: "B. Mounits, T. Etzion and S. Litsyn, Improved upper bounds on sizes of codes, IEEE Transactions on Information Theory 48 (2002) 880-886."
+  date: "2002-04"
+  doi: "https://doi.org/10.1109/18.992776"
+  notes: "Not read (paywalled). Brouwer's table credits the published version with A(21,4) <= 43688, A(25,4) <= 599184, A(27,6) <= 157285, A(26,8) <= 9672, A(28,8) <= 32204 and A(26,10) <= 989. The Agrell-Vardy-Zeger web tables also mark A(22,4) <= 87376, A(26,4) <= 1198368, A(27,4) <= 2396736 and A(28,4) <= 4793472 as from it (twice the bounds for n - 1)."
+  added_by: daniel-munro
+
+ostergard-2003:
+  string: "P.R.J. Östergård, Two new four-error-correcting binary codes, Designs, Codes and Cryptography 36 (2005) 327-329."
+  date: "2003-08"
+  doi: "https://doi.org/10.1007/s10623-004-1723-3"
+  notes: "Read. Unions of cosets of linear codes of dimension 3, given by generator matrices and coset leaders, proving A(21,9) = A(22,10) >= 64 and A(22,9) = A(23,10) >= 80 (received 2003-06-24). Dated by Brouwer's table, which lists it as a 2003 preprint in its version of 2003-08-18."
+  added_by: daniel-munro
+
+elssel-zimmermann-2003:
+  string: "K. Elssel and K.-H. Zimmermann, Two new nonlinear binary codes, IEEE Transactions on Information Theory 51 (2005) 1189-1190."
+  date: "2003-08"
+  doi: "https://doi.org/10.1109/TIT.2004.842767"
+  notes: "Not read (paywalled). Brouwer's table lists it as a preprint in its version of 2003-08-18, which dates it, crediting A(26,10) >= 384; A(25,10) >= 192 appears in the table at the same time, and Schrijver (2005, Section II) credits both to it."
+  added_by: daniel-munro
+
+schrijver-2004:
+  string: "A. Schrijver, New code upper bounds from the Terwilliger algebra and semidefinite programming, IEEE Transactions on Information Theory 51 (2005) 2859-2866 (preprint 2004)."
+  date: "2004-03"
+  url: "https://ir.cwi.nl/pub/14098/14098B.pdf"
+  doi: "https://doi.org/10.1109/TIT.2005.851748"
+  notes: "Read the CWI copy. Table I: A(19,6) <= 1280, A(23,6) <= 13766, A(25,6) <= 47998, A(19,8) <= 142, A(20,8) <= 274, A(25,8) <= 5477, A(27,8) <= 17768, A(28,8) <= 32151, A(22,10) <= 87, A(25,10) <= 503, A(26,10) <= 886. Dated by Schrijver's personal communication of March 2004 reported in Brouwer's table, which gave A(25,6) <= 48008 and A(26,10) <= 859 for the last two; Brouwer notes that the preprint improved the first to 47998 but worsened the second to 886, so 859 has no row. Laurent's preprint of 2005-01-24 already quotes 47998."
+  added_by: daniel-munro
+
+laurent-2005:
+  string: "M. Laurent, Strengthened semidefinite programming bounds for codes, Mathematical Programming 109 (2007) 239-261."
+  date: "2005-01-24"
+  url: "https://optimization-online.org/wp-content/uploads/2005/02/1055.pdf"
+  doi: "https://doi.org/10.1007/s10107-006-0030-3"
+  notes: "Read the preprint dated 2005-01-24 (Optimization Online). Section 3.3.4 (table on p. 16): A(20,8) <= 273 and A(25,6) <= 47997, one better than Schrijver's bound."
+  added_by: daniel-munro
+
+mounits-etzion-litsyn-2005:
+  string: "B. Mounits, T. Etzion and S. Litsyn, New upper bounds on codes via association schemes and linear programming, Advances in Mathematics of Communications 1 (2007) 173-195, arXiv:cs/0508107."
+  date: "2005-08-24"
+  url: "https://arxiv.org/abs/cs/0508107"
+  doi: "https://doi.org/10.3934/amc.2007.1.173"
+  notes: "Read arXiv v1 (titled New upper bounds on A(n,d)). A(22,3) <= 172361 and A(24,5) <= 47538 (after Theorem 8) and A(21,3) <= 87333 (after Theorem 11), so A(23,4) <= 172361, A(25,6) <= 47538 and A(22,4) <= 87333."
+  added_by: daniel-munro
+
+haas-2008:
+  string: "W. Haas, On the failing cases of the Johnson bound for error-correcting codes, Electronic Journal of Combinatorics 15 (2008) #R55."
+  date: "2008-04-18"
+  url: "https://www.combinatorics.org/ojs/index.php/eljc/article/view/v15i1r55"
+  doi: "https://doi.org/10.37236/779"
+  notes: "Submitted 2008-03-04, published 2008-04-18. Read. A(19,3) <= 26168 and A(27,3) <= 4792950, so A(20,4) <= 26168 and A(28,4) <= 4792950."
+  added_by: daniel-munro
+
+gijswijt-schrijver-2009:
+  string: "D.C. Gijswijt and A. Schrijver, A(20,8) = 256 by semidefinite programming, personal communication from A. Schrijver to A.E. Brouwer (2009), reported in Brouwer's table of general binary codes."
+  date: "2009"
+  notes: "Brouwer's table: A(20,8) = 256, via semidefinite programming by Gijswijt and Schrijver (pers. comm. A. Schrijver, 2009). Published in gijswijt-mittelmann-schrijver-2010. Date is the year only."
+  added_by: daniel-munro
+
+gijswijt-mittelmann-schrijver-2010:
+  string: "D.C. Gijswijt, H.D. Mittelmann and A. Schrijver, Semidefinite code bounds based on quadruple distances, IEEE Transactions on Information Theory 58 (2012) 2697-2705, arXiv:1005.4959."
+  date: "2010-05-26"
+  url: "https://arxiv.org/abs/1005.4959"
+  doi: "https://doi.org/10.1109/TIT.2012.2184845"
+  notes: "Read arXiv v1. Table 1 (p. 3): new upper bounds A(18,6) <= 673, A(19,6) <= 1237, A(20,6) <= 2279, A(23,6) <= 13674, A(19,8) <= 135, A(20,8) <= 256, A(25,8) <= 5421, A(26,8) <= 9275, A(21,10) <= 47, A(22,10) <= 84, A(24,10) <= 268, A(25,10) <= 466, A(26,10) <= 836, A(27,10) <= 1585, A(25,12) <= 55, A(26,12) <= 96. The published version adds A(27,8) <= 17099 and A(28,10) <= 2817 (gijswijt-mittelmann-schrijver-2012)."
+  added_by: daniel-munro
+
+gijswijt-mittelmann-schrijver-2012:
+  string: "D.C. Gijswijt, H.D. Mittelmann and A. Schrijver, Semidefinite code bounds based on quadruple distances, IEEE Transactions on Information Theory 58 (2012) 2697-2705 (published version)."
+  date: "2012-05"
+  doi: "https://doi.org/10.1109/TIT.2012.2184845"
+  notes: "Not read (paywalled). Brouwer's table credits the published version with A(27,8) <= 17099 and A(28,10) <= 2817, which aren't in arXiv v1 (gijswijt-mittelmann-schrijver-2010). Brouwer's table showed A(27,8) <= 17099 from its version of 2013-01-15 and A(28,10) <= 2817 from 2014-07-01."
+  added_by: daniel-munro
+
+ostergard-2011:
+  string: "P.R.J. Östergård, On the size of optimal three-error-correcting binary codes of length 16, IEEE Transactions on Information Theory 57 (2011) 6824-6826."
+  date: "2011-01"
+  doi: "https://doi.org/10.1109/TIT.2011.2144955"
+  notes: "Not read (paywalled). Brouwer's table credits it (as a preprint of January 2011, listed in its version of 2011-01-15) with A(17,8) = 36."
+  added_by: daniel-munro
+
+van-der-zee-2012:
+  string: "H. van der Zee, A(26,8) >= 4104, personal communication to A.E. Brouwer (2012-01-29), reported in Brouwer's table of general binary codes."
+  date: "2012-01-29"
+  notes: "Brouwer's table: the lower bound A(26,8) >= 4104 is due to Henk van der Zee (pers. comm., 29 Jan 2012). No public code found."
+  added_by: daniel-munro
+
+kim-toan-2012:
+  string: "H.K. Kim and P.T. Toan, Improved semidefinite programming bound on sizes of codes, IEEE Transactions on Information Theory 59 (2013) 7337-7345, arXiv:1212.3467."
+  date: "2012-12-14"
+  url: "https://arxiv.org/abs/1212.3467"
+  doi: "https://doi.org/10.1109/TIT.2013.2277714"
+  notes: "Read arXiv v1. Abstract and Section 1: A(18,8) <= 71 and A(19,8) <= 131."
+  added_by: daniel-munro
+
+ostergard-2013:
+  string: "P.R.J. Östergård, On optimal binary codes with unbalanced coordinates, Applicable Algebra in Engineering, Communication and Computing 24 (2013) 197-200."
+  date: "2013-06-28"
+  doi: "https://doi.org/10.1007/s00200-013-0189-9"
+  notes: "Read. Theorem 3: A(17,7) = A(18,8) <= 68, by classifying codes with unbalanced coordinates. Dated by its online publication."
+  added_by: daniel-munro
+
+milshtein-2015:
+  string: "M. Milshtein, A new binary code of length 16 and minimum distance 3, Information Processing Letters 115 (2015) 975-976."
+  date: "2015-07-09"
+  doi: "https://doi.org/10.1016/j.ipl.2015.07.001"
+  notes: "Read. A (16, 2816, 3) code, so A(17,4) >= 2816, by the construction (1) of the paper from a (16, 2720, 3) code. Received 2015-05-29, online 2015-07-09."
+  added_by: daniel-munro
+
+laaksonen-ostergard-2016:
+  string: "A. Laaksonen and P.R.J. Östergård, Constructing error-correcting binary codes using transitive permutation groups, Discrete Applied Mathematics 233 (2017) 65-70, arXiv:1604.06022."
+  date: "2016-04-20"
+  url: "https://arxiv.org/abs/1604.06022v1"
+  doi: "https://doi.org/10.1016/j.dam.2017.08.022"
+  notes: "Read arXiv v1: a (21, 81920, 3) code from a permutation group of degree 42 and 16 orbit representatives, and its (20, 40960, 3) shortening, so A(22,4) >= 81920 and A(21,4) >= 40960. Later versions: laaksonen-ostergard-2016-v2 and -v3."
+  added_by: daniel-munro
+
+laaksonen-ostergard-2016-v2:
+  string: "A. Laaksonen and P.R.J. Östergård, Constructing error-correcting binary codes using transitive permutation groups, arXiv:1604.06022v2."
+  date: "2016-04-25"
+  url: "https://arxiv.org/abs/1604.06022v2"
+  notes: "Read. Adds A(17,3) >= 5632, so A(18,4) >= 5632, improving 5312."
+  added_by: daniel-munro
+
+laaksonen-ostergard-2016-v3:
+  string: "A. Laaksonen and P.R.J. Östergård, Constructing error-correcting binary codes using transitive permutation groups, arXiv:1604.06022v3."
+  date: "2016-07-18"
+  url: "https://arxiv.org/abs/1604.06022v3"
+  notes: "Read. Table 1 and Section 3: A(24,4) >= 327680 (hence A(23,4) >= 163840 by shortening), A(24,10) >= 136 and A(25,6) >= 17920 (a (24, 17920, 5) code), each with group generators and orbit representatives; Table 1 gives the old bounds 294912, 147456, 128 and 16384 as from Best et al. (1978)."
+  added_by: daniel-munro
+
+ostergard-2018:
+  string: "P.R.J. Östergård, The sextuply shortened binary Golay code is optimal, Designs, Codes and Cryptography 87 (2019) 341-347."
+  date: "2018-08-13"
+  doi: "https://doi.org/10.1007/s10623-018-0532-z"
+  notes: "Read. Theorem 3.1: A(18,8) = 64, and A(19,8) = 128, computer-aided. Its introduction confirms the earlier steps A(18,8) <= 74 (Best et al.) and 72 (van Pul). Dated by its online publication."
+  added_by: daniel-munro
+
+milshtein-2019:
+  string: "M. Milshtein, A new two-error-correcting binary code of length 16, Cryptography and Communications 12 (2020) 71-75."
+  date: "2019-04-24"
+  doi: "https://doi.org/10.1007/s12095-019-00365-7"
+  notes: "Read. A (16, 258, 5) code, so A(17,6) >= 258: 129 words found by tabu search, listed in Table 1, with their complements. Brouwer's version of 2019-03-28 already listed the bound from Milshtein's email of 2018-11-27. Dated by the paper's online publication."
+  added_by: daniel-munro
+
+tseng-lai-yu-2022:
+  string: "P.-C. Tseng, C.-Y. Lai and W.-H. Yu, Semidefinite programming bounds for binary codes from a split Terwilliger algebra, Designs, Codes and Cryptography 91 (2023) 3241-3262, arXiv:2203.06568."
+  date: "2022-03-13"
+  url: "https://arxiv.org/abs/2203.06568"
+  doi: "https://doi.org/10.1007/s10623-023-01250-4"
+  notes: "Read arXiv v1 and v4. A(18,4) <= 6551, verified with an error bound (Theorem 19 in v4). Versions 1 to 3 also report A(19,4) <= 13087 numerically, which the authors couldn't verify; v4 drops it from the abstract, and it has no row."
+  added_by: daniel-munro
+
+ota-osa-harada-2026:
+  string: "K. Ota, T. Osa and T. Harada, Three improved lower bounds for binary error-correcting codes, arXiv:2610.11609."
+  date: "2026-10-08"
+  url: "https://arxiv.org/abs/2610.11609"
+  notes: "Read. Proposition 3.1 and Table 1: (22, 84, 9), (24, 196, 9) and (25, 65, 11) codes, listed in full in Section 4, so A(23,10) >= 84, A(25,10) >= 196 and A(26,12) >= 65. Previous bounds 80 (Östergård 2005), 192 (Elssel and Zimmermann 2005) and 64 (Levenshtein 1960)."
+  added_by: daniel-munro
+
+milshtein-2026:
+  string: "M. Milshtein, Four new single-error-correcting binary codes, arXiv:2610.23626, with generator matrices and coset leaders at https://doi.org/10.5281/zenodo.21633500."
+  date: "2026-10-16"
+  url: "https://arxiv.org/abs/2610.23626"
+  notes: "Read. Table 1: (16, 3072, 3), (17, 6144, 3), (18, 12288, 3) and (19, 24576, 3) codes, unions of cosets of linear codes found by tabu search, so A(17,4) >= 3072, A(18,4) >= 6144, A(19,4) >= 12288 and A(20,4) >= 24576. arXiv v1 submitted 2026-10-16 15:33 UTC; the Zenodo record was created 2026-10-16 15:21 UTC. Brouwer's table credits A(18,4) >= 6144 to Sanchez (email of 2026-10-17) and calls Milshtein's A(20,4) >= 24576 simultaneous."
+  added_by: daniel-munro
+
+sanchez-2026:
+  string: "O. Sanchez, A(18,4) >= 6144, personal communication to A.E. Brouwer (email, 2026-10-17), reported in Brouwer's table of general binary codes."
+  date: "2026-10-17"
+  notes: "Brouwer's table: the Gray image of a Z4 code of length 9 and minimum Lee distance 4, made of 96 cosets of a 64-element submodule with all entries in {0,2}. One day after Milshtein's arXiv:2610.23626 (A(17,3) >= 6144), so it has no row."
+  added_by: daniel-munro
+
+chen-2026:
+  string: "Z. Chen, new lower bounds on A(n,d), personal communication to A.E. Brouwer (email, 2026-10-21), reported in Brouwer's table of general binary codes."
   date: "2026-10-21"
-  url: "https://houseofgraphs.org/meta-directory/cages"
-  notes: "Dated by the public update on House of Graphs."
-  added_by: gimdusun384-ops
-
-jooken-hog-2026:
-  string: "J. Jooken, November 2026 constructions for the cage problem, posted by House of Graphs."
-  date: "2026-11-07"
-  url: "https://houseofgraphs.org/meta-directory/cages"
-  notes: "Dated by the public update on House of Graphs."
-  added_by: gimdusun384-ops
-
-stubbe-hog-2026:
-  string: "L. Stubbe, November 2026 constructions for the cage problem, posted by House of Graphs."
-  date: "2026-11-27"
-  url: "https://houseofgraphs.org/meta-directory/cages"
-  notes: "Dated by the public update on House of Graphs."
-  added_by: gimdusun384-ops
-
-saint-hog-2026:
-  string: "P. Saint, Two new record graphs for the cage problem, as posted by House of Graphs."
-  date: "2026-11-25"
-  url: "https://houseofgraphs.org/meta-directory/cages"
-  notes: "Dated by the public update on House of Graphs."
-  added_by: gimdusun384-ops
-
-millions-hog-2026:
-  string: "M. Millions, Six regular graphs of girth 7 below the listed cage upper bounds, as posted by House of Graphs."
-  date: "2026-11-30"
-  url: "https://houseofgraphs.org/meta-directory/cages"
-  notes: "Dated by the public update on House of Graphs."
-  added_by: gimdusun384-ops
+  notes: "Brouwer's table: A(28,12) >= 192, A(21,6) >= 3072, A(27,6) >= 81920 and A(28,6) >= 139264. The table's A(25,6) >= 20480 and A(26,6) >= 40960, which its text doesn't explain, follow from A(27,6) >= 81920 by shortening (A(n-1,d) >= A(n,d)/2); they are credited here as corollaries. No public paper or code found."
+  added_by: daniel-munro

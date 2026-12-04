@@ -37,6 +37,7 @@ from typing import Any, Callable, Iterable, Sequence
 
 import yaml
 
+from certificates.families.binary_code import minimum_distance_from, orbit_closure as code_orbit_closure, read_codewords, read_symmetries as read_code_symmetries
 from certificates.families.book_ramsey import largest_book
 from certificates.families.cap_set import is_cap, read_ternary_points
 from certificates.families.golomb import read_marks
@@ -2217,6 +2218,34 @@ def render_equiangular_lines(constant_id: str, d: int) -> Svg | None:
     return svg
 
 
+def render_binary_code(constant_id: str, n: int, d: int) -> Svg | None:
+    """The codewords of the best known code, one per row in increasing order,
+    with a filled square for each 1, in side-by-side blocks of rows when there
+    are many. Drawn only for codes of at most 2048 bits in all."""
+    cert = witness(constant_id, "lower")
+    if cert is None or cert["value"] * n > 2048:
+        return None
+    seeds = read_codewords(read_witness_data(cert), n)
+    code = code_orbit_closure(seeds, read_code_symmetries(cert["witness"].get("symmetries", []), n), n)
+    check(code.size == cert["value"], f"{constant_id}: wrong number of codewords")
+    check(code.size < 2 or minimum_distance_from(code, code) >= d, f"{constant_id}: codewords too close")
+    words = [format(int(w), f"0{n}b") for w in code]
+    blocks = max(1, round(math.sqrt(len(words) / n)))
+    rows = math.ceil(len(words) / blocks)
+    gap = 1.0
+    width = blocks * n + (blocks - 1) * gap
+    svg = Svg(0, 0, width, rows)
+    cells, ones = [], []
+    for k, word in enumerate(words):
+        x0, y = (k // rows) * (n + gap), rows - 1 - k % rows
+        for i, bit in enumerate(word):
+            (ones if bit == "1" else cells).append(svg.rect(x0 + i + 0.06, y + 0.06, 0.88, 0.88))
+    radius = 1.5 if svg.scale >= 10 else 0.5
+    svg.add(svg.group(cells, fill=MUTED, rx=radius))
+    svg.add(svg.group(ones, fill=EDGE, rx=radius))
+    return svg
+
+
 ############
 
 def ints(constant_id: str, prefix: str) -> list[int]:
@@ -2266,6 +2295,7 @@ FAMILIES: dict[str, tuple[str, Callable[[str], Svg | None]]] = {
     "moser-worm": ("moser-worm", render_moser_worm),
     "equiangular-lines": ("equiangular-lines-", lambda c: render_equiangular_lines(c, *ints(c, "equiangular-lines-"))),
     "unit-distance": ("unit-distance-", lambda c: render_unit_distance(c, *ints(c, "unit-distance-"))),
+    "binary-code": ("binary-code-", lambda c: render_binary_code(c, *ints(c, "binary-code-"))),
 }
 
 

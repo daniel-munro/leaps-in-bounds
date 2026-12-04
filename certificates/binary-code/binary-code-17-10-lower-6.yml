@@ -1,0 +1,16 @@
+constant: binary-code-17-10
+bound: lower
+value: 6
+kind: witness
+witness:
+  format: codewords
+  data: |
+    00100000110000011
+    01001111110010100
+    01111100101101101
+    10011110000100010
+    10101011011111001
+    11010001001010111
+submitted_by: daniel-munro
+date: 2026-12-04
+notes: Found by simulated annealing (random words, flipping bits to remove pairs at distance less than 10), run by Claude Opus 5.5.
