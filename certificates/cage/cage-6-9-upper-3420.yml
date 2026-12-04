@@ -1,0 +1,13 @@
+constant: cage-6-9
+bound: upper
+value: 3420
+kind: witness
+witness:
+  format: sparse6
+  file: cage-6-9-upper-3420.s6
+submitted_by: gimdusun384-ops
+date: '2026-12-04'
+notes: 'Published construction credited to P. Saint. Source: https://zenodo.org/records/24522113.
+  Graph downloaded from https://houseofgraphs.org/data/cages/k6_g9_n3420.g6 (graph
+  1); imported and independently checked with OpenAI Codex.'
+source: saint-hog-2026

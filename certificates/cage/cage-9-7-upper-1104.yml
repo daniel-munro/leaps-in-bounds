@@ -1,0 +1,13 @@
+constant: cage-9-7
+bound: upper
+value: 1104
+kind: witness
+witness:
+  format: sparse6
+  file: cage-9-7-upper-1104.s6
+submitted_by: gimdusun384-ops
+date: '2026-12-04'
+notes: 'Published construction credited to F. J. C. T. de Ruiter and N. L. Biggs.
+  Source: https://doi.org/10.37236/4854. Graph downloaded from https://houseofgraphs.org/data/cages/k9_g7_n1104.g6
+  (graph 1); imported and independently checked with OpenAI Codex.'
+source: deruiter-biggs-2015

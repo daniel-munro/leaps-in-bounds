@@ -1,0 +1,13 @@
+constant: cage-5-7
+bound: upper
+value: 152
+kind: witness
+witness:
+  format: sparse6
+  file: cage-5-7-upper-152.s6
+submitted_by: gimdusun384-ops
+date: '2026-12-04'
+notes: 'Published construction credited to Brendan D. McKay and Yang Yuanshen. Source:
+  https://doi.org/10.37236/37. Graph downloaded from https://houseofgraphs.org/data/cages/k5_g7_n152.g6
+  (graph 1); imported and independently checked with OpenAI Codex.'
+source: royle-cages-2001-12

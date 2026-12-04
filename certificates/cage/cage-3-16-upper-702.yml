@@ -1,0 +1,13 @@
+constant: cage-3-16
+bound: upper
+value: 702
+kind: witness
+witness:
+  format: sparse6
+  file: cage-3-16-upper-702.s6
+submitted_by: gimdusun384-ops
+date: '2026-12-04'
+notes: 'Published construction credited to P. Poláček. Source: https://houseofgraphs.org/meta-directory/cages.
+  Graph downloaded from https://houseofgraphs.org/data/cages/k3_g16_n702.g6 (graph
+  1); imported and independently checked with OpenAI Codex.'
+source: polacek-hog-2026

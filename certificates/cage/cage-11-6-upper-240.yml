@@ -1,0 +1,13 @@
+constant: cage-11-6
+bound: upper
+value: 240
+kind: witness
+witness:
+  format: sparse6
+  file: cage-11-6-upper-240.s6
+submitted_by: gimdusun384-ops
+date: '2026-12-04'
+notes: 'Published construction credited to P. K. Wong. Source: https://doi.org/10.1155/S0161171286000704.
+  Graph downloaded from https://houseofgraphs.org/data/cages/k11_g6_n240.g6 (graph
+  1); imported and independently checked with OpenAI Codex.'
+source: wong-1986
