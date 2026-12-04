@@ -45,6 +45,7 @@ from . import (
     square_packing,
     superpermutation,
     tammes,
+    ternary_covering_code,
     unit_distance,
     van_der_waerden,
 )
@@ -86,6 +87,7 @@ FAMILIES: dict[str, Family] = {
     **equiangular_lines.FAMILIES,
     **unit_distance.FAMILIES,
     **binary_code.FAMILIES,
+    **ternary_covering_code.FAMILIES,
 }
 
 

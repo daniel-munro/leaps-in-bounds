@@ -8228,7 +8228,7 @@ hamming-1950:
 golay-1949:
   string: "M.J.E. Golay, Notes on digital coding, Proceedings of the IRE 37 (1949) 657."
   date: "1949-06"
-  notes: "Not read. Credited through the Litsyn-Rains-Sloane table for A(24,7) >= 4096 (the Golay code), hence A(25,8) >= 4096."
+  notes: "Not read. Credited through the Litsyn-Rains-Sloane table for A(24,7) >= 4096 (the Golay code), hence A(25,8) >= 4096, and for the perfect ternary codes that Kéri's table keys as perfect codes, K3(4,1) = 9 and K3(13,1) = 3^10 (Hamming codes) and K3(11,2) = 729 (the ternary Golay code), which this paper gives."
   added_by: daniel-munro
 
 karlin-1969:
@@ -8540,3 +8540,404 @@ chappell-2026-rcn-records:
   url: "https://github.com/rhyschappell/rcn-records"
   notes: "A point set for each n from 3 to 100, improving 58 of the values in Aichholzer's table by 1 to 124 crossings (1002 in all), dated by the repository's only commit (c711665). The README says they were found by an autoresearch-style search with an AI model (Fable 5): remove a point and re-insert it at the best position found. The 73 sets for 28 <= n <= 100 were recounted here on 2026-12-04 and match the repository's table. Cited by xia-2026-bounds."
   added_by: himin397
+
+# Ternary covering codes K_3(n,R)
+
+keri-ternary-covering-table:
+  string: "G. Kéri, Tables for bounds on covering codes: Bounds on K3(n,R), http://www.sztaki.hu/~keri/codes/3_tables.pdf (last updated 2011-11-21), retrieved 2026-12-04, with earlier versions from 2004-10-18 on read through the Internet Archive."
+  date: "2011-11-21"
+  url: "http://www.sztaki.hu/~keri/codes/3_tables.pdf"
+  notes: "Lower and upper bounds on K3(n,R) for n <= 14, with a letter key to the sources, a bibliography (biblio.pdf) and a list of updates since 2004-12-20 on the index page (http://www.sztaki.hu/~keri/codes/index.htm). The table hasn't changed since the update of 2011-11-21 (K3(13,4) <= 335); the copy retrieved on 2026-12-04 is the same as Internet Archive copies from 2012-03-26 on. Versions of 2004-10-18, 2007-07-09 and 2009-11-04 were compared to recover earlier bounds. Bounds keyed 'y, improved sphere-covering bound' have no source named, and unmarked bounds are trivial."
+  added_by: daniel-munro
+
+taussky-todd-1948:
+  string: "O. Taussky and J. Todd, Covering theorems for groups, Annales de la Société Polonaise de Mathématique 21 (1948) 303-305."
+  date: "1948"
+  notes: "Not read. Kéri's table credits it with K3(3,1) = 5. The Cohen-Litsyn-Lobstein-Mattson survey (1997, Table C) credits K3(3,1) = 5 to Kalbfleisch and Stanton (1969) instead."
+  added_by: daniel-munro
+
+virtakallio-1947:
+  string: "J. Virtakallio, football pool system for 11 matches, Veikkaaja 27, 28 and 33 (1947)."
+  date: "1947"
+  notes: "Not read (a Finnish football pool magazine). Hämäläinen and Rankinen (1991, p. 85 and Table I) say Virtakallio published a ternary code of length 11 with 729 codewords and covering radius 2 here, the ternary Golay code, so K3(11,2) <= 729; the Cohen-Litsyn-Lobstein-Mattson survey (1997, Table C) also names Virtakallio 1947."
+  added_by: daniel-munro
+
+veikkaaja-1949:
+  string: "Football pool system for 12 matches (author unknown), Veikkaaja 28 (1949)."
+  date: "1949"
+  notes: "Not read. Hämäläinen and Rankinen (1991), Table I (code X1, 'the author unknown: VE 28/49'), credit it with K3(12,1) <= 29889, the bound that Östergård (1994, Table I) improved to 27702."
+  added_by: daniel-munro
+
+lahtinen-1960:
+  string: "A. Lahtinen, football pool system, Veikkaaja 47 (1960)."
+  date: "1960"
+  notes: "Not read. Östergård (1999), Table I (key a) and acknowledgment, credits Aarne Lahtinen (1960) with a (3,12,54)5 code, so K3(12,5) <= 54, reported to him by H. Hämäläinen. Kéri's table credits this bound to Östergård (1991 and 1992)."
+  added_by: daniel-munro
+
+veikkaaja-1961:
+  string: "Football pool system (author unknown), Veikkaaja 1 (1961)."
+  date: "1961"
+  notes: "Not read. Hämäläinen and Rankinen (1991), Table I (code X2, 'VE 1/61'), credit it with K3(6,2) <= 17."
+  added_by: daniel-munro
+
+kamps-van-lint-1967:
+  string: "H.J.L. Kamps and J.H. van Lint, The football pool problem for 5 matches, Journal of Combinatorial Theory 3 (1967) 315-325."
+  date: "1967"
+  doi: "https://doi.org/10.1016/S0021-9800(67)80102-9"
+  notes: "Read. Theorem 2.1: K3(5,1) = 27 (the lower bound; 27 words follow from the Hamming code of length 4), answering a question of Taussky and Todd."
+  added_by: daniel-munro
+
+heikkonen-1967:
+  string: "H. Heikkonen, football pool system for 10 matches, Veikkaaja 10 (1967)."
+  date: "1967"
+  notes: "Not read. Hämäläinen and Rankinen (1991), Table I (code E1, 'Heimo Heikkonen: VE 10/67'), credit it with K3(10,1) <= 3645, which Blokhuis and Lam (1984) found independently and which Kéri's table credits to them."
+  added_by: daniel-munro
+
+kamps-van-lint-1970:
+  string: "H.J.L. Kamps and J.H. van Lint, A covering problem, in: Combinatorial Theory and its Applications (Balatonfüred, 1969), Colloquia Mathematica Societatis János Bolyai 4 (1970) 679-685."
+  date: "1970"
+  notes: "Not read. Blokhuis and Lam (1984), Wille (1987) and Östergård (1999, p. 56) credit it with K3(9,1) <= 2 * 3^6 = 1458, by what became the matrix method. The colloquium was held in 1969."
+  added_by: daniel-munro
+
+himberg-1970:
+  string: "J. Himberg, football pool systems in Valiosysteemit 1970 (Helsinki, 1970)."
+  date: "1970"
+  notes: "Not read (a Finnish book of football pool systems). Hämäläinen and Rankinen (1991, p. 85 and Table I, code J1) credit it with a ternary code of length 7, 189 words and covering radius 1 (K3(7,1) <= 189, the record until van Laarhoven et al.'s 186) and with K3(5,2) <= 8."
+  added_by: daniel-munro
+
+ericson-1974:
+  string: "A. Ericson, football pool system in Tipslyktan 3 (Vordingborg, Denmark, 1974)."
+  date: "1974"
+  notes: "Not read. Hämäläinen and Rankinen (1991), Table I (code A2, 'Arne Ericson: TL74'), credit it with K3(11,3) <= 243."
+  added_by: daniel-munro
+
+weber-1983:
+  string: "E.W. Weber, On the football pool problem for 6 matches: a new upper bound, Journal of Combinatorial Theory, Series A 35 (1983) 106-108."
+  date: "1982-02-01"
+  doi: "https://doi.org/10.1016/0097-3165(83)90032-8"
+  notes: "Read. K3(6,1) <= 79, by a construction from Hamming codes (pp. 106-108). Its closing remark that 'we could show' K3(6,1) >= 63, by methods like Kamps and van Lint's, has no proof, and is left out here as Östergård and Wassermann (2002) and the Cohen-Litsyn-Lobstein-Mattson survey describe it. Dated by its received date."
+  added_by: daniel-munro
+
+fernandes-rechtschaffen-1983:
+  string: "H. Fernandes and E. Rechtschaffen, The football pool problem for 7 and 8 matches, Journal of Combinatorial Theory, Series A 35 (1983) 109-114."
+  date: "1983"
+  notes: "Not read. Wille (1987, Table I) and van Laarhoven et al. (1989) credit it with K3(8,1) <= 567. Its bound for 7 matches was not better than Himberg's 189 of 1970, since van Laarhoven et al. call 216 (Blokhuis and Lam) the best published bound."
+  added_by: daniel-munro
+
+blokhuis-lam-1984:
+  string: "A. Blokhuis and C.W.H. Lam, More coverings by rook domains, Journal of Combinatorial Theory, Series A 36 (1984) 240-244."
+  date: "1982-06-18"
+  doi: "https://doi.org/10.1016/0097-3165(84)90010-4"
+  notes: "Read. Generalizes the method of Kamps and van Lint (Theorem 2.1, the matrix method), giving K3(7,1) <= 216 (S and the 4 x 7 matrix on p. 242) and K3(10,1) <= 5 * 3^6 = 3645 (Example 4.2, with the matrix on p. 243). Neither is in the history here: Himberg's K3(7,1) <= 189 (1970) and Heikkonen's K3(10,1) <= 3645 (1967) were earlier in football pool publications, according to Hämäläinen and Rankinen (1991); Kéri's table credits 3645 to this paper. Dated by its received date."
+  added_by: daniel-munro
+
+rankinen-1986:
+  string: "S. Rankinen, football pool system in Stora Tipsboken (Stockholm, 1986)."
+  date: "1986"
+  notes: "Not read. Hämäläinen and Rankinen (1991), Table I (code R3, 'Seppo Rankinen: ST86'), credit it with K3(9,3) <= 54."
+  added_by: daniel-munro
+
+wille-1987:
+  string: "L.T. Wille, The football pool problem for 6 matches: a new upper bound obtained by simulated annealing, Journal of Combinatorial Theory, Series A 45 (1987) 171-177."
+  date: "1986-08-20"
+  doi: "https://doi.org/10.1016/0097-3165(87)90012-4"
+  notes: "Read. K3(6,1) <= 74 by simulated annealing, with the code shown in Fig. 2. Its Table I gives the earlier upper bounds: 79 for n = 6 (Weber), 216 for n = 7 (Blokhuis and Lam), 567 for n = 8 (Fernandes and Rechtschaffen) and 2 * 3^6 for n = 9 (Kamps and van Lint 1969). Dated by its received date."
+  added_by: daniel-munro
+
+ostergard-1988:
+  string: "P.R.J. Östergård, football pool system, Veikkaus-Lotto 21 (1988)."
+  date: "1988"
+  notes: "Not read (a Finnish football pool magazine). Hämäläinen and Rankinen (1991), Table I (code P2, 'Patric Östergård: VL 21/88'), credit it with K3(7,2) <= 34. Kéri's table credits this bound to Östergård and Hämäläinen (1993), whose Table 3 lists such a code."
+  added_by: daniel-munro
+
+van-laarhoven-et-al-1989:
+  string: "P.J.M. van Laarhoven, E.H.L. Aarts, J.H. van Lint and L.T. Wille, New upper bounds for the football pool problem for 6, 7, and 8 matches, Journal of Combinatorial Theory, Series A 52 (1989) 304-312."
+  date: "1988-03-02"
+  doi: "https://doi.org/10.1016/0097-3165(89)90036-8"
+  notes: "Read. K3(6,1) <= 73 (code in Fig. 1, p. 306), K3(7,1) <= 186 (two codes, Fig. 2, p. 307) and K3(8,1) <= 486 (S and matrix A, eqs. (5)-(6) on p. 309, Fig. 3; Theorem 1, p. 311), by simulated annealing, improving 74 (Wille), 216 (Blokhuis and Lam) and 567 (Fernandes and Rechtschaffen). It mentions unpublished Finnish codes of 1958 with 189 and 546 words for 7 and 8 matches. Hämäläinen and Rankinen (1991) note that Östergård found a 73-word code independently (Veikkaus-Lotto 6/88). The three codes are transcribed in A. Florath's Lean library (florath-2026; github.com/florath/covering-codes-lean, CoveringCodes/Database/Sources/VanLaarhoven1989), where they're checked to have covering radius 1. Dated by its received date."
+  added_by: daniel-munro
+
+ostergard-1989:
+  string: "P.R.J. Östergård, football pool system, Veikkaus-Lotto 7 (1989)."
+  date: "1989"
+  notes: "Not read. Hämäläinen and Rankinen (1991), Table I (code P5, 'Patric Östergård: VL 7/89'), credit it with K3(9,2) <= 219, which Östergård derived from seminormal codes in his IEEE paper of 1991 (as the Cohen-Litsyn-Lobstein-Mattson survey, Example 5.12, describes)."
+  added_by: daniel-munro
+
+florath-2026:
+  string: "A. Florath, Formal foundations and proof-carrying certificates for q-ary covering codes in Lean 4, arXiv:2606.09600 (2026)."
+  date: "2026-06-08"
+  url: "https://arxiv.org/abs/2606.09600"
+  notes: "Formalizes the Hamming-ball volume, the sphere-covering bound and small exact cases of K_q(n,R) in Lean, with the library at github.com/florath/covering-codes-lean (BSD 3-Clause). Gives no new ternary bounds. The Lean proofs of the sphere-covering bound and of K3(3,1) >= 5 here follow it."
+  added_by: daniel-munro
+
+chen-honkala-1990:
+  string: "W. Chen and I.S. Honkala, Lower bounds for q-ary covering codes, IEEE Transactions on Information Theory 36 (1990) 664-671."
+  date: "1990"
+  doi: "https://doi.org/10.1109/18.54887"
+  notes: "Not read. The Cohen-Litsyn-Lobstein-Mattson survey (1997, Table C, key f) credits it with K3(7,2) >= 26, K3(10,2) >= 323, K3(12,2) >= 1919, K3(13,2) >= 5062, K3(6,3) >= 6, K3(10,3) >= 57 and K3(12,3) >= 282 (keyed 'y, improved sphere-covering bound' by Kéri), and Habsieger (J. Théor. Nombres Bordeaux 1996) credits it with K3(7,1) >= 147. The 2004 version of Kéri's table credits it with K3(13,6) >= 11."
+  added_by: daniel-munro
+
+hamalainen-rankinen-1991:
+  string: "H. Hämäläinen and S. Rankinen, Upper bounds for football pool problems and mixed covering codes, Journal of Combinatorial Theory, Series A 56 (1991) 84-95."
+  date: "1991"
+  doi: "https://doi.org/10.1016/0097-3165(91)90024-B"
+  notes: "Read. Table I (pp. 91-93) gives upper bounds on K(t,b,R) for t + b <= 13 and R <= 3, most collected from Finnish and Swedish football pool magazines and books, with the originators listed in the note on pp. 93-94; constructions (a)-(i) are in Section 2 (pp. 86-89), and the magazine codes aren't listed. For ternary codes it gives K3(8,2) <= 81, K3(10,2) <= 558 (Östergård, unpublished), K3(6,3) <= 6, K3(7,3) <= 12, K3(8,3) <= 27, K3(10,3) <= 108 and K3(13,3) <= 1215 (Hämäläinen, unpublished) as its own or first published, and credits K3(5,2) <= 8 and K3(7,1) <= 189 to Himberg (1970), K3(6,2) <= 17 to Veikkaaja 1/1961, K3(7,2) <= 34 and K3(9,2) <= 219 to Östergård (Veikkaus-Lotto 1988 and 1989), K3(9,3) <= 54 to Rankinen (1986), K3(10,1) <= 3645 to Heikkonen (1967), K3(11,2) <= 729 to Virtakallio (1947), K3(11,3) <= 243 to Ericson (1974) and K3(12,1) <= 29889 to Veikkaaja 28/1949. Received 1987-09-04, but it cites magazine issues of 1989, so it's dated by publication."
+  added_by: daniel-munro
+
+ostergard-1991:
+  string: "P.R.J. Östergård, Upper bounds for q-ary covering codes, IEEE Transactions on Information Theory 37 (1991) 660-664 (correction p. 1738)."
+  date: "1991"
+  doi: "https://doi.org/10.1109/18.79926"
+  notes: "Not read. Kéri's table credits 'Östergård, 1991 and 1992' with K3(9,2) <= 219, K3(9,3) <= 54, K3(10,3) <= 108, K3(13,3) <= 1215, K3(14,3) <= 2187, K3(9,4) <= 18, K3(10,4) <= 36, K3(11,4) <= 81, K3(12,4) <= 204, K3(13,4) <= 408, K3(14,4) <= 729, K3(9,5) <= 6, K3(10,5) <= 12, K3(11,5) <= 27, K3(12,5) <= 54, K3(12,6) <= 18, K3(12,7) <= 6, K3(13,7) <= 12 and K3(14,7) <= 27. Östergård's own table (1999, Table I, unmarked entries) gives this paper K3(9,4) <= 18, K3(10,4) <= 36, K3(11,4) <= 81, K3(12,4) <= 204, K3(9,5) <= 6, K3(10,5) <= 12, K3(11,5) <= 27, K3(12,6) <= 18, K3(12,7) <= 6, K3(13,7) <= 12 and K3(14,7) <= 27, and K3(13,4) <= 408 and K3(14,4) <= 729 to the 1992 paper (ostergard-1992); K3(12,5) <= 54 is Lahtinen's (1960). K3(9,2) <= 219, K3(9,3) <= 54, K3(10,3) <= 108 and K3(13,3) <= 1215 were already in Hämäläinen and Rankinen (1991) or the magazines it cites. Kéri and Östergård (2007, p. 76) confirm that Appendix A here proves K3(10,4) <= 36. K3(14,3) <= 2187 is left with this paper."
+  added_by: daniel-munro
+
+koschnick-1993:
+  string: "K.-U. Koschnick, A new upper bound for the football pool problem for nine matches, Journal of Combinatorial Theory, Series A 62 (1993) 162-167."
+  date: "1991-03-28"
+  doi: "https://doi.org/10.1016/0097-3165(93)90079-N"
+  notes: "Read. K3(9,1) <= 53 * 3^3 = 1431, improving Kamps and van Lint's 1458, by a matrix-method search; the matrix and the 53 words of S are in Table I (p. 166). Table II (p. 167) gives another solution for K3(7,1) <= 186. Dated by its received date."
+  added_by: daniel-munro
+
+ostergard-1992:
+  string: "P.R.J. Östergård, Further results on (k,t)-subnormal covering codes, IEEE Transactions on Information Theory 38 (1992) 206-210."
+  date: "1992"
+  doi: "https://doi.org/10.1109/18.108275"
+  notes: "Not read. Östergård (1999), Table I (reference [17]), credits it with K3(13,4) <= 408 and K3(14,4) <= 729 (and K3(13,3) <= 1215, which Hämäläinen and Rankinen 1991 already had). Bertolo, Östergård and Weakley (2004, Example 3.5) use its subnorm results to get K3(10,2) <= 555."
+  added_by: daniel-munro
+
+lo-zhang-1992:
+  string: "C. Lo and Z. Zhang, New lower bounds for K3(n,R) from linear inequalities, Communication Sciences Institute, University of Southern California, report (1992), 15 pp."
+  date: "1992"
+  notes: "Not read. Habsieger (1996) gives K3(14,2) >= 12193 and K3(14,4) >= 254 as Lo and Zhang's; the report is cited in Kéri's bibliography. The Cohen-Litsyn-Lobstein-Mattson survey (1997, Table C, key h) also credits Lo and Zhang (as submitted to IEEE Trans. Inform. Theory) with K3(9,3) >= 26 and K3(11,3) >= 119; these are left out, since the later tables of Bertolo, Östergård and Weakley (2004), Lang, Quistorff and Schneider (2008) and Kéri give 25 and 115 as the bounds before 2006 and 117 (2006) as an improvement."
+  added_by: daniel-munro
+
+ostergard-hamalainen-1993:
+  string: "P.R.J. Östergård and H.O. Hämäläinen, New upper bounds for binary/ternary mixed covering codes, Helsinki University of Technology, Digital Systems Laboratory, Research Report 22 (1993), 33 pp.; published as A new table of binary/ternary mixed covering codes, Designs, Codes and Cryptography 11 (1997) 151-178."
+  date: "1993-03"
+  notes: "Read the journal version (received 1993-11-18, revised 1996-05-21), which says it first appeared as the research report of March 1993; the report wasn't read. Theorem 11 (p. 157): K3(9,1) <= 1356 by an amalgamated direct sum, later improved to 1341 by Östergård's tabu search. Theorem 18 (p. 163): K3(5,2) = 8 by exhaustive computer search, also proved independently by Kolev and Landgev (Lecture Notes in Computer Science 781, 1994, 38-50). Table 2 (pp. 164-165) gives upper bounds as of 1996; for ternary codes they match Hämäläinen and Rankinen's except 1341 for n = 9 and Östergård's 9477 and 27702 for n = 11 and 12, R = 1. Table 3 lists codes in compressed notation, including K3(5,2) <= 8 (p. 168), K3(6,1) <= 73 and K3(6,2) <= 17 (p. 169) and K3(7,2) <= 34 and K3(8,2) <= 81 (p. 170). Kéri's table credits it with K3(5,2) >= 8 and K3(7,2) <= 34; the latter is credited here to Östergård's code of 1988. Östergård's table (1994) already gives 1356, so it may predate the report."
+  added_by: daniel-munro
+
+habsieger-1994:
+  string: "L. Habsieger, Lower bounds for q-ary coverings by spheres of radius one, Journal of Combinatorial Theory, Series A 67 (1994) 199-222."
+  date: "1994"
+  notes: "Not read. Habsieger (1996) credits it with K3(10,1) >= 2818, and his J. Théor. Nombres Bordeaux note (1996) with K3(7,1) >= 150. Östergård and Wassermann (2002) and the Cohen-Litsyn-Lobstein-Mattson survey say it proves K3(6,1) >= 60."
+  added_by: daniel-munro
+
+ostergard-1994:
+  string: "P.R.J. Östergård, New upper bounds for the football pool problem for 11 and 12 matches, Journal of Combinatorial Theory, Series A 67 (1994) 161-168."
+  date: "1992-02-19"
+  doi: "https://doi.org/10.1016/0097-3165(94)90010-8"
+  notes: "Read. Corollary 1: K3(11,1) <= 13 * 3^6 = 9477 (matrix and the 13 words of S, Theorem 2, p. 164); Theorem 3: K3(12,1) <= 38 * 3^6 = 27702 (matrix (1) and the 38 words of S, p. 166), found by simulated annealing. Table I (p. 162) gives the bounds before them, without saying which paper each comes from: lower bounds 63, 147, 393, 1048, 2814, 7767, 21395 and 165775 for n = 6, 7, 8, 9, 10, 11, 12 and 14, and upper bounds 1356, 10530 and 29889 for n = 9, 11 and 12. Dated by its received date."
+  added_by: daniel-munro
+
+cohen-litsyn-lobstein-mattson-1997:
+  string: "G.D. Cohen, S.N. Litsyn, A.C. Lobstein and H.F. Mattson, Jr., Covering radius 1985-1994, Applicable Algebra in Engineering, Communication and Computing 8 (1997) 173-239."
+  date: "1994-10-28"
+  notes: "Read. Table C (p. 181) gives lower and upper bounds on K3(n,R) for n <= 13 and R <= 3, with sources keyed: Chen-Honkala 1990 (f) for K3(7,2) >= 26, K3(10,2) >= 323, K3(12,2) >= 1919, K3(13,2) >= 5062, K3(6,3) >= 6, K3(10,3) >= 57 and K3(12,3) >= 282; Habsieger (j); Blass-Litsyn (k); Lo-Zhang (h); and upper bounds from Blokhuis-Lam, van Laarhoven et al., Hämäläinen-Rankinen, Östergård-Hämäläinen's 1993 report and Östergård's tabu search (K3(9,1) <= 1341). Examples 5.12-5.15 (p. 208) derive K3(9,2) <= 219, K3(10,2) <= 558 and K3(9,3) <= 54 from Östergård's seminormal codes. Received 1994-10-28 and revised 1996-05-28, so the table may include changes of 1996."
+  added_by: daniel-munro
+
+ostergard-1996:
+  string: "P.R.J. Östergård, A combinatorial proof for the football pool problem for six matches, Journal of Combinatorial Theory, Series A 76 (1996) 160-163."
+  date: "1995-10-18"
+  doi: "https://doi.org/10.1006/jcta.1996.0097"
+  notes: "Read. Theorem 1 (p. 161) lists a structured 73-word code, not equivalent to van Laarhoven et al.'s, with a combinatorial proof that it has covering radius 1. Gives no new bound; it doesn't prove K3(6,1) >= 63."
+  added_by: daniel-munro
+
+habsieger-1996:
+  string: "L. Habsieger, Ternary covering codes (Some new lower bounds for ternary covering codes), Electronic Journal of Combinatorics 3(2) (1996) #R23."
+  date: "1996-01-22"
+  url: "https://www.combinatorics.org/ojs/index.php/eljc/article/view/v3i2r23"
+  doi: "https://doi.org/10.37236/1281"
+  notes: "Read. New lower bounds K3(8,1) >= 397, K3(9,1) >= 1060, K3(11,1) >= 7822, K3(12,1) >= 21531, K3(14,1) >= 166526, K3(9,2) >= 130, K3(14,2) >= 12204, K3(13,3) >= 611 and K3(14,4) >= 255, with the previous bounds 393, 1048, 7767, 21395, 165775, 128, 12193 (Lo and Zhang), 609 and 254 (Lo and Zhang), mostly as given by the Cohen-Litsyn-Lobstein-Mattson survey preprint. Its table of lower bounds for K3(n,1) gives 2818 for n = 10 (Habsieger 1994), 153 for n = 7 (Habsieger, preprint) and 63 for n = 6 (Weber 1983, stated without proof)."
+  added_by: daniel-munro
+
+habsieger-1996-b:
+  string: "L. Habsieger, A new lower bound for the football pool problem for 7 matches, Journal de Théorie des Nombres de Bordeaux 8 (1996) 481-484."
+  date: "1996"
+  url: "http://www.numdam.org/item?id=JTNB_1996__8_2_481_0"
+  notes: "Read. Theorem 1: K3(7,1) >= 153, improving 150 (Habsieger 1994), which improved 147 (Chen and Honkala 1990). Received 1996-10-15, but Habsieger's Electronic J. Combin. paper of 1996-01-22 already cites it as a preprint, so it's dated by the year."
+  added_by: daniel-munro
+
+bhandari-durairajan-1996:
+  string: "M.C. Bhandari and C. Durairajan, A note on bounds for q-ary covering codes, IEEE Transactions on Information Theory 42 (1996) 1640-1642."
+  date: "1996"
+  doi: "https://doi.org/10.1109/18.532916"
+  notes: "Not read. Kéri's table credits it with K3(12,7) >= 6 and K3(14,6) <= 81 (and K3(6,3) >= 6, credited here to Chen and Honkala 1990 as the Cohen-Litsyn-Lobstein-Mattson survey does), and Kéri and Östergård (2007, p. 77) with K3(13,6) <= 45. Östergård (1999) gives K3(13,6) <= 45 and K3(14,6) <= 81 too. Its inequality K_q(n1+n2, R1+R2+1) >= min(K_q(n1,R1), K_q(n2,R2)) also gives K3(14,7) >= K3(7,3), noticed by Haas in 2007."
+  added_by: daniel-munro
+
+ostergard-1997:
+  string: "P.R.J. Östergård, Constructing covering codes by tabu search, Journal of Combinatorial Designs 5 (1997) 71-80."
+  date: "1997"
+  notes: "Not read. Östergård-Hämäläinen (1997, p. 157), Östergård (1999, Table I), the Cohen-Litsyn-Lobstein-Mattson survey (Table C) and Di Pasquale-Östergård (2003) credit it with K3(9,1) <= 1341; Di Pasquale and Östergård correct a misprint in its Eq. (2)."
+  added_by: daniel-munro
+
+blass-litsyn-1998:
+  string: "U. Blass and S. Litsyn, Several new lower bounds for football pool systems, Ars Combinatoria 50 (1998) 297-302."
+  date: "1998"
+  notes: "Read (scan). K3(6,2) >= 14, K3(7,3) >= 9, K3(8,2) >= 54 and K3(8,3) >= 14, improving 12, 7, 52 and 13 (p. 297; Theorem 1 for K3(7,3) and Theorem 2 for K3(6,2), pp. 298-299). The Cohen-Litsyn-Lobstein-Mattson survey (received 1994) cites it as a preprint. Kéri's bibliography lists two other Blass-Litsyn papers (IEEE Trans. Inform. Theory 44 (1998), on binary codes, and Ars Combin. 52 (1999))."
+  added_by: daniel-munro
+
+ostergard-1999:
+  string: "P.R.J. Östergård, New constructions for q-ary covering codes, Ars Combinatoria 52 (1999) 51-63."
+  date: "1999"
+  notes: "Read (scan). Theorem 5 (p. 56): K3(n+7,R+3) <= 3 K_{4,3}(1,n;R), giving K3(13,5) <= 108 (from Östergård-Hämäläinen's K_{4,3}(1,6;2) <= 36) and K3(13,6) <= 45 (from a 15-word mixed code listed there). The matrix method (Section 3) gives K3(14,5) <= 243 and K3(14,6) <= 81, with M and S listed in the Appendix (p. 61); a (3,14,3^5)5 code had been found earlier by G. Kennedy (personal communication). Table I (p. 60) gives upper bounds on K3(n,R) with sources (key p. 59), crediting K3(12,5) <= 54 to A. Lahtinen (1960) and K3(13,4) <= 408 and K3(14,4) <= 729 to Östergård 1992. The Cohen-Litsyn-Lobstein-Mattson survey cites it as submitted to Discrete Math."
+  added_by: daniel-munro
+
+habsieger-plagne-2000:
+  string: "L. Habsieger and A. Plagne, New lower bounds for covering codes, Discrete Mathematics 222 (2000) 125-149."
+  date: "1999-03-18"
+  doi: "https://doi.org/10.1016/S0012-365X(00)00011-X"
+  notes: "Read. Table 2 (p. 133): K3(8,1) >= 398, K3(11,1) >= 7832 and K3(14,1) >= 166610, improving 397, 7822 and 166526. Haas (2002) found K3(8,1) >= 398 independently. Dated by its received date."
+  added_by: daniel-munro
+
+haas-2000:
+  string: "W. Haas, Lower bounds for q-ary codes of covering radius one, Discrete Mathematics 219 (2000) 97-106."
+  date: "2000"
+  notes: "Not read. Haas (2002, p. 174, citing it as in preparation) and Bertolo, Östergård and Weakley (2004, Table I) credit it with K3(10,1) >= 2835."
+  added_by: daniel-munro
+
+haas-2002:
+  string: "W. Haas, Binary and ternary codes of covering radius one: some new lower bounds, Discrete Mathematics 256 (2002) 161-178."
+  date: "2000-04-07"
+  doi: "https://doi.org/10.1016/S0012-365X(00)00461-1"
+  notes: "Read. Section 4: Theorem 4 gives K3(8,1) >= 398 (found independently of Habsieger and Plagne) and K3(10,1) >= 2853, and Theorem 5 K3(10,1) >= 2854, improving 2835 (Haas, Discrete Math. 219). Dated by its received date."
+  added_by: daniel-munro
+
+ostergard-wassermann-2002:
+  string: "P.R.J. Östergård and A. Wassermann, A new lower bound for the football pool problem for six matches, Journal of Combinatorial Theory, Series A 99 (2002) 175-179."
+  date: "2001-03-16"
+  doi: "https://doi.org/10.1006/jcta.2002.3260"
+  notes: "Read. K3(6,1) >= 65 (Section 4, from Table 1), by a backtrack search with the LLL algorithm. The introduction recounts the history: upper bounds 81, 79 (Weber), 74 (Wille) and 73 (van Laarhoven et al.); lower bounds 57 (sphere bound), 60 (Habsieger 1994) and Weber's unproved 63. The 2004 version of Kéri's table credits K3(6,1) >= 65 to 'Östergård-Wassermann, 1993', a typo for this paper. Dated by its received date."
+  added_by: daniel-munro
+
+keri-ostergard-2003:
+  string: "G. Kéri and P.R.J. Östergård, On the covering radius of small codes, Studia Scientiarum Mathematicarum Hungarica 40 (2003) 243-256."
+  date: "2003"
+  notes: "Not read. Kéri's table credits it with K3(9,5) >= 6, and its 2004 version with K3(9,4) >= 9, which Kéri and Östergård's later paper (2007) presents as its own improvement."
+  added_by: daniel-munro
+
+di-pasquale-ostergard-2003:
+  string: "F. Di Pasquale and P.R.J. Östergård, An improved upper bound for the football pool problem for nine matches, Journal of Combinatorial Theory, Series A 102 (2003) 204-206."
+  date: "2002-09-17"
+  doi: "https://doi.org/10.1016/S0097-3165(03)00010-4"
+  notes: "Read. K3(9,1) <= 1269, improving 1341 (Östergård's tabu search), with the code given on p. 205 by two generators of its automorphism group (order 648) and eight orbit representatives. Dated by its received date."
+  added_by: daniel-munro
+
+bertolo-ostergard-weakley-2004:
+  string: "R. Bertolo, P.R.J. Östergård and W.D. Weakley, An updated table of binary/ternary mixed covering codes, Journal of Combinatorial Designs 12 (2004) 157-176."
+  date: "2003-02-19"
+  doi: "https://doi.org/10.1002/jcd.20008"
+  notes: "Read. Tables I-III (pp. 168-170) give bounds on K_{2,3}(b,t,R) for b + t <= 13, R <= 3; for ternary codes (b = 0) the new ones are K3(6,2) >= 15 and K3(7,3) >= 10 (computational, Section 2.B) and K3(10,2) <= 555 (Example 3.5, p. 167: a 183-word near-covering of length 7 and its subnorms; the 186-word code it comes from is listed in the Appendix, p. 173). It says 555 was first obtained, unpublished, by F. D'Agostino in 1996. Its table gives K3(9,3) >= 25 and K3(11,3) >= 115 as known before. Dated by its received date (revised 2003-10-02)."
+  added_by: daniel-munro
+
+keri-ostergard-2007:
+  string: "G. Kéri and P.R.J. Östergård, Further results on the covering radius of small codes, Discrete Mathematics 307 (2007) 69-77."
+  date: "2003-10-16"
+  notes: "Read. Theorem 9 (p. 74): K3(3t+2,2t) = 9 for t >= 2, giving K3(8,4) >= 9, K3(11,6) >= 9 and K3(14,8) >= 9, and with it K3(9,4), K3(10,5), K3(12,6), K3(13,7) and K3(14,7) >= 9, improving 8, 6, 7, 6 and 8 from Table 6.2 of Covering Codes (1997). Theorem 15 (p. 76): K3(3t+4,2t) <= 36 for t >= 2, so K3(13,6) <= 36 (from 45, Bhandari-Durairajan), from a normal code built from Östergård's (1991) K3(10,4) <= 36, whose parts are listed on pp. 76-77. These are the bounds Kéri's table keys q (Kéri-Östergård, 2003-2006). Dated by its received date (revised 2006-02-20)."
+  added_by: daniel-munro
+
+rivas-soriano-2005:
+  string: "P.P. Rivas Soriano, K3(12,3) <= 690, reported in Kéri's tables for covering codes (update of 2005-01-20)."
+  date: "2005-01-20"
+  notes: "Kéri's update list dates the bound to 2004. Rivas Soriano's codes were published on his QuiniWin website (http://personal.telefonica.terra.es/web/quiniweb2, no longer online)."
+  added_by: daniel-munro
+
+bertolo-2005:
+  string: "R. Bertolo, F. Di Pasquale and F. Santisi, K3(12,3) <= 660, reported in Kéri's tables for covering codes (update of 2005-03-17)."
+  date: "2005-03-17"
+  notes: "Kéri's bibliography cites their website, Sistemi per totocalcio, totip, superenalotto, totogol (http://www.toto1x2.it), for their codes."
+  added_by: daniel-munro
+
+rivas-soriano-2005-b:
+  string: "P.P. Rivas Soriano, K3(12,3) <= 657, reported in Kéri's tables for covering codes (update of 2005-05-11)."
+  date: "2005-05-11"
+  added_by: daniel-munro
+
+bertolo-2005-b:
+  string: "R. Bertolo, F. Di Pasquale and F. Santisi, K3(10,3) <= 105, reported in Kéri's tables for covering codes (update of 2005-07-06)."
+  date: "2005-07-06"
+  added_by: daniel-munro
+
+rivas-soriano-2006:
+  string: "P.P. Rivas Soriano, K3(12,4) <= 177 and K3(13,4) <= 366, reported in Kéri's tables for covering codes (update of 2006-01-25)."
+  date: "2006-01-25"
+  notes: "Kéri's update list dates the bounds to 2005."
+  added_by: daniel-munro
+
+bertolo-2006:
+  string: "R. Bertolo, F. Di Pasquale and F. Santisi, K3(12,4) <= 175 and K3(13,4) <= 348, reported in Kéri's tables for covering codes (update of 2006-05-10)."
+  date: "2006-05-10"
+  added_by: daniel-munro
+
+haas-2006:
+  string: "W. Haas, Lower bounds for the football pool problem for 7 and 8 matches, Electronic Journal of Combinatorics 14 (2007) #R27."
+  date: "2006-10-25"
+  doi: "https://doi.org/10.37236/945"
+  notes: "Read. K3(7,1) >= 156 and K3(8,1) >= 402, improving 153 (Habsieger, J. Théor. Nombres Bordeaux 1996) and 398 (Habsieger-Plagne 2000 and Haas 2002). Dated by Kéri's update of 2006-10-25, which announced the bounds; the paper was submitted 2006-10-26 and published 2007-03-28."
+  added_by: daniel-munro
+
+lang-quistorff-schneider-2006:
+  string: "W. Lang, J. Quistorff and E. Schneider, Integer programming for covering codes, Journal of Combinatorial Mathematics and Combinatorial Computing 66 (2008) 279-288."
+  date: "2006-11-29"
+  notes: "Read (scan). Table 1 (p. 284): K3(11,3) >= 116 by integer programming, improving 115; Table 3 (p. 287): K3(9,3) >= 27, K3(11,3) >= 117 and K3(13,3) >= 612, improving 25, 116 and 611. Kéri's update of 2006-11-29 announced 27, 117 and 612, which dates the paper here; it shows no received date."
+  added_by: daniel-munro
+
+haas-2007:
+  string: "W. Haas, K3(9,4) >= 10 and K3(11,5) >= 10, reported in Kéri's tables for covering codes (update of 2007-03-06)."
+  date: "2007-03-06"
+  notes: "Kéri's update calls them unobserved special cases of Theorem 2 of Kéri and Östergård, On the covering radius of small codes (2003), detected by Haas."
+  added_by: daniel-munro
+
+haas-2007-b:
+  string: "W. Haas, K3(14,7) >= 10, reported in Kéri's tables for covering codes (update of 2007-04-19)."
+  date: "2007-04-19"
+  notes: "Kéri's update: a special case of the inequality K_q(n1+n2, R1+R2+1) >= min(K_q(n1,R1), K_q(n2,R2)) of Bhandari and Durairajan (1996), detected by Haas, here with K3(7,3) >= 10. The 2007 version of the table keys it i (Bertolo-Östergård-Weakley, the source of K3(7,3) >= 10)."
+  added_by: daniel-munro
+
+linderoth-margot-thain-2007:
+  string: "J. Linderoth, F. Margot and G. Thain, Improving bounds on the football pool problem by integer programming and high-throughput computing, INFORMS Journal on Computing 21 (2009) 445-457."
+  date: "2007-09-26"
+  doi: "https://doi.org/10.1287/ijoc.1090.0334"
+  notes: "Not read. K3(6,1) >= 71, announced in Kéri's update of 2007-09-26 (Linderoth, Margot and Thain, 2007), which dates it; Kéri's bibliography cites their preprints."
+  added_by: daniel-munro
+
+keri-2008:
+  string: "G. Kéri, K3(7,3) >= 11, a computer-aided result reported in his tables for covering codes (update of 2008-10-22)."
+  date: "2008-10-22"
+  notes: "With the inequality of Bhandari and Durairajan (1996), it gives K3(14,7) >= 11, as the same update says. No paper found."
+  added_by: daniel-munro
+
+haas-halupczok-schlage-puchta-2009:
+  string: "W. Haas, I. Halupczok and J.-C. Schlage-Puchta, Lower bounds for q-ary codes with large covering radius, Electronic Journal of Combinatorics 16 (2009) #R133."
+  date: "2009-01-13"
+  doi: "https://doi.org/10.37236/222"
+  notes: "Read. Table 1: K3(10,4) >= 17, K3(11,4) >= 30, K3(11,5) >= 11, K3(13,5) >= 33 and K3(13,6) >= 13, improving 16, 28, 10, 32 and 11 from Kéri's table. Dated by Kéri's update of 2009-01-13, which announced them; the paper was submitted 2009-01-12 and published 2009-11-07."
+  added_by: daniel-munro
+
+rivas-soriano-2009:
+  string: "P.P. Rivas Soriano, K3(13,4) <= 340, reported in Kéri's tables for covering codes (update of 2009-01-10)."
+  date: "2009-01-10"
+  added_by: daniel-munro
+
+colbourn-et-al-2009:
+  string: "C.J. Colbourn, G. Kéri, P.P. Rivas Soriano and J.-C. Schlage-Puchta, Covering and radius-covering arrays: constructions and classification, Discrete Applied Mathematics 158 (2010) 1158-1180."
+  date: "2009-10-06"
+  notes: "Not read. Kéri's update of 2009-10-06 gives K3(9,4) >= 11 as a computational result of these authors, which dates it; the table keys it u (Kéri, 2008-2009). That it's in this paper wasn't checked."
+  added_by: daniel-munro
+
+keri-2009:
+  string: "G. Kéri, K3(12,6) >= 10, a computer-aided result reported in his tables for covering codes (update of 2009-10-14)."
+  date: "2009-10-14"
+  added_by: daniel-munro
+
+rivas-soriano-2011:
+  string: "P.P. Rivas Soriano, K3(13,4) <= 335, reported in Kéri's tables for covering codes (update of 2011-11-21)."
+  date: "2011-11-21"
+  added_by: daniel-munro
+
+gijswijt-polak-2025:
+  string: "D. Gijswijt and S. Polak, Semidefinite lower bounds for covering codes, arXiv:2504.01932."
+  date: "2025-04-02"
+  url: "https://arxiv.org/abs/2504.01932"
+  notes: "Read v1 (2025-04-02) and v2 (2026-06-19), whose ternary bounds agree. Table 2: K3(8,1) >= 403, K3(9,1) >= 1064, K3(7,2) >= 27, K3(8,2) >= 58, K3(9,2) >= 132, K3(14,2) >= 12323, K3(8,3) >= 16, K3(9,3) >= 31, K3(10,3) >= 61, K3(11,3) >= 129, K3(13,3) >= 640, K3(10,4) >= 18, K3(11,4) >= 34, K3(12,4) >= 65, K3(13,4) >= 130, K3(14,4) >= 273, K3(11,5) >= 12, K3(12,5) >= 21, K3(13,5) >= 37, K3(14,5) >= 69, K3(13,6) >= 14 and K3(14,6) >= 24. These are rounded up from semidefinite programs solved numerically with SDPA-GMP at high precision, not rigorously verified (for example 17.9976 for K3(10,4)). Code at https://github.com/CoveringCodes."
+  added_by: daniel-munro
