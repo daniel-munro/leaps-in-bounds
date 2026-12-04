@@ -1,0 +1,14 @@
+constant: map-folding-3-4
+bound: upper
+value: 15552
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.MapFoldingParallel.ThreeByFour
+  theorem: LeapsInBounds.Proofs.MapFoldingParallel.ThreeByFour.upper_3_4
+submitted_by: gimdusun384-ops
+date: 2026-12-04
+notes: >-
+  Developed with OpenAI Codex. The proof transposes the map, counts
+  cyclically normalized stacks by relative-rank insertion, and uses
+  packed ranks and interval bit masks. Lean checks the rule schedule,
+  the complete frontier partition, and each block subtotal in the kernel.

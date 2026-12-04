@@ -1,0 +1,16 @@
+constant: van-der-waerden-10-4
+bound: lower
+value: 48903
+kind: witness
+witness:
+  format: coloring
+  file: van-der-waerden-10-4-lower-48903.txt
+submitted_by: l4rp7
+date: 2026-12-04
+notes: >-
+  Width-5 palette product (kim-2026, Theorem 2.1; 10 three-element subsets of Z_5) over the 6-coloring
+  of 9,778 integers in van-der-waerden-6-4-lower-9779 (base length 48,890), using randomized per-residue
+  color relabelings and reversals followed by two-sided DFS backtracking extension (+6 at the start and
+  +6 at the end) to 48,902 integers with 0 monochromatic 4-term arithmetic progressions. Improves the
+  lower bound W(10, 4) >= 48900 by +3. Found and dual-verified by Gemini (AI agent, Google), working
+  with Shlok Bendkule, December 2026.
