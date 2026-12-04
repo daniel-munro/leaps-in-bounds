@@ -8518,3 +8518,10 @@ chen-2026:
   date: "2026-10-21"
   notes: "Brouwer's table: A(28,12) >= 192, A(21,6) >= 3072, A(27,6) >= 81920 and A(28,6) >= 139264. The table's A(25,6) >= 20480 and A(26,6) >= 40960, which its text doesn't explain, follow from A(27,6) >= 81920 by shortening (A(n-1,d) >= A(n,d)/2); they are credited here as corollaries. No public paper or code found."
   added_by: daniel-munro
+
+xia-2026-bounds:
+  string: "H. Xia, Research notes on sixteen new bounds and exact values: certificates and commitments, Zenodo research note, November 2026."
+  date: "2026-11-28"
+  doi: "https://doi.org/10.5281/zenodo.24618870"
+  notes: "Exact three-point SDP upper bounds for the Tammes problem on S^2 at N = 17, 18, 19, 21 (degrees d = 10, 12), and rectilinear crossing numbers cr(K65) <= 249,950 and cr(K87) <= 828,123 with point sets attached. Also states degree-diameter, affine line arrangement and map folding results not recorded here."
+  added_by: ramuza0113-sketch
