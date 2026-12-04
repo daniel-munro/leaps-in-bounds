@@ -109,7 +109,7 @@ private theorem rules_lt {m n : ℕ} {r : Rule} (hr : r ∈ rules m n) :
   exact ⟨⟨(finProdFinEquiv e.first).isLt, (finProdFinEquiv e.second).isLt⟩,
     ⟨(finProdFinEquiv f.first).isLt, (finProdFinEquiv f.second).isLt⟩⟩
 
-private def levels {m n : ℕ} (l : Cell m n ≃ Fin (m*n)) : List ℕ :=
+def levels {m n : ℕ} (l : Cell m n ≃ Fin (m*n)) : List ℕ :=
   List.ofFn fun i => (l (finProdFinEquiv.symm i)).val
 
 private theorem levels_get {m n : ℕ} (l : Cell m n ≃ Fin (m*n)) (x : Cell m n) :
@@ -369,7 +369,7 @@ private theorem count_eq (m n : ℕ) :
     _ = L.length := List.toFinset_card_of_nodup (completions_nodup _ (empty_good _ _))
     _ = _ := length_completions _ _ _ _
 
-private def cut (w p x : ℕ) : ℕ := if p ≤ x then x - p else x + w - p
+def cut (w p x : ℕ) : ℕ := if p ≤ x then x - p else x + w - p
 
 private theorem cut_lt {w p x : ℕ} (hp : p ≤ w) (hx : x < w) : cut w p x < w := by
   unfold cut
@@ -449,7 +449,7 @@ private theorem Good.cut_map {w p : ℕ} {rs : List Rule} {l : List ℕ}
       cross_cut hp (hget _ hi.1.1) (hget _ hi.1.2) (hget _ hi.2.1) (hget _ hi.2.2)]
     exact (r.ok_iff l).mp (h.2.2 r hr hbefore)
 
-private theorem rules_pos {m n : ℕ} {r : Rule} (hr : r ∈ rules m n) : 0 < r.last := by
+theorem rules_pos {m n : ℕ} {r : Rule} (hr : r ∈ rules m n) : 0 < r.last := by
   obtain ⟨e, _, f, _, _, hlt, rfl⟩ := mem_rules.mp hr
   simp only [Rule.last, creaseRule]
   omega
@@ -591,5 +591,351 @@ theorem run_empty_step (tests : List (List Rule)) (unused p : List ℕ) :
     run ([] :: tests) unused p =
       (unused.map fun x => run tests (unused.erase x) (p ++ [x])).sum := by
   simp [run]
+
+/-! # Enumeration by relative ranks
+
+The search inserts each new cell between previously assigned cells.
+The stored heights are ranks among the cells already inserted.
+-/
+
+def raiseRank (r x : ℕ) : ℕ := if r ≤ x then x + 1 else x
+
+def lowerRank (r x : ℕ) : ℕ := if r < x then x - 1 else x
+
+private theorem raiseRank_strict (r : ℕ) : StrictMono (raiseRank r) := by
+  intro a b hab
+  unfold raiseRank
+  split <;> split <;> omega
+
+private theorem lower_raise_rank (r x : ℕ) : lowerRank r (raiseRank r x) = x := by
+  unfold lowerRank raiseRank
+  split <;> split <;> omega
+
+private theorem raise_lower_rank {r x : ℕ} (h : x ≠ r) :
+    raiseRank r (lowerRank r x) = x := by
+  unfold lowerRank raiseRank
+  split <;> split <;> omega
+
+def addRank (p : List ℕ) (r : ℕ) : List ℕ := p.map (raiseRank r) ++ [r]
+
+private theorem addRank_inj {p q : List ℕ} {r s : ℕ}
+    (h : addRank p r = addRank q s) : p = q ∧ r = s := by
+  have hs : r = s := by
+    have hh := congrArg (List.getLast? : List ℕ → Option ℕ) h
+    simpa [addRank] using hh
+  subst s
+  have he : p.map (raiseRank r) = q.map (raiseRank r) :=
+    List.append_cancel_right h
+  have hh := congrArg (List.map (lowerRank r)) he
+  exact ⟨by simpa [List.map_map, Function.comp_def, lower_raise_rank] using hh, rfl⟩
+
+private theorem cross_raise_rank (r a b c d : ℕ) :
+    Cross (raiseRank r a) (raiseRank r b) (raiseRank r c) (raiseRank r d) ↔ Cross a b c d := by
+  have h := raiseRank_strict r
+  simp only [Cross, ← Monotone.map_min h.monotone, ← Monotone.map_max h.monotone,
+    h.lt_iff_lt]
+
+private theorem ok_addRank (rule : Rule) (p : List ℕ) (r : ℕ)
+    (h : rule.last < p.length) : rule.ok (addRank p r) = rule.ok p := by
+  rw [addRank, rule.ok_append _ _ (by simpa using h)]
+  apply Bool.eq_iff_iff.mpr
+  have get (i : ℕ) (hi : i < p.length) : (p.map (raiseRank r)).getD i 0 = raiseRank r (p.getD i 0) := by
+    simp [List.getD_eq_getElem?_getD, hi]
+  simp only [Rule.last, max_lt_iff] at h
+  simp only [Rule.ok_iff, get _ h.1.1, get _ h.1.2, get _ h.2.1, get _ h.2.2, cross_raise_rank]
+
+private def RankGood (rs : List Rule) (p : List ℕ) : Prop :=
+  Good p.length rs p ∧ p.head? = some 0
+
+private theorem good_addRank {rs : List Rule} {p : List ℕ} {r : ℕ}
+    (hp : RankGood rs p) (hr : 0 < r) (hr' : r ≤ p.length)
+    (ht : ∀ u ∈ testsAt rs p.length, u.ok (addRank p r) = true) :
+    RankGood rs (addRank p r) := by
+  refine ⟨⟨?_, ?_, ?_⟩, ?_⟩
+  · refine List.nodup_append.mpr ⟨hp.1.1.map (raiseRank_strict r).injective, by simp, ?_⟩
+    intro a ha b hb h
+    obtain ⟨x, _, rfl⟩ := List.mem_map.mp ha
+    have hb' := List.mem_singleton.mp hb
+    unfold raiseRank at h
+    split at h <;> omega
+  · intro x hx
+    rw [addRank, List.length_append, List.length_map, List.length_singleton]
+    rw [addRank] at hx
+    rcases List.mem_append.mp hx with hx | hx
+    · obtain ⟨z, hz, rfl⟩ := List.mem_map.mp hx
+      have hb := hp.1.2.1 z hz
+      unfold raiseRank
+      split <;> omega
+    · have := List.mem_singleton.mp hx
+      omega
+  · intro u hu hlast
+    have hb : u.last < p.length + 1 := by simpa [addRank] using hlast
+    by_cases he : u.last = p.length
+    · exact ht u (by simp [testsAt, hu, he])
+    · have hlt : u.last < p.length := by omega
+      rw [ok_addRank u p r hlt]
+      exact hp.1.2.2 u hu hlt
+  · cases p with
+    | nil => simp [RankGood] at hp
+    | cons a p =>
+      have ha : a = 0 := by simpa using hp.2
+      simp [addRank, ha, raiseRank, show ¬ r ≤ 0 by omega]
+
+private theorem good_removeRank {rs : List Rule} {q : List ℕ} {r : ℕ}
+    (hq : RankGood rs (q ++ [r])) (hne : q ≠ []) :
+    ∃ p : List ℕ, p.length = q.length ∧ 0 < r ∧ r ≤ p.length ∧
+      addRank p r = q ++ [r] ∧ RankGood rs p := by
+  have hnot : r ∉ q := by
+    intro hr
+    exact (List.nodup_append.mp hq.1.1).2.2 r hr r (by simp) rfl
+  have hqb : ∀ x ∈ q ++ [r], x < q.length + 1 := by
+    simpa using hq.1.2.1
+  have hq0 : q.head? = some 0 := by
+    cases q with
+    | nil => exact (hne rfl).elim
+    | cons a t => exact hq.2
+  have hmem0 : 0 ∈ q := List.mem_of_head? hq0
+  have hr : 0 < r := by
+    by_contra hn
+    exact hnot (by simpa [show r = 0 by omega] using hmem0)
+  let p := q.map (lowerRank r)
+  have hl : p.length = q.length := List.length_map _
+  have he : addRank p r = q ++ [r] := by
+    unfold addRank p
+    rw [List.map_map]
+    congr 1
+    conv_rhs => rw [← List.map_id (l := q)]
+    apply List.map_congr_left
+    intro x hx
+    exact raise_lower_rank (fun hn => hnot (hn ▸ hx))
+  refine ⟨p, hl, hr, by have := hqb r (by simp); omega, he, ⟨⟨?_, ?_, ?_⟩, ?_⟩⟩
+  · apply (List.nodup_append.mp hq.1.1).1.map_on
+    intro x hx y hy h
+    have hx' : x ≠ r := fun hn => hnot (hn ▸ hx)
+    have hy' : y ≠ r := fun hn => hnot (hn ▸ hy)
+    simpa only [raise_lower_rank hx', raise_lower_rank hy'] using congrArg (raiseRank r) h
+  · intro x hx
+    obtain ⟨y, hy, rfl⟩ := List.mem_map.mp hx
+    have hy' := hqb y (List.mem_append_left _ hy)
+    have hr' := hqb r (by simp)
+    have hne' : y ≠ r := fun hn => hnot (hn ▸ hy)
+    rw [hl]
+    unfold lowerRank
+    split <;> omega
+  · intro u hu hb
+    rw [← ok_addRank u p r hb, he]
+    exact hq.1.2.2 u hu (by simp; omega)
+  · simp only [p, List.head?_map, hq0, Option.map_some, lowerRank]
+    rw [ite_eq_right (by omega)]
+
+def extensions (tests : List Rule) (p : List ℕ) : List (List ℕ) :=
+  ((List.range' 1 p.length).map (addRank p)).filter fun q => tests.all fun r => r.ok q
+
+private theorem mem_extensions {rs : List Rule} {p q : List ℕ} :
+    q ∈ extensions (testsAt rs p.length) p ↔
+      ∃ r : ℕ, (0 < r ∧ r ≤ p.length) ∧ q = addRank p r ∧
+        (∀ u ∈ testsAt rs p.length, u.ok q = true) := by
+  simp only [extensions, List.mem_filter, List.mem_map, List.all_eq_true, List.mem_range'_1]
+  constructor
+  · rintro ⟨⟨r, ⟨ha, hb⟩, rfl⟩, h⟩
+    exact ⟨r, ⟨by omega, by omega⟩, rfl, h⟩
+  · rintro ⟨r, ⟨ha, hb⟩, rfl, h⟩
+    exact ⟨⟨r, ⟨by omega, by omega⟩, rfl⟩, h⟩
+
+private def layers (rs : List Rule) : ℕ → List (List ℕ)
+  | 0 => [[0]]
+  | k+1 => (layers rs k).flatMap fun p => extensions (testsAt rs (k+1)) p
+
+private theorem mem_layers {rs : List Rule} (hr : ∀ u ∈ rs, 0 < u.last) (k : ℕ) (q : List ℕ) :
+    q ∈ layers rs k ↔ q.length = k+1 ∧ RankGood rs q := by
+  induction k generalizing q with
+  | zero =>
+    simp only [layers, List.mem_singleton, Nat.zero_add]
+    constructor
+    · rintro rfl
+      exact ⟨rfl, good_single hr (by decide), rfl⟩
+    · rintro ⟨hl, _, hh⟩
+      rcases List.length_eq_one_iff.mp hl with ⟨x, rfl⟩
+      have he : x = 0 := by simpa using hh
+      simp [he]
+  | succ k ih =>
+    constructor
+    · intro h
+      obtain ⟨p, hp, hq⟩ := List.mem_flatMap.mp h
+      obtain ⟨hl, hg⟩ := (ih p).mp hp
+      rw [← hl] at hq
+      obtain ⟨r, ⟨ha, hb⟩, rfl, ht⟩ := mem_extensions.mp hq
+      exact ⟨by simp [addRank, hl, Nat.add_assoc], good_addRank hg ha hb ht⟩
+    · rintro ⟨hl, hg⟩
+      obtain hnil | ⟨p, r, he⟩ := List.eq_nil_or_concat q
+      · simp [hnil] at hl
+      rw [List.concat_eq_append] at he
+      subst q
+      have hp : p.length = k+1 := by simp at hl; omega
+      obtain ⟨p', hl', ha, hb, he, hgood⟩ := good_removeRank hg (by
+        intro he
+        simp [he] at hp)
+      have hp' := hl'.trans hp
+      apply List.mem_flatMap.mpr
+      refine ⟨p', (ih _).mpr ⟨hp', hgood⟩, ?_⟩
+      rw [← hp']
+      apply mem_extensions.mpr
+      refine ⟨r, ⟨ha, hb⟩, he.symm, ?_⟩
+      intro u hu
+      have hlast : u.last = p'.length := by simpa using (List.mem_filter.mp hu).2
+      have hur : u ∈ rs := (List.mem_filter.mp hu).1
+      exact hg.1.2.2 u hur (by simp; omega)
+
+private theorem layers_nodup {rs : List Rule} (k : ℕ) : (layers rs k).Nodup := by
+  induction k with
+  | zero => simp [layers]
+  | succ k ih =>
+    rw [layers, List.nodup_flatMap]
+    refine ⟨?_, ?_⟩
+    · intro p _
+      exact ((List.nodup_range').map (fun _ _ h => (addRank_inj h).2)).filter _
+    · apply List.Pairwise.imp_of_mem ?_ ih
+      intro p q _ _ hpq
+      change List.Disjoint _ _
+      rw [List.disjoint_left]
+      intro u hu hv
+      obtain ⟨r, _, hr⟩ := List.mem_map.mp (List.mem_filter.mp hu).1
+      obtain ⟨s, _, hs⟩ := List.mem_map.mp (List.mem_filter.mp hv).1
+      exact hpq (addRank_inj (hr.trans hs.symm)).1
+
+private theorem layers_length (m n : ℕ) (h : 0 < m*n) :
+    count m n = (m*n) * (layers (rules m n) (m*n-1)).length := by
+  rw [count_eq_cyclic m n h, ← length_completions]
+  congr 1
+  apply List.Perm.length_eq
+  have hg : Good (m*n) (rules m n) [0] := good_single (fun _ => rules_pos) h
+  refine (List.perm_ext_iff_of_nodup (completions_nodup _ hg) (layers_nodup _)).mpr ?_
+  intro q
+  rw [mem_completions hg, mem_layers (fun _ => rules_pos)]
+  have hl : m*n-1+1 = m*n := by omega
+  rw [hl]
+  constructor
+  · rintro ⟨s, hs, rfl, hgood⟩
+    have hlen : ([0] ++ s).length = m*n := by simp [hs]; omega
+    exact ⟨hlen, hlen ▸ hgood, rfl⟩
+  · rintro ⟨hlen, hgood, hh⟩
+    cases q with
+    | nil => simp at hh
+    | cons a s =>
+      have ha : a = 0 := by simpa using hh
+      subst a
+      exact ⟨s, by simp at hlen; omega, rfl, hlen ▸ hgood⟩
+
+/-- Depth-first enumeration of cyclically normalized stacks by insertion. -/
+def countInsertions : List (List Rule) → List ℕ → ℕ
+  | [], _ => 1
+  | tests :: rest, p =>
+    ((extensions tests p).map (countInsertions rest)).sum
+
+def insertions : List (List Rule) → List ℕ → List (List ℕ)
+  | [], p => [p]
+  | tests :: rest, p => (extensions tests p).flatMap (insertions rest)
+
+theorem length_insertions (ss : List (List Rule)) (p : List ℕ) :
+    (insertions ss p).length = countInsertions ss p := by
+  induction ss generalizing p with
+  | nil => rfl
+  | cons tests rest ih => simp only [insertions, countInsertions, List.length_flatMap, ih]
+
+private theorem insertions_append (ss ts : List (List Rule)) (p : List ℕ) :
+    insertions (ss ++ ts) p = (insertions ss p).flatMap (insertions ts) := by
+  induction ss generalizing p with
+  | nil => simp [insertions]
+  | cons s ss ih =>
+    simp only [List.cons_append, insertions, List.flatMap_assoc]
+    exact List.flatMap_congr fun x _ => ih x
+
+private theorem layers_insertions (rs : List Rule) (k : ℕ) :
+    layers rs k = insertions (schedule rs 1 k) [0] := by
+  induction k with
+  | zero => rfl
+  | succ k ih =>
+    have hseq : schedule rs 1 (k+1) = schedule rs 1 k ++ [testsAt rs (k+1)] := by
+      simp [schedule, List.range'_concat, Nat.add_comm]
+    rw [layers, ih, hseq, insertions_append]
+    simp [insertions]
+
+/-- Count using relative ranks at every intermediate step. -/
+theorem count_by_insertion (m n : ℕ) (h : 0 < m*n) :
+    count m n = (m*n) * countInsertions (schedule (rules m n) 1 (m*n-1)) [0] := by
+  rw [layers_length m n h, layers_insertions, length_insertions]
+
+/-- Each folding has a canonical circular cut with the first cell on the bottom. -/
+def normalizedLevels {m n : ℕ} (l : Cell m n ≃ Fin (m*n)) : List ℕ :=
+  (levels l).map (cut (m*n) ((levels l).headD 0))
+
+private theorem normalizedLevels_correct {m n : ℕ} {l : Cell m n ≃ Fin (m*n)}
+    (h : 0 < m*n) (hl : IsFolding l) :
+    (normalizedLevels l).length = m*n ∧ RankGood (rules m n) (normalizedLevels l) := by
+  have hlen : (normalizedLevels l).length = m*n := by simp [normalizedLevels, levels]
+  refine ⟨hlen, ⟨?_, ?_⟩⟩
+  · rw [hlen]
+    apply (good_levels hl).cut_map
+    cases he : levels l with
+    | nil => simp
+    | cons a as =>
+      have ha : a ∈ levels l := he.symm ▸ List.mem_cons_self
+      simpa only [he, List.headD_cons] using Nat.le_of_lt (levels_bound ha)
+  · unfold normalizedLevels
+    cases he : levels l with
+    | nil =>
+      have hsize : (levels l).length = m*n := List.length_ofFn
+      exact (Nat.ne_of_gt h) (by simpa only [he, List.length_nil] using hsize.symm) |>.elim
+    | cons a as => simp [cut]
+
+theorem schedule_append (rs : List Rule) (i p k : ℕ) :
+    schedule rs i (p+k) = schedule rs i p ++ schedule rs (i+p) k := by
+  rw [schedule, ← List.range'_append_1, List.map_append]
+  rfl
+
+/-- Insertion continuations from two different states of a fixed frontier are disjoint. -/
+theorem continuations_disjoint (rs : List Rule) (p k : ℕ)
+    {x y : List ℕ}
+    (hx : x ∈ insertions (schedule rs 1 p) [0])
+    (hy : y ∈ insertions (schedule rs 1 p) [0]) (hne : x ≠ y) :
+    List.Disjoint (insertions (schedule rs (1+p) k) x)
+      (insertions (schedule rs (1+p) k) y) := by
+  have hd : (insertions (schedule rs 1 p) [0] |>.flatMap
+      (insertions (schedule rs (1+p) k))).Nodup := by
+    rw [← insertions_append, ← schedule_append, ← layers_insertions]
+    exact layers_nodup _
+  have hs : Std.Symm (fun a b : List ℕ =>
+      List.Disjoint (insertions (schedule rs (1+p) k) a)
+        (insertions (schedule rs (1+p) k) b)) :=
+    ⟨fun _ _ h => h.symm⟩
+  exact (List.nodup_flatMap.mp hd).2.forall hx hy hne
+
+/-- Every folding's canonical cut is assigned to exactly one frontier state. -/
+theorem folding_partition {m n : ℕ} (h : 0 < m*n) (p k : ℕ) (hpk : p+k = m*n-1)
+    {l : Cell m n ≃ Fin (m*n)} (hl : IsFolding l) :
+    ∃! x, x ∈ insertions (schedule (rules m n) 1 p) [0] ∧
+      normalizedLevels l ∈ insertions (schedule (rules m n) (1+p) k) x := by
+  have hc := normalizedLevels_correct h hl
+  have hmem : normalizedLevels l ∈ layers (rules m n) (p+k) :=
+    (mem_layers (fun _ => rules_pos) _ _).mpr ⟨by omega, hc.2⟩
+  rw [layers_insertions, schedule_append, insertions_append, List.mem_flatMap] at hmem
+  obtain ⟨x, hx, hx'⟩ := hmem
+  refine ⟨x, ⟨hx, hx'⟩, ?_⟩
+  intro y hy
+  by_contra hne
+  exact List.disjoint_left.mp (continuations_disjoint (rules m n) p k hy.1 hx hne) hy.2 hx'
+
+/-- The frontier in rank-list representation has no repeated state. -/
+theorem scheduled_insertions_nodup (rs : List Rule) (k : ℕ) :
+    (insertions (schedule rs 1 k) [0]).Nodup := by
+  rw [← layers_insertions]
+  exact layers_nodup _
+
+theorem scheduled_insertions_bounds {rs : List Rule} {k : ℕ} {q : List ℕ}
+    (hr : ∀ r ∈ rs, 0 < r.last)
+    (hq : q ∈ insertions (schedule rs 1 k) [0]) :
+    q.length = k+1 ∧ ∀ x ∈ q, x < k+1 := by
+  rw [← layers_insertions, mem_layers hr] at hq
+  exact ⟨hq.1, hq.1 ▸ hq.2.1.2.1⟩
 
 end LeapsInBounds.Proofs.MapFoldingEnumeration
