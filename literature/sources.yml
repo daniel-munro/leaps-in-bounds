@@ -8949,3 +8949,22 @@ hashimoto-2026-cages:
   url: "https://github.com/ramuza0113-sketch/cage-problem-lean4"
   notes: "Not peer reviewed. Theorem 2.4 proves bilateral (s, 0) + (0, s) good-structure superposition in regular bipartite incidence systems. Theorem 3.1 pairs the conic-cone 4-space S = {e = 0, f = a} in the split Cayley generalized hexagon H(q) with an explicit hyperbolic hyperplane H_lambda cap Q(6, q) = Q^+(5, q) having intersection (q + 1)^2, proving n(q, 12) <= 2(q^5 - 3q^3 - q^2) for every prime power q >= 4 (giving the five girth-12 bounds for k in {7, 11, 13, 16, 19}). Theorem 3.3 uses the characteristic-3 Plucker Tits polarity of H(3^e) to prove n(3^e, 12) <= 2(3^{5e} - 5 * 3^{3e} + 11 * 3^e) for all e >= 1. Theorem 4.1 gives constructive exact-girth vertex-matching (2d -> 2d - 1, even k, N - 1), double-matching (2d -> 2d - 1, odd k, N - 2), and bipartite edge-bijection (2d -> 2d - 2, all k >= 3, N - 2) splices, yielding the 13 girth-10 bounds for k = 8..20 and 11 girth-11 bounds for k in {7, 11..20} (splicing H(q), H_1(q), and the proved bipartite (15, 12)-subgraph of order 1958400 from Araujo-Pardo, Balbuena and Heger 2010, Theorem 4). Theorem 5.1 proves the universal length-7 collision x y x^{-1} y^{-1} x^{-1} y x = x^{-1} y x y^{-1} x y x^{-1} in metabelian and AGL(1, R) Cayley graphs, and Proposition 5.3 gives five explicit non-solvable projective Cayley graphs over PSL(2, p) and PGL(2, p): (7, 10) <= 24360, (5, 13) <= 285852, (5, 14) <= 388944, (4, 15) <= 51888, and (4, 16) <= 103776. Accompanied by 37 Lean 4 declarations (0 sorry, 0 native_decide) and standalone Python verifiers archived at doi:10.5281/zenodo.24858332. Developed with Google DeepMind Antigravity under the author's direction."
   added_by: ramuza0113-sketch
+roman-1975:
+  string: "S. Roman, A problem of Zarankiewicz, J. Combinatorial Theory Ser. A 18 (1975), 187–198."
+  date: "1975-03-01"
+  notes: "Proves the general Roman upper bound for K_{s,t}-free bipartite graphs via convexity of binomial coefficients. The specific integer upper bounds cited for open cells (e.g., Z(25,25,3,3) <= 283, Z(26,26,3,3) <= 302, Z(14,14,4,4) <= 140, Z(15,15,4,4) <= 157, Z(16,16,4,4) <= 177) are evaluated directly from Roman's formula (and formally verified in Lean 4 in pinetail-a/zarankiewicz-lean)."
+  added_by: pinetail-a
+
+oeis-a006616:
+  string: "OEIS Foundation Inc., The On-Line Encyclopedia of Integer Sequences, A006616: Zarankiewicz problem z(n,n;4,4) (retrieved 2026-12-05)."
+  date: "2026-12-05"
+  url: "https://oeis.org/A006616"
+  notes: "Exact values of Z(n,n,4,4) for 4 <= n <= 13: 15, 24, 33, 41, 51, 61, 74, 86, 100, 117."
+  added_by: pinetail-a
+
+davies-2026-zarankiewicz:
+  string: "J. Davies, zarankiewicz-numbers: Exact Zarankiewicz numbers Z(m,n,3,3) up to n = 24, GitHub repository."
+  date: "2026-12-03"
+  url: "https://github.com/jasondavies/zarankiewicz-numbers"
+  notes: "Exact values of Z(n,n,3,3) up to n = 24, including Z(24,24,3,3) = 240."
+  added_by: pinetail-a
