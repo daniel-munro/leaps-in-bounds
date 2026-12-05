@@ -13,3 +13,17 @@
 - Stead's tables are being improved quickly (many records from August to November 2026, several by AI-assisted searches), so check them for new records before searching. The values there for n = 61, 65 and 75 are below those for n + 1, which can't be optimal, since deleting a point never decreases the least area: those n are easy improvements by deleting a point from the n + 1 record, if the family is extended past 36.
 - Asenath Tal's 2009 Technion MSc thesis (report MSC-2009-08) had the best known configurations for n = 17 to 22 until 2026, according to the Wolfram Demonstration Heilbronn Triangles in the Unit Square, but its PDF is no longer online. If a copy turns up, its configurations would fill in the history for n = 17 to 22.
 - Tie-system polishing (solving the equations that make the smallest triangles equal, to high precision) is what the current records use to squeeze out the last digits.
+
+## A strip bound for 36 points
+
+The exact eight-point theorem of [Dehbi and Zeng](https://doi.org/10.1007/s11424-022-1220-7) implies
+$H(36) \le (\sqrt{13}-1)/180$. Partition the square into five vertical strips of width $1/5$,
+assigning each internal boundary to just one strip. Since $36>5\cdot7$, one strip contains at least
+eight points. Stretch that strip horizontally by five to obtain a unit square. The eight-point
+theorem supplies a triangle of area at most $(\sqrt{13}-1)/36$ there. Undoing the stretch divides
+its area by five. This improves the catalogued $1/50$, since $13<(23/5)^2$.
+
+The 36-point value is a direct corollary. Dehbi and Zeng prove the eight-point theorem.
+For the general use of scaled rectangles to bound point counts, see
+[Modir, Monji and Kocuk](https://optimization-online.org/wp-content/uploads/2025/12/Heilbronn-manuscript.pdf).
+Submitted by KOTA TOYADA (@KOTATOYADA) with OpenAI Codex.
