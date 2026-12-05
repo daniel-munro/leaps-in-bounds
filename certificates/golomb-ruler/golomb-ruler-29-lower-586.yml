@@ -1,0 +1,14 @@
+constant: golomb-ruler-29
+bound: lower
+value: 586
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.Golomb586Final
+  theorem: LeapsInBounds.Proofs.Golomb586Final.lower_29
+submitted_by: bargainlandz-code
+date: "2026-11-28"
+notes: Research contributors - Sami Hani Badaoui and Sarah Ellen Mary Vaughan,
+  Sydney, Australia. Human-directed mathematical research and proof preparation
+  with AI assistance. Direct proof independent of the OGR-28 optimality result.
+  Local Lean 4.35.0 build passed (1821 jobs); final theorem uses only propext,
+  Classical.choice and Quot.sound. Independent maintainer verification requested.
