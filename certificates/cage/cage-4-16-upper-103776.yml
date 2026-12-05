@@ -1,0 +1,14 @@
+constant: cage-4-16
+bound: upper
+value: 103776
+kind: witness
+witness:
+  format: generator
+  file: cage-4-16-upper-103776.py
+  output: sparse6
+  output_sha256: "1bfef36fd27e273655aabc0051332ba96313261c8df928e8a2d8a3ad17b963f5"
+submitted_by: ramuza0113-sketch
+date: 2026-12-05
+source: hashimoto-2026-cages
+notes: >-
+  Bipartite Cayley graph of PGL(2, 47) of order 47 * (47^2 - 1) = 103776 with two non-involutive generator pairs in the non-square determinant coset PGL(2, 47) \ PSL(2, 47), improving Lazebnik-Ustimenko-Woldar's 3125000 by a factor of 30.11x. Found by surgical B_{14}(1)-avoidance Rust search; developed with Google DeepMind Antigravity under the direction of Katsutoshi Hashimoto (doi:10.5281/zenodo.24858352).

@@ -1,0 +1,14 @@
+constant: cage-4-15
+bound: upper
+value: 51888
+kind: witness
+witness:
+  format: generator
+  file: cage-4-15-upper-51888.py
+  output: sparse6
+  output_sha256: "04a2bff7515bb691e953201cee58b6bf20de0ab67af0c19932a8e5f452e58bda"
+submitted_by: ramuza0113-sketch
+date: 2026-12-05
+source: hashimoto-2026-cages
+notes: >-
+  Cayley graph of PSL(2, 47) of order 47 * (47^2 - 1) / 2 = 51888 with two non-involutive generator pairs (4 symmetric generators), improving Lazebnik-Ustimenko-Woldar's 3125000 by a factor of 60.23x and bypassing the universal metabelian girth-14 barrier (x y x^{-1} y^{-1} x^{-1} y x = x^{-1} y x y^{-1} x y x^{-1}). Found by ball-avoidance Rust search; developed with Google DeepMind Antigravity under the direction of Katsutoshi Hashimoto (doi:10.5281/zenodo.24858352).

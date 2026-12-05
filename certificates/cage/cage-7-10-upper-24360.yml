@@ -1,0 +1,14 @@
+constant: cage-7-10
+bound: upper
+value: 24360
+kind: witness
+witness:
+  format: generator
+  file: cage-7-10-upper-24360.py
+  output: sparse6
+  output_sha256: "7cb50843da13bdfc010c0c41d6b7e8c2915ea73a295a2a8f2eb56b55733fb143"
+submitted_by: ramuza0113-sketch
+date: 2026-12-05
+source: hashimoto-2026-cages
+notes: >-
+  Bipartite Cayley graph of PGL(2, 29) of order 29 * (29^2 - 1) = 24360 with 7 symmetric generators in PGL(2, 29) \ PSL(2, 29) (non-square determinants mod 29), improving Lazebnik-Ustimenko-Woldar's D(5, 7) bound 33614. Found by ball-avoidance Rust search and verified by full-group BFS; developed with Google DeepMind Antigravity under the direction of Katsutoshi Hashimoto (doi:10.5281/zenodo.24858352).
