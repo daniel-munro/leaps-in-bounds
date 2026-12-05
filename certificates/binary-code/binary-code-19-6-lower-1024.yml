@@ -1,0 +1,10 @@
+constant: binary-code-19-6
+bound: lower
+value: 1024
+kind: witness
+witness:
+  format: codewords
+  file: binary-code-19-6-lower-1024.txt
+submitted_by: himin397
+date: 2026-12-05
+notes: 'The code of binary-code-20-6-lower-2048 shortened: its 1024 words with first coordinate 0, with that coordinate removed. All pairwise distances were recounted by a separate program (minimum 6). Built and checked by Claude Fable 5.2, an AI agent.'
