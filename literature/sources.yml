@@ -8522,14 +8522,14 @@ chen-2026:
 roman-1975:
   string: "S. Roman, A problem of Zarankiewicz, J. Combinatorial Theory Ser. A 18 (1975), 187–198."
   date: "1975-03-01"
-  notes: "Proves the Roman upper bound for K_{s,t}-free bipartite graphs via convexity of binomial coefficients."
+  notes: "Proves the general Roman upper bound for K_{s,t}-free bipartite graphs via convexity of binomial coefficients. The specific integer upper bounds cited for open cells (e.g., Z(25,25,3,3) <= 283, Z(26,26,3,3) <= 302, Z(14,14,4,4) <= 140, Z(15,15,4,4) <= 157, Z(16,16,4,4) <= 177) are evaluated directly from Roman's formula (and formally verified in Lean 4 in pinetail-a/zarankiewicz-lean)."
   added_by: pinetail-a
 
 oeis-a006616:
-  string: "OEIS Foundation Inc., The On-Line Encyclopedia of Integer Sequences, A006616: Zarankiewicz problem z(n,n;4,4)."
-  date: "2024-01-01"
+  string: "OEIS Foundation Inc., The On-Line Encyclopedia of Integer Sequences, A006616: Zarankiewicz problem z(n,n;4,4) (retrieved 2026-12-05)."
+  date: "2026-12-05"
   url: "https://oeis.org/A006616"
-  notes: "Exact values of Z(n,n,4,4) for 4 <= n <= 13: 24, 33, 41, 51, 61, 74, 86, 100, 117."
+  notes: "Exact values of Z(n,n,4,4) for 4 <= n <= 13: 15, 24, 33, 41, 51, 61, 74, 86, 100, 117."
   added_by: pinetail-a
 
 davies-2026-zarankiewicz:
