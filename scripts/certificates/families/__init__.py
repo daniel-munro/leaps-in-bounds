@@ -47,6 +47,7 @@ from . import (
     tammes,
     unit_distance,
     van_der_waerden,
+    zarankiewicz,
 )
 
 
@@ -86,6 +87,7 @@ FAMILIES: dict[str, Family] = {
     **equiangular_lines.FAMILIES,
     **unit_distance.FAMILIES,
     **binary_code.FAMILIES,
+    **zarankiewicz.FAMILIES,
 }
 
 

@@ -8518,3 +8518,23 @@ chen-2026:
   date: "2026-10-21"
   notes: "Brouwer's table: A(28,12) >= 192, A(21,6) >= 3072, A(27,6) >= 81920 and A(28,6) >= 139264. The table's A(25,6) >= 20480 and A(26,6) >= 40960, which its text doesn't explain, follow from A(27,6) >= 81920 by shortening (A(n-1,d) >= A(n,d)/2); they are credited here as corollaries. No public paper or code found."
   added_by: daniel-munro
+
+roman-1975:
+  string: "S. Roman, A problem of Zarankiewicz, J. Combinatorial Theory Ser. A 18 (1975), 187–198."
+  date: "1975-03-01"
+  notes: "Proves the Roman upper bound for K_{s,t}-free bipartite graphs via convexity of binomial coefficients."
+  added_by: pinetail-a
+
+oeis-a006616:
+  string: "OEIS Foundation Inc., The On-Line Encyclopedia of Integer Sequences, A006616: Zarankiewicz problem z(n,n;4,4)."
+  date: "2024-01-01"
+  url: "https://oeis.org/A006616"
+  notes: "Exact values of Z(n,n,4,4) for 4 <= n <= 13: 24, 33, 41, 51, 61, 74, 86, 100, 117."
+  added_by: pinetail-a
+
+davies-2026-zarankiewicz:
+  string: "J. Davies, zarankiewicz-numbers: Exact Zarankiewicz numbers Z(m,n,3,3) up to n = 24, GitHub repository."
+  date: "2026-12-03"
+  url: "https://github.com/jasondavies/zarankiewicz-numbers"
+  notes: "Exact values of Z(n,n,3,3) up to n = 24, including Z(24,24,3,3) = 240."
+  added_by: pinetail-a
