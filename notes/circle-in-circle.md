@@ -7,6 +7,7 @@
   - n = 13 (R = 2 + √5, proved optimal by Fodor) has an outer ring of 10 centers at distance 1 + √5 from the origin in 5-fold symmetry, so its coordinates involve sin 36° = √(10 − 2√5)/4, which isn't a sum of rational multiples of square roots. So its certificate is a rounded decimal. An exact witness would need a witness format with nested radicals (a checker change, in its own pull request).
   - The other n use decimals: the packing is scaled up by 1 + 10^-8, centers are rounded to 9 places and the radius is rounded up to 8 places, about 4 × 10^-8 above the record.
 - Lower bounds R(1) ≥ 1, R(2) ≥ 2 and R(3) ≥ 1 + 2√3/3 are proved in Lean (`CircleInCircleBasic.lean`). For n centers within ρ = R − 1 of the origin, ∑_{i<j} |cᵢ − cⱼ|² = n ∑ |cᵢ|² − |∑ cᵢ|² ≤ n²ρ², and it's at least 2n(n − 1), so ρ² ≥ 2(n − 1)/n. That's optimal only for n ≤ 3. It's also a valid but weak lower bound for every n, so it isn't certified beyond 3.
+- Lower bounds for n = 22 to 36 (4.9 to 6.3, one decimal) come from Oler's inequality, n ≤ π(R − 1)²/(2√3) + π(R − 1)/2 + 1, as Lean proofs attested by Palomar (PALOMAR-2026-12-05-000031). Exact Oler thresholds are about 0.1 higher; for n = 22 and 23, R(20) ≥ 5.122 (literature) is stronger by monotonicity.
 
 ## Ideas
 
