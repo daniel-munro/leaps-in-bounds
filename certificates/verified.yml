@@ -322,6 +322,11 @@ binary-code-17-6-lower-258:
   checker: 8f9d055b25ba778d334a49ed04d4692fc744ed38
   verified_by: daniel-munro
   date: '2026-12-03'
+binary-code-17-8-lower-36:
+  sha256: 0f5be98b9a4eb45c92d5d6a600f396a8a61d74193a3b41f450c1ded9052a82a7
+  checker: 7ad028a7c0516b01a02f2982f2ea9553a750bb2a
+  verified_by: daniel-munro
+  date: '2026-12-05'
 binary-code-18-10-lower-10:
   sha256: 2507339cb9a6fe614efbd2c514a931a55073d850c1a034c349c6b1d7976579c8
   checker: 8f9d055b25ba778d334a49ed04d4692fc744ed38
@@ -362,6 +367,11 @@ binary-code-19-4-lower-12288:
   checker: 8f9d055b25ba778d334a49ed04d4692fc744ed38
   verified_by: daniel-munro
   date: '2026-12-03'
+binary-code-19-6-lower-1024:
+  sha256: 30119a3bd66e63ccaf6ff24719f2f99bd4a7682d322ff6f42e0aaac0386abd52
+  checker: 7ad028a7c0516b01a02f2982f2ea9553a750bb2a
+  verified_by: daniel-munro
+  date: '2026-12-05'
 binary-code-19-8-lower-128:
   sha256: ed1042d86bab0ba34370c1d3e630e8ed3a587f8ea12c4576b369b6e36c7548b5
   checker: 8f9d055b25ba778d334a49ed04d4692fc744ed38
@@ -382,11 +392,21 @@ binary-code-20-4-lower-24576:
   checker: 8f9d055b25ba778d334a49ed04d4692fc744ed38
   verified_by: daniel-munro
   date: '2026-12-03'
+binary-code-20-6-lower-2048:
+  sha256: 20d2236ce734dfff25b3e0f46f205f0a52e04a6968e1aa101470843094c58dd8
+  checker: 7ad028a7c0516b01a02f2982f2ea9553a750bb2a
+  verified_by: daniel-munro
+  date: '2026-12-05'
 binary-code-20-8-lower-256:
   sha256: 5e5bcdb4d6e4365f31f288735b36a8834b1e85ecd2d0cd96a2ac4639c54342fc
   checker: 8f9d055b25ba778d334a49ed04d4692fc744ed38
   verified_by: daniel-munro
   date: '2026-12-03'
+binary-code-21-10-lower-42:
+  sha256: ef20acd8a428cd311fdb506aaf7f7b2617ada61bcf294af4a0d51130373fe81b
+  checker: 7ad028a7c0516b01a02f2982f2ea9553a750bb2a
+  verified_by: daniel-munro
+  date: '2026-12-05'
 binary-code-21-12-lower-8:
   sha256: 7e627c30ebc35f48a02f56c1dc360f1286c0438aa21fc4f037d09c9e649699de
   checker: 8f9d055b25ba778d334a49ed04d4692fc744ed38
@@ -532,6 +552,11 @@ binary-code-25-8-lower-4096:
   checker: 8f9d055b25ba778d334a49ed04d4692fc744ed38
   verified_by: daniel-munro
   date: '2026-12-03'
+binary-code-26-10-lower-384:
+  sha256: c853587e2518e2aeff1c5cff71cd5cabe13dcf26f864b7173c0e4edafb24785e
+  checker: 7ad028a7c0516b01a02f2982f2ea9553a750bb2a
+  verified_by: daniel-munro
+  date: '2026-12-05'
 binary-code-26-12-lower-65:
   sha256: f56e0b31c02a6689ff6ae467a0a7cd6382e31adf29bf407c462c88e3c086eae8
   checker: 8f9d055b25ba778d334a49ed04d4692fc744ed38
