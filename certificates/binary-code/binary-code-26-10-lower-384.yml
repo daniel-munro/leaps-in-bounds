@@ -1,0 +1,10 @@
+constant: binary-code-26-10
+bound: lower
+value: 384
+kind: witness
+witness:
+  format: codewords
+  file: binary-code-26-10-lower-384.txt
+submitted_by: himin397
+date: 2026-12-05
+notes: 'Six cosets of a linear [25, 6, 11] code, each word extended by a parity bit (the last coordinate). Generators of the linear code: 1000001010110110001101001, 0100001100110011110011001, 0010000001111111010100101, 0001000111110001011101010, 0000100111001011100101001, 0000010110011011010010110. Coset representatives: 0000000000000000000000000, 0000000000000110011110111, 0000000011100000111011001, 0000001000011111011001010, 0000001001000011100011110, 0000001100011110100000101. The linear code was found by simulated annealing on a systematic generator matrix; the cosets by marking the syndromes of all vectors of weight at most 8 and searching exhaustively, among the unmarked syndromes, for six whose pairwise sums are unmarked too. Seven such cosets don''t exist for this linear code. All pairwise distances were recounted by a separate program (minimum 10). The bound is from Elssel and Zimmermann, described by Ostergard as six cosets of a linear [25, 6, 11] code; their code wasn''t seen, so this one may differ. Search and check by Claude Fable 5.2, an AI agent.'
