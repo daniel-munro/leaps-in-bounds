@@ -1,0 +1,14 @@
+constant: cage-7-11
+bound: upper
+value: 31456
+kind: witness
+witness:
+  format: generator
+  file: cage-7-11-upper-31456.py
+  output: sparse6
+  output_sha256: "7d981bebb77418d60d6cbb8b5b55ff0d3c81128f13d11a089faf1bb04740b473"
+submitted_by: ramuza0113-sketch
+date: 2026-12-05
+source: hashimoto-2026-cages
+notes: >-
+  7-regular graph of exact girth 11 on 31456 vertices obtained from the bipartite (7, 12)-graph H_1(7) (order 31458) by odd-degree double-matching splicing (Theorem 4.1(b)): deleting an adjacent pair {u_0, v_0} with u_1 - v_0 - u_2 on a 12-cycle and matching the 6 remaining neighbors of v_0 (pairing {u_1, u_2}) and the 6 remaining neighbors of u_0, improving Lazebnik-Ustimenko-Woldar's 235298 by 7.48x. Developed with Google DeepMind Antigravity under the direction of Katsutoshi Hashimoto (doi:10.5281/zenodo.24858352).

@@ -1,0 +1,57 @@
+constant: rectilinear-crossing-46
+bound: upper
+value: 59460
+kind: witness
+witness:
+  format: points
+  data: |
+    976240,897271
+    457617,904294
+    496178,895044
+    534496,899140
+    513983,896588
+    442184,890883
+    509162,895951
+    385572,816240
+    546467,898339
+    554466,898819
+    521739,896860
+    584204,898264
+    656704,898212
+    305353,922086
+    375039,913945
+    306906,921004
+    284108,945178
+    305283,922144
+    233725,961453
+    229442,962655
+    180855,980841
+    206650,968630
+    154830,989851
+    62766,1024944
+    -70155,1074883
+    -197327,1122654
+    406865,868114
+    372706,885550
+    405683,867761
+    369997,855719
+    405593,867704
+    461985,903607
+    368857,843347
+    381345,805334
+    359043,748124
+    369348,774560
+    245998,958336
+    287982,210471
+    370441,844394
+    306561,350817
+    275867,123887
+    745108,897924
+    198506,972496
+    340665,576795
+    459858,904041
+    130994,999511
+submitted_by: himin397
+date: 2026-12-04
+source: chappell-2026-rcn-records
+notes: "The point set n046.asc from Rhys Chappell's GitHub repository rhyschappell/rcn-records (commit c711665, 2026-08-04), with its points copied unchanged. The repository's README says its sets were found by an autoresearch-style search with an AI model (Fable 5). An AI agent (Claude Fable 5.2), in a session directed by himin397, downloaded the file and repeated the count with a program that counts triangles with a point inside."

@@ -1,0 +1,50 @@
+constant: rectilinear-crossing-40
+bound: upper
+value: 33069
+kind: witness
+witness:
+  format: points
+  data: |
+    147444,316764
+    313530,201040
+    0,0
+    176720,201398
+    65316,639627
+    177274,194678
+    177088,200864
+    600216,210444
+    235184,198454
+    175223,193763
+    167524,184662
+    156313,172070
+    126302,139135
+    175301,207143
+    158827,272147
+    113315,124855
+    176563,202716
+    181587,196402
+    203534,197470
+    207984,197503
+    229886,198312
+    174056,191378
+    169893,187313
+    176677,201725
+    187160,197344
+    176686,201633
+    182536,196613
+    190126,197376
+    174810,192772
+    177207,194651
+    180552,197283
+    180516,197312
+    178514,197943
+    177129,198384
+    177130,200788
+    177002,198056
+    179312,196303
+    177167,196100
+    177165,196137
+    179275,196270
+submitted_by: himin397
+date: 2026-12-04
+notes: '33069 crossings, 1 fewer than the best set for n = 40 in Aichholzer''s table (33070, as certified here). Not a new upper bound: Chappell (chappell-2026-rcn-records, 2026-08-04) had already published a set with 33068. Found by local search from the set in Aichholzer''s table: move one point at a time to a random nearby integer point and keep the move when the number of crossings doesn''t increase, which is the heuristic of Fabila-Monroy and Lopez (2014), run on a laptop. The count was repeated by a separate program that counts triangles with a point inside, as the checker does. Found by Claude Fable 5.2, an AI agent, in a session directed by himin397.'

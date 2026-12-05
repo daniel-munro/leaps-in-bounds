@@ -1,0 +1,46 @@
+constant: binary-code-17-8
+bound: lower
+value: 36
+kind: witness
+witness:
+  format: codewords
+  data: |
+    00000000000000000
+    00010111110100011
+    00011000101111101
+    00100101110011101
+    00101110011101001
+    00101111101000110
+    00110001011111010
+    00111010010010111
+    01000110001011111
+    01001001011100111
+    01001011100111010
+    01011100111010010
+    01011111010001100
+    01100010111110100
+    01110011101001001
+    01110100100101110
+    01111101000110001
+    10001011111010001
+    10001100010111110
+    10010010111001110
+    10010111001110100
+    10011101001001011
+    10100011000101111
+    10100100101110011
+    10111001110100100
+    10111110100011000
+    11000101111101000
+    11001110100100101
+    11010001100010111
+    11010010010111001
+    11100111010010010
+    11101000110001011
+    11101001001011100
+    11110100011000101
+    11111010001100010
+    11111111111111111
+submitted_by: himin397
+date: 2026-12-05
+notes: 'A cyclic code in the sense of being closed under cyclic shifts of the 17 coordinates: the all-zero word, the all-one word, and the 17 shifts each of 00010111110100011 and 00100101110011101 (both of weight 9). Found by listing the orbits of words under the cyclic shift, keeping those whose words are pairwise at distance at least 8, and searching for compatible orbits; the 630 pairwise distances were then recounted by a separate program (minimum distance 8). The bound is from Best, Brouwer, MacWilliams, Odlyzko and Sloane (1976), whose code wasn''t looked up; this code may differ from theirs. Search and check by Claude Fable 5.2, an AI agent.'

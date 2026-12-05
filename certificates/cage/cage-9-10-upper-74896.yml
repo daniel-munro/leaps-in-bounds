@@ -1,0 +1,14 @@
+constant: cage-9-10
+bound: upper
+value: 74896
+kind: witness
+witness:
+  format: generator
+  file: cage-9-10-upper-74896.py
+  output: sparse6
+  output_sha256: "c46e8616bcfde6f03bc1db6087b4ddaf6f181808f4a0f3d19285ad35cef24aad"
+submitted_by: ramuza0113-sketch
+date: 2026-12-05
+source: hashimoto-2026-cages
+notes: >-
+  Bipartite 9-regular graph of exact girth 10 on 74896 vertices obtained from the Levi graph of Benson's split Cayley hexagon H(8) over GF(8) (order 74898, girth 12) by bipartite edge-bijection splicing (Theorem 4.1(c)), improving Lazebnik-Ustimenko-Woldar's 118098. Developed with Google DeepMind Antigravity under the direction of Katsutoshi Hashimoto (doi:10.5281/zenodo.24858352).

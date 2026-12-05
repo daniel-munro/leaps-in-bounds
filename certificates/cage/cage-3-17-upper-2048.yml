@@ -1,0 +1,14 @@
+constant: cage-3-17
+bound: upper
+value: 2048
+kind: witness
+witness:
+  format: sparse6
+  file: cage-3-17-upper-2048.s6
+submitted_by: gimdusun384-ops
+date: '2026-12-04'
+notes: 'Published construction credited to Geoffrey Exoo, Jan Goedgebeur, Jorik Jooken,
+  Louis Stubbe and Tibo Van den Eede. Source: https://doi.org/10.37236/14834. Graph
+  downloaded from https://houseofgraphs.org/data/cages/k3_g17_n2048.g6 (graph 1);
+  imported and independently checked with OpenAI Codex.'
+source: exoo-et-al-2026

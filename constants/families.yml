@@ -125,13 +125,13 @@ cage:
     wikipedia_en: Cage_(graph_theory)
   display_type: grid
   display_rows: [3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20]
-  display_columns: [3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16]
+  display_columns: [3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17]
   representative_image: cage-3-8
   id_template: "cage-{k}-{g}"
   name_template: "Cage order $n({k},{g})$"
   description_template: "The order of a $({k},{g})$-cage, a ${k}$-regular graph of girth ${g}$ with the fewest possible vertices."
   parameters: [k, g]
-  parameter_values: [[[3, 20], [3, 16]]]
+  parameter_values: [[[3, 20], [3, 16]], [3, 17]]
   added_by: daniel-munro
 
 debruijn-newman:
@@ -698,6 +698,22 @@ binary-code:
   parameter_values: [[[6, 28], 4], [[9, 28], 6], [[12, 28], 8], [[15, 28], 10], [[18, 28], 12], [[21, 28], 14], [[24, 28], 16]]
   added_by: daniel-munro
 
+ternary-covering-code:
+  name: "Ternary covering codes"
+  description: "$K_3(n,R)$ is the fewest words of length $n$ over the alphabet $\\{0,1,2\\}$ such that every word of length $n$ differs from one of them in at most $R$ coordinates: a ternary code of covering radius $R$. The case $R = 1$ is the football pool problem: the fewest bets on $n$ matches, each a win, draw or loss, that guarantee one bet with at most one wrong prediction. Upper bounds come from constructions, many found by computer, and lower bounds from counting arguments and exhaustive search. The table follows Kéri's, for $n \\le 14$, leaving out the trivial cells: $K_3(n,R) = 1$ when $R \\ge n$, and $K_3(n,R) = 3$, from the three constant words, when $\\lfloor 2n/3 \\rfloor \\le R < n$."
+  external_ids:
+    msc: 94B75
+    wikipedia_en: Covering_code
+  display_type: grid
+  display_rows: [3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14]
+  display_columns: [1, 2, 3, 4, 5, 6, 7, 8]
+  representative_image: ternary-covering-code-4-1
+  id_template: "ternary-covering-code-{n}-{R}"
+  name_template: "Ternary covering codes $K_3({n},{R})$"
+  description_template: "The fewest ternary words of length ${n}$ such that every ternary word of length ${n}$ is within Hamming distance ${R}$ of one of them."
+  parameters: [n, R]
+  parameter_values: [[[3, 14], 1], [[5, 14], 2], [[6, 14], 3], [[8, 14], 4], [[9, 14], 5], [[11, 14], 6], [[12, 14], 7], [14, 8]]
+  added_by: daniel-munro
 zarankiewicz-k33:
   name: "Zarankiewicz numbers Z(m,n,3,3)"
   description: "The Zarankiewicz number $Z(m,n,3,3)$ is the maximum number of $1$s in an $m \\times n$ binary matrix containing no $3 \\times 3$ all-$1$ submatrix ($K_{3,3}$)."

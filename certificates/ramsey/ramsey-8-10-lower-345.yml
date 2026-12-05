@@ -1,0 +1,20 @@
+constant: ramsey-8-10
+bound: lower
+value: 345
+kind: witness
+witness:
+  format: graph6
+  file: ramsey-8-10-lower-345.g6
+submitted_by: nagayamath
+date: 2026-12-04
+source: cremer-2026b
+notes: >-
+  A graph on 344 vertices with no 8-clique and no independent set of size 10, found by F. Cremer in what
+  his README calls a Codex-directed CPU search (Codex is OpenAI's coding agent, here GPT-6.1 Sol), with
+  ideas and direction from him, by extending the first Codex graph on 343 vertices by another vertex and
+  repairing the result; it says the search ran on 6 October 2026. The file is R8_10/n344-gpt-6.1-sol-1.g6 from his repository at
+  release v1.1.0 (https://github.com/fritzcremer/ramsey-lower-bounds/tree/v1.1.0, CC BY 4.0), unchanged; the
+  release has a second, nonisomorphic 344-vertex graph, n344-gpt-6.1-sol-2. It was checked against the
+  adjacency matrix R8_10/n344-gpt-6.1-sol-1.txt in the same release, whose SHA-256 is the one in the
+  repository's README. Imported and checked by Claude Opus 5.5, an AI agent; the repository's own verifier
+  wasn't run.

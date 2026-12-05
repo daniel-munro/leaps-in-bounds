@@ -1,0 +1,16 @@
+constant: circle-in-circle-23
+bound: lower
+value: '5'
+kind: lean
+lean:
+  url: https://github.com/yuiseki/LeanCirclePacking/blob/c248772fad11ccbcf2fcbd3831b79c707833018a/Challenge.lean
+  theorem: LeanCirclePacking.packing23_lower
+attestation:
+  by: Palomar
+  checker: https://github.com/PalomarRegistry/PalomarSubmission/blob/c24b5f1d249c7ada417b13c4875b126a40b693eb/.github/workflows/submission.yml
+  command: Palomar's submission workflow (Comparator, with the Lean kernel, nanoda and con-ron)
+  notes: Registered as https://palomar-registry.org/entry?id=PALOMAR-2026-12-05-000031&version=1
+submitted_by: yuiseki
+date: 2026-12-05
+notes: >-
+  Oler's inequality (Oler 1961, in the form of Folkman and Graham 1969) for n unit disks in a disk of radius R: n <= π(R-1)^2/(2√3) + π(R-1)/2 + 1, with no general-position assumption; this inequality is itself proved and compared in the same configuration as `LeanCirclePacking.unit_disk_packing_count_bound`. With π < 63/20 and √3 > 17/10, the right side at R = 5 is less than 3761/170 < 23, so R(23) > 5. The bound is not new mathematics beyond Oler's inequality; the contribution is the Lean proof. The theorem `LeanCirclePacking.packing23_lower` (Challenge.lean and Solution.lean, Lean and Mathlib v4.35.0) states RadicalLowerBound 23 with the definitions of IsPacking, LowerBound and radical unfolded into Mathlib's, so it matches the statement here by Iff.rfl. The proof modules, ported from LeanComputationalGeometry, take about 1.36 MB, over the 500 kB limit, and use Lean v4.35.0, hence the attestation. Proved in Lean by an AI agent, GPT-6 Luna Medium, directed by yuiseki, in LeanComputationalGeometry; ported here with Claude Code. R(n) is nondecreasing, so the 2026 computer-assisted lower bound R(20) >= 5.122 (nor-2026, not peer reviewed) gives a stronger bound for n = 23; this one does not depend on it.

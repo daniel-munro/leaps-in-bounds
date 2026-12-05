@@ -34,5 +34,6 @@ public import LeapsInBounds.Statements.SphericalCovering
 public import LeapsInBounds.Statements.SquarePacking
 public import LeapsInBounds.Statements.Superpermutation
 public import LeapsInBounds.Statements.Tammes
+public import LeapsInBounds.Statements.TernaryCoveringCode
 public import LeapsInBounds.Statements.UnitDistance
 public import LeapsInBounds.Statements.VanDerWaerden

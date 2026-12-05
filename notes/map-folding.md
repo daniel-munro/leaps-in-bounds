@@ -23,10 +23,35 @@ Generators (`format: generator`) written by an AI agent (Claude Opus 5.5) print 
 
 - A faster generator for the exact counts: the Python search is the limit for maps (about 100,000 foldings a second). Keeping the partial stack as bytes of cell numbers instead of a string of digits gave the same output only 16% faster; 5 × 5, 3 × 8 and 2 × 12 need maybe 3 to 5 times faster, such as a search that updates the nesting of the creases on each edge as cells are inserted rather than rescanning the stack.
 - A Lean proof of `count m n >= 2 * count 1 m * count 1 n` (the product construction above) would give much better lower bounds from the stamp counts, once those are proved in Lean.
-- More Lean upper bounds from the counting procedure below: the next are 3 × 4, 3 × 5 and 2 × 9. The contributor's replay times grow with the count: about 4.5 minutes for 2 × 8 and 5 minutes for 4 × 4, split into blocks of frontier states that Lake builds in parallel.
+- More Lean upper bounds from the counting procedure below: the next is 2 × 9 (3 × 4 and 3 × 5 are done). The contributor's replay times grow with the count: about 4.5 minutes for 2 × 8 and 5 minutes for 4 × 4, split into blocks of frontier states that Lake builds in parallel.
 
 ## Verified enumeration by relative-rank insertion
 
 A second proof develops an exact count for the trusted map folding predicate via canonical cyclic cuts, insertion by relative rank, and disjoint groups of frontier states. Each cell is inserted at a gap of the existing stack. Interval tests compare the gap and the older endpoint with the interval of the older crease. The larger cases use a natural-number bit set for the allowed gaps. All equivalences, including transposition and the finite partition, have Lean proofs.
 
 It extends the enumeration and packed modules of the 2 × 2 to 3 × 3 Lean certificates above. The independent C++ enumerator and generated Lean tables agree with the counts reported by Lunnon (1971). The Colony published prior upper bound proofs including Dexagon's 2 × 5 and 3 × 4 results. This code does not incorporate their source.
+
+## Lean certificates for 3 × 4 and 3 × 5 (December 2026)
+
+The exact counts 15,552 and 201,240 now have upper-bound proofs in
+`MapFoldingParallel.ThreeByFour` and `MapFoldingParallel.ThreeByFive`.
+The proofs transpose to 4 × 3 and 5 × 3 and reuse the existing packed,
+cyclically normalized enumeration. Each schedule is checked against the
+crease rules. An equality checks the complete ordered frontier against the
+concatenated blocks, and the kernel checks each block subtotal. The frontier
+splits have depths 9 and 10, with 12 and 56 blocks respectively.
+
+For 3 × 5, direct column-first insertion and transposed row-first insertion
+have the same frontier sizes and the same multisets of rules at each step.
+The transpose uses the existing correctness theorem and avoids a separate
+column-first relabeling proof. An independent C++ search inserted into every
+linear stack gap, checking crossings of explicit crease pairs, and reproduced
+both counts.
+
+Dexagon previously proved the 3 × 4 upper bound on The Colony Proving Ground
+(ledger entry 484). The new certificates extend the library already merged
+here in PR #232. The public sources reviewed for 3 × 5 yielded published
+counts and computational enumerations. The search did not locate an earlier
+public Lean proof of that size.
+[The Colony Proving Ground](https://thecolony.ai/proving-ground/goals/registry-bounds).
+[OEIS A001416](https://oeis.org/A001416).

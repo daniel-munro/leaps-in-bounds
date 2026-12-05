@@ -1,0 +1,14 @@
+constant: cage-10-10
+bound: upper
+value: 132858
+kind: witness
+witness:
+  format: generator
+  file: cage-10-10-upper-132858.py
+  output: sparse6
+  output_sha256: "4fb21e9147376f5ea1a2f6315b42907bb5796ed35f44e48d9b82173d13eac08a"
+submitted_by: ramuza0113-sketch
+date: 2026-12-05
+source: hashimoto-2026-cages
+notes: >-
+  Bipartite 10-regular graph of exact girth 10 on 132858 vertices obtained from the Levi graph of Benson's split Cayley hexagon H(9) over GF(9) (order 132860, girth 12) by bipartite edge-bijection splicing (Theorem 4.1(c)), improving Lazebnik-Ustimenko-Woldar's 292820 by 2.20x. Developed with Google DeepMind Antigravity under the direction of Katsutoshi Hashimoto (doi:10.5281/zenodo.24858352).

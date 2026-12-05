@@ -166,3 +166,23 @@
   detail: >-
     A(26,8) >= 4104 is Henk van der Zee's, a personal communication to
     Brouwer (2012); no published construction was found.
+
+- constants: [ternary-covering-code-12-3, ternary-covering-code-13-4]
+  bound: upper
+  reason: unpublished
+  checked: 2026-12-04
+  detail: >-
+    Rivas Soriano's K3(12,3) <= 657 and K3(13,4) <= 335 were published only
+    on his QuiniWin website (personal.telefonica.terra.es/web/quiniweb2),
+    which is offline; the Wayback Machine has only its software installers,
+    not the codes.
+
+- constants: [ternary-covering-code-10-3, ternary-covering-code-12-4]
+  bound: upper
+  reason: unpublished
+  checked: 2026-12-04
+  detail: >-
+    Bertolo, Di Pasquale and Santisi's K3(10,3) <= 105 and K3(12,4) <= 175
+    were published only on their website toto1x2.it, which is offline. The
+    Wayback Machine has its tables of system sizes and some system files
+    from 2002, before these records, but not these codes.
