@@ -714,3 +714,62 @@ ternary-covering-code:
   parameters: [n, R]
   parameter_values: [[[3, 14], 1], [[5, 14], 2], [[6, 14], 3], [[8, 14], 4], [[9, 14], 5], [[11, 14], 6], [[12, 14], 7], [14, 8]]
   added_by: daniel-munro
+zarankiewicz-k33:
+  name: "Zarankiewicz numbers Z(m,n,3,3)"
+  description: "The Zarankiewicz number $Z(m,n,3,3)$ is the maximum number of $1$s in an $m \\times n$ binary matrix containing no $3 \\times 3$ all-$1$ submatrix ($K_{3,3}$)."
+  external_ids:
+    mathworld: ZarankiewiczsProblem
+    msc: 05C35
+    oeis: A350304
+    wikidata: Q1475616
+    wikipedia_en: Zarankiewicz_problem
+  display_type: grid
+  display_rows: [18, 21, 22, 24, 25, 26]
+  display_columns: [20, 21, 23, 24, 25, 26]
+  id_template: "zarankiewicz-k33-{m}-{n}"
+  name_template: "Zarankiewicz number $Z({m},{n},3,3)$"
+  description_template: "The maximum number of $1$s in a ${{m}} \\times {{n}}$ binary matrix containing no $K_{{3,3}}$."
+  parameters: [m, n]
+  parameter_values:
+  - [3, [3, 26]]
+  - [4, [4, 26]]
+  - [5, [5, 26]]
+  - [6, [6, 26]]
+  - [7, [7, 26]]
+  - [8, [8, 26]]
+  - [9, [9, 26]]
+  - [10, [10, 26]]
+  - [11, [11, 26]]
+  - [12, [12, 26]]
+  - [13, [13, 26]]
+  - [14, [14, 26]]
+  - [15, [15, 26]]
+  - [16, [16, 26]]
+  - [17, [17, 26]]
+  - [18, [18, 26]]
+  - [19, [19, 26]]
+  - [20, [20, 26]]
+  - [21, [21, 26]]
+  - [22, [22, 26]]
+  - [23, [23, 26]]
+  - [24, [24, 26]]
+  - [25, [25, 26]]
+  - [26, [26, 26]]
+  added_by: pinetail-a
+
+zarankiewicz-k44:
+  name: "Zarankiewicz numbers Z(n,n,4,4)"
+  description: "The Zarankiewicz number $Z(n,n,4,4)$ is the maximum number of $1$s in an $n \\times n$ binary matrix containing no $4 \\times 4$ all-$1$ submatrix ($K_{4,4}$)."
+  external_ids:
+    mathworld: ZarankiewiczsProblem
+    msc: 05C35
+    oeis: A006616
+    wikidata: Q1475616
+    wikipedia_en: Zarankiewicz_problem
+  display_type: sequence
+  id_template: "zarankiewicz-k44-{n}"
+  name_template: "Zarankiewicz number $Z({n},{n},4,4)$"
+  description_template: "The maximum number of $1$s in an ${{n}} \\times {{n}}$ binary matrix containing no $K_{{4,4}}$."
+  parameters: [n]
+  parameter_values: [[[4, 16]]]
+  added_by: pinetail-a

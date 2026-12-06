@@ -48,6 +48,7 @@ from . import (
     ternary_covering_code,
     unit_distance,
     van_der_waerden,
+    zarankiewicz,
 )
 
 
@@ -88,6 +89,7 @@ FAMILIES: dict[str, Family] = {
     **unit_distance.FAMILIES,
     **binary_code.FAMILIES,
     **ternary_covering_code.FAMILIES,
+    **zarankiewicz.FAMILIES,
 }
 
 
