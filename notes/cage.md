@@ -166,6 +166,6 @@ An AI agent (Claude Fable 5.2, for himin397) built witnesses for eleven upper bo
 
 Not done:
 
-- H(16), H(17) and H(19) for (17,12), (18,12) and (20,12), with 2.2 to 5.2 million vertices. The same generator would build them (GF(16) needs a row in its field table), but the checker's time grows about as n^2 k, so each would take hours.
+- H(16), H(17) and H(19) for (17,12), (18,12) and (20,12), with 2.2 to 5.2 million vertices. The same generator would build them (GF(16) needs a row in its field table), but the checker's time grows about as n^2 k, so each would take hours. (H(16) was done the next day as an attested certificate: the generator, with GF(16) = GF(2)[t]/(t^4 + t + 1), runs in 6 minutes and prints 73 MB, and this family's checker passed its output in 5.7 hours on a laptop. At that rate H(17) would take about 11 hours and H(19) about 37.)
 - (5,10) 1296: no graph was found for Exoo's 2012 value.
 - The `hashimoto-2026-cages` bounds without generators, which were left to their author.
