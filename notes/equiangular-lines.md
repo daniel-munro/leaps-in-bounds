@@ -16,8 +16,8 @@ Lower bounds for d = 5 to 42 are certified by Seidel-matrix witnesses (graph6 pl
 
 ## Not yet certified
 
-- d = 3: the 6 diagonals of the icosahedron are at angle arccos(1/√5), and witnesses need an integer `lambda`, which certifies at most 4 lines in R^3 (see `certificates/blocked.yml`). It needs a checker change.
-- Upper bounds need Lean proofs. The recent ones are computer-assisted (characteristic-polynomial enumeration in greaves-et-al-2020, greaves-et-al-2021 and greaves-syatriadi-2022, with code at github.com/grwgrvs; lattice embeddings in djaljapayan-et-al-2026, code at github.com/Wideep886/Equiangular_Lines_Maxima), so formalizing them would be a large project.
+- d = 3: the 6 diagonals of the icosahedron are at angle arccos(1/√5), and witnesses need an integer `lambda`, which certifies at most 4 lines in R^3 (see `certificates/blocked.yml`). Now certified directly in Lean 4 (`LeapsInBounds.Proofs.EquiangularLines.lower_3`).
+- Upper bounds for d = 2, 3, 5, 6, 7..11, 21..43 are now certified in pure-kernel Lean 4 (`LeapsInBounds.Proofs.EquiangularLines.upper_{d}`) via Gerzon's bound, the relative bound, Neumann's odd-integer theorem, integral-free Gegenbauer P1+P3 plateau bounds (28 and 276), and a sharpened second-derived a = 1/3 bound.
 
 ## Searches
 
