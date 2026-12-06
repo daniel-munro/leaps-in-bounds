@@ -1,0 +1,13 @@
+constant: map-folding-5-14
+bound: upper
+value: 2021692143364554442887444260833854732456940185575804899714872115200000
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.MapFoldingBlocksBounds
+  theorem: LeapsInBounds.Proofs.MapFoldingBlocksBounds.upper_5_14
+submitted_by: yuiseki
+date: 2026-12-06
+notes: >-
+  Proved in Lean 4 by sub-rectangle restriction and recursive guillotine
+  block decomposition (1x(1x8) + 2x(3x5) + 2x(4x4)), combining previously certified small
+  map and stamp upper bounds via binomial level-set counting.

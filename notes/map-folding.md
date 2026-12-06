@@ -55,3 +55,19 @@ counts and computational enumerations. The search did not locate an earlier
 public Lean proof of that size.
 [The Colony Proving Ground](https://thecolony.ai/proving-ground/goals/registry-bounds).
 [OEIS A001416](https://oeis.org/A001416).
+
+## Sub-rectangle block decomposition upper bounds (December 2026)
+
+For any $r \times s$ sub-rectangle embedded inside an $m \times n$ map at offset $(r_0, c_0)$, restricting a folding $\ell : \mathrm{Fin}\ m \times \mathrm{Fin}\ n \simeq \mathrm{Fin}(mn)$ to the sub-rectangle and replacing its occupied levels by their relative ranks in $\mathrm{Fin}(rs)$ yields a valid folding of the $r \times s$ map: shifting row or column indices by a constant preserves crease parity, and any strictly monotone order isomorphism preserves the `Cross` predicate.
+
+Splitting an $(m_1 + m_2) \times n$ map horizontally into an $m_1 \times n$ block and an $m_2 \times n$ block induces an injection from valid foldings into triples consisting of (1) the subset of $m_1 n$ levels occupied by the first block (which determines the complementary level set of the second block), (2) the restricted folding of the first block, and (3) the restricted folding of the second block. This yields the binary counting inequalities
+$$F(m_1 + m_2, n) \le \binom{(m_1 + m_2)n}{m_1 n} F(m_1, n) F(m_2, n),$$
+$$F(m, n_1 + n_2) \le \binom{m(n_1 + n_2)}{m n_1} F(m, n_1) F(m, n_2),$$
+where the vertical split follows immediately from the horizontal split and `MapFoldingTranspose.count_transpose`. Applying these inequalities recursively along any guillotine partition of $m \times n$ into blocks $\{r_i \times s_i\}$ gives the multinomial upper bound
+$$F(m, n) \le \frac{(mn)!}{\prod_i (r_i s_i)!} \prod_i U(r_i, s_i)$$
+from any certified upper bounds $U(r_i, s_i) \ge F(r_i, s_i)$.
+
+In Lean 4, `LeapsInBounds.Proofs.MapFoldingBlocks` proves the restriction theorem and binary-split combinators, and `LeapsInBounds.Proofs.MapFoldingBlocksBounds` applies them recursively using previously certified small map and stamp upper bounds (`1×1` through `1×8`, `2×2` through `2×8`, `3×4`, `3×5`, and `4×4`). This improves all 38 open rectangular map-folding upper bounds (`3×16` to `3×18`, `4×13` to `4×18`, `5×11` to `5×18`, `6×9` to `6×18`, and `7×8` to `7×18`) from the trivial $(mn)!$ bound by 20.43 to 57.97 orders of magnitude (for example, `3×16` from $48! \approx 1.24 \times 10^{61}$ to $4.52 \times 10^{40}$, and `7×18` from $126! \approx 2.37 \times 10^{211}$ to $2.57 \times 10^{153}$). All 38 theorems depend only on the three standard axioms (`propext`, `Classical.choice`, `Quot.sound`).
+
+Literature check: W. F. Lunnon (*Math. Comp.* 22, 1968; *The Computer Journal* 14, 1971, pp. 75–80; and an unpublished 1981 note cited by M. Gardner, 1983) studied 1D strip-folding asymptotic growth bounds ($3.3868 \le \lambda \le 3.9821$) and exact enumerations for small 2D maps (OEIS A001415–A001418). **Note:** the full text of Lunnon (1971) was not inspected directly during this preparation; this literature check relied on secondary citations, OEIS entries, and bibliographic summaries, which did not report tighter explicit finite upper bounds for these 38 large rectangular sizes.
+
