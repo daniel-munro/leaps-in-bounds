@@ -1,0 +1,11 @@
+constant: binary-code-24-12
+bound: upper
+value: 48
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.BinaryCode
+  theorem: LeapsInBounds.BinaryCode.binary_code_24_12_upper_48
+submitted_by: ramuza0113-sketch
+date: 2026-12-06
+source: trivial
+notes: Pure-kernel Lean 4 formalization via shortening monotonicity A(n + s, d) <= 2^s A(n, d) (zero sorry, zero native_decide).

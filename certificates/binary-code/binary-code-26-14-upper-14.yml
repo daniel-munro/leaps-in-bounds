@@ -1,0 +1,11 @@
+constant: binary-code-26-14
+bound: upper
+value: 14
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.BinaryCode
+  theorem: LeapsInBounds.BinaryCode.binary_code_26_14_upper_14
+submitted_by: ramuza0113-sketch
+date: 2026-12-06
+source: trivial
+notes: Pure-kernel Lean 4 formalization via the parity-sharpened Plotkin bound 2 * floor(14 / (2 * 14 - 26)) = 14 (zero sorry, zero native_decide).

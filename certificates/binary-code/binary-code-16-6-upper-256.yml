@@ -1,0 +1,11 @@
+constant: binary-code-16-6
+bound: upper
+value: 256
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.BinaryCode
+  theorem: LeapsInBounds.BinaryCode.binary_code_16_6_upper_256
+submitted_by: ramuza0113-sketch
+date: 2026-12-06
+source: best-et-al-1976
+notes: Pure-kernel Lean 4 formalization via shortening monotonicity A(n + s, d) <= 2^s A(n, d) (zero sorry, zero native_decide).

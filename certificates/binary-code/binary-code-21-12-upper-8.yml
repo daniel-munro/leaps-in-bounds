@@ -1,0 +1,11 @@
+constant: binary-code-21-12
+bound: upper
+value: 8
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.BinaryCode
+  theorem: LeapsInBounds.BinaryCode.binary_code_21_12_upper_8
+submitted_by: ramuza0113-sketch
+date: 2026-12-06
+source: trivial
+notes: Pure-kernel Lean 4 formalization via the parity-sharpened Plotkin bound 2 * floor(12 / (2 * 12 - 21)) = 8 (zero sorry, zero native_decide).

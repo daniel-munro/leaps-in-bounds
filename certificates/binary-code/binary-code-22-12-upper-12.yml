@@ -1,0 +1,11 @@
+constant: binary-code-22-12
+bound: upper
+value: 12
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.BinaryCode
+  theorem: LeapsInBounds.BinaryCode.binary_code_22_12_upper_12
+submitted_by: ramuza0113-sketch
+date: 2026-12-06
+source: trivial
+notes: Pure-kernel Lean 4 formalization via the parity-sharpened Plotkin bound 2 * floor(12 / (2 * 12 - 22)) = 12 (zero sorry, zero native_decide).

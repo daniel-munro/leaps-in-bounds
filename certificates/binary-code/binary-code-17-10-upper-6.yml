@@ -1,0 +1,11 @@
+constant: binary-code-17-10
+bound: upper
+value: 6
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.BinaryCode
+  theorem: LeapsInBounds.BinaryCode.binary_code_17_10_upper_6
+submitted_by: ramuza0113-sketch
+date: 2026-12-06
+source: best-et-al-1976
+notes: Pure-kernel Lean 4 formalization via the parity-sharpened Plotkin bound 2 * floor(10 / (2 * 10 - 17)) = 6 (zero sorry, zero native_decide).
