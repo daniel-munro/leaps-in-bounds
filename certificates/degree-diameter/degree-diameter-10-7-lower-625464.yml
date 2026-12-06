@@ -1,0 +1,15 @@
+constant: degree-diameter-10-7
+bound: lower
+value: 625464
+kind: witness
+witness:
+  format: cayley-metacyclic
+  data:
+    M: 72
+    N: 8687
+    r: 6316
+    connection_set: [[5, 1094], [14, 7713], [16, 5947], [31, 5882], [34, 2160], [38, 761], [41, 2414], [56, 7194], [58, 7324], [67, 7934]]
+submitted_by: himin397
+date: 2026-12-06
+source: yugeswardeenoo-2026-11-08
+notes: 'D. Yugeswardeenoo''s 10-regular graph of diameter 7 on 625464 vertices (file deg10_diam7_n625464.txt.xz of doi:10.5281/zenodo.24064364, CC BY 4.0), the current record, written as a Cayley graph. The deposit gives it as an adjacency list only. Fixing one vertex and refining colours (each vertex by its colour and the sorted colours of its neighbours) separates all the vertices, and the resulting map from vertex 0 to another vertex was an automorphism for every vertex tried, so a group acts regularly on the vertices and the graph is a Cayley graph. The group turned out to be split metacyclic: tau, a commutator of order 8687, generates a normal subgroup, and sigma, an element of order 72 none of whose nontrivial powers lies in it, generates a complement, with sigma^-1 tau sigma = tau^6316. Writing each vertex as sigma^a tau^b and taking the neighbours of vertex 0 gives the connection set. The Cayley graph built by this format''s rule has the same adjacency as the deposited graph under that map (all 625464 vertices compared), and a search from the identity gives layers [1, 10, 90, 810, 7280, 62260, 344162, 210851]. Recovered and checked by Claude Fable 5.2, an AI agent; the deposit''s own verifier wasn''t run.'
