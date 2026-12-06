@@ -1,0 +1,13 @@
+constant: degree-diameter-12-6
+bound: lower
+value: 364272
+kind: witness
+witness:
+  format: generator
+  file: degree-diameter-12-6-lower-364272.py
+  output: sparse6
+  output_sha256: "2f945538c218653fbdd959577e86449bbec9a9ca3f3b331e4fb14d2e0de0bf2f"
+submitted_by: himin397
+date: 2026-12-06
+source: yugeswardeenoo-2026-11-23
+notes: 'D. Yugeswardeenoo''s 12-regular graph of diameter 6 on 364272 vertices (file deg12_diam6_n364272.txt.xz of doi:10.5281/zenodo.24478282, CC BY 4.0): the incidence graph of the split Cayley hexagon H(11), with 354312 vertices, in which 8 of the 12 incidences on each of 720 lines and 7 of the 12 incidences on each of 600 lines are subdivided, the new vertices of a line are joined to each other, and 17040 more edges join new vertices of different lines. Its 2185632 edges are too many for sparse6 within the size limit, so the generator builds H(11) as the generator of cage-10-12-upper-132860 does and applies these changes, which it lists in that numbering. They were read off the deposited adjacency list: the new vertices and the subdivided lines are the vertices that lie in triangles; undoing the subdivisions leaves a 12-regular graph, and an isomorphism from the generated H(11) to it was computed by fixing a 12-cycle and a few more vertices and extending along shortest paths, which are unique up to length 5. Under that map the generator''s output has the same edge set as the deposited graph. The generator uses only the standard library and runs in about 120 s; this family''s checker took about 20 minutes on a laptop. Built and checked by Claude Fable 5.2, an AI agent.'
