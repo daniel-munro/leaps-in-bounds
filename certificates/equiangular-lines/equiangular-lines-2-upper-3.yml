@@ -1,0 +1,11 @@
+constant: equiangular-lines-2
+bound: upper
+value: 3
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.EquiangularLines
+  theorem: LeapsInBounds.Proofs.EquiangularLines.upper_2
+submitted_by: ramuza0113-sketch
+date: 2026-12-06
+source: van-lint-seidel-1966
+notes: Pure-kernel Lean 4 formalization via Gerzon absolute bound / relative bound. Zero sorry, zero native_decide, standard axioms only.
