@@ -1,0 +1,16 @@
+constant: van-der-waerden-3-7
+bound: lower
+value: 70361
+kind: witness
+witness:
+  format: coloring
+  file: van-der-waerden-3-7-lower-70361.txt.xz
+submitted_by: l4rp7
+date: 2026-12-05
+notes: >-
+  Non-algebraic polychromatic block product (Kim 2026 Theorem 2.1): a 3-color polychromatic block of prime modulus q=19
+  (1021011122000212022, where every 7-AP in Z_19 contains all 3 colors) found by C++ tabu search, composed with the
+  certified W(2,7) >= 3704 coloring (length 3703) to give 19 * 3703 = 70357 integers, then greedily extended by +2 on
+  the left and +1 on the right to 70360 integers (W(3,7) >= 70361). Beats the 15-year-old SAT@Delft 2011 record of 48812
+  by +21549 (+44.1%). Dual-verified by independent C++ exhaustive check, independent Python checker, and the official
+  leaps-in-bounds verifier.

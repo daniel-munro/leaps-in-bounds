@@ -1,0 +1,15 @@
+constant: van-der-waerden-3-8
+bound: lower
+value: 494286
+kind: witness
+witness:
+  format: coloring
+  file: van-der-waerden-3-8-lower-494286.txt.xz
+submitted_by: l4rp7
+date: 2026-12-05
+notes: >-
+  Non-algebraic polychromatic block product (Kim 2026 Theorem 2.1): a 3-color polychromatic block of prime modulus q=43
+  (2020000112012011210200010021112021220121221, where every 8-AP in Z_43 contains all 3 colors) found by C++ tabu search,
+  composed with the certified W(2,8) >= 11496 coloring (length 11495) to give 43 * 11495 = 494285 integers
+  (W(3,8) >= 494286). Beats the 19-year-old Herwig et al. 2007 record of 238401 by +255885 (+107.3%, more than 2x).
+  Dual-verified by independent C++ exhaustive check, independent Python checker, and the official leaps-in-bounds verifier.
