@@ -1,0 +1,16 @@
+constant: spherical-covering-21
+bound: lower
+value: '28.03'
+kind: lean
+lean:
+  url: https://github.com/yuiseki/LeanSphericalCovering/blob/ce99266794d7be9454754ca4d14bd526ae342995/Challenge.lean
+  theorem: LeanSphericalCovering.covering21_lower
+attestation:
+  by: Palomar
+  checker: https://github.com/PalomarRegistry/PalomarSubmission/blob/e54accd4d2753bddebc7a485cad6f6ca73ec6df5/.github/workflows/submission.yml
+  command: Palomar's submission workflow (Comparator, with the Lean kernel, nanoda and con-ron)
+  notes: Registered as https://palomar-registry.org/entry?id=PALOMAR-2026-12-03-000016&version=2
+submitted_by: yuiseki
+date: 2026-12-06
+notes: >-
+  Research strategy and numerical pre-verification by Claude Opus 5.5 Medium (Claude Code). Formal proof implemented by OpenAI Codex GPT-6 Luna Medium and Google Gemini 4 Neon Low (Antigravity), under the direction of yuiseki. The proof uses the method of the certificates for 9, 11, 13 and 15 to 18 caps (PR #222): it perturbs a covering by 21 caps into general position and triangulates the sphere by the facets of the convex hull of the centres. Girard's theorem ties each triangle's area to its angles, the angles at each vertex sum to 2π, and affine area-angle inequalities, checked in Lean by an exact rational envelope-certificate checker, together with integer vertex degrees contradict the total area 4π below the threshold, giving r(21) >= 28.03°. The theorem `LeanSphericalCovering.covering21_lower` (Challenge.lean and Solution.lean, Lean and Mathlib v4.35.0) states RadicalLowerBound 21 [(2803, 1)] 100 with the definitions of Statements/SphericalCovering.lean and Statements/Radical.lean unfolded into Mathlib's EuclideanSpace ℝ (Fin 3), norm and InnerProductGeometry.angle, so it matches the statement here by Iff.rfl; this was checked against the statement files here with Lean v4.36.0. The proof modules take about 1.03 MB, over the 500 kB limit, and use Lean v4.35.0, hence the attestation. Improves Fejes Tóth (1943), about 27.9079893150°.
