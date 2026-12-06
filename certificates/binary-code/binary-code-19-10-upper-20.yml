@@ -1,0 +1,11 @@
+constant: binary-code-19-10
+bound: upper
+value: 20
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.BinaryCode
+  theorem: LeapsInBounds.BinaryCode.binary_code_19_10_upper_20
+submitted_by: ramuza0113-sketch
+date: 2026-12-06
+source: best-et-al-1976
+notes: Pure-kernel Lean 4 formalization via the parity-sharpened Plotkin bound 2 * floor(10 / (2 * 10 - 19)) = 20 (zero sorry, zero native_decide).

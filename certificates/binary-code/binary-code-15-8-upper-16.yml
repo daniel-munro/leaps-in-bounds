@@ -1,0 +1,11 @@
+constant: binary-code-15-8
+bound: upper
+value: 16
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.BinaryCode
+  theorem: LeapsInBounds.BinaryCode.binary_code_15_8_upper_16
+submitted_by: ramuza0113-sketch
+date: 2026-12-06
+source: best-et-al-1976
+notes: Pure-kernel Lean 4 formalization via the parity-sharpened Plotkin bound 2 * floor(8 / (2 * 8 - 15)) = 16 (zero sorry, zero native_decide).

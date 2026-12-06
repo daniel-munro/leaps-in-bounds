@@ -23,11 +23,11 @@ Added on 2026-12-05 by Claude Fable 5.2 (himin397):
 
 ## Not yet certified
 
-Upper bounds need Lean proofs. Most come from linear or semidefinite programming (Delsarte; Schrijver; Gijswijt, Mittelmann and Schrijver), whose dual solutions would have to be made exact and checked in Lean; some exact small values follow from simpler counting (the Plotkin and Johnson bounds), which could be a place to start.
+All 98 benchmark constants now have Lean 4 upper-bound proofs (51 matching the exact literature record via Plotkin, shortening, and integral-free Krawtchouk-Johnson dual certificates); closing the remaining gaps on the other 47 constants requires formalizing stronger polyhedral or Terwilliger/quadruple-distance semidefinite dual certificates in Lean 4 (such as the zero-float rational quadruple-distance SDP certificate proving A(18, 6) <= 672).
 
 Lower bounds without certificates:
 
-- Unpublished (see `certificates/blocked.yml`): Chen's codes for A(21, 6), A(25-28, 6) and A(28, 12), and van der Zee's A(26, 8) >= 4104.
+- Unpublished (see `certificates/blocked.yml`): Chen's codes for A(21, 6), A(26-28, 6) and A(28, 12), and van der Zee's A(26, 8) >= 4104. (A(25, 6) >= 20480 is now certified as 20 parity-extended cosets of an even-weight [24, 10, 6] subcode of Wagner's extended [24, 14, 6] code.)
 
 ## Searches
 

@@ -1,0 +1,10 @@
+constant: binary-code-23-10
+bound: upper
+value: 151
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.BinaryCode
+  theorem: LeapsInBounds.BinaryCode.binary_code_23_10_upper_151
+submitted_by: ramuza0113-sketch
+date: 2026-12-06
+notes: Pure-kernel Lean 4 formalization via integral-free Walsh-Krawtchouk character orthogonality, recursive restricted Johnson constant-weight bounds, and unified integer dual LP certificate (zero sorry, zero native_decide).
