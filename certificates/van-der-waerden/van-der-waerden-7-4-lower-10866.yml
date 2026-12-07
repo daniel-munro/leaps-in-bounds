@@ -1,0 +1,15 @@
+constant: van-der-waerden-7-4
+bound: lower
+value: 10866
+kind: witness
+witness:
+  format: coloring
+  file: van-der-waerden-7-4-lower-10866.txt
+submitted_by: InfinitySpeed
+date: 2026-12-06
+notes: >-
+  Extends Luca Amaru's 10,844-position seven-colour witness. Tabu search
+  and exact search successively add positions; exact branching jointly
+  recolours existing positions to break monochromatic progressions and
+  prunes using disjoint obstructions. Search and independent verification
+  performed using OpenAI ChatGPT Work.
