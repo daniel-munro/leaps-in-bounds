@@ -1,0 +1,15 @@
+constant: book-ramsey-5-11
+bound: upper
+value: 33
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.BookRamsey511
+  theorem: LeapsInBounds.Proofs.BookRamsey511.book_ramsey_5_11_upper
+submitted_by: tre1d
+date: 2026-12-02
+notes: >-
+  The upper bound and yowayani517's existing lower-bound certificate
+  together give R(B_5,B_11) = 33. Codex developed the argument in the
+  Record Hunting project by studying edge deficits and degree distributions.
+  The proof bounds the variation of red degrees and counts weighted
+  red triangles. Na independently reviewed the mathematical argument.

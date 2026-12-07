@@ -1,0 +1,25 @@
+constant: circle-in-circle-15
+bound: upper
+value: '4.52135701'
+kind: witness
+witness:
+  format: points
+  data: |
+    -3.376381954, 1.00000001
+    -3.376381954, -1.00000001
+    -1.994415929, 2.902113062
+    -1.994415929, -2.902113062
+    -1.376381934, 1.00000001
+    -1.376381934, -1.00000001
+    -0.092302878, 3.520147057
+    -0.092302878, -3.520147057
+    0.525731117, 1.618034005
+    0.525731117, -1.618034005
+    1.701301634, 0
+    2.143765122, 2.793604521
+    2.143765122, -2.793604521
+    3.319335639, 1.175570516
+    3.319335639, -1.175570516
+submitted_by: daniel-munro
+date: 2026-12-03
+notes: The best known packing, from Packomania (retrieved 2026-12-03), scaled up by 1 + 10^-8, with its centers rounded to 9 decimal places and the radius rounded up to 4.52135701, just above its radius of about 4.5213569647. Converted to a certificate by Claude Opus 5.5 (an AI agent).

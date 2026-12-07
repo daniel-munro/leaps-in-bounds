@@ -125,13 +125,13 @@ cage:
     wikipedia_en: Cage_(graph_theory)
   display_type: grid
   display_rows: [3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20]
-  display_columns: [3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16]
+  display_columns: [3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17]
   representative_image: cage-3-8
   id_template: "cage-{k}-{g}"
   name_template: "Cage order $n({k},{g})$"
   description_template: "The order of a $({k},{g})$-cage, a ${k}$-regular graph of girth ${g}$ with the fewest possible vertices."
   parameters: [k, g]
-  parameter_values: [[[3, 20], [3, 16]]]
+  parameter_values: [[[3, 20], [3, 16]], [3, 17]]
   added_by: daniel-munro
 
 debruijn-newman:
@@ -238,6 +238,21 @@ circle-in-equilateral:
   parameters: [n]
   parameter_values: [[[1, 15]]]
   added_by: daniel-munro
+
+circle-in-circle:
+  name: "Circle packing in a circle"
+  description: "$R(n)$ is the radius of the smallest circle into which $n$ unit circles (of radius 1) can be packed. Equivalently, $R(n) = 1 + 2/d_n$, where $d_n$ is the largest possible minimum distance between $n$ points in a unit disk."
+  external_ids:
+    msc: 52C15
+    wikipedia_en: Circle_packing_in_a_circle
+  display_type: sequence
+  representative_image: circle-in-circle-19
+  id_template: "circle-in-circle-{n}"
+  name_template: "Packing ${n}$ unit circles in a circle"
+  description_template: "The radius of the smallest circle into which ${n}$ unit circles (of radius 1) can be packed."
+  parameters: [n]
+  parameter_values: [[[1, 36]]]
+  added_by: yuiseki
 
 circle-in-square:
   name: "Circle packing in a square"
@@ -503,6 +518,7 @@ book-ramsey:
   display_type: grid
   display_rows: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
   display_columns: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]
+  representative_image: book-ramsey-2-2
   id_template: "book-ramsey-{m}-{n}"
   name_template: "Book Ramsey number $R(B_{{{m}}}, B_{{{n}}})$"
   description_template: "The smallest number $N$ such that any two-coloring of the edges of the complete graph $K_N$ contains either a book $B_{{{m}}}$ ({m} triangles sharing an edge) in the first color or a book $B_{{{n}}}$ in the second color."
@@ -587,6 +603,20 @@ tammes:
   parameter_values: [[[2, 30]]]
   added_by: daniel-munro
 
+spherical-covering:
+  name: "Covering a sphere with equal caps"
+  description: "$r(n)$ is the smallest angular radius, in degrees, such that $n$ closed spherical caps of that radius can cover the sphere: equivalently, the smallest possible largest angle from a point of the sphere to the nearest of $n$ points on it. It's the covering counterpart of the Tammes problem."
+  external_ids:
+    msc: 52C17
+  display_type: sequence
+  representative_image: spherical-covering-14
+  id_template: "spherical-covering-{n}"
+  name_template: "Covering a sphere with ${n}$ caps"
+  description_template: "The smallest angular radius, in degrees, such that ${n}$ equal spherical caps of that radius can cover the sphere."
+  parameters: [n]
+  parameter_values: [[[2, 30]]]
+  added_by: yuiseki
+
 heilbronn-square:
   name: "Heilbronn triangle problem in a square"
   description: "$H(n)$ is the largest possible area of the smallest triangle formed by three of $n$ points in a unit square."
@@ -632,4 +662,55 @@ equiangular-lines:
   description_template: "The largest number of equiangular lines through the origin in $\\mathbb{{R}}^{{{d}}}$."
   parameters: [d]
   parameter_values: [[[2, 43]]]
+  added_by: daniel-munro
+
+unit-distance:
+  name: "Erdős unit distance problem"
+  description: "$u(n)$ is the largest number of pairs of points at distance exactly 1 among $n$ points in the plane: the most edges of a unit distance graph on $n$ vertices. Erdős asked in 1946 how fast it grows. It's at most $O(n^{4/3})$ (Spencer, Szemerédi and Trotter), and in 2026 a team at OpenAI, and then Sawin with the explicit exponent $1.014$, showed that it's at least $n^{1+c}$ for infinitely many $n$, disproving Erdős's conjecture of $n^{1+o(1)}$. Exact values are known only for small $n$. For each $n \\le 30$, one of the densest known configurations lies in the Moser lattice: the integer combinations of the unit vectors $1$, $\\omega_1$, $\\omega_3$ and $\\omega_1 \\omega_3$, where $\\omega_1$ is at angle 60° and $\\omega_3$ at angle $\\arccos(5/6)$."
+  external_ids:
+    mathworld: ErdosUnitDistanceProblem
+    msc: 52C10
+    oeis: A186705
+    wikipedia_en: Unit_distance_graph
+  display_type: sequence
+  representative_image: unit-distance-9
+  id_template: "unit-distance-{n}"
+  name_template: "Unit distances among ${n}$ points"
+  description_template: "The largest number of pairs at distance exactly 1 among ${n}$ points in the plane."
+  parameters: [n]
+  parameter_values: [[[2, 30]]]
+  added_by: yuiseki
+
+binary-code:
+  name: "Binary codes"
+  description: "$A(n,d)$ is the largest number of binary words of length $n$, any two of them at Hamming distance at least $d$: they differ in at least $d$ coordinates. Such a code corrects up to $\\lfloor (d-1)/2 \\rfloor$ errors. Adding a parity bit shows that $A(n,2e-1) = A(n+1,2e)$, so only even $d$ is tracked, and the values are trivial when $3d/2 > n$, which are left out. Lower bounds come from constructions, many found by computer, and upper bounds from linear and semidefinite programming. The table follows Brouwer's, which goes back to Best, Brouwer, MacWilliams, Odlyzko and Sloane (1978)."
+  external_ids:
+    msc: 94B65
+    wikipedia_en: Block_code
+  display_type: grid
+  display_rows: [6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28]
+  display_columns: [4, 6, 8, 10, 12, 14, 16]
+  representative_image: binary-code-8-4
+  id_template: "binary-code-{n}-{d}"
+  name_template: "Binary codes $A({n},{d})$"
+  description_template: "The largest number of binary words of length ${n}$ with pairwise Hamming distance at least ${d}$."
+  parameters: [n, d]
+  parameter_values: [[[6, 28], 4], [[9, 28], 6], [[12, 28], 8], [[15, 28], 10], [[18, 28], 12], [[21, 28], 14], [[24, 28], 16]]
+  added_by: daniel-munro
+
+ternary-covering-code:
+  name: "Ternary covering codes"
+  description: "$K_3(n,R)$ is the fewest words of length $n$ over the alphabet $\\{0,1,2\\}$ such that every word of length $n$ differs from one of them in at most $R$ coordinates: a ternary code of covering radius $R$. The case $R = 1$ is the football pool problem: the fewest bets on $n$ matches, each a win, draw or loss, that guarantee one bet with at most one wrong prediction. Upper bounds come from constructions, many found by computer, and lower bounds from counting arguments and exhaustive search. The table follows Kéri's, for $n \\le 14$, leaving out the trivial cells: $K_3(n,R) = 1$ when $R \\ge n$, and $K_3(n,R) = 3$, from the three constant words, when $\\lfloor 2n/3 \\rfloor \\le R < n$."
+  external_ids:
+    msc: 94B75
+    wikipedia_en: Covering_code
+  display_type: grid
+  display_rows: [3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14]
+  display_columns: [1, 2, 3, 4, 5, 6, 7, 8]
+  representative_image: ternary-covering-code-4-1
+  id_template: "ternary-covering-code-{n}-{R}"
+  name_template: "Ternary covering codes $K_3({n},{R})$"
+  description_template: "The fewest ternary words of length ${n}$ such that every ternary word of length ${n}$ is within Hamming distance ${R}$ of one of them."
+  parameters: [n, R]
+  parameter_values: [[[3, 14], 1], [[5, 14], 2], [[6, 14], 3], [[8, 14], 4], [[9, 14], 5], [[11, 14], 6], [[12, 14], 7], [14, 8]]
   added_by: daniel-munro

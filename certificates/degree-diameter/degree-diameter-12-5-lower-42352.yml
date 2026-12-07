@@ -1,0 +1,11 @@
+constant: degree-diameter-12-5
+bound: lower
+value: 42352
+kind: witness
+witness:
+  format: sparse6
+  file: degree-diameter-12-5-lower-42352.s6.xz
+submitted_by: himin397
+date: 2026-12-03
+source: yugeswardeenoo-2026-11
+notes: 'The current record. The graph deg12_diam5_n42352.txt in Dharunish Yugeswardeenoo''s Zenodo deposit https://doi.org/10.5281/zenodo.24150407 (CC BY 4.0) (SHA-256 of the file 99c0ca9149bb6c13315b86bfbbc0afb57f947f6fd9883d83b8a0f0be5b83084b), given as one line per vertex, the vertex followed by its neighbours with vertices numbered from 0, converted to sparse6 after renumbering the vertices in breadth-first order from vertex 0, taking neighbours in increasing order of their original number, which makes the file compress better (the idea is from the (12,5) certificate on 41699 vertices). Maximum degree 12 and diameter exactly 5 on 42352 vertices, checked on the original numbering; the renumbered graph was decoded again and compared with it edge by edge. Converted and checked by Claude Fable 5.2, an AI agent; the checker that comes with the source wasn''t run.'

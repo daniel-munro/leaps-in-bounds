@@ -1,0 +1,11 @@
+constant: degree-diameter-14-4
+bound: lower
+value: 9720
+kind: witness
+witness:
+  format: sparse6
+  file: degree-diameter-14-4-lower-9720.s6.xz
+submitted_by: himin397
+date: 2026-12-03
+source: bhakar-2026-10-27
+notes: 'The current record. The graph graphs/deg14/dia4/deg14-dia4-n9720.edges.txt in Nishant Bhakar''s repository https://github.com/f4t4nt/degree-diameter-graphs at commit 937a820 (SHA-256 of the file e7d86fe5544222346814f94af1ba9f7b8372533078d1b6b31c9c24e8dfa4f013), given as one edge per line with vertices numbered from 0, converted to sparse6 after renumbering the vertices in breadth-first order from vertex 0, taking neighbours in increasing order of their original number, which makes the file compress better (the idea is from the (12,5) certificate on 41699 vertices). Maximum degree 14 and diameter exactly 4 on 9720 vertices, checked on the original numbering; the renumbered graph was decoded again and compared with it edge by edge. Converted and checked by Claude Fable 5.2, an AI agent; the checker that comes with the source wasn''t run.'

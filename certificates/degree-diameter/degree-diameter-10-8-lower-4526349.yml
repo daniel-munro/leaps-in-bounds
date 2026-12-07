@@ -1,0 +1,23 @@
+constant: degree-diameter-10-8
+bound: lower
+value: 4526349
+kind: witness
+witness:
+  format: cayley-metacyclic
+  data:
+    M: 87
+    N: 52027
+    r: 3671
+    connection_set: [[5, 37341], [16, 25770], [17, 18335], [23, 4680], [25, 51163], [62, 3762], [64, 10083],
+                      [70, 22586], [71, 25758], [82, 23716]]
+submitted_by: nagayamath
+date: 2026-12-03
+source: taghiyev-2026
+notes: >-
+  A Cayley graph of the metacyclic group of order 87 x 52027 = 4,526,349, 10-regular with
+  diameter 8, found by Samir Taghiyev and deposited on Zenodo (doi:10.5281/zenodo.24121859), the
+  current record. M, N, r and half the connection set come from graphs.json in that deposit, one
+  element per inverse pair; the inverses were added to complete it. The search from the identity
+  reproduces the deposit's own distance distribution [1, 10, 90, 810, 7282, 65022, 544488,
+  2699424, 1209222]. Transcribed and checked by an AI agent (Claude Opus 5) in a session
+  directed by nagayamath; neither found the graph.

@@ -12,11 +12,13 @@ from ..errors import CertificateError
 from ..family import Family
 from ..generator import GeneratorOutput, generated_witness
 from . import (
+    binary_code,
     book_ramsey,
     busy_beaver,
     cage,
     cap_set,
     chromatic_number_space,
+    circle_in_circle,
     circle_in_square,
     circle_in_triangle,
     debruijn_newman,
@@ -39,9 +41,12 @@ from . import (
     schur,
     snake_in_the_box,
     sorting_network,
+    spherical_covering,
     square_packing,
     superpermutation,
     tammes,
+    ternary_covering_code,
+    unit_distance,
     van_der_waerden,
 )
 
@@ -57,6 +62,7 @@ FAMILIES: dict[str, Family] = {
     **square_packing.FAMILIES,
     **circle_in_triangle.FAMILIES,
     **circle_in_square.FAMILIES,
+    **circle_in_circle.FAMILIES,
     **schur.FAMILIES,
     **multicolor_ramsey.FAMILIES,
     **golomb.FAMILIES,
@@ -73,11 +79,15 @@ FAMILIES: dict[str, Family] = {
     **disk_covering.FAMILIES,
     **debruijn_newman.FAMILIES,
     **tammes.FAMILIES,
+    **spherical_covering.FAMILIES,
     **heilbronn.FAMILIES,
     **moving_sofa.FAMILIES,
     **lebesgue_cover.FAMILIES,
     **moser_worm.FAMILIES,
     **equiangular_lines.FAMILIES,
+    **unit_distance.FAMILIES,
+    **binary_code.FAMILIES,
+    **ternary_covering_code.FAMILIES,
 }
 
 

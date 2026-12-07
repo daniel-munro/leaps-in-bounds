@@ -1,0 +1,11 @@
+constant: degree-diameter-10-4
+bound: lower
+value: 2632
+kind: witness
+witness:
+  format: sparse6
+  file: degree-diameter-10-4-lower-2632.s6
+submitted_by: DreamingOfClouds
+date: 2026-12-07
+source: comellas-2026-11-24
+notes: 'The graph deg10D4 in the SageMathCell script linked from the Com_2632 entry of Francesc Comellas''s (10,4) description page (https://web.mat.upc.edu/francesc.comellas/delta-d/desc_g/desc_g4.html, script at https://sagecell.sagemath.org/?q=qirfur), whose sparse6 string was copied unchanged; the page''s edge-list link returns 404. The script also holds a second, non-isomorphic 2632-vertex graph (deg10D4w1); one witness suffices. 10-regular with diameter 4 on 2632 vertices. The script was read as text, not run. Found by Comellas with OpenAI GPT 6 Astra; extracted and checked by Claude Opus 5.5, an AI agent.'

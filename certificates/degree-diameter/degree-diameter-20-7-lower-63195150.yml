@@ -1,0 +1,18 @@
+constant: degree-diameter-20-7
+bound: lower
+value: 63195150
+kind: witness
+witness:
+  format: cayley-metacyclic
+  data:
+    M: 75
+    N: 842602
+    r: 508179
+    connection_set: [[2, 66709], [3, 753002], [5, 90965], [6, 403729], [17, 652876], [23, 209363],
+                     [24, 300763], [32, 164751], [35, 170738], [37, 517432], [38, 636068], [40, 148380],
+                     [43, 61201], [51, 277057], [52, 659905], [58, 738090], [69, 576573], [70, 523611],
+                     [72, 834706], [73, 804901]]
+submitted_by: DreamingOfClouds
+date: 2026-12-07
+source: xia-2026-bounds
+notes: 'A Cayley graph of the metacyclic group of order 75 x 842602 = 63195150, 20-regular with diameter 7, found by Hai Xia. From degree-diameter-20-7-lower-63195150.json in the Zenodo record https://doi.org/10.5281/zenodo.24618870 (CC BY 4.0; SHA-256 of the file 90f8628e5d894f34dc6a436a8d391124041929d22728df80e5a5be7d02cb99e2, as listed in the record''s SHA256SUMS), which gives the group as pairs (x, y) with 0 <= x < m = 842602, 0 <= y < s = 75, the product (x1, y1)(x2, y2) = (x1 + r^y1 x2 mod m, y1 + y2 mod s) with r = 44483, and the whole connection set T of 20 elements. This format has [x, y][u, v] = [x + u, y r^u + v], so here M = s, N = m, r is the inverse of 44483 modulo m, and each (x, y) became [y, x r^y mod m], which is an isomorphism of the two groups. The record lists the layer sizes [1, 20, 380, 7220, 137052, 2546936, 32829324, 27674217] from the identity; a separate search in the record''s own convention gave the same sizes. Converted and checked by Claude Opus 5.5, an AI agent; the record doesn''t say how the graphs were found.'

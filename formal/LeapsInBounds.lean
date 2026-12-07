@@ -1,10 +1,12 @@
 module
 
+public import LeapsInBounds.Statements.BinaryCode
 public import LeapsInBounds.Statements.BookRamsey
 public import LeapsInBounds.Statements.BusyBeaver
 public import LeapsInBounds.Statements.Cage
 public import LeapsInBounds.Statements.CapSet
 public import LeapsInBounds.Statements.ChromaticNumberSpace
+public import LeapsInBounds.Statements.CircleInCircle
 public import LeapsInBounds.Statements.CircleInSquare
 public import LeapsInBounds.Statements.CircleInTriangle
 public import LeapsInBounds.Statements.DeBruijnNewman
@@ -28,7 +30,10 @@ public import LeapsInBounds.Statements.RectilinearCrossing
 public import LeapsInBounds.Statements.Schur
 public import LeapsInBounds.Statements.SnakeInTheBox
 public import LeapsInBounds.Statements.SortingNetwork
+public import LeapsInBounds.Statements.SphericalCovering
 public import LeapsInBounds.Statements.SquarePacking
 public import LeapsInBounds.Statements.Superpermutation
 public import LeapsInBounds.Statements.Tammes
+public import LeapsInBounds.Statements.TernaryCoveringCode
+public import LeapsInBounds.Statements.UnitDistance
 public import LeapsInBounds.Statements.VanDerWaerden

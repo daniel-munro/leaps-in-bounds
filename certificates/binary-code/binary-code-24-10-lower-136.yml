@@ -1,0 +1,11 @@
+constant: binary-code-24-10
+bound: lower
+value: 136
+kind: witness
+witness:
+  format: codewords
+  file: binary-code-24-10-lower-136.txt
+submitted_by: daniel-munro
+date: 2026-12-04
+source: laaksonen-ostergard-2016-v3
+notes: 'Laaksonen and Östergård''s (24, 136, 10) code (arXiv:1604.06022v3, Section 3.3): the orbits of their 6 representatives under their group, here as signed permutations of the 24 coordinates.'

@@ -1,0 +1,11 @@
+constant: degree-diameter-20-4
+bound: lower
+value: 40000
+kind: witness
+witness:
+  format: sparse6
+  file: degree-diameter-20-4-lower-40000.s6.xz
+submitted_by: himin397
+date: 2026-12-01
+source: rajiv-2026-10
+notes: 'The graph graph_d20_k4_n40000.edges.xz in data-and-verification.zip of R. Rajiv''s Zenodo deposit https://doi.org/10.5281/zenodo.23788455 (CC BY 4.0, downloaded 2026-12-01; SHA-256 of the zip ff4bf0e29a2b0a9877b259c1d4ed82b209aa04d735231d687f2edc4dc4aa180e), an xz-compressed edge list with vertices numbered from 0, converted to sparse6 with the same numbering. Maximum degree 20 and diameter exactly 4 on 40000 vertices. Converted and checked by Claude Fable 5.2, an AI agent; the deposit''s own verifier wasn''t run.'

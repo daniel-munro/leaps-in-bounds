@@ -1,0 +1,26 @@
+constant: binary-code-15-8
+bound: lower
+value: 16
+kind: witness
+witness:
+  format: codewords
+  data: |
+    000000000000000
+    000000011111111
+    000111100001111
+    000111111110000
+    011001100110011
+    011001111001100
+    011110000111100
+    011110011000011
+    101010101010101
+    101010110101010
+    101101001011010
+    101101010100101
+    110011001100110
+    110011010011001
+    110100101101001
+    110100110010110
+submitted_by: daniel-munro
+date: 2026-12-04
+notes: 'The first-order Reed-Muller code RM(1, 4) shortened to length 15: a linear [15, 4, 8] code.'

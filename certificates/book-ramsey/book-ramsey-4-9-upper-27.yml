@@ -1,0 +1,14 @@
+constant: book-ramsey-4-9
+bound: upper
+value: 27
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.BookRamsey49
+  theorem: LeapsInBounds.Proofs.BookRamsey49.book_ramsey_4_9_upper
+submitted_by: tre1d
+date: 2026-12-03
+notes: >-
+  Codex derived the upper bound in the Record Hunting project by applying
+  a local common-neighbor restriction and a degree-weighted triangle count.
+  It meets the lower bound of Rousseau and Sheehan (1978). A 26-vertex
+  construction submitted by himin397 is already verified in this repository.

@@ -1,0 +1,14 @@
+constant: map-folding-2-3
+bound: upper
+value: 60
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.MapFoldingSmall
+  theorem: LeapsInBounds.Proofs.MapFoldingSmall.upper_2_3
+submitted_by: gimdusun384-ops
+date: 2026-12-04
+notes: >-
+  Developed with OpenAI Codex. Lean counts distinct assignments of heights
+  to labeled cells, checking each same-side crease pair as soon as its
+  endpoints are assigned. A canonical cyclic cut reduces the search. The count agrees with the published value in
+  W. F. Lunnon's Multi-dimensional map-folding (1971).

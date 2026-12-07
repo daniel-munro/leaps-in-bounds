@@ -1,0 +1,15 @@
+constant: degree-diameter-8-7
+bound: lower
+value: 139867
+kind: witness
+witness:
+  format: cayley-metacyclic
+  data:
+    M: 91
+    N: 1537
+    r: 1531
+    connection_set: [[3, 849], [4, 421], [13, 1001], [43, 946], [48, 177], [78, 960], [87, 1239], [88, 623]]
+submitted_by: himin397
+date: 2026-12-06
+source: yugeswardeenoo-2026-11-08
+notes: 'D. Yugeswardeenoo''s 8-regular graph of diameter 7 on 139867 vertices (file deg8_diam7_n139867.txt.xz of doi:10.5281/zenodo.24064364, CC BY 4.0), the current record, written as a Cayley graph. The deposit gives it as an adjacency list only. Fixing one vertex and refining colours (each vertex by its colour and the sorted colours of its neighbours) separates all the vertices, and the resulting map from vertex 0 to another vertex was an automorphism for every vertex tried, so a group acts regularly on the vertices and the graph is a Cayley graph. The group turned out to be split metacyclic: tau, a commutator of order 1537, generates a normal subgroup, and sigma, an element of order 91 none of whose nontrivial powers lies in it, generates a complement, with sigma^-1 tau sigma = tau^1531. Writing each vertex as sigma^a tau^b and taking the neighbours of vertex 0 gives the connection set. The Cayley graph built by this format''s rule has the same adjacency as the deposited graph under that map (all 139867 vertices compared), and a search from the identity gives layers [1, 8, 56, 392, 2744, 18128, 76124, 42414]. Recovered and checked by Claude Fable 5.2, an AI agent; the deposit''s own verifier wasn''t run.'

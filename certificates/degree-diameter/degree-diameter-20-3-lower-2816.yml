@@ -1,0 +1,19 @@
+constant: degree-diameter-20-3
+bound: lower
+value: 2816
+kind: witness
+witness:
+  format: sparse6
+  file: degree-diameter-20-3-lower-2816.s6.xz
+submitted_by: ramuza0113-sketch
+date: 2026-12-01
+notes: >-
+  Strictly 20-regular simple graph of order 44 * 4^3 = 2816 and diameter 3,
+  constructed as an odd-degree (rho = 5) rank-one perturbed universal route-chart
+  lift over GF(4)^3 of a 4-vertex multibase voltage controller over Z_11
+  (self-inverse symbol iota(4) = 4). From K. Hashimoto, 'Generalized Route-Chart
+  Lifts, Algebraic Universality Obstructions, and Infinite Families for the
+  Degree-Diameter Problem' (Zenodo DOI: 10.5281/zenodo.24732729; Lean 4 & C++ BFS
+  verification archive: 10.5281/zenodo.24732795). Found with AI-assisted
+  (Google DeepMind Antigravity) GPU/CPU exploration and verified by explicit
+  all-pairs bitwise BFS.

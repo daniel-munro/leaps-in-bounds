@@ -1,0 +1,11 @@
+constant: van-der-waerden-9-4
+bound: lower
+value: 31448
+kind: witness
+witness:
+  format: coloring
+  file: van-der-waerden-9-4-lower-31448.txt
+submitted_by: InfinitySpeed
+date: 2026-12-06
+notes: >-
+  New nine-colour witness from a Rabung colouring on the nonzero residues mod 3457, with three disjoint omitted triples for the three layers and nine exceptional positions, extended by local constraint propagation and backtracking. The arithmetic construction, code, and dual check were developed using OpenAI ChatGPT Work.

@@ -19,18 +19,18 @@
     witnesses must have integer coordinates up to scaling (#26). Lattice
     witnesses certify weaker bounds.
 
-- constants: [disk-covering-5, disk-covering-6, disk-covering-8, disk-covering-9, disk-covering-10,
+- constants: [disk-covering-5, disk-covering-6, disk-covering-8, disk-covering-10,
     disk-covering-11, disk-covering-12, disk-covering-13, disk-covering-14, disk-covering-15,
-    disk-covering-16, disk-covering-17, disk-covering-18, disk-covering-19, disk-covering-20,
-    disk-covering-21, disk-covering-22, disk-covering-23, disk-covering-24, disk-covering-25]
+    disk-covering-16, disk-covering-17, disk-covering-18, disk-covering-20,
+    disk-covering-21, disk-covering-22, disk-covering-23, disk-covering-24]
   bound: upper
   reason: needs-format
-  checked: 2026-11-16
+  checked: 2026-12-02
   detail: >-
-    Coverings are checked with rational arithmetic, so a witness can only
-    certify a radius slightly above an optimal covering's, not the record
-    itself (#74). Certifying the records needs exact arithmetic for algebraic
-    radii.
+    The records' radii aren't sums of rational multiples of square roots, or
+    their exact centers aren't published, so the voronoi format can't state
+    them. The points format can only certify a radius rounded up from a tight
+    covering's (#74). See notes/disk-covering.md for coordinate availability.
 
 - constants: [circle-in-square-10, circle-in-square-11, circle-in-square-13, circle-in-square-17,
     circle-in-square-19, circle-in-square-21, circle-in-square-22, circle-in-square-31,
@@ -121,3 +121,54 @@
     arguments (Gibbs 2018), which isn't checkable by a witness checker and is
     far from formalized in Lean. Even Pál's cover, of area 2 - 2/√3, would
     need Vrečica's extension of sets of diameter 1 to sets of constant width.
+
+- constants: [cage-16-9, cage-17-9, cage-18-9, cage-19-9, cage-20-9]
+  bound: upper
+  reason: too-slow
+  checked: 2026-12-01
+  detail: >-
+    Taghiyev's graphs (taghiyev-2026-11-09-girth-9 and its second version,
+    taghiyev-2026-11-10-girth-9) have 2 to 4.7 million vertices, as sparse6
+    files of 58 to 189 MB on Zenodo. The family's checker took 38 min for
+    (15,9) on 742586 vertices, so each would take hours. They're described as
+    built from the split Cayley hexagon H(q), so a generator for that
+    construction could certify them, or they could be attested.
+
+- constants: [binary-code-21-6, binary-code-26-6, binary-code-27-6,
+    binary-code-28-6, binary-code-28-12]
+  bound: lower
+  reason: unpublished
+  checked: 2026-12-06
+  detail: >-
+    Zhiyang Chen's codes (A(21,6) >= 3072, A(27,6) >= 81920, A(28,6) >=
+    139264, A(28,12) >= 192, and by shortening A(26,6) >= 40960) were sent
+    to Brouwer by email in October 2026; no paper, preprint or repository
+    with them was found.
+
+- constants: [binary-code-26-8]
+  bound: lower
+  reason: unpublished
+  checked: 2026-12-04
+  detail: >-
+    A(26,8) >= 4104 is Henk van der Zee's, a personal communication to
+    Brouwer (2012); no published construction was found.
+
+- constants: [ternary-covering-code-12-3, ternary-covering-code-13-4]
+  bound: upper
+  reason: unpublished
+  checked: 2026-12-04
+  detail: >-
+    Rivas Soriano's K3(12,3) <= 657 and K3(13,4) <= 335 were published only
+    on his QuiniWin website (personal.telefonica.terra.es/web/quiniweb2),
+    which is offline; the Wayback Machine has only its software installers,
+    not the codes.
+
+- constants: [ternary-covering-code-10-3, ternary-covering-code-12-4]
+  bound: upper
+  reason: unpublished
+  checked: 2026-12-04
+  detail: >-
+    Bertolo, Di Pasquale and Santisi's K3(10,3) <= 105 and K3(12,4) <= 175
+    were published only on their website toto1x2.it, which is offline. The
+    Wayback Machine has its tables of system sizes and some system files
+    from 2002, before these records, but not these codes.

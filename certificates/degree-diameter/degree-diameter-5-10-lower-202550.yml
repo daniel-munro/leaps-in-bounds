@@ -1,0 +1,20 @@
+constant: degree-diameter-5-10
+bound: lower
+value: 202550
+kind: witness
+witness:
+  format: generator
+  file: degree-diameter-5-10-lower-202550.py
+  output: sparse6
+  output_sha256: "da4c1e63ca5b0143c6847066633fac38f710c8dfcffbfa503a2c05253d156b48"
+submitted_by: tomo3141592653
+date: 2026-12-02
+source: bhakar-2026-10
+notes: >-
+  Bhakar's metacyclic lift graph, rebuilt from its construction.json
+  (https://github.com/f4t4nt/degree-diameter-graphs/blob/937a820/graphs/deg5/dia10/construction.json, reproduced in
+  the generator) with Bhakar's group convention (x^i y^j has index i + N j, y x y^-1 = x^r) and printed in sparse6.
+  The output has the same 506375 edges, with the same vertex numbering, as Bhakar's edge list in that directory (compared
+  with networkx). The generator uses only the standard library. This one became checkable after the sparse6 decoder
+  change in #190. Written and checked with this repository's checker by an AI agent (Ayumu, built on Claude Code with
+  Claude Opus 5.5).

@@ -1,0 +1,11 @@
+constant: cage-8-11
+bound: upper
+value: 39177
+kind: witness
+witness:
+  format: sparse6
+  file: cage-8-11-upper-39177.s6.xz
+submitted_by: daniel-munro
+date: 2026-12-01
+source: taghiyev-2026-11-08-cages
+notes: 'The graph k8_g11_n39177.s6 from S. Taghiyev''s Zenodo deposit doi:10.5281/zenodo.24060987 (CC BY 4.0, downloaded 2026-12-01; SHA-256 of the file c52eaf719887b07445a1560bfdd0f7a71cdd705de3de412174c3cc2a685a41dc), with the same vertex numbering. An 8-regular graph of girth 11 on 39177 vertices. Read, re-encoded as sparse6 and checked by Claude Opus 5.5, an AI agent; the girth check (a BFS from every vertex on bitsets) took about 4 s here.'

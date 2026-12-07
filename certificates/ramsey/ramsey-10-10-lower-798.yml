@@ -1,0 +1,16 @@
+constant: ramsey-10-10
+bound: lower
+value: 798
+kind: witness
+witness:
+  format: graph6
+  file: ramsey-10-10-lower-798.g6
+submitted_by: tomo3141592653
+date: 2026-12-02
+source: mathon-1987
+notes: >-
+  The Paley graph of order 797 (797 is a prime congruent to 1 mod 4): the circulant on Z797 with x ~ y when x - y is a
+  nonzero quadratic residue mod 797. It is self-complementary, with clique number 9, so it has no K10 and no
+  independent set of size 10 (Radziszowski's survey DS1, item 2.3.j: if Q_p contains no K_k then R(k,k) >= p+1).
+  Reproduces the known bound R(10,10) >= 798 (Shearer 1986, Mathon 1987); not a new record. Built by an AI agent
+  (Claude, as Ayumu).

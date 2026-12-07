@@ -1,0 +1,14 @@
+constant: cage-7-12
+bound: upper
+value: 31458
+kind: witness
+witness:
+  format: generator
+  file: cage-7-12-upper-31458.py
+  output: sparse6
+  output_sha256: "9bb6a3262fa1593823f75841f299e3b564ba9c8b30a9cb08ae176fdf6e621abf"
+submitted_by: ramuza0113-sketch
+date: 2026-12-05
+source: hashimoto-2026-cages
+notes: >-
+  Induced 7-regular bipartite Levi subgraph H_1(7) of the split Cayley generalized hexagon H(7) in Q(6, 7), obtained by bilateral (1, 0) + (0, 1) superposition of the conic-cone 4-space S = {e = 0, f = a} (|L_1(S)| = 3487) and the hyperbolic hyperplane H_6 : a + c + 6 f = 0 (H_6 cap Q(6, 7) = Q^+(5, 7), |L_{H_6}| = 456) with intersection |L_1(S) cap L_{H_6}| = (7 + 1)^2 = 64, leaving 2 * (7^5 - 3 * 7^3 - 7^2) = 31458 vertices (improving Bamberg-Bishnoi-Royle's 31556 by 98 vertices). Developed with Google DeepMind Antigravity under the direction of Katsutoshi Hashimoto (doi:10.5281/zenodo.24858352).

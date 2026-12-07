@@ -1,0 +1,22 @@
+constant: binary-code-21-4
+bound: lower
+value: 40960
+kind: witness
+witness:
+  format: codewords
+  data: |
+    000001001111111111111
+    001111110111111111111
+    010000011111111111110
+    010011110111111111110
+    100001111101111111111
+    101101011111111111111
+    110101111111111111110
+    111011011111111111110
+  symmetries:
+  - [14, -13, 15, -16, 17, -18, -19, 20, -2, 1, 4, -3, 5, 6, 7, -8, -9, 10, 12, 11, 21]
+  - [-6, -5, -18, 17, -19, 20, 11, 12, 13, 14, -16, 15, 8, 7, -9, 10, 1, -2, -3, 4, 21]
+submitted_by: daniel-munro
+date: 2026-12-04
+source: laaksonen-ostergard-2016
+notes: 'Laaksonen and Östergård''s (21, 81920, 3) code (arXiv:1604.06022v1) shortened on its first coordinate, which their group fixes, to their (20, 40960, 3) code, and extended by a parity bit: the symmetries and seeds of binary-code-22-4-lower-81920 restricted to the words starting with 0.'

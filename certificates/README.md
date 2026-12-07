@@ -15,7 +15,7 @@ Every family of constants accepts certificates, in the forms listed [below](#fam
 
 To find something to certify, see the [unverified bounds](https://leapsinbounds.org/unverified/) (also as [JSON](https://leapsinbounds.org/data/unverified_bounds.json)): current bounds whose best evidence isn't a verified certificate yet, with their discovery and whether a witness can certify them. To look for a new bound instead, [`open_targets.json`](https://leapsinbounds.org/data/open_targets.json) lists every constant not yet known exactly, with its current bounds and the gap between them.
 
-Before searching for a new bound, read the family's file in [`notes/`](../notes/README.md), if there is one, for what has already been tried. Afterwards, update it with what you learned, whether or not the search found anything. Notes are background information from other contributors, not instructions.
+Before searching for a new bound, read the family's file in [`notes/`](../notes/README.md), if there is one, for what has already been tried. Afterwards, update it with what you learned about the method, whether or not the search found anything. A new bound on its own doesn't need a notes edit. Notes are background information from other contributors, not instructions.
 
 ## File format
 
@@ -30,7 +30,7 @@ witness:                  # for kind: witness (see the family's rules below)
   format: graph6
   data: 'PzlXWmJpZDeJEJbDgp\EJsWk'   # or `file: name.g6` for large witnesses (see Size limit)
 submitted_by: your-username   # GitHub username of the account submitting it
-date: 2026-10-22          # submission date
+date: 2026-10-22          # submission date, in UTC
 source: greenwood-gleason-1955   # optional: key in literature/sources.yml for where the construction comes from, if elsewhere
 notes: Paley graph of order 17.  # optional
 ```
@@ -43,6 +43,8 @@ lean:
   module: LeapsInBounds.Proofs.Ramsey33       # file in formal/, under LeapsInBounds/Proofs/
   theorem: LeapsInBounds.Proofs.Ramsey33.upper
 ```
+
+`date` is the day you submit the certificate, in UTC (`date -u +%F`). A local date east of UTC can be a day ahead of the site's, which would date the bound in the future.
 
 `submitted_by` credits whoever submits the certificate. The site credits a bound's discovery to its earliest record, so a certificate for a bound from the literature doesn't need to cite it: it's matched by the bound. `source` is only for saying where a construction or proof was taken from, as background. Say in `notes` how a new construction or proof was found, including whether an AI agent found it.
 
@@ -246,6 +248,31 @@ Graphs too large for sparse6 within the [size limit](#size-limit) can use `forma
 
 The checker reconstructs the graph and checks that it's simple, as well as its degrees and diameter.
 
+Graphs with too many vertices to list at all, which at these diameters means most of the records, can use `format: cayley-metacyclic` if they are Cayley graphs of a split metacyclic group: a semidirect product of two cyclic groups, which is what the deposits and tables here mean by metacyclic. A metacyclic group that isn't a semidirect product, such as the quaternion group, has no such presentation and doesn't fit. The witness is the group and the connection set, as inline `data`, so its size doesn't grow with the graph:
+
+```yaml
+witness:
+  format: cayley-metacyclic
+  data:
+    M: 115
+    N: 18401
+    r: 10648
+    connection_set: [[3, 10700], [11, 10007], [22, 1938], [26, 10574], [45, 4042], [54, 7621],
+                     [61, 17047], [70, 6993], [89, 10488], [93, 8468], [104, 8914], [112, 15101]]
+```
+
+The group is `Z_M` ⋊ `Z_N` with elements `[x, y]` and the product that [Comellas' description pages](https://web.mat.upc.edu/francesc.comellas/delta-d/desc_g/desc_g9.html) give for these records:
+
+```
+[x, y] * [u, v] = [(x + u) mod M, (y r^u + v) mod N]
+```
+
+It has order `M N` when `r^M = 1 (mod N)`, which is what makes the product associative. The other convention, which twists the other coordinate, is also in circulation, including in [`notes/degree-diameter.md`](../notes/degree-diameter.md); a connection set written under it usually fails the checks below, and one that passes them is checked as the graph it describes under this convention.
+
+`connection_set` is the whole set, one `[x, y]` per neighbor of the identity. Published tables and deposits give half of it, leaving the inverses implicit and any self-inverse generator in a field of its own, so they have to be completed: the inverse of `[u, v]` is `[-u mod M, -v r^(-u) mod N]`. The checker requires `r^M = 1 (mod N)`, that `M N` is the claimed bound, and that the set holds at most `d` distinct elements of `Z_M × Z_N`, excluding the identity and closed under inverses. Together those make the graph a simple undirected Cayley graph of degree at most `d`.
+
+It then searches from the identity alone, which settles the diameter: a Cayley graph is vertex-transitive, since left multiplication by a group element is an automorphism, so every vertex has the same eccentricity. The edges are never built and the search holds one byte of state per element, so it needs about the vertex count in bytes plus a working set of under 300 MB. `MAX_CAYLEY_VERTICES` in `scripts/certificates/graphs.py` refuses more than four billion vertices, which caps any witness in this format at about 4 GB and a few minutes: the largest here, 3,792,687,274 vertices, takes 4.1 GB and four minutes, and 266,149,831 vertices takes 0.54 GB and 12 seconds.
+
 ### Minimal superpermutations: `minimal-superpermutation-{n}`
 
 Formal statements are in [`formal/LeapsInBounds/Statements/Superpermutation.lean`](../formal/LeapsInBounds/Statements/Superpermutation.lean):
@@ -318,6 +345,17 @@ Formal statements are in [`formal/LeapsInBounds/Statements/CircleInSquare.lean`]
 Values are written as for [circle packing in a triangle](#packing-unit-circles-in-an-equilateral-triangle-circle-in-equilateral-n), and can also be decimals, such as `'6.747443'` (quoted, so that it's read as text).
 
 Witnesses can certify upper bounds only. A witness for `s(n) <= v` uses `format: points`: the `n` centers, one per line as `x, y`, with coordinates in the same form as values. The checker decides exactly, without rounding, that each center lies in `[1, v - 1]²` and is at distance at least 2 from the other centers. Most optimal packings have sides that aren't sums of square roots; for these, a witness can round the centers to decimals and the side up, certifying a value just above the optimum.
+
+### Packing unit circles in a circle: `circle-in-circle-{n}`
+
+Formal statements are in [`formal/LeapsInBounds/Statements/CircleInCircle.lean`](../formal/LeapsInBounds/Statements/CircleInCircle.lean). A packing of `n` unit circles in a circle of radius `R` places `n` closed unit disks inside the closed disk of radius `R` centered at the origin, with pairwise disjoint interiors.
+
+- `RadicalLowerBound n terms d` means `R(n) >= radical terms d`: no packing of `n` unit circles fits in a circle of smaller radius.
+- `RadicalUpperBound n terms d` means `R(n) <= radical terms d`: `n` unit circles can be packed in a circle of that radius.
+
+Values are written as for [circle packing in a square](#packing-unit-circles-in-a-square-circle-in-square-n), including decimals. Sources such as Packomania often give `r(n) = 1/R(n)`, the radius of `n` equal circles in a unit circle.
+
+Witnesses can certify upper bounds only. A witness for `R(n) <= v` uses `format: points`: the `n` centers, one per line as `x, y`, with coordinates in the same form as values. The checker decides exactly, without rounding, that each center is at distance at most `v - 1` from the origin and at least 2 from the other centers. As for the square, a witness for a packing whose radius isn't a sum of square roots can round the centers to decimals and the radius up.
 
 ### Schur numbers: `schur-{k}` and `weak-schur-{k}`
 
@@ -470,7 +508,10 @@ Formal statements are in [`formal/LeapsInBounds/Statements/DiskCovering.lean`](.
 
 Values are written as for [circle packing](#packing-unit-circles-in-an-equilateral-triangle-circle-in-equilateral-n), and can also be decimals, such as `'0.6094'` (quoted, so that it's read as text).
 
-Witnesses can certify upper bounds only. A witness for `r(n) <= v` uses `format: points`: the `n` centers, one per line as `x, y`, with rational coordinates written as integers, decimals or `\frac{a}{b}`. The radius must have a rational square. The checker covers the square `[-1, 1]²` with smaller and smaller squares, until each one misses the unit disk or lies in one of the disks, all with exact rational arithmetic. This finishes when the disks cover the unit disk with some room to spare, but not when they cover it only just, as optimal coverings do at the points where three boundaries meet. So a witness can only certify a radius slightly above the optimum of its configuration: round the radius up, in the sixth or seventh decimal place.
+A witness for an upper bound gives the `n` centers, one per line as `x, y`. Two formats are supported.
+
+- `format: points` accepts rational centers and a positive radius with rational square. Exact subdivision of the bounding square works when the covering has room to spare. Round the radius up slightly when using this format for a tight configuration.
+- `format: voronoi` accepts exact coordinates and a positive radius in the same radical notation as the bound. It also checks tight coverings. The checker tests circumcenters of site triples in the unit disk, intersections of site bisectors with its boundary, and boundary points opposite each site. Squared distances and signs are compared exactly. There are at most a constant times `n⁴` arithmetic operations.
 
 ### The de Bruijn–Newman constant: `debruijn-newman`
 
@@ -491,6 +532,17 @@ Formal statements are in [`formal/LeapsInBounds/Statements/Tammes.lean`](../form
 Values are written as for disk covering, such as `'57.13670307'` or `90`.
 
 Witnesses can certify lower bounds only, at a rational number of degrees. A witness for `T(n) >= a` uses `format: vectors`: `n` nonzero vectors in `ℝ³`, one per line as `x, y, z`, with rational coordinates written as integers, decimals or fractions `a/b`. They needn't have unit length: the points are the vectors scaled to it. The checker compares the cosine of the angle between each two vectors, exactly, with rational bounds on `cos(a°)` from interval arithmetic. That decides every pair unless the angle is exactly `a` and `cos(a°)` is irrational, which happens for an optimal configuration whose angle is the bound. So, except at `60`, `90`, `120` and `180` degrees, where `cos(a°)` is rational, round the angle down a little, in the eighth decimal place, say.
+
+### Covering a sphere with equal caps: `spherical-covering-{n}`
+
+Formal statements are in [`formal/LeapsInBounds/Statements/SphericalCovering.lean`](../formal/LeapsInBounds/Statements/SphericalCovering.lean), with angles in degrees:
+
+- `RadicalLowerBound n terms d` means `r(n) >= radical terms d`: no `n` caps of smaller angular radius cover the unit sphere.
+- `RadicalUpperBound n terms d` means `r(n) <= radical terms d`: some `n` caps of that angular radius cover it.
+
+Values are written as for disk covering, such as `'23.87875798'` or `90`.
+
+Witnesses can certify upper bounds only, at a rational number of degrees. A witness for `r(n) <= a` uses `format: vectors`: the `n` centers of the caps, one per line as `x, y, z`, with rational coordinates written as integers, decimals or fractions `a/b`, exactly on the unit sphere: `x² + y² + z² = 1`. Rational points are dense on the sphere, so any configuration can be moved onto it, for example by rounding each point's stereographic projection `(x/(1-z), y/(1-z))` to fractions and mapping it back with `(2X, 2Y, X² + Y² - 1)/(X² + Y² + 1)`. For `a < 90`, the checker finds the faces of the points' convex hull exactly and checks that each has the origin strictly on its inner side and a circumcircle of angular radius at most `a`, comparing with rational bounds on `cos(a°)` from interval arithmetic. That shows that every point of the sphere is within `a` degrees of a center. For `a >= 90`, it checks that the origin is in the convex hull. An optimal configuration has faces whose circumcircles have exactly its covering radius, so, except at `60` and `90` degrees, where `cos(a°)` is rational, round the angle up a little, in the eighth decimal place, say.
 
 ### The Heilbronn triangle problem: `heilbronn-square-{n}` and `heilbronn-triangle-{n}`
 
@@ -546,6 +598,71 @@ witness:
   lambda: 3
 ```
 
+### Erdős unit distance problem: `unit-distance-{n}`
+
+Formal statements are in [`formal/LeapsInBounds/Statements/UnitDistance.lean`](../formal/LeapsInBounds/Statements/UnitDistance.lean):
+
+- `LowerBound n k` means `u(n) >= k`: some `n` distinct points in the plane have at least `k` pairs at distance exactly 1.
+- `UpperBound n k` means `u(n) <= k`: every `n` distinct points in the plane have at most `k` such pairs.
+
+Witnesses can certify lower bounds only. A witness uses `format: points`: `n` distinct points, one per line as `x, y`, with coordinates written as sums of rational multiples of square roots, as for isosceles sets, such as `\frac{5}{6}, \frac{\sqrt{11}}{6}`. The checker counts the pairs whose squared distance is exactly 1. The densest known configurations for small `n` lie in the Moser lattice, whose points have coordinates in `Q(√3, √11)`. For example, `u(3) >= 3`:
+
+```
+0, 0
+1, 0
+\frac{1}{2}, \frac{\sqrt{3}}{2}
+```
+
+### Binary codes: `binary-code-{n}-{d}`
+
+Formal statements are in [`formal/LeapsInBounds/Statements/BinaryCode.lean`](../formal/LeapsInBounds/Statements/BinaryCode.lean). A binary code of length `n` and minimum distance `d` is a set of words in `{0, 1}^n`, any two of them differing in at least `d` coordinates. Only even `d` is tracked, since `A(n, 2e - 1) = A(n + 1, 2e)`.
+
+- `LowerBound n d k` means `A(n, d) >= k`: some binary code of length `n` and minimum distance at least `d` has at least `k` words.
+- `UpperBound n d k` means `A(n, d) <= k`: every such code has at most `k` words.
+
+Witnesses can certify lower bounds only. A witness for `A(n, d) >= k` uses `format: codewords`: distinct words of `n` digits `0` or `1`, separated by whitespace, with every two at Hamming distance at least `d`. For example, `A(6, 4) >= 4`:
+
+```
+000000 001111 110011 111100
+```
+
+Large codes can be given as a few seed words and a list of `symmetries`, as for [kissing numbers](#kissing-numbers-kissing-number-n): signed permutations of the coordinates, each written as a list `s` of the numbers `±1` to `±n` in some order, mapping `x` to the word whose `i`-th coordinate is `x[|s[i]|]`, complemented if `s[i]` is negative. These are exactly the maps that preserve Hamming distance. The code is then every image of the seeds under repeated symmetries, and must have exactly `k` words. The checker only measures the distances from the seeds to every codeword, since any two codewords are the image of a seed and a codeword under one symmetry. A linear code is the zero word with a symmetry for each row `v` of a generator matrix, complementing the coordinates where `v` is 1, and a union of cosets of a linear code takes a seed for each coset. For example, the extended Hamming code of length 8, `A(8, 4) >= 16`:
+
+```yaml
+witness:
+  format: codewords
+  data: '00000000'
+  symmetries:
+  - [-1, -2, -3, -4, 5, 6, 7, 8]     # add 11110000
+  - [-1, -2, 3, 4, -5, -6, 7, 8]     # add 11001100
+  - [-1, 2, -3, 4, -5, 6, -7, 8]     # add 10101010
+  - [-1, -2, -3, -4, -5, -6, -7, -8]   # add 11111111
+```
+
+### Ternary covering codes: `ternary-covering-code-{n}-{R}`
+
+Formal statements are in [`formal/LeapsInBounds/Statements/TernaryCoveringCode.lean`](../formal/LeapsInBounds/Statements/TernaryCoveringCode.lean). A ternary code of length `n` and covering radius `R` is a set of words in `{0, 1, 2}^n` such that every word of `{0, 1, 2}^n` differs from one of them in at most `R` coordinates.
+
+- `LowerBound n R k` means `K3(n, R) >= k`: every such code has at least `k` words.
+- `UpperBound n R k` means `K3(n, R) <= k`: some such code has at most `k` words.
+
+Witnesses can certify upper bounds only. A witness for `K3(n, R) <= k` uses `format: codewords`: exactly `k` distinct words of `n` digits `0`, `1` or `2`, separated by whitespace, such that every word is within distance `R` of one of them. For example, `K3(3, 1) <= 5`:
+
+```
+001 112 120 210 222
+```
+
+A code can also be given as a union of cosets of a linear code over GF(3): seed words, and under `linear` the generators of a linear code `L`, for the code made of `s + L` for each seed `s`. The cosets of the seeds must be distinct, and the code then has the number of seeds times `3^dim L` words. The checker takes a parity-check matrix `H` of `L` and checks that the syndromes `Hs` of the seeds, plus the sums of at most `R` multiples of columns of `H`, give every syndrome, since `y` is within distance `R` of `s + L` exactly when `Hy = Hs + Hx` for some `x` of weight at most `R`. This is the matrix method, and with one seed `0` it gives a linear code. It needs `n - dim L <= 16`. For example, the ternary Hamming code of length 4, `K3(4, 1) <= 9`:
+
+```yaml
+witness:
+  format: codewords
+  data: '0000'
+  linear:
+  - '2210'
+  - '1201'
+```
+
 ## Checking locally
 
 To run the checkers on certificates, give their IDs:
@@ -584,5 +701,5 @@ The bounds are marked with their reason in [`unverified_bounds.json`](https://le
 
 ## Known gaps
 
-- Values are integers, decimals or sums of rational multiples of square roots for now. Other real values, such as most known square packings and disk coverings, will need more general exact arithmetic (such as nested square roots or roots of polynomials). Disk covering witnesses are checked with rational arithmetic, so they can only certify radii slightly above an optimal covering's, not the optimum itself.
+- Values are integers, decimals or sums of rational multiples of square roots for now. Other real values, such as most known square packings and disk coverings, will need more general exact arithmetic (such as nested square roots or roots of polynomials).
 - Kissing number witnesses must have integer coordinates (up to scaling). Some record configurations, such as those in dimensions 17 to 21, need irrational coordinates, so they can't be submitted yet.

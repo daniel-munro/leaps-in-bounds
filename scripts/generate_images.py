@@ -35,8 +35,11 @@ import pathlib
 from fractions import Fraction
 from typing import Any, Callable, Iterable, Sequence
 
+import numpy as np
 import yaml
 
+from certificates.families.binary_code import minimum_distance_from, orbit_closure as code_orbit_closure, read_codewords, read_symmetries as read_code_symmetries
+from certificates.families.book_ramsey import largest_book
 from certificates.families.cap_set import is_cap, read_ternary_points
 from certificates.families.golomb import read_marks
 from certificates.families.isosceles_set import affine_dimension, is_isosceles_set, read_radical_points
@@ -48,8 +51,9 @@ from certificates.families.schur import has_monochromatic_sum
 from certificates.families.snake_in_the_box import is_snake, read_transitions, transition_vertices
 from certificates.families.sorting_network import network_depth, read_comparators
 from certificates.families.tammes import read_rational_vectors
+from certificates.families.ternary_covering_code import covered_syndromes, read_ternary_words
 from certificates.geometry import no_three_collinear, read_points
-from certificates.graphs import diameter_at_most, edge_arrays, girth, read_graph
+from certificates.graphs import complement, diameter_at_most, edge_arrays, girth, read_graph
 from certificates.loading import load_certificates
 from certificates.values import Radical
 from certificates.witness import read_witness_data
@@ -322,7 +326,7 @@ def render_cage(constant_id: str, k: int, g: int) -> Svg | None:
     pos, edges = graph
     adj = adjacency(len(pos), edges)
     check(all(bin(a).count("1") == k for a in adj), f"{constant_id}: not {k}-regular")
-    check(girth(adj) == g, f"{constant_id}: girth is not {g}")
+    check(girth(len(adj), *edge_arrays(adj)) == g, f"{constant_id}: girth is not {g}")
     check(len(pos) == exact_value(constant_id), f"{constant_id}: {len(pos)} vertices is not the cage's order")
     n = len(pos)
     edge_width, vertex_radius = (2, 5) if n <= 10 else (1.5, 3.5) if n <= 30 else (0.75, 2.5) if n <= 70 else (0.6, 2)
@@ -353,6 +357,13 @@ def render_ramsey(constant_id: str, r: int, s: int) -> Svg | None:
         adj = read_graph(cert)
         if len(adj) > 20:  # denser drawings are a blur
             return None
+    return draw_two_coloring(adj)
+
+
+def draw_two_coloring(adj: list[int]) -> Svg:
+    """The edges of a complete graph colored by a graph: its edges in the
+    first color and its non-edges in the second, with the vertices on a
+    circle."""
     n = len(adj)
     pos = on_circle(n)
     pairs = [(u, v) for u in range(n) for v in range(u + 1, n)]
@@ -366,6 +377,23 @@ def render_ramsey(constant_id: str, r: int, s: int) -> Svg | None:
     radius = 5 if n <= 10 else 3.5 if n <= 20 else 2.5
     svg.add(svg.group((svg.circle(p, radius / svg.scale) for p in pos), fill=INK, stroke="white", stroke_width=1))
     return svg
+
+
+def render_book_ramsey(constant_id: str, m: int, n: int) -> Svg | None:
+    """A two-coloring of the edges of K_{R-1} with no book B_m in the first
+    color (edges of the witness graph) and no B_n in the second, for the
+    constants known exactly."""
+    value = exact_value(constant_id)
+    cert = witness(constant_id, "lower")
+    if value is None or cert is None:
+        return None
+    adj = read_graph(cert)
+    if len(adj) > 20:  # denser drawings are a blur
+        return None
+    check(len(adj) == value - 1, f"{constant_id}: {len(adj)} vertices is not the value minus 1")
+    check(largest_book(adj) < m, f"{constant_id}: the first color contains B_{m}")
+    check(largest_book(complement(adj)) < n, f"{constant_id}: the second color contains B_{n}")
+    return draw_two_coloring(adj)
 
 
 def render_multicolor_ramsey(constant_id: str, k: int) -> Svg | None:
@@ -469,6 +497,19 @@ def render_circle_in_square(constant_id: str, n: int) -> Svg | None:
     svg = Svg(0, 0, s, s)
     svg.add(svg.group((svg.circle(c, 1) for c in centers), fill=FILL, stroke=EDGE, stroke_width=1.5))
     svg.add(svg.polygon([(0, 0), (s, 0), (s, s), (0, s)], fill="none", stroke=INK, stroke_width=2, stroke_linejoin="round"))
+    return svg
+
+
+def render_circle_in_circle(constant_id: str, n: int) -> Svg | None:
+    """The witness packing of n unit circles in a circle."""
+    cert = witness(constant_id, "upper")
+    if cert is None:
+        return None
+    r = cert["approx"]
+    centers = [(float(x), float(y)) for x, y in read_points(read_witness_data(cert))]
+    svg = Svg(-r, -r, r, r)
+    svg.add(svg.group((svg.circle(c, 1) for c in centers), fill=FILL, stroke=EDGE, stroke_width=1.5))
+    svg.add(svg.circle((0, 0), r, fill="none", stroke=INK, stroke_width=2))
     return svg
 
 
@@ -1728,6 +1769,145 @@ def render_tammes(constant_id: str, n: int) -> Svg | None:
     return svg
 
 
+def covering_radius(points: Sequence[Sequence[float]]) -> float:
+    """The covering radius, in degrees, of points on the unit sphere: the
+    largest angle from a point of the sphere to the nearest of them. It's
+    reached at a vertex of their spherical Voronoi diagram, the pole of the
+    circle through three of the points that has none of them inside."""
+    if len(points) == 2:  # Antipodal points: the equator is 90° from both
+        check(math.isclose(sum(x * y for x, y in zip(*points)), -1), "two points that aren't antipodal don't cover the sphere")
+        return 90.0
+    best = 0.0
+    for a, b, c in itertools.combinations(points, 3):
+        u, v = [x - y for x, y in zip(b, a)], [x - y for x, y in zip(c, a)]
+        normal = [u[1] * v[2] - u[2] * v[1], u[2] * v[0] - u[0] * v[2], u[0] * v[1] - u[1] * v[0]]
+        length = math.sqrt(sum(x * x for x in normal))
+        if length < 1e-12:
+            continue
+        for sign in (1, -1):
+            pole = [sign * x / length for x in normal]
+            cos = sum(x * y for x, y in zip(pole, a))
+            if all(sum(x * y for x, y in zip(pole, p)) <= cos + 1e-9 for p in points):
+                best = max(best, math.degrees(math.acos(max(-1.0, min(1.0, cos)))))
+    return best
+
+
+def spherical_covering(n: int) -> list[list[float]] | None:
+    """Coverings of the sphere by n equal caps that are known to be optimal,
+    as the caps' centers. For n = 8, 10 and 14 they're Hardin, Sloane and
+    Smith's coverings (neilsloane.com/coverings), to six decimals."""
+    phi = (1 + math.sqrt(5)) / 2
+    equator = lambda k: [[math.cos(2 * math.pi * i / k), math.sin(2 * math.pi * i / k), 0] for i in range(k)]
+    configurations = {
+        2: [[0, 0, 1], [0, 0, -1]],
+        3: equator(3),
+        4: [[1, 1, 1], [1, -1, -1], [-1, 1, -1], [-1, -1, 1]],
+        # Schütte: the poles and n - 2 points on the equator
+        5: [[0, 0, 1], [0, 0, -1]] + equator(3),
+        6: [[s * (i == k) for k in range(3)] for i in range(3) for s in (1, -1)],
+        7: [[0, 0, 1], [0, 0, -1]] + equator(5),
+        8: [[-0.063566, -0.728177, 0.682435], [-0.198955, 0.549124, -0.811714], [0.644461, 0.010473, 0.764566],
+            [-0.499328, 0.635703, 0.588688], [-0.206944, -0.752839, -0.624826], [0.761849, -0.456650, -0.459409],
+            [-0.997148, -0.068413, 0.031870], [0.559631, 0.810779, -0.171609]],
+        10: [[-0.521407, 0.575998, -0.629572], [0.448743, 0.879184, 0.160201], [-0.576903, 0.684330, 0.445955],
+             [-0.525521, -0.344639, 0.777850], [0.525521, 0.344639, -0.777850], [0.468322, 0.071631, 0.880650],
+             [-0.903678, -0.357139, -0.236257], [0.956763, -0.290489, -0.014821], [-0.013387, -0.593676, -0.804593],
+             [0.141547, -0.969839, 0.198437]],
+        12: [v for a, b in itertools.product((1, -1), repeat=2)
+             for v in ([0, a, b * phi], [a, b * phi, 0], [b * phi, 0, a])],
+        14: [[0.403970, -0.417255, -0.814068], [-0.272244, 0.362863, -0.891187], [-0.969361, -0.042478, -0.241938],
+             [0.186345, 0.964949, -0.184797], [-0.666544, 0.047972, 0.743920], [-0.656668, 0.754066, -0.013134],
+             [0.716664, 0.379288, -0.585264], [0.000703, 0.629610, 0.776911], [0.919242, -0.384783, 0.083282],
+             [0.272244, -0.362863, 0.891187], [-0.540898, -0.750043, 0.380611], [0.251995, -0.966421, 0.050292],
+             [-0.439042, -0.628138, -0.642405], [0.793596, 0.413232, 0.446592]],
+    }
+    if n not in configurations:
+        return None
+    return [[c / math.sqrt(sum(x * x for x in v)) for c in v] for v in configurations[n]]
+
+
+def render_spherical_covering(constant_id: str, n: int) -> Svg | None:
+    """The caps' centers on the sphere and the circles bounding the caps: a
+    known optimal covering, or else the witness for the upper bound. Points
+    and circles on the far side are faint."""
+    points, value = spherical_covering(n), exact_value(constant_id)
+    if points is not None and value is not None:
+        r = covering_radius(points)
+        # Within the rounding of the six-decimal coordinates
+        check(len(points) == n and math.isclose(r, value, abs_tol=1e-4), f"{constant_id}: the covering doesn't match the value")
+        r = value
+    else:
+        cert = witness(constant_id, "upper")
+        if cert is None:
+            return None
+        points = [[float(c) for c in v] for v in read_rational_vectors(read_witness_data(cert))]
+        r = covering_radius(points)
+        check(r <= cert["approx"] + 1e-9, f"{constant_id}: the caps don't cover the sphere")
+
+    def view(p: Sequence[float]) -> list[float]:
+        # Turn the sphere a little so that few points are exactly on the rim
+        a, b = math.radians(20), math.radians(-25)
+        x, y, z = p
+        x, y = x * math.cos(a) - y * math.sin(a), x * math.sin(a) + y * math.cos(a)
+        y, z = y * math.cos(b) - z * math.sin(b), y * math.sin(b) + z * math.cos(b)
+        return [x, y, z]  # y is depth: negative is in front
+
+    # Turn the point nearest the front to face the viewer, a little off center,
+    # so that its cap is seen whole: rotate it to the direction that the view
+    # takes to (0.25, -1, 0.3), about their common normal (Rodrigues)
+    target = [0.25, -1.0, 0.3]
+    a, b = math.radians(20), math.radians(-25)
+    x, y, z = target
+    y, z = y * math.cos(-b) - z * math.sin(-b), y * math.sin(-b) + z * math.cos(-b)
+    x, y = x * math.cos(-a) - y * math.sin(-a), x * math.sin(-a) + y * math.cos(-a)
+    target = [c / math.sqrt(x * x + y * y + z * z) for c in (x, y, z)]
+    start = min(points, key=lambda p: view(p)[1])
+    k = [start[1] * target[2] - start[2] * target[1], start[2] * target[0] - start[0] * target[2],
+         start[0] * target[1] - start[1] * target[0]]
+    sin_t, cos_t = math.sqrt(sum(c * c for c in k)), sum(p * q for p, q in zip(start, target))
+    if sin_t > 1e-12:
+        k = [c / sin_t for c in k]
+
+        def turn(v: Sequence[float]) -> list[float]:
+            kv = sum(p * q for p, q in zip(k, v))
+            cross = [k[1] * v[2] - k[2] * v[1], k[2] * v[0] - k[0] * v[2], k[0] * v[1] - k[1] * v[0]]
+            return [v[i] * cos_t + cross[i] * sin_t + k[i] * kv * (1 - cos_t) for i in range(3)]
+        points = [turn(p) for p in points]
+
+    m = 1.08
+    svg = Svg(-m, -m, m, m)
+    svg.defs.append('<radialGradient id="ball" cx="0.38" cy="0.32" r="0.8">'
+                    f'<stop offset="0" stop-color="white"/><stop offset="0.5" stop-color="{FILL}"/>'
+                    '<stop offset="1" stop-color="#9fb8d8"/></radialGradient>')
+    svg.add(svg.circle((0, 0), 1, fill="url(#ball)", stroke=INK, stroke_width=1.5))
+    back, front = [], []
+    t = math.radians(r)
+    for p in points:
+        # Two unit vectors orthogonal to p, spanning the plane of the circle
+        q = [1.0, 0.0, 0.0] if abs(p[0]) < 0.9 else [0.0, 1.0, 0.0]
+        u = [p[1] * q[2] - p[2] * q[1], p[2] * q[0] - p[0] * q[2], p[0] * q[1] - p[1] * q[0]]
+        u = [x / math.sqrt(sum(y * y for y in u)) for x in u]
+        v = [p[1] * u[2] - p[2] * u[1], p[2] * u[0] - p[0] * u[2], p[0] * u[1] - p[1] * u[0]]
+        circle = [view([p[i] * math.cos(t) + (u[i] * math.cos(s) + v[i] * math.sin(s)) * math.sin(t) for i in range(3)])
+                  for s in (2 * math.pi * k / 96 for k in range(97))]
+        # Split the circle where it crosses the rim, so each part is all front or back
+        part = [circle[0]]
+        for a, b in zip(circle, circle[1:]):
+            if (a[1] < 0) != (b[1] < 0):
+                (front if a[1] < 0 else back).append(part)
+                part = [a]
+            part.append(b)
+        (front if part[-1][1] < 0 else back).append(part)
+    svg.add(svg.group((svg.polyline([(p[0], p[2]) for p in part]) for part in back),
+                      fill="none", stroke=EDGE, stroke_width=1, stroke_opacity=0.3, stroke_linecap="round"))
+    dots = [view(p) for p in points]
+    svg.add(svg.group((svg.circle((p[0], p[2]), 0.035) for p in dots if p[1] >= 0), fill=EDGE, fill_opacity=0.3))
+    svg.add(svg.group((svg.polyline([(p[0], p[2]) for p in part]) for part in front),
+                      fill="none", stroke=EDGE, stroke_width=1.75, stroke_linecap="round"))
+    svg.add(svg.group((svg.circle((p[0], p[2]), 0.045) for p in dots if p[1] < 0), fill=PALETTE[1], stroke="white", stroke_width=1))
+    return svg
+
+
 ##############
 # Moving sofa #
 ##############
@@ -1952,6 +2132,39 @@ def render_moser_worm(constant_id: str) -> Svg | None:
     return svg
 
 
+def render_unit_distance(constant_id: str, n: int) -> Svg | None:
+    """The witness points, with a segment for each pair at distance 1, which
+    are counted exactly and checked against the bound."""
+    cert = witness(constant_id, "lower")
+    if cert is None:
+        return None
+    exact = read_points(read_witness_data(cert))
+    check(len(exact) == n, f"{constant_id}: expected {n} points")
+    edges = [(i, j) for i, j in itertools.combinations(range(n), 2)
+             if (exact[i][0] - exact[j][0]) * (exact[i][0] - exact[j][0])
+             + (exact[i][1] - exact[j][1]) * (exact[i][1] - exact[j][1]) == 1]
+    check(len(edges) >= cert["value"], f"{constant_id}: fewer unit distances than the bound")
+    pos = [(float(x), float(y)) for x, y in exact]
+    # Turn the drawing so that its widest direction is horizontal
+    cx, cy = sum(p[0] for p in pos) / n, sum(p[1] for p in pos) / n
+    sxx = sum((p[0] - cx) ** 2 for p in pos)
+    syy = sum((p[1] - cy) ** 2 for p in pos)
+    sxy = sum((p[0] - cx) * (p[1] - cy) for p in pos)
+    a = -0.5 * math.atan2(2 * sxy, sxx - syy)
+    # Then by the least angle that makes an edge horizontal, which squares up symmetric drawings
+    turns = [-math.atan2(pos[j][1] - pos[i][1], pos[j][0] - pos[i][0]) for i, j in edges]
+    a += min(((b - a + math.pi / 2) % math.pi - math.pi / 2 for b in turns), key=abs, default=0)
+    pos = [((p[0] - cx) * math.cos(a) - (p[1] - cy) * math.sin(a), (p[0] - cx) * math.sin(a) + (p[1] - cy) * math.cos(a)) for p in pos]
+    xs, ys = [p[0] for p in pos], [p[1] for p in pos]
+    m = 0.08 * max(max(xs) - min(xs), max(ys) - min(ys), 1)
+    svg = Svg(min(xs) - m, min(ys) - m, max(xs) + m, max(ys) + m)
+    width, radius = (1.5, 4.5) if n <= 15 else (1.2, 3.5)
+    svg.add(svg.group((svg.line(pos[i], pos[j]) for i, j in edges),
+                      stroke=EDGE, stroke_width=width, stroke_linecap="round"))
+    svg.add(svg.group((svg.circle(p, radius / svg.scale) for p in pos), fill=INK, stroke="white", stroke_width=1))
+    return svg
+
+
 def render_equiangular_lines(constant_id: str, d: int) -> Svg | None:
     """The most equiangular lines in the plane and in space: three lines at
     60 degrees, and the six diagonals of the icosahedron, through a sphere,
@@ -2007,6 +2220,66 @@ def render_equiangular_lines(constant_id: str, d: int) -> Svg | None:
     return svg
 
 
+def render_binary_code(constant_id: str, n: int, d: int) -> Svg | None:
+    """The codewords of the best known code, one per row in increasing order,
+    with a filled square for each 1, in side-by-side blocks of rows when there
+    are many. Drawn only for codes of at most 2048 bits in all."""
+    cert = witness(constant_id, "lower")
+    if cert is None or cert["value"] * n > 2048:
+        return None
+    seeds = read_codewords(read_witness_data(cert), n)
+    code = code_orbit_closure(seeds, read_code_symmetries(cert["witness"].get("symmetries", []), n), n)
+    check(code.size == cert["value"], f"{constant_id}: wrong number of codewords")
+    check(code.size < 2 or minimum_distance_from(code, code) >= d, f"{constant_id}: codewords too close")
+    words = [format(int(w), f"0{n}b") for w in code]
+    blocks = max(1, round(math.sqrt(len(words) / n)))
+    rows = math.ceil(len(words) / blocks)
+    gap = 1.0
+    width = blocks * n + (blocks - 1) * gap
+    svg = Svg(0, 0, width, rows)
+    cells, ones = [], []
+    for k, word in enumerate(words):
+        x0, y = (k // rows) * (n + gap), rows - 1 - k % rows
+        for i, bit in enumerate(word):
+            (ones if bit == "1" else cells).append(svg.rect(x0 + i + 0.06, y + 0.06, 0.88, 0.88))
+    radius = 1.5 if svg.scale >= 10 else 0.5
+    svg.add(svg.group(cells, fill=MUTED, rx=radius))
+    svg.add(svg.group(ones, fill=EDGE, rx=radius))
+    return svg
+
+
+def render_ternary_covering_code(constant_id: str, n: int, R: int) -> Svg | None:
+    """The codewords of the best known covering code, one per row in increasing
+    order, with a square colored by each coordinate's value (gray for 0), in
+    side-by-side blocks of rows when there are many. Drawn only for codes of at
+    most 2048 coordinates in all."""
+    cert = witness(constant_id, "upper")
+    if cert is None or cert["value"] * n > 2048:
+        return None
+    seeds = read_ternary_words(read_witness_data(cert), n)
+    gens = read_ternary_words(cert["witness"].get("linear", []), n)
+    span = np.zeros((1, n), dtype=np.int64)
+    for g in gens:
+        span = np.unique(np.concatenate([(span + a * g) % 3 for a in range(3)]), axis=0)
+    code = np.unique(((seeds[:, None, :] + span[None, :, :]) % 3).reshape(-1, n), axis=0)
+    check(len(code) == cert["value"], f"{constant_id}: wrong number of codewords")
+    check(covered_syndromes(code, np.eye(n, dtype=np.int64), R).all(), f"{constant_id}: not a covering")
+    blocks = 1 if len(code) <= 3 * n else round(math.sqrt(len(code) / n))
+    rows = math.ceil(len(code) / blocks)
+    gap = 1.0
+    width = blocks * n + (blocks - 1) * gap
+    svg = Svg(0, 0, width, rows)
+    cells: list[list[str]] = [[], [], []]
+    for k, word in enumerate(code):
+        x0, y = (k // rows) * (n + gap), rows - 1 - k % rows
+        for i, v in enumerate(word):
+            cells[v].append(svg.rect(x0 + i + 0.06, y + 0.06, 0.88, 0.88))
+    radius = 1.5 if svg.scale >= 10 else 0.5
+    for v, color in enumerate([MUTED, PALETTE[0], PALETTE[1]]):
+        svg.add(svg.group(cells[v], fill=color, rx=radius))
+    return svg
+
+
 ############
 
 def ints(constant_id: str, prefix: str) -> list[int]:
@@ -2016,10 +2289,12 @@ def ints(constant_id: str, prefix: str) -> list[int]:
 # Each family maps a constant ID to an image, or None if it can't draw that one
 FAMILIES: dict[str, tuple[str, Callable[[str], Svg | None]]] = {
     "ramsey": ("ramsey-", lambda c: render_ramsey(c, *ints(c, "ramsey-"))),
+    "book-ramsey": ("book-ramsey-", lambda c: render_book_ramsey(c, *ints(c, "book-ramsey-"))),
     "van-der-waerden": ("van-der-waerden-", lambda c: render_van_der_waerden(c, *ints(c, "van-der-waerden-"))),
     "cage": ("cage-", lambda c: render_cage(c, *ints(c, "cage-"))),
     "degree-diameter": ("degree-diameter-", lambda c: render_degree_diameter(c, *ints(c, "degree-diameter-"))),
     "circle-in-equilateral": ("circle-in-equilateral-", lambda c: render_circle_in_equilateral(c, *ints(c, "circle-in-equilateral-"))),
+    "circle-in-circle": ("circle-in-circle-", lambda c: render_circle_in_circle(c, *ints(c, "circle-in-circle-"))),
     "circle-in-square": ("circle-in-square-", lambda c: render_circle_in_square(c, *ints(c, "circle-in-square-"))),
     "disk-covering": ("disk-covering-", lambda c: render_disk_covering(c, *ints(c, "disk-covering-"))),
     "square-packing": ("square-packing-in-square-", lambda c: render_square_packing(c, *ints(c, "square-packing-in-square-"))),
@@ -2048,10 +2323,14 @@ FAMILIES: dict[str, tuple[str, Callable[[str], Svg | None]]] = {
     "heilbronn-square": ("heilbronn-square-", lambda c: render_heilbronn(c, *ints(c, "heilbronn-square-"), region="square")),
     "heilbronn-triangle": ("heilbronn-triangle-", lambda c: render_heilbronn(c, *ints(c, "heilbronn-triangle-"), region="triangle")),
     "tammes": ("tammes-", lambda c: render_tammes(c, *ints(c, "tammes-"))),
+    "spherical-covering": ("spherical-covering-", lambda c: render_spherical_covering(c, *ints(c, "spherical-covering-"))),
     "moving-sofa": ("moving-sofa", render_moving_sofa),
     "lebesgue-universal-cover": ("lebesgue-universal-cover", render_lebesgue_cover),
     "moser-worm": ("moser-worm", render_moser_worm),
     "equiangular-lines": ("equiangular-lines-", lambda c: render_equiangular_lines(c, *ints(c, "equiangular-lines-"))),
+    "unit-distance": ("unit-distance-", lambda c: render_unit_distance(c, *ints(c, "unit-distance-"))),
+    "binary-code": ("binary-code-", lambda c: render_binary_code(c, *ints(c, "binary-code-"))),
+    "ternary-covering-code": ("ternary-covering-code-", lambda c: render_ternary_covering_code(c, *ints(c, "ternary-covering-code-"))),
 }
 
 

@@ -1,0 +1,11 @@
+constant: cage-15-7
+bound: upper
+value: 7136
+kind: witness
+witness:
+  format: sparse6
+  file: cage-15-7-upper-7136.s6.xz
+submitted_by: himin397
+date: 2026-12-01
+source: taghiyev-2026-11-10-cages
+notes: 'The graph k15_g7_n7136.s6 from S. Taghiyev''s Zenodo deposit doi:10.5281/zenodo.24121626 (CC BY 4.0, downloaded 2026-12-01; SHA-256 of the file c663194b19c16a21afccd31199316d00b25be7a5c660bf2790acb473beae7ef5), with the same vertex numbering. A 15-regular graph of girth 7 on 7136 vertices. Read, re-encoded as sparse6 and checked by Claude Fable 5.2, an AI agent; the girth check (a BFS from every vertex on bitsets) took about 2 s here.'

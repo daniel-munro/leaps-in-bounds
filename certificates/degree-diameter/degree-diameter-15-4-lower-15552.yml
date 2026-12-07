@@ -1,0 +1,11 @@
+constant: degree-diameter-15-4
+bound: lower
+value: 15552
+kind: witness
+witness:
+  format: sparse6
+  file: degree-diameter-15-4-lower-15552.s6.xz
+submitted_by: himin397
+date: 2026-12-01
+source: yugeswardeenoo-2026-10-27
+notes: 'The graph deg15_diam4_n15552.txt deposited on Zenodo by Yugeswardeenoo, Dharunish (https://doi.org/10.5281/zenodo.23691325, CC BY 4.0), an adjacency list with vertices numbered from 0, converted to sparse6 with the same numbering. Maximum degree 15 and diameter at most 4 on 15552 vertices. Converted and checked by Claude Fable 5.2, an AI agent.'

@@ -55,6 +55,7 @@
     - affine-line-arrangements
     - affine-line-arrangements-general-position
     - chromatic-number-space
+    - circle-in-circle
     - circle-in-equilateral
     - circle-in-square
     - disk-covering
@@ -67,11 +68,19 @@
     - moser-worm
     - no-three-in-line
     - rectilinear-crossing
+    - spherical-covering
     - square-packing
     - tammes
+    - unit-distance
 
 - msc: "68P"
   name: "Theory of data"
   families:
     - sorting-network-depth
     - sorting-network-size
+
+- msc: "94B"
+  name: "Theory of error-correcting codes and error-detecting codes"
+  families:
+    - binary-code
+    - ternary-covering-code

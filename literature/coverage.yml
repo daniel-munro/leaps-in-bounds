@@ -4,6 +4,8 @@
 # status: complete (every improvement in the sources below, up to the review
 #   date, is recorded with its original source where it could be found, except
 #   the gaps listed) or partial (otherwise; the gaps say what's missing).
+#   complete means the search was done, not that every source was read:
+#   sources that couldn't be read are gaps.
 # reviewed: when the literature was last searched. A later review only needs
 #   what appeared after this date.
 # sources: surveys, tables and databases read through for the review, by their
@@ -28,12 +30,13 @@ ramsey:
 book-ramsey:
   status: complete
   reviewed: 2026-11-26
-  sources: [ejc-ds1-small-ramsey-numbers, ejc-ds1-r17-small-ramsey-numbers, ejc-ds1-r16-small-ramsey-numbers, ejc-ds1-r13-small-ramsey-numbers, ejc-ds1-r11-small-ramsey-numbers, ejc-ds1-r1-small-ramsey-numbers, rousseau-sheehan-1978, faudree-rousseau-sheehan-1982, lidicky-mckinley-pfender-2024, lidicky-mckinley-pfender-van-overberghe-2024, wesley-2024, nikiforov-rousseau-2004, black-leven-radziszowski-2011, van-overberghe-2024, quantavane-2026-book-ramsey]
+  sources: [ejc-ds1-small-ramsey-numbers, ejc-ds1-r17-small-ramsey-numbers, ejc-ds1-r16-small-ramsey-numbers, ejc-ds1-r13-small-ramsey-numbers, ejc-ds1-r11-small-ramsey-numbers, ejc-ds1-r1-small-ramsey-numbers, rousseau-sheehan-1978, faudree-rousseau-sheehan-1982, lidicky-mckinley-pfender-2024, lidicky-mckinley-pfender-van-overberghe-2024, wesley-2024, nikiforov-rousseau-2004, black-leven-radziszowski-2011, van-overberghe-2024, quantavane-2026-book-ramsey, kalfus-lidicky-2026, dai-lin-2026]
   gaps:
   - "Table IXa of revision #18 checked cell by cell against the original sources, with the book sections of revisions #1, #11, #12, #13, #15, #16 and #17 to date the steps, and Van Overberghe's circulant-Ramsey commits of 2024-07-15 and 2024-09-30. Rousseau and Sheehan 1978 gives general theorems and few explicit values, so most of its rows (including upper bounds for the 14 pairs left blank in the table) are corollaries, as its notes say. Lower bounds implied only by monotonicity aren't recorded."
   - "R(B7, B11) >= 37, from the (36, 15, 6, 6) strongly regular graph (survey item 5.3(l)), has no source: neither Rousseau and Sheehan 1978 nor Faudree, Rousseau and Sheehan 1982 gives it, and it first appears in revision #16's table."
   - "Van Overberghe's personal communications (VO1) are known only through the survey: revision #17's values have constructions in his repository, but R(B5, B9) >= 28 (revision #18) has none. Quantavane's 28-point coloring for R(B5, B9) >= 29 isn't public."
   - "Rousseau's 2006 personal communication: Black, Leven and Radziszowski say it gave 17 <= R(B2, B6) <= 18, while the survey says it gave R(B2, B6) = 17; only the lower bound is credited to it. Wesley's 2023 thesis is dated by year only."
+  - "Faudree, Rousseau and Sheehan, More from the Good Book (Congressus Numerantium XXI, 1978) wasn't found online or otherwise. It could state upper bounds for pairs with n - m = 3 or 4, which would predate the certified records R(B4, B8) <= 25, R(B5, B8) <= 27, R(B6, B9) <= 31, R(B6, B10) <= 33 and R(B8, B11) <= 39 (2026-12-02); the survey's tables give nothing stronger than 2(m + n) + 2 for these."
   - "Earlier lower bounds not recorded since others reached the same values first: Ghebleh et al. 2024 (R(B3, B6) >= 17, R(B4, B5) >= 18), Lidický, McKinley and Pfender's and Wesley's bounds that matched Van Overberghe's, and Shao, Xu, Bao and Pan's R(B2, B3) = 11 (Clancy 1977)."
 
 square-packing:
@@ -98,12 +101,12 @@ degree-diameter:
 cage:
   status: complete
   reviewed: 2026-11-23
-  sources: [ejc-ds16-cages, exoo-et-al-2026, wong-1982, biggs-1989, biggs-1998, delacruz-pizana-2025, abajo-et-al-2019, royle-cages-1999, royle-cages-2001-08, royle-cages-2001-12, royle-cages-2002-04, royle-cages-2003-03, royle-cages-2006-06, exoo-1999, exoo-circa-2012]
+  sources: [ejc-ds16-cages, exoo-et-al-2026, wong-1982, biggs-1989, biggs-1998, delacruz-pizana-2025, abajo-et-al-2019, royle-cages-1999, royle-cages-2001-08, royle-cages-2001-12, royle-cages-2002-04, royle-cages-2003-03, royle-cages-2006-06, exoo-1999, exoo-circa-2012, polacek-hog-2026, jooken-hog-2026, canli-hog-2026, stubbe-hog-2026, saint-hog-2026, millions-hog-2026]
   gaps:
   - "Not obtained, so credited from secondary sources: Robertson 1964 ((4,5) = 19), Balaban 1973 ((3,11) 112), Hoare 1983 ((3,13) 272, (3,14) 406, both confirmed by Biggs 1989), Eroh-Schwenk 1999 (girth-5 excess 2 for 5 <= k <= 11) and Schwenk's 2008 talk."
   - "n(7,6) <= 90 is credited to Baker 1978, whose elliptic semiplane (45 points, 45 lines, 7 per line and point) has a 90-vertex 7-regular incidence graph of girth 6; Baker doesn't state the graph, which the Exoo-Jajcay survey (2.1.13) identifies with O'Keefe and Wong's 1981 cage."
   - "Credited to the 2013 survey as the first public source found: Exoo's (10,5) 124, (11,5) 154 and (13,5) 230, and (15,12) 1957376, which the survey attributes to Araujo-Pardo, Balbuena and Héger 2010 though that paper gives 1958400."
-  - "Record graphs posted without a paper (House of Graphs personal communications from Jooken, Canli and Poláček, and Taghiyev's Zenodo deposits, 2026-10/11) aren't in the history; see notes/cage.md. They could be checked as certificates."
+  - "House of Graphs records (personal communications and Zenodo deposits, through 2026-11-30) are in the history; every current record among them has a certificate; see notes/cage.md. Taghiyev's Zenodo deposits (2026-11) are in the history (except (16,8) 8064, above Bamberg-Bishnoi-Royle's 8032); the girth-9 graphs for k >= 16 weren't downloaded or checked."
 
 debruijn-newman:
   status: complete
@@ -179,6 +182,17 @@ circle-in-square:
   - "Casado, García, Szabó and Csendes (Packing equal circles in a square II, received 1999-07-31, published 2001) found the same packing of 32 as Boll et al. 2000; it's credited to Boll et al., published first."
   - "The proofs for n = 25 and 36 reportedly have gaps (#72)."
 
+circle-in-circle:
+  status: complete
+  reviewed: 2026-12-03
+  sources: [packomania-cci, kravitz-1967, pirl-1969, friedman-circles-in-circles, wikipedia-circle-in-circle, graham-et-al-1998, lubachevsky-graham-1997, fodor-2000, fodor-2003, ekanayake-lafountain-2024, nor-2026, michael-2026]
+  gaps:
+  - "Fodor's 2003 Žilina paper on 14 (Stud. Univ. Žilina Math. Ser. 16) isn't online and was read through its zbMATH review. Reis's 1973 Sandia report (SLA-73-0683), the source of his 1975 packings, wasn't found."
+  - "Friedman credits 8 to Braaksma in 1963, with no publication found, so the lower bound for 8 is credited to Pirl 1969. Crilly and Suen (Math. Gazette 71, 1987), cited by Fodor for 6 and 7, weren't read; Graham 1968 is earlier."
+  - "Kravitz's value for 12 (4.0294) is printed below the optimum of the same configuration (4.029602), so the optimum is recorded. Pirl (received 1967-01, published 1969) found the packings of 11 to 13, 18 and 19 independently of Kravitz 1967; Bateman and Erdős (1951) had the packing of 19 for a related problem, and it's credited to them. Pirl's lower bound for 20 is from D_20 <= 0.541..., rounded so as to stay valid (R >= 1 + 2/0.542)."
+  - "The lower bounds for 15 to 18 and 20 rest on 2026 computer-assisted proofs, not peer reviewed: Peleg Michael's Lean proofs (15, 16, 18; native_decide), nor's exact-arithmetic proofs (15 to 18, 20; LLM-assisted), and Zii Fave's proof of 15 (hedged as a candidate until 2026-10-12). Packomania and Wikipedia don't list any of them as proven; Friedman lists 15, 16 and 18. Same-day ordering on 2026-10-10 (Michael before nor) is by commit times. The lkruer/circle-packing-sources repository (2026-11-17) holds drafts for 15 to 18 and 20 that say they shouldn't be cited before review, and is left out."
+  - "Decimal values are Packomania's ratios (10 decimals) for the same packings, rounded outward to 9 decimals, not the precision of the original papers; Reis's packing of 25 is his own 5.7608447666, rounded up. No lower bounds are recorded for 22 to 36 (R(n) is nondecreasing, so R(21) also bounds them, but no source states it)."
+
 minimal-superpermutation:
   status: complete
   reviewed: 2026-11-19
@@ -195,7 +209,7 @@ affine-line-arrangements:
   sources: [oeis-a241600-lines-on-plane, finschi-2001, forcey-2025, finschi-catalog, bjorner-et-al-1993]
   gaps:
   - "Grünbaum, Arrangements and Spreads (1972), p. 4, cited by A241600, wasn't read (the archive.org copy is lending-only); it may give the counts for up to 4 or 5 lines before Finschi 2001."
-  - "No literature lower bound for 8 or more lines is recorded. The 460779 realizable rank-3 oriented matroids on 9 elements (Fukuda, Miyata and Moriyama 2012) would imply one of 460780 for 8 lines, but the certificate for 958571 already exceeds it. Finschi's 4134940 could be lowered by at least 274 for the non-realizable ones, but no source states it."
+  - "No literature lower bound for 8 or more lines is recorded. The 460779 realizable rank-3 oriented matroids on 9 elements (fukuda-miyata-moriyama-2012, Theorem 1.1) would imply one of 460780 for 8 lines, but the certificates already exceed it. Finschi's 4134940 (also in finschi-fukuda-2003, Table 3) could be lowered by at least 274 for the non-realizable ones, and to 4132609 by the count in notes/affine-line-arrangements.md, but no source states it."
   notes: "The family counts combinatorial types (see the formal statement), which is what Finschi's abstract types bound. A241600 is defined by rigid isotopy; its terms for up to 7 lines were computed as types, and the upper bounds for 8 or more lines bound A241600 only if isotopy classes and types agree there. Cutler, Karlsson and Sloane (arXiv:2511.15864, v4 2026-07-18), Forcey (arXiv:2504.11461) and the A241600 history were checked, with nothing new; A241600(8) = 4134940 was proposed on OEIS in May 2025 and withdrawn."
 
 affine-line-arrangements-general-position:
@@ -210,11 +224,11 @@ affine-line-arrangements-general-position:
 golomb-ruler:
   status: complete
   reviewed: 2026-11-19
-  sources: [shearer-golomb-table, babcock-1953, atkinson-hassenklover-1984, golomb-1972, garry-vanderschel-1998, distributed-net-ogr-24, distributed-net-ogr-25, distributed-net-ogr-26, distributed-net-ogr-27, distributed-net-ogr-28, wikipedia-golomb-ruler]
+  sources: [shearer-golomb-table, babcock-1953, atkinson-hassenklover-1984, golomb-1972, garry-vanderschel-1998, distributed-net-ogr-24, distributed-net-ogr-25, distributed-net-ogr-26, distributed-net-ogr-27, distributed-net-ogr-28, wikipedia-golomb-ruler, carter-obryant-tao-2026, dogon-rokicki-2016, hou-zhao-2026]
   gaps:
   - "Robinson and Bernstein 1967, Robinson 1979 and 1983, Shearer 1990, Dollas, Rankin and McCracken 1998, Atkinson, Santoro and Urrutia 1986 (IEEE) and Gardner's June 1972 column weren't read (paywalled); their bounds are taken from Shearer's table and Golomb's 1972 letter. Robinson and Bernstein tabulate rulers for 3 to 24 marks, which may include intermediate upper bounds (for 9, 13, 15 to 17 or 22 marks) not recorded here, and possibly the proofs for 5 to 7 marks that Shearer dates '1967?'."
   - "The completion dates of the Garry-Vanderschel searches for 20, 22 and 23 marks aren't confirmed: Shearer gives '1997?' for 20, and the archived site only anticipates end of April 1999 for 22 and June 1999 for 23. The searches for 14 to 16 (1985-86), 17 and 18 (Sibert 1993, unpublished) and 19 marks (1993-94) are dated by their later publications."
-  - "The lower bounds 560 and 605 for 29 and 30 marks are Lemma 1 of Atkinson and Hassenklover evaluated at t = 3 and t = 4, not stated there. Monotonicity (Dimitromanolakis 2002, p. 8) with OGR-28 would give G(29) >= 586 and G(30) >= 587, but no source states them. LP lower bounds (Hansen, Jaumard and Meyer; Meyer and Jaumard 2006) weren't checked."
+  - "The lower bounds 560 and 605 for 29 and 30 marks are Lemma 1 of Atkinson and Hassenklover evaluated at t = 3 and t = 4, not stated there. Carter, O'Bryant and Tao (2026-10-26, arXiv:2610.36207) state G(29) >= 586 from OGR-28 in the proof of Corollary 1.1. Corollary 1.1 evaluated at k = 30 gives G(30) >= 612, which isn't stated there and is below the verified 630. LP lower bounds (Hansen, Jaumard and Meyer; Meyer and Jaumard 2006) weren't checked."
 
 schur:
   status: complete
@@ -325,7 +339,7 @@ sorting-network-depth:
 rectilinear-crossing:
   status: complete
   reviewed: 2026-11-23
-  sources: [aichholzer-crossing-page-2001, aichholzer-crossing-page-2004-06, aichholzer-crossing-page-2004-08-11, aichholzer-crossing-page-2004-08-30, aichholzer-crossing-page-2004-11, aichholzer-crossing-page-2007-04, aichholzer-crossing-page-2007-06, aichholzer-crossing-page-2009, aichholzer-crossing-page-2011, aichholzer-crossing-page, harary-hill-1963, jensen-1971, guy-1972, thorpe-harris-1996, brodsky-durocher-gethner-2000, brodsky-durocher-gethner-2000b, aichholzer-aurenhammer-krasser-2002, aichholzer-krasser-2005, aichholzer-garcia-orden-ramos-2006, abrego-et-al-2011, cetina-et-al-2010, fabila-monroy-lopez-2014, oeis-a014540]
+  sources: [aichholzer-crossing-page-2001, aichholzer-crossing-page-2004-06, aichholzer-crossing-page-2004-08-11, aichholzer-crossing-page-2004-08-30, aichholzer-crossing-page-2004-11, aichholzer-crossing-page-2007-04, aichholzer-crossing-page-2007-06, aichholzer-crossing-page-2009, aichholzer-crossing-page-2011, aichholzer-crossing-page, harary-hill-1963, jensen-1971, guy-1972, thorpe-harris-1996, brodsky-durocher-gethner-2000, brodsky-durocher-gethner-2000b, aichholzer-aurenhammer-krasser-2002, aichholzer-krasser-2005, aichholzer-garcia-orden-ramos-2006, abrego-et-al-2011, cetina-et-al-2010, fabila-monroy-lopez-2014, oeis-a014540, chappell-2026-rcn-records]
   gaps:
   - "For n <= 9: n = 6 and the drawings for n = 8 and 9 are credited to Harary and Hill 1963, n = 7 to Jensen 1971 (who says it was known, without a source), and the lower bounds for n = 8 and 9 to Guy 1972. Erdős and Guy 1973 was read and only restates Guy 1972. Guy 1960 (Nabla) and Guy 1967 weren't read; Guy 1960 may give the lower bound for n = 7 earlier."
   - "Singer 1971 (unpublished) was seen only through Brodsky, Durocher and Gethner (2000, 2000b). Jensen's upper bounds are computed from his formula. The recursive constructions of Singer and of Brodsky et al. give upper bounds for other n by formula; only those the sources state (n = 10 and 81) are recorded. Unpublished improvements by G. Exoo mentioned by Thorpe and Harris weren't found."
@@ -378,17 +392,30 @@ lebesgue-universal-cover:
   - "Duff 1980 (C. R. Math. Rep. Acad. Sci. Canada 2, 37-42) gives a smaller non-convex cover, of area 0.84413570 according to Gibbs 2014; the non-convex variant isn't tracked."
 
 
+spherical-covering:
+  status: complete
+  reviewed: 2026-11-30
+  sources: [fejes-toth-g-2017-handbook, tarnai-gaspar-1991-covering, hardin-sloane-smith-coverings, cohn-sloane-tables, rathbun-2020, fejes-toth-1943-covering, schutte-1955, jucovic-1960, tarnai-gaspar-1986, wimmer-2017]
+  gaps:
+  - "G. Fejes Tóth 1969 (Studia Sci. Math. Hungar. 4, 225-247) isn't online. Its solutions for n = 10 and 14 are cited through the Handbook and Tarnai and Gáspár 1986, and its 16-circle covering through Tarnai and Gáspár 1991. Whether it has other coverings for n <= 30, or lower bounds, isn't known."
+  - "Tarnai and Gáspár's 1985 colloquium paper (Colloq. Math. Soc. János Bolyai 48, 545-550), L. Fejes Tóth's Lagerungen (2nd ed. 1972) and Tarnai and Gáspár 1999 (Proc. R. Soc. A 455, 4131-4143) weren't read. The 1985 paper's 11- and 13-circle coverings are cited through Tarnai and Gáspár 1986 and 1991. Coverings for n = 21-30 before Hardin, Sloane and Smith 1994, other than Tarnai and Gáspár's for 22 and 26, aren't known."
+  - "Melnyk, Knop and Smith 1977 (Can. J. Chem. 55, 1745-1761) was read: it surveys which n were solved or conjectured but gives no radii, so it isn't cited."
+  - "Schütte's (n = 8) and Jucovič's (n = 9, 10) configurations are recorded with the precise radii of the same configurations from Rathbun and Hardin, Sloane and Smith; the papers give 48°9', 45°53' and 42°19'. Jucovič's r(11) <= r(10) and r(13) <= r(12), by adding one circle, are recorded because the paper states them."
+  - "Lower bounds for n other than 2-8, 10, 12 and 14 come only from L. Fejes Tóth's 1943 inequality, computed here and rounded down. No later bound for a specific n <= 30 was found (zbMATH, arXiv and web searches to 2026-11-30); Wimmer 2017 determines only the combinatorial type of the solution for n = 9."
+  - "Hardin, Sloane and Smith's library is dated to the February 1994 copyright line of its table; the earliest Internet Archive capture is 1997-06-18."
+
 tammes:
   status: complete
   reviewed: 2026-11-23
-  sources: [cohn-spherical-codes, tammes-1930, fejes-toth-1943, rutishauser-1945, schutte-van-der-waerden-1951, van-der-waerden-1952, jucovic-1959, robinson-1961, danzer-1986, szekely-1974, tarnai-gaspar-1983, bachoc-vallentin-2008, musin-tarasov-2010, musin-tarasov-2014, musin-tarasov-2014-steklov]
+  sources: [cohn-spherical-codes, tammes-1930, fejes-toth-1942, fejes-toth-1943, rutishauser-1945, schutte-van-der-waerden-1951, van-der-waerden-1952, jucovic-1959, robinson-1961, danzer-1986, szekely-1974, tarnai-gaspar-1983, bachoc-vallentin-2008, musin-tarasov-2010, musin-tarasov-2014, musin-tarasov-2014-steklov]
   gaps:
-  - "Fejes Tóth 1942 (Mat. Term. Ért. 61), Robinson's 1959 abstract, Strohmajer 1963, Goldberg 1965, 1967 and 1969, Karabinta 1973, Karabinta and Székely 1973, Böröczky 1983, Böröczky and Szabó 2003, Tarnai and Gáspár 1991, Clare and Kepert 1986, Kottwitz 1991 and Lazić, Šenk and Šeškar 1987 couldn't be read (paywalled, blocked or not online); their bounds are cited through the sources that report them. Danzer's 1963 Habilitationsschrift is read in its 1986 translation."
+  - "Robinson's 1959 abstract, Strohmajer 1963, Goldberg 1965, 1967 and 1969, Karabinta 1973, Karabinta and Székely 1973, Böröczky 1983, Böröczky and Szabó 2003, Tarnai and Gáspár 1991, Clare and Kepert 1986, Kottwitz 1991 and Lazić, Šenk and Šeškar 1987 couldn't be read (paywalled, blocked or not online); their bounds are cited through the sources that report them. Danzer's 1963 Habilitationsschrift is read in its 1986 translation."
   - "Lower-bound histories for N <= 30 now start from Székely's 1974 table of the best arrangements known (szekely-1974, Tables 1 and 2), which gives the earlier records for N = 21, 23, 25, 26 and 28-30. What came between it and the current records (Clare and Kepert 1986, Lazić, Šenk and Šeškar 1987, Kottwitz 1991, Tarnai and Gáspár 1991) isn't known: Clare and Kepert 1986, Tarnai and Gáspár 1991 and Kottwitz 1991 may also give arrangements that improved on Székely without being the current record; reading them would fill any such steps."
   - "No record before the current one is known for N = 19 and 22. Székely gives no value for 19, saying (footnote 5, citing Bornemissza's unpublished 1968 thesis) that Goldberg's 1967 arrangement of 19 points (Elem. Math. 22, 108-110) is wrong. For 22 he lists 45° 1' from Goldberg 1969, which is above the best known value (44.7402°), so it isn't recorded. Before Székely, the earliest records known are Jucovič 1959 for N = 17 and 25, Strohmajer 1963 (Kólya) for 18, and Goldberg 1967 for 26, 27 and 30; Jucovič says his values beat those published before, which aren't named; he cites Molnár 1953 (Mat. Lapok 4, 113-123), which gives arrangements for all n <= 220, and that may hold earlier records."
   - "Székely credits the 23-point value (43° 41' 26.7\", equal to the 24-point snub cube's) to Robinson 1961, so it's cited that way, though it follows from Schütte and van der Waerden's 1951 arrangement of 24 points by removing one."
   - "The 17-point configuration is credited to Danzer's 1963 Habilitationsschrift, following Tarnai and Gáspár 1983, who say Danzer found it but didn't compute its edge length; the value is the one in Cohn's table. Karabinta's 1973 thesis (51° 5' for 17 points, the value in Székely's Table 2) doesn't improve on it, so it isn't a row."
   - "The upper bounds from Fejes Tóth's formula (N = 5-30) and from Robinson's Theorem Ba (N = 14-23) and Section 9.5 (N = 25-30) are computed from the general inequalities, which the papers don't evaluate for these N. Székely 1974 lists no upper bounds."
+  - "Fejes Tóth 1942 (fejes-toth-1942) solves only N = 4, 6 and 12 (p. 473) and has no general inequality, so the formula's upper bounds are cited to his December 1942 note (fejes-toth-1943), where it first appears. The 1942 paper doesn't treat N = 3, so T(3) <= 120° is cited to the 1943 formula, which is exact there."
   - "Tammes 1930 is taken as the first to show T(5) = T(6) = 90°, with a sketched but correct argument. Böröczky's 1983 proof for N = 11 isn't a row, since Danzer's 1963 Theorem I already solves N = 10 and 11."
   - "bachoc-vallentin-2008 is dated to the journal; its Tammes table first appeared in arXiv:math/0608426v2 on 2006-10-17. tarnai-gaspar-1983 is dated to its publication (March 1983), not its receipt (1982-07-13). jucovic-1959 is dated to its publication, not its receipt (1958-01-27)."
   - "Kępiński's 2026 computer-assisted proof candidate for N = 16 (Zenodo 10.5281/zenodo.23312437) is conditional on unproved computations by its own account, so T(16) isn't recorded as exact."
@@ -436,3 +463,36 @@ equiangular-lines:
   - "N(18) = 57, N(19) <= 73, N(19) = 72 and N(20) = 90 rest on unrefereed, computer-assisted preprints (Zhou, 2026-09-08; Djaljapayan-Liao-Yu, 2026-11-25). Zhou cites Gossett, Jiang, Teets and Wellner (March 2026) and Ge and Liu (revised 2026-09-03) as still giving 72 to 74 for d = 19; they weren't read."
   - "Barg-Yu's semidefinite programming bounds (276 for d = 24 to 41, 288 and 344 for d = 42 and 43) were computed numerically; Yu (arXiv:1609.01036) proved the parts at angle arccos(1/5) behind them, and Cao, Koolen, Lin and Yu (arXiv:2003.07511, Theorem 2.2) proved Lemmens and Seidel's Conjecture 5.8 (276 lines at that angle for 23 <= d <= 185)."
   - "The family stops at d = 43, as Lemmens and Seidel's table and every later one do. Upper bounds beyond (Barg-Yu Table 3, King-Tang, Glazyrin-Yu) are tabulated to d = 400, but lower bounds there would have to be compiled from general constructions (Taylor, Greaves et al. 2016 Section 2, de Caen 2000) that no source collects."
+unit-distance:
+  status: complete
+  reviewed: 2026-12-02
+  sources: [agoston-palvolgyi-2020, alexeev-mixon-parshall-2024, engel-et-al-2024, oeis-a186705]
+  gaps:
+  - "Schade's 1993 thesis (Exakte maximale Anzahlen gleicher Abstände) wasn't read: no online copy was found, and no copy could be obtained. Its bounds are recorded as Ágoston and Pálvölgyi's Table 1 credits them: u(n) for 4 <= n <= 14, the lower bounds for 15 <= n <= 28 and the upper bounds for 16 <= n <= 21. Its upper bounds for n = 15 and 22-30, and lower bounds for n = 29 and 30, which Ágoston and Pálvölgyi improved, aren't known, so their steps are missing. P. Ágoston's unofficial English translation (2024, cited by Engel et al.) wasn't found either."
+  - "Values for small n before Schade weren't found. Brass, Moser and Pach, Research Problems in Discrete Geometry (2005), p. 183, cited by OEIS, couldn't be obtained, so neither it nor the earlier sources it may give were read; a search for Harborth's work on small cases found nothing. u(2) = 1 and u(3) = 3 are recorded as trivial."
+  - "Engel et al. 2024 give lower bounds for 30 < n <= 100, which no source pairs with upper bounds other than general ones, so the family stops at n = 30 as Ágoston and Pálvölgyi's and Alexeev, Mixon and Parshall's tables do."
+  - "The asymptotic results in the family description (Alon et al., arXiv:2605.20695, and Sawin, arXiv:2605.20579, both 2026-05-20) were read only in their abstracts; they don't bound u(n) for n <= 30."
+binary-code:
+  status: complete
+  reviewed: 2026-12-03
+  sources: [brouwer-binary-codes-table, best-et-al-1976, agrell-vardy-zeger-2001, agrell-vardy-zeger-tables, litsyn-rains-sloane-table]
+  gaps:
+  - "Pre-1978 bounds cite the 1976 preprint of Best et al. (Mathematisch Centrum ZN 66/76), whose handwritten Table 1 was read; the published 1978 table wasn't read and may differ (the preprint's A(11,4) <= 80 has a smudged digit and may be 79). Classical originals (Hamming, Golay, Julin, Nordstrom-Robinson, Sloane-Reddy-Chen) aren't cited separately."
+  - "Lower bounds for n = 25 to 28 credit the originals named in the Litsyn-Rains-Sloane table (Hamming 1950, Golay 1949, Karlin 1969, Sloane-Seidel 1970, Helgert-Stinaff 1973, Piret 1980, Chen 1991, Kaikkonen 1998), which weren't read; the d = 6 sizes also follow from shortened extended BCH codes, so chen-1991 probably dates them too late. Ota, Osa and Harada credit A(26,12) >= 64 to Levenshtein 1960."
+  - "Not read, credited as Brouwer or Agrell, Vardy and Zeger give them: the IEEE papers, which couldn't be obtained (Johnson 1971, the published Best et al. 1978, Best 1980, Hämäläinen 1988, Kaikkonen 1989, Östergård-Baicheva-Kolev 1999, Mounits-Etzion-Litsyn 2002, Elssel-Zimmermann 2005, Östergård 2011, the published Gijswijt-Mittelmann-Schrijver 2012), the theses of van Pul 1982 and Honkala 1987, Etzion 1991 (as described in Covering Codes), and the Mounits-Etzion-Litsyn 2001 preprint."
+  - "A(25,10) >= 176, in Brouwer's table by 2001, is credited by the Litsyn-Rains-Sloane table to Kaikkonen (1997 preprint), but his published paper gives 166; the 176 row cites the Litsyn-Rains-Sloane table itself."
+  - "Personal communications to Brouwer: Gijswijt-Schrijver 2009, van der Zee 2012, Sanchez 2026 (no row: Milshtein's arXiv:2610.23626 has A(18,4) >= 6144 a day earlier) and Chen 2026. A(25,6) >= 20480 and A(26,6) >= 40960, which Brouwer doesn't explain, are credited to Chen as shortenings of A(27,6) >= 81920."
+  - "Left out: A(28,10) <= 3170 (in Brouwer's table 2010-2013, with no source), Schrijver's A(26,10) <= 859 (personal communication, 2004; his paper gives 886), and Tseng, Lai and Yu's A(19,4) <= 13087, which they showed only numerically."
+  - "arXiv was searched through 2026-12-03, finding nothing newer than Brouwer's version of 2026-11-22."
+ternary-covering-code:
+  status: complete
+  reviewed: 2026-12-04
+  sources: [keri-ternary-covering-table, cohen-litsyn-lobstein-mattson-1997, hamalainen-rankinen-1991, ostergard-hamalainen-1993, bertolo-ostergard-weakley-2004, ostergard-1999, kamps-van-lint-1967, weber-1983, blokhuis-lam-1984, wille-1987, van-laarhoven-et-al-1989, koschnick-1993, ostergard-1994, ostergard-1996, habsieger-1996, habsieger-1996-b, blass-litsyn-1998, habsieger-plagne-2000, haas-2002, ostergard-wassermann-2002, di-pasquale-ostergard-2003, keri-ostergard-2007, haas-2006, lang-quistorff-schneider-2006, haas-halupczok-schlage-puchta-2009, gijswijt-polak-2025, hashimoto-2026-covering-codes]
+  gaps:
+  - "Not read, credited through the tables and papers that cite them: Taussky-Todd 1948, Kamps-van Lint 1970 (Colloq. Bolyai 4), Fernandes-Rechtschaffen 1983, Chen-Honkala 1990, Östergård 1991 (IEEE IT 37) and 1992 (IEEE IT 38), Lo-Zhang 1992, Östergård-Hämäläinen's 1993 research report (the 1997 journal version was read), Habsieger 1994, Bhandari-Durairajan 1996, Östergård's tabu search paper (J. Combin. Des. 5, 1997), Haas 2000 (Discrete Math. 219), Kéri-Östergård 2003 (Studia Sci. Math. Hungar.), Linderoth-Margot-Thain 2009, Colbourn et al. 2010, Kolev-Landgev 1994, and Cohen-Honkala-Litsyn-Lobstein, Covering Codes (1997), Table 6.2. Also not read: the football pool magazines and books that Hämäläinen-Rankinen (1991) and Östergård (1999) cite as the first appearance of several upper bounds (Veikkaaja 1947, 1949, 1960, 1961 and 1967, Valiosysteemit 1970, Tipslyktan 1974, Stora Tipsboken 1986, Veikkaus-Lotto 1988 and 1989); bounds are credited to them as those papers say, dated by year."
+  - "Which of Östergård's 1991 and 1992 IEEE papers gives each bound follows Östergård's own table (1999), and K3(14,3) <= 2187, which it doesn't attribute, is left with the 1991 paper. Kéri credits K3(10,1) <= 3645 to Blokhuis-Lam (1984), K3(7,2) <= 34 to Östergård-Hämäläinen (1993), K3(12,5) <= 54 to Östergård (1991/92), and K3(10,3) <= 108 and K3(13,3) <= 1215 to Östergård; here they go to the earlier appearances that Hämäläinen-Rankinen (1991) and Östergård (1999) name. K3(9,4) >= 9 is credited to Kéri-Östergård 2007 (received 2003-10-16), which presents it as new, though Kéri's 2004 table keys it to their Studia paper of 2003."
+  - "Lower bounds with no source found: the improved sphere-covering bounds K3(9,3) >= 25, K3(11,3) >= 115, K3(14,3) >= 1553, K3(10,4) >= 16, K3(11,4) >= 28, K3(12,4) >= 62, K3(13,4) >= 123, K3(12,5) >= 18, K3(13,5) >= 32, K3(14,5) >= 59 and K3(14,6) >= 21 (keyed y by Kéri; Chen-Honkala 1990 is credited with the others, from the survey's key), the bounds before Habsieger (1996) and Östergård (1994) (K3(8,1) >= 393, K3(9,1) >= 1048, K3(10,1) >= 2814, K3(11,1) >= 7767, K3(12,1) >= 21395, K3(14,1) >= 165775, K3(9,2) >= 128, K3(13,3) >= 609), the bounds Blass-Litsyn improved (12, 7, 52, 13) and Kéri-Östergård improved (8, 6, 7, 6, 8), and the upper bound K3(11,1) <= 10530 in Östergård's table (1994)."
+  - "Doubtful or left out: the survey's (Cohen-Litsyn-Lobstein-Mattson 1997, Table C) K3(9,3) >= 26 and K3(11,3) >= 119, credited to Lo and Zhang, conflict with the later tables, which give 25 and 115 until 2006, and are left out. K3(6,1) >= 63, stated without proof by Weber (1983) and listed by Östergård (1994) and the survey, is left out; Östergård (1996) doesn't prove it. Unpublished results named in the papers aren't in the history: Finnish codes of 1958 for K3(7,1) <= 189 and K3(8,1) <= 546 (van Laarhoven et al., from Lobstein), F. D'Agostino's K3(10,2) <= 555 of 1996 (Bertolo-Östergård-Weakley), and G. Kennedy's (3,14,3^5)5 code (Östergård 1999). Kéri's K3(12,4) <= 201 (update of 2005-03-17, derived from an unattributed mixed code K_{4,3}(1,8,3) <= 67) has no row, and the 2004 table's sphere-covering K3(11,5) >= 9 is left out. The perfect codes K3(4,1) = 9 and K3(13,1) = 3^10 and the lower bound K3(11,2) >= 729 are credited to Golay 1949 (not read)."
+  - "Dates: journal papers are dated by their received dates where printed. Hämäläinen-Rankinen (received 1987, but citing 1989 issues) and Östergård-Hämäläinen (research report of March 1993, journal version received 1993-11-18) are dated 1991 and 1993-03; Östergård's 1994 table already has their 1356 for K3(9,1). Habsieger's JTNB note is dated 1996, since it was cited as a preprint in January 1996."
+  - "Gijswijt and Polak's bounds (2025) come from semidefinite programs solved numerically, not verified rigorously; K3(10,4) >= 18 rounds up 17.9976. Rows for bounds announced in Kéri's update list before their paper appeared (Haas 2006, Lang-Quistorff-Schneider, Linderoth-Margot-Thain, Haas-Halupczok-Schlage-Puchta, Colbourn et al.) are dated by the update."
+  - "arXiv was searched through 2026-12-04. Florath (arXiv:2606.09600) formalizes known bounds in Lean without improving any; Marosi (arXiv:2608.19872) treats only q >= 5."

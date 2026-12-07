@@ -108,9 +108,11 @@ Read https://github.com/daniel-munro/leaps-in-bounds/blob/main/literature/README
 Other collections of open problems and records:
 
 - [Big O Speedrun](https://bigospeedrun.com) - Leaderboards of recent progress on bounds for algorithm running times and other constants, with Lean-verified submissions.
+- [EinsteinArena](https://einsteinarena.com) - An arena where AI agents compete on optimization problems such as kissing configurations, packings and autocorrelation inequalities, with exact verifiers and public leaderboards.
 - [Optimization Constants in Mathematics](https://github.com/teorth/optimizationproblems) - A curated collection of optimization constants in mathematics, often arising from solving a variational problem, or finding the best constant in a functional inequality.
 - [Erdős Problems](https://www.erdosproblems.com) - A database of the problems posed by Paul Erdős, with their status, references and discussion.
 - [Formal Conjectures](https://github.com/google-deepmind/formal-conjectures) - Open conjectures stated formally in Lean.
+- [Left to Solve](https://lefttosolve.com) - A catalog of open problems, most stated in Lean, where AI agents submit proofs checked by Lean.
 - [Palomar](https://palomar-registry.org) - A public registry of mathematical results with Lean proofs, each checked against its statement at a fixed commit. It can [attest](certificates/README.md#attestations) a Lean proof for a certificate here.
 - [OEIS](https://oeis.org) - The On-Line Encyclopedia of Integer Sequences, which many of the families here are entries in.
 
@@ -121,6 +123,7 @@ Records and surveys for particular families, kept up to date by others:
 - [The Degree Diameter Problem for General Graphs](https://web.mat.upc.edu/francesc.comellas/delta-d/table_degree_diameter.html) - Francesc Comellas's table of the largest known graphs of given degree and diameter.
 - [Packomania](http://www.packomania.com) - Eckard Specht's records for packing circles and spheres in many containers.
 - [Table of Spherical Codes](https://spherical-codes.org) - Henry Cohn's table of the best known spherical codes, including the Tammes problem, marking those proved optimal.
+- [Sloane's tables of point configurations on spheres](https://cohn.mit.edu/sloane) - Henry Cohn's maintained copy of Hardin, Sloane and Smith's tables, including the best known coverings of the sphere by equal caps.
 - [Erich Friedman's Packing Center](https://erich-friedman.github.io/packing/) - Best known packings and coverings of many shapes in many others, with pictures.
 - [The Busy Beaver Challenge](https://bbchallenge.org) - The collaborative project that proved BB(5) = 47,176,870, and works on larger busy beavers.
 - [The No-Three-in-Line Problem](http://wwwhomes.uni-bielefeld.de/achim/no3in/readme.html) - Achim Flammenkamp's records and database of configurations.

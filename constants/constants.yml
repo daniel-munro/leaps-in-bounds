@@ -122,6 +122,186 @@ map-folding-2-2:
     generated: map-folding-2-2.svg
     alt_text: "The 8 ways to fold a 2x2 map, each square numbered and shaded by its place in the folded stack, 1 on top"
 
+circle-in-circle-1:
+  image:
+    generated: circle-in-circle-1.svg
+    alt_text: "Packing one unit circle in a circle"
+
+circle-in-circle-2:
+  image:
+    generated: circle-in-circle-2.svg
+    alt_text: "Packing two unit circles in a circle"
+
+circle-in-circle-3:
+  image:
+    generated: circle-in-circle-3.svg
+    alt_text: "Packing three unit circles in a circle"
+
+circle-in-circle-4:
+  image:
+    generated: circle-in-circle-4.svg
+    alt_text: "Packing four unit circles in a circle"
+
+circle-in-circle-5:
+  image:
+    generated: circle-in-circle-5.svg
+    alt_text: "Packing five unit circles in a circle"
+
+circle-in-circle-6:
+  image:
+    generated: circle-in-circle-6.svg
+    alt_text: "Packing six unit circles in a circle"
+
+circle-in-circle-7:
+  image:
+    generated: circle-in-circle-7.svg
+    alt_text: "Packing seven unit circles in a circle"
+
+circle-in-circle-8:
+  image:
+    generated: circle-in-circle-8.svg
+    alt_text: "Packing eight unit circles in a circle"
+
+circle-in-circle-9:
+  image:
+    generated: circle-in-circle-9.svg
+    alt_text: "Packing nine unit circles in a circle"
+
+circle-in-circle-10:
+  image:
+    generated: circle-in-circle-10.svg
+    alt_text: "Packing 10 unit circles in a circle"
+
+circle-in-circle-11:
+  image:
+    generated: circle-in-circle-11.svg
+    alt_text: "Packing 11 unit circles in a circle"
+
+circle-in-circle-12:
+  image:
+    generated: circle-in-circle-12.svg
+    alt_text: "Packing 12 unit circles in a circle"
+
+circle-in-circle-13:
+  image:
+    generated: circle-in-circle-13.svg
+    alt_text: "Packing 13 unit circles in a circle"
+
+circle-in-circle-14:
+  image:
+    generated: circle-in-circle-14.svg
+    alt_text: "Packing 14 unit circles in a circle"
+
+circle-in-circle-15:
+  image:
+    generated: circle-in-circle-15.svg
+    alt_text: "Packing 15 unit circles in a circle"
+
+circle-in-circle-16:
+  image:
+    generated: circle-in-circle-16.svg
+    alt_text: "Packing 16 unit circles in a circle"
+
+circle-in-circle-17:
+  image:
+    generated: circle-in-circle-17.svg
+    alt_text: "Packing 17 unit circles in a circle"
+
+circle-in-circle-18:
+  image:
+    generated: circle-in-circle-18.svg
+    alt_text: "Packing 18 unit circles in a circle"
+
+circle-in-circle-19:
+  image:
+    generated: circle-in-circle-19.svg
+    alt_text: "Packing 19 unit circles in a circle"
+
+circle-in-circle-20:
+  image:
+    generated: circle-in-circle-20.svg
+    alt_text: "Packing 20 unit circles in a circle"
+
+circle-in-circle-21:
+  image:
+    generated: circle-in-circle-21.svg
+    alt_text: "Packing 21 unit circles in a circle"
+
+circle-in-circle-22:
+  image:
+    generated: circle-in-circle-22.svg
+    alt_text: "Packing 22 unit circles in a circle"
+
+circle-in-circle-23:
+  image:
+    generated: circle-in-circle-23.svg
+    alt_text: "Packing 23 unit circles in a circle"
+
+circle-in-circle-24:
+  image:
+    generated: circle-in-circle-24.svg
+    alt_text: "Packing 24 unit circles in a circle"
+
+circle-in-circle-25:
+  image:
+    generated: circle-in-circle-25.svg
+    alt_text: "Packing 25 unit circles in a circle"
+
+circle-in-circle-26:
+  image:
+    generated: circle-in-circle-26.svg
+    alt_text: "Packing 26 unit circles in a circle"
+
+circle-in-circle-27:
+  image:
+    generated: circle-in-circle-27.svg
+    alt_text: "Packing 27 unit circles in a circle"
+
+circle-in-circle-28:
+  image:
+    generated: circle-in-circle-28.svg
+    alt_text: "Packing 28 unit circles in a circle"
+
+circle-in-circle-29:
+  image:
+    generated: circle-in-circle-29.svg
+    alt_text: "Packing 29 unit circles in a circle"
+
+circle-in-circle-30:
+  image:
+    generated: circle-in-circle-30.svg
+    alt_text: "Packing 30 unit circles in a circle"
+
+circle-in-circle-31:
+  image:
+    generated: circle-in-circle-31.svg
+    alt_text: "Packing 31 unit circles in a circle"
+
+circle-in-circle-32:
+  image:
+    generated: circle-in-circle-32.svg
+    alt_text: "Packing 32 unit circles in a circle"
+
+circle-in-circle-33:
+  image:
+    generated: circle-in-circle-33.svg
+    alt_text: "Packing 33 unit circles in a circle"
+
+circle-in-circle-34:
+  image:
+    generated: circle-in-circle-34.svg
+    alt_text: "Packing 34 unit circles in a circle"
+
+circle-in-circle-35:
+  image:
+    generated: circle-in-circle-35.svg
+    alt_text: "Packing 35 unit circles in a circle"
+
+circle-in-circle-36:
+  image:
+    generated: circle-in-circle-36.svg
+    alt_text: "Packing 36 unit circles in a circle"
+
 circle-in-square-1:
   image:
     generated: circle-in-square-1.svg
@@ -1877,6 +2057,151 @@ tammes-30:
     generated: tammes-30.svg
     alt_text: "30 points on a sphere with the largest least angle known, and arcs joining the pairs at the least angle; points on the far side are faint"
 
+spherical-covering-2:
+  image:
+    generated: spherical-covering-2.svg
+    alt_text: "2 antipodal points on a sphere, each the center of a hemisphere, which cover the sphere; points and circles on the far side are faint"
+
+spherical-covering-3:
+  image:
+    generated: spherical-covering-3.svg
+    alt_text: "3 points equally spaced on the equator of a sphere, each the center of a hemisphere, which cover the sphere; points and circles on the far side are faint"
+
+spherical-covering-4:
+  image:
+    generated: spherical-covering-4.svg
+    alt_text: "The 4 vertices of a regular tetrahedron on a sphere, with the caps of radius 70.53° around them, which cover the sphere; points and circles on the far side are faint"
+
+spherical-covering-5:
+  image:
+    generated: spherical-covering-5.svg
+    alt_text: "The two poles and 3 points equally spaced on the equator of a sphere, with the caps of radius 63.43° around them, which cover the sphere; points and circles on the far side are faint"
+
+spherical-covering-6:
+  image:
+    generated: spherical-covering-6.svg
+    alt_text: "The 6 vertices of a regular octahedron on a sphere, with the caps of radius 54.74° around them, which cover the sphere; points and circles on the far side are faint"
+
+spherical-covering-7:
+  image:
+    generated: spherical-covering-7.svg
+    alt_text: "The two poles and 5 points equally spaced on the equator of a sphere, with the caps of radius 51.03° around them, which cover the sphere; points and circles on the far side are faint"
+
+spherical-covering-8:
+  image:
+    generated: spherical-covering-8.svg
+    alt_text: "Schütte's 8 points on a sphere, with the caps of radius 48.14° around them, which cover the sphere; points and circles on the far side are faint"
+
+spherical-covering-9:
+  image:
+    generated: spherical-covering-9.svg
+    alt_text: "The best known covering of a sphere by 9 equal caps: their centers and the circles bounding them; points and circles on the far side are faint"
+
+spherical-covering-10:
+  image:
+    generated: spherical-covering-10.svg
+    alt_text: "10 points on a sphere at the vertices of a square antiprism and its two poles, with the caps of radius 42.31° around them, which cover the sphere; points and circles on the far side are faint"
+
+spherical-covering-11:
+  image:
+    generated: spherical-covering-11.svg
+    alt_text: "The best known covering of a sphere by 11 equal caps: their centers and the circles bounding them; points and circles on the far side are faint"
+
+spherical-covering-12:
+  image:
+    generated: spherical-covering-12.svg
+    alt_text: "The 12 vertices of a regular icosahedron on a sphere, with the caps of radius 37.38° around them, which cover the sphere; points and circles on the far side are faint"
+
+spherical-covering-13:
+  image:
+    generated: spherical-covering-13.svg
+    alt_text: "The best known covering of a sphere by 13 equal caps: their centers and the circles bounding them; points and circles on the far side are faint"
+
+spherical-covering-14:
+  image:
+    generated: spherical-covering-14.svg
+    alt_text: "14 points on a sphere, with the caps of radius 34.94° around them, which cover the sphere; points and circles on the far side are faint"
+
+spherical-covering-15:
+  image:
+    generated: spherical-covering-15.svg
+    alt_text: "The best known covering of a sphere by 15 equal caps: their centers and the circles bounding them; points and circles on the far side are faint"
+
+spherical-covering-16:
+  image:
+    generated: spherical-covering-16.svg
+    alt_text: "The best known covering of a sphere by 16 equal caps: their centers and the circles bounding them; points and circles on the far side are faint"
+
+spherical-covering-17:
+  image:
+    generated: spherical-covering-17.svg
+    alt_text: "The best known covering of a sphere by 17 equal caps: their centers and the circles bounding them; points and circles on the far side are faint"
+
+spherical-covering-18:
+  image:
+    generated: spherical-covering-18.svg
+    alt_text: "The best known covering of a sphere by 18 equal caps: their centers and the circles bounding them; points and circles on the far side are faint"
+
+spherical-covering-19:
+  image:
+    generated: spherical-covering-19.svg
+    alt_text: "The best known covering of a sphere by 19 equal caps: their centers and the circles bounding them; points and circles on the far side are faint"
+
+spherical-covering-20:
+  image:
+    generated: spherical-covering-20.svg
+    alt_text: "The best known covering of a sphere by 20 equal caps: their centers and the circles bounding them; points and circles on the far side are faint"
+
+spherical-covering-21:
+  image:
+    generated: spherical-covering-21.svg
+    alt_text: "The best known covering of a sphere by 21 equal caps: their centers and the circles bounding them; points and circles on the far side are faint"
+
+spherical-covering-22:
+  image:
+    generated: spherical-covering-22.svg
+    alt_text: "The best known covering of a sphere by 22 equal caps: their centers and the circles bounding them; points and circles on the far side are faint"
+
+spherical-covering-23:
+  image:
+    generated: spherical-covering-23.svg
+    alt_text: "The best known covering of a sphere by 23 equal caps: their centers and the circles bounding them; points and circles on the far side are faint"
+
+spherical-covering-24:
+  image:
+    generated: spherical-covering-24.svg
+    alt_text: "The best known covering of a sphere by 24 equal caps: their centers and the circles bounding them; points and circles on the far side are faint"
+
+spherical-covering-25:
+  image:
+    generated: spherical-covering-25.svg
+    alt_text: "The best known covering of a sphere by 25 equal caps: their centers and the circles bounding them; points and circles on the far side are faint"
+
+spherical-covering-26:
+  image:
+    generated: spherical-covering-26.svg
+    alt_text: "The best known covering of a sphere by 26 equal caps: their centers and the circles bounding them; points and circles on the far side are faint"
+
+spherical-covering-27:
+  image:
+    generated: spherical-covering-27.svg
+    alt_text: "The best known covering of a sphere by 27 equal caps: their centers and the circles bounding them; points and circles on the far side are faint"
+
+spherical-covering-28:
+  image:
+    generated: spherical-covering-28.svg
+    alt_text: "The best known covering of a sphere by 28 equal caps: their centers and the circles bounding them; points and circles on the far side are faint"
+
+spherical-covering-29:
+  image:
+    generated: spherical-covering-29.svg
+    alt_text: "The best known covering of a sphere by 29 equal caps: their centers and the circles bounding them; points and circles on the far side are faint"
+
+spherical-covering-30:
+  image:
+    generated: spherical-covering-30.svg
+    alt_text: "The best known covering of a sphere by 30 equal caps: their centers and the circles bounding them; points and circles on the far side are faint"
+
 heilbronn-square-3:
   image:
     generated: heilbronn-square-3.svg
@@ -2226,3 +2551,643 @@ equiangular-lines-3:
   image:
     generated: equiangular-lines-3.svg
     alt_text: "The six lines through opposite vertices of a regular icosahedron, drawn through a sphere, any two at the same angle; the halves behind the sphere are faint"
+
+unit-distance-2:
+  image:
+    generated: unit-distance-2.svg
+    alt_text: "Two points at distance 1, joined by a segment"
+
+unit-distance-3:
+  image:
+    generated: unit-distance-3.svg
+    alt_text: "Three points forming a unit equilateral triangle"
+
+unit-distance-4:
+  image:
+    generated: unit-distance-4.svg
+    alt_text: "Four points forming a rhombus of two unit equilateral triangles, with 5 of the 6 pairs at distance 1"
+
+unit-distance-5:
+  image:
+    generated: unit-distance-5.svg
+    alt_text: "5 points in the plane with 7 pairs at distance 1, drawn as segments, from the Moser lattice"
+
+unit-distance-6:
+  image:
+    generated: unit-distance-6.svg
+    alt_text: "6 points in the plane with 9 pairs at distance 1, drawn as segments, from the Moser lattice"
+
+unit-distance-7:
+  image:
+    generated: unit-distance-7.svg
+    alt_text: "Seven points, a regular hexagon and its center, with 12 pairs at distance 1 drawn as segments"
+
+unit-distance-8:
+  image:
+    generated: unit-distance-8.svg
+    alt_text: "8 points in the plane with 14 pairs at distance 1, drawn as segments, from the Moser lattice"
+
+unit-distance-9:
+  image:
+    generated: unit-distance-9.svg
+    alt_text: "Nine points with 18 pairs at distance 1, drawn as segments: the Minkowski sum of two unit triangles"
+
+unit-distance-10:
+  image:
+    generated: unit-distance-10.svg
+    alt_text: "10 points in the plane with 20 pairs at distance 1, drawn as segments, from the Moser lattice"
+
+unit-distance-11:
+  image:
+    generated: unit-distance-11.svg
+    alt_text: "11 points in the plane with 23 pairs at distance 1, drawn as segments, from the Moser lattice"
+
+unit-distance-12:
+  image:
+    generated: unit-distance-12.svg
+    alt_text: "12 points in the plane with 27 pairs at distance 1, drawn as segments, from the Moser lattice"
+
+unit-distance-13:
+  image:
+    generated: unit-distance-13.svg
+    alt_text: "13 points in the plane with 30 pairs at distance 1, drawn as segments, from the Moser lattice"
+
+unit-distance-14:
+  image:
+    generated: unit-distance-14.svg
+    alt_text: "14 points in the plane with 33 pairs at distance 1, drawn as segments, from the Moser lattice"
+
+unit-distance-15:
+  image:
+    generated: unit-distance-15.svg
+    alt_text: "15 points in the plane with 37 pairs at distance 1, drawn as segments, from the Moser lattice"
+
+unit-distance-16:
+  image:
+    generated: unit-distance-16.svg
+    alt_text: "16 points in the plane with 41 pairs at distance 1, drawn as segments, from the Moser lattice"
+
+unit-distance-17:
+  image:
+    generated: unit-distance-17.svg
+    alt_text: "17 points in the plane with 43 pairs at distance 1, drawn as segments, from the Moser lattice"
+
+unit-distance-18:
+  image:
+    generated: unit-distance-18.svg
+    alt_text: "18 points in the plane with 46 pairs at distance 1, drawn as segments, from the Moser lattice"
+
+unit-distance-19:
+  image:
+    generated: unit-distance-19.svg
+    alt_text: "19 points in the plane with 50 pairs at distance 1, drawn as segments, from the Moser lattice"
+
+unit-distance-20:
+  image:
+    generated: unit-distance-20.svg
+    alt_text: "20 points in the plane with 54 pairs at distance 1, drawn as segments, from the Moser lattice"
+
+unit-distance-21:
+  image:
+    generated: unit-distance-21.svg
+    alt_text: "21 points in the plane with 57 pairs at distance 1, drawn as segments, from the Moser lattice"
+
+unit-distance-22:
+  image:
+    generated: unit-distance-22.svg
+    alt_text: "22 points in the plane with 60 pairs at distance 1, drawn as segments, from the Moser lattice"
+
+unit-distance-23:
+  image:
+    generated: unit-distance-23.svg
+    alt_text: "23 points in the plane with 64 pairs at distance 1, drawn as segments, from the Moser lattice"
+
+unit-distance-24:
+  image:
+    generated: unit-distance-24.svg
+    alt_text: "24 points in the plane with 68 pairs at distance 1, drawn as segments, from the Moser lattice"
+
+unit-distance-25:
+  image:
+    generated: unit-distance-25.svg
+    alt_text: "25 points in the plane with 72 pairs at distance 1, drawn as segments, from the Moser lattice"
+
+unit-distance-26:
+  image:
+    generated: unit-distance-26.svg
+    alt_text: "26 points in the plane with 76 pairs at distance 1, drawn as segments, from the Moser lattice"
+
+unit-distance-27:
+  image:
+    generated: unit-distance-27.svg
+    alt_text: "27 points with 81 pairs at distance 1, drawn as segments: the Minkowski sum of three unit triangles"
+
+unit-distance-28:
+  image:
+    generated: unit-distance-28.svg
+    alt_text: "28 points in the plane with 85 pairs at distance 1, drawn as segments, from the Moser lattice"
+
+unit-distance-29:
+  image:
+    generated: unit-distance-29.svg
+    alt_text: "29 points in the plane with 89 pairs at distance 1, drawn as segments, from the Moser lattice"
+
+unit-distance-30:
+  image:
+    generated: unit-distance-30.svg
+    alt_text: "30 points in the plane with 93 pairs at distance 1, drawn as segments, from the Moser lattice"
+
+book-ramsey-1-1:
+  image:
+    generated: book-ramsey-1-1.svg
+    alt_text: "Coloring of the edges of the complete graph on 5 vertices with no blue book of 1 triangle sharing an edge and no orange one"
+
+book-ramsey-1-2:
+  image:
+    generated: book-ramsey-1-2.svg
+    alt_text: "Coloring of the edges of the complete graph on 6 vertices with no blue book of 1 triangle sharing an edge and no orange one of 2 triangles"
+
+book-ramsey-1-3:
+  image:
+    generated: book-ramsey-1-3.svg
+    alt_text: "Coloring of the edges of the complete graph on 8 vertices with no blue book of 1 triangle sharing an edge and no orange one of 3 triangles"
+
+book-ramsey-1-4:
+  image:
+    generated: book-ramsey-1-4.svg
+    alt_text: "Coloring of the edges of the complete graph on 10 vertices with no blue book of 1 triangle sharing an edge and no orange one of 4 triangles"
+
+book-ramsey-1-5:
+  image:
+    generated: book-ramsey-1-5.svg
+    alt_text: "Coloring of the edges of the complete graph on 12 vertices with no blue book of 1 triangle sharing an edge and no orange one of 5 triangles"
+
+book-ramsey-1-6:
+  image:
+    generated: book-ramsey-1-6.svg
+    alt_text: "Coloring of the edges of the complete graph on 14 vertices with no blue book of 1 triangle sharing an edge and no orange one of 6 triangles"
+
+book-ramsey-1-7:
+  image:
+    generated: book-ramsey-1-7.svg
+    alt_text: "Coloring of the edges of the complete graph on 16 vertices with no blue book of 1 triangle sharing an edge and no orange one of 7 triangles"
+
+book-ramsey-1-8:
+  image:
+    generated: book-ramsey-1-8.svg
+    alt_text: "Coloring of the edges of the complete graph on 18 vertices with no blue book of 1 triangle sharing an edge and no orange one of 8 triangles"
+
+book-ramsey-1-9:
+  image:
+    generated: book-ramsey-1-9.svg
+    alt_text: "Coloring of the edges of the complete graph on 20 vertices with no blue book of 1 triangle sharing an edge and no orange one of 9 triangles"
+
+book-ramsey-2-2:
+  image:
+    generated: book-ramsey-2-2.svg
+    alt_text: "Coloring of the edges of the complete graph on 9 vertices with no blue book of 2 triangles sharing an edge and no orange one"
+
+book-ramsey-2-3:
+  image:
+    generated: book-ramsey-2-3.svg
+    alt_text: "Coloring of the edges of the complete graph on 10 vertices with no blue book of 2 triangles sharing an edge and no orange one of 3 triangles"
+
+book-ramsey-2-4:
+  image:
+    generated: book-ramsey-2-4.svg
+    alt_text: "Coloring of the edges of the complete graph on 12 vertices with no blue book of 2 triangles sharing an edge and no orange one of 4 triangles"
+
+book-ramsey-2-5:
+  image:
+    generated: book-ramsey-2-5.svg
+    alt_text: "Coloring of the edges of the complete graph on 15 vertices with no blue book of 2 triangles sharing an edge and no orange one of 5 triangles"
+
+book-ramsey-2-6:
+  image:
+    generated: book-ramsey-2-6.svg
+    alt_text: "Coloring of the edges of the complete graph on 16 vertices with no blue book of 2 triangles sharing an edge and no orange one of 6 triangles"
+
+book-ramsey-2-7:
+  image:
+    generated: book-ramsey-2-7.svg
+    alt_text: "Coloring of the edges of the complete graph on 17 vertices with no blue book of 2 triangles sharing an edge and no orange one of 7 triangles"
+
+book-ramsey-2-8:
+  image:
+    generated: book-ramsey-2-8.svg
+    alt_text: "Coloring of the edges of the complete graph on 20 vertices with no blue book of 2 triangles sharing an edge and no orange one of 8 triangles"
+
+book-ramsey-3-3:
+  image:
+    generated: book-ramsey-3-3.svg
+    alt_text: "Coloring of the edges of the complete graph on 13 vertices with no blue book of 3 triangles sharing an edge and no orange one"
+
+book-ramsey-3-4:
+  image:
+    generated: book-ramsey-3-4.svg
+    alt_text: "Coloring of the edges of the complete graph on 14 vertices with no blue book of 3 triangles sharing an edge and no orange one of 4 triangles"
+
+book-ramsey-3-5:
+  image:
+    generated: book-ramsey-3-5.svg
+    alt_text: "Coloring of the edges of the complete graph on 16 vertices with no blue book of 3 triangles sharing an edge and no orange one of 5 triangles"
+
+book-ramsey-3-6:
+  image:
+    generated: book-ramsey-3-6.svg
+    alt_text: "Coloring of the edges of the complete graph on 18 vertices with no blue book of 3 triangles sharing an edge and no orange one of 6 triangles"
+
+book-ramsey-3-7:
+  image:
+    generated: book-ramsey-3-7.svg
+    alt_text: "Coloring of the edges of the complete graph on 19 vertices with no blue book of 3 triangles sharing an edge and no orange one of 7 triangles"
+
+book-ramsey-4-4:
+  image:
+    generated: book-ramsey-4-4.svg
+    alt_text: "Coloring of the edges of the complete graph on 17 vertices with no blue book of 4 triangles sharing an edge and no orange one"
+
+book-ramsey-4-5:
+  image:
+    generated: book-ramsey-4-5.svg
+    alt_text: "Coloring of the edges of the complete graph on 18 vertices with no blue book of 4 triangles sharing an edge and no orange one of 5 triangles"
+
+book-ramsey-5-5:
+  image:
+    generated: book-ramsey-5-5.svg
+    alt_text: "Coloring of the edges of the complete graph on 20 vertices with no blue book of 5 triangles sharing an edge and no orange one"
+
+binary-code-6-4:
+  image:
+    generated: binary-code-6-4.svg
+    alt_text: "Binary code of 4 words of length 6, any two differing in at least 4 positions, drawn as a grid with one row per word and a filled square for each 1"
+
+binary-code-7-4:
+  image:
+    generated: binary-code-7-4.svg
+    alt_text: "Binary code of 8 words of length 7, any two differing in at least 4 positions, drawn as a grid with one row per word and a filled square for each 1"
+
+binary-code-8-4:
+  image:
+    generated: binary-code-8-4.svg
+    alt_text: "Binary code of 16 words of length 8, any two differing in at least 4 positions, drawn as a grid with one row per word and a filled square for each 1"
+
+binary-code-9-4:
+  image:
+    generated: binary-code-9-4.svg
+    alt_text: "Binary code of 20 words of length 9, any two differing in at least 4 positions, drawn as a grid with one row per word and a filled square for each 1"
+
+binary-code-9-6:
+  image:
+    generated: binary-code-9-6.svg
+    alt_text: "Binary code of 4 words of length 9, any two differing in at least 6 positions, drawn as a grid with one row per word and a filled square for each 1"
+
+binary-code-10-4:
+  image:
+    generated: binary-code-10-4.svg
+    alt_text: "Binary code of 40 words of length 10, any two differing in at least 4 positions, drawn as a grid with one row per word and a filled square for each 1"
+
+binary-code-10-6:
+  image:
+    generated: binary-code-10-6.svg
+    alt_text: "Binary code of 6 words of length 10, any two differing in at least 6 positions, drawn as a grid with one row per word and a filled square for each 1"
+
+binary-code-11-4:
+  image:
+    generated: binary-code-11-4.svg
+    alt_text: "Binary code of 72 words of length 11, any two differing in at least 4 positions, drawn as a grid with one row per word and a filled square for each 1"
+
+binary-code-11-6:
+  image:
+    generated: binary-code-11-6.svg
+    alt_text: "Binary code of 12 words of length 11, any two differing in at least 6 positions, drawn as a grid with one row per word and a filled square for each 1"
+
+binary-code-12-4:
+  image:
+    generated: binary-code-12-4.svg
+    alt_text: "Binary code of 144 words of length 12, any two differing in at least 4 positions, drawn as a grid with one row per word and a filled square for each 1"
+
+binary-code-12-6:
+  image:
+    generated: binary-code-12-6.svg
+    alt_text: "Binary code of 24 words of length 12, any two differing in at least 6 positions, drawn as a grid with one row per word and a filled square for each 1"
+
+binary-code-12-8:
+  image:
+    generated: binary-code-12-8.svg
+    alt_text: "Binary code of 4 words of length 12, any two differing in at least 8 positions, drawn as a grid with one row per word and a filled square for each 1"
+
+binary-code-13-6:
+  image:
+    generated: binary-code-13-6.svg
+    alt_text: "Binary code of 32 words of length 13, any two differing in at least 6 positions, drawn as a grid with one row per word and a filled square for each 1"
+
+binary-code-13-8:
+  image:
+    generated: binary-code-13-8.svg
+    alt_text: "Binary code of 4 words of length 13, any two differing in at least 8 positions, drawn as a grid with one row per word and a filled square for each 1"
+
+binary-code-14-6:
+  image:
+    generated: binary-code-14-6.svg
+    alt_text: "Binary code of 64 words of length 14, any two differing in at least 6 positions, drawn as a grid with one row per word and a filled square for each 1"
+
+binary-code-14-8:
+  image:
+    generated: binary-code-14-8.svg
+    alt_text: "Binary code of 8 words of length 14, any two differing in at least 8 positions, drawn as a grid with one row per word and a filled square for each 1"
+
+binary-code-15-6:
+  image:
+    generated: binary-code-15-6.svg
+    alt_text: "Binary code of 128 words of length 15, any two differing in at least 6 positions, drawn as a grid with one row per word and a filled square for each 1"
+
+binary-code-15-8:
+  image:
+    generated: binary-code-15-8.svg
+    alt_text: "Binary code of 16 words of length 15, any two differing in at least 8 positions, drawn as a grid with one row per word and a filled square for each 1"
+
+binary-code-15-10:
+  image:
+    generated: binary-code-15-10.svg
+    alt_text: "Binary code of 4 words of length 15, any two differing in at least 10 positions, drawn as a grid with one row per word and a filled square for each 1"
+
+binary-code-16-8:
+  image:
+    generated: binary-code-16-8.svg
+    alt_text: "Binary code of 32 words of length 16, any two differing in at least 8 positions, drawn as a grid with one row per word and a filled square for each 1"
+
+binary-code-16-10:
+  image:
+    generated: binary-code-16-10.svg
+    alt_text: "Binary code of 4 words of length 16, any two differing in at least 10 positions, drawn as a grid with one row per word and a filled square for each 1"
+
+binary-code-17-10:
+  image:
+    generated: binary-code-17-10.svg
+    alt_text: "Binary code of 6 words of length 17, any two differing in at least 10 positions, drawn as a grid with one row per word and a filled square for each 1"
+
+binary-code-18-8:
+  image:
+    generated: binary-code-18-8.svg
+    alt_text: "Binary code of 64 words of length 18, any two differing in at least 8 positions, drawn as a grid with one row per word and a filled square for each 1"
+
+binary-code-18-10:
+  image:
+    generated: binary-code-18-10.svg
+    alt_text: "Binary code of 10 words of length 18, any two differing in at least 10 positions, drawn as a grid with one row per word and a filled square for each 1"
+
+binary-code-18-12:
+  image:
+    generated: binary-code-18-12.svg
+    alt_text: "Binary code of 4 words of length 18, any two differing in at least 12 positions, drawn as a grid with one row per word and a filled square for each 1"
+
+binary-code-19-10:
+  image:
+    generated: binary-code-19-10.svg
+    alt_text: "Binary code of 20 words of length 19, any two differing in at least 10 positions, drawn as a grid with one row per word and a filled square for each 1"
+
+binary-code-19-12:
+  image:
+    generated: binary-code-19-12.svg
+    alt_text: "Binary code of 4 words of length 19, any two differing in at least 12 positions, drawn as a grid with one row per word and a filled square for each 1"
+
+binary-code-20-10:
+  image:
+    generated: binary-code-20-10.svg
+    alt_text: "Binary code of 40 words of length 20, any two differing in at least 10 positions, drawn as a grid with one row per word and a filled square for each 1"
+
+binary-code-20-12:
+  image:
+    generated: binary-code-20-12.svg
+    alt_text: "Binary code of 6 words of length 20, any two differing in at least 12 positions, drawn as a grid with one row per word and a filled square for each 1"
+
+binary-code-21-12:
+  image:
+    generated: binary-code-21-12.svg
+    alt_text: "Binary code of 8 words of length 21, any two differing in at least 12 positions, drawn as a grid with one row per word and a filled square for each 1"
+
+binary-code-21-14:
+  image:
+    generated: binary-code-21-14.svg
+    alt_text: "Binary code of 4 words of length 21, any two differing in at least 14 positions, drawn as a grid with one row per word and a filled square for each 1"
+
+binary-code-22-12:
+  image:
+    generated: binary-code-22-12.svg
+    alt_text: "Binary code of 12 words of length 22, any two differing in at least 12 positions, drawn as a grid with one row per word and a filled square for each 1"
+
+binary-code-22-14:
+  image:
+    generated: binary-code-22-14.svg
+    alt_text: "Binary code of 4 words of length 22, any two differing in at least 14 positions, drawn as a grid with one row per word and a filled square for each 1"
+
+binary-code-23-10:
+  image:
+    generated: binary-code-23-10.svg
+    alt_text: "Binary code of 84 words of length 23, any two differing in at least 10 positions, drawn as a grid with one row per word and a filled square for each 1"
+
+binary-code-23-12:
+  image:
+    generated: binary-code-23-12.svg
+    alt_text: "Binary code of 24 words of length 23, any two differing in at least 12 positions, drawn as a grid with one row per word and a filled square for each 1"
+
+binary-code-23-14:
+  image:
+    generated: binary-code-23-14.svg
+    alt_text: "Binary code of 4 words of length 23, any two differing in at least 14 positions, drawn as a grid with one row per word and a filled square for each 1"
+
+binary-code-24-12:
+  image:
+    generated: binary-code-24-12.svg
+    alt_text: "Binary code of 48 words of length 24, any two differing in at least 12 positions, drawn as a grid with one row per word and a filled square for each 1"
+
+binary-code-24-14:
+  image:
+    generated: binary-code-24-14.svg
+    alt_text: "Binary code of 6 words of length 24, any two differing in at least 14 positions, drawn as a grid with one row per word and a filled square for each 1"
+
+binary-code-24-16:
+  image:
+    generated: binary-code-24-16.svg
+    alt_text: "Binary code of 4 words of length 24, any two differing in at least 16 positions, drawn as a grid with one row per word and a filled square for each 1"
+
+binary-code-25-12:
+  image:
+    generated: binary-code-25-12.svg
+    alt_text: "Binary code of 52 words of length 25, any two differing in at least 12 positions, drawn as a grid with one row per word and a filled square for each 1"
+
+binary-code-25-14:
+  image:
+    generated: binary-code-25-14.svg
+    alt_text: "Binary code of 8 words of length 25, any two differing in at least 14 positions, drawn as a grid with one row per word and a filled square for each 1"
+
+binary-code-25-16:
+  image:
+    generated: binary-code-25-16.svg
+    alt_text: "Binary code of 4 words of length 25, any two differing in at least 16 positions, drawn as a grid with one row per word and a filled square for each 1"
+
+binary-code-26-12:
+  image:
+    generated: binary-code-26-12.svg
+    alt_text: "Binary code of 65 words of length 26, any two differing in at least 12 positions, drawn as a grid with one row per word and a filled square for each 1"
+
+binary-code-26-14:
+  image:
+    generated: binary-code-26-14.svg
+    alt_text: "Binary code of 14 words of length 26, any two differing in at least 14 positions, drawn as a grid with one row per word and a filled square for each 1"
+
+binary-code-26-16:
+  image:
+    generated: binary-code-26-16.svg
+    alt_text: "Binary code of 4 words of length 26, any two differing in at least 16 positions, drawn as a grid with one row per word and a filled square for each 1"
+
+binary-code-27-14:
+  image:
+    generated: binary-code-27-14.svg
+    alt_text: "Binary code of 28 words of length 27, any two differing in at least 14 positions, drawn as a grid with one row per word and a filled square for each 1"
+
+binary-code-27-16:
+  image:
+    generated: binary-code-27-16.svg
+    alt_text: "Binary code of 6 words of length 27, any two differing in at least 16 positions, drawn as a grid with one row per word and a filled square for each 1"
+
+binary-code-28-14:
+  image:
+    generated: binary-code-28-14.svg
+    alt_text: "Binary code of 56 words of length 28, any two differing in at least 14 positions, drawn as a grid with one row per word and a filled square for each 1"
+
+binary-code-28-16:
+  image:
+    generated: binary-code-28-16.svg
+    alt_text: "Binary code of 8 words of length 28, any two differing in at least 16 positions, drawn as a grid with one row per word and a filled square for each 1"
+
+binary-code-22-10:
+  image:
+    generated: binary-code-22-10.svg
+    alt_text: "Binary code of 64 words of length 22, any two differing in at least 10 positions, drawn as a grid with one row per word and a filled square for each 1"
+
+ternary-covering-code-3-1:
+  image:
+    generated: ternary-covering-code-3-1.svg
+    alt_text: "Ternary code of 5 words of length 3, every word of length 3 within 1 position of one of them, drawn as a grid with one row per word and each square colored by its symbol, gray for 0"
+
+ternary-covering-code-4-1:
+  image:
+    generated: ternary-covering-code-4-1.svg
+    alt_text: "Ternary code of 9 words of length 4, every word of length 4 within 1 position of one of them, drawn as a grid with one row per word and each square colored by its symbol, gray for 0"
+
+ternary-covering-code-5-1:
+  image:
+    generated: ternary-covering-code-5-1.svg
+    alt_text: "Ternary code of 27 words of length 5, every word of length 5 within 1 position of one of them, drawn as a grid with one row per word and each square colored by its symbol, gray for 0"
+
+ternary-covering-code-5-2:
+  image:
+    generated: ternary-covering-code-5-2.svg
+    alt_text: "Ternary code of 8 words of length 5, every word of length 5 within 2 positions of one of them, drawn as a grid with one row per word and each square colored by its symbol, gray for 0"
+
+ternary-covering-code-6-1:
+  image:
+    generated: ternary-covering-code-6-1.svg
+    alt_text: "Ternary code of 73 words of length 6, every word of length 6 within 1 position of one of them, drawn as a grid with one row per word and each square colored by its symbol, gray for 0"
+
+ternary-covering-code-6-2:
+  image:
+    generated: ternary-covering-code-6-2.svg
+    alt_text: "Ternary code of 17 words of length 6, every word of length 6 within 2 positions of one of them, drawn as a grid with one row per word and each square colored by its symbol, gray for 0"
+
+ternary-covering-code-6-3:
+  image:
+    generated: ternary-covering-code-6-3.svg
+    alt_text: "Ternary code of 6 words of length 6, every word of length 6 within 3 positions of one of them, drawn as a grid with one row per word and each square colored by its symbol, gray for 0"
+
+ternary-covering-code-7-1:
+  image:
+    generated: ternary-covering-code-7-1.svg
+    alt_text: "Ternary code of 186 words of length 7, every word of length 7 within 1 position of one of them, drawn as a grid with one row per word and each square colored by its symbol, gray for 0"
+
+ternary-covering-code-7-2:
+  image:
+    generated: ternary-covering-code-7-2.svg
+    alt_text: "Ternary code of 34 words of length 7, every word of length 7 within 2 positions of one of them, drawn as a grid with one row per word and each square colored by its symbol, gray for 0"
+
+ternary-covering-code-7-3:
+  image:
+    generated: ternary-covering-code-7-3.svg
+    alt_text: "Ternary code of 12 words of length 7, every word of length 7 within 3 positions of one of them, drawn as a grid with one row per word and each square colored by its symbol, gray for 0"
+
+ternary-covering-code-8-2:
+  image:
+    generated: ternary-covering-code-8-2.svg
+    alt_text: "Ternary code of 81 words of length 8, every word of length 8 within 2 positions of one of them, drawn as a grid with one row per word and each square colored by its symbol, gray for 0"
+
+ternary-covering-code-8-3:
+  image:
+    generated: ternary-covering-code-8-3.svg
+    alt_text: "Ternary code of 27 words of length 8, every word of length 8 within 3 positions of one of them, drawn as a grid with one row per word and each square colored by its symbol, gray for 0"
+
+ternary-covering-code-8-4:
+  image:
+    generated: ternary-covering-code-8-4.svg
+    alt_text: "Ternary code of 9 words of length 8, every word of length 8 within 4 positions of one of them, drawn as a grid with one row per word and each square colored by its symbol, gray for 0"
+
+ternary-covering-code-9-2:
+  image:
+    generated: ternary-covering-code-9-2.svg
+    alt_text: "Ternary code of 219 words of length 9, every word of length 9 within 2 positions of one of them, drawn as a grid with one row per word and each square colored by its symbol, gray for 0"
+
+ternary-covering-code-9-4:
+  image:
+    generated: ternary-covering-code-9-4.svg
+    alt_text: "Ternary code of 18 words of length 9, every word of length 9 within 4 positions of one of them, drawn as a grid with one row per word and each square colored by its symbol, gray for 0"
+
+ternary-covering-code-9-5:
+  image:
+    generated: ternary-covering-code-9-5.svg
+    alt_text: "Ternary code of 6 words of length 9, every word of length 9 within 5 positions of one of them, drawn as a grid with one row per word and each square colored by its symbol, gray for 0"
+
+ternary-covering-code-10-4:
+  image:
+    generated: ternary-covering-code-10-4.svg
+    alt_text: "Ternary code of 36 words of length 10, every word of length 10 within 4 positions of one of them, drawn as a grid with one row per word and each square colored by its symbol, gray for 0"
+
+ternary-covering-code-11-4:
+  image:
+    generated: ternary-covering-code-11-4.svg
+    alt_text: "Ternary code of 81 words of length 11, every word of length 11 within 4 positions of one of them, drawn as a grid with one row per word and each square colored by its symbol, gray for 0"
+
+ternary-covering-code-11-5:
+  image:
+    generated: ternary-covering-code-11-5.svg
+    alt_text: "Ternary code of 27 words of length 11, every word of length 11 within 5 positions of one of them, drawn as a grid with one row per word and each square colored by its symbol, gray for 0"
+
+ternary-covering-code-11-6:
+  image:
+    generated: ternary-covering-code-11-6.svg
+    alt_text: "Ternary code of 9 words of length 11, every word of length 11 within 6 positions of one of them, drawn as a grid with one row per word and each square colored by its symbol, gray for 0"
+
+ternary-covering-code-12-5:
+  image:
+    generated: ternary-covering-code-12-5.svg
+    alt_text: "Ternary code of 54 words of length 12, every word of length 12 within 5 positions of one of them, drawn as a grid with one row per word and each square colored by its symbol, gray for 0"
+
+ternary-covering-code-13-6:
+  image:
+    generated: ternary-covering-code-13-6.svg
+    alt_text: "Ternary code of 36 words of length 13, every word of length 13 within 6 positions of one of them, drawn as a grid with one row per word and each square colored by its symbol, gray for 0"
+
+ternary-covering-code-14-6:
+  image:
+    generated: ternary-covering-code-14-6.svg
+    alt_text: "Ternary code of 81 words of length 14, every word of length 14 within 6 positions of one of them, drawn as a grid with one row per word and each square colored by its symbol, gray for 0"
+
+ternary-covering-code-14-7:
+  image:
+    generated: ternary-covering-code-14-7.svg
+    alt_text: "Ternary code of 27 words of length 14, every word of length 14 within 7 positions of one of them, drawn as a grid with one row per word and each square colored by its symbol, gray for 0"
+
+ternary-covering-code-14-8:
+  image:
+    generated: ternary-covering-code-14-8.svg
+    alt_text: "Ternary code of 9 words of length 14, every word of length 14 within 8 positions of one of them, drawn as a grid with one row per word and each square colored by its symbol, gray for 0"

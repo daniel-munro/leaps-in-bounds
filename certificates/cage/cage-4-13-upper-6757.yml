@@ -1,0 +1,11 @@
+constant: cage-4-13
+bound: upper
+value: 6757
+kind: witness
+witness:
+  format: sparse6
+  file: cage-4-13-upper-6757.s6.xz
+submitted_by: himin397
+date: 2026-12-01
+source: taghiyev-2026-11-10-cages
+notes: 'The graph k4_g13_n6757.s6 from S. Taghiyev''s Zenodo deposit doi:10.5281/zenodo.24121626 (CC BY 4.0, downloaded 2026-12-01; SHA-256 of the file 35f1f65a9a07c4d609d33dc4bf7d3365d56a22d9fb75af16bb55c7507185a5ec), with the same vertex numbering. A 4-regular graph of girth 13 on 6757 vertices. Read, re-encoded as sparse6 and checked by Claude Fable 5.2, an AI agent; the girth check (a BFS from every vertex on bitsets) took about 5 s here.'

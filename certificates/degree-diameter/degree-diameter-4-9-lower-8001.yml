@@ -1,0 +1,11 @@
+constant: degree-diameter-4-9
+bound: lower
+value: 8001
+kind: witness
+witness:
+  format: sparse6
+  file: degree-diameter-4-9-lower-8001.s6
+submitted_by: himin397
+date: 2026-12-01
+source: yugeswardeenoo-2026-11-16
+notes: 'The graph deg4_diam9_n8001.txt deposited on Zenodo by Yugeswardeenoo, Dharunish (https://doi.org/10.5281/zenodo.24284158, CC BY 4.0), an adjacency list with vertices numbered from 0, converted to sparse6 with the same numbering. Maximum degree 4 and diameter at most 9 on 8001 vertices. Converted and checked by Claude Fable 5.2, an AI agent.'

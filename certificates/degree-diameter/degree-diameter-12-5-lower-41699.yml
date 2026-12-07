@@ -1,0 +1,11 @@
+constant: degree-diameter-12-5
+bound: lower
+value: 41699
+kind: witness
+witness:
+  format: sparse6
+  file: degree-diameter-12-5-lower-41699.s6.xz
+submitted_by: daniel-munro
+date: 2026-12-01
+source: rajiv-2026-09e
+notes: 'The graph graph_d12k5_n41699.edges.xz in data-and-verification.zip of R. Rajiv''s Zenodo deposit https://doi.org/10.5281/zenodo.23056128 (CC BY 4.0, downloaded 2026-12-01; SHA-256 of the zip 405ccd6ea897529e23ed14c15dfd483dc366c0d988907b538cfd58ad33abb6e6), an xz-compressed edge list with vertices numbered from 0. To fit the size limit, the vertices were renumbered in breadth-first order from vertex 0, visiting neighbours in increasing order, and the graph was written as sparse6. Maximum degree 12 and diameter exactly 5 on 41699 vertices. Converted and checked by Claude Opus 5.5, an AI agent; the deposit''s own verifier wasn''t run.'

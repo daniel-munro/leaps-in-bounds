@@ -1,0 +1,16 @@
+constant: binary-code-10-6
+bound: lower
+value: 6
+kind: witness
+witness:
+  format: codewords
+  data: |
+    0000000000
+    0010110111
+    0101101110
+    1011011100
+    1101110001
+    1110001011
+submitted_by: daniel-munro
+date: 2026-12-04
+notes: 'The Hadamard code of the Paley Hadamard matrix of order 12 (from q = 11), shortened twice: 6 words of length 10.'

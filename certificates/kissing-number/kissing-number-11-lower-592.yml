@@ -1,0 +1,20 @@
+constant: kissing-number-11
+bound: lower
+value: 592
+kind: witness
+witness:
+  format: vectors
+  file: kissing-number-11-lower-592.txt
+submitted_by: himin397
+date: 2026-12-03
+source: cohn-spherical-codes
+notes: >-
+  The 592-point code in 11 dimensions from Henry Cohn's table of spherical codes
+  (https://spherical-codes.org/code/11/592, credited there to Vadim Borisov, 2026), rounded to integers. The
+  table gives it in floating point, with largest cosine 0.499665577095, so it has slack below 1/2 and needs no
+  exact coordinates: each point x was replaced by an integer point of squared norm 10^10 within 4.92 of 100000
+  x, found by moving eight of the rounded coordinates by at most 3 each until the last one came out an integer.
+  The largest inner product is 4997162938, below 5000000000. The coordinate file as downloaded on 2026-12-03
+  (https://spherical-codes.org/coordinates/11/592) has SHA-256
+  c495b87528f7e5f42dd54d54216a51ac693b0fadda30307fbf3b57f28df82da7. The bound 592 itself goes back to Ganzhinov
+  (2022); this configuration is the table's, not necessarily theirs.

@@ -1,0 +1,20 @@
+constant: degree-diameter-14-6
+bound: lower
+value: 825086
+kind: witness
+witness:
+  format: generator
+  file: degree-diameter-14-6-lower-825086.py
+  output: sparse6
+  output_sha256: "60469e0b93daaffaebb04e1a226acf58df92fe60392dc8ab5d18cc4f66576e3d"
+submitted_by: himin397
+date: 2026-12-06
+source: yugeswardeenoo-2026-11-23
+attestation:
+  by: himin397
+  checker: https://github.com/daniel-munro/leaps-in-bounds/blob/f8ab9851e9abf00f9cdd0c2ee6d58ae3b52cf5e9/scripts/certificates/families/degree_diameter.py
+  command: python scripts/verify_certificates.py --dry-run degree-diameter-14-6-lower-825086
+  notes: >-
+    The family's own checker, at the commit linked, ran the generator and passed its output in 77 minutes on a laptop,
+    which is over the time allowed for checking here.
+notes: 'D. Yugeswardeenoo''s 14-regular graph of diameter 6 on 825086 vertices (file deg14_diam6_n825086.txt.xz of doi:10.5281/zenodo.24478282, CC BY 4.0): the incidence graph of the split Cayley hexagon H(13), with 804468 vertices, in which 10 of the 14 incidences on each of 845 lines and 9 of the 14 incidences on each of 1352 lines are subdivided, the new vertices of a line are joined to each other, and 37011 more edges join new vertices of different lines. Its 5775602 edges are too many for sparse6 within the size limit, so the generator builds H(13) as the generator of cage-10-12-upper-132860 does and applies these changes, which it lists in that numbering. They were read off the deposited adjacency list: the new vertices and the subdivided lines are the vertices that lie in triangles; undoing the subdivisions leaves a 14-regular graph, and an isomorphism from the generated H(13) to it was computed by fixing a 12-cycle and a few more vertices and extending along shortest paths, which are unique up to length 5. Under that map the generator''s output has the same edge set as the deposited graph. The generator uses only the standard library and runs in about 130 s; this family''s checker took 77 minutes on a laptop. Built and checked by Claude Fable 5.2, an AI agent.'

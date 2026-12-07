@@ -1,0 +1,13 @@
+constant: cage-13-7
+bound: upper
+value: 4004
+kind: witness
+witness:
+  format: sparse6
+  file: cage-13-7-upper-4004.s6
+submitted_by: gimdusun384-ops
+date: '2026-12-04'
+notes: 'Construction by Louis Stubbe, reported to House of Graphs as a personal communication. Source: https://houseofgraphs.org/meta-directory/cages.
+  Graph downloaded from https://houseofgraphs.org/data/cages/k13_g7_n4004.g6 (graph
+  1); imported and independently checked with OpenAI Codex.'
+source: stubbe-hog-2026

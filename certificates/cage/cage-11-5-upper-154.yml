@@ -1,0 +1,13 @@
+constant: cage-11-5
+bound: upper
+value: 154
+kind: witness
+witness:
+  format: sparse6
+  file: cage-11-5-upper-154.s6
+submitted_by: gimdusun384-ops
+date: '2026-12-04'
+notes: 'Published construction credited to Geoffrey Exoo. Source: https://doi.org/10.37236/37.
+  Graph downloaded from https://houseofgraphs.org/data/cages/k11_g5_n154.g6 (graph
+  1); imported and independently checked with OpenAI Codex.'
+source: ejc-ds16-cages

@@ -1,0 +1,18 @@
+constant: binary-code-7-4
+bound: lower
+value: 8
+kind: witness
+witness:
+  format: codewords
+  data: |
+    0000000
+    0001111
+    0110011
+    0111100
+    1010101
+    1011010
+    1100110
+    1101001
+submitted_by: daniel-munro
+date: 2026-12-04
+notes: 'The extended Hamming code of length 8, shortened to length 7: a linear [7, 3, 4] code.'

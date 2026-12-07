@@ -1,0 +1,11 @@
+constant: cage-4-14
+bound: upper
+value: 9792
+kind: witness
+witness:
+  format: sparse6
+  file: cage-4-14-upper-9792.s6.xz
+submitted_by: himin397
+date: 2026-12-01
+source: taghiyev-2026-11-10-cages
+notes: 'The graph k4_g14_n9792.s6 from S. Taghiyev''s Zenodo deposit doi:10.5281/zenodo.24121626 (CC BY 4.0, downloaded 2026-12-01; SHA-256 of the file 3d737e51c2585b38a163ed1c969eead1d6b5642ae81ba5f48ba8e7760bbb8f4d), with the same vertex numbering. A 4-regular graph of girth 14 on 9792 vertices. Read, re-encoded as sparse6 and checked by Claude Fable 5.2, an AI agent; the girth check (a BFS from every vertex on bitsets) took about 28 s here.'

@@ -1,0 +1,23 @@
+constant: degree-diameter-10-10
+bound: lower
+value: 266149831
+kind: witness
+witness:
+  format: cayley-metacyclic
+  data:
+    M: 223
+    N: 1193497
+    r: 1120233
+    connection_set: [[17, 702884], [34, 408792], [36, 346773], [77, 938367], [99, 441761], [124, 988447],
+                      [146, 1188995], [187, 589221], [189, 499640], [206, 338508]]
+submitted_by: nagayamath
+date: 2026-12-03
+source: taghiyev-2026
+notes: >-
+  A Cayley graph of the metacyclic group of order 223 x 1193497 = 266,149,831, 10-regular with
+  diameter 10, found by Samir Taghiyev and deposited on Zenodo (doi:10.5281/zenodo.24121859),
+  the current record. M, N, r and half the connection set come from graphs.json in that deposit,
+  one element per inverse pair; the inverses were added to complete it. The search from the
+  identity reproduces the deposit's own distance distribution [1, 10, 90, 810, 7290, 65600,
+  589380, 5240722, 42686240, 174020932, 43538756]. Transcribed and checked by an AI agent
+  (Claude Opus 5) in a session directed by nagayamath; neither found the graph.

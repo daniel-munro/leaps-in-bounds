@@ -1,0 +1,24 @@
+constant: degree-diameter-11-10
+bound: lower
+value: 698032256
+kind: witness
+witness:
+  format: cayley-metacyclic
+  data:
+    M: 128
+    N: 5453377
+    r: 3748053
+    connection_set: [[3, 5438336], [13, 3932349], [20, 3190847], [35, 1290271], [50, 1221698], [64, 3318759],
+                      [78, 3230213], [93, 2891750], [108, 2564194], [115, 1242290], [125, 641925]]
+submitted_by: nagayamath
+date: 2026-12-03
+source: taghiyev-2026
+notes: >-
+  A Cayley graph of the metacyclic group of order 128 x 5453377 = 698,032,256, 11-regular with
+  diameter 10, found by Samir Taghiyev and deposited on Zenodo (doi:10.5281/zenodo.24121859),
+  the current record. M, N, r and half the connection set come from graphs.json in that deposit,
+  with the self-inverse generator it lists separately for this odd degree; the inverses were
+  added to complete the 11. The search from the identity reproduces the deposit's own distance
+  distribution [1, 11, 110, 1100, 10998, 109955, 1098364, 10875797, 99596388, 463327011,
+  123012521]. Transcribed and checked by an AI agent (Claude Opus 5) in a session directed by
+  nagayamath; neither found the graph.

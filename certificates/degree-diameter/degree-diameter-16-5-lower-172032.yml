@@ -1,0 +1,13 @@
+constant: degree-diameter-16-5
+bound: lower
+value: 172032
+kind: witness
+witness:
+  format: generator
+  file: degree-diameter-16-5-lower-172032.py
+  output: sparse6
+  output_sha256: 93defbdeb2bd815393cc64cc78cd673130f541554bfe635d4d86e04ee533f9aa
+submitted_by: ramuza0113-sketch
+date: 2026-12-01
+notes: >-
+  Strictly 16-regular simple graph of order 168 * 4^5 = 172032 and diameter 5, constructed by lifting a 168-vertex 4-base metacyclic controller over Z_7 |x_4 Z_6 via a universal GF(4)^5 route chart (324/324 reduced words nonsingular). From K. Hashimoto, 'Generalized Route-Chart Lifts, Algebraic Universality Obstructions, and Infinite Families for the Degree-Diameter Problem' (Zenodo DOI: 10.5281/zenodo.24732729; Lean 4 & C++ BFS archive: 10.5281/zenodo.24732795). Found with AI-assisted (Google DeepMind Antigravity) GPU/CPU search and verified across all 172032^2 pairs by 64-source bitwise C++ BFS.

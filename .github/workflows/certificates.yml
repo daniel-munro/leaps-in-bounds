@@ -1,10 +1,13 @@
 name: Certificates
 
-# Checks that every certificate is well formed and either verified (its
-# evidence hash matches an entry in certificates/verified.yml) or attested.
+# Checks that every certificate is well formed and consistent with the others
+# and the literature, and that a pull request's new certificates are at least
+# as strong as existing ones. Certificates awaiting verification (with no
+# matching entry in certificates/verified.yml) are reported but don't fail it.
 # It never runs the checkers on the evidence, or any code from a submission:
 # a maintainer verifies new certificates locally with
-# scripts/verify_certificates.py and adds them to the manifest.
+# scripts/verify_certificates.py and adds them to the manifest, on the pull
+# request's branch or in a pull request of their own after merging.
 on:
   pull_request:
     paths: &paths
@@ -47,7 +50,7 @@ jobs:
       - name: Check certificates
         env:
           NEW_FILES: ${{ steps.changed.outputs.files }}
-        run: python scripts/check_certificates.py --new $NEW_FILES --summary certificate-summary.md
+        run: python scripts/check_certificates.py --allow-pending --new $NEW_FILES --summary certificate-summary.md
 
       - name: Show the summary
         if: always() && hashFiles('certificate-summary.md') != ''

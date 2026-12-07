@@ -2,9 +2,9 @@ constant,lower_bound,upper_bound,source,via
 tammes-2,180,,trivial,cohn-spherical-codes
 tammes-2,,180,trivial,cohn-spherical-codes
 tammes-3,120,,tammes-1930,
-tammes-3,,120,fejes-toth-1942,fejes-toth-1943
+tammes-3,,120,fejes-toth-1943,
 tammes-4,{\approx}109.4712206345,,tammes-1930,
-tammes-4,,{\approx}109.4712206345,fejes-toth-1942,fejes-toth-1943
+tammes-4,,{\approx}109.4712206345,fejes-toth-1942,
 tammes-5,90,,tammes-1930,
 tammes-5,,90,tammes-1930,
 tammes-6,90,,tammes-1930,
@@ -26,7 +26,7 @@ tammes-11,{\approx}63.4349488229,,schutte-van-der-waerden-1951,
 tammes-11,,{\approx}66.28813,fejes-toth-1943,
 tammes-11,,{\approx}63.4349488229,danzer-1963,musin-tarasov-2014
 tammes-12,{\approx}63.4349488229,,tammes-1930,
-tammes-12,,{\approx}63.4349488229,fejes-toth-1942,fejes-toth-1943
+tammes-12,,{\approx}63.4349488229,fejes-toth-1942,
 tammes-13,{\approx}57.1367030776,,schutte-van-der-waerden-1951,
 tammes-13,,{\approx}60.91975,fejes-toth-1943,
 tammes-13,,60,schutte-van-der-waerden-1953,musin-tarasov-2010
@@ -108,3 +108,15 @@ tammes-30,{\approx}38.16088,,goldberg-1967,szekely-1974
 tammes-30,{\approx}38.5971159538,,clare-kepert-1986,cohn-spherical-codes
 tammes-30,,{\approx}39.96637,fejes-toth-1943,
 tammes-30,,{\approx}39.06087,robinson-1961,
+tammes-17,,{\approx}51.56993,xia-2026-bounds,
+tammes-18,,{\approx}50.25999,xia-2026-bounds,
+tammes-19,,49.12,xia-2026-bounds,
+tammes-21,,{\approx}46.75496,xia-2026-bounds,
+tammes-16,,53.22244,hashimoto-2026-spherical-codes,
+tammes-17,,51.54865,hashimoto-2026-spherical-codes,
+tammes-18,,50.21937,hashimoto-2026-spherical-codes,
+tammes-19,,49.006,hashimoto-2026-spherical-codes,
+tammes-20,,47.90283,hashimoto-2026-spherical-codes,
+tammes-21,,46.69279,hashimoto-2026-spherical-codes,
+tammes-22,,45.66359,hashimoto-2026-spherical-codes,
+tammes-23,,44.64047,hashimoto-2026-spherical-codes,

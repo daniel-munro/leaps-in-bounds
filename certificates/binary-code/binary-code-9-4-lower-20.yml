@@ -1,0 +1,30 @@
+constant: binary-code-9-4
+bound: lower
+value: 20
+kind: witness
+witness:
+  format: codewords
+  data: |
+    000000000
+    000101110
+    001011111
+    001100011
+    001111000
+    010001101
+    010010110
+    010110001
+    011001010
+    011100100
+    100001011
+    100100101
+    101001100
+    101010001
+    101110110
+    110011000
+    110100010
+    110111111
+    111000111
+    111101001
+submitted_by: daniel-munro
+date: 2026-12-04
+notes: Found by tabu search among the words of even weight, run by Claude Opus 5.5.

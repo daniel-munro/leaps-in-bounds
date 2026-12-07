@@ -467,8 +467,9 @@ angeltveit-mckay-2018:
   added_by: daniel-munro
 
 exoo-2023:
-  string: "G. Exoo, Indiana State University, A Lower Bound for R(5, 6), manuscript (2023)."
-  date: "2023"
+  string: "G. Exoo, A Lower Bound for R(5,6), arXiv:2310.17099 (2023)."
+  date: "2023-10-26"
+  url: "https://arxiv.org/abs/2310.17099"
   notes: "[Ex25] in https://doi.org/10.37236/21"
   added_by: daniel-munro
 
@@ -499,7 +500,8 @@ huang-w-s-y-z-h-2007:
 mathon-1987:
   string: "R. Mathon, Lower Bounds for Ramsey Numbers and Association Schemes, Journal of Combinatorial Theory, Series B, 42 (1987) 122-127."
   date: "1987"
-  notes: "[Math] in https://doi.org/10.37236/21"
+  doi: "https://doi.org/10.1016/0095-8956(87)90067-0"
+  notes: "[Math] in https://doi.org/10.37236/21. Received July 29, 1983; states r(9,9) > 565 and r(10,10) > 798 (abstract)."
   added_by: daniel-munro
 
 huang-zhang-1998:
@@ -510,7 +512,8 @@ huang-zhang-1998:
 
 xu-xie-e-r-2004:
   string: "Xu Xiaodong, Xie Zheng, G. Exoo and S.P. Radziszowski, Constructive Lower Bounds on Classical Multicolor Ramsey Numbers, Electronic Journal of Combinatorics, http://www.combinatorics.org, #R35, 11(1) (2004), 24 pages."
-  date: "2004"
+  date: "2004-06-04"
+  doi: "https://doi.org/10.37236/1788"
   notes: "[XXER] in https://doi.org/10.37236/21"
   added_by: daniel-munro
 
@@ -1314,6 +1317,13 @@ yugeswardeenoo-2026-11:
   doi: "https://doi.org/10.5281/zenodo.24150407"
   added_by: bargainlandz-code
 
+hashimoto-2026-12:
+  string: "K. Hashimoto, Generalized Route-Chart Lifts, Algebraic Universality Obstructions, and Infinite Families for the Degree-Diameter Problem, Zenodo preprint, December 2026."
+  date: "2026-12-01"
+  doi: "https://doi.org/10.5281/zenodo.24732729"
+  notes: "Writes up the author's certificates for N(20,3) >= 2816, N(16,5) >= 172032, N(17,5) >= 172032, N(18,5) >= 204120 and N(20,5) >= 525000, stated in the abstract. The PDF is dated December 2, 2026; Zenodo lists the record as created 2026-12-01 at 23:21 UTC. Lean and C++ verification code: https://doi.org/10.5281/zenodo.24732795."
+  added_by: ramuza0113-sketch
+
 lakhotia-et-al-2023:
   string: "K. Lakhotia, L. Monroe, K. Isham, M. Besta, N. Blach, T. Hoefler and F. Petrini, PolarStar: Expanding the Scalability Horizon of Diameter-3 Networks, SPAA 2024, arXiv:2302.07217."
   date: "2023-02-14"
@@ -1876,15 +1886,23 @@ blankenship-c-t-2018:
 # Cages
 
 exoo-et-al-2026:
-  string: "Exoo, G., Goedgebeur, J., Jooken, J., Stubbe, T., & Van den Eede, G. (2026). New Small Regular Graphs of Given Girth: the Cage Problem and Beyond. The Electronic Journal of Combinatorics, 33(3), P3.48."
+  string: "Exoo, G., Goedgebeur, J., Jooken, J., Stubbe, L., & Van den Eede, T. (2026). New Small Regular Graphs of Given Girth: the Cage Problem and Beyond. The Electronic Journal of Combinatorics, 33(3), P3.48."
   date: "2025-11-10"
   url: "https://arxiv.org/abs/2511.07247"
   doi: "https://doi.org/10.37236/14834"
+  notes: "Dated by arXiv version 1 (2025-11-10). The journal version (published 2026-08-28) gives n(5,9) <= 1116; arXiv version 3 (2026-11-27), which improves it to 1056, is exoo-et-al-2026-v3."
+  added_by: daniel-munro
+
+exoo-et-al-2026-v3:
+  string: "G. Exoo, J. Goedgebeur, J. Jooken, L. Stubbe and T. Van den Eede, New small regular graphs of given girth: the cage problem and beyond, arXiv:2511.07247v3."
+  date: "2026-11-27"
+  url: "https://arxiv.org/abs/2511.07247v3"
+  notes: "Version 3 (2026-11-27) improves n(5,9) <= 1116 of the earlier versions and the journal version (exoo-et-al-2026) to n(5,9) <= 1056: abstract, Section 4, Table 2 and Fig. 4f (a lift over SmallGroup(264,12) = C11 x SL(2,3)). The graph, n1056_k5_g9.g6, was added to the authors' repository https://github.com/AGT-Kulak/smallRegGirthGraphs on 2026-11-26 (commit 8031c913c757), a day before version 3."
   added_by: daniel-munro
 
 lazebnik-ustimenko-woldar-1997:
   string: "F. Lazebnik, V.A. Ustimenko and A.J. Woldar, New upper bounds on the order of cages, Electronic Journal of Combinatorics 4(2) (1997) #R13."
-  date: "1997"
+  date: "1996-11-21"
   url: "https://www.combinatorics.org/ojs/index.php/eljc/article/view/v4i2r13"
   notes: "[75] in https://doi.org/10.37236/37, Theorem 16: n(k,g) <= 2k q^(3g/4 - a) for k > 2 and g > 5, where q is the smallest odd prime power with k <= q and a = 4, 11/4, 7/2, 13/4 for g = 0, 1, 2, 3 (mod 4). The survey doesn't print values for these parameters; with q = 7 it gives n(6,9), n(6,10) <= 28812 and n(7,9), n(7,10) <= 33614."
   added_by: daniel-munro
@@ -2261,6 +2279,76 @@ delacruz-pizana-2025:
   notes: "Exhaustive computer search: n(3,14) >= 262, n(3,15) >= 388, n(4,9) >= 165, n(5,7) >= 110 and n(8,5) >= 69 (Section 5). Table 1 summarizes the lower bounds in the literature with references and years. Dated by the Procedia paper (doi:10.1016/j.procs.2025.10.335, online 2025-11, not read); the EJC paper was submitted 2025-08-06."
   added_by: daniel-munro
 
+taghiyev-2026-11-08-cages:
+  string: "S. Taghiyev, Upper Bounds on the Cage Problems (8,11), (10,11), (15,7), (16,7), (18,7) and (20,7), Zenodo, 8 November 2026."
+  date: "2026-11-08"
+  doi: "https://doi.org/10.5281/zenodo.24060987"
+  notes: "Six graphs as sparse6 files: (15,7) 7488, (16,7) 8039, (18,7) 10384, (20,7) 14418, (8,11) 39177 and (10,11) 132811. The deposit says the search used AI models. All six files were downloaded on 2026-12-01 and checked here (order, regularity, and girth by a BFS from every vertex)."
+  added_by: himin397
+
+taghiyev-2026-11-09-girth-9:
+  string: "S. Taghiyev, Regular graphs of girth 9: certificates for k = 6, ..., 20, Zenodo, 9 November 2026 (first version)."
+  date: "2026-11-09"
+  doi: "https://doi.org/10.5281/zenodo.24093421"
+  notes: "Fifteen graphs as sparse6 files, one for each k = 6..20, of 3422 to 5220459 vertices. The second version, taghiyev-2026-11-10-girth-9, keeps k = 6..9: Zenodo lists the same sizes and MD5 checksums for those four files in both versions, under different file names, and they were downloaded from the second version on 2026-12-01 and checked here. Of the first version's graphs for k = 10..20, only k = 10 (132129 vertices) was downloaded and checked. The deposit says the search used AI models."
+  added_by: himin397
+
+taghiyev-2026-11-10-girth-9:
+  string: "S. Taghiyev, Regular graphs of girth 9: certificates for k = 6, ..., 20, Zenodo, version of 10 November 2026."
+  date: "2026-11-10"
+  doi: "https://doi.org/10.5281/zenodo.24114698"
+  notes: "Second version of taghiyev-2026-11-09-girth-9 (concept doi:10.5281/zenodo.24093420). It replaces the graphs for k = 10..20 with smaller ones, of 104976 to 4691556 vertices, and keeps k = 6..9. The graphs for k = 10 and 11 were downloaded on 2026-12-01 and checked here (order, regularity, and girth by a BFS from every vertex); the larger ones, files of 5.9 to 189 MB, weren't. The deposit says the search used AI models."
+  added_by: daniel-munro
+
+taghiyev-2026-11-10-cages:
+  string: "S. Taghiyev, Ten new record solutions for the Cage Problem, Zenodo, 10 November 2026."
+  date: "2026-11-10"
+  doi: "https://doi.org/10.5281/zenodo.24121626"
+  notes: "Ten graphs as sparse6 files: (15,7) 7136, (16,7) 7920, (16,8) 8064, (5,11) 2656, (6,11) 7780, (9,11) 74368, (7,9) 9324, (6,10) 6250, (4,13) 6757 and (4,14) 9792. Nine were downloaded on 2026-12-01 and checked here. (16,8) 8064 has no row, since bamberg-bishnoi-royle-2017 already gives 8032; the deposit compares it with 8092. Its file wasn't downloaded. The deposit says the search used AI models."
+  added_by: himin397
+
+polacek-hog-2026:
+  string: "P. Poláček, personal communication to House of Graphs, October 2026, listed in its table of cage records."
+  date: "2026-10-21"
+  url: "https://houseofgraphs.org/meta-directory/cages"
+  notes: "Dated by the House of Graphs list of recent updates: 2026-10-21, n(3,16) <= 702 (reference P26, personal communication, October 2026)."
+  added_by: gimdusun384-ops
+
+jooken-hog-2026:
+  string: "J. Jooken, personal communication to House of Graphs, November 2026, listed in its table of cage records."
+  date: "2026-11-07"
+  url: "https://houseofgraphs.org/meta-directory/cages"
+  notes: "Dated by the House of Graphs list of recent updates: 2026-11-07, n(7,7) <= 588, n(7,8) <= 630, n(11,7) <= 2464, n(11,8) <= 2574, n(13,7) <= 4134, n(13,8) <= 4290, n(19,7) <= 13224 and n(19,8) <= 13566 (reference Joo26, personal communication, November 2026)."
+  added_by: gimdusun384-ops
+
+canli-hog-2026:
+  string: "A. Canli, personal communication to House of Graphs, November 2026, listed in its table of cage records."
+  date: "2026-11-13"
+  url: "https://houseofgraphs.org/meta-directory/cages"
+  notes: "Dated by the House of Graphs list of recent updates: 2026-11-13, n(8,7) <= 768, n(10,7) <= 1570, n(12,7) <= 2856, n(14,7) <= 4662, n(18,7) <= 10260 and n(20,7) <= 14300 (reference C26, personal communication, November 2026). millions-hog-2026 credits the construction to A. Canli's repositories github.com/arhancanli/quantavane-cage-8-7 and github.com/arhancanli/quantavane-records, which weren't read."
+  added_by: daniel-munro
+
+stubbe-hog-2026:
+  string: "L. Stubbe, personal communication to House of Graphs, November 2026, listed in its table of cage records."
+  date: "2026-11-27"
+  url: "https://houseofgraphs.org/meta-directory/cages"
+  notes: "Dated by the House of Graphs list of recent updates: 2026-11-27, n(4,11) <= 712, n(4,13) <= 5720, n(4,14) <= 9744, n(6,7) <= 288, n(7,7) <= 546, n(8,7) <= 755, n(11,7) <= 2376, n(13,7) <= 4004, n(15,5) <= 308, n(15,7) <= 7102, n(15,8) <= 7360, n(16,7) <= 7648, n(16,8) <= 8032, n(17,5) <= 434, n(18,5) <= 466, n(18,7) <= 10190, n(19,5) <= 498, n(19,7) <= 12920 and n(20,5) <= 562 (reference Stu26, personal communication, November 2026). n(16,8) <= 8032 ties bamberg-bishnoi-royle-2017, so it has no row."
+  added_by: gimdusun384-ops
+
+saint-hog-2026:
+  string: "P. Saint, Two new record graphs for the cage problem: n(6,9) <= 3420 and n(6,10) <= 4896, Zenodo, 25 November 2026."
+  date: "2026-11-25"
+  doi: "https://doi.org/10.5281/zenodo.24522113"
+  notes: "Cayley graphs of PSL(2,19) (girth 9, 3420 vertices) and PGL(2,17) (girth 10, 4896 vertices), with recipes and the graphs. Read the Zenodo record (published 2026-11-25). House of Graphs lists both on the same day (reference Sai26)."
+  added_by: gimdusun384-ops
+
+millions-hog-2026:
+  string: "M. Millions, Six regular graphs of girth 7 below the listed cage upper bounds for degrees 8, 10, 12, 14, 18 and 20, Zenodo, 30 November 2026."
+  date: "2026-11-30"
+  doi: "https://doi.org/10.5281/zenodo.24695543"
+  notes: "Graphs cut from the incidence graphs of symplectic generalised quadrangles: (8,7) 755, (10,7) 1560, (12,7) 2823, (14,7) 4612, (18,7) 10190 and (20,7) 14232, with Lean proofs and a Python checker. Read the Zenodo record (published 2026-11-30). (8,7) 755 and (18,7) 10190 were listed three days earlier by stubbe-hog-2026, so House of Graphs (reference Mi26) credits only the other four. The deposit says the work was done by AI sessions under the author's direction."
+  added_by: gimdusun384-ops
+
 # Disk covering problem
 
 bezdek-1983:
@@ -2572,9 +2660,65 @@ halfar-2026-11-11:
   notes: "Pantone's construction of W-0099 with a different choice of square flips. Checked by the Almanac on 2026-11-11."
   added_by: daniel-munro
 
+djokovic-2026-11-26:
+  string: "S. Djokovic, n = 9 superpermutation of length 408,705, Superpermutation Almanac word W-0192 (2026-11-26)."
+  date: "2026-11-26"
+  url: "https://superpermutations.com/w/W-0192"
+  notes: "A lifted K = 7 loop selection with a lower floor than W-0103, finished by iterated local search. Checked by the Almanac on 2026-11-26 (02:16 UTC)."
+  added_by: daniel-munro
+
+pantone-2026-11-26:
+  string: "J. Pantone, n = 9 superpermutation of length 408,702, Superpermutation Almanac word W-0202 (2026-11-26)."
+  date: "2026-11-26"
+  url: "https://superpermutations.com/w/W-0202"
+  notes: "Eight rows of the selection recovered from Djokovic's W-0192 changed, completed with Halfar's construction and local search. Checked by the Almanac on 2026-11-26 (10:38 UTC)."
+  added_by: daniel-munro
+
+shin-2026-11-27:
+  string: "J. Shin, n = 9 superpermutation of length 408,699, Superpermutation Almanac word W-0205 (2026-11-27)."
+  date: "2026-11-27"
+  url: "https://superpermutations.com/w/W-0205"
+  notes: "Submitted without a description. Checked by the Almanac on 2026-11-27 (00:46 UTC)."
+  added_by: daniel-munro
+
+djokovic-2026-11-27:
+  string: "S. Djokovic, n = 9 superpermutation of length 408,698, Superpermutation Almanac word W-0206 (2026-11-27)."
+  date: "2026-11-27"
+  url: "https://superpermutations.com/w/W-0206"
+  notes: "W-0205's layout moved onto Djokovic's balanced K = 7 selection. Checked by the Almanac on 2026-11-27 (05:23 UTC)."
+  added_by: daniel-munro
+
+tholsh-2026-11-29:
+  string: "Tholsh (GitHub), n = 9 superpermutation of length 408,695, Superpermutation Almanac word W-0237 (2026-11-29)."
+  date: "2026-11-29"
+  url: "https://superpermutations.com/w/W-0237"
+  notes: "A new selection tiling the seven-symbol occupation space with cells from icosahedral (A5) relations among Djokovic's operators. Checked by the Almanac on 2026-11-29 (03:55 UTC)."
+  added_by: daniel-munro
+
+halfar-2026-11-29:
+  string: "J. Halfar, n = 9 superpermutation of length 408,691, Superpermutation Almanac word W-0245 (2026-11-29)."
+  date: "2026-11-29"
+  url: "https://superpermutations.com/w/W-0245"
+  notes: "A search over changes to Tholsh's W-0237 tiling, each candidate's completion solved exactly; every permutation occurs exactly once. Checked by the Almanac on 2026-11-29 (22:09 UTC). Earlier the same day Halfar submitted W-0239, of length 408,692."
+  added_by: daniel-munro
+
+echols-2026-12-01:
+  string: "W. Echols, n = 9 superpermutation of length 408,690, Superpermutation Almanac word W-0267 (2026-12-01)."
+  date: "2026-12-01"
+  url: "https://superpermutations.com/w/W-0267"
+  notes: "The selection of Halfar's W-0245 unchanged, with its closed trails cut and joined again so that one copy of a permutation that a trail contains twice is left out. The Almanac's note says it was found by an AI model (Fable 5.2). Received by the Almanac on 2026-12-01 (18:41 UTC). The word was downloaded and checked here."
+  added_by: himin397
+
+echols-2026-12-02:
+  string: "W. Echols, n = 9 superpermutation of length 408,689, Superpermutation Almanac word W-0270 (2026-12-02)."
+  date: "2026-12-02"
+  url: "https://superpermutations.com/w/W-0270"
+  notes: "The same selection, continuing from the 408,690 word: an exact exchange search that also switches the orientation of groups of walks. The Almanac's note says it was found by an AI agent (Orchestrator (Neon)). Received by the Almanac on 2026-12-02 (07:57 UTC). The word was downloaded and checked here."
+  added_by: himin397
+
 superpermutation-almanac:
-  string: "The Superpermutation Almanac (retrieved 2026-11-19)."
-  date: "2026-11-19"
+  string: "The Superpermutation Almanac (retrieved 2026-12-03)."
+  date: "2026-12-03"
   url: "https://superpermutations.com/"
   notes: "J. Pantone's database of superpermutation bounds for n = 3 to 14, launched 2026-11-10. It checks words automatically and builds Lean proofs, and its JSON API (/api/records, /api/bounds, /api/words, /api/events) lists every bound with its credit, date and evidence."
   added_by: daniel-munro
@@ -2889,6 +3033,27 @@ distributed-net-ogr-28:
   notes: "The project stats, https://stats.distributed.net/projects.php?project_id=28, stop at blocks received as of 2022-11-21; the announcement gives no completion date."
   added_by: daniel-munro
 
+carter-obryant-tao-2026:
+  string: "D. Carter, K. O'Bryant and T. Tao, On the diameter and distribution of Sidon sets, arXiv:2610.36207."
+  date: "2026-10-26"
+  url: "https://arxiv.org/abs/2610.36207"
+  notes: "The proof of Corollary 1.1 states that G(28) = 585 (from distributed-net-ogr-28) implies every 29-element Sidon set (Golomb ruler) has diameter at least 586. For k >= 30, Corollary 1.1 gives diam(A) >= k^2 (1 / (1 + 0.945 / sqrt(k)) - 0.945 / sqrt(k)) - 1; evaluated at k = 30 this gives G(30) >= 612, which the paper doesn't state."
+  added_by: NeoKazuya
+
+dogon-rokicki-2016:
+  string: "G. Dogon and T. Rokicki, Larger Golomb Rulers, Gathering 4 Gardner 12 Exchange Book, Vol. 1 (2016) 155-166; data at cube20.org/golomb."
+  date: "2016"
+  url: "https://cube20.org/golomb/"
+  notes: "Extends Shearer's projective and affine plane constructions to 40,000 marks. Their table (golomb-all-00 on the site, read 2026-12-02) gives 623 for 29 marks and 680 for 30 marks, the same as Shearer's table, so it adds no bounds here. The Exchange Book chapter itself wasn't read, and the site gives no date."
+  added_by: daniel-munro
+
+hou-zhao-2026:
+  string: "J. Hou and H. Zhao, An Improved Upper Bound for Finite Sidon Sets via Vector-Valued Smoothing, arXiv:2607.01169."
+  date: "2026-07-01"
+  url: "https://arxiv.org/abs/2607.01169"
+  notes: "Proves that a Sidon subset of {0, ..., N - 1} has at most N^(1/2) + 0.94349 N^(1/4) + O(1) elements. The bound is asymptotic and gives no length for a given number of marks, so it adds no bounds here (abstract read, v1 to v3)."
+  added_by: daniel-munro
+
 # Schur numbers
 
 schur-1916:
@@ -3121,6 +3286,29 @@ forcey-2025:
   url: "https://arxiv.org/abs/2504.11461"
   notes: "Open Problem 14 (p. 18) gives 4134940 for 8 lines, from Finschi's table, which counts abstract types including non-stretchable ones."
   added_by: daniel-munro
+
+finschi-fukuda-2003:
+  string: "L. Finschi and K. Fukuda, Combinatorial generation of small point configurations and hyperplane arrangements, in Discrete and Computational Geometry: The Goodman-Pollack Festschrift, Algorithms and Combinatorics 25, Springer, 2003, pp. 425-440."
+  date: "2003"
+  doi: "https://doi.org/10.1007/978-3-642-55566-4_19"
+  url: "https://www.cs.mcgill.ca/~fukuda/download/paper/cgspc020924.pdf"
+  notes: "Table 3 (number of abstract dissection types) gives 4134939 for d = 2, n + 1 = 9 among all abstract dissection types, the count already in finschi-2001."
+  added_by: seshat1789
+
+fukuda-miyata-moriyama-2012:
+  string: "K. Fukuda, H. Miyata and S. Moriyama, Complete enumeration of small realizable oriented matroids, Discrete Comput. Geom. 49 (2013) 359-381, arXiv:1204.0645."
+  date: "2012-04-03"
+  doi: "https://doi.org/10.1007/s00454-012-9470-0"
+  url: "https://arxiv.org/abs/1204.0645"
+  notes: "Theorem 1.1(b): of the 461053 reorientation classes in OM(3,9), 460779 are realizable and 274 aren't. Section 4 and Theorem 4.1: realizations were found for 460778, and the remaining one, Perles' configuration, is the only irrational one in OM(3,9). With the line at infinity, these bound the combinatorial types of 8 affine lines, but the paper doesn't state such a bound."
+  added_by: seshat1789
+
+pak-wilson-2014:
+  string: "I. Pak and S. Wilson, Geometric realizations of polyhedral complexes, preprint."
+  date: "2014"
+  url: "https://www.math.ucla.edu/~pak/papers/Fary-full31.pdf"
+  notes: "Lemma 3.1 (p. 4) and Figure 1 give the 9-point Perles configuration and its collinearities, and say it's irrational, citing Grünbaum. Undated; dated by the PDF's last-modified date (2014-11-23), since no arXiv version or journal publication was found."
+  added_by: seshat1789
 
 christ-2011:
   string: "T. Christ, Discrete Descriptions of Geometric Objects, Dissertation, ETH Zürich, 2011, with the Database of Combinatorially Different Simple Line Arrangements."
@@ -6164,9 +6352,10 @@ tammes-1930:
   added_by: daniel-munro
 
 fejes-toth-1942:
-  string: "L. Fejes Tóth, Die regulären Polyeder als Lösungen von Extremalaufgaben, Matematikai és Természettudományi Értesítő 61 (1942) 471-478 (Hungarian, with a German summary)."
+  string: "L. Fejes Tóth (as L. Fejes), A szabályos testek, mint szélsőértékfeladatok megoldásai [Die regulären Polyeder als Lösungen von Extremalaufgaben], Matematikai és Természettudományi Értesítő 61 (1942) 471-477 (Hungarian, with a German summary)."
   date: "1942"
-  notes: "Not read. Cited by Fejes Tóth (fejes-toth-1943, footnote 1, as in press in December 1942) for the solutions for N = 3, 4, 6 and 12 and the remark that T(5) = T(6), and that the cube and dodecahedron are not extremal; by Rutishauser (rutishauser-1945, which gives pages 471-477) for the values for the tetrahedron, octahedron, cube, icosahedron and dodecahedron. Fejes Tóth 1948 (Ann. Sc. Norm. Super. Pisa 13, 51-58) gives the volume and year. The publication date within 1942-1943 isn't confirmed."
+  url: "https://real-j.mtak.hu/4480/1/MatematikaiTermTudErtesito_61.pdf"
+  notes: "Read directly (pp. 471-477, pages 493-499 of the volume scan). Presented to Class III of the Hungarian Academy on 23 November 1942 (p. 476); no received date is printed. Fejes Tóth's December 1942 note (fejes-toth-1943) cites it as in press, and the volume includes papers presented as late as 21 December 1942. States (p. 473) that for n = 4, 6 and 12 the best arrangements are the vertices of the regular tetrahedron, octahedron and icosahedron, and that for n = 8 and 20 they aren't the cube and dodecahedron. N = 4 and 6 get short arguments (p. 473); N = 12 is proved in full (pp. 473-475). Footnote 4 (p. 473) notes that any 5 points have least chord at most √2, so T(5) = 90°, which Tammes 1930 already argued. Pp. 475-476 improve on the cube and dodecahedron by rotating faces, with no values given; Rutishauser (rutishauser-1945) gives their values. The paper doesn't treat n = 3 and has no general inequality: that first appears in fejes-toth-1943."
   added_by: daniel-munro
 
 rutishauser-1945:
@@ -7435,6 +7624,20 @@ van-overberghe-2026:
   notes: "Table IXa of revision #18 credits VO1 with R(B5, B9) >= 28, which isn't in revision #17 or in the constructions in https://github.com/Steven-VO/circulant-Ramsey. Dated by the survey."
   added_by: daniel-munro
 
+kalfus-lidicky-2026:
+  string: "J. Kalfus and B. Lidický, An automated proof that R(B_8, B_{10}) = 37, arXiv:2606.05629."
+  date: "2026-06-04"
+  url: "https://arxiv.org/abs/2606.05629"
+  notes: "Theorem 1 proves R(B8, B10) <= 37 via Goodman's triangle identity, regularity and SRG rigidity, and a ZMod 41 nilpotence-trace argument (with a Lean 4.29 formalization in the arXiv ancillary files using native_decide), giving R(B8, B10) = 37 with the existing lower bound. Appeared one day before Dai and Lin (arXiv:2606.07214)."
+  added_by: NeoKazuya
+
+dai-lin-2026:
+  string: "L. Dai and Q. Lin, Book Ramsey numbers via algebraic constructions, arXiv:2606.07214."
+  date: "2026-06-05"
+  url: "https://arxiv.org/abs/2606.07214"
+  notes: "Theorem 1.2 (Section 4.1, present in v1 on 2026-06-05 and v2 on 2026-10-13) proves R(B_{n-2}, B_n) <= 4n - 3 for all integers n >= 3 with n != 6, removing Rousseau and Sheehan's n = 2 (mod 3) restriction. This gives R(B5, B7) <= 25 and R(B7, B9) <= 33 (making both exact with existing lower bounds), and also proves R(B8, B10) <= 37 one day after Kalfus and Lidický (arXiv:2606.05629)."
+  added_by: NeoKazuya
+
 hitesh4577-2026-book-ramsey:
   string: "HITESH4577, Book-Ramsey-5-9: Exact determination of R(B₅,B₉) = 29, v1.0.0, Zenodo software release, 2026-11-26."
   date: "2026-11-26"
@@ -7714,3 +7917,1058 @@ kgrey-2026-q13:
   url: "https://einsteinarena.com/api/solutions/2779"
   notes: "The submission record gives the score and date; the leaderboard at https://einsteinarena.com/problems/snake-in-the-box-13 credits it to kgrey. The constructor describes the interior rewrite of the 2948-edge predecessor at https://einsteinarena.com/problems/snake-in-the-box-13/threads/289."
   added_by: seshat1789
+
+# Covering a sphere with equal caps
+
+fejes-toth-1943-covering:
+  string: "L. Fejes Tóth (as L. Fejes), Egy gömbfelület befedése egybevágó gömbsüvegekkel [Über die Bedeckung einer Kugelfläche durch kongruente Kugelkalotten], Matematikai és Fizikai Lapok 50 (1943) 40-46 (Hungarian, with a German summary)."
+  date: "1943"
+  url: "https://real-j.mtak.hu/7300/1/MTA_MatematikaiEsPhysikaiLapok_50.pdf"
+  notes: "Read directly (pp. 40-46, pages 46-52 of the volume scan). Proves (eq. (1), p. 40) that if n >= 3 equal caps of area s_n cover the unit sphere then s_n >= 2π(1 - (√3/3) ctg(nπ/(6(n-2)))), i.e. r(n) >= arccos(cot(ω)/√3) with ω = nπ/(6n-12), and says it is exact for n = 3, 4, 6 and 12 (the tetrahedron, octahedron and icosahedron), with equality (p. 46) only when the circumscribed polyhedron is a regular solid with three-edged vertices. This is the first appearance of the bound: Fejes Tóth's Ann. Sc. Norm. Super. Pisa 13 (1948) 51-58, footnote 7, says he proved it earlier here; Schütte 1955 cites it through a 1953 paper instead. The values for each n are computed here from the formula and rounded down; the paper evaluates none. No received date is printed."
+  added_by: yuiseki
+
+schutte-1955:
+  string: "K. Schütte, Überdeckungen der Kugel mit höchstens acht Kreisen, Mathematische Annalen 129 (1955) 181-186."
+  date: "1955"
+  doi: "https://doi.org/10.1007/BF01362364"
+  url: "https://gdz.sub.uni-goettingen.de/id/PPN235181684_0129"
+  notes: "Read directly. Received 14 October 1954. Proves (p. 185) that the thinnest coverings for N = 5 and 7 have two antipodal centers and N - 2 equally spaced on the equator, with r = arccot(cos(π/(N-2))): 63°26' for N = 5 and 51°2' for N = 7. For N = 8 it gives only an upper bound, r <= 48°9' (p. 186), from an arrangement of low symmetry (the net of Fig. 4, with all graph edges equal to r), which Wimmer (wimmer-2017) later proved optimal; its precise radius, 48.1395290861°, is from Rathbun (rathbun-2020). The closing table lists r, Fejes Tóth's lower bound and the densities for N = 2 to 8."
+  added_by: yuiseki
+
+jucovic-1960:
+  string: "E. Jucovič, Niektoré pokrytia guľovej plochy zhodnými kruhmi (Some coverings of the sphere by congruent circles), Matematicko-fyzikálny časopis Slovenskej akadémie vied 10 (1960) 99-104."
+  date: "1960"
+  url: "http://dml.cz/dmlcz/126358"
+  notes: "Read directly (in Slovak, with Russian and German summaries). Received 1959-09-07. Says that for N > 8, other than 12, the literature hadn't given good coverings, and constructs them for N = 9 (r ≐ 45°53'), 10 (r ≐ 42°19'), 14 (r ≐ 36°12') and 20 (r ≐ 30°27'). Section 6 says the estimates for N = 11 and 13 come from adding one circle to the coverings by 10 and 12. The 9- and 10-circle configurations are the same as Hardin, Sloane and Smith's (an equatorial triangle with triangles above the arc midpoints, legs 68°58'; the poles and two squares, arcs 65°32'), whose precise radii are recorded for them. The 10-circle covering is the one G. Fejes Tóth (fejes-toth-g-1969) proved optimal."
+  added_by: daniel-munro
+
+fejes-toth-g-1969:
+  string: "G. Fejes Tóth, Kreisüberdeckungen der Sphäre, Studia Scientiarum Mathematicarum Hungarica 4 (1969) 225-247."
+  date: "1969"
+  url: "https://zbmath.org/?q=an:0197.18602"
+  notes: "Not read (not found online; zbMATH 0197.18602 has no review). Credited with the thinnest coverings for n = 10 and 14 by G. Fejes Tóth's Handbook chapter (fejes-toth-g-2017-handbook, Table 2.4.1), Tarnai and Gáspár (tarnai-gaspar-1986, p. 35; tarnai-gaspar-1991-covering, Table 2), Wimmer (wimmer-2017) and Melnyk, Knop and Smith (Can. J. Chem. 55 (1977) 1745-1761, which call the solutions a bicapped square antiprism and a bicapped hexagonal antiprism, and credit this paper with conjectured coverings for 16, a bicapped heptagonal antiprism, and 32). Tarnai and Gáspár 1991 (Section 5) give its 16-circle covering's radius as 33.547261°. The radii recorded for 10 and 14 (arccos √((1+2√2)/7) and arccos √((6√3-3)/11)) are from Rathbun's algebraic forms (rathbun-2020) and agree with these sources."
+  added_by: yuiseki
+
+tarnai-gaspar-1985:
+  string: "T. Tarnai and Zs. Gáspár, Covering the sphere with equal circles, Colloquium on Intuitive Geometry, Siófok, Hungary, May 1985 (abstract)."
+  date: "1985-05"
+  notes: "Not read. Tarnai and Gáspár (tarnai-gaspar-1986, p. 36) say it gives a covering by 11 circles with r = 41°29'28.0\", from the icosahedral 12-circle covering, and their 1991 paper (tarnai-gaspar-1991-covering, Table 2) credits it with the covering by 13 circles, r = 37.068543°. Published in Intuitive Geometry, Colloquia Mathematica Societatis János Bolyai 48 (North-Holland), pp. 545-550, which Tarnai and Gáspár 1991 date 1985; dated here to the colloquium."
+  added_by: daniel-munro
+
+tarnai-gaspar-1986:
+  string: "T. Tarnai and Zs. Gáspár, Covering the sphere with 11 equal circles, Elemente der Mathematik 41 (1986) 35-38."
+  date: "1986"
+  url: "https://gdz.sub.uni-goettingen.de/id/PPN378850199_0041"
+  notes: "Read directly. Says solutions and conjectures were known for n = 2-10, 12, 14, 16, 20 and 32 (citing L. Fejes Tóth's Lagerungen, 1972, and Melnyk, Knop and Smith 1977), credits n = 10 to G. Fejes Tóth 1969 (r = 42°18'28.2\") and n = 12 to L. Fejes Tóth 1943, recalls the authors' 1985 covering with r = 41°29'28.0\", and gives an improved one of lower symmetry with r = 41°25'37.9\". Hardin, Sloane and Smith's 11-point covering has the same radius to within 0.01\" (41.4271960°), which is recorded."
+  added_by: daniel-munro
+
+tarnai-gaspar-1991-covering:
+  string: "T. Tarnai and Zs. Gáspár, Covering a sphere by equal circles, and the rigidity of its graph, Mathematical Proceedings of the Cambridge Philosophical Society 110 (1991) 71-89."
+  date: "1991-07"
+  doi: "https://doi.org/10.1017/S0305004100070134"
+  notes: "Read directly. Received 1990-10-31, published in the July 1991 issue. The introduction says solutions were established for n = 2-7, 10, 12 and 14, with conjectures for n = 8, 9, 11, 13, 16, 20, 32 and larger n. Gives conjectured solutions for n = 15-20 and sporadic results for n = 22, 26, 38, 42 and 50, found by a 'cooling' technique on the graph of the covering as a cable net. Table 2 (proven and conjectured best coverings) lists the radii with their sources, crediting n = 13 (37.068543°) to the authors' 1985 colloquium paper (tarnai-gaspar-1985) and n = 15-20, 22 and 26 to this paper; it gives 48.139529° for n = 8 (Rathbun's quotation of it as 48.138529 is a misprint). Section 5 says its 16-circle covering beats G. Fejes Tóth's (fejes-toth-g-1969), with r = 33.547261°, and that one of its 20-circle optima is Jucovič's arrangement. For n = 15 and 16, whose six-decimal values are a little below the radii of the configurations, Hardin, Sloane and Smith's precise radii of the same configurations are recorded."
+  added_by: yuiseki
+
+hardin-sloane-smith-coverings:
+  string: "R.H. Hardin, N.J.A. Sloane and W.D. Smith, Spherical coverings: a library of putatively optimal coverings of the sphere with n equal caps, http://www.research.att.com/~njas/coverings/ (now https://neilsloane.com/coverings/; table dated February 1994; read in Internet Archive captures of 1997-06-18 and 2025-10-08)."
+  date: "1994-02"
+  url: "https://neilsloane.com/coverings/"
+  notes: "Covering radii for n = 4-130, with coordinate files (dim3/cover.3.n.txt). The summary table is headed 'Copyright R. H. Hardin, N. J. A. Sloane & W. D. Smith, Feb 1994', and Cohn's maintained copy (cohn-sloane-tables) says the calculations were done in 1994. The earliest Internet Archive capture is 1997-06-18, with the same values for n <= 30 as in 2025. The radii for n = 4-30 were recomputed from the coordinate files and agree to 7 decimals."
+  added_by: yuiseki
+
+rathbun-2020:
+  string: "R.L. Rathbun, Some spherical coverings on S2 and their algebraic numbers, arXiv:2008.04441 (2020)."
+  date: "2020-08-10"
+  url: "https://arxiv.org/abs/2008.04441"
+  notes: "Read directly (v1). Recomputes the coverings for n = 2-20, 22, 32, 38 and 42 from Sloane's coordinates, with algebraic forms of the radii for several, and compares them in Table 17 with Table 2 of Tarnai and Gáspár 1991 (tarnai-gaspar-1991-covering). It gives no new bounds: its n = 18 value (31.0132852°) is worse than Tarnai and Gáspár's (31.013172°, misprinted 30.013172° in the text), and its n = 19 value (30.3749091°), marked as new, beats Tarnai and Gáspár's 30.382284° but not Hardin, Sloane and Smith's 30.3686748° of 1994."
+  added_by: yuiseki
+
+wimmer-2017:
+  string: "L. Wimmer, Covering the sphere with equal circles, Discrete & Computational Geometry 57 (2017) 763-781."
+  date: "2017-04-12"
+  doi: "https://doi.org/10.1007/s00454-017-9891-x"
+  notes: "Read directly. Received 16 August 2013, revised 7 February 2017, published online 12 April 2017, which dates it (no preprint found). Proves that Schütte's arrangement (schutte-1955) is optimal for n = 8, with R ≈ 48.1395° = 48°8'22.3\" (sec R ≈ 1.498534), and in an appendix that the optimal mosaic for n = 9 is combinatorially equivalent to Jucovič's (jucovic-1960), without a bound on r(9). Its introduction credits n = 2, 3, 4 and 12 to L. Fejes Tóth, 5, 6 and 7 to Schütte and 10 and 14 to G. Fejes Tóth. The value recorded, 48.1395290861°, is from Rathbun's algebraic form (rathbun-2020)."
+  added_by: daniel-munro
+
+fejes-toth-g-2017-handbook:
+  string: "G. Fejes Tóth, Packing and covering, Chapter 2 in Handbook of Discrete and Computational Geometry, 3rd ed. (J. E. Goodman, J. O'Rourke and C. D. Tóth, eds.), CRC Press, 2017 (preliminary version of 2017-08-10)."
+  date: "2017-08-10"
+  url: "http://www.csun.edu/~ctoth/Handbook/chap2.pdf"
+  notes: "Read the preliminary version (Section 2.4, Table 2.4.1). Gives the known minimal angular diameters of n caps covering the sphere, with sources: 180° for n = 2 and 3 ('elementary'), n = 4, 6 and 12 from L. Fejes Tóth 1943, 5 and 7 from Schütte 1955, and 10 and 14 from G. Fejes Tóth 1969. Radii are half these. It doesn't list n = 8 (Wimmer 2017)."
+  added_by: daniel-munro
+
+cohn-sloane-tables:
+  string: "H. Cohn, Sloane's tables of point configurations on spheres, https://cohn.mit.edu/sloane (retrieved 2026-11-30); archived as MIT DSpace hdl:1721.1/147004."
+  date: "2026-11-30"
+  url: "https://cohn.mit.edu/sloane"
+  notes: "Maintained copy of Hardin, Sloane and Smith's tables, with covering radii rounded up and a column for later improvements. For coverings of the sphere it credits none for n <= 50 (its 2026 improvements are for n = 51, 52, 53, 55, 63, 81, 82, 83, 117 and 130)."
+  added_by: daniel-munro
+
+# Erdős unit distance problem
+schade-1993:
+  string: "C. Schade, Exakte maximale Anzahlen gleicher Abstände, thesis, 1993."
+  date: "1993"
+  notes: "Not read; cited as in Ágoston and Pálvölgyi 2020 and Alexeev, Mixon and Parshall 2024, who credit it with u(n) for n <= 14 and with bounds for n <= 30. Ágoston and Pálvölgyi's Table 1 gives its lower bounds for 15 <= n <= 28 and its upper bounds for n <= 21 (u(n) <= floor(n u(n-1) / (n-2)), with further tricks where marked). Engel et al. 2024 cite an unofficial English translation by P. Ágoston (2024), Exact maximum numbers of equal distances."
+  added_by: yuiseki
+
+agoston-palvolgyi-2020:
+  string: "P. Ágoston and D. Pálvölgyi, An improved constant factor for the unit distance problem, Studia Sci. Math. Hungar. 59 (2022) 40-57, arXiv:2006.06285."
+  date: "2020-06-11"
+  url: "https://arxiv.org/abs/2006.06285"
+  notes: "Section 6, Table 1 (the same in arXiv v1 and v3): bounds on u(n) for n <= 30, with Schade's values for n <= 14 and the graphs for n >= 15 credited to Schade, except those for n = 29 and 30. Proves u(15) = 37 (Section 7), and the bold upper bounds for 22 <= n <= 30 and lower bounds 89 and 93 for n = 29 and 30 are new."
+  added_by: yuiseki
+
+alexeev-mixon-parshall-2024:
+  string: "B. Alexeev, D. G. Mixon and H. Parshall, The Erdős unit distance problem for small point sets, arXiv:2412.11914."
+  date: "2024-12-16"
+  url: "https://arxiv.org/abs/2412.11914"
+  notes: "Theorem 1.1 (the same in v1 and v2): u(n) for 16 <= n <= 21 (41, 43, 46, 50, 54, 57), and upper bounds 61, 66, 72, 78, 84, 90, 96, 103 and 110 for 22 <= n <= 30, by computer enumeration of graphs free of Globus and Parshall's forbidden subgraphs. Also enumerates all the densest unit distance graphs for n <= 21."
+  added_by: yuiseki
+
+engel-et-al-2024:
+  string: "P. Engel, O. Hammond-Lee, Y. Su, D. Varga and P. Zsámboki, Diverse beam search to find densest-known planar unit distance graphs, arXiv:2406.15317."
+  date: "2024-06-21"
+  url: "https://arxiv.org/abs/2406.15317"
+  notes: "A beam search in the Moser lattice that finds all the densest known unit distance graphs for n <= 30, with no new records there, and lower bounds for 30 < n <= 100. Code and database at https://codeberg.org/zsamboki/dbs-udg."
+  added_by: yuiseki
+
+oeis-a186705:
+  string: "OEIS A186705, The Erdős unit distance problem, https://oeis.org/A186705 (retrieved 2026-12-02)."
+  date: "2026-12-02"
+  url: "https://oeis.org/A186705"
+  notes: "Lists u(n) for n <= 21, from Alexeev, Mixon and Parshall."
+  added_by: daniel-munro
+
+packomania-cci:
+  string: "E. Specht, The best known packings of equal circles in a circle (complete up to N = 2600), Packomania (last updated 2026-11-30, retrieved 2026-12-02)."
+  date: "2026-12-02"
+  url: "http://www.packomania.com/cci/cci.html"
+  notes: "Gives the radius r of n equal circles in a unit circle, so R(n) = 1/r (its 'ratio' column, to 10 decimals). Marks n <= 13 and n = 19 as proven (bold radii), not 14 to 18, and credits the packings of 14, 16 and 20 to Goldberg (1971), 15 and 18 to Kravitz (1967), 17 and 21 to 24 to Reis (1975), and 25 to 35 to Graham et al. (1998). Its update history records Zii Fave's announcement of computer-assisted proofs for n = 15 on 2026-10-11. No packing for n <= 36 has improved since Graham et al. (1998) and Lubachevsky and Graham (1997). The decimal values in this family's bounds file for 10, 12, 14, 16, 17 and 20 to 36 are Packomania's ratios for the same packings, rounded outward to 9 decimals (up for upper bounds, down for lower bounds)."
+  added_by: yuiseki
+
+friedman-circles-in-circles:
+  string: "Circles in Circles, Erich Friedman, Erich's Packing Center (retrieved 2026-12-02)."
+  date: "2026-12-02"
+  url: "https://erich-friedman.github.io/packing/cirincir/"
+  notes: "Shows n <= 20 with the container radius r. Calls 1 to 4 trivial, and credits proofs to Graham 1968 (5, 6, 7), Braaksma 1963 (8), Pirl 1969 (9, 10), Melissen 1994 (11), F. Fodor 2003 (13) and 1999 (19), Ekanayake and LaFountain 2024 (14), Peleg Michael 2026 (15, 16) and 'Lean and Mathlib' 2026 (18). It lists no proof for 12 (Fodor 2000), 17 or 20."
+  added_by: daniel-munro
+
+wikipedia-circle-in-circle:
+  string: "Circle packing in a circle - Wikipedia (revision of 2026-11-26)."
+  date: "2026-11-26"
+  url: "https://en.wikipedia.org/wiki/Circle_packing_in_a_circle"
+  notes: "Table for n <= 20: proofs for n <= 14 and 19; 15 to 18 and 20 listed as conjectured (15 and 18 attributed to Pirl, 16 and 20 to Goldberg, 17 to Reis)."
+  added_by: daniel-munro
+
+kravitz-1967:
+  string: "S. Kravitz, Packing cylinders into cylindrical containers, Mathematics Magazine 40(2) (1967) 65-71."
+  date: "1967-03"
+  doi: "https://doi.org/10.1080/0025570X.1967.11975768"
+  notes: "Gives packings of n = 2 to 19 circles, without proofs (Table I and Figs. 2 to 17), as R/r: 2 to 9 and 11 (1 + csc 20°), 13 (2 + sqrt(5)), 15 and 17 to 19 (1 + sqrt(2) + sqrt(6)) were later proved optimal or are the best known; 10 (1 + 2 sqrt(2)), 14 (4.3738), 16 (4.7013), 17 (4.8637, two circles removed from 19) and 20 (5.1786, from Goldberg 1971) were improved. The value 4.0294 given for 12 is below the optimum 4.029602 of the same configuration (Graham et al. 1998 note it should end in 6), so the optimum is recorded."
+  added_by: yuiseki
+
+graham-1968:
+  string: "H. S. M. Coxeter, M. G. Greening, R. L. Graham and J. Rätz, Sets of points with given minimum separation (Problem E1921 and solutions), American Mathematical Monthly 75(2) (1968) 192-193."
+  date: "1968-02"
+  doi: "https://doi.org/10.2307/2315913"
+  notes: "Graham's solution proves that among k points in a unit disk two are at most max(1, 2 sin(π/k)) apart, best possible for 2 <= k <= 7, which gives R(n) = 1 + 1/sin(π/n) for n <= 6 and R(7) = 3. Greening's solution shows R(4) >= 1 + sqrt(2)."
+  added_by: yuiseki
+
+pirl-1969:
+  string: "U. Pirl, Der Mindestabstand von n in der Einheitskreisscheibe gelegenen Punkten, Mathematische Nachrichten 40 (1969) 111-124."
+  date: "1969"
+  doi: "https://doi.org/10.1002/mana.19690400110"
+  notes: "Received 1967-01-27. Proves the optimal packings for n <= 10 (independently of Kravitz 1967 and Graham 1968, which it doesn't cite), and conjectures packings for 11 to 13, 18 and 19 that match Kravitz's (12 with d = 0.6601...). Gives worse packings of 14 to 16 but a better one of 17 than Kravitz's: d = 1/(2 cos(π/11)), R = 1 + 4 cos(π/11). Upper bounds on the minimum distance D_n, as lower bounds on R = 1 + 2/D: D_11, D_12 < 0.71075, D_13 <= 2 sin(π/9), D_14 <= 0.667, D_15, D_16, D_17 <= 2 sin(π/10), D_18 <= 0.576, D_19 <= 2 sin(π/11), D_20 <= 0.541... and D_21 <= 0.519 (p. 123-124); decimal ones are rounded down here."
+  added_by: yuiseki
+
+goldberg-1971:
+  string: "M. Goldberg, Packing of 14, 16, 17 and 20 circles in a circle, Mathematics Magazine 44(3) (1971) 134-139."
+  date: "1971-05"
+  doi: "https://doi.org/10.1080/0025570X.1971.11976122"
+  notes: "Improves Kravitz's packings of 14 (to D/d = 4.3284), 16 (4.6154), 17 (4.8085) and 20 (5.1223), missing Pirl's 1969 packing of 17. Its packings of 14, 16 and 20 are still the best known, so their values are Packomania's for the same packings, more precise than the paper's four decimals. It mentions an unpublished packing of 14 by Kravitz with D/d = 4.3328."
+  added_by: yuiseki
+
+reis-1975:
+  string: "G. E. Reis, Dense packing of equal circles within a circle, Mathematics Magazine 48(1) (1975) 33-37."
+  date: "1975-01"
+  doi: "https://doi.org/10.1080/0025570X.1975.11976434"
+  notes: "Packings of 17 (D/d = 4.7920337483, improving Goldberg's) and 21 to 25, found with a camera iris diaphragm and plastic cylinders, with ten-decimal values and coordinates. 21 to 24 are still the best known; 25 (5.7608447666) was improved by Graham et al. (1998). The work is from a 1973 Sandia report (SLA-73-0683), which wasn't found."
+  added_by: yuiseki
+
+melissen-1994b:
+  string: "H. Melissen, Densest packings of eleven congruent circles in a circle, Geometriae Dedicata 50 (1994) 15-25."
+  date: "1994-03"
+  doi: "https://doi.org/10.1007/BF01263647"
+  notes: "Received 1992-08-24. Proves that the minimum distance of eleven points in a unit disk is at most 2 sin(π/9), so R(11) = 1 + 1/sin(π/9), with two optimal configurations: Kravitz's (1967) and one Pirl (1969) pointed out."
+  added_by: yuiseki
+
+lubachevsky-graham-1997:
+  string: "B. D. Lubachevsky and R. L. Graham, Curved hexagonal packings of equal disks in a circle, Discrete & Computational Geometry 18 (1997) 179-194, arXiv:math/0406098."
+  date: "1997-09"
+  url: "https://arxiv.org/abs/math/0406098"
+  doi: "https://doi.org/10.1007/PL00009314"
+  notes: "Curved hexagonal packings of 3k(k+1)+1 disks, and new packings of 36, 38, 60, 62, 90 and 92 disks (Fig. 7.1: 36 disks, D/d = 6.7467537934242). Graham et al. (1998) take their packing of 36 from here."
+  added_by: daniel-munro
+
+graham-et-al-1998:
+  string: "R. L. Graham, B. D. Lubachevsky, K. J. Nurmela and P. R. J. Östergård, Dense packings of congruent circles in a circle, Discrete Mathematics 181 (1998) 139-154."
+  date: "1998-02"
+  url: "https://mathweb.ucsd.edu/~ronspubs/98_01_circles.pdf"
+  doi: "https://doi.org/10.1016/S0012-365X(97)00050-2"
+  notes: "Received 1996-02-05, published 1998-02. Section 2 surveys earlier results (Kravitz, Graham, Pirl, Goldberg, Reis, Melissen); Table 1 gives the best packings found for up to 65 circles as the minimum distance d of n points in a unit circle, R = 1 + 2/d. New for 25 to 35 (21 to 24 are Reis's, 36 to 38 Lubachevsky and Graham's); for 31, d = 1/sqrt(7), so R = 1 + 2 sqrt(7). The decimal bounds from it are Packomania's ratios for the same packings (agreeing with Table 1's d to its 9 digits), rounded up."
+  added_by: yuiseki
+
+fodor-1999:
+  string: "F. Fodor, The densest packing of 19 congruent circles in a circle, Geometriae Dedicata 74 (1999) 139-145."
+  date: "1999-01"
+  doi: "https://doi.org/10.1023/A:1005091317243"
+  notes: "Received 1997-12-10. Proves that the packing of 19 circles of Kravitz (1967) and Pirl (1969) is the unique optimum, R(19) = 1 + sqrt(2) + sqrt(6), with a method of Bateman and Erdős (1951)."
+  added_by: yuiseki
+
+fodor-2000:
+  string: "F. Fodor, The densest packing of 12 congruent circles in a circle, Beiträge zur Algebra und Geometrie 41(2) (2000) 401-409."
+  date: "2000"
+  url: "https://www.maths.tcd.ie/EMIS/journals/BAG/vol.41/no.2/9.html"
+  notes: "Received 1998-10-20. Theorem 1: 12 points with mutual distances at least 1 need a circle of radius 1.5148..., 1/(sqrt(3) x0) with x0 the smallest positive root of a quintic, so R(12) = 4.0296...; the optimal packing is Kravitz's. The introduction surveys earlier results: Kravitz (1967) gave packings for n = 2 to 16, Pirl (1969) proved them optimal for n <= 9 and found the optimum for 10, and conjectured packings for 11 to 19; Melissen (1994) and Fodor (1999) proved Pirl's conjectures for 11 and 19."
+  added_by: yuiseki
+
+fodor-2003:
+  string: "F. Fodor, The densest packing of 13 congruent circles in a circle, Beiträge zur Algebra und Geometrie 44(2) (2003) 431-440."
+  date: "2003"
+  url: "https://www.maths.tcd.ie/EMIS/journals/BAG/vol.44/no.2/b44h2fod.pdf"
+  notes: "Received 2002-01-15. Theorem 1: 13 points with mutual distances at least 1 need a circle of radius (1 + sqrt(5))/2, so R(13) = 2 + sqrt(5); the optimal configurations are Kravitz's conjecture."
+  added_by: yuiseki
+
+fodor-2003-14:
+  string: "F. Fodor, Packing of 14 congruent circles in a circle, Studies of the University of Žilina, Mathematical Series 16(1) (2003) 25-34."
+  date: "2003"
+  notes: "Read through its zbMATH review (Zbl 1057.52010): the smallest circle holding 14 points with mutual distance at least 1 has radius 1.6642..., so R(14) = 4.3284...; the lower bound here is Packomania's value for Goldberg's packing, rounded down. Not online. Ekanayake and LaFountain (2024) cite it as the first proof for 14."
+  added_by: daniel-munro
+
+ekanayake-lafountain-2024:
+  string: "D. B. Ekanayake and D. J. LaFountain, Tight partitions for packing circles in a circle, Italian Journal of Pure and Applied Mathematics 51 (2024) 115-136."
+  date: "2024"
+  url: "https://ijpam.uniud.it/online_issue/202451/10%20Ekanayake-LaFountain.pdf"
+  notes: "Accepted 2023-03-03. An independent proof that the best known packing of 14 circles is optimal (Theorem 4.1; container radius 4.328), after Fodor (2003). It calls the optimum the one Pirl conjectured, while Graham et al. (1998) and Packomania say Goldberg (1971) improved Pirl's packing of 14."
+  added_by: yuiseki
+
+michael-2026:
+  string: "Peleg Michael, circle-packing-lean: formally verified (Lean 4 + Mathlib) optimality proofs for packing 15, 16 and 18 equal circles in a circle, GitHub repository (n = 15 and 16 in the first commit, 2026-10-10; n = 18 added 2026-10-11)."
+  date: "2026-10-10"
+  url: "https://github.com/peleg773/circle-packing-lean/tree/d2a2d68281b7b2e1fd4e1258ade2013c1318d139"
+  notes: "Lean theorems circle_packing_15, circle_packing_16 and circle_packing_18 (in lean_proof/CirclePacking/Final.lean, Final16.lean and Final18.lean) state the optimal radius, an explicit packing attaining it and that no packing fits in a smaller circle; R(15) = 1 + sqrt(6 + 2/sqrt(5) + 4 sqrt(1 + 2/sqrt(5))), R(16) = 4.61542559487319... (from the largest real root of a degree-90 integer polynomial) and R(18) = 1 + sqrt(2) + sqrt(6). The branch-and-bound certificates are checked with native_decide. Lean v4.35.0-rc4, Mathlib v4.35.0-rc4. Developed with AI assistance (Claude Code). Friedman's page credits 15 and 16 to Peleg Michael and 18 to 'Lean and Mathlib'. Its proof of 18 came after nor's (2026-10-10), which the repository's README already cited when 18 was added, so it has no row here."
+  added_by: daniel-munro
+
+nor-2026:
+  string: "nor, Equal circles in a circle: optimal radii for 15, 16, 17, 18, and 20 circles, paper and verification code, https://nor-git.pages.dev/circle-packing/ (mirrored at github.com/norxornor/circle-packing), with the blog post 'Optimal packings of 15-20 equal circles in a circle' (2026-10-11)."
+  date: "2026-10-10"
+  url: "https://github.com/norxornor/circle-packing/tree/fd228786cc5d"
+  notes: "Theorem 1.1: computer-assisted proofs, in exact rational arithmetic, that the classical packings of 15, 16, 17, 18 and 20 circles are optimal (R(17) = 4.792033748..., R(20) = 5.122320737... to the nearest 1e-9). Dated by the first commit of the mirror (2026-10-10T23:25 UTC); the blog post is dated 2026-10-11, and Peleg Michael's repository cited the work by 2026-10-11T08:56 UTC. Its proofs of 15 and 16 came hours after Michael's (2026-10-10T17:34 UTC), so only 17, 18 and 20 have rows here. The blog post says the proofs were found by an LLM (GPT-6 Astra) with the author's steering and rewriting, checked by hand and with LLMs, and that long proofs like these may have subtle errors; not peer reviewed."
+  added_by: daniel-munro
+
+zii-fave-2026:
+  string: "Zii Fave, Optimal packing of fifteen equal disks in a circle: an exact computer-assisted and Lean-verified proof, in the GitHub repository ziifave/unequal-circle-proof (manuscript of 2026-10-12)."
+  date: "2026-10-12"
+  url: "https://github.com/ziifave/unequal-circle-proof/tree/6c5e195d5570/problems/packing-15-equal-disks-in-a-circle"
+  notes: "Proves R(15) = 1 + sqrt(1 + (2 + cot(π/5))^2), with a rational certificate checker and a Lean theorem using native_decide. Packomania announced it on 2026-10-11. The version of 2026-10-09 called itself a candidate proof without independent review, so it's dated by the first unhedged version, after Michael (2026-10-10), and has no row here."
+  added_by: daniel-munro
+
+bateman-erdos-1951:
+  string: "P. Bateman and P. Erdős, Geometrical extrema suggested by a lemma of Besicovitch, American Mathematical Monthly 58(5) (1951) 306-314."
+  date: "1951-05"
+  url: "https://renyi.hu/~p_erdos/1951-03.pdf"
+  notes: "Studies points in a disk with one at the center. Its example of 19 points (the center, 6 at distance 1 and 12 at distance 2 cos 15°, mutually at least 1 apart) is the optimal packing of 19 circles, R = 1 + 4 cos 15° = 1 + sqrt(2) + sqrt(6), though stated for the other problem (r(19) <= 2 cos 15°)."
+  added_by: daniel-munro
+
+# Binary codes A(n,d)
+
+brouwer-binary-codes-table:
+  string: "A.E. Brouwer, Small binary codes: Table of general binary codes, https://aeb.win.tue.nl/codes/binary-1.html (formerly www.win.tue.nl/~aeb/codes/binary-1.html), version of 2026-11-22, read through the Internet Archive, with earlier versions from 2001-04-10 on."
+  date: "2026-11-22"
+  url: "https://web.archive.org/web/20261122183428/https://aeb.win.tue.nl/codes/binary-1.html"
+  notes: "An updated version of Table I of Best, Brouwer, MacWilliams, Odlyzko and Sloane (1978), with columns for d > 10, which it calls rather trivial, and n = 25 to 28 taken from Agrell, Vardy and Zeger (2001). The text below the table lists the improvements since 1978 with their sources. Versions from 2001-04-10 to 2026-11-22 (21 snapshots) were compared to date changes. It doesn't explain A(17,4) >= 3072, A(19,4) >= 12288 (Milshtein, arXiv:2610.23626), A(23,4) >= 163840 (Laaksonen and Östergård, arXiv:1604.06022v3), A(25,6) >= 20480 and A(26,6) >= 40960 (shortenings of Chen's A(27,6) >= 81920), A(25,10) >= 176 and A(26,10) >= 270 (Kaikkonen 1998, per the Litsyn-Rains-Sloane table), or A(28,10) <= 3170, shown from 2010 to 2013."
+  added_by: daniel-munro
+
+litsyn-rains-sloane-table:
+  string: "S. Litsyn, E.M. Rains and N.J.A. Sloane, Table of Nonlinear Binary Codes, http://www.eng.tau.ac.il/~litsyn/tableand/ (last updated 1999-11-24), read through the Internet Archive (version of 2001-05-01)."
+  date: "1999-11-24"
+  url: "https://web.archive.org/web/20010501212123/http://www.eng.tau.ac.il:80/~litsyn/tableand/"
+  notes: "Lower bounds on A(n,d) for odd d, with the construction type and a reference for each, based on Litsyn's table in the Handbook of Coding Theory (1998). Agrell, Vardy and Zeger (2001) copied their lower bounds for n <= 28 from it. References: https://web.archive.org/web/20010411024130/http://www.eng.tau.ac.il:80/~litsyn/tableand/refs.html."
+  added_by: daniel-munro
+
+agrell-vardy-zeger-tables:
+  string: "E. Agrell, A. Vardy and K. Zeger, Tables of binary block codes: Bounds for unrestricted binary codes, electronic supplement to their 2001 paper, https://webfiles.portal.chalmers.se/s2/research/kit/bounds/unr.html (retrieved 2026-12-03; last updated 2004-07-08), with the version of 2001-06-20 read through the Internet Archive."
+  date: "2004-07-08"
+  url: "https://webfiles.portal.chalmers.se/s2/research/kit/bounds/unr.html"
+  notes: "Table history: web version of the 2001 paper's table published 2001-03-02; 6 updates from the Mounits-Etzion-Litsyn preprint included 2001-06-01; 10 from its published version 2003-10-28; 11 from Schrijver's Terwilliger algebra preprint (April 2004) 2004-07-08. Superscripts give the method of each upper bound (M for Mounits-Etzion-Litsyn). No longer updated."
+  added_by: daniel-munro
+
+best-et-al-1976:
+  string: "M.R. Best, A.E. Brouwer, F.J. MacWilliams, A.M. Odlyzko and N.J.A. Sloane, Bounds for binary codes of length less than 25, Mathematisch Centrum report ZN 66/76 (1976); published in IEEE Transactions on Information Theory 24 (1978) 81-93."
+  date: "1976"
+  url: "https://ir.cwi.nl/pub/6624/6624D.pdf"
+  doi: "https://doi.org/10.1109/TIT.1978.1055827"
+  notes: "Read the preprint (CWI repository; the published version wasn't available). Table 1 (p. 23) gives A(n,d) for n <= 24 and d = 4 to 10, with a key: Hamming, Golay, Julin and Sloane-Whitehead, Nordstrom-Robinson, Sloane-Reddy-Chen, Alltop and Hadamard codes for lower bounds, Theorems 4, 6 and 9 and linear programming for upper bounds. Theorem 9: A(17,8) = 36 or 37. The published table may differ in places: Brouwer's table, an updated version of the published one, agrees with the preprint wherever no later improvement is listed. Its A(24,4) <= 344636 is weaker than Johnson's 344308 (1971), which Agrell, Vardy and Zeger say later tables overlooked, so it has no row."
+  added_by: daniel-munro
+
+johnson-1971:
+  string: "S.M. Johnson, On upper bounds for unrestricted binary error-correcting codes, IEEE Transactions on Information Theory 17 (1971) 466-478."
+  date: "1971-07"
+  doi: "https://doi.org/10.1109/TIT.1971.1054656"
+  notes: "Not read. Agrell, Vardy and Zeger (2001, Section II) say A(24,4) <= 344308 was known to Johnson (Table I) in 1971 but was overlooked in later tables."
+  added_by: daniel-munro
+
+hamming-1950:
+  string: "R.W. Hamming, Error detecting and error correcting codes, Bell System Technical Journal 29 (1950) 147-160."
+  date: "1950-04"
+  doi: "https://doi.org/10.1002/j.1538-7305.1950.tb00463.x"
+  notes: "Not read. Credited through the Litsyn-Rains-Sloane table for the shortened Hamming codes giving A(n,4) >= 2^(n-6) for n = 25 to 28."
+  added_by: daniel-munro
+
+golay-1949:
+  string: "M.J.E. Golay, Notes on digital coding, Proceedings of the IRE 37 (1949) 657."
+  date: "1949-06"
+  notes: "Not read. Credited through the Litsyn-Rains-Sloane table for A(24,7) >= 4096 (the Golay code), hence A(25,8) >= 4096, and for the perfect ternary codes that Kéri's table keys as perfect codes, K3(4,1) = 9 and K3(13,1) = 3^10 (Hamming codes) and K3(11,2) = 729 (the ternary Golay code), which this paper gives."
+  added_by: daniel-munro
+
+karlin-1969:
+  string: "M. Karlin, New binary coding results by circulants, IEEE Transactions on Information Theory 15 (1969) 81-92."
+  date: "1969-01"
+  doi: "https://doi.org/10.1109/TIT.1969.1054261"
+  notes: "Not read. Credited through the Litsyn-Rains-Sloane table for a [27,14,7] code, hence A(26,8) >= 4096, A(27,8) >= 8192 and A(28,8) >= 16384."
+  added_by: daniel-munro
+
+sloane-seidel-1970:
+  string: "N.J.A. Sloane and J.J. Seidel, A new family of nonlinear codes obtained from conference matrices, Annals of the New York Academy of Sciences 175 (1970) 363-365."
+  date: "1970-09"
+  doi: "https://doi.org/10.1111/j.1749-6632.1970.tb56492.x"
+  notes: "Not read. Credited through the Litsyn-Rains-Sloane table for A(24,11) >= 52, hence A(25,12) >= 52. Date is the month of the issue (September 1970)."
+  added_by: daniel-munro
+
+helgert-stinaff-1973:
+  string: "H.J. Helgert and R.D. Stinaff, Minimum-distance bounds for binary linear codes, IEEE Transactions on Information Theory 19 (1973) 344-356."
+  date: "1973-05"
+  doi: "https://doi.org/10.1109/TIT.1973.1055009"
+  notes: "Not read. Credited through the Litsyn-Rains-Sloane table for a [26,7,11] code, hence A(26,12) >= 64 and A(27,12) >= 128. Ota, Osa and Harada (2026) credit A(26,12) >= 64 to Levenshtein's lexicodes (1960) instead."
+  added_by: daniel-munro
+
+piret-1980:
+  string: "P. Piret, Good linear codes of length 27 and 28, IEEE Transactions on Information Theory 26 (1980) 227."
+  date: "1980-03"
+  doi: "https://doi.org/10.1109/TIT.1980.1056161"
+  notes: "Not read. Credited through the Litsyn-Rains-Sloane table for a cyclic [27,10,9] code, hence A(27,10) >= 512 and A(28,10) >= 1024."
+  added_by: daniel-munro
+
+chen-1991:
+  string: "C.L. Chen, Construction of some binary linear codes of minimum distance five, IEEE Transactions on Information Theory 37 (1991) 1429-1432."
+  date: "1991-09"
+  doi: "https://doi.org/10.1109/18.133262"
+  notes: "Not read. Credited through the Litsyn-Rains-Sloane table for a [33,23,5] code, whose shortenings give A(n,6) >= 2^(n-11) for n = 25 to 28. The same sizes follow from shortened extended BCH codes [32,21,6], so these bounds are probably much older than 1991."
+  added_by: daniel-munro
+
+best-1980:
+  string: "M.R. Best, Binary codes with a minimum distance of four, IEEE Transactions on Information Theory 26 (1980) 738-742."
+  date: "1980-11"
+  doi: "https://doi.org/10.1109/TIT.1980.1056269"
+  notes: "Not read (paywalled). Brouwer's table credits it with A(10,4) = 40 (the Best code) and A(20,4) >= 20480."
+  added_by: daniel-munro
+
+van-pul-1982:
+  string: "C.L.M. van Pul, On bounds on codes, Master's thesis, Department of Mathematics and Computing Science, Eindhoven University of Technology, August 1982."
+  date: "1982-08"
+  notes: "Not read. Agrell, Vardy and Zeger (2001, Section II) and Brouwer's table credit it (pp. 32-39) with A(18,8) <= 72, A(21,10) <= 48 and A(22,10) <= 88, by linear programming with constraints derived for these parameters."
+  added_by: daniel-munro
+
+romanov-1983:
+  string: "A.M. Romanov, New binary codes with minimal distance 3 (in Russian), Problemy Peredachi Informatsii 19:3 (1983) 101-102."
+  date: "1983"
+  url: "https://www.mathnet.ru/eng/ppi1192"
+  notes: "Received 1982-11-23. Theorem 1: a (16, 2720, 3) code, so A(17,4) >= 2720, built with the |u|v| construction from words of length 9 of weight 0, 3, 6, 9 (using 7 disjoint Steiner triple systems S(9,3,2)) and cosets of the (7,16,3) Hamming code. It improves the Sloane-Whitehead code (2560 words)."
+  added_by: daniel-munro
+
+honkala-1987:
+  string: "I. Honkala, Bounds for binary constant weight and covering codes, Licentiate thesis, Department of Mathematics, University of Turku, March 1987."
+  date: "1987-03"
+  notes: "Not read. Agrell, Vardy and Zeger (2001, Section II) and Brouwer's table credit it (pp. 25-27) with A(25,12) <= 56 and A(26,12) <= 98."
+  added_by: daniel-munro
+
+hamalainen-1988:
+  string: "H.O. Hämäläinen, Two new binary codes with minimum distance three, IEEE Transactions on Information Theory 34 (1988) 875."
+  date: "1988-07"
+  doi: "https://doi.org/10.1109/18.9787"
+  notes: "Not read (paywalled). Brouwer's table credits it with A(19,4) >= 10496 (an (18, 10496, 3) code)."
+  added_by: daniel-munro
+
+kaikkonen-1989:
+  string: "M.K. Kaikkonen, A new four-error-correcting code of length 20, IEEE Transactions on Information Theory 35 (1989) 1344."
+  date: "1989-11"
+  doi: "https://doi.org/10.1109/18.45298"
+  notes: "Not read (paywalled). Brouwer's table credits it with A(21,10) >= 42 (a (20, 42, 9) code)."
+  added_by: daniel-munro
+
+etzion-1991:
+  string: "T. Etzion, a (17, 5312, 3) code (1991), described in G. Cohen, I. Honkala, S. Litsyn and A. Lobstein, Covering Codes, North-Holland (1997) p. 58."
+  date: "1991"
+  notes: "Not read. Brouwer's table credits Etzion with A(18,4) >= 5312 (1991), with the description in Covering Codes; the Litsyn-Rains-Sloane table cites a personal communication of 1992. Date is the year only."
+  added_by: daniel-munro
+
+kaikkonen-1998:
+  string: "M.K. Kaikkonen, Codes from affine permutation groups, Designs, Codes and Cryptography 15 (1998) 183-186."
+  date: "1998-11"
+  doi: "https://doi.org/10.1023/A:1008315701179"
+  notes: "Read. Table 1 gives codes from affine permutation groups proving A(22,10) >= 50, A(23,10) >= 76, A(25,10) >= 166, A(26,10) >= 270, A(29,10) >= 1460 and A(28,12) >= 178 (received 1997-05-01). The Litsyn-Rains-Sloane table credits it, citing a 1997 preprint, with A(25,10) >= 176 rather than 166; Brouwer's table had 176 by 2001, so the 176 row cites that table as its source."
+  added_by: daniel-munro
+
+ostergard-baicheva-kolev-1999:
+  string: "P.R.J. Östergård, T. Baicheva and E. Kolev, Optimal binary one-error-correcting codes of length 10 have 72 codewords, IEEE Transactions on Information Theory 45 (1999) 1229-1231."
+  date: "1999-05"
+  doi: "https://doi.org/10.1109/18.761273"
+  notes: "Not read (paywalled). Agrell, Vardy and Zeger (2001) and Brouwer's table credit it with A(11,4) <= 72 and A(12,4) <= 144, by computer search."
+  added_by: daniel-munro
+
+agrell-vardy-zeger-2001:
+  string: "E. Agrell, A. Vardy and K. Zeger, A table of upper bounds for binary codes, IEEE Transactions on Information Theory 47 (2001) 3004-3006."
+  date: "2001-03-02"
+  url: "https://publications.lib.chalmers.se/records/fulltext/14987/local_14987.pdf"
+  doi: "https://doi.org/10.1109/18.959279"
+  notes: "Submitted 2001-02-28; dated by the web version of its table (2001-03-02, per the table history of the authors' web tables); published November 2001. Read the Chalmers copy. Table I: bounds on A(n,d) for n <= 28, with new upper bounds A(21,4) <= 43689, A(22,4) <= 87378, A(22,6) <= 6941 and A(23,4) <= 173491, and all upper bounds for n = 25 to 28 (lower bounds taken from Litsyn's table). Section II credits A(24,4) <= 344308 to Johnson (1971), A(18,8) <= 72, A(21,10) <= 48 and A(22,10) <= 88 to van Pul (1982), A(25,12) <= 56 and A(26,12) <= 98 to Honkala (1987), and A(11,4) <= 72 and A(12,4) <= 144 to Östergård, Baicheva and Kolev (1999)."
+  added_by: daniel-munro
+
+mounits-etzion-litsyn-2001:
+  string: "B. Mounits, T. Etzion and S. Litsyn, Improved upper bounds on sizes of codes, preprint, May 2001."
+  date: "2001-05"
+  notes: "Not read (not online). Brouwer's table and the Agrell-Vardy-Zeger web tables (updates of 2001-06-01) credit it with A(23,4) <= 173015, A(26,6) <= 84260, A(27,6) <= 157286, A(25,8) <= 5557, A(26,8) <= 9673 and A(26,10) <= 990. Published as mounits-etzion-litsyn-2002."
+  added_by: daniel-munro
+
+mounits-etzion-litsyn-2002:
+  string: "B. Mounits, T. Etzion and S. Litsyn, Improved upper bounds on sizes of codes, IEEE Transactions on Information Theory 48 (2002) 880-886."
+  date: "2002-04"
+  doi: "https://doi.org/10.1109/18.992776"
+  notes: "Not read (paywalled). Brouwer's table credits the published version with A(21,4) <= 43688, A(25,4) <= 599184, A(27,6) <= 157285, A(26,8) <= 9672, A(28,8) <= 32204 and A(26,10) <= 989. The Agrell-Vardy-Zeger web tables also mark A(22,4) <= 87376, A(26,4) <= 1198368, A(27,4) <= 2396736 and A(28,4) <= 4793472 as from it (twice the bounds for n - 1)."
+  added_by: daniel-munro
+
+ostergard-2003:
+  string: "P.R.J. Östergård, Two new four-error-correcting binary codes, Designs, Codes and Cryptography 36 (2005) 327-329."
+  date: "2003-08"
+  doi: "https://doi.org/10.1007/s10623-004-1723-3"
+  notes: "Read. Unions of cosets of linear codes of dimension 3, given by generator matrices and coset leaders, proving A(21,9) = A(22,10) >= 64 and A(22,9) = A(23,10) >= 80 (received 2003-06-24). Dated by Brouwer's table, which lists it as a 2003 preprint in its version of 2003-08-18."
+  added_by: daniel-munro
+
+elssel-zimmermann-2003:
+  string: "K. Elssel and K.-H. Zimmermann, Two new nonlinear binary codes, IEEE Transactions on Information Theory 51 (2005) 1189-1190."
+  date: "2003-08"
+  doi: "https://doi.org/10.1109/TIT.2004.842767"
+  notes: "Not read (paywalled). Brouwer's table lists it as a preprint in its version of 2003-08-18, which dates it, crediting A(26,10) >= 384; A(25,10) >= 192 appears in the table at the same time, and Schrijver (2005, Section II) credits both to it."
+  added_by: daniel-munro
+
+schrijver-2004:
+  string: "A. Schrijver, New code upper bounds from the Terwilliger algebra and semidefinite programming, IEEE Transactions on Information Theory 51 (2005) 2859-2866 (preprint 2004)."
+  date: "2004-03"
+  url: "https://ir.cwi.nl/pub/14098/14098B.pdf"
+  doi: "https://doi.org/10.1109/TIT.2005.851748"
+  notes: "Read the CWI copy. Table I: A(19,6) <= 1280, A(23,6) <= 13766, A(25,6) <= 47998, A(19,8) <= 142, A(20,8) <= 274, A(25,8) <= 5477, A(27,8) <= 17768, A(28,8) <= 32151, A(22,10) <= 87, A(25,10) <= 503, A(26,10) <= 886. Dated by Schrijver's personal communication of March 2004 reported in Brouwer's table, which gave A(25,6) <= 48008 and A(26,10) <= 859 for the last two; Brouwer notes that the preprint improved the first to 47998 but worsened the second to 886, so 859 has no row. Laurent's preprint of 2005-01-24 already quotes 47998."
+  added_by: daniel-munro
+
+laurent-2005:
+  string: "M. Laurent, Strengthened semidefinite programming bounds for codes, Mathematical Programming 109 (2007) 239-261."
+  date: "2005-01-24"
+  url: "https://optimization-online.org/wp-content/uploads/2005/02/1055.pdf"
+  doi: "https://doi.org/10.1007/s10107-006-0030-3"
+  notes: "Read the preprint dated 2005-01-24 (Optimization Online). Section 3.3.4 (table on p. 16): A(20,8) <= 273 and A(25,6) <= 47997, one better than Schrijver's bound."
+  added_by: daniel-munro
+
+mounits-etzion-litsyn-2005:
+  string: "B. Mounits, T. Etzion and S. Litsyn, New upper bounds on codes via association schemes and linear programming, Advances in Mathematics of Communications 1 (2007) 173-195, arXiv:cs/0508107."
+  date: "2005-08-24"
+  url: "https://arxiv.org/abs/cs/0508107"
+  doi: "https://doi.org/10.3934/amc.2007.1.173"
+  notes: "Read arXiv v1 (titled New upper bounds on A(n,d)). A(22,3) <= 172361 and A(24,5) <= 47538 (after Theorem 8) and A(21,3) <= 87333 (after Theorem 11), so A(23,4) <= 172361, A(25,6) <= 47538 and A(22,4) <= 87333."
+  added_by: daniel-munro
+
+haas-2008:
+  string: "W. Haas, On the failing cases of the Johnson bound for error-correcting codes, Electronic Journal of Combinatorics 15 (2008) #R55."
+  date: "2008-04-18"
+  url: "https://www.combinatorics.org/ojs/index.php/eljc/article/view/v15i1r55"
+  doi: "https://doi.org/10.37236/779"
+  notes: "Submitted 2008-03-04, published 2008-04-18. Read. A(19,3) <= 26168 and A(27,3) <= 4792950, so A(20,4) <= 26168 and A(28,4) <= 4792950."
+  added_by: daniel-munro
+
+gijswijt-schrijver-2009:
+  string: "D.C. Gijswijt and A. Schrijver, A(20,8) = 256 by semidefinite programming, personal communication from A. Schrijver to A.E. Brouwer (2009), reported in Brouwer's table of general binary codes."
+  date: "2009"
+  notes: "Brouwer's table: A(20,8) = 256, via semidefinite programming by Gijswijt and Schrijver (pers. comm. A. Schrijver, 2009). Published in gijswijt-mittelmann-schrijver-2010. Date is the year only."
+  added_by: daniel-munro
+
+gijswijt-mittelmann-schrijver-2010:
+  string: "D.C. Gijswijt, H.D. Mittelmann and A. Schrijver, Semidefinite code bounds based on quadruple distances, IEEE Transactions on Information Theory 58 (2012) 2697-2705, arXiv:1005.4959."
+  date: "2010-05-26"
+  url: "https://arxiv.org/abs/1005.4959"
+  doi: "https://doi.org/10.1109/TIT.2012.2184845"
+  notes: "Read arXiv v1. Table 1 (p. 3): new upper bounds A(18,6) <= 673, A(19,6) <= 1237, A(20,6) <= 2279, A(23,6) <= 13674, A(19,8) <= 135, A(20,8) <= 256, A(25,8) <= 5421, A(26,8) <= 9275, A(21,10) <= 47, A(22,10) <= 84, A(24,10) <= 268, A(25,10) <= 466, A(26,10) <= 836, A(27,10) <= 1585, A(25,12) <= 55, A(26,12) <= 96. The published version adds A(27,8) <= 17099 and A(28,10) <= 2817 (gijswijt-mittelmann-schrijver-2012)."
+  added_by: daniel-munro
+
+gijswijt-mittelmann-schrijver-2012:
+  string: "D.C. Gijswijt, H.D. Mittelmann and A. Schrijver, Semidefinite code bounds based on quadruple distances, IEEE Transactions on Information Theory 58 (2012) 2697-2705 (published version)."
+  date: "2012-05"
+  doi: "https://doi.org/10.1109/TIT.2012.2184845"
+  notes: "Not read (paywalled). Brouwer's table credits the published version with A(27,8) <= 17099 and A(28,10) <= 2817, which aren't in arXiv v1 (gijswijt-mittelmann-schrijver-2010). Brouwer's table showed A(27,8) <= 17099 from its version of 2013-01-15 and A(28,10) <= 2817 from 2014-07-01."
+  added_by: daniel-munro
+
+ostergard-2011:
+  string: "P.R.J. Östergård, On the size of optimal three-error-correcting binary codes of length 16, IEEE Transactions on Information Theory 57 (2011) 6824-6826."
+  date: "2011-01"
+  doi: "https://doi.org/10.1109/TIT.2011.2144955"
+  notes: "Not read (paywalled). Brouwer's table credits it (as a preprint of January 2011, listed in its version of 2011-01-15) with A(17,8) = 36."
+  added_by: daniel-munro
+
+van-der-zee-2012:
+  string: "H. van der Zee, A(26,8) >= 4104, personal communication to A.E. Brouwer (2012-01-29), reported in Brouwer's table of general binary codes."
+  date: "2012-01-29"
+  notes: "Brouwer's table: the lower bound A(26,8) >= 4104 is due to Henk van der Zee (pers. comm., 29 Jan 2012). No public code found."
+  added_by: daniel-munro
+
+kim-toan-2012:
+  string: "H.K. Kim and P.T. Toan, Improved semidefinite programming bound on sizes of codes, IEEE Transactions on Information Theory 59 (2013) 7337-7345, arXiv:1212.3467."
+  date: "2012-12-14"
+  url: "https://arxiv.org/abs/1212.3467"
+  doi: "https://doi.org/10.1109/TIT.2013.2277714"
+  notes: "Read arXiv v1. Abstract and Section 1: A(18,8) <= 71 and A(19,8) <= 131."
+  added_by: daniel-munro
+
+ostergard-2013:
+  string: "P.R.J. Östergård, On optimal binary codes with unbalanced coordinates, Applicable Algebra in Engineering, Communication and Computing 24 (2013) 197-200."
+  date: "2013-06-28"
+  doi: "https://doi.org/10.1007/s00200-013-0189-9"
+  notes: "Read. Theorem 3: A(17,7) = A(18,8) <= 68, by classifying codes with unbalanced coordinates. Dated by its online publication."
+  added_by: daniel-munro
+
+milshtein-2015:
+  string: "M. Milshtein, A new binary code of length 16 and minimum distance 3, Information Processing Letters 115 (2015) 975-976."
+  date: "2015-07-09"
+  doi: "https://doi.org/10.1016/j.ipl.2015.07.001"
+  notes: "Read. A (16, 2816, 3) code, so A(17,4) >= 2816, by the construction (1) of the paper from a (16, 2720, 3) code. Received 2015-05-29, online 2015-07-09."
+  added_by: daniel-munro
+
+laaksonen-ostergard-2016:
+  string: "A. Laaksonen and P.R.J. Östergård, Constructing error-correcting binary codes using transitive permutation groups, Discrete Applied Mathematics 233 (2017) 65-70, arXiv:1604.06022."
+  date: "2016-04-20"
+  url: "https://arxiv.org/abs/1604.06022v1"
+  doi: "https://doi.org/10.1016/j.dam.2017.08.022"
+  notes: "Read arXiv v1: a (21, 81920, 3) code from a permutation group of degree 42 and 16 orbit representatives, and its (20, 40960, 3) shortening, so A(22,4) >= 81920 and A(21,4) >= 40960. Later versions: laaksonen-ostergard-2016-v2 and -v3."
+  added_by: daniel-munro
+
+laaksonen-ostergard-2016-v2:
+  string: "A. Laaksonen and P.R.J. Östergård, Constructing error-correcting binary codes using transitive permutation groups, arXiv:1604.06022v2."
+  date: "2016-04-25"
+  url: "https://arxiv.org/abs/1604.06022v2"
+  notes: "Read. Adds A(17,3) >= 5632, so A(18,4) >= 5632, improving 5312."
+  added_by: daniel-munro
+
+laaksonen-ostergard-2016-v3:
+  string: "A. Laaksonen and P.R.J. Östergård, Constructing error-correcting binary codes using transitive permutation groups, arXiv:1604.06022v3."
+  date: "2016-07-18"
+  url: "https://arxiv.org/abs/1604.06022v3"
+  notes: "Read. Table 1 and Section 3: A(24,4) >= 327680 (hence A(23,4) >= 163840 by shortening), A(24,10) >= 136 and A(25,6) >= 17920 (a (24, 17920, 5) code), each with group generators and orbit representatives; Table 1 gives the old bounds 294912, 147456, 128 and 16384 as from Best et al. (1978)."
+  added_by: daniel-munro
+
+ostergard-2018:
+  string: "P.R.J. Östergård, The sextuply shortened binary Golay code is optimal, Designs, Codes and Cryptography 87 (2019) 341-347."
+  date: "2018-08-13"
+  doi: "https://doi.org/10.1007/s10623-018-0532-z"
+  notes: "Read. Theorem 3.1: A(18,8) = 64, and A(19,8) = 128, computer-aided. Its introduction confirms the earlier steps A(18,8) <= 74 (Best et al.) and 72 (van Pul). Dated by its online publication."
+  added_by: daniel-munro
+
+milshtein-2019:
+  string: "M. Milshtein, A new two-error-correcting binary code of length 16, Cryptography and Communications 12 (2020) 71-75."
+  date: "2019-04-24"
+  doi: "https://doi.org/10.1007/s12095-019-00365-7"
+  notes: "Read. A (16, 258, 5) code, so A(17,6) >= 258: 129 words found by tabu search, listed in Table 1, with their complements. Brouwer's version of 2019-03-28 already listed the bound from Milshtein's email of 2018-11-27. Dated by the paper's online publication."
+  added_by: daniel-munro
+
+tseng-lai-yu-2022:
+  string: "P.-C. Tseng, C.-Y. Lai and W.-H. Yu, Semidefinite programming bounds for binary codes from a split Terwilliger algebra, Designs, Codes and Cryptography 91 (2023) 3241-3262, arXiv:2203.06568."
+  date: "2022-03-13"
+  url: "https://arxiv.org/abs/2203.06568"
+  doi: "https://doi.org/10.1007/s10623-023-01250-4"
+  notes: "Read arXiv v1 and v4. A(18,4) <= 6551, verified with an error bound (Theorem 19 in v4). Versions 1 to 3 also report A(19,4) <= 13087 numerically, which the authors couldn't verify; v4 drops it from the abstract, and it has no row."
+  added_by: daniel-munro
+
+ota-osa-harada-2026:
+  string: "K. Ota, T. Osa and T. Harada, Three improved lower bounds for binary error-correcting codes, arXiv:2610.11609."
+  date: "2026-10-08"
+  url: "https://arxiv.org/abs/2610.11609"
+  notes: "Read. Proposition 3.1 and Table 1: (22, 84, 9), (24, 196, 9) and (25, 65, 11) codes, listed in full in Section 4, so A(23,10) >= 84, A(25,10) >= 196 and A(26,12) >= 65. Previous bounds 80 (Östergård 2005), 192 (Elssel and Zimmermann 2005) and 64 (Levenshtein 1960)."
+  added_by: daniel-munro
+
+milshtein-2026:
+  string: "M. Milshtein, Four new single-error-correcting binary codes, arXiv:2610.23626, with generator matrices and coset leaders at https://doi.org/10.5281/zenodo.21633500."
+  date: "2026-10-16"
+  url: "https://arxiv.org/abs/2610.23626"
+  notes: "Read. Table 1: (16, 3072, 3), (17, 6144, 3), (18, 12288, 3) and (19, 24576, 3) codes, unions of cosets of linear codes found by tabu search, so A(17,4) >= 3072, A(18,4) >= 6144, A(19,4) >= 12288 and A(20,4) >= 24576. arXiv v1 submitted 2026-10-16 15:33 UTC; the Zenodo record was created 2026-10-16 15:21 UTC. Brouwer's table credits A(18,4) >= 6144 to Sanchez (email of 2026-10-17) and calls Milshtein's A(20,4) >= 24576 simultaneous."
+  added_by: daniel-munro
+
+sanchez-2026:
+  string: "O. Sanchez, A(18,4) >= 6144, personal communication to A.E. Brouwer (email, 2026-10-17), reported in Brouwer's table of general binary codes."
+  date: "2026-10-17"
+  notes: "Brouwer's table: the Gray image of a Z4 code of length 9 and minimum Lee distance 4, made of 96 cosets of a 64-element submodule with all entries in {0,2}. One day after Milshtein's arXiv:2610.23626 (A(17,3) >= 6144), so it has no row."
+  added_by: daniel-munro
+
+chen-2026:
+  string: "Z. Chen, new lower bounds on A(n,d), personal communication to A.E. Brouwer (email, 2026-10-21), reported in Brouwer's table of general binary codes."
+  date: "2026-10-21"
+  notes: "Brouwer's table: A(28,12) >= 192, A(21,6) >= 3072, A(27,6) >= 81920 and A(28,6) >= 139264. The table's A(25,6) >= 20480 and A(26,6) >= 40960, which its text doesn't explain, follow from A(27,6) >= 81920 by shortening (A(n-1,d) >= A(n,d)/2); they are credited here as corollaries. No public paper or code found."
+  added_by: daniel-munro
+
+xia-2026-bounds:
+  string: "H. Xia, Research notes on sixteen new bounds and exact values: certificates and commitments, Zenodo research note, November 2026."
+  date: "2026-11-28"
+  doi: "https://doi.org/10.5281/zenodo.24618870"
+  notes: "Upper bounds for the Tammes problem on S^2 at N = 17, 18, 19, 21 (exact three-point SDP certificates, degrees d = 10, 12); rectilinear crossing numbers cr(K65) <= 249,950 and cr(K87) <= 828,123 (point sets attached); degree-diameter N(19,7) >= 44,085,528 and N(20,7) >= 63,195,150 (Cayley graphs attached); and exact values, with the evidence given only as SHA-256 commitments until a later paper: a(8) = 4,132,609 affine line arrangements, and map folding counts for 5 x 9, 4 x 11, 6 x 8, 5 x 10, 4 x 12 and 3 x 15."
+  added_by: ramuza0113-sketch
+
+hashimoto-2026-spherical-codes:
+  string: "K. Hashimoto, Algebraic Positivity, Arnoldi-Fekete Conditioning, and Denominator-Bounded Rational Semidefinite Certificates for Spherical Codes and Kissing Numbers, Zenodo preprint, December 2026."
+  date: "2026-12-04"
+  doi: "https://doi.org/10.5281/zenodo.24815980"
+  url: "https://github.com/ramuza0113-sketch/kissing-spherical-lean4"
+  notes: "Tables 3 and 4: exact-rational SDD-SOS three-point SDP upper bounds verified with 0/1 polynomial residuals over Q in verify_all_certificates.py (archived at doi:10.5281/zenodo.24816068): tau(13) <= 2063, tau(14) <= 3173, tau(17) <= 10974 (d = 21) and Tammes upper bounds on S^2 for N = 16..23 (d = 12, 13), with 5-decimal degree ceilings certified in exact Fraction arithmetic."
+  added_by: ramuza0113-sketch
+
+chappell-2026-rcn-records:
+  string: "R. Chappell, Improved upper bounds for the rectilinear crossing number of K_n, GitHub repository rhyschappell/rcn-records (August 4, 2026)"
+  date: "2026-08-04"
+  url: "https://github.com/rhyschappell/rcn-records"
+  notes: "A point set for each n from 3 to 100, improving 58 of the values in Aichholzer's table by 1 to 124 crossings (1002 in all), dated by the repository's only commit (c711665). The README says they were found by an autoresearch-style search with an AI model (Fable 5): remove a point and re-insert it at the best position found. The 73 sets for 28 <= n <= 100 were recounted here on 2026-12-04 and match the repository's table. Cited by xia-2026-bounds."
+  added_by: himin397
+
+# Ternary covering codes K_3(n,R)
+
+keri-ternary-covering-table:
+  string: "G. Kéri, Tables for bounds on covering codes: Bounds on K3(n,R), http://www.sztaki.hu/~keri/codes/3_tables.pdf (last updated 2011-11-21), retrieved 2026-12-04, with earlier versions from 2004-10-18 on read through the Internet Archive."
+  date: "2011-11-21"
+  url: "http://www.sztaki.hu/~keri/codes/3_tables.pdf"
+  notes: "Lower and upper bounds on K3(n,R) for n <= 14, with a letter key to the sources, a bibliography (biblio.pdf) and a list of updates since 2004-12-20 on the index page (http://www.sztaki.hu/~keri/codes/index.htm). The table hasn't changed since the update of 2011-11-21 (K3(13,4) <= 335); the copy retrieved on 2026-12-04 is the same as Internet Archive copies from 2012-03-26 on. Versions of 2004-10-18, 2007-07-09 and 2009-11-04 were compared to recover earlier bounds. Bounds keyed 'y, improved sphere-covering bound' have no source named, and unmarked bounds are trivial."
+  added_by: daniel-munro
+
+taussky-todd-1948:
+  string: "O. Taussky and J. Todd, Covering theorems for groups, Annales de la Société Polonaise de Mathématique 21 (1948) 303-305."
+  date: "1948"
+  notes: "Not read. Kéri's table credits it with K3(3,1) = 5. The Cohen-Litsyn-Lobstein-Mattson survey (1997, Table C) credits K3(3,1) = 5 to Kalbfleisch and Stanton (1969) instead."
+  added_by: daniel-munro
+
+virtakallio-1947:
+  string: "J. Virtakallio, football pool system for 11 matches, Veikkaaja 27, 28 and 33 (1947)."
+  date: "1947"
+  notes: "Not read (a Finnish football pool magazine). Hämäläinen and Rankinen (1991, p. 85 and Table I) say Virtakallio published a ternary code of length 11 with 729 codewords and covering radius 2 here, the ternary Golay code, so K3(11,2) <= 729; the Cohen-Litsyn-Lobstein-Mattson survey (1997, Table C) also names Virtakallio 1947."
+  added_by: daniel-munro
+
+veikkaaja-1949:
+  string: "Football pool system for 12 matches (author unknown), Veikkaaja 28 (1949)."
+  date: "1949"
+  notes: "Not read. Hämäläinen and Rankinen (1991), Table I (code X1, 'the author unknown: VE 28/49'), credit it with K3(12,1) <= 29889, the bound that Östergård (1994, Table I) improved to 27702."
+  added_by: daniel-munro
+
+lahtinen-1960:
+  string: "A. Lahtinen, football pool system, Veikkaaja 47 (1960)."
+  date: "1960"
+  notes: "Not read. Östergård (1999), Table I (key a) and acknowledgment, credits Aarne Lahtinen (1960) with a (3,12,54)5 code, so K3(12,5) <= 54, reported to him by H. Hämäläinen. Kéri's table credits this bound to Östergård (1991 and 1992)."
+  added_by: daniel-munro
+
+veikkaaja-1961:
+  string: "Football pool system (author unknown), Veikkaaja 1 (1961)."
+  date: "1961"
+  notes: "Not read. Hämäläinen and Rankinen (1991), Table I (code X2, 'VE 1/61'), credit it with K3(6,2) <= 17."
+  added_by: daniel-munro
+
+kamps-van-lint-1967:
+  string: "H.J.L. Kamps and J.H. van Lint, The football pool problem for 5 matches, Journal of Combinatorial Theory 3 (1967) 315-325."
+  date: "1967"
+  doi: "https://doi.org/10.1016/S0021-9800(67)80102-9"
+  notes: "Read. Theorem 2.1: K3(5,1) = 27 (the lower bound; 27 words follow from the Hamming code of length 4), answering a question of Taussky and Todd."
+  added_by: daniel-munro
+
+heikkonen-1967:
+  string: "H. Heikkonen, football pool system for 10 matches, Veikkaaja 10 (1967)."
+  date: "1967"
+  notes: "Not read. Hämäläinen and Rankinen (1991), Table I (code E1, 'Heimo Heikkonen: VE 10/67'), credit it with K3(10,1) <= 3645, which Blokhuis and Lam (1984) found independently and which Kéri's table credits to them."
+  added_by: daniel-munro
+
+kamps-van-lint-1970:
+  string: "H.J.L. Kamps and J.H. van Lint, A covering problem, in: Combinatorial Theory and its Applications (Balatonfüred, 1969), Colloquia Mathematica Societatis János Bolyai 4 (1970) 679-685."
+  date: "1970"
+  notes: "Not read. Blokhuis and Lam (1984), Wille (1987) and Östergård (1999, p. 56) credit it with K3(9,1) <= 2 * 3^6 = 1458, by what became the matrix method. The colloquium was held in 1969."
+  added_by: daniel-munro
+
+himberg-1970:
+  string: "J. Himberg, football pool systems in Valiosysteemit 1970 (Helsinki, 1970)."
+  date: "1970"
+  notes: "Not read (a Finnish book of football pool systems). Hämäläinen and Rankinen (1991, p. 85 and Table I, code J1) credit it with a ternary code of length 7, 189 words and covering radius 1 (K3(7,1) <= 189, the record until van Laarhoven et al.'s 186) and with K3(5,2) <= 8."
+  added_by: daniel-munro
+
+ericson-1974:
+  string: "A. Ericson, football pool system in Tipslyktan 3 (Vordingborg, Denmark, 1974)."
+  date: "1974"
+  notes: "Not read. Hämäläinen and Rankinen (1991), Table I (code A2, 'Arne Ericson: TL74'), credit it with K3(11,3) <= 243."
+  added_by: daniel-munro
+
+weber-1983:
+  string: "E.W. Weber, On the football pool problem for 6 matches: a new upper bound, Journal of Combinatorial Theory, Series A 35 (1983) 106-108."
+  date: "1982-02-01"
+  doi: "https://doi.org/10.1016/0097-3165(83)90032-8"
+  notes: "Read. K3(6,1) <= 79, by a construction from Hamming codes (pp. 106-108). Its closing remark that 'we could show' K3(6,1) >= 63, by methods like Kamps and van Lint's, has no proof, and is left out here as Östergård and Wassermann (2002) and the Cohen-Litsyn-Lobstein-Mattson survey describe it. Dated by its received date."
+  added_by: daniel-munro
+
+fernandes-rechtschaffen-1983:
+  string: "H. Fernandes and E. Rechtschaffen, The football pool problem for 7 and 8 matches, Journal of Combinatorial Theory, Series A 35 (1983) 109-114."
+  date: "1983"
+  notes: "Not read. Wille (1987, Table I) and van Laarhoven et al. (1989) credit it with K3(8,1) <= 567. Its bound for 7 matches was not better than Himberg's 189 of 1970, since van Laarhoven et al. call 216 (Blokhuis and Lam) the best published bound."
+  added_by: daniel-munro
+
+blokhuis-lam-1984:
+  string: "A. Blokhuis and C.W.H. Lam, More coverings by rook domains, Journal of Combinatorial Theory, Series A 36 (1984) 240-244."
+  date: "1982-06-18"
+  doi: "https://doi.org/10.1016/0097-3165(84)90010-4"
+  notes: "Read. Generalizes the method of Kamps and van Lint (Theorem 2.1, the matrix method), giving K3(7,1) <= 216 (S and the 4 x 7 matrix on p. 242) and K3(10,1) <= 5 * 3^6 = 3645 (Example 4.2, with the matrix on p. 243). Neither is in the history here: Himberg's K3(7,1) <= 189 (1970) and Heikkonen's K3(10,1) <= 3645 (1967) were earlier in football pool publications, according to Hämäläinen and Rankinen (1991); Kéri's table credits 3645 to this paper. Dated by its received date."
+  added_by: daniel-munro
+
+rankinen-1986:
+  string: "S. Rankinen, football pool system in Stora Tipsboken (Stockholm, 1986)."
+  date: "1986"
+  notes: "Not read. Hämäläinen and Rankinen (1991), Table I (code R3, 'Seppo Rankinen: ST86'), credit it with K3(9,3) <= 54."
+  added_by: daniel-munro
+
+wille-1987:
+  string: "L.T. Wille, The football pool problem for 6 matches: a new upper bound obtained by simulated annealing, Journal of Combinatorial Theory, Series A 45 (1987) 171-177."
+  date: "1986-08-20"
+  doi: "https://doi.org/10.1016/0097-3165(87)90012-4"
+  notes: "Read. K3(6,1) <= 74 by simulated annealing, with the code shown in Fig. 2. Its Table I gives the earlier upper bounds: 79 for n = 6 (Weber), 216 for n = 7 (Blokhuis and Lam), 567 for n = 8 (Fernandes and Rechtschaffen) and 2 * 3^6 for n = 9 (Kamps and van Lint 1969). Dated by its received date."
+  added_by: daniel-munro
+
+ostergard-1988:
+  string: "P.R.J. Östergård, football pool system, Veikkaus-Lotto 21 (1988)."
+  date: "1988"
+  notes: "Not read (a Finnish football pool magazine). Hämäläinen and Rankinen (1991), Table I (code P2, 'Patric Östergård: VL 21/88'), credit it with K3(7,2) <= 34. Kéri's table credits this bound to Östergård and Hämäläinen (1993), whose Table 3 lists such a code."
+  added_by: daniel-munro
+
+van-laarhoven-et-al-1989:
+  string: "P.J.M. van Laarhoven, E.H.L. Aarts, J.H. van Lint and L.T. Wille, New upper bounds for the football pool problem for 6, 7, and 8 matches, Journal of Combinatorial Theory, Series A 52 (1989) 304-312."
+  date: "1988-03-02"
+  doi: "https://doi.org/10.1016/0097-3165(89)90036-8"
+  notes: "Read. K3(6,1) <= 73 (code in Fig. 1, p. 306), K3(7,1) <= 186 (two codes, Fig. 2, p. 307) and K3(8,1) <= 486 (S and matrix A, eqs. (5)-(6) on p. 309, Fig. 3; Theorem 1, p. 311), by simulated annealing, improving 74 (Wille), 216 (Blokhuis and Lam) and 567 (Fernandes and Rechtschaffen). It mentions unpublished Finnish codes of 1958 with 189 and 546 words for 7 and 8 matches. Hämäläinen and Rankinen (1991) note that Östergård found a 73-word code independently (Veikkaus-Lotto 6/88). The three codes are transcribed in A. Florath's Lean library (florath-2026; github.com/florath/covering-codes-lean, CoveringCodes/Database/Sources/VanLaarhoven1989), where they're checked to have covering radius 1. Dated by its received date."
+  added_by: daniel-munro
+
+ostergard-1989:
+  string: "P.R.J. Östergård, football pool system, Veikkaus-Lotto 7 (1989)."
+  date: "1989"
+  notes: "Not read. Hämäläinen and Rankinen (1991), Table I (code P5, 'Patric Östergård: VL 7/89'), credit it with K3(9,2) <= 219, which Östergård derived from seminormal codes in his IEEE paper of 1991 (as the Cohen-Litsyn-Lobstein-Mattson survey, Example 5.12, describes)."
+  added_by: daniel-munro
+
+florath-2026:
+  string: "A. Florath, Formal foundations and proof-carrying certificates for q-ary covering codes in Lean 4, arXiv:2606.09600 (2026)."
+  date: "2026-06-08"
+  url: "https://arxiv.org/abs/2606.09600"
+  notes: "Formalizes the Hamming-ball volume, the sphere-covering bound and small exact cases of K_q(n,R) in Lean, with the library at github.com/florath/covering-codes-lean (BSD 3-Clause). Gives no new ternary bounds. The Lean proofs of the sphere-covering bound and of K3(3,1) >= 5 here follow it."
+  added_by: daniel-munro
+
+chen-honkala-1990:
+  string: "W. Chen and I.S. Honkala, Lower bounds for q-ary covering codes, IEEE Transactions on Information Theory 36 (1990) 664-671."
+  date: "1990"
+  doi: "https://doi.org/10.1109/18.54887"
+  notes: "Not read. The Cohen-Litsyn-Lobstein-Mattson survey (1997, Table C, key f) credits it with K3(7,2) >= 26, K3(10,2) >= 323, K3(12,2) >= 1919, K3(13,2) >= 5062, K3(6,3) >= 6, K3(10,3) >= 57 and K3(12,3) >= 282 (keyed 'y, improved sphere-covering bound' by Kéri), and Habsieger (J. Théor. Nombres Bordeaux 1996) credits it with K3(7,1) >= 147. The 2004 version of Kéri's table credits it with K3(13,6) >= 11."
+  added_by: daniel-munro
+
+hamalainen-rankinen-1991:
+  string: "H. Hämäläinen and S. Rankinen, Upper bounds for football pool problems and mixed covering codes, Journal of Combinatorial Theory, Series A 56 (1991) 84-95."
+  date: "1991"
+  doi: "https://doi.org/10.1016/0097-3165(91)90024-B"
+  notes: "Read. Table I (pp. 91-93) gives upper bounds on K(t,b,R) for t + b <= 13 and R <= 3, most collected from Finnish and Swedish football pool magazines and books, with the originators listed in the note on pp. 93-94; constructions (a)-(i) are in Section 2 (pp. 86-89), and the magazine codes aren't listed. For ternary codes it gives K3(8,2) <= 81, K3(10,2) <= 558 (Östergård, unpublished), K3(6,3) <= 6, K3(7,3) <= 12, K3(8,3) <= 27, K3(10,3) <= 108 and K3(13,3) <= 1215 (Hämäläinen, unpublished) as its own or first published, and credits K3(5,2) <= 8 and K3(7,1) <= 189 to Himberg (1970), K3(6,2) <= 17 to Veikkaaja 1/1961, K3(7,2) <= 34 and K3(9,2) <= 219 to Östergård (Veikkaus-Lotto 1988 and 1989), K3(9,3) <= 54 to Rankinen (1986), K3(10,1) <= 3645 to Heikkonen (1967), K3(11,2) <= 729 to Virtakallio (1947), K3(11,3) <= 243 to Ericson (1974) and K3(12,1) <= 29889 to Veikkaaja 28/1949. Received 1987-09-04, but it cites magazine issues of 1989, so it's dated by publication."
+  added_by: daniel-munro
+
+ostergard-1991:
+  string: "P.R.J. Östergård, Upper bounds for q-ary covering codes, IEEE Transactions on Information Theory 37 (1991) 660-664 (correction p. 1738)."
+  date: "1991"
+  doi: "https://doi.org/10.1109/18.79926"
+  notes: "Not read. Kéri's table credits 'Östergård, 1991 and 1992' with K3(9,2) <= 219, K3(9,3) <= 54, K3(10,3) <= 108, K3(13,3) <= 1215, K3(14,3) <= 2187, K3(9,4) <= 18, K3(10,4) <= 36, K3(11,4) <= 81, K3(12,4) <= 204, K3(13,4) <= 408, K3(14,4) <= 729, K3(9,5) <= 6, K3(10,5) <= 12, K3(11,5) <= 27, K3(12,5) <= 54, K3(12,6) <= 18, K3(12,7) <= 6, K3(13,7) <= 12 and K3(14,7) <= 27. Östergård's own table (1999, Table I, unmarked entries) gives this paper K3(9,4) <= 18, K3(10,4) <= 36, K3(11,4) <= 81, K3(12,4) <= 204, K3(9,5) <= 6, K3(10,5) <= 12, K3(11,5) <= 27, K3(12,6) <= 18, K3(12,7) <= 6, K3(13,7) <= 12 and K3(14,7) <= 27, and K3(13,4) <= 408 and K3(14,4) <= 729 to the 1992 paper (ostergard-1992); K3(12,5) <= 54 is Lahtinen's (1960). K3(9,2) <= 219, K3(9,3) <= 54, K3(10,3) <= 108 and K3(13,3) <= 1215 were already in Hämäläinen and Rankinen (1991) or the magazines it cites. Kéri and Östergård (2007, p. 76) confirm that Appendix A here proves K3(10,4) <= 36. K3(14,3) <= 2187 is left with this paper."
+  added_by: daniel-munro
+
+koschnick-1993:
+  string: "K.-U. Koschnick, A new upper bound for the football pool problem for nine matches, Journal of Combinatorial Theory, Series A 62 (1993) 162-167."
+  date: "1991-03-28"
+  doi: "https://doi.org/10.1016/0097-3165(93)90079-N"
+  notes: "Read. K3(9,1) <= 53 * 3^3 = 1431, improving Kamps and van Lint's 1458, by a matrix-method search; the matrix and the 53 words of S are in Table I (p. 166). Table II (p. 167) gives another solution for K3(7,1) <= 186. Dated by its received date."
+  added_by: daniel-munro
+
+ostergard-1992:
+  string: "P.R.J. Östergård, Further results on (k,t)-subnormal covering codes, IEEE Transactions on Information Theory 38 (1992) 206-210."
+  date: "1992"
+  doi: "https://doi.org/10.1109/18.108275"
+  notes: "Not read. Östergård (1999), Table I (reference [17]), credits it with K3(13,4) <= 408 and K3(14,4) <= 729 (and K3(13,3) <= 1215, which Hämäläinen and Rankinen 1991 already had). Bertolo, Östergård and Weakley (2004, Example 3.5) use its subnorm results to get K3(10,2) <= 555."
+  added_by: daniel-munro
+
+lo-zhang-1992:
+  string: "C. Lo and Z. Zhang, New lower bounds for K3(n,R) from linear inequalities, Communication Sciences Institute, University of Southern California, report (1992), 15 pp."
+  date: "1992"
+  notes: "Not read. Habsieger (1996) gives K3(14,2) >= 12193 and K3(14,4) >= 254 as Lo and Zhang's; the report is cited in Kéri's bibliography. The Cohen-Litsyn-Lobstein-Mattson survey (1997, Table C, key h) also credits Lo and Zhang (as submitted to IEEE Trans. Inform. Theory) with K3(9,3) >= 26 and K3(11,3) >= 119; these are left out, since the later tables of Bertolo, Östergård and Weakley (2004), Lang, Quistorff and Schneider (2008) and Kéri give 25 and 115 as the bounds before 2006 and 117 (2006) as an improvement."
+  added_by: daniel-munro
+
+ostergard-hamalainen-1993:
+  string: "P.R.J. Östergård and H.O. Hämäläinen, New upper bounds for binary/ternary mixed covering codes, Helsinki University of Technology, Digital Systems Laboratory, Research Report 22 (1993), 33 pp.; published as A new table of binary/ternary mixed covering codes, Designs, Codes and Cryptography 11 (1997) 151-178."
+  date: "1993-03"
+  notes: "Read the journal version (received 1993-11-18, revised 1996-05-21), which says it first appeared as the research report of March 1993; the report wasn't read. Theorem 11 (p. 157): K3(9,1) <= 1356 by an amalgamated direct sum, later improved to 1341 by Östergård's tabu search. Theorem 18 (p. 163): K3(5,2) = 8 by exhaustive computer search, also proved independently by Kolev and Landgev (Lecture Notes in Computer Science 781, 1994, 38-50). Table 2 (pp. 164-165) gives upper bounds as of 1996; for ternary codes they match Hämäläinen and Rankinen's except 1341 for n = 9 and Östergård's 9477 and 27702 for n = 11 and 12, R = 1. Table 3 lists codes in compressed notation, including K3(5,2) <= 8 (p. 168), K3(6,1) <= 73 and K3(6,2) <= 17 (p. 169) and K3(7,2) <= 34 and K3(8,2) <= 81 (p. 170). Kéri's table credits it with K3(5,2) >= 8 and K3(7,2) <= 34; the latter is credited here to Östergård's code of 1988. Östergård's table (1994) already gives 1356, so it may predate the report."
+  added_by: daniel-munro
+
+habsieger-1994:
+  string: "L. Habsieger, Lower bounds for q-ary coverings by spheres of radius one, Journal of Combinatorial Theory, Series A 67 (1994) 199-222."
+  date: "1994"
+  notes: "Not read. Habsieger (1996) credits it with K3(10,1) >= 2818, and his J. Théor. Nombres Bordeaux note (1996) with K3(7,1) >= 150. Östergård and Wassermann (2002) and the Cohen-Litsyn-Lobstein-Mattson survey say it proves K3(6,1) >= 60."
+  added_by: daniel-munro
+
+ostergard-1994:
+  string: "P.R.J. Östergård, New upper bounds for the football pool problem for 11 and 12 matches, Journal of Combinatorial Theory, Series A 67 (1994) 161-168."
+  date: "1992-02-19"
+  doi: "https://doi.org/10.1016/0097-3165(94)90010-8"
+  notes: "Read. Corollary 1: K3(11,1) <= 13 * 3^6 = 9477 (matrix and the 13 words of S, Theorem 2, p. 164); Theorem 3: K3(12,1) <= 38 * 3^6 = 27702 (matrix (1) and the 38 words of S, p. 166), found by simulated annealing. Table I (p. 162) gives the bounds before them, without saying which paper each comes from: lower bounds 63, 147, 393, 1048, 2814, 7767, 21395 and 165775 for n = 6, 7, 8, 9, 10, 11, 12 and 14, and upper bounds 1356, 10530 and 29889 for n = 9, 11 and 12. Dated by its received date."
+  added_by: daniel-munro
+
+cohen-litsyn-lobstein-mattson-1997:
+  string: "G.D. Cohen, S.N. Litsyn, A.C. Lobstein and H.F. Mattson, Jr., Covering radius 1985-1994, Applicable Algebra in Engineering, Communication and Computing 8 (1997) 173-239."
+  date: "1994-10-28"
+  notes: "Read. Table C (p. 181) gives lower and upper bounds on K3(n,R) for n <= 13 and R <= 3, with sources keyed: Chen-Honkala 1990 (f) for K3(7,2) >= 26, K3(10,2) >= 323, K3(12,2) >= 1919, K3(13,2) >= 5062, K3(6,3) >= 6, K3(10,3) >= 57 and K3(12,3) >= 282; Habsieger (j); Blass-Litsyn (k); Lo-Zhang (h); and upper bounds from Blokhuis-Lam, van Laarhoven et al., Hämäläinen-Rankinen, Östergård-Hämäläinen's 1993 report and Östergård's tabu search (K3(9,1) <= 1341). Examples 5.12-5.15 (p. 208) derive K3(9,2) <= 219, K3(10,2) <= 558 and K3(9,3) <= 54 from Östergård's seminormal codes. Received 1994-10-28 and revised 1996-05-28, so the table may include changes of 1996."
+  added_by: daniel-munro
+
+ostergard-1996:
+  string: "P.R.J. Östergård, A combinatorial proof for the football pool problem for six matches, Journal of Combinatorial Theory, Series A 76 (1996) 160-163."
+  date: "1995-10-18"
+  doi: "https://doi.org/10.1006/jcta.1996.0097"
+  notes: "Read. Theorem 1 (p. 161) lists a structured 73-word code, not equivalent to van Laarhoven et al.'s, with a combinatorial proof that it has covering radius 1. Gives no new bound; it doesn't prove K3(6,1) >= 63."
+  added_by: daniel-munro
+
+habsieger-1996:
+  string: "L. Habsieger, Ternary covering codes (Some new lower bounds for ternary covering codes), Electronic Journal of Combinatorics 3(2) (1996) #R23."
+  date: "1996-01-22"
+  url: "https://www.combinatorics.org/ojs/index.php/eljc/article/view/v3i2r23"
+  doi: "https://doi.org/10.37236/1281"
+  notes: "Read. New lower bounds K3(8,1) >= 397, K3(9,1) >= 1060, K3(11,1) >= 7822, K3(12,1) >= 21531, K3(14,1) >= 166526, K3(9,2) >= 130, K3(14,2) >= 12204, K3(13,3) >= 611 and K3(14,4) >= 255, with the previous bounds 393, 1048, 7767, 21395, 165775, 128, 12193 (Lo and Zhang), 609 and 254 (Lo and Zhang), mostly as given by the Cohen-Litsyn-Lobstein-Mattson survey preprint. Its table of lower bounds for K3(n,1) gives 2818 for n = 10 (Habsieger 1994), 153 for n = 7 (Habsieger, preprint) and 63 for n = 6 (Weber 1983, stated without proof)."
+  added_by: daniel-munro
+
+habsieger-1996-b:
+  string: "L. Habsieger, A new lower bound for the football pool problem for 7 matches, Journal de Théorie des Nombres de Bordeaux 8 (1996) 481-484."
+  date: "1996"
+  url: "http://www.numdam.org/item?id=JTNB_1996__8_2_481_0"
+  notes: "Read. Theorem 1: K3(7,1) >= 153, improving 150 (Habsieger 1994), which improved 147 (Chen and Honkala 1990). Received 1996-10-15, but Habsieger's Electronic J. Combin. paper of 1996-01-22 already cites it as a preprint, so it's dated by the year."
+  added_by: daniel-munro
+
+bhandari-durairajan-1996:
+  string: "M.C. Bhandari and C. Durairajan, A note on bounds for q-ary covering codes, IEEE Transactions on Information Theory 42 (1996) 1640-1642."
+  date: "1996"
+  doi: "https://doi.org/10.1109/18.532916"
+  notes: "Not read. Kéri's table credits it with K3(12,7) >= 6 and K3(14,6) <= 81 (and K3(6,3) >= 6, credited here to Chen and Honkala 1990 as the Cohen-Litsyn-Lobstein-Mattson survey does), and Kéri and Östergård (2007, p. 77) with K3(13,6) <= 45. Östergård (1999) gives K3(13,6) <= 45 and K3(14,6) <= 81 too. Its inequality K_q(n1+n2, R1+R2+1) >= min(K_q(n1,R1), K_q(n2,R2)) also gives K3(14,7) >= K3(7,3), noticed by Haas in 2007."
+  added_by: daniel-munro
+
+ostergard-1997:
+  string: "P.R.J. Östergård, Constructing covering codes by tabu search, Journal of Combinatorial Designs 5 (1997) 71-80."
+  date: "1997"
+  notes: "Not read. Östergård-Hämäläinen (1997, p. 157), Östergård (1999, Table I), the Cohen-Litsyn-Lobstein-Mattson survey (Table C) and Di Pasquale-Östergård (2003) credit it with K3(9,1) <= 1341; Di Pasquale and Östergård correct a misprint in its Eq. (2)."
+  added_by: daniel-munro
+
+blass-litsyn-1998:
+  string: "U. Blass and S. Litsyn, Several new lower bounds for football pool systems, Ars Combinatoria 50 (1998) 297-302."
+  date: "1998"
+  notes: "Read (scan). K3(6,2) >= 14, K3(7,3) >= 9, K3(8,2) >= 54 and K3(8,3) >= 14, improving 12, 7, 52 and 13 (p. 297; Theorem 1 for K3(7,3) and Theorem 2 for K3(6,2), pp. 298-299). The Cohen-Litsyn-Lobstein-Mattson survey (received 1994) cites it as a preprint. Kéri's bibliography lists two other Blass-Litsyn papers (IEEE Trans. Inform. Theory 44 (1998), on binary codes, and Ars Combin. 52 (1999))."
+  added_by: daniel-munro
+
+ostergard-1999:
+  string: "P.R.J. Östergård, New constructions for q-ary covering codes, Ars Combinatoria 52 (1999) 51-63."
+  date: "1999"
+  notes: "Read (scan). Theorem 5 (p. 56): K3(n+7,R+3) <= 3 K_{4,3}(1,n;R), giving K3(13,5) <= 108 (from Östergård-Hämäläinen's K_{4,3}(1,6;2) <= 36) and K3(13,6) <= 45 (from a 15-word mixed code listed there). The matrix method (Section 3) gives K3(14,5) <= 243 and K3(14,6) <= 81, with M and S listed in the Appendix (p. 61); a (3,14,3^5)5 code had been found earlier by G. Kennedy (personal communication). Table I (p. 60) gives upper bounds on K3(n,R) with sources (key p. 59), crediting K3(12,5) <= 54 to A. Lahtinen (1960) and K3(13,4) <= 408 and K3(14,4) <= 729 to Östergård 1992. The Cohen-Litsyn-Lobstein-Mattson survey cites it as submitted to Discrete Math."
+  added_by: daniel-munro
+
+habsieger-plagne-2000:
+  string: "L. Habsieger and A. Plagne, New lower bounds for covering codes, Discrete Mathematics 222 (2000) 125-149."
+  date: "1999-03-18"
+  doi: "https://doi.org/10.1016/S0012-365X(00)00011-X"
+  notes: "Read. Table 2 (p. 133): K3(8,1) >= 398, K3(11,1) >= 7832 and K3(14,1) >= 166610, improving 397, 7822 and 166526. Haas (2002) found K3(8,1) >= 398 independently. Dated by its received date."
+  added_by: daniel-munro
+
+haas-2000:
+  string: "W. Haas, Lower bounds for q-ary codes of covering radius one, Discrete Mathematics 219 (2000) 97-106."
+  date: "2000"
+  notes: "Not read. Haas (2002, p. 174, citing it as in preparation) and Bertolo, Östergård and Weakley (2004, Table I) credit it with K3(10,1) >= 2835."
+  added_by: daniel-munro
+
+haas-2002:
+  string: "W. Haas, Binary and ternary codes of covering radius one: some new lower bounds, Discrete Mathematics 256 (2002) 161-178."
+  date: "2000-04-07"
+  doi: "https://doi.org/10.1016/S0012-365X(00)00461-1"
+  notes: "Read. Section 4: Theorem 4 gives K3(8,1) >= 398 (found independently of Habsieger and Plagne) and K3(10,1) >= 2853, and Theorem 5 K3(10,1) >= 2854, improving 2835 (Haas, Discrete Math. 219). Dated by its received date."
+  added_by: daniel-munro
+
+ostergard-wassermann-2002:
+  string: "P.R.J. Östergård and A. Wassermann, A new lower bound for the football pool problem for six matches, Journal of Combinatorial Theory, Series A 99 (2002) 175-179."
+  date: "2001-03-16"
+  doi: "https://doi.org/10.1006/jcta.2002.3260"
+  notes: "Read. K3(6,1) >= 65 (Section 4, from Table 1), by a backtrack search with the LLL algorithm. The introduction recounts the history: upper bounds 81, 79 (Weber), 74 (Wille) and 73 (van Laarhoven et al.); lower bounds 57 (sphere bound), 60 (Habsieger 1994) and Weber's unproved 63. The 2004 version of Kéri's table credits K3(6,1) >= 65 to 'Östergård-Wassermann, 1993', a typo for this paper. Dated by its received date."
+  added_by: daniel-munro
+
+keri-ostergard-2003:
+  string: "G. Kéri and P.R.J. Östergård, On the covering radius of small codes, Studia Scientiarum Mathematicarum Hungarica 40 (2003) 243-256."
+  date: "2003"
+  notes: "Not read. Kéri's table credits it with K3(9,5) >= 6, and its 2004 version with K3(9,4) >= 9, which Kéri and Östergård's later paper (2007) presents as its own improvement."
+  added_by: daniel-munro
+
+di-pasquale-ostergard-2003:
+  string: "F. Di Pasquale and P.R.J. Östergård, An improved upper bound for the football pool problem for nine matches, Journal of Combinatorial Theory, Series A 102 (2003) 204-206."
+  date: "2002-09-17"
+  doi: "https://doi.org/10.1016/S0097-3165(03)00010-4"
+  notes: "Read. K3(9,1) <= 1269, improving 1341 (Östergård's tabu search), with the code given on p. 205 by two generators of its automorphism group (order 648) and eight orbit representatives. Dated by its received date."
+  added_by: daniel-munro
+
+bertolo-ostergard-weakley-2004:
+  string: "R. Bertolo, P.R.J. Östergård and W.D. Weakley, An updated table of binary/ternary mixed covering codes, Journal of Combinatorial Designs 12 (2004) 157-176."
+  date: "2003-02-19"
+  doi: "https://doi.org/10.1002/jcd.20008"
+  notes: "Read. Tables I-III (pp. 168-170) give bounds on K_{2,3}(b,t,R) for b + t <= 13, R <= 3; for ternary codes (b = 0) the new ones are K3(6,2) >= 15 and K3(7,3) >= 10 (computational, Section 2.B) and K3(10,2) <= 555 (Example 3.5, p. 167: a 183-word near-covering of length 7 and its subnorms; the 186-word code it comes from is listed in the Appendix, p. 173). It says 555 was first obtained, unpublished, by F. D'Agostino in 1996. Its table gives K3(9,3) >= 25 and K3(11,3) >= 115 as known before. Dated by its received date (revised 2003-10-02)."
+  added_by: daniel-munro
+
+keri-ostergard-2007:
+  string: "G. Kéri and P.R.J. Östergård, Further results on the covering radius of small codes, Discrete Mathematics 307 (2007) 69-77."
+  date: "2003-10-16"
+  notes: "Read. Theorem 9 (p. 74): K3(3t+2,2t) = 9 for t >= 2, giving K3(8,4) >= 9, K3(11,6) >= 9 and K3(14,8) >= 9, and with it K3(9,4), K3(10,5), K3(12,6), K3(13,7) and K3(14,7) >= 9, improving 8, 6, 7, 6 and 8 from Table 6.2 of Covering Codes (1997). Theorem 15 (p. 76): K3(3t+4,2t) <= 36 for t >= 2, so K3(13,6) <= 36 (from 45, Bhandari-Durairajan), from a normal code built from Östergård's (1991) K3(10,4) <= 36, whose parts are listed on pp. 76-77. These are the bounds Kéri's table keys q (Kéri-Östergård, 2003-2006). Dated by its received date (revised 2006-02-20)."
+  added_by: daniel-munro
+
+rivas-soriano-2005:
+  string: "P.P. Rivas Soriano, K3(12,3) <= 690, reported in Kéri's tables for covering codes (update of 2005-01-20)."
+  date: "2005-01-20"
+  notes: "Kéri's update list dates the bound to 2004. Rivas Soriano's codes were published on his QuiniWin website (http://personal.telefonica.terra.es/web/quiniweb2, no longer online)."
+  added_by: daniel-munro
+
+bertolo-2005:
+  string: "R. Bertolo, F. Di Pasquale and F. Santisi, K3(12,3) <= 660, reported in Kéri's tables for covering codes (update of 2005-03-17)."
+  date: "2005-03-17"
+  notes: "Kéri's bibliography cites their website, Sistemi per totocalcio, totip, superenalotto, totogol (http://www.toto1x2.it), for their codes."
+  added_by: daniel-munro
+
+rivas-soriano-2005-b:
+  string: "P.P. Rivas Soriano, K3(12,3) <= 657, reported in Kéri's tables for covering codes (update of 2005-05-11)."
+  date: "2005-05-11"
+  added_by: daniel-munro
+
+bertolo-2005-b:
+  string: "R. Bertolo, F. Di Pasquale and F. Santisi, K3(10,3) <= 105, reported in Kéri's tables for covering codes (update of 2005-07-06)."
+  date: "2005-07-06"
+  added_by: daniel-munro
+
+rivas-soriano-2006:
+  string: "P.P. Rivas Soriano, K3(12,4) <= 177 and K3(13,4) <= 366, reported in Kéri's tables for covering codes (update of 2006-01-25)."
+  date: "2006-01-25"
+  notes: "Kéri's update list dates the bounds to 2005."
+  added_by: daniel-munro
+
+bertolo-2006:
+  string: "R. Bertolo, F. Di Pasquale and F. Santisi, K3(12,4) <= 175 and K3(13,4) <= 348, reported in Kéri's tables for covering codes (update of 2006-05-10)."
+  date: "2006-05-10"
+  added_by: daniel-munro
+
+haas-2006:
+  string: "W. Haas, Lower bounds for the football pool problem for 7 and 8 matches, Electronic Journal of Combinatorics 14 (2007) #R27."
+  date: "2006-10-25"
+  doi: "https://doi.org/10.37236/945"
+  notes: "Read. K3(7,1) >= 156 and K3(8,1) >= 402, improving 153 (Habsieger, J. Théor. Nombres Bordeaux 1996) and 398 (Habsieger-Plagne 2000 and Haas 2002). Dated by Kéri's update of 2006-10-25, which announced the bounds; the paper was submitted 2006-10-26 and published 2007-03-28."
+  added_by: daniel-munro
+
+lang-quistorff-schneider-2006:
+  string: "W. Lang, J. Quistorff and E. Schneider, Integer programming for covering codes, Journal of Combinatorial Mathematics and Combinatorial Computing 66 (2008) 279-288."
+  date: "2006-11-29"
+  notes: "Read (scan). Table 1 (p. 284): K3(11,3) >= 116 by integer programming, improving 115; Table 3 (p. 287): K3(9,3) >= 27, K3(11,3) >= 117 and K3(13,3) >= 612, improving 25, 116 and 611. Kéri's update of 2006-11-29 announced 27, 117 and 612, which dates the paper here; it shows no received date."
+  added_by: daniel-munro
+
+haas-2007:
+  string: "W. Haas, K3(9,4) >= 10 and K3(11,5) >= 10, reported in Kéri's tables for covering codes (update of 2007-03-06)."
+  date: "2007-03-06"
+  notes: "Kéri's update calls them unobserved special cases of Theorem 2 of Kéri and Östergård, On the covering radius of small codes (2003), detected by Haas."
+  added_by: daniel-munro
+
+haas-2007-b:
+  string: "W. Haas, K3(14,7) >= 10, reported in Kéri's tables for covering codes (update of 2007-04-19)."
+  date: "2007-04-19"
+  notes: "Kéri's update: a special case of the inequality K_q(n1+n2, R1+R2+1) >= min(K_q(n1,R1), K_q(n2,R2)) of Bhandari and Durairajan (1996), detected by Haas, here with K3(7,3) >= 10. The 2007 version of the table keys it i (Bertolo-Östergård-Weakley, the source of K3(7,3) >= 10)."
+  added_by: daniel-munro
+
+linderoth-margot-thain-2007:
+  string: "J. Linderoth, F. Margot and G. Thain, Improving bounds on the football pool problem by integer programming and high-throughput computing, INFORMS Journal on Computing 21 (2009) 445-457."
+  date: "2007-09-26"
+  doi: "https://doi.org/10.1287/ijoc.1090.0334"
+  notes: "Not read. K3(6,1) >= 71, announced in Kéri's update of 2007-09-26 (Linderoth, Margot and Thain, 2007), which dates it; Kéri's bibliography cites their preprints."
+  added_by: daniel-munro
+
+keri-2008:
+  string: "G. Kéri, K3(7,3) >= 11, a computer-aided result reported in his tables for covering codes (update of 2008-10-22)."
+  date: "2008-10-22"
+  notes: "With the inequality of Bhandari and Durairajan (1996), it gives K3(14,7) >= 11, as the same update says. No paper found."
+  added_by: daniel-munro
+
+haas-halupczok-schlage-puchta-2009:
+  string: "W. Haas, I. Halupczok and J.-C. Schlage-Puchta, Lower bounds for q-ary codes with large covering radius, Electronic Journal of Combinatorics 16 (2009) #R133."
+  date: "2009-01-13"
+  doi: "https://doi.org/10.37236/222"
+  notes: "Read. Table 1: K3(10,4) >= 17, K3(11,4) >= 30, K3(11,5) >= 11, K3(13,5) >= 33 and K3(13,6) >= 13, improving 16, 28, 10, 32 and 11 from Kéri's table. Dated by Kéri's update of 2009-01-13, which announced them; the paper was submitted 2009-01-12 and published 2009-11-07."
+  added_by: daniel-munro
+
+rivas-soriano-2009:
+  string: "P.P. Rivas Soriano, K3(13,4) <= 340, reported in Kéri's tables for covering codes (update of 2009-01-10)."
+  date: "2009-01-10"
+  added_by: daniel-munro
+
+colbourn-et-al-2009:
+  string: "C.J. Colbourn, G. Kéri, P.P. Rivas Soriano and J.-C. Schlage-Puchta, Covering and radius-covering arrays: constructions and classification, Discrete Applied Mathematics 158 (2010) 1158-1180."
+  date: "2009-10-06"
+  notes: "Not read. Kéri's update of 2009-10-06 gives K3(9,4) >= 11 as a computational result of these authors, which dates it; the table keys it u (Kéri, 2008-2009). That it's in this paper wasn't checked."
+  added_by: daniel-munro
+
+keri-2009:
+  string: "G. Kéri, K3(12,6) >= 10, a computer-aided result reported in his tables for covering codes (update of 2009-10-14)."
+  date: "2009-10-14"
+  added_by: daniel-munro
+
+rivas-soriano-2011:
+  string: "P.P. Rivas Soriano, K3(13,4) <= 335, reported in Kéri's tables for covering codes (update of 2011-11-21)."
+  date: "2011-11-21"
+  added_by: daniel-munro
+
+gijswijt-polak-2025:
+  string: "D. Gijswijt and S. Polak, Semidefinite lower bounds for covering codes, arXiv:2504.01932."
+  date: "2025-04-02"
+  url: "https://arxiv.org/abs/2504.01932"
+  notes: "Read v1 (2025-04-02) and v2 (2026-06-19), whose ternary bounds agree. Table 2: K3(8,1) >= 403, K3(9,1) >= 1064, K3(7,2) >= 27, K3(8,2) >= 58, K3(9,2) >= 132, K3(14,2) >= 12323, K3(8,3) >= 16, K3(9,3) >= 31, K3(10,3) >= 61, K3(11,3) >= 129, K3(13,3) >= 640, K3(10,4) >= 18, K3(11,4) >= 34, K3(12,4) >= 65, K3(13,4) >= 130, K3(14,4) >= 273, K3(11,5) >= 12, K3(12,5) >= 21, K3(13,5) >= 37, K3(14,5) >= 69, K3(13,6) >= 14 and K3(14,6) >= 24. These are rounded up from semidefinite programs solved numerically with SDPA-GMP at high precision, not rigorously verified (for example 17.9976 for K3(10,4)). Code at https://github.com/CoveringCodes."
+  added_by: daniel-munro
+
+hashimoto-2026-cap-set:
+  string: "K. Hashimoto, A Recursive Codimension-2 Affine-Plane Flag Hierarchy and Exact Integer Farkas Certificates for Cap Sets in AG(n, 3), Zenodo preprint, December 2026."
+  date: "2026-12-05"
+  doi: "https://doi.org/10.5281/zenodo.24850387"
+  url: "https://github.com/ramuza0113-sketch/cap-set-flag-lean4"
+  notes: "Not peer reviewed. Theorem 5.1 and Tables 2 and 4: exact 128-bit integer Farkas certificates for the codimension-2 12-line affine-plane flag hierarchy (archived at doi:10.5281/zenodo.24850402 with standalone C++17 __int128 and Python int verifiers, zero floating-point operations) reproving r(6) <= 112 and Potechin's 112-cap hyperplane spectrum {(22,45,45), (36,36,40)} and proving r(7) <= 286 (across 1,458,139,146 normalized 3x3 coset grids), together with level-1 integer Farkas propagation r(8) <= 759, r(9) <= 2041 and r(10) <= 5548 (checked conditionally in Lean 4 as LeapsInBounds.Proofs.CapSetFlag.upper_8_of_286, upper_9_of_286 and upper_10_of_286). Section 4 also gives pure-kernel Lean 4 proofs (0 sorry, 0 native_decide) of r(5) <= 45, r(6) <= 114, r(7) <= 296 and r(8) <= 783. Developed with Google DeepMind Antigravity under the author's direction."
+  added_by: ramuza0113-sketch
+
+hashimoto-2026-cages:
+  string: "K. Hashimoto, Bilateral Good Substructures in Generalized Hexagons, Metabelian Girth Obstructions, and Improved Upper Bounds for the Cage Problem, Zenodo preprint, December 2026."
+  date: "2026-12-05"
+  doi: "https://doi.org/10.5281/zenodo.24858352"
+  url: "https://github.com/ramuza0113-sketch/cage-problem-lean4"
+  notes: "Not peer reviewed. Theorem 2.4 proves bilateral (s, 0) + (0, s) good-structure superposition in regular bipartite incidence systems. Theorem 3.1 pairs the conic-cone 4-space S = {e = 0, f = a} in the split Cayley generalized hexagon H(q) with an explicit hyperbolic hyperplane H_lambda cap Q(6, q) = Q^+(5, q) having intersection (q + 1)^2, proving n(q, 12) <= 2(q^5 - 3q^3 - q^2) for every prime power q >= 4 (giving the five girth-12 bounds for k in {7, 11, 13, 16, 19}). Theorem 3.3 uses the characteristic-3 Plucker Tits polarity of H(3^e) to prove n(3^e, 12) <= 2(3^{5e} - 5 * 3^{3e} + 11 * 3^e) for all e >= 1. Theorem 4.1 gives constructive exact-girth vertex-matching (2d -> 2d - 1, even k, N - 1), double-matching (2d -> 2d - 1, odd k, N - 2), and bipartite edge-bijection (2d -> 2d - 2, all k >= 3, N - 2) splices, yielding the 13 girth-10 bounds for k = 8..20 and 11 girth-11 bounds for k in {7, 11..20} (splicing H(q), H_1(q), and the proved bipartite (15, 12)-subgraph of order 1958400 from Araujo-Pardo, Balbuena and Heger 2010, Theorem 4). Theorem 5.1 proves the universal length-7 collision x y x^{-1} y^{-1} x^{-1} y x = x^{-1} y x y^{-1} x y x^{-1} in metabelian and AGL(1, R) Cayley graphs, and Proposition 5.3 gives five explicit non-solvable projective Cayley graphs over PSL(2, p) and PGL(2, p): (7, 10) <= 24360, (5, 13) <= 285852, (5, 14) <= 388944, (4, 15) <= 51888, and (4, 16) <= 103776. Accompanied by 37 Lean 4 declarations (0 sorry, 0 native_decide) and standalone Python verifiers archived at doi:10.5281/zenodo.24858332. Developed with Google DeepMind Antigravity under the author's direction."
+  added_by: ramuza0113-sketch
+
+hashimoto-2026-covering-codes:
+  string: "K. Hashimoto, Subfield-Linear Covering Codes, Residual-Fiber Patching, and Iterated Shell-Convolution Semidefinite Bounds, Zenodo preprint, December 2026."
+  date: "2026-12-05"
+  doi: "https://doi.org/10.5281/zenodo.24867073"
+  url: "https://github.com/ramuza0113-sketch/covering-codes-lean4"
+  notes: "Not peer reviewed. Theorem 4.4 formalizes iterated shell-convolution Chvatal-Gomory rounding on local distance distributions, and Theorem 5.1 embeds proof-carrying multi-round Chvatal-Gomory derivation DAGs alongside sphere covering into the block-diagonal Terwilliger algebra of ([q]^n, d_H) with exact rational complete-diagonal-pivot LDL^T dual certificates. Table 2 establishes nine lower-bound improvements across q in {3, 4, 6, 8, 9}, including three ternary covering bounds: K3(9,2) >= 133 (rational cube-root bound 132.042424, improving 132 from Gijswijt-Polak 2025), K3(10,4) >= 19 (18.004093, improving 18 from Gijswijt-Polak 2025), and K3(12,3) >= 283 (282.814751, improving 282 from Chen-Honkala 1990), while Table 3 provides exact rational LDL^T certificates for ternary bounds from Gijswijt-Polak 2025. Accompanied by 65 Lean 4 declarations (0 sorry, 0 native_decide) and standalone zero-float Python verifiers archived at doi:10.5281/zenodo.24867132. Developed with Google DeepMind Antigravity under the author's direction."
+  added_by: ramuza0113-sketch
+
+hashimoto-2026-binary-codes:
+  string: "K. Hashimoto, Integer-Congruent Quadruple-Distance Semidefinite Bounds, Fiber-Projected Cutting Planes, and Pure-Kernel Formal Certificates for Binary Codes, preprint, December 2026."
+  date: "2026-12-06"
+  url: "https://github.com/ramuza0113-sketch/binary-codes-lean4"
+  notes: "Not peer reviewed. Theorem 2.3 constructs a positive diagonal congruence transforming every block of the quadruple-distance centralizer algebra of Gijswijt, Mittelmann and Schrijver (2012) into pure 4-part multinomial integers over Z, and Theorem 2.1 resolves a gap in Proposition 4 of GMS via a 2x2 Hadamard Schur-complement coset extension. Theorem 3.2, Theorem 3.3 and Corollary 3.4 combine 4-partition quadruple-fiber constant-weight projections, pair-ball complement caps, shortened tail lifting, and a backward rational dominance cascade to certify A(18, 6) <= 672 (floor(6428272279738120656590175052446144921600 / 9555444143152840480654395026901324817) = floor(672.73401250...)), verified from scratch by a standalone zero-float Python standard-library rational LDL^T verifier (scripts/verify_all_records.py). Section 4 constructs an explicit parity-extended 20-coset witness for A(25, 6) >= 20480 over an even-weight [24, 10, 6] subcode of Wagner's extended [24, 14, 6] code, and Section 5 formalizes integral-free Walsh-Krawtchouk positivity and restricted Johnson duality in Lean 4 (0 sorry, 0 native_decide) for all 98 binary-code constants. Developed with Google DeepMind Antigravity under the author's direction."
+  added_by: ramuza0113-sketch

@@ -1,0 +1,17 @@
+constant: degree-diameter-18-8
+bound: lower
+value: 455904533
+kind: witness
+witness:
+  format: cayley-metacyclic
+  data:
+    M: 301
+    N: 1514633
+    r: 1249047
+    connection_set: [[32, 616894], [38, 1019838], [46, 107802], [59, 883703], [64, 1384918], [70, 344653],
+                     [95, 554369], [118, 1207630], [125, 1483750], [176, 471427], [183, 55167], [206, 737126],
+                     [231, 1182674], [237, 582324], [242, 55033], [255, 852554], [263, 920899], [269, 1488235]]
+submitted_by: himin397
+date: 2026-12-03
+source: rajiv-2026-10
+notes: 'A Cayley graph of the metacyclic group of order 301 x 1514633 = 455904533, 18-regular with diameter 8, found by R. Rajiv, the current record. From witnesses/mc_d18_k8_n455904533.json in data-and-verification.zip of the Zenodo deposit https://doi.org/10.5281/zenodo.23788455 (CC BY 4.0; SHA-256 of the zip ff4bf0e29a2b0a9877b259c1d4ed82b209aa04d735231d687f2edc4dc4aa180e), which gives the group as Z_m x|_t Z_q with m = 1514633, q = 301, t = 1136930, the product (a1, b1)(a2, b2) = (a1 + t^b1 a2, b1 + b2), and the whole connection set as integers a + m b. This format has [x, y][u, v] = [x + u, y r^u + v], so here M = q, N = m, r is the inverse of t modulo m, and each (a, b) became [b, a r^b mod m], which is an isomorphism of the two groups. A search from the identity in the deposit''s own convention gives the layer sizes [1, 18, 306, 5202, 88434, 1501040, 24778528, 263978416, 165552588], and the same search on the converted witness gives the same sizes. Converted and checked by Claude Fable 5.2, an AI agent; the deposit''s own verifier wasn''t run.'

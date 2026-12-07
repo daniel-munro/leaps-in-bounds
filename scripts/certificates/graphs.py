@@ -70,36 +70,61 @@ def encode_graph6(adj: list[int]) -> str:
     return "".join(chr(v + 63) for v in values)
 
 
-def decode_sparse6(data: str) -> list[int]:
-    """Decode a sparse6 string into a list of adjacency bitsets.
+def decode_sparse6_edges(data: str) -> tuple[int, np.ndarray, np.ndarray]:
+    """Decode a sparse6 string into its number of vertices and arrays of edge
+    ends, u < v, with each edge once even if the data repeats it.
 
     The data is a sequence of (b, x) pairs, with b one bit and x enough bits
     for n - 1. Keeping a current vertex v: b = 1 increments v, then x > v
-    moves v to x, and otherwise gives the edge {x, v}. Padding is ignored.
+    moves v to x, and otherwise gives the edge {x, v}. Padding is ignored, as
+    is everything from the first pair in which x or the incremented v isn't a
+    vertex. Each pair sets v to max(v + b, x), so after a pair, v minus the
+    sum of the b's so far is the running maximum, from 0, of x minus the sum
+    of the b's up to its pair: all the v's are found at once, without
+    stepping through the pairs, and with memory linear in the length of the
+    data rather than quadratic in n.
     """
     data = data.strip()
     if data.startswith(">>sparse6<<"):
         data = data[len(">>sparse6<<"):]
     if not data.startswith(":"):
         raise CertificateError("sparse6 data must start with ':'")
-    n, values = decode_size(decode_values(data[1:], ""))
+    values = np.frombuffer(data[1:].strip().encode(), dtype=np.uint8).astype(np.int64) - 63
+    if not len(values) or values.min() < 0 or values.max() > 63:
+        raise CertificateError("Invalid sparse6 data")
+    head = values[:8].tolist()
+    n, rest = decode_size(head)
+    values = values[len(head) - len(rest):]
     k = max(1, (n - 1).bit_length())
-    bits = [(v >> (5 - i)) & 1 for v in values for i in range(6)]
+    # The 6 bits of each value, most significant first, in (k + 1)-bit pairs
+    bits = np.unpackbits(values.astype(np.uint8)[:, None], axis=1)[:, 2:].ravel()
+    pairs = len(bits) // (k + 1)
+    chunks = bits[:pairs * (k + 1)].reshape(pairs, k + 1)
+    b = chunks[:, 0].astype(np.int64)
+    x = np.zeros(pairs, dtype=np.int64)
+    for i in range(1, k + 1):
+        x = (x << 1) | chunks[:, i]
+    climbs = np.cumsum(b)
+    after = climbs + np.maximum.accumulate(np.maximum(x - climbs, 0))
+    # v incremented by b, before it's compared with x
+    v = np.concatenate([[0], after[:-1]]) + b
+    out_of_range = np.flatnonzero((x >= n) | (v >= n))
+    end = out_of_range[0] if len(out_of_range) else pairs
+    x, v = x[:end], v[:end]
+    if np.any(x == v):
+        raise CertificateError("sparse6 data contains a loop")
+    edges = x < v
+    ends = np.unique(np.stack([x[edges], v[edges]], axis=1), axis=0).reshape(-1, 2)
+    return n, ends[:, 0], ends[:, 1]
+
+
+def decode_sparse6(data: str) -> list[int]:
+    """Decode a sparse6 string into a list of adjacency bitsets."""
+    n, u, v = decode_sparse6_edges(data)
     adj = [0] * n
-    v = 0
-    for index in range(0, len(bits) - k, k + 1):
-        if bits[index]:
-            v += 1
-        x = int("".join(map(str, bits[index + 1:index + k + 1])), 2)
-        if x >= n or v >= n:
-            break
-        if x > v:
-            v = x
-        elif x == v:
-            raise CertificateError("sparse6 data contains a loop")
-        else:
-            adj[x] |= 1 << v
-            adj[v] |= 1 << x
+    for a, b in zip(u.tolist(), v.tolist()):
+        adj[a] |= 1 << b
+        adj[b] |= 1 << a
     return adj
 
 
@@ -135,6 +160,16 @@ def read_graph(cert: Mapping[str, Any]) -> list[int]:
     if fmt not in decoders:
         raise CertificateError("Graph witnesses must use format: graph6 or sparse6")
     return decoders[fmt](read_witness_data(cert))
+
+
+def read_graph_edges(cert: Mapping[str, Any]) -> tuple[int, np.ndarray, np.ndarray]:
+    """Decode a graph witness in graph6 or sparse6 format into its number of
+    vertices and arrays of edge ends, u < v. Unlike read_graph, this decodes
+    sparse6 without adjacency bitsets, so large sparse graphs fit in memory."""
+    if cert["witness"].get("format") == "sparse6":
+        return decode_sparse6_edges(read_witness_data(cert))
+    adj = read_graph(cert)
+    return len(adj), *edge_arrays(adj)
 
 
 def complement(adj: list[int]) -> list[int]:
@@ -243,30 +278,61 @@ def bits(mask: int) -> list[int]:
     return out
 
 
-def girth(adj: list[int]) -> float:
-    """Length of the shortest cycle, or infinity if the graph is acyclic.
+def girth(n: int, u: np.ndarray, v: np.ndarray, limit: float = float("inf")) -> float:
+    """Length of the shortest cycle of a simple graph given by arrays of edge
+    ends, or infinity if it is acyclic. Cycles longer than limit aren't looked
+    for: the result is exact if it is at most limit, and otherwise only known
+    to be more than limit.
 
-    BFS from each vertex: an edge within layer i closes a walk of length
-    2i + 1, and a vertex in layer i + 1 with two neighbors in layer i closes
-    one of length 2i + 2. Each such walk contains a cycle at most that long,
-    and every shortest cycle is found this way from one of its vertices.
+    Breadth-first search from each vertex: an edge within layer i closes a
+    walk of length 2i + 1, and a vertex in layer i + 1 with two neighbors in
+    layer i closes one of length 2i + 2. Each such walk contains a cycle at
+    most that long, and every shortest cycle is found this way from one of
+    its vertices. The searches run from 64 * words vertices at a time, as bits
+    of a row of words per vertex, and the neighbors of a layer are found
+    neighbor slot by slot, keeping the bits reached once (ones) and those
+    reached at least twice (twos).
     """
+    if not len(u):
+        return float("inf")
+    ends = np.concatenate([u, v])
+    degrees = np.bincount(ends, minlength=n)
+    order = np.argsort(ends, kind="stable")
+    slots = np.arange(len(ends)) - np.concatenate([[0], np.cumsum(degrees)[:-1]])[ends[order]]
+    # Row j of the table holds each vertex's jth neighbor, or n, a vertex with
+    # no bits, for vertices with fewer than j + 1 neighbors
+    table = np.full((int(degrees.max()), n), n, dtype=np.int64)
+    table[slots, ends[order]] = np.concatenate([v, u])[order]
+    words = min(8, -(-n // 64))
+    reached, layer = (np.zeros((n + 1, words), dtype=np.uint64) for _ in range(2))
+    ones, twos, both, neighbor = (np.empty((n, words), dtype=np.uint64) for _ in range(4))
     best = float("inf")
-    for source in range(len(adj)):
-        seen = layer = 1 << source
+    for first in range(0, n, 64 * words):
+        roots = np.arange(first, min(first + 64 * words, n))
+        positions = roots - first
+        reached.fill(0)
+        reached[roots, positions // 64] = np.left_shift(np.uint64(1), (positions % 64).astype(np.uint64))
+        layer[:] = reached
         depth = 0
-        while layer and 2 * depth + 1 < best:
-            if any(adj[v] & layer for v in bits(layer)):
+        while 2 * depth + 1 < best and 2 * depth + 1 <= limit:
+            ones.fill(0)
+            twos.fill(0)
+            for row in table:
+                np.take(layer, row, axis=0, out=neighbor)
+                np.bitwise_and(ones, neighbor, out=both)
+                twos |= both
+                ones |= neighbor
+            if np.any(np.bitwise_and(layer[:n], ones, out=both)):
                 best = 2 * depth + 1
                 break
-            next_layer = 0
-            for v in bits(layer):
-                new = adj[v] & ~seen
-                if new & next_layer:
-                    best = min(best, 2 * depth + 2)
-                next_layer |= new
-            seen |= next_layer
-            layer = next_layer
+            # The new layer, in place of ones
+            new = np.bitwise_and(ones, np.bitwise_not(reached[:n], out=both), out=ones)
+            if np.any(np.bitwise_and(twos, new, out=both)):
+                best = 2 * depth + 2
+            if not new.any():
+                break
+            reached[:n] |= new
+            layer[:n] = new
             depth += 1
     return best
 
@@ -366,3 +432,119 @@ def decode_hamming_lines(data: bytes) -> tuple[int, np.ndarray, np.ndarray]:
     clone_u = np.repeat(lines + np.arange(clones), base_degrees[sources])
     clone_v = np.concatenate([base_neighbors[base_starts[s]:base_starts[s + 1]] for s in sources] or [np.zeros(0, np.int64)])
     return count, np.concatenate([u, clone_u]), np.concatenate([v, clone_v])
+
+
+# Cayley graphs of metacyclic groups, given by the group and connection set
+# rather than by their edges: the most vertices the eccentricity scan below
+# will hold a byte of state for, so about this many bytes of memory.
+MAX_CAYLEY_VERTICES = 4_000_000_000
+# Elements scanned at a time. The scan's temporaries are proportional to this
+# rather than to the group, so it sets what the search costs beyond the byte
+# per element: about 300 MB at a group of four billion. Larger chunks only
+# save numpy calls, and buy little: 1 << 22 checked that group 13% faster but
+# 1.2 GB larger. Memory is the scarcer of the two, since a witness has about
+# an hour to be checked, so this errs towards the smaller working set.
+CAYLEY_CHUNK = 1 << 19
+
+
+def is_integer(value: Any) -> bool:
+    """Whether a value read from YAML is an integer, not a bool, which Python
+    counts as an int."""
+    return isinstance(value, int) and not isinstance(value, bool)
+
+
+def read_cayley_metacyclic(cert: Mapping[str, Any]) -> tuple[int, int, int, list[tuple[int, int]]]:
+    """Read a cayley-metacyclic witness (see certificates/README.md) and check
+    that it gives a group and a connection set for a simple undirected Cayley
+    graph: returning M, N, r and the connection set.
+
+    The group is Z_M (x)_r Z_N with [x, y] * [u, v] = [(x + u) mod M,
+    (y r^u + v) mod N], which this requires r^M = 1 (mod N) for: nothing
+    weaker makes the product associative once M is at least 2."""
+    data = cert["witness"].get("data")
+    if not isinstance(data, dict):
+        raise CertificateError("cayley-metacyclic witness needs data: a mapping with M, N, r and connection_set")
+    missing = [key for key in ["M", "N", "r", "connection_set"] if key not in data]
+    if missing:
+        raise CertificateError(f"cayley-metacyclic witness is missing {', '.join(missing)}")
+    if not all(is_integer(data[key]) and data[key] >= 1 for key in ["M", "N"]):
+        raise CertificateError("cayley-metacyclic M and N must be positive integers")
+    M, N = data["M"], data["N"]
+    if not is_integer(data["r"]) or not 0 <= data["r"] < N:
+        raise CertificateError(f"cayley-metacyclic r must be an integer with 0 <= r < N = {N}")
+    r = data["r"]
+    # 1 % N rather than 1, so that the trivial N = 1 isn't rejected
+    if pow(r, M, N) != 1 % N:
+        raise CertificateError(f"cayley-metacyclic needs r^M = 1 (mod N) for a group, but {r}^{M} = {pow(r, M, N)} (mod {N})")
+    elements = data["connection_set"]
+    if not isinstance(elements, list) or not all(
+        isinstance(s, list) and len(s) == 2 and all(is_integer(c) for c in s) for s in elements
+    ):
+        raise CertificateError("cayley-metacyclic connection_set must be a list of [x, y] pairs of integers")
+    S = [(u, v) for u, v in elements]
+    if any(not 0 <= u < M or not 0 <= v < N for u, v in S):
+        raise CertificateError(f"cayley-metacyclic connection_set has an element outside Z_{M} x Z_{N}")
+    if len(set(S)) != len(S):
+        raise CertificateError("cayley-metacyclic connection_set repeats an element")
+    if (0, 0) in S:
+        raise CertificateError("cayley-metacyclic connection_set must not contain the identity, which would be a loop")
+    # [u, v]^-1 = [-u, -v r^-u], so that [u, v] * [u, v]^-1 = [0, 0]
+    inverses = {((-u) % M, (-v * pow(r, (-u) % M, N)) % N) for u, v in S}
+    if inverses != set(S):
+        raise CertificateError("cayley-metacyclic connection_set must be closed under inverses, so that the graph is undirected")
+    return M, N, r, S
+
+
+def cayley_metacyclic_eccentricity_at_most(M: int, N: int, r: int, S: list[tuple[int, int]], k: int) -> bool:
+    """Check whether every element of Z_M (x)_r Z_N is within distance k of the
+    identity in the Cayley graph on the connection set S.
+
+    A Cayley graph is vertex-transitive, since left multiplication by any group
+    element is an automorphism, so every vertex has the same eccentricity and
+    the diameter is the eccentricity of the identity. One search therefore
+    settles the diameter, and the edges are never needed: element [x, y] is
+    numbered x N + y, and its neighbor along [u, v] is [(x + u) mod M,
+    (y r^u + v) mod N], where r^u mod N is a constant of the generator.
+
+    Breadth-first search by levels, scanning the elements a chunk at a time, so
+    that the memory is one byte per element and a bounded working set rather
+    than a frontier that can hold a large share of the group."""
+    n = M * N
+    if n > MAX_CAYLEY_VERTICES:
+        raise CertificateError(
+            f"cayley-metacyclic witness has {n} elements, more than the {MAX_CAYLEY_VERTICES} that can be searched here"
+        )
+    if k >= np.iinfo(np.uint8).max:
+        raise CertificateError(f"cayley-metacyclic witness needs a diameter below {np.iinfo(np.uint8).max}")
+    # The step below multiplies two residues mod N in int64, so refuse an N
+    # whose square could overflow rather than search the wrong graph
+    if N * N > np.iinfo(np.int64).max:
+        raise CertificateError(f"cayley-metacyclic witness has N = {N}, too large to multiply residues in 64 bits")
+    # Distance from the identity plus one, so that 0 means not yet reached
+    seen = np.zeros(n, dtype=np.uint8)
+    seen[0] = 1
+    reached = 1
+    steps = [(u, pow(r, u, N), v) for u, v in S]
+    for level in range(1, k + 1):
+        if reached == n:
+            break
+        for start in range(0, n, CAYLEY_CHUNK):
+            front = np.flatnonzero(seen[start:min(start + CAYLEY_CHUNK, n)] == level)
+            if not front.size:
+                continue
+            x, y = np.divmod(front.astype(np.int64) + start, N)
+            for u, power, v in steps:
+                # x + u is below 2M, so one conditional subtraction reduces it.
+                # out is the same array as the input, so the elements the
+                # condition skips keep x + u; a separate output would leave
+                # them uninitialised.
+                shifted = x + u
+                np.subtract(shifted, M, out=shifted, where=shifted >= M)
+                image = shifted * N + (y * power + v) % N
+                # Only elements not yet reached: writing over an earlier level
+                # would expand them again and overstate their distance.
+                seen[image[seen[image] == 0]] = level + 1
+        before, reached = reached, int(np.count_nonzero(seen))
+        if reached == before:
+            break
+    return reached == n

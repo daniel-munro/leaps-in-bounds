@@ -77,7 +77,7 @@ ramsey:
   - "Abbott 1965, Giraud 1967 and Irving 1973 lack full references."
 ```
 
-- `status`: `complete` if every improvement in the listed sources, up to the review date, is in the history with its original source where it could be found, apart from the listed gaps. Otherwise `partial`.
+- `status`: `complete` if the review was finished: every improvement in the listed sources, up to the review date, is in the history with its original source where it could be found, apart from the listed gaps. Otherwise `partial`. It records that the search was done, so that the next review doesn't repeat it, not that every relevant source was found or read. Sources that couldn't be read go in `gaps`, and don't keep a review `partial` by themselves.
 - `reviewed`: when the literature was last searched. The next review only needs what appeared after this date, such as new arXiv preprints and new revisions of the listed sources.
 - `sources`: the surveys, tables and databases read through for the review, by their IDs in `sources.yml`.
 - `gaps`: what's known to be missing or doubtful, such as a source that couldn't be found or a date that couldn't be confirmed.
@@ -123,4 +123,4 @@ Some publishers serve bot checks, CAPTCHAs or paywalls to automated clients. Don
 - In an interactive session, give them the URL and what you need from it, such as "Table 1 of Lunnon 1968: stamp-folding counts and the date received". They can attach the PDF or page.
 - In an unattended run, add a line to `sources-inbox/requests.md` in your clone: the URL, the source's key or citation, and what you need. This folder is ignored by git. The person drops the files they download into the same folder, and the next session reads them from there.
 
-Until the source is read, leave out the bounds that would cite it, and list it as a gap in [`coverage.yml`](coverage.yml), so that the review isn't marked complete without it.
+Until the source is read, leave out the bounds that would cite it. Keep the review `partial` while a request is waiting on the person. If they can't get a copy either, list the source as a gap in [`coverage.yml`](coverage.yml) and mark the review `complete`, since that's as far as the search can go.

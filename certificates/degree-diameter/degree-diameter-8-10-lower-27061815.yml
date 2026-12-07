@@ -1,0 +1,23 @@
+constant: degree-diameter-8-10
+bound: lower
+value: 27061815
+kind: witness
+witness:
+  format: cayley-metacyclic
+  data:
+    M: 165
+    N: 164011
+    r: 45457
+    connection_set: [[30, 110401], [35, 56893], [61, 98601], [71, 155985], [94, 160326], [104, 45261], [130, 48985],
+                      [135, 145934]]
+submitted_by: nagayamath
+date: 2026-12-03
+source: taghiyev-2026
+notes: >-
+  A Cayley graph of the metacyclic group of order 165 x 164011 = 27,061,815, 8-regular with
+  diameter 10, found by Samir Taghiyev and deposited on Zenodo (doi:10.5281/zenodo.24121859),
+  the current record. M, N, r and half the connection set come from graphs.json in that deposit,
+  one element per inverse pair; the inverses were added to complete it. The search from the
+  identity reproduces the deposit's own distance distribution [1, 8, 56, 392, 2744, 19206,
+  134044, 919802, 5614472, 16649230, 3721860]. Transcribed and checked by an AI agent (Claude
+  Opus 5) in a session directed by nagayamath; neither found the graph.
