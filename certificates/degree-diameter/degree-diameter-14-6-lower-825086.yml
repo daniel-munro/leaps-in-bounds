@@ -11,7 +11,7 @@ submitted_by: himin397
 date: 2026-12-06
 source: yugeswardeenoo-2026-11-23
 attestation:
-  by: himin397 (with Claude Fable 5.2, an AI agent)
+  by: himin397
   checker: https://github.com/daniel-munro/leaps-in-bounds/blob/f8ab9851e9abf00f9cdd0c2ee6d58ae3b52cf5e9/scripts/certificates/families/degree_diameter.py
   command: python scripts/verify_certificates.py --dry-run degree-diameter-14-6-lower-825086
   notes: >-
