@@ -3,9 +3,11 @@ bound: upper
 value: 8
 kind: lean
 lean:
-  module: LeapsInBounds.Proofs.BinaryCode
-  theorem: LeapsInBounds.BinaryCode.binary_code_14_8_upper_8
-submitted_by: ramuza0113-sketch
+  module: LeapsInBounds.Proofs.BinaryCodeShortening
+  theorem: LeapsInBounds.Proofs.BinaryCodeShortening.upper_14_8
+submitted_by: Deldor14
 date: 2026-12-06
 source: best-et-al-1976
-notes: Pure-kernel Lean 4 formalization via the parity-sharpened Plotkin bound 2 * floor(8 / (2 * 8 - 14)) = 8 (zero sorry, zero native_decide).
+notes: >-
+  Formalized with OpenAI Codex. Among 9 words, the sum of pairwise distances would be at least
+  288, while the 14 binary columns contribute at most 280 in total.

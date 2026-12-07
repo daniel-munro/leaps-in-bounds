@@ -1,0 +1,16 @@
+constant: map-folding-6-17
+bound: upper
+value: 1927384566824755349372125148232628578780015880503108617486683109036278047382546606253076147075581534768883302400000
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.MapFoldingBlocksBounds
+  theorem: LeapsInBounds.Proofs.MapFoldingBlocksBounds.upper_6_17
+submitted_by: yuiseki
+date: 2026-12-06
+notes: >-
+  Proved in Lean 4 by sub-rectangle restriction and recursive guillotine
+  block decomposition (1x(1x6) + 2x(2x8) + 4x(4x4)), combining previously certified small
+  map and stamp upper bounds via binomial level-set counting.
+  Research strategy and numerical pre-verification by Claude Opus 5.5 Medium
+  (Claude Code). Formal proof implemented by Google Gemini 4 Neon Low
+  (Antigravity), under the direction of yuiseki.

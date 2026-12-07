@@ -3,9 +3,11 @@ bound: upper
 value: 24
 kind: lean
 lean:
-  module: LeapsInBounds.Proofs.BinaryCode
-  theorem: LeapsInBounds.BinaryCode.binary_code_23_12_upper_24
-submitted_by: ramuza0113-sketch
+  module: LeapsInBounds.Proofs.BinaryCodeShortening
+  theorem: LeapsInBounds.Proofs.BinaryCodeShortening.upper_23_12
+submitted_by: Deldor14
 date: 2026-12-06
-source: trivial
-notes: Pure-kernel Lean 4 formalization via the parity-sharpened Plotkin bound 2 * floor(12 / (2 * 12 - 23)) = 24 (zero sorry, zero native_decide).
+source: brouwer-binary-codes-table
+notes: >-
+  Formalized with OpenAI Codex. Among 25 words, the sum of pairwise distances would be at least
+  3600, while the 23 binary columns contribute at most 3588 in total.

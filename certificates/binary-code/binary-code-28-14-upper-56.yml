@@ -3,9 +3,11 @@ bound: upper
 value: 56
 kind: lean
 lean:
-  module: LeapsInBounds.Proofs.BinaryCode
-  theorem: LeapsInBounds.BinaryCode.binary_code_28_14_upper_56
-submitted_by: ramuza0113-sketch
+  module: LeapsInBounds.Proofs.BinaryCodeShortening
+  theorem: LeapsInBounds.Proofs.BinaryCodeShortening.upper_28_14
+submitted_by: Deldor14
 date: 2026-12-06
-source: trivial
-notes: Pure-kernel Lean 4 formalization via shortening monotonicity A(n + s, d) <= 2^s A(n, d) (zero sorry, zero native_decide).
+source: brouwer-binary-codes-table
+notes: >-
+  Formalized with OpenAI Codex. Partition by the first bit and delete it in each class.
+  Each shortened code has at most 28 words by the length-27 Plotkin bound.

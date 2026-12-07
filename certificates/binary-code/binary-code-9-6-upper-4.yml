@@ -3,9 +3,12 @@ bound: upper
 value: 4
 kind: lean
 lean:
-  module: LeapsInBounds.Proofs.BinaryCode
-  theorem: LeapsInBounds.BinaryCode.binary_code_9_6_upper_4
-submitted_by: ramuza0113-sketch
+  module: LeapsInBounds.Proofs.BinaryCodePlotkinOdd
+  theorem: LeapsInBounds.Proofs.BinaryCodePlotkinOdd.upper_9_6
+submitted_by: Deldor14
 date: 2026-12-06
 source: best-et-al-1976
-notes: Pure-kernel Lean 4 formalization via the parity-sharpened Plotkin bound 2 * floor(6 / (2 * 6 - 9)) = 4 (zero sorry, zero native_decide).
+notes: >-
+  Formalized with OpenAI Codex. Among 5 words the sum of distances over
+  unordered pairs would be at least 60. The 9 binary columns
+  separate at most 54 pairs in total, counted with multiplicity.

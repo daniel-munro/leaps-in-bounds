@@ -3,9 +3,12 @@ bound: upper
 value: 8
 kind: lean
 lean:
-  module: LeapsInBounds.Proofs.BinaryCode
-  theorem: LeapsInBounds.BinaryCode.binary_code_28_16_upper_8
-submitted_by: ramuza0113-sketch
+  module: LeapsInBounds.Proofs.BinaryCodePlotkinInstances
+  theorem: LeapsInBounds.Proofs.BinaryCodePlotkinInstances.upper_28_16
+submitted_by: Deldor14
 date: 2026-12-06
-source: trivial
-notes: Pure-kernel Lean 4 formalization via the parity-sharpened Plotkin bound 2 * floor(16 / (2 * 16 - 28)) = 8 (zero sorry, zero native_decide).
+source: brouwer-binary-codes-table
+notes: >-
+  Formalized with OpenAI Codex using the binary Plotkin bound. Among 9 words,
+  the minimum distance would require a total of at least 576 over unordered
+  pairs, while the 28 columns contribute at most 560 in total.

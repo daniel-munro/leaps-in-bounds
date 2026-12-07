@@ -3,9 +3,12 @@ bound: upper
 value: 6
 kind: lean
 lean:
-  module: LeapsInBounds.Proofs.BinaryCode
-  theorem: LeapsInBounds.BinaryCode.binary_code_17_10_upper_6
-submitted_by: ramuza0113-sketch
+  module: LeapsInBounds.Proofs.BinaryCodePlotkinInstances
+  theorem: LeapsInBounds.Proofs.BinaryCodePlotkinInstances.upper_17_10
+submitted_by: Deldor14
 date: 2026-12-06
 source: best-et-al-1976
-notes: Pure-kernel Lean 4 formalization via the parity-sharpened Plotkin bound 2 * floor(10 / (2 * 10 - 17)) = 6 (zero sorry, zero native_decide).
+notes: >-
+  Formalized with OpenAI Codex using the binary Plotkin bound. Among 7 words,
+  the minimum distance would require a total of at least 210 over unordered
+  pairs, while the 17 columns contribute at most 204 in total.
