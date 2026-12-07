@@ -166,30 +166,6 @@ Other things worth knowing:
 - Below the record but far above the certified 4000, and not done here: Bhakar's (6,10) 1394189, (7,8) 264440, (7,10) 6641680, (8,7) 139679, (9,8) 1961370, (9,10) 89543818, (10,7) 624690, (11,9) 81961120, (13,7) 3691038 and (13,8) 36275160, and Rajiv's (14,8) 65017283. The records for those constants are Yugeswardeenoo's. Rajiv's (14,5) 61887 is also above the certified 4000, but the certified (13,5) graph on 88452 vertices would be a better witness for (14,5).
 - The deposits' and the repository's own verifiers weren't run.
 
-## Five records recovered as Cayley graphs from their adjacency lists (2026-12-06)
-
-Five of Yugeswardeenoo's records that are deposited as adjacency lists only, with certificates at 4000 or below the record, turned out to be Cayley graphs of split metacyclic groups, so they fit `cayley-metacyclic`. An AI agent (Claude Fable 5.2, for himin397) recovered the group and the connection set from each list. They are the records already in the history, not new bounds.
-
-| (d,k) | order | N | M | r | file | recovery |
-|---|---|---|---|---|---|---|
-| (8,7) | 139867 | 1537 | 91 | 1531 | zenodo.24064364, deg8_diam7_n139867.txt.xz | 1 min |
-| (7,8) | 267512 | 4777 | 56 | 4288 | zenodo.24593415, deg7_diam8_n267512.txt.xz | 2 min |
-| (10,7) | 625464 | 8687 | 72 | 6316 | zenodo.24064364, deg10_diam7_n625464.txt.xz | 10 min |
-| (9,8) | 1961496 | 27243 | 72 | 18362 | zenodo.23691325, deg9_diam8_n1961496.txt.xz | 31 min |
-| (7,10) | 6645690 | 73841 | 90 | 56024 | zenodo.23691325, deg7_diam10_n6645690.txt.xz | 97 min |
-
-How, with no use of how the graphs were found:
-
-- The vertex numbering of (8,7), the first one tried, shows nothing: no block size m dividing the order makes "add 1 within blocks of m" preserve adjacency, and the differences between neighbours' numbers take thousands of values. The others weren't tested for that.
-- Fix one vertex and refine colours, giving each vertex the rank of the row made of its colour and the sorted colours of its neighbours, until nothing changes. For all five graphs this separates every vertex, in 8 to 11 rounds. The ranks don't depend on the numbering, so listing the vertices by colour for two fixed vertices v0 and v gives the only possible automorphism taking v0 to v. It was an automorphism for every v tried (3 to 8 random ones at first, then every element used below). So a group acts regularly on the vertices, with vertex v as the element g_v, and g_u g_v is the image of v under the automorphism for u.
-- Of six commutators of random pairs, one of largest order is taken as tau, of order N; it has to generate a normal subgroup, and the check below would fail if it didn't. With M the order divided by N, look for an element sigma of order M none of whose powers of prime index lies in the group of tau; random elements were tried until one worked (at most nine, in the four runs that counted them). Then r is read off sigma^-1 tau sigma = tau^r, every vertex is written as sigma^a tau^b by applying the two automorphisms, and the connection set is the neighbours of vertex 0.
-- The check that matters: the Cayley graph built by this format's rule, [x, y][u, v] = [x + u, y r^u + v], has the same neighbours as the deposited graph at every vertex, under the map from [a, b] to the vertex sigma^a tau^b. This held for all five. Each certificate's `notes` gives the layers of a search from the identity.
-
-Not done:
-
-- (6,10) 1407672 (zenodo.24593415) is vertex-transitive in the same way, but its commutators have order 57 or 21, so its group isn't found by this recipe: the normal cyclic subgroup would have to be larger than the derived subgroup, or the group isn't split metacyclic at all. The order is 2^3 3^3 7^3 19.
-- (12,7) 2219399, (13,7) 3719898, (14,7) 6333203, (16,7) 15234375 and (13,8) 36479250 (zenodo.24284158) weren't downloaded: the files are 88 MB to 1.8 GB. The refinement needs a few gigabytes at 6.6 million vertices, so the first two or three should be within reach of a laptop.
-
 ## Five record graphs as sparse6, two after renumbering (2026-12-03)
 
 The (12,5) certificate on 41699 vertices fits the size limit because its vertices were renumbered in breadth-first order. An AI agent (Claude) went through the records that come as explicit lists and weren't certified, with the same renumbering, and five fit:
