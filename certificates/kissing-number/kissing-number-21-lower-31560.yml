@@ -1,0 +1,11 @@
+constant: kissing-number-21
+bound: lower
+value: 31560
+kind: witness
+witness:
+  format: vectors
+  file: kissing-number-21-lower-31560.txt.xz
+submitted_by: himin397
+date: 2026-12-07
+source: li-2026
+notes: "Integer realization of Li's construction (Section 3), whose added vectors have squared norm 164 against 8 for the base and so irrational cosines with it. The base B, Cohn and Li's 27720 points, is scaled by 250: roots with entries 500 and octad vectors with entries 250, squared norm 500000. Each of Li's 3840 added vectors x(w, L(w)), with the same words w and the same lines L(w) from Table 2, has weights 108, 108, 108, 108, 107 on the five coordinates of its line, in increasing order, and 166 on the other sixteen except 167 on the last three, with signs from w. These also have squared norm 500000, and the weight ratio 108/166 is inside the paper's window from sqrt(2/5) to 2/3. The largest inner product is 250000, half the squared norm, as in the base. Found with a short search over such weights and checked on all pairs by Claude Opus 5.5, an AI agent."
