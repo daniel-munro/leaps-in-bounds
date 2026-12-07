@@ -16,12 +16,9 @@ attestation:
 submitted_by: tre1d
 date: 2026-12-07
 notes: >-
-  Codex developed and formalized the upper bound in the Record Hunting
-  project. Degree deficits give 1,568 possible profiles. Lean checks the
-  exclusions using counting arguments, integer certificates, and spectral
-  constraints. In the last, regular case, cyclotomic norm and trace identities
-  force a trace of −104 to be divisible by 6. The theorem unfolds UpperBound
-  and HasBook into Mathlib's SimpleGraph and Finset definitions. It is
-  definitionally equal to UpperBound 6 11 35. The proof is linked because
-  its Lean sources exceed the 500 kB evidence limit. This upper bound and
-  kimu3-slime's accepted 34-vertex witness give R(B_6,B_11) = 35.
+  OpenAI Codex (Record Hunting) developed and formalized the upper bound.
+  Degree and page deficits reduce the problem to 1,568 profiles. Incidence
+  constraints, integer triangle certificates and spectral arguments exclude
+  the nonregular profiles. The regular case forces a trace of −104 to be
+  divisible by 6. The proof improves the prior upper bound of 36 and meets
+  the checked lower bound from kimu3-slime's 34-vertex construction.
