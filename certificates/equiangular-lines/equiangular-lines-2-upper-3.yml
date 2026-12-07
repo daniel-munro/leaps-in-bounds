@@ -3,9 +3,12 @@ bound: upper
 value: 3
 kind: lean
 lean:
-  module: LeapsInBounds.Proofs.EquiangularLines
-  theorem: LeapsInBounds.Proofs.EquiangularLines.upper_2
-submitted_by: ramuza0113-sketch
-date: 2026-12-06
-source: van-lint-seidel-1966
-notes: Pure-kernel Lean 4 formalization via Gerzon absolute bound / relative bound. Zero sorry, zero native_decide, standard axioms only.
+  module: LeapsInBounds.Proofs.EquiangularGerzon
+  theorem: LeapsInBounds.Proofs.EquiangularGerzon.upper
+submitted_by: Deldor14
+date: 2026-12-05
+notes: >-
+  The plane case of Gerzon's general bound, proved by the linear independence
+  of the symmetric outer products of equiangular unit representatives. The Lean
+  proof was written with OpenAI Codex following Theorem 10.6.1 in Brouwer and
+  Haemers, Spectra of Graphs.

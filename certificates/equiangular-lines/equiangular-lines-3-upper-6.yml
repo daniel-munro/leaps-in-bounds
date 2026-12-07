@@ -3,9 +3,11 @@ bound: upper
 value: 6
 kind: lean
 lean:
-  module: LeapsInBounds.Proofs.EquiangularLines
-  theorem: LeapsInBounds.Proofs.EquiangularLines.upper_3
-submitted_by: ramuza0113-sketch
-date: 2026-12-06
-source: van-lint-seidel-1966
-notes: Pure-kernel Lean 4 formalization via Gerzon absolute bound / relative bound. Zero sorry, zero native_decide, standard axioms only.
+  module: LeapsInBounds.Proofs.EquiangularGerzonCorollaries
+  theorem: LeapsInBounds.Proofs.EquiangularGerzonCorollaries.upper_three
+submitted_by: Deldor14
+date: 2026-12-05
+source: haantjes-1948
+notes: >-
+  Specialization of Gerzon's absolute bound to dimension 3, giving
+  binom(4, 2) = 6. Formalized with OpenAI Codex using EquiangularGerzon.absolute.

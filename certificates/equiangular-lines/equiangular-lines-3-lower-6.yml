@@ -3,9 +3,11 @@ bound: lower
 value: 6
 kind: lean
 lean:
-  module: LeapsInBounds.Proofs.EquiangularLines
-  theorem: LeapsInBounds.Proofs.EquiangularLines.lower_3
-submitted_by: ramuza0113-sketch
-date: 2026-12-06
-source: van-lint-seidel-1966
-notes: Pure-kernel Lean 4 formalization of the 6 icosahedral diagonals in R^3 at angle arccos(1/sqrt(5)) (bypassing the integer-lambda graph6 witness limitation). Zero sorry, zero native_decide, standard axioms only.
+  module: LeapsInBounds.Proofs.EquiangularIcosahedron
+  theorem: LeapsInBounds.Proofs.EquiangularIcosahedron.lower
+submitted_by: Deldor14
+date: 2026-12-05
+notes: >-
+  The six lines through opposite icosahedron vertices (Haantjes, 1948).
+  Lean verifies exact golden-ratio coordinates, normalizes the representatives
+  and checks their common absolute inner product. Formalized with OpenAI Codex.
