@@ -702,4 +702,4 @@ The bounds are marked with their reason in [`unverified_bounds.json`](https://le
 ## Known gaps
 
 - Values are integers, decimals or sums of rational multiples of square roots for now. Other real values, such as most known square packings and disk coverings, will need more general exact arithmetic (such as nested square roots or roots of polynomials).
-- Kissing number witnesses must have integer coordinates (up to scaling). Some record configurations, such as those in dimensions 17 to 21, need irrational coordinates, so they can't be submitted yet.
+- Kissing number witnesses must have integer coordinates (up to scaling). A record configuration with irrational coordinates can't be submitted until it has an integer equivalent.
