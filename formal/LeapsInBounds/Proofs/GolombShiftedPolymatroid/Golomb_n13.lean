@@ -1,0 +1,642 @@
+import LeapsInBounds.Proofs.GolombShiftedPolymatroid.Core
+import LeapsInBounds.Proofs.GolombShiftedPolymatroid.Bridge
+
+set_option maxRecDepth 200000
+set_option maxHeartbeats 8000000
+
+namespace LeapsInBounds.Proofs.GolombShiftedPolymatroid.Golomb_n13
+open LeapsInBounds.Proofs.GolombShiftedPolymatroid.Core
+open LeapsInBounds.Golomb LeapsInBounds.Proofs.GolombShiftedPolymatroid.Bridge
+
+private def subLbs_13 : List (Nat × Nat) := []
+private theorem subLbs_13_valid : SubLbsValid subLbs_13 := by
+  intro s _ g _; exact Nat.zero_le _
+
+abbrev p := decPacked 64 0
+abbrev dl := CertTree.dual
+private def a0 := p 0x18c603
+private def a1 := p 0x194d344f34910830e1882
+private def a2 := p 0x196534d13cb1483122082
+private def a3 := p 0x196534d13c62904922082
+private def a4 := p 0x196594d34472905962882
+private def a5 := p 0x1955344f1cc51638e1882
+private def a6 := p 0x196534c839879a4922082
+private def a7 := p 0x196594c939889e6962882
+private def a8 := p 0x1084
+private def a9 := p 0x194d344739869238e1882
+private def a10 := p 0x196594c939889e6922082
+private def a11 := p 0x194d121071e69638e1882
+private def a12 := p 0x1965325072279a5922082
+private def a13 := p 0x193149329a689e5962882
+private def a14 := p 0x9a689e69638e1882
+private def a15 := p 0x32cb2caa49cc44f34618830c2
+private def a16 := p 0x32cb2aa641cc3cd24418820c2
+private def a17 := p 0x196594c941c420c3cd24418820c2
+private def a18 := p 0x1965525282241cc34b24318818c2
+private def a19 := p 0xcaa9a241cc3cb24318818c2
+private def a20 := p 0x6594d320e61e68841842082102
+private def a21 := p 0x65955320e61e314824418820c2
+private def a22 := p 0x6594d320e61e314824418820c2
+private def a23 := p 0x65965524e622414834618830c2
+private def a24 := p 0x294a2239ce
+private def a25 := p 0x6554d11ce60e728b1c318818c2
+private def a26 := p 0x6554c841c420c3cb24318818c2
+private def a27 := p 0x6594c941c420c3cd24418820c2
+private def a28 := p 0x65525282241cc34b24318818c2
+private def a29 := p 0x3299294111ce61a2108
+private def a30 := p 0x32c94941320e61e314824418820c2
+private def a31 := p 0x194c94a088e730b1c318818c2
+private def a32 := p 0x32c98941524e610728f34518828c2
+private def a33 := p 0x32992940b1c318818c2
+private def a34 := p 0xc52888e73091c318818c2
+private def a35 := p 0x19314918a41524e612728f34618830c2
+private def a36 := p 0x4c94a088e730b1c318818c2
+private def a37 := p 0x1964a4a04a4e44d24418820c2
+private def a38 := p 0xca64a5034b1c318818c2
+private def a39 := p 0x32629231482a49cc4cf34618830c2
+private def a40 := p 0x1929282241cc3cd24418820c2
+private def a41 := p 0x99294111ce61a2908
+private def a42 := p 0xc94941120e61e314824418820c2
+private def a43 := p 0x739c294a
+private def a44 := p 0x1325281a29481c318818c2
+private def a45 := p 0x32525025271e314824418820c2
+private def a46 := p 0x1120e61e314824418820c2
+private def a47 := p 0x64c524aa641cc3cd24418820c2
+private def a48 := p 0x64c5249a641cc3cd24418820c2
+private def a49 := p 0x64c524caa49cc4cf34618830c2
+private def a50 := p 0x32aa241cc3cd24418820c2
+private def a51 := p 0x32cb299283913cd24418820c2
+private def a52 := p 0x32cb2b94839344f2c518828c2
+private def a53 := p 0xcb299283913cd24418820c2
+private def a54 := p 0x6594c941c89e314824418820c2
+private def a55 := p 0x529421081a294a
+private def a56 := p 0x65344841c79629481c318818c2
+private def a57 := p 0x6554c841c78e628b1c318818c2
+private def a58 := p 0x65954941c890628d2c518828c2
+private def a59 := p 0x32caa4a0e44831468a41852082902
+private def a60 := p 0xcaa990838b1c318818c2
+private def a61 := p 0x32caa4a0e250610828f2c518828c2
+private def a62 := p 0x194c94a078c628b1c318818c2
+private def a63 := p 0x3252924c841c78e628b1c318818c2
+private def a64 := p 0x32629254941c990628f2c518828c2
+private def a65 := p 0x3262924c941c88e628b24418820c2
+private def a66 := p 0x1544841c78c628b1c318818c2
+private def a67 := p 0x65954941c4a0c44f2c418820c2
+private def a68 := p 0x32992941134b24318818c2
+private def a69 := p 0x64c52499283913cb24418820c2
+private def a70 := p 0x3299283913cd24418820c2
+private def a71 := p 0x2a890838f34b1c318818c2
+private def a72 := p 0xcb2625055344f34518828c2
+private def a73 := p 0x65325282279a2908
+private def a74 := p 0x294a1e318c
+private def a75 := p 0x65931282a9a2414834518828c2
+private def a76 := p 0x65325282278c628b1c318818c2
+private def a77 := p 0x65931282a49cc44f34518828c2
+private def a78 := p 0x32c98941524e622394834518828c2
+private def a79 := p 0x1964c4a0524e25262239482c518828c2
+private def a80 := p 0xc98a49320e61e314824418820c2
+private def a81 := p 0xc98941524e622394834518828c2
+private def a82 := p 0x32c98940c49c524c4d134618830c2
+private def a83 := p 0x64c4a0524e25262239482c518828c2
+private def a84 := p 0x659312814939344f2c518828c2
+private def a85 := p 0x1e6962108
+private def a86 := p 0x89e318c
+private def a87 := p 0x294a2279a294a
+private def a88 := p 0x6595d344831439882c518828c2
+private def a89 := p 0xa52889e318c
+private def a90 := p 0x529444739c294a
+private def a91 := p 0x6594d320e61e3148
+private def a92 := p 0x196534c839839ca24418820c2
+private def a93 := p 0x14a508420294a
+private def a94 := p 0x32ca64a0e21061e314824418820c2
+private def a95 := p 0x14a50739c294a
+private def a96 := p 0x32c98941324e62239482c518828c2
+private def a97 := p 0x32b92941120e61e314824418820c2
+private def a98 := p 0x32c94941320e61e31482c418820c2
+private def a99 := p 0xa52839ce
+private def a100 := p 0x1964c4a0992730839439c82c518828c2
+private def a101 := p 0x65725281e314824418820c2
+private def a102 := p 0xcb2525025271e31482c418820c2
+private def a103 := p 0x32629231482239482c518828c2
+private def a104 := p 0x192d491e314824418820c2
+private def a105 := p 0x19314918a41324e62239482c518828c2
+private def a106 := p 0x3262924d320e61e314824418820c2
+private def a107 := p 0x32629265324e62239482c518828c2
+private def a108 := p 0x44739c294a
+private def a109 := p 0x1964b4a04a4e44831439882c518828c2
+private def a110 := p 0xa528318c
+private def a111 := p 0x1931491e314824418820c2
+private def a112 := p 0x1e318c
+private def a113 := p 0xa52879a294a
+private def a114 := p 0x32a92941120e61a314824418820c2
+private def a115 := p 0x32c98940a49c9a2414834518828c2
+private def a116 := p 0x294a1a294a
+private def a117 := p 0x1964c4a0524e4d120a40c51852882942
+private def a118 := p 0x1964c4a0524e4c8314418834518828c2
+private def a119 := p 0x1964c4a0524e252622414834518828c2
+private def a120 := p 0x19314918a40a51c9a2414834518828c2
+private def a121 := p 0x79a294a
+private def a122 := p 0x64c524aa689e31482c418820c2
+private def a123 := p 0x2279a294a
+private def a124 := p 0x65965324e610728f34518828c2
+private def a125 := p 0x32aa6420e1c318818c2
+private def a126 := p 0x1964c4a0524e252612929134618830c2
+private def a127 := p 0x64a524990838b1c318818c2
+private def a128 := p 0xc94a48b1c318818c2
+private def a129 := p 0x64a52488e730b1c318818c2
+private def a130 := p 0xc98941324e610728f34518828c2
+private def a131 := p 0xb1c318818c2
+private def a132 := p 0x88e730b1c318818c2
+private def a133 := p 0x3252924d11ce60e728b1c318818c2
+private def a134 := p 0x32629265324e610728f34518828c2
+private def a135 := p 0x19314932992730839439c834518828c2
+private def a136 := p 0x64c524c928389418420a34518828c2
+private def a137 := p 0x19314918a41524e612728f34518828c2
+private def a138 := p 0x6534c841c2908
+private def a139 := p 0xcb26250292712930f2c518828c2
+private def a140 := p 0x1964c4a05a4e252612929134618830c2
+private def a141 := p 0x18a50b1c318818c2
+private def a142 := p 0x326292314814a38f34518828c2
+private def a143 := p 0x19314918a40a51c990628f2c518828c2
+private def a144 := p 0x631818c6
+private def a145 := p 0x14a508420318c
+private def a146 := p 0x193149264a0e447314318824418820c2
+private def a147 := p 0x3252924c841c2908
+private def a148 := p 0xc98a495250712830841478a41852082902
+private def a149 := p 0x64a5242908
+private def a150 := p 0x19314918a41324e610728d2c518828c2
+private def a151 := p 0x64c524c928389418420a2c518828c2
+private def a152 := p 0xc98a48c520990628f2c518828c2
+private def a153 := p 0xcb29a641cc3cd24418820c2
+private def a154 := p 0x32ca64a0e21061e3148
+private def a155 := p 0x6594c941c420c24418820c2
+private def a156 := p 0xa5284210
+private def a157 := p 0xcb24a5025271e314824418820c2
+private def a158 := p 0x193149264a0e21061e314824418820c2
+private def a159 := p 0x1964c4a0a92730839441c834618830c2
+private def a160 := p 0xa528294a
+private def a161 := p 0xcb2525025271e314824418820c2
+private def a162 := p 0x19653250710830d24418820c2
+private def a163 := p 0xc98a493250710830d24418820c2
+private def a164 := p 0x3262924c941c420c24418820c2
+private def a165 := p 0x3262924c841c420c24318818c2
+private def a166 := p 0xc98a48c520528e34618830c2
+private def a167 := p 0x326292314814a39134618830c2
+private def a168 := p 0x32c98941324e610728f34518828c2
+private def a169 := p 0x1964c4a0992730839439c834518828c2
+private def a170 := p 0x18a5091c318818c2
+private def a171 := p 0x19314918a40a51c78c41862083102
+private def a172 := p 0x5494a088e730b1c318818c2
+private def a173 := p 0x32629265524e612728f34618830c2
+private def a174 := p 0x32629255320e60e728d24418820c2
+private def a175 := p 0x326292314814a38f34618830c2
+private def a176 := p 0xc98a48c520528e34518828c2
+private def a177 := p 0xcb2a928389418420a2c418820c2
+private def a178 := p 0x1931492a4a0e25062239482c418820c2
+private def a179 := p 0xca64a0e21061e314824418820c2
+private def a180 := p 0x8420294a
+private def a181 := p 0x32caa4a0e250610828f2c418820c2
+private def a182 := p 0x1931492a4a0e250610828f2c418820c2
+private def a183 := p 0x19314914a40f2c418820c2
+private def a184 := p 0x14a5091c318818c2
+private def a185 := p 0x13250710830d24418820c2
+private def a186 := p 0x2a4a0e250610828f2c418820c2
+private def a187 := p 0xcae4a5025271e314824418820c2
+private def a188 := p 0x3262924c941c420c3cd24418820c2
+private def a189 := p 0x3262923cd24418820c2
+private def a190 := p 0x294a
+private def a191 := p 0x4c941c420c3cd24418820c2
+private def a192 := p 0x65325282239cc34b1c318818c2
+private def a193 := p 0x32c98940a49c4a4c34518828c2
+private def a194 := p 0xca64a504473982908
+private def a195 := p 0x1964c4a0624e292612929134618830c2
+private def a196 := p 0x65931281493894984a4a34618830c2
+private def a197 := p 0x64c5246290314714a31134618830c2
+private def a198 := p 0x19314918a40c51c528c34618830c2
+private def a199 := p 0x62941c318818c2
+private def a200 := p 0x195c94a04a4e3cd24418820c2
+private def a201 := p 0x65325281a29481c318818c2
+private def a202 := p 0xca64a501c318818c2
+private def a203 := p 0x64c524529044d2c418820c2
+private def a204 := p 0x3262922d482649cc44d2c418820c2
+private def a205 := p 0x32629229482649cc3cd24418820c2
+private def a206 := p 0x32629231482649cc44d2c518828c2
+private def a207 := p 0x14a50f1ce61a2108
+private def a208 := p 0x19314916a41324e610728d2c418820c2
+private def a209 := p 0xc98a48c520992730839468a41852082902
+private def a210 := p 0x1525282239cc34b1c318818c2
+private def a211 := p 0x1ce7162108
+private def a212 := p 0x2239cc34b1c318818c2
+private def a213 := p 0x64c524aa649cc44d2c418820c2
+private def a214 := p 0x19314914a40d2c418820c2
+private def a215 := p 0x193149264a0e21061e68841842082102
+private def a216 := p 0x32cb2520e4c831439882c518828c2
+private def a217 := p 0x32caa4a0e44831439882c518828c2
+private def a218 := p 0x4210
+private def a219 := p 0x32c98940a49c9a239482c518828c2
+private def a220 := p 0x32b92940949c89e314824418820c2
+private def a221 := p 0x1964c4a0524e4d11ca40a51852882942
+private def a222 := p 0x1964c4a0524e4c831439882c518828c2
+private def a223 := p 0x1964a4a04a4e44831439882c518828c2
+private def a224 := p 0x32c98940a49c4a4c2c518828c2
+private def a225 := p 0x195c94a04a4e24418820c2
+private def a226 := p 0x64c524629029472239482c518828c2
+private def a227 := p 0x19314918a40a51c9a239482c518828c2
+private def a228 := p 0x64b52489e314824418820c2
+private def a229 := p 0x21081a294a
+private def a230 := p 0x8420318c
+private def a231 := p 0x94a4398c1c318818c2
+private def a232 := p 0x19314932520e250610828f2c518828c2
+private def a233 := p 0x1931492a4a0e250610828f2c518828c2
+private def a234 := p 0x64c524c948389418420a2c518828c2
+private def a235 := p 0x32c98940a49c990628f2c518828c2
+private def a236 := p 0x32c94940949c990628f2c518828c2
+private def a237 := p 0x324a521c318818c2
+private def a238 := p 0xc94a48b24318818c2
+private def a239 := p 0x32629264a41c990628f2c518828c2
+private def a240 := p 0x193149264a0e44731458841842082102
+private def a241 := p 0x64c524992838841858841842082102
+private def a242 := p 0x19314932520e4c831439882c518828c2
+private def a243 := p 0x326292314814a38f2c518828c2
+private def a244 := p 0x64a41c990628f2c518828c2
+private def a245 := p 0x4c841c78c628b1c318818c2
+private def a246 := p 0x4c941c88e628d24418820c2
+private def a247 := p 0x64c524529044f2c418820c2
+private def a248 := p 0x3252923cb24318818c2
+private def a249 := p 0x1964a4a04a4e2c518828c2
+private def a250 := p 0x64c4a0524e4c831439882c518828c2
+private def a251 := p 0x195494a04a4e24418820c2
+private def a252 := p 0xc98940a49c4a4c2c518828c2
+private def a253 := p 0xc98940a49c9a239482c518828c2
+private def a254 := p 0x1a294a
+private def a255 := p 0x32992940b24318818c2
+private def a256 := p 0xca64a5024318818c2
+private def a257 := p 0x4c94a078c628b1c318818c2
+private def a258 := p 0x32c98940a49c4a4c44f2c518828c2
+private def a259 := p 0x264a501c318818c2
+private def a260 := p 0x992940b1c318818c2
+private def a261 := p 0xc98a48c520528e44f2c518828c2
+private def a262 := p 0x326292314814a39344f2c518828c2
+private def a263 := p 0x18a51134b24318818c2
+private def a264 := p 0x26890838f34b1c318818c2
+private def a265 := p 0xa92941120e61a314824418820c2
+private def a266 := p 0x1929491a294824418820c2
+private def a267 := p 0x193128268a231482c518828c2
+private def a268 := p 0xc98941320e62231482c518828c2
+private def a269 := p 0x1320e62231482c518828c2
+private def a270 := p 0x65325282241cc34b24318818c2
+private def a271 := p 0xc94941320e61e314824418820c2
+private def a272 := p 0xca64a5034b24318818c2
+private def a273 := p 0x1325282239cc34b1c318818c2
+private def a274 := p 0x1929282641cc3cd24418820c2
+private def a275 := p 0x162108
+private def a276 := p 0x99294111ce61a29481c318818c2
+private def a277 := p 0x1325282239cc1c318818c2
+private def a278 := p 0x3252504c839839ca24418820c2
+private def a279 := p 0x111ce61a29481c318818c2
+private def a280 := p 0x1320e61e314824418820c2
+private def a281 := p 0x65325281e318a24318818c2
+private def a282 := p 0x44f34529418c6
+private def a283 := p 0x1931492a990730739468a41842082102
+private def a284 := p 0x19314932992730839468a41852082902
+private def a285 := p 0xc98a495250710830d2c418820c2
+private def a286 := p 0x64c524a92838841868a41842082102
+private def a287 := p 0x1931492a4a0e44731468a41842082102
+private def a288 := p 0x10840631818c6
+private def a289 := p 0x316b0a1082
+private def a290 := p 0x5ad6
+private def a291 := p 0x32cb2992838841879a4922082
+private def a292 := p 0xa1082
+private def a293 := p 0x1965344839879a4922082
+private def a294 := p 0xcb29a641cc3cd1083122082
+private def a295 := p 0xcb2ca649cc44f1883162882
+private def a296 := p 0x329a688e730d10840e1882
+private def a297 := p 0xcb29a641cc3c62904922082
+private def a298 := p 0xcb2ca649cc4472906962882
+private def a299 := p 0xcb2ca649cc4472906922082
+private def a300 := p 0xcb29a241cc3c62904922082
+private def a301 := p 0xcb2ca649cc20e51e6962882
+private def a302 := p 0x6534d11ce61238e1882
+private def a303 := p 0xcb2992838841879a4922082
+private def a304 := p 0xcb2c92838941889e6962882
+private def a305 := p 0xcb2c92838941889e6922082
+private def a306 := p 0xcb262504c939889e6962882
+private def a307 := p 0xca64a5044739869238e1882
+private def a308 := p 0xcb262504c939889e6922082
+private def a309 := p 0xcb24a5044839879a4922082
+private def a310 := p 0xc98a4934c839879a4922082
+private def a311 := p 0xc98a4994c939889e6962882
+private def a312 := p 0x18a51344739869238e1882
+private def a313 := p 0xc98a4994c939889e6922082
+private def a314 := p 0x6594c939889e6922082
+private def a315 := p 0x65344839879a4922082
+private def a316 := p 0xcb299283913c62905922082
+private def a317 := p 0xc98a49325072279a5922082
+private def a318 := p 0x65325072279a5922082
+private def a319 := p 0x1ce70a1082
+private def a320 := p 0xcaa990838841879648e1882
+private def b0 := dl 10008 [(556,p 0x329a689e69638e1882),(556,p 0x32ca69a279a4922082),(556,p 0x32cb29a689e5962882)] []
+private def b1 := dl 9997 [(769,a31),(769,a32)] []
+private def b2 := dl 9996 [(833,p 0x1964c4a0a92730939441c834618830c2)] []
+private def b3 := dl 9997 [(769,a33),(769,p 0xcb26250292712930f34518828c2)] []
+private def b4 := dl 10002 [(1667,a42),(1667,a43)] []
+private def b5 := dl 9999 [(1111,a44),(1111,a45)] []
+private def b6 := dl 9999 [(1111,p 0x1a29481c318818c2),(1111,p 0x1e314824418820c2)] []
+private def b7 := dl 9997 [(769,p 0x65325281a294824318818c2),(769,a79)] []
+private def b8 := dl 9996 [(714,a81),(714,p 0xa92941120e61a294824318818c2)] []
+private def b9 := dl 10005 [(667,a111),(667,a103)] []
+private def b10 := dl 9997 [(769,a25),(769,a124)] []
+private def b11 := dl 9997 [(769,p 0x32cb2992730839478c41852082902),(1538,p 0x5d344739c2108)] []
+private def b12 := dl 9997 [(769,p 0x1955344739839ca1c318818c2),(769,p 0x32cb2992730839439c834518828c2)] []
+private def b13 := dl 10006 [(1111,p 0x32a92940b1c318818c2),(556,a126)] []
+private def b14 := dl 9997 [(769,a127),(769,p 0x193149324a0e250610828f34518828c2)] []
+private def b15 := dl 9996 [(714,a128),(714,p 0x326292314814a38f34618828c2)] []
+private def b16 := dl 9999 [(3333,p 0x990838b1c318818c2)] []
+private def b17 := dl 9996 [(833,a132),(833,p 0x1324e610728f2c518828c2)] []
+private def b18 := dl 9996 [(714,a129),(357,a35),(357,a137)] []
+private def b19 := dl 10006 [(1111,a33),(556,p 0x1964c4a0624e252612929134618830c2)] []
+private def b20 := dl 9996 [(833,a127),(833,p 0x1931492e4a0e250610828f2c518828c2)] []
+private def b21 := dl 9999 [(1111,p 0x64c52462902c518828c2)] []
+private def b22 := dl 9996 [(833,a62),(833,p 0x32c98940949c990628f2c518828c2)] []
+private def b23 := dl 10000 [(1000,a143),(1000,a144)] []
+private def b24 := dl 9997 [(571,p 0x32629264a41c990628f34518828c2),(286,p 0x32629254941c890628d2c518828c2),(571,a63)] []
+private def b25 := dl 9999 [(1111,p 0x1931492a4a0e44831468a41852082902),(2222,a145)] []
+private def b26 := dl 10005 [(667,a146),(667,p 0x193149324a0e4c831439882c518828c2)] []
+private def b27 := dl 9997 [(571,p 0x64a41c990628f34518828c2),(286,p 0x54941c890628d2c518828c2),(571,p 0x4c841c78e628b1c318818c2)] []
+private def b28 := dl 9996 [(833,a76),(833,p 0x659312826990628f2c518828c2)] []
+private def b29 := dl 10000 [(10000,p 0x529444739c2108)] []
+private def b30 := dl 10002 [(1667,a157)] []
+private def b31 := dl 10002 [(1667,a111)] []
+private def b32 := dl 10002 [(1667,p 0x324a5025271e314824418820c2)] []
+private def b33 := dl 10002 [(1667,a43),(1667,a42)] []
+private def b34 := dl 10005 [(870,a142),(435,a170)] []
+private def b35 := dl 10000 [(1000,p 0x64c4a0992730839439c834518828c2)] []
+private def b36 := dl 10005 [(667,p 0xc98a4934c839839ca24418820c2),(667,p 0x19314932992730839439c82c518828c2)] []
+private def b37 := dl 10000 [(1000,a176)] []
+private def b38 := dl 9996 [(588,a27),(588,a67),(588,a26)] []
+private def b39 := dl 10003 [(1429,p 0x32ca64a0e21061e68841842082102),(1429,p 0x154d121071a2108)] []
+private def b40 := dl 10002 [(1667,p 0x196494a04a4e24418820c2)] []
+private def b41 := dl 10003 [(1429,p 0x64c52452902c418820c2)] []
+private def b42 := dl 10000 [(1000,p 0xcb25250252712930f2c418820c2),(1000,a33)] []
+private def b43 := dl 9997 [(769,a164),(769,p 0x64c524a928389418420a2c418820c2)] []
+private def b44 := dl 9996 [(588,p 0x196494a04a4e3cd24418820c2),(588,p 0x32c94940949c4a4c44f2c418820c2),(588,p 0xcaa4a503cb24318818c2)] []
+private def b45 := dl 9996 [(833,p 0xcb25250252722394824418820c2),(833,a187)] []
+private def b46 := dl 9996 [(833,p 0x326292294822394824418820c2),(833,a104)] []
+private def b47 := dl 10002 [(1667,a188),(1667,a180)] []
+private def b48 := dl 10002 [(1667,a158),(1667,a180)] []
+private def b49 := dl 10002 [(1667,a163)] []
+private def b50 := dl 10002 [(1667,a164)] []
+private def b51 := dl 10002 [(1667,p 0xc98a48d24418820c2)] []
+private def b52 := dl 10002 [(1667,a189),(1667,a190)] []
+private def b53 := dl 9999 [(3333,p 0x3299294111ce61a2948)] []
+private def b54 := dl 10005 [(667,a80),(667,a105)] []
+private def b55 := dl 9993 [(1111,a33),(370,a195),(185,a126)] []
+private def b56 := dl 10003 [(1429,a203)] []
+private def b57 := dl 9999 [(1111,p 0xc98a48c520992730839439c82c518828c2)] []
+private def b58 := dl 9997 [(769,a163),(769,p 0x1931492a4a0e250610828d2c418820c2)] []
+private def b59 := dl 10005 [(667,a164),(667,a151)] []
+private def b60 := dl 9997 [(1053,a33),(526,p 0x1964c4a0624e29261292913c618830c2)] []
+private def b61 := dl 9997 [(1053,a202),(526,p 0x659312818938a4984a4a3c618830c2)] []
+private def b62 := dl 9997 [(769,p 0x19314918a40c51c528c3c618830c2)] []
+private def b63 := dl 9996 [(444,a234),(222,p 0x64c524a928389418420a2c518828c2),(667,a164)] []
+private def b64 := dl 10008 [(556,a222),(556,a223),(556,a110)] []
+private def b65 := dl 9996 [(444,a239),(222,a64),(667,a65)] []
+private def b66 := dl 9996 [(444,a242),(222,p 0x1931492a4a0e4c831439882c518828c2),(667,a146)] []
+private def b67 := dl 9996 [(444,a232),(222,a233),(667,p 0xc98a493250710830b24418820c2)] []
+private def b68 := dl 10005 [(870,a163),(435,a182),(435,p 0xc94a493250710830b24318818c2)] []
+private def b69 := dl 10000 [(3333,p 0x6494a46962108),(6667,p 0x94a46962108)] []
+private def b70 := dl 9996 [(833,a250),(833,p 0x25291e318a1c318818c2)] []
+private def b71 := dl 10005 [(667,a226),(667,a104)] []
+private def b72 := dl 10000 [(1000,a143)] []
+private def b73 := dl 10003 [(667,a252),(1333,a259)] []
+private def b74 := dl 10006 [(417,a83),(1250,a44),(417,a45)] []
+private def b75 := dl 9999 [(769,a83),(513,p 0x1525281a294824418820c2)] []
+private def b76 := dl 9999 [(769,a252),(513,p 0x2a4a5024418820c2)] []
+private def b77 := dl 9997 [(769,a202),(769,a193)] []
+private def b78 := dl 9999 [(1111,a150)] []
+private def b79 := dl 9997 [(769,a272),(769,a258)] []
+private def b80 := dl 9999 [(1111,a259),(1111,p 0x64a4a04a4e24418820c2)] []
+private def b81 := dl 9997 [(769,a256),(769,a224)] []
+private def b82 := dl 10003 [(1429,p 0x32629254941c4a0c3cd2c418820c2)] []
+
+private def t0 : CertTree := (.branch false (dl 9996 [(357,p 0xcb2caa49cc44f34618830c2),(357,p 0xcb2aa641cc44d24418820c2),(357,p 0xcb2aa641cc3cd24418820c2),(357,a19)] []) [(2,(dl 9996 [(357,p 0x65965524e62278c41862083102),(357,p 0x65955320e61e68841842082102),(357,p 0x6534d11ce61a2908),(357,a20),(357,p 0x5d34d11ce61a2108)] [])),(3,(dl 10008 [(417,a21),(417,a22),(417,a23),(417,a24)] [])),(4,(dl 9994 [(370,p 0x65965524e610728f34618830c2),(370,p 0x65965324e610728f2c518828c2),(741,a25)] [])),(6,(dl 9994 [(513,a26),(769,a27),(256,p 0x65964c41c520c4d13c618830c2)] [])),(7,(.advance 10 12 (.branch false (dl 9996 [(357,p 0x65931282a49cc44f34618830c2),(714,p 0x65929282641cc44d24418820c2),(357,a28)] []) [(2,(dl 10004 [(435,p 0x32c98941524e62278c41862083102),(435,p 0xcaa4a504483986962106),(217,p 0x2a99294111ce61a2108),(217,a29),(435,p 0x32c94941320e61e68841842082102)] [])),(3,(dl 9998 [(247,p 0x32c94941320e622314824418820c2),(247,p 0x32a92941120e61e314824418820c2),(494,a30),(370,p 0x32c98941524e622414834618828c2)] [])),(4,(.branch false b1 [(2,.conflictDup 0 3 4 6),(3,b2),(6,b3),(8,(dl 9999 [(303,p 0x19314918a41324e610728d24418820c2),(303,a34),(606,a35)] [])),(9,(.branch false (dl 9997 [(769,a36),(769,p 0xc98941524e610728f34518828c2)] []) [(2,.conflictDup 1 3 4 6),(3,(dl 10008 [(556,p 0x64c4a0a92730839441c834618830c2),(278,p 0x64c4a0b94730939441c834618830c2)] [])),(6,.conflictDup 5 7 9 11),(8,.conflictDup 7 9 9 12)]))])),(6,(dl 10002 [(833,a37),(278,a38),(417,p 0x195494a04a4e3cd24418820c2),(139,p 0x32c98940b49c524c4d134618830c2)] [])),(8,(dl 10008 [(167,p 0x32629231482a49cc44f34618830c2),(333,p 0x1931492641cc3cd24418820c2),(500,p 0x32629231482649cc44d2c418820c2),(167,p 0x294a2239cc3491c318818c2),(167,a39)] [])),(9,(.branch false (dl 10008 [(278,p 0x1929282641cc44d24418820c2),(278,p 0x1931282a49cc45134618830c2),(556,a40),(556,p 0x1525282241cc34b1c318818c2)] []) [(2,(dl 10000 [(1250,p 0xc94941120e61e68841842082102),(1250,a41)] [])),(3,(.branch false b4 [(2,.conflictDup 0 3 9 11),(4,(.branch false (dl 10002 [(1667,p 0x32525044839839ca24418820c2)] []) [(2,.conflictDup 0 4 3 6),(6,.conflictDup 5 7 9 12),(8,.conflictDup 3 5 8 10)])),(6,(.branch false b5 [(2,.conflictDup 0 3 5 7),(4,.conflictDup 4 6 9 12),(8,b6)])),(8,(dl 10002 [(1667,a46),(1667,a43)] []))])),(4,.conflictDup 4 6 9 11),(6,.conflictDup 5 7 9 11),(8,.conflictDup 7 9 9 12)]))]))),(8,(dl 9994 [(509,a47),(208,a48),(23,p 0xa52899e39cc3491c318818c2),(162,p 0x64a5249a239cc3c91c318818c2),(370,a49),(116,p 0x64c524aa649cc44d24418820c2)] [])),(9,(dl 10000 [(667,p 0x2a9a241cc3cd1c318818c2),(1333,a50)] []))])
+private theorem t0_ok : checkTreeNode 13 99 7 [1,3,0,0,0,5,0,0,0,0,6,2] [] subLbs_13 t0 = true := by
+  decide
+
+private def t1 : CertTree := (.branch false (dl 9996 [(357,a15),(357,p 0x32cb2aa641cc44d24418820c2),(357,a16),(357,p 0x32caa9a241cc3cb24318818c2)] []) [(2,(dl 10008 [(323,p 0x1965965524e62278c41862083102),(430,p 0x1965955320e61e68841842082102),(538,p 0x196534d11ce61a2908),(323,p 0x196594d320e61e68841842082102),(215,p 0x195534d11ce61a2108)] [])),(3,(dl 10008 [(417,p 0x1965955320e61e314824418820c2),(417,p 0x196594d320e61e314824418820c2),(417,p 0x1965965524e622414834618830c2),(417,p 0x19294a2239ce)] [])),(4,(dl 9994 [(370,p 0x1965965524e610728f34618830c2),(370,p 0x1965965324e610728f2c518828c2),(741,p 0x196554d11ce60e728b1c318818c2)] [])),(6,(dl 9996 [(294,p 0x1965964a41c4a0c44f34618830c2),(588,p 0x1965954941c420c44d24418820c2),(294,p 0x196554c841c420c3cb24318818c2),(294,a17)] [])),(7,(dl 9996 [(357,p 0x1965931282a49cc44f34618830c2),(714,p 0x1965929282641cc44d24418820c2),(357,a18)] [])),(8,(dl 10002 [(351,p 0x1964c524caa49cc44f34618830c2),(614,p 0x1964c524aa641cc44d24418820c2),(263,p 0x1964c5249a641cc3cd24418820c2),(88,p 0x195ca5249a239cc3491c318818c2),(88,p 0x1964a5249a239cc3c91c318818c2)] [])),(9,(dl 9996 [(208,p 0x19316a32caa49cc44f34618830c2),(417,p 0x19316a32aa641cc44d24418820c2),(208,p 0x19316a32aa641cc3cd24418820c2),(208,p 0x19316a269a239cc34b1c318818c2),(208,p 0x19316a2e9a241cc3cd1c318818c2),(417,p 0x19316a2eaa241cc3cd24418820c2)] [])),(10,t0)])
+private theorem t1_ok : checkTreeNode 13 99 6 [1,3,0,0,0,5,0,0,0,0,0,2] [] subLbs_13 t1 = true := by
+  dsimp only [t1, checkTreeNode, checkTreeNode.checkGapChildren, fgSet]; rw [t0_ok]; decide
+
+private def t2 : CertTree := (.branch false (dl 10005 [(851,p 0x65929282689e31482c418820c2),(638,a112),(213,a75),(213,p 0x6592d28268a239482c518828c2),(213,a113)] []) [(2,(dl 10005 [(851,p 0xcb252504d13c62902946),(638,a112),(213,p 0x32c9894154d120a40c51852882942),(213,p 0x32c9694134511ca40a51852882942),(213,a113)] [])),(4,(dl 10004 [(851,p 0x32c94941344731431882c418820c2),(638,a112),(213,p 0x32c9894154c8314418834518828c2),(213,p 0x32c96941344831439882c518828c2),(213,a74)] [])),(5,(dl 10007 [(556,a98),(370,a95),(556,a96),(185,a114)] [])),(6,(.branch false (dl 10005 [(851,p 0x32c94940949c89e31482c418820c2),(213,a115),(213,p 0x32c96940949c8a239482c518828c2),(213,a116)] []) [(2,(dl 10005 [(851,p 0x65929281293913c62902946),(213,a117),(213,p 0x1964b4a04a4e4511ca40a51852882942),(213,a116)] [])),(4,(dl 10004 [(851,p 0x1964a4a04a4e44731431882c418820c2),(213,a118),(213,a109),(213,a110)] [])),(5,(.branch false (dl 10000 [(750,a102),(250,a119),(250,p 0xcb25a5025272239482c518828c2)] []) [(2,.conflictDup 2 4 6 8),(4,.conflictDup 3 6 5 8),(8,.conflictDup 5 7 7 9),(9,(.branch false (dl 10003 [(1429,p 0x32525025271e31482c418820c2)] []) [(2,.conflictDup 0 3 9 11),(4,.conflictDup 3 5 9 12),(8,(dl 10003 [(1429,p 0x1e31482c418820c2)] []))]))])),(8,(dl 10005 [(851,p 0xc98a48a52089e31482c418820c2),(213,a120),(213,p 0xc98a48b5208a239482c518828c2),(213,a116)] [])),(9,.conflictDup 6 8 9 12)])),(8,(dl 10005 [(851,p 0x32629229482689e31482c418820c2),(638,a112),(213,p 0x32629231482a9a2414834518828c2),(213,p 0x3262922d48268a239482c518828c2),(213,a113)] [])),(9,(dl 10005 [(851,p 0x1929282689e31482c418820c2),(638,a112),(213,p 0x1931282a9a2414834518828c2),(213,p 0x192d28268a239482c518828c2),(213,a121)] []))])
+private theorem t2_ok : checkTreeNode 13 99 9 [1,3,0,6,0,0,0,8,0,0,5,2] [] subLbs_13 t2 = true := by
+  decide
+
+private def t3 : CertTree := (.branch false (dl 9997 [(741,p 0xcb2aa689e31482c418820c2),(556,a86),(185,p 0xcb2caa9a2414834518828c2),(185,p 0xcb2ba68a239482c518828c2),(185,p 0xcb2aa689e39482c418820c2),(185,a87)] []) [(2,(dl 9997 [(741,p 0x196554d13c62902946),(556,a86),(185,p 0x6596554d120a40c51852882942),(185,p 0x6595d34511ca40a51852882942),(185,p 0x196554d13c72902946),(185,a87)] [])),(4,(dl 9997 [(741,p 0x65955344731431882c418820c2),(556,a86),(185,p 0x6596554c8314418834518828c2),(185,a88),(185,p 0x65955344731439882c418820c2),(185,a89)] [])),(5,(.branch false (dl 10008 [(278,a90),(556,a22),(556,p 0x65965324e62239482c518828c2),(278,p 0x6574d120e61e314824418820c2)] []) [(2,(dl 10008 [(278,a90),(556,a91),(556,p 0x32cb299273111ca40a51852882942),(278,p 0x6574d120e61e3148)] [])),(4,(dl 10008 [(278,a24),(556,a92),(556,p 0x32cb2992730839439c82c518828c2),(278,p 0x195d344839839ca24418820c2)] [])),(6,(dl 10008 [(278,a93),(556,a94),(556,p 0x32cb24a0e25062239482c518828c2),(278,p 0x32ba6420e21061e314824418820c2)] [])),(7,(.branch false (dl 9994 [(263,a95),(526,a96),(263,a97),(526,a98)] []) [(2,(dl 9994 [(263,a95),(526,p 0x1964c4a099273111ca40a51852882942),(263,p 0x32b92941120e61e3148),(526,p 0x65929282641cc3c62902946)] [])),(4,(dl 9994 [(263,a99),(526,a100),(263,p 0xcae4a5044839839ca24418820c2),(526,p 0xcb252504c839839ca2c418820c2)] [])),(6,(.branch false (dl 10004 [(645,p 0x1964c4a04a4e25262239482c518828c2),(323,a101),(323,a102)] []) [(2,(dl 10003 [(645,p 0xcb2625025271293111ca40a51852882942),(323,p 0x65725281e3148),(323,p 0x1964a4a04a4e3c62902946)] [])),(4,.conflictDup 4 6 6 8),(8,(dl 10004 [(645,a103),(323,a104),(323,p 0x32629229481e31482c418820c2)] [])),(9,.conflictDup 5 7 9 12)])),(8,(dl 9994 [(263,a95),(526,a105),(263,p 0xc96a49120e61e314824418820c2),(526,p 0x19314914a41320e61e31482c418820c2)] [])),(9,(dl 9994 [(263,a43),(526,p 0xc98941324e62239482c518828c2),(263,p 0xb92941120e61e314824418820c2),(526,p 0xc94941320e61e31482c418820c2)] []))])),(8,(dl 10008 [(278,a90),(556,a106),(556,a107),(278,p 0x325a924d120e61e314824418820c2)] [])),(9,(dl 10008 [(278,a108),(556,p 0x194d320e61e314824418820c2),(556,p 0x1965324e62239482c518828c2),(278,p 0x174d120e61e314824418820c2)] []))])),(6,(.branch false (dl 10003 [(1429,p 0x65954941c89e39482c418820c2)] []) [(2,(dl 10003 [(1429,p 0xcb2a9283913c72902946)] [])),(4,(dl 10003 [(1429,p 0x32caa4a0e44731439882c418820c2)] [])),(5,(dl 10003 [(1429,p 0x32caa4a0e21061e39482c418820c2)] [])),(7,(.branch false (dl 10003 [(1429,p 0x32c94940949c89e39482c418820c2)] []) [(2,(dl 9999 [(3333,p 0x194c94a079a2948)] [])),(4,(dl 10008 [(556,p 0x1964c4a04a4e4c831439882c518828c2),(556,a109),(556,a110)] [])),(5,(.branch false (dl 10003 [(1429,p 0xcb2525025271e39482c418820c2)] []) [(2,.conflictDup 2 4 6 8),(4,.conflictDup 3 6 5 8),(8,b9),(9,.conflictDup 5 7 9 12)])),(8,(dl 10005 [(667,p 0x64c52489e314824418820c2),(667,p 0xc98a48c5209a239482c518828c2)] [])),(9,.conflictDup 6 8 9 12)])),(8,(dl 10003 [(1429,p 0x32629254941c89e39482c418820c2)] [])),(9,(dl 10003 [(1429,p 0x1954941c89e39482c418820c2)] []))])),(7,t2),(8,(dl 9997 [(741,a122),(556,a86),(185,p 0x64c524caa9a2414834518828c2),(185,p 0x64c524ba68a239482c518828c2),(185,p 0x64c524aa689e39482c418820c2),(185,a87)] [])),(9,(dl 9997 [(741,p 0x32aa689e31482c418820c2),(556,a86),(185,p 0x32caa9a2414834518828c2),(185,p 0x32ba68a239482c518828c2),(185,p 0x32aa689e39482c418820c2),(185,a123)] []))])
+private theorem t3_ok : checkTreeNode 13 99 8 [1,3,0,6,0,0,0,0,0,0,5,2] [] subLbs_13 t3 = true := by
+  dsimp only [t3, checkTreeNode, checkTreeNode.checkGapChildren, fgSet]; rw [t2_ok]; decide
+
+private def t4 : CertTree := (.advance 10 12 t3)
+private theorem t4_ok : checkTreeNode 13 99 7 [1,3,0,6,0,0,0,0,0,0,5,2] [] subLbs_13 t4 = true := by
+  dsimp only [t4, checkTreeNode]; rw [t3_ok]; decide
+
+private def t5 : CertTree := (.branch false b24 [(2,b25),(3,b26),(5,(.branch false b20 [(2,(.branch false (dl 9999 [(1154,a147),(769,a148)] []) [(3,.conflictDup 3 5 5 7),(7,(.branch false (dl 9999 [(1154,a149),(769,p 0xc98a48a52078a41852082902)] []) [(3,.conflictDup 2 4 4 7),(9,.conflictDup 5 9 7 11)])),(9,(dl 10000 [(1250,p 0x4c841c2908),(1250,p 0x992838841868841842082102)] []))])),(3,(dl 9999 [(1111,p 0x64c524b928389418420a2c518828c2)] [])),(7,(.branch false (dl 9998 [(417,a128),(833,a142)] []) [(2,.conflictDup 0 3 4 6),(3,.conflictDup 3 5 5 7),(9,.conflictDup 6 9 8 12)])),(9,.conflictDup 4 6 9 11)])),(7,(dl 10000 [(1000,a144),(1000,a143)] [])),(9,b27)])
+private theorem t5_ok : checkTreeNode 13 99 10 [1,3,0,0,6,0,8,0,9,0,5,2] [] subLbs_13 t5 = true := by
+  decide
+
+private def t6 : CertTree := (.branch false (dl 9997 [(571,p 0x65964a41c990628f34518828c2),(286,a58),(571,a57)] []) [(2,(dl 9997 [(769,a59),(1538,p 0x329a6420e3c63142908)] [])),(3,(dl 10008 [(556,p 0x32cb24a0e4c831439882c518828c2),(556,p 0x32cae4a0e44831439882c518828c2)] [])),(5,(.branch false (dl 9996 [(833,a60),(833,p 0x32cae4a0e250610828f2c518828c2)] []) [(2,(dl 10004 [(2222,a138),(556,p 0x19653250710830841478a41852082902)] [])),(3,(dl 9996 [(833,a125),(833,p 0xcb2b928389418420a2c518828c2)] [])),(7,b19),(8,(.branch false b20 [(2,.conflictDup 0 3 4 6),(3,.conflictDup 3 5 5 7),(7,(.branch false (dl 9996 [(833,a128),(833,p 0x19314916a40f2c518828c2)] []) [(2,.conflictDup 1 3 4 6),(3,b21),(9,.conflictDup 5 9 7 11)])),(9,b16)])),(9,.conflictDup 4 6 9 11)])),(7,(.branch false b22 [(2,(dl 9997 [(1538,p 0xca64a503c63142908),(769,p 0x1964a4a04a4e44831468a41852082902)] [])),(3,(dl 9996 [(357,a109),(357,p 0x1964c4a04a4e44831439882c518828c2),(357,a110),(357,a118)] [])),(5,(.branch false (dl 9993 [(1000,a33),(333,a139),(333,a140)] []) [(2,(dl 10000 [(1500,p 0x194c94a02908),(500,p 0xcb262502d2712930949488c41862083102)] [])),(3,.conflictDup 3 6 5 8),(8,(dl 9997 [(769,a141),(769,a142)] [])),(9,.conflictDup 4 6 9 11)])),(8,b23),(9,.conflictDup 6 8 9 12)])),(8,t5),(9,(dl 9996 [(833,p 0x154c841c78e628b1c318818c2),(833,p 0x1964941c890628f2c518828c2)] []))])
+private theorem t6_ok : checkTreeNode 13 99 9 [1,3,0,0,6,0,8,0,0,0,5,2] [] subLbs_13 t6 = true := by
+  dsimp only [t6, checkTreeNode, checkTreeNode.checkGapChildren, fgSet]; rw [t5_ok]; decide
+
+private def t7 : CertTree := (.branch false b10 [(2,b11),(3,b12),(6,(.branch false (dl 9997 [(769,a60),(769,p 0x32cb24a0e250610828f34518828c2)] []) [(2,.conflictDup 0 3 4 6),(3,(dl 9997 [(769,a125),(769,p 0xcb2c928389418420a34518828c2)] [])),(7,b13),(8,(.branch false b14 [(2,.conflictDup 1 3 4 6),(3,.conflictDup 3 5 5 7),(7,b15),(9,b16)])),(9,.conflictDup 5 7 9 12)])),(7,(.branch false (dl 9996 [(833,a31),(833,p 0x32c98941324e610728f2c518828c2)] []) [(2,.conflictDup 0 3 4 6),(3,b2),(6,b13),(8,(dl 9990 [(370,p 0x19314918a41324e610728f2c518828c2),(370,p 0xc94a4911ce60e728b1c318818c2),(370,a129),(370,a35)] [])),(9,(.branch false (dl 9997 [(769,p 0xa9294111ce60e728b1c318818c2),(769,a130)] []) [(2,.conflictDup 1 3 4 6),(3,.conflictDup 3 5 9 12),(6,(.branch false (dl 9999 [(3333,p 0xa92940b1c318818c2)] []) [(2,.conflictDup 1 3 9 11),(3,(.branch false (dl 9999 [(3333,p 0x2a4a501c318818c2)] []) [(2,.conflictDup 2 4 4 7),(8,.conflictDup 3 7 7 11)])),(8,(dl 9999 [(3333,a131)] []))])),(8,b17)]))])),(8,(.branch false (dl 9997 [(769,a133),(769,a134)] []) [(2,.conflictDup 0 3 4 6),(3,(dl 9997 [(769,p 0xc94a49344739839ca1c318818c2),(769,a135)] [])),(6,(.branch false b14 [(2,.conflictDup 1 3 4 6),(3,(dl 9997 [(769,p 0x19294926420e1c318818c2),(769,a136)] [])),(7,b15),(9,.conflictDup 5 7 9 12)])),(7,b18),(9,(dl 9997 [(769,p 0x4d11ce60e728b1c318818c2),(769,p 0x65324e610728f34518828c2)] []))])),(9,.conflictDup 4 6 9 11)])
+private theorem t7_ok : checkTreeNode 13 99 9 [1,3,0,0,6,8,0,0,0,0,5,2] [] subLbs_13 t7 = true := by
+  decide
+
+private def t8 : CertTree := (.branch false (dl 9997 [(571,p 0xcb2caa990628f34518828c2),(286,p 0xcb2aa6890628d2c518828c2),(571,p 0xcaa9a278e628b1c318818c2)] []) [(2,(dl 9997 [(769,p 0x65955344831468a41852082902),(1538,p 0x6534d13c63142908)] [])),(3,(dl 10008 [(556,p 0x6596534c831439882c518828c2),(556,a88)] [])),(5,t7),(6,t6),(7,b28),(8,(.branch false (dl 9997 [(571,p 0x64c524caa990628f34518828c2),(286,p 0x64c524aa6890628d2c518828c2),(571,p 0x64a5249a278e628b1c318818c2)] []) [(2,(dl 9999 [(1111,p 0x32629255344831468a41852082902),(2222,a89)] [])),(3,(dl 10005 [(667,p 0x3262924d3447314318824418820c2),(667,p 0x3262926534c831439882c518828c2)] [])),(5,(.branch false (dl 9997 [(769,p 0x1929492688e730b1c318818c2),(769,a134)] []) [(2,b29),(3,(dl 10000 [(1000,a135)] [])),(6,(.branch false b14 [(2,.conflictDup 0 3 4 6),(3,(dl 10000 [(1000,a136)] [])),(7,.conflictDup 5 7 7 9),(9,.conflictDup 5 7 8 10)])),(7,(dl 9996 [(238,a129),(238,p 0x739c18c6),(476,a150),(476,a137)] [])),(9,.conflictDup 4 6 9 11)])),(6,(.branch false b24 [(2,b25),(3,b26),(5,(.branch false (dl 9997 [(571,p 0x19314932520e250610828f34518828c2),(286,p 0x1931492a4a0e210610828d2c518828c2),(571,a127)] []) [(2,(.branch false (dl 9997 [(571,p 0xc98a499290712830841478c41852082902),(286,p 0xc98a495250710830841468a41852082902),(571,a147)] []) [(3,(dl 9996 [(571,p 0x64c524c948389418420a),(286,p 0x64c524a928388418420a),(571,p 0x19294926420e)] [])),(7,(.branch false (dl 9998 [(833,p 0x19314918a40a51c78c41852082902),(417,a149)] []) [(3,.conflictDup 3 5 5 7),(9,.conflictDup 6 8 8 10)])),(9,.conflictDup 4 7 8 11)])),(3,(dl 10000 [(370,p 0x64c524a928388418420a2c518828c2),(741,a151)] [])),(7,.conflictDup 5 7 7 9),(9,.conflictDup 5 7 8 10)])),(7,(dl 9994 [(526,a152),(526,p 0x19314918a40a51c990628d2c518828c2)] [])),(9,b27)])),(7,(dl 9994 [(526,p 0x326292314826990628f2c518828c2),(526,p 0x32629231482a990628d2c518828c2)] [])),(9,(dl 9997 [(571,p 0xcaa990628f34518828c2),(286,p 0xaa6890628d2c518828c2),(571,p 0x9a278e628b1c318818c2)] []))])),(9,(dl 9996 [(833,p 0x2a9a278e628b1c318818c2),(833,p 0x32ca6890628f2c518828c2)] []))])
+private theorem t8_ok : checkTreeNode 13 99 8 [1,3,0,0,6,0,0,0,0,0,5,2] [] subLbs_13 t8 = true := by
+  dsimp only [t8, checkTreeNode, checkTreeNode.checkGapChildren, fgSet]; rw [t6_ok, t7_ok]; decide
+
+private def t9 : CertTree := (.advance 10 12 t8)
+private theorem t9_ok : checkTreeNode 13 99 7 [1,3,0,0,6,0,0,0,0,0,5,2] [] subLbs_13 t9 = true := by
+  dsimp only [t9, checkTreeNode]; rw [t8_ok]; decide
+
+private def t10 : CertTree := (.branch false (dl 9997 [(769,p 0x32a9294111ce60e728b1c318818c2),(769,a168)] []) [(2,.conflictDup 0 3 4 6),(3,(dl 10000 [(1000,a169)] [])),(6,b13),(8,(.branch false b18 [(2,.conflictDup 1 3 4 6),(3,.conflictDup 3 5 7 9),(6,(.branch false b34 [(2,(dl 10000 [(625,a171),(1875,p 0xb5282108)] [])),(3,.conflictDup 3 6 5 8),(9,.conflictDup 5 9 7 11)])),(9,b17)])),(9,(.branch false (dl 10005 [(690,a130),(690,a172),(345,p 0xa92941120e60e728d1c318818c2)] []) [(2,.conflictDup 1 3 4 6),(3,(.branch false b35 [(2,.conflictDup 1 3 9 11),(6,(.branch false (dl 10000 [(1000,p 0xc98940949c4a4c34518828c2)] []) [(2,.conflictDup 1 5 4 8),(8,.conflictDup 3 7 7 11)])),(8,(dl 10000 [(1000,p 0x992730839439c834518828c2)] []))])),(6,.conflictDup 5 7 9 12),(8,b17)]))])
+private theorem t10_ok : checkTreeNode 13 99 10 [1,3,0,0,8,6,0,9,0,0,5,2] [] subLbs_13 t10 = true := by
+  decide
+
+private def t11 : CertTree := (.branch false b10 [(2,b11),(3,b12),(6,(.branch false (dl 10006 [(833,a60),(417,a162),(417,p 0x32cb2520e250612829134618830c2)] []) [(2,.conflictDup 0 3 4 6),(3,(dl 10005 [(833,a125),(417,a155),(417,p 0x196592907128309414420834618830c2)] [])),(7,b13),(8,(.branch false (dl 10006 [(833,a127),(417,a163),(417,p 0x19314932520e250612829134618830c2)] []) [(2,.conflictDup 1 3 4 6),(3,(.branch false (dl 10010 [(455,a164),(455,p 0xc98a4992907128309414420834618830c2),(455,a165)] []) [(2,.conflictDup 1 5 3 7),(7,(dl 9996 [(833,a166)] [])),(9,.conflictDup 3 5 9 12)])),(7,(.branch false (dl 10006 [(1111,a128),(556,a167)] []) [(2,.conflictDup 1 3 5 7),(3,.conflictDup 3 6 5 8),(9,(dl 10006 [(1111,a131),(556,p 0x1134618830c2)] []))])),(9,b16)])),(9,.conflictDup 5 7 9 11)])),(7,t10),(8,(.branch false (dl 9996 [(476,a133),(476,a173),(476,a174)] []) [(2,.conflictDup 0 3 4 6),(3,b36),(6,(.branch false (dl 9996 [(476,a127),(476,p 0x19314932520e250612828f34618830c2),(476,p 0xc98a495250710830d24418820c2)] []) [(2,.conflictDup 1 3 4 6),(3,(dl 9999 [(417,a165),(833,a136)] [])),(7,(.branch false (dl 9996 [(714,a128),(357,a175),(357,a142)] []) [(2,.conflictDup 0 3 5 7),(3,.conflictDup 3 7 5 9),(9,.conflictDup 6 8 8 10)])),(9,.conflictDup 5 7 9 11)])),(7,(.branch false (dl 9996 [(357,a35),(714,a129),(357,a137)] []) [(2,.conflictDup 1 3 4 6),(3,.conflictDup 3 5 7 9),(6,(.branch false (dl 9996 [(357,a175),(714,a128),(357,a142)] []) [(2,(dl 10004 [(690,a171),(1034,p 0xc5282108)] [])),(3,b37),(9,.conflictDup 5 9 7 11)])),(9,(dl 10002 [(1667,p 0x1320e60e728d24418820c2)] []))])),(9,(dl 10002 [(1667,p 0x55320e60e728d24418820c2)] []))])),(9,.conflictDup 4 6 9 11)])
+private theorem t11_ok : checkTreeNode 13 99 9 [1,3,0,0,8,6,0,0,0,0,5,2] [] subLbs_13 t11 = true := by
+  dsimp only [t11, checkTreeNode, checkTreeNode.checkGapChildren, fgSet]; rw [t10_ok]; decide
+
+private def t12 : CertTree := (.branch false (dl 10004 [(811,a94),(541,p 0x32caa4a0e25062239482c418820c2),(270,a93),(270,p 0x32aa6420e21061e314824418818c2)] []) [(2,.conflictDup 0 3 5 7),(4,(dl 10004 [(811,a155),(541,a177),(270,a156),(270,p 0x6554c841c420c24418818c2)] [])),(7,(.branch false (dl 10004 [(811,a157),(541,p 0x1964a4a04a4e25262239482c418820c2),(270,a160),(270,p 0x65525281e314824418818c2)] []) [(2,.conflictDup 1 3 5 7),(4,(.branch false b40 [(2,.conflictDup 0 4 4 7),(8,b41),(9,.conflictDup 4 6 9 11)])),(8,(dl 10003 [(811,a111),(541,p 0x32629229482239482c418820c2),(270,a160),(270,p 0x1929491e314824418818c2)] [])),(9,.conflictDup 6 8 9 12)])),(8,(dl 10003 [(811,a158),(541,a178),(270,a93),(270,p 0x19294926420e21061e314824418818c2)] [])),(9,(dl 10004 [(811,a179),(541,p 0xcaa4a0e25062239482c418820c2),(270,a180),(270,p 0xaa6420e21061e314824418818c2)] []))])
+private theorem t12_ok : checkTreeNode 13 99 10 [1,3,0,9,0,6,8,0,0,0,5,2] [] subLbs_13 t12 = true := by
+  decide
+
+private def t13 : CertTree := (.branch false b38 [(2,b39),(3,t12),(4,(.branch false (dl 9996 [(588,a162),(588,a181),(588,p 0x19553210710830b24318818c2)] []) [(2,.conflictDup 0 3 5 7),(3,(dl 9996 [(588,a155),(588,a177),(588,p 0x6554c841c420c24318818c2)] [])),(7,b42),(8,(.branch false (dl 10004 [(656,a163),(656,a182),(328,p 0xc94a493210710830b1c318818c2),(164,p 0x294a1084091c318818c2)] []) [(2,.conflictDup 0 3 4 6),(3,b43),(7,(.branch false (dl 10001 [(1081,a183),(541,a128),(270,a184)] []) [(2,.conflictDup 1 3 4 6),(3,.conflictDup 3 7 5 9),(9,.conflictDup 6 9 8 12)])),(9,(dl 10004 [(656,a185),(656,a186),(328,p 0x13210710830b1c318818c2),(164,p 0x1084091c318818c2)] []))])),(9,.conflictDup 4 6 9 11)])),(7,(.branch false b44 [(2,.conflictDup 0 3 5 7),(3,(.branch false b45 [(2,.conflictDup 1 3 5 7),(4,.conflictDup 4 6 6 8),(8,b46),(9,(.branch false b32 [(2,.conflictDup 0 3 9 11),(4,.conflictDup 4 6 9 12),(8,.conflictDup 5 8 8 10)]))])),(4,b42),(8,(dl 10002 [(1667,p 0x32629244d24418820c2)] [])),(9,.conflictDup 6 8 9 12)])),(8,(.branch false b47 [(2,.conflictDup 0 3 5 7),(3,b48),(4,(.branch false b49 [(2,.conflictDup 1 3 5 7),(3,b50),(7,(.branch false b51 [(2,.conflictDup 0 3 4 6),(3,.conflictDup 3 6 6 9),(9,.conflictDup 6 9 8 12)])),(9,.conflictDup 4 6 9 11)])),(7,b52),(9,(dl 10002 [(1667,a191),(1667,a180)] []))])),(9,.conflictDup 5 7 9 11)])
+private theorem t13_ok : checkTreeNode 13 99 9 [1,3,0,0,0,6,8,0,0,0,5,2] [] subLbs_13 t13 = true := by
+  dsimp only [t13, checkTreeNode, checkTreeNode.checkGapChildren, fgSet]; rw [t12_ok]; decide
+
+private def t14 : CertTree := (.branch false (dl 10010 [(455,a97),(455,a30),(455,p 0x32c98941524e622414834518828c2)] []) [(2,b53),(4,(dl 10010 [(455,p 0x1964c4a0a92730839441c834518828c2),(455,a159)] [])),(6,(.branch false (dl 10010 [(455,a101),(455,a161),(455,a119)] []) [(2,.conflictDup 0 4 5 8),(4,(.branch false (dl 10010 [(455,a193),(455,p 0x32c98940a49c4a4c34618830c2)] []) [(2,.conflictDup 0 5 3 7),(8,.conflictDup 3 7 5 9),(9,.conflictDup 4 6 9 11)])),(8,(.branch false (dl 10000 [(333,a104),(333,p 0x32629229481e314824418820c2),(667,a103)] []) [(2,.conflictDup 0 3 5 7),(4,.conflictDup 4 6 6 8),(9,.conflictDup 7 9 9 12)])),(9,.conflictDup 5 7 9 11)])),(8,b54),(9,(.branch false b33 [(2,.conflictDup 0 3 9 11),(4,.conflictDup 4 6 9 12),(6,.conflictDup 5 7 9 12),(8,(dl 10002 [(1667,a43),(1667,a46)] []))]))])
+private theorem t14_ok : checkTreeNode 13 99 10 [1,3,0,9,0,6,0,8,0,0,5,2] [] subLbs_13 t14 = true := by
+  decide
+
+private def t15 : CertTree := (.branch false b1 [(2,(dl 9999 [(1905,a194),(476,p 0x1964c4a0992730839478c41862083102)] [])),(3,(dl 10000 [(1000,a169),(1000,a99)] [])),(6,(.branch false b55 [(2,.conflictDup 0 3 4 6),(3,(dl 9996 [(833,a196)] [])),(8,(.branch false (dl 9993 [(444,a197),(222,a167),(667,a170)] []) [(2,.conflictDup 1 3 4 6),(3,(dl 9993 [(444,a198),(222,a166),(667,a199)] [])),(9,.conflictDup 7 9 9 12)])),(9,.conflictDup 5 7 9 11)])),(8,(.branch false (dl 10005 [(870,p 0x19314918a41524e610728f34518828c2),(435,a34)] []) [(2,.conflictDup 0 3 4 6),(3,(dl 10005 [(870,p 0xc98a48c520a92730839439c834518828c2),(435,p 0x314a2239cc1c318818c2)] [])),(6,(.branch false b34 [(2,.conflictDup 1 3 4 6),(3,(dl 10005 [(870,a176),(435,a199)] [])),(9,.conflictDup 5 9 7 11)])),(9,.conflictDup 7 9 9 12)])),(9,.conflictDup 4 6 9 11)])
+private theorem t15_ok : checkTreeNode 13 99 10 [1,3,0,0,9,6,0,8,0,0,5,2] [] subLbs_13 t15 = true := by
+  decide
+
+private def t16 : CertTree := (.branch false (dl 9994 [(526,a192),(526,p 0x65925282641cc3cd24418820c2),(526,a77)] []) [(2,(dl 10000 [(10000,p 0x2a4a521ce7162108)] [])),(3,t14),(4,t15),(6,(.branch false (dl 9999 [(417,a38),(208,a82),(625,a200),(417,a37)] []) [(2,(dl 10000 [(1250,p 0x65325281a2908),(1250,p 0xcae4a5025271e68841842082102)] [])),(3,(.branch false (dl 9999 [(417,a201),(208,p 0x1964c4a0624e292626414834618830c2),(625,a187),(417,p 0xcb25250252722314824418820c2)] []) [(2,.conflictDup 0 3 5 7),(4,.conflictDup 4 6 6 8),(8,(dl 9996 [(238,p 0xc98a48c520628e294626414834618830c2),(714,a104),(476,p 0x326292294822314824418820c2)] [])),(9,(.branch false (dl 9999 [(1111,a44),(1111,p 0x325250252722314824418820c2)] []) [(2,.conflictDup 1 3 5 7),(4,.conflictDup 4 6 9 12),(8,.conflictDup 5 8 8 10)]))])),(4,(.branch false b55 [(2,.conflictDup 0 3 5 7),(3,(.branch false (dl 9993 [(1111,a202),(370,p 0x659312818938a4984a4a34618830c2),(185,a196)] []) [(2,.conflictDup 0 4 3 6),(8,(dl 100005 [(11111,a199),(3704,a198),(1852,a166)] [])),(9,.conflictDup 6 8 9 11)])),(8,(dl 10005 [(667,a197),(667,p 0x16a5091c318818c2)] [])),(9,.conflictDup 4 6 9 11)])),(8,b56),(9,.conflictDup 5 7 9 11)])),(8,(.branch false (dl 10002 [(192,p 0x2d4a2239cc3491c318818c2),(385,a204),(192,a205),(385,p 0x32629231482649cc44f34518828c2),(192,a206)] []) [(2,(dl 9996 [(588,p 0x19314914a41324e61e68841842082102),(588,a207),(588,p 0x19314918a41324e62268c41852082902)] [])),(3,(dl 10000 [(625,p 0x19314914a41324e61e314824418820c2),(625,p 0x19314918a41324e622394834518828c2)] [])),(4,(.branch false (dl 10004 [(112,p 0xb52888e73091c318818c2),(562,a208),(337,a150),(225,a35)] []) [(2,(dl 9995 [(577,p 0x5a944473982108),(769,a209),(192,p 0xc98a48c520a92730939478c41862083102)] [])),(3,b57),(6,.conflictDup 5 7 7 9),(9,.conflictDup 4 6 9 11)])),(6,b56),(9,.conflictDup 7 9 9 12)])),(9,(.branch false (dl 9999 [(1111,a40),(1111,a210),(1111,a211)] []) [(2,.conflictDup 0 3 9 11),(3,b4),(4,.conflictDup 4 6 9 12),(6,.conflictDup 5 7 9 12),(8,(dl 9999 [(1111,p 0x2241cc3cd24418820c2),(1111,a212),(1111,a211)] []))]))])
+private theorem t16_ok : checkTreeNode 13 99 9 [1,3,0,0,0,6,0,8,0,0,5,2] [] subLbs_13 t16 = true := by
+  dsimp only [t16, checkTreeNode, checkTreeNode.checkGapChildren, fgSet]; rw [t14_ok, t15_ok]; decide
+
+private def t17 : CertTree := (.branch false (dl 10011 [(282,p 0x3262924d320e60e728d24418820c2),(141,p 0x1929492688e73091c318818c2),(282,a173),(423,a174),(282,p 0x32629255324e610728d2c418820c2)] []) [(2,b29),(3,b36),(6,(.branch false b58 [(2,.conflictDup 0 3 4 6),(3,b59),(7,(.branch false (dl 10003 [(1429,a214)] []) [(2,.conflictDup 1 3 4 6),(3,.conflictDup 3 6 5 8),(9,.conflictDup 4 8 7 11)])),(9,.conflictDup 5 7 9 11)])),(7,(.branch false (dl 10013 [(323,p 0x64a52488e73091c318818c2),(323,a35),(323,p 0x19314914a41320e60e728d24418820c2),(323,a137)] []) [(2,.conflictDup 0 3 4 6),(3,(dl 10013 [(323,p 0x1929492239cc1c318818c2),(323,p 0xc98a48c520a92730939439c834618830c2),(323,p 0x64c52452904c839839ca24418820c2),(323,p 0xc98a48c520a92730939439c834518828c2)] [])),(6,(.branch false (dl 9998 [(417,p 0xc94a4891c318818c2),(208,a175),(625,a142)] []) [(2,.conflictDup 1 3 4 6),(3,.conflictDup 3 6 5 8),(9,.conflictDup 5 9 7 11)])),(9,.conflictDup 7 9 9 12)])),(9,.conflictDup 4 6 9 11)])
+private theorem t17_ok : checkTreeNode 13 99 10 [1,3,0,0,9,6,0,0,8,0,5,2] [] subLbs_13 t17 = true := by
+  decide
+
+private def t18 : CertTree := (.branch false (dl 10011 [(282,a48),(141,p 0x64a5249a239cc3491c318818c2),(282,a49),(423,a47),(282,a213)] []) [(2,(dl 10003 [(1429,p 0x32629255320e61e68841842082102),(1429,p 0x111ce71a2108)] [])),(3,(dl 10005 [(667,a106),(667,a107)] [])),(4,t17),(6,(.branch false (dl 9997 [(769,a188),(769,p 0x32629254941c4a0c44d2c418820c2)] []) [(2,(dl 9997 [(769,a215),(769,p 0x1931492a4a0e25062268a41842082102)] [])),(3,(dl 9997 [(769,a158),(769,p 0x1931492a4a0e25062231482c418820c2)] [])),(4,(.branch false b58 [(2,.conflictDup 0 3 5 7),(3,b43),(7,(.branch false b51 [(2,.conflictDup 0 3 4 6),(3,.conflictDup 3 6 6 9),(9,.conflictDup 4 8 7 11)])),(9,.conflictDup 4 6 9 11)])),(7,(dl 9997 [(769,a189),(769,a203)] [])),(9,.conflictDup 5 7 9 11)])),(7,(.branch false (dl 10010 [(215,a39),(108,p 0x294a1e39cc3491c318818c2),(323,a205),(323,a206),(323,a204)] []) [(2,(dl 10000 [(625,a207),(625,p 0x19314918a41324e62268a41852082902),(625,p 0xc98a49320e61e68841842082102)] [])),(3,b54),(4,(.branch false (dl 9992 [(208,a35),(104,p 0xa52878e73091c318818c2),(312,a150),(625,a208)] []) [(2,(dl 10000 [(1000,p 0x52943c73982108),(1000,a209)] [])),(3,b57),(6,.conflictDup 5 7 7 9),(9,.conflictDup 4 6 9 11)])),(6,(dl 9993 [(317,p 0xc98a48c520528e4cf34618830c2),(159,p 0x52943491c318818c2),(952,p 0x64c52452903cd24418820c2)] [])),(9,.conflictDup 7 9 9 12)])),(9,(dl 9999 [(3333,p 0x9a239cc34b1c318818c2)] []))])
+private theorem t18_ok : checkTreeNode 13 99 9 [1,3,0,0,0,6,0,0,8,0,5,2] [] subLbs_13 t18 = true := by
+  dsimp only [t18, checkTreeNode, checkTreeNode.checkGapChildren, fgSet]; rw [t17_ok]; decide
+
+private def t19 : CertTree := (.branch false (dl 9994 [(526,p 0xca69a239cc34b1c318818c2),(526,a153),(526,p 0xcb2caa49cc44f34518828c2)] []) [(2,(dl 10000 [(10000,p 0x154d11ce7162108)] [])),(3,(.branch false (dl 9996 [(667,a22),(333,a90),(333,a23),(333,a21)] []) [(2,(dl 9996 [(667,a91),(333,a90),(333,p 0x32cb2a92731120a40c51862883142),(333,p 0x65955320e61e3148)] [])),(4,(dl 10008 [(417,a92),(417,a24),(417,p 0x32cb2a92730839441c834618830c2),(417,p 0x196554c839839ca24418820c2)] [])),(6,(.branch false (dl 9989 [(1034,a94),(345,a93),(172,p 0x32cb2520e250622414834618830c2),(172,p 0x32cb2520e250622414834518828c2)] []) [(2,(dl 9989 [(1034,a154),(345,a93),(172,p 0x19659290712831120a40c51862883142),(172,p 0x19659290712831120a40c51852882942)] [])),(4,(dl 9989 [(1034,a155),(345,a156),(172,p 0x196592907128308414420834618830c2),(172,p 0x196592907128308414420834518828c2)] [])),(7,(.branch false b30 [(2,.conflictDup 0 3 5 7),(4,.conflictDup 3 6 5 8),(8,b31),(9,b32)])),(8,(dl 9989 [(1034,a158),(345,a93),(172,p 0x19314932520e250622414834618830c2),(172,p 0x19314932520e250622414834518828c2)] [])),(9,.conflictDup 5 7 9 11)])),(7,(.branch false (dl 9996 [(667,p 0x32c92941320e61e314824418820c2),(333,a95),(333,p 0x32c98941524e622414834618830c2),(333,a30)] []) [(2,(dl 9996 [(667,p 0x32c92941320e61e3148),(333,a95),(333,p 0x1964c4a0a92731120a40c51862883142),(333,p 0x32c94941320e61e3148)] [])),(4,(dl 9996 [(476,a99),(476,a159),(476,a100)] [])),(6,(.branch false (dl 9996 [(667,a157),(333,a160),(333,p 0x1964c4a0524e252622414834618830c2),(333,a161)] []) [(2,.conflictDup 2 4 6 8),(4,.conflictDup 3 6 5 8),(8,b9),(9,.conflictDup 5 7 9 11)])),(8,(dl 9996 [(667,a80),(333,a95),(333,p 0x19314918a41524e622414834618830c2),(333,p 0x19314914a41320e61e314824418820c2)] [])),(9,b33)])),(8,(dl 9996 [(667,a106),(333,a90),(333,p 0x32629265524e622414834618830c2),(333,p 0x32629255320e61e314824418820c2)] [])),(9,(dl 10002 [(1667,a108),(1667,p 0x1955120e61e314824418820c2)] []))])),(4,t11),(6,t13),(7,t16),(8,t18),(9,(dl 9999 [(1111,a50),(1111,p 0x2a9a239cc34b1c318818c2),(1111,p 0x111ce7162108)] []))])
+private theorem t19_ok : checkTreeNode 13 99 8 [1,3,0,0,0,6,0,0,0,0,5,2] [] subLbs_13 t19 = true := by
+  dsimp only [t19, checkTreeNode, checkTreeNode.checkGapChildren, fgSet]; rw [t11_ok, t13_ok, t16_ok, t18_ok]; decide
+
+private def t20 : CertTree := (.advance 10 12 t19)
+private theorem t20_ok : checkTreeNode 13 99 7 [1,3,0,0,0,6,0,0,0,0,5,2] [] subLbs_13 t20 = true := by
+  dsimp only [t20, checkTreeNode]; rw [t19_ok]; decide
+
+private def t21 : CertTree := (.branch false b65 [(2,(.branch false (dl 10000 [(1053,a240),(526,a230),(526,p 0x1931492a4a0e4c831468a41852082902)] []) [(3,(dl 10000 [(1053,p 0xc98a493250722398a),(526,a230),(526,p 0x1931492a4a0e4c83143188)] [])),(5,(.branch false (dl 10000 [(1053,a241),(526,p 0xc98a495250712830841468a41852082902)] []) [(3,.conflictDup 1 4 4 7),(7,(.advance 1 3 (.advance 0 3 (.branch false (dl 10002 [(1667,p 0x64c52458841842082102)] []) [(3,.conflictDup 2 4 4 7),(9,.conflictDup 5 8 8 11)])))),(9,.conflictDup 5 7 9 11)])),(7,(.branch false (dl 10000 [(1053,p 0x32629244731458841842082102),(526,p 0x64c52452904c831468a41852082902)] []) [(3,.conflictDup 0 4 6 9),(5,.conflictDup 4 7 6 9),(9,.conflictDup 6 9 8 11)])),(9,(dl 9999 [(1053,p 0x264a0e44731458841842082102),(526,a230),(526,p 0x2a4a0e4c831468a41852082902)] []))])),(3,b66),(5,(.branch false b67 [(2,(.branch false (dl 9997 [(370,a148),(1111,a241),(741,p 0x529444841c2108)] []) [(3,(dl 9997 [(370,p 0x64c524a928389418420a),(1111,p 0x3262924c941c420c),(741,p 0x294a22420e)] [])),(7,.conflictDup 4 6 6 8),(9,(dl 9997 [(370,p 0x15250712830841478a41852082902),(1111,p 0x992838841858841842082102),(741,p 0x44841c2108)] []))])),(3,b63),(7,(.branch false (dl 10000 [(1000,a243)] []) [(2,.conflictDup 0 3 5 7),(3,.conflictDup 3 7 5 9),(9,.conflictDup 6 9 8 11)])),(9,.conflictDup 5 7 9 11)])),(7,b23),(9,(dl 10003 [(417,a244),(417,a245),(833,a246)] []))])
+private theorem t21_ok : checkTreeNode 13 99 10 [1,3,0,0,8,0,6,0,9,0,5,2] [] subLbs_13 t21 = true := by
+  decide
+
+private def t22 : CertTree := (.branch false (dl 9999 [(556,p 0x6534c841c78c628b1c318818c2),(556,p 0x6594c941c88e628d24418820c2),(370,p 0x65964a41c990628f2c518828c2),(185,p 0x65954941c990628f2c518828c2)] []) [(2,(dl 10000 [(10000,p 0x2a99084063182108)] [])),(3,(dl 10008 [(556,a216),(556,a217),(556,a110)] [])),(5,(.branch false (dl 10006 [(278,p 0x32cb2520e250610828f2c518828c2),(556,a61),(833,a60)] []) [(2,(dl 10008 [(455,p 0x19655250712830841478a41852082902),(1364,a138),(455,p 0xcb2992838841868841842082102)] [])),(3,(dl 10003 [(1429,p 0xcb2a928388418420a2c418820c2)] [])),(7,(.branch false b60 [(2,.conflictDup 0 3 5 7),(3,(.branch false b61 [(2,.conflictDup 1 5 3 7),(8,.conflictDup 3 6 6 9),(9,.conflictDup 4 6 9 11)])),(8,(.branch false (dl 9997 [(1053,a141),(526,p 0x64c5246290314714a3113c618830c2)] []) [(2,.conflictDup 1 3 5 7),(3,b62),(9,.conflictDup 4 9 6 11)])),(9,.conflictDup 6 8 9 11)])),(8,(.branch false (dl 10006 [(278,a232),(556,a233),(833,a127)] []) [(2,.conflictDup 0 3 5 7),(3,(.branch false b63 [(2,.conflictDup 1 5 3 7),(7,.conflictDup 3 6 6 9),(9,.conflictDup 4 6 9 11)])),(7,.conflictDup 4 6 6 8),(9,b16)])),(9,.conflictDup 5 7 9 11)])),(7,(.branch false (dl 10006 [(833,a62),(556,a235),(278,a236)] []) [(2,(dl 10000 [(10000,p 0xa9294863182108)] [])),(3,b64),(5,(.branch false (dl 10006 [(833,a33),(556,a139),(278,p 0xcb25250252712930f2c518828c2)] []) [(2,.conflictDup 0 3 6 8),(3,(.branch false (dl 10005 [(435,a237),(870,a193)] []) [(2,.conflictDup 0 5 3 7),(8,(dl 10005 [(435,a199),(870,a176)] [])),(9,.conflictDup 3 5 9 12)])),(8,(.branch false (dl 9996 [(714,a238),(714,a142)] []) [(2,.conflictDup 0 3 5 7),(3,.conflictDup 3 7 5 9),(9,(dl 9996 [(714,p 0xb24318818c2),(714,p 0xf34518828c2)] []))])),(9,.conflictDup 5 7 9 11)])),(8,b23),(9,.conflictDup 6 8 9 11)])),(8,t21),(9,(dl 10003 [(667,p 0x1964a41c990628f2c518828c2),(1333,a66)] []))])
+private theorem t22_ok : checkTreeNode 13 99 9 [1,3,0,0,8,0,6,0,0,0,5,2] [] subLbs_13 t22 = true := by
+  dsimp only [t22, checkTreeNode, checkTreeNode.checkGapChildren, fgSet]; rw [t21_ok]; decide
+
+private def t23 : CertTree := (.branch false b44 [(2,.conflictDup 0 3 5 7),(3,(.branch false b45 [(2,.conflictDup 1 3 5 7),(4,(.branch false (dl 9997 [(769,a225),(769,p 0x32c94940949c4a4c2c418820c2)] []) [(2,.conflictDup 1 6 3 8),(8,.conflictDup 3 7 5 9),(9,.conflictDup 4 6 9 12)])),(8,b46),(9,(.branch false b32 [(2,.conflictDup 1 3 6 8),(4,(.branch false (dl 10002 [(1667,p 0x6494a04a4e24418820c2)] []) [(2,.conflictDup 1 4 4 7),(8,.conflictDup 3 7 5 9)])),(8,.conflictDup 5 8 8 10)]))])),(4,b42),(8,(dl 9996 [(588,a189),(588,a247),(588,a248)] [])),(9,.conflictDup 6 8 9 11)])
+private theorem t23_ok : checkTreeNode 13 99 10 [1,3,0,0,0,8,6,9,0,0,5,2] [] subLbs_13 t23 = true := by
+  decide
+
+private def t24 : CertTree := (.branch false b38 [(2,b39),(3,(.branch false (dl 9996 [(833,p 0x32caa4a0e210622394824418820c2),(833,p 0x32ba64a0e21061e314824418820c2)] []) [(2,.conflictDup 0 3 5 7),(4,(dl 10002 [(1667,a155)] [])),(7,(.branch false b45 [(2,.conflictDup 1 3 5 7),(4,(.branch false (dl 9996 [(833,p 0x1964a4a04a4e24418820c2),(833,a225)] []) [(2,.conflictDup 0 6 3 8),(8,.conflictDup 3 6 6 9),(9,.conflictDup 4 6 9 12)])),(8,b46),(9,.conflictDup 6 8 9 11)])),(8,(dl 10002 [(1667,a158)] [])),(9,(dl 10002 [(1667,a179)] []))])),(4,(.branch false (dl 9996 [(588,a162),(294,a181),(294,a61),(588,p 0x19553210710830b1c318818c2)] []) [(2,.conflictDup 0 3 5 7),(3,(dl 10002 [(1667,p 0xcb29928388418420a24418820c2)] [])),(7,b42),(8,(.branch false b68 [(2,.conflictDup 1 3 5 7),(3,b43),(7,.conflictDup 4 6 6 8),(9,(dl 10005 [(870,a185),(435,a186),(435,p 0x13250710830b24318818c2)] []))])),(9,.conflictDup 4 6 9 12)])),(7,t23),(8,(.branch false (dl 10005 [(870,a188),(435,p 0x32629254941c4a0c44f2c418820c2),(435,p 0x3252924c941c420c3cb24318818c2)] []) [(2,.conflictDup 0 3 5 7),(3,(dl 10005 [(870,a158),(435,a178),(435,p 0x192949264a0e21061e294824318818c2)] [])),(4,(.branch false b68 [(2,.conflictDup 1 3 5 7),(3,b43),(7,(.branch false (dl 9999 [(909,a183),(909,a238)] []) [(2,(dl 10000 [(10000,p 0xa5282108)] [])),(3,b41),(9,.conflictDup 6 9 8 11)])),(9,.conflictDup 4 6 9 12)])),(7,(dl 10005 [(870,a189),(435,a247),(435,a248)] [])),(9,(dl 10005 [(870,a191),(435,p 0x54941c4a0c44f2c418820c2),(435,p 0x4c941c420c3cb24318818c2)] []))])),(9,.conflictDup 5 7 9 11)])
+private theorem t24_ok : checkTreeNode 13 99 9 [1,3,0,0,0,8,6,0,0,0,5,2] [] subLbs_13 t24 = true := by
+  dsimp only [t24, checkTreeNode, checkTreeNode.checkGapChildren, fgSet]; rw [t23_ok]; decide
+
+private def t25 : CertTree := (.branch false (dl 9999 [(606,a219),(303,p 0x6494a479a29481c318818c2),(606,a220)] []) [(2,.conflictDup 0 3 6 8),(4,(.branch false b64 [(2,.conflictDup 1 3 6 8),(5,(.branch false (dl 10008 [(556,a224),(556,a249)] []) [(2,.conflictDup 2 4 4 6),(8,(dl 10008 [(556,p 0xc98a48c520528e2c518828c2),(556,p 0x64c52452902c518828c2)] [])),(9,.conflictDup 5 7 9 11)])),(8,.conflictDup 3 5 7 9),(9,(.branch false b70 [(2,.conflictDup 0 3 9 11),(5,.conflictDup 5 7 9 12),(8,(dl 9996 [(833,p 0x4c831439882c518828c2),(833,p 0x1e318a1c318818c2)] []))]))])),(5,(.branch false (dl 9996 [(476,a79),(952,a187),(476,a160)] []) [(2,.conflictDup 0 4 5 8),(4,(.branch false (dl 10005 [(667,a224),(667,a251)] []) [(2,.conflictDup 0 5 3 7),(8,.conflictDup 3 7 5 9),(9,(.branch false (dl 10005 [(667,a252),(667,p 0x5494a04a4e24418820c2)] []) [(2,.conflictDup 1 5 3 7),(8,.conflictDup 4 7 6 9)]))])),(8,b71),(9,.conflictDup 5 7 9 11)])),(8,(dl 9999 [(606,a227),(303,p 0xc52879a29481c318818c2),(606,a228)] [])),(9,(.branch false (dl 9996 [(833,a253),(833,p 0x25291e294a1c318818c2),(833,a254)] []) [(2,.conflictDup 1 3 6 8),(4,(dl 9996 [(833,a250),(833,a231),(833,p 0x318c)] [])),(5,.conflictDup 5 7 9 12),(8,(dl 9996 [(833,p 0x9a239482c518828c2),(833,p 0x1e294a1c318818c2),(833,a254)] []))]))])
+private theorem t25_ok : checkTreeNode 13 99 10 [1,3,0,9,0,0,6,8,0,0,5,2] [] subLbs_13 t25 = true := by
+  decide
+
+private def t26 : CertTree := (.branch false (dl 10008 [(556,a258),(556,a38),(556,a200)] []) [(2,.conflictDup 0 3 6 8),(3,(.branch false (dl 10008 [(556,a79),(556,a201),(556,a187)] []) [(2,.conflictDup 0 3 5 7),(4,(.branch false (dl 10003 [(667,a224),(667,a202),(333,a251)] []) [(2,.conflictDup 1 5 3 7),(8,.conflictDup 4 7 6 9),(9,(.branch false b73 [(2,.conflictDup 1 4 4 7),(8,.conflictDup 3 7 5 9)]))])),(8,b71),(9,(.branch false b74 [(2,.conflictDup 1 3 5 7),(4,(.branch false b73 [(2,.conflictDup 0 4 4 7),(8,.conflictDup 4 7 6 9)])),(8,.conflictDup 5 8 8 10)]))])),(4,(.branch false b60 [(2,.conflictDup 0 3 5 7),(3,(.branch false b61 [(2,.conflictDup 1 5 3 7),(8,b62),(9,.conflictDup 4 6 9 12)])),(8,.conflictDup 4 7 6 9),(9,(dl 10000 [(2000,a260),(400,p 0x64c4a0624e292612929134518828c2)] []))])),(8,(dl 9996 [(714,a261),(357,p 0x3252923cb24418820c2),(357,a248)] [])),(9,.conflictDup 5 7 9 11)])
+private theorem t26_ok : checkTreeNode 13 99 10 [1,3,0,0,0,9,6,8,0,0,5,2] [] subLbs_13 t26 = true := by
+  decide
+
+private def t27 : CertTree := (.branch false (dl 9997 [(769,a84),(769,a68)] []) [(2,b69),(3,t25),(4,(.branch false (dl 10006 [(556,a235),(833,a62),(278,a236)] []) [(2,.conflictDup 0 3 6 8),(3,(.branch false (dl 10001 [(667,a222),(333,p 0x1925291e318a1c318818c2),(333,a223)] []) [(2,.conflictDup 1 3 6 8),(5,(.branch false (dl 10001 [(667,a224),(333,a237),(333,a249)] []) [(2,.conflictDup 0 4 4 7),(8,.conflictDup 4 7 6 9),(9,.conflictDup 5 7 9 11)])),(8,.conflictDup 3 5 7 9),(9,b70)])),(5,(.branch false (dl 9997 [(769,a139),(769,a255)] []) [(2,.conflictDup 1 3 6 8),(3,(.branch false (dl 9997 [(769,a224),(769,a256)] []) [(2,.conflictDup 0 5 3 7),(8,.conflictDup 3 7 5 9),(9,.conflictDup 4 6 9 12)])),(8,.conflictDup 4 7 6 9),(9,.conflictDup 5 7 9 11)])),(8,b72),(9,(dl 10003 [(667,p 0xc98940a49c990628f2c518828c2),(1333,a257)] []))])),(5,t26),(8,(dl 9997 [(769,a262),(769,a263)] [])),(9,.conflictDup 6 8 9 11)])
+private theorem t27_ok : checkTreeNode 13 99 9 [1,3,0,0,0,0,6,8,0,0,5,2] [] subLbs_13 t27 = true := by
+  dsimp only [t27, checkTreeNode, checkTreeNode.checkGapChildren, fgSet]; rw [t25_ok, t26_ok]; decide
+
+private def t28 : CertTree := (.branch false (dl 9996 [(343,a54),(441,p 0x65964a41c9a239482c518828c2),(245,a55),(147,p 0x65954941c8a239482c518828c2),(98,a56),(392,p 0x6574c941c89e314824418820c2)] []) [(2,(dl 9996 [(343,p 0x6594c941c89e3148),(441,p 0x32cb2520e4d11ca40a51852882942),(245,a55),(147,p 0x32caa4a0e4511ca40a51852882942),(98,p 0x65344841c7962948),(392,p 0x6574c941c89e3148)] [])),(4,(dl 10008 [(417,p 0x32ca64a0e447314318824418820c2),(417,a216),(417,a145),(417,a217)] [])),(5,(.branch false (dl 10002 [(1667,a94),(1667,a180)] []) [(2,(dl 10002 [(1667,a154),(1667,a180)] [])),(4,(dl 10002 [(1667,a155),(1667,a218)] [])),(7,(.branch false b30 [(2,.conflictDup 0 3 5 7),(4,(.branch false b40 [(2,.conflictDup 1 5 3 7),(8,.conflictDup 3 6 6 9),(9,.conflictDup 3 5 9 12)])),(8,b31),(9,.conflictDup 6 8 9 11)])),(8,b48),(9,.conflictDup 5 7 9 11)])),(7,(.branch false (dl 10011 [(556,a219),(222,a116),(56,p 0x32c94940949c8a239482c518828c2),(167,p 0x6494a479629481c318818c2),(667,a220)] []) [(2,(dl 10011 [(556,a221),(222,a116),(56,p 0x1964a4a04a4e4511ca40a51852882942),(167,p 0x6494a47962948),(667,p 0x32b92940949c89e3148)] [])),(4,(dl 10008 [(556,a222),(556,a110),(556,a223)] [])),(5,(.branch false (dl 9996 [(476,a79),(476,a160),(952,a187)] []) [(2,.conflictDup 0 3 6 8),(4,(.branch false (dl 9996 [(476,a224),(952,a225)] []) [(2,.conflictDup 0 5 3 7),(8,.conflictDup 4 7 6 9),(9,.conflictDup 3 5 9 12)])),(8,(dl 9996 [(476,a226),(476,a160),(952,a104)] [])),(9,.conflictDup 5 7 9 11)])),(8,(dl 10011 [(556,a227),(222,a116),(56,p 0xc98a48a5208a239482c518828c2),(167,p 0xc52879629481c318818c2),(667,a228)] [])),(9,.conflictDup 6 8 9 11)])),(8,(dl 10005 [(667,p 0x3262924c941c89e314824418820c2),(667,p 0x32629264941c9a239482c518828c2)] [])),(9,(.branch false (dl 9997 [(889,p 0x194c941c89e314824418820c2),(667,a229),(222,p 0x1344841c79629481c318818c2),(444,p 0x1964a41c8a239482c518828c2)] []) [(2,.conflictDup 0 3 9 11),(4,(.branch false (dl 9997 [(889,p 0xca64a0e447314318824418820c2),(667,a230),(222,p 0x1344841c398c1c318818c2),(444,p 0xcb2520e44831439882c518828c2)] []) [(2,.conflictDup 1 3 9 11),(5,(dl 9996 [(889,p 0x194c941c420c24418820c2),(667,a218),(222,p 0x9a2420e1c318818c2),(444,p 0x32c948388418420a2c518828c2)] [])),(7,(.branch false (dl 9996 [(476,a231),(952,p 0x64c4a0524e44831439882c518828c2)] []) [(2,.conflictDup 0 3 9 12),(5,.conflictDup 3 5 5 7),(8,(dl 9996 [(476,p 0x398c1c318818c2),(952,p 0x44831439882c518828c2)] []))])),(8,(dl 9997 [(889,p 0x264a0e447314318824418820c2),(667,a230),(222,p 0x44841c398c1c318818c2),(444,p 0x32520e44831439882c518828c2)] []))])),(5,.conflictDup 5 7 9 12),(7,.conflictDup 6 8 9 12),(8,(dl 9997 [(889,p 0x4c941c89e314824418820c2),(667,a229),(222,p 0x44841c79629481c318818c2),(444,p 0x64a41c8a239482c518828c2)] []))]))])
+private theorem t28_ok : checkTreeNode 13 99 9 [1,3,0,8,0,0,6,0,0,0,5,2] [] subLbs_13 t28 = true := by
+  decide
+
+private def t29 : CertTree := (.branch false (dl 9999 [(556,p 0xca6990838f34b1c318818c2),(556,a53),(370,p 0xcb2c94839344f2c518828c2),(185,p 0xcb2a92839344f2c518828c2)] []) [(2,(dl 10000 [(2000,p 0x6574c941c89e58841842082102)] [])),(3,t28),(4,t22),(5,t24),(7,t27),(8,(.branch false (dl 9996 [(444,p 0x64c524c94839344f2c518828c2),(222,p 0x64c524a92839344f2c518828c2),(667,a69),(667,a254)] []) [(2,(dl 9996 [(444,p 0x32629264a41c9a278a41852082902),(222,p 0x32629254941c9a278a41852082902),(667,p 0x3262924c941c89e58841842082102),(667,a254)] [])),(3,(dl 9996 [(444,p 0x32629264a41c9a239482c518828c2),(222,p 0x32629254941c9a239482c518828c2),(667,p 0x3262924c941c89e294824418820c2),(667,a254)] [])),(4,(.branch false b65 [(2,(dl 10000 [(400,p 0x1931492a4a0e4c831478a41852082902),(1200,a240)] [])),(3,b66),(5,(.branch false b67 [(2,(dl 10000 [(400,a148),(1200,a241)] [])),(3,b63),(7,.conflictDup 4 7 6 9),(9,.conflictDup 4 6 8 10)])),(7,b72),(9,(dl 9999 [(3333,a245)] []))])),(5,(.branch false b47 [(2,(dl 10002 [(1667,a215),(1667,a180)] [])),(3,b48),(4,(.branch false b49 [(2,.conflictDup 0 3 5 7),(3,b50),(7,.conflictDup 4 7 6 9),(9,.conflictDup 4 6 8 10)])),(7,b52),(9,.conflictDup 5 7 9 11)])),(7,(dl 9996 [(444,a262),(222,p 0x19314914a41344f2c518828c2),(667,p 0xc98a4913cb24418820c2),(667,a254)] [])),(9,(dl 9996 [(444,p 0xc94839344f2c518828c2),(222,p 0xa92839344f2c518828c2),(667,p 0x99283913cb24418820c2),(667,a254)] []))])),(9,(dl 9996 [(476,p 0x32c94839344f2c518828c2),(476,a264),(476,a71),(476,p 0x32a9283913cd24418820c2)] []))])
+private theorem t29_ok : checkTreeNode 13 99 8 [1,3,0,0,0,0,6,0,0,0,5,2] [] subLbs_13 t29 = true := by
+  dsimp only [t29, checkTreeNode, checkTreeNode.checkGapChildren, fgSet]; rw [t22_ok, t24_ok, t27_ok, t28_ok]; decide
+
+private def t30 : CertTree := (.advance 10 12 t29)
+private theorem t30_ok : checkTreeNode 13 99 7 [1,3,0,0,0,0,6,0,0,0,5,2] [] subLbs_13 t30 = true := by
+  dsimp only [t30, checkTreeNode]; rw [t29_ok]; decide
+
+private def t31 : CertTree := (.branch false (dl 10004 [(337,a116),(562,a219),(225,a115),(449,p 0x195494a089a294824418820c2)] []) [(2,(dl 10004 [(337,a116),(562,a221),(225,a117),(449,p 0x195494a089a2948)] [])),(4,(dl 10004 [(337,a110),(562,a222),(225,a118),(449,p 0x655252822318a24418820c2)] [])),(5,(.branch false (dl 10004 [(337,a160),(562,a79),(225,a119),(449,p 0x65525281a294824418820c2)] []) [(2,.conflictDup 2 4 5 7),(4,.conflictDup 3 5 5 7),(8,(dl 10004 [(337,a160),(562,a226),(225,p 0x64c5246290294722414834518828c2),(449,a266)] [])),(9,(.branch false b75 [(2,.conflictDup 1 3 6 8),(4,(.branch false b76 [(2,.conflictDup 0 5 4 8),(8,.conflictDup 3 7 6 10)])),(8,.conflictDup 7 9 9 12)]))])),(8,(dl 10004 [(337,a116),(562,a227),(225,a120),(449,p 0x64a52489a294824418820c2)] [])),(9,.conflictDup 6 8 9 11)])
+private theorem t31_ok : checkTreeNode 13 99 10 [1,3,0,8,0,0,9,6,0,0,5,2] [] subLbs_13 t31 = true := by
+  decide
+
+private def t32 : CertTree := (.branch false (dl 9999 [(256,a113),(769,p 0x65931282a9a239482c518828c2),(513,p 0x65525282289a314824418820c2)] []) [(2,(dl 9998 [(256,a113),(769,p 0x32c9894154d11ca40a51852882942),(513,p 0x65525282289a3148)] [])),(4,(dl 9999 [(303,a74),(303,p 0x32a929411446314318824418820c2),(909,p 0x32c9894134c831439882c518828c2)] [])),(5,(.branch false (dl 9999 [(256,a95),(769,p 0x32c98941524e62239482c518828c2),(513,a114)] []) [(2,(dl 9998 [(256,a95),(769,p 0x1964c4a0a9273111ca40a51852882942),(513,p 0x32a92941120e61a3148)] [])),(4,(dl 9999 [(606,a99),(303,p 0x65525282241cc24418820c2),(909,a100)] [])),(6,(.branch false (dl 9999 [(256,a160),(769,a79),(513,p 0x65525281a314824418820c2)] []) [(2,.conflictDup 2 4 5 7),(4,.conflictDup 3 5 5 7),(8,(dl 9999 [(256,a160),(769,a226),(513,p 0x1929491a314824418820c2)] [])),(9,.conflictDup 6 8 9 11)])),(8,(dl 9999 [(833,p 0x19314918a41524e62239482c518828c2),(417,p 0xc94a49120e61a314824418820c2)] [])),(9,(.branch false (dl 9999 [(256,a43),(769,p 0xc98941524e62239482c518828c2),(513,a265)] []) [(2,.conflictDup 0 3 9 11),(4,(dl 9999 [(1111,p 0x64c4a0990730839439c82c518828c2)] [])),(6,.conflictDup 6 8 9 12),(8,.conflictDup 7 9 9 12)]))])),(6,t31),(8,(dl 9999 [(256,a113),(769,p 0x32629231482a9a239482c518828c2),(513,p 0x1929492289a314824418820c2)] [])),(9,(.branch false (dl 9999 [(625,a121),(625,p 0x1931282a9a239482c518828c2),(208,a267),(417,p 0x1525282289a294824418820c2)] []) [(2,.conflictDup 0 3 9 11),(4,(dl 9999 [(625,a112),(625,p 0xc9894154c831439882c518828c2),(208,p 0xc98941344831431882c518828c2),(417,p 0x5494a08a2318a24418820c2)] [])),(5,(.branch false (dl 9999 [(1111,a268)] []) [(2,.conflictDup 1 3 9 11),(4,(dl 9999 [(1111,p 0x3262504c839841ca2c518828c2)] [])),(6,(.branch false b75 [(2,.conflictDup 0 3 9 12),(4,(.branch false b76 [(2,.conflictDup 0 6 3 8),(8,.conflictDup 3 6 6 9)])),(8,.conflictDup 5 8 7 10)])),(8,(dl 9999 [(1111,a269)] []))])),(6,.conflictDup 6 8 9 12),(8,.conflictDup 7 9 9 12)]))])
+private theorem t32_ok : checkTreeNode 13 99 9 [1,3,0,8,0,0,0,6,0,0,5,2] [] subLbs_13 t32 = true := by
+  dsimp only [t32, checkTreeNode, checkTreeNode.checkGapChildren, fgSet]; rw [t31_ok]; decide
+
+private def t33 : CertTree := (.branch false (dl 9999 [(1111,a273),(1111,a274),(1111,a275)] []) [(2,.conflictDup 0 3 9 11),(3,(.branch false (dl 9999 [(1111,a276),(1111,a271)] []) [(2,.conflictDup 1 3 9 11),(4,(.branch false (dl 9999 [(1111,a277),(1111,a278)] []) [(2,.conflictDup 0 3 9 12),(6,(.branch false b80 [(2,.conflictDup 1 5 4 8),(8,.conflictDup 4 7 6 9)])),(8,.conflictDup 3 5 8 10)])),(6,(.branch false b5 [(2,.conflictDup 1 4 5 8),(4,(.branch false b80 [(2,.conflictDup 0 6 3 8),(8,.conflictDup 3 8 5 10)])),(8,b6)])),(8,(dl 9999 [(1111,a279),(1111,a280)] []))])),(4,(.branch false (dl 9997 [(1538,a36),(769,p 0xc98941320e610728d2c418820c2)] []) [(2,.conflictDup 1 3 9 11),(3,(.branch false (dl 9997 [(1538,a277),(769,p 0x3262504c839841ca2c418820c2)] []) [(2,.conflictDup 0 3 9 12),(6,.conflictDup 4 6 6 8),(8,.conflictDup 4 6 7 9)])),(6,(dl 9997 [(1538,a260),(769,p 0x19312812938d2c418820c2)] [])),(8,(dl 9997 [(1538,a132),(769,p 0x1320e610728d2c418820c2)] []))])),(6,.conflictDup 6 8 9 12),(8,.conflictDup 7 9 9 12)])
+private theorem t33_ok : checkTreeNode 13 99 10 [1,3,0,0,0,8,0,6,0,9,5,2] [] subLbs_13 t33 = true := by
+  decide
+
+private def t34 : CertTree := (.branch false (dl 9998 [(833,a78),(556,a99),(278,p 0x32a92941120e61a294824418820c2)] []) [(2,b53),(4,(dl 10000 [(1000,a99),(1000,a169)] [])),(6,(.branch false b7 [(2,.conflictDup 0 4 5 8),(4,(.branch false (dl 9998 [(417,a256),(833,a193)] []) [(2,.conflictDup 0 6 3 8),(8,.conflictDup 3 6 6 9),(9,.conflictDup 4 6 9 12)])),(8,(dl 9999 [(606,a226),(303,a103),(303,a266)] [])),(9,.conflictDup 6 8 9 11)])),(8,b54),(9,(.branch false (dl 9999 [(500,a81),(500,a271),(333,a265),(667,a43)] []) [(2,.conflictDup 0 3 9 11),(4,(.branch false b35 [(2,.conflictDup 1 3 9 11),(6,.conflictDup 3 5 5 7),(8,.conflictDup 3 6 7 10)])),(6,.conflictDup 6 8 9 12),(8,.conflictDup 7 9 9 12)]))])
+private theorem t34_ok : checkTreeNode 13 99 10 [1,3,0,9,0,8,0,6,0,0,5,2] [] subLbs_13 t34 = true := by
+  decide
+
+private def t35 : CertTree := (.branch false (dl 9999 [(303,a192),(606,a77),(303,p 0x65929282641cc3cd24418820c2),(303,a270)] []) [(2,(dl 9996 [(833,p 0xca64a504483986962106),(833,p 0x32c98941324e62268a41852082902)] [])),(3,t34),(4,(.branch false b1 [(2,(dl 9996 [(833,a194),(833,p 0x1964c4a0992730839468c41852082902)] [])),(3,(dl 9996 [(476,a100),(476,a99),(476,a159)] [])),(6,(.branch false b3 [(2,(dl 10000 [(10000,p 0x5494a42108)] [])),(3,b77),(8,.conflictDup 4 7 6 9),(9,.conflictDup 6 8 9 11)])),(8,b78),(9,.conflictDup 4 6 9 12)])),(6,(.branch false b79 [(2,(dl 9999 [(3333,p 0x194c94a06962106)] [])),(3,(.branch false b7 [(2,.conflictDup 0 3 6 8),(4,(.branch false b77 [(2,.conflictDup 1 6 3 8),(8,b37),(9,.conflictDup 5 7 9 11)])),(8,.conflictDup 5 7 7 9),(9,(.branch false b74 [(2,.conflictDup 1 3 6 8),(4,(.branch false b73 [(2,.conflictDup 0 5 3 7),(8,.conflictDup 3 7 6 10)])),(8,.conflictDup 5 8 8 10)]))])),(4,(dl 10006 [(1111,a33),(278,a195),(278,a140)] [])),(8,(dl 9996 [(476,a261),(476,p 0x64c524629044f2c518828c2),(476,p 0x5a942c91c318818c2)] [])),(9,.conflictDup 6 8 9 11)])),(8,(dl 10008 [(541,p 0x32629231482649cc44f2c518828c2),(270,p 0x294a2239cc2c91c318818c2),(541,p 0x32629231482649cc44d2c518820c2)] [])),(9,t33)])
+private theorem t35_ok : checkTreeNode 13 99 9 [1,3,0,0,0,8,0,6,0,0,5,2] [] subLbs_13 t35 = true := by
+  dsimp only [t35, checkTreeNode, checkTreeNode.checkGapChildren, fgSet]; rw [t33_ok, t34_ok]; decide
+
+private def t36 : CertTree := (.branch false b79 [(2,.conflictDup 0 3 6 8),(3,(.branch false b7 [(2,.conflictDup 1 3 6 8),(4,(.branch false b81 [(2,(dl 9997 [(769,p 0xca64a50),(769,p 0x32c98940a49c4a4c)] [])),(8,b21),(9,.conflictDup 5 7 9 11)])),(8,.conflictDup 5 7 7 9),(9,(.branch false (dl 9997 [(769,p 0x1325281a294824318818c2),(769,a83)] []) [(2,.conflictDup 0 3 9 11),(4,b73),(8,.conflictDup 5 8 8 10)]))])),(4,b19),(8,(dl 9997 [(769,p 0x629434b24318818c2),(769,a261)] [])),(9,.conflictDup 5 7 9 12)])
+private theorem t36_ok : checkTreeNode 13 99 10 [1,3,0,0,0,9,8,6,0,0,5,2] [] subLbs_13 t36 = true := by
+  decide
+
+private def t37 : CertTree := (.branch false (dl 9997 [(769,a68),(769,a84)] []) [(2,b69),(3,(.branch false (dl 9997 [(769,p 0x194c94a089a294824318818c2),(769,a219)] []) [(2,.conflictDup 0 3 6 8),(4,(dl 10000 [(400,a222),(200,a110),(400,a118),(600,a281)] [])),(5,(.branch false b7 [(2,.conflictDup 0 4 5 8),(4,(.branch false b81 [(2,.conflictDup 2 4 4 6),(8,.conflictDup 5 7 7 9),(9,(.branch false (dl 9997 [(769,p 0x264a5024318818c2),(769,a252)] []) [(2,.conflictDup 0 3 9 11),(8,.conflictDup 3 8 6 11)]))])),(8,(dl 9997 [(769,p 0x314a1a294824318818c2),(769,a226)] [])),(9,.conflictDup 5 7 9 12)])),(8,(dl 9997 [(769,p 0xc52889a294824318818c2),(769,a227)] [])),(9,(dl 9999 [(769,a253),(769,a254),(513,p 0x5494a089a294824418820c2)] []))])),(4,(.branch false b22 [(2,.conflictDup 0 3 6 8),(3,(dl 10010 [(385,p 0x65325281e318a1c318818c2),(385,a222),(385,a281),(385,a118)] [])),(5,(.branch false (dl 9996 [(833,a33),(833,p 0xcb26250252712930f2c518828c2)] []) [(2,.conflictDup 1 3 6 8),(3,b77),(8,(dl 9996 [(952,a243),(476,a184)] [])),(9,.conflictDup 5 7 9 12)])),(8,(dl 10000 [(667,a152),(333,p 0x19314918a40c51c992628f2c518828c2)] [])),(9,(dl 9999 [(1905,a257),(476,p 0xc98940c49c990628f2c518828c2)] []))])),(5,t36),(8,(dl 9997 [(769,a263),(769,a262)] [])),(9,.conflictDup 6 8 9 11)])
+private theorem t37_ok : checkTreeNode 13 99 9 [1,3,0,0,0,0,8,6,0,0,5,2] [] subLbs_13 t37 = true := by
+  dsimp only [t37, checkTreeNode, checkTreeNode.checkGapChildren, fgSet]; rw [t36_ok]; decide
+
+private def t38 : CertTree := (.branch false (dl 9999 [(303,p 0xca64a5044f34b1c318818c2),(606,a72),(303,p 0xcb252504d13cd24418820c2),(303,p 0xca64a5045134b24318818c2)] []) [(2,(dl 9997 [(357,a73),(714,p 0x5d325282279a2108),(1429,p 0x94a479a294a),(1071,p 0x65525282279a58841842082102),(357,p 0x65931282689e68a41852082902)] [])),(3,t32),(4,b28),(5,t35),(6,t37),(8,(dl 10003 [(513,p 0x64c52462904d344f2c518828c2),(256,p 0x529444f2c91c318818c2),(513,p 0x64c524629055344d2c518828c2)] [])),(9,(.branch false (dl 9998 [(571,p 0x3252504d13cd24418820c2),(1143,a85),(286,p 0x3262504d144d2c518828c2),(571,p 0x2a4a5044f34b1c318818c2),(571,p 0x2a4a5044f34b24318818c2)] []) [(2,.conflictDup 0 3 9 11),(3,(dl 10005 [(690,p 0x1929282689e314824418820c2),(1379,a121),(345,a267),(690,p 0x1525282279a294824318818c2)] [])),(4,(dl 10002 [(1333,p 0x3c63182108),(667,p 0x19312826890628d2c518828c2),(1333,p 0x1525282278c628b1c318818c2)] [])),(5,(.branch false (dl 9998 [(571,a274),(1143,a211),(286,p 0x1931282641cc44d2c518828c2),(571,a210),(571,p 0x1525282239cc34b24318818c2)] []) [(2,.conflictDup 1 3 9 11),(3,(.branch false (dl 10000 [(741,a271),(741,a43),(370,a268),(741,a276)] []) [(2,.conflictDup 0 3 9 12),(4,(.branch false (dl 9999 [(1111,a278),(1111,a277)] []) [(2,.conflictDup 1 3 9 12),(6,.conflictDup 3 5 5 7),(8,.conflictDup 4 6 8 10)])),(6,(dl 9999 [(741,a45),(741,a190),(370,p 0x32625025272231482c518828c2),(741,a44)] [])),(8,(dl 10000 [(741,a280),(741,a43),(370,a269),(741,a279)] []))])),(4,(dl 9999 [(3333,a172)] [])),(6,(dl 9998 [(571,p 0x64a4a04a4e3cd24418820c2),(1143,a275),(286,p 0x64c4a04a4e44d2c518828c2),(571,p 0x2a4a5034b1c318818c2),(571,p 0x2a4a5034b24318818c2)] [])),(8,(dl 9998 [(571,p 0x2641cc3cd24418820c2),(1143,a211),(286,p 0x2641cc44d2c518828c2),(571,a212),(571,p 0x2239cc34b24318818c2)] []))])),(6,.conflictDup 6 8 9 12),(8,.conflictDup 7 9 9 12)]))])
+private theorem t38_ok : checkTreeNode 13 99 8 [1,3,0,0,0,0,0,6,0,0,5,2] [] subLbs_13 t38 = true := by
+  dsimp only [t38, checkTreeNode, checkTreeNode.checkGapChildren, fgSet]; rw [t32_ok, t35_ok, t37_ok]; decide
+
+private def t39 : CertTree := (.advance 10 12 t38)
+private theorem t39_ok : checkTreeNode 13 99 7 [1,3,0,0,0,0,0,6,0,0,5,2] [] subLbs_13 t39 = true := by
+  dsimp only [t39, checkTreeNode]; rw [t38_ok]; decide
+
+private def t40 : CertTree := (.branch false (dl 10000 [(1250,a112),(625,p 0x64c524aa688e628d2c418820c2),(625,p 0x64c524ca6990628d2c518828c2)] []) [(2,(dl 10000 [(1250,a112),(625,p 0x32629255344731468a41842082102),(625,p 0x3262926534c831468a41852082902)] [])),(3,(dl 10000 [(1250,a112),(625,p 0x32629255344731431882c418820c2),(625,p 0x3262926534c831431882c518828c2)] [])),(5,(.branch false (dl 10000 [(625,p 0x32629255320e60e728d2c418820c2),(625,p 0x32629265324e610728d2c518828c2)] []) [(2,(dl 10000 [(625,a283),(625,a284)] [])),(3,(dl 10000 [(625,p 0xc98a4954c839839ca2c418820c2),(625,p 0xc98a4994c939841ca2c518828c2)] [])),(6,(.branch false (dl 10000 [(625,a285),(625,p 0x193149324a0e250610828d2c518828c2)] []) [(2,(.branch false (dl 10000 [(625,a286),(625,p 0xc98a499250712830841468a41852082902)] []) [(3,.conflictDup 0 4 4 7),(7,(.branch false (dl 10003 [(1429,p 0xc98a48a52068a41842082102)] []) [(3,.conflictDup 1 4 4 7),(9,.conflictDup 5 8 7 10)])),(9,.conflictDup 4 6 9 11)])),(3,.conflictDup 3 5 5 7),(7,.conflictDup 4 7 6 9),(9,.conflictDup 4 6 8 10)])),(7,(dl 10000 [(625,p 0x19314914a41320e60e728d2c418820c2),(625,a150)] [])),(9,.conflictDup 4 6 9 12)])),(6,(.branch false (dl 10000 [(625,p 0x32629254941c88e628d2c418820c2),(625,p 0x32629264941c990628d2c518828c2)] []) [(2,(dl 10000 [(625,a287),(625,p 0x193149324a0e4c831468a41852082902)] [])),(3,(dl 10000 [(625,p 0x1931492a4a0e44731431882c418820c2),(625,p 0x193149324a0e4c831431882c518828c2)] [])),(5,(.branch false (dl 9996 [(588,a285),(588,a232)] []) [(2,(.branch false (dl 9996 [(588,a286),(588,p 0xc98a499290712830841478a41852082902)] []) [(3,.conflictDup 0 4 4 7),(7,.conflictDup 4 7 6 9),(9,.conflictDup 4 6 8 10)])),(3,.conflictDup 3 5 5 7),(7,(dl 9996 [(588,a214),(588,a243)] [])),(9,.conflictDup 4 6 9 12)])),(7,(dl 10000 [(625,p 0xc98a48a52088e628d2c418820c2),(625,p 0xc98a48c520990628d2c518828c2)] [])),(9,(dl 10000 [(625,p 0x54941c88e628d2c418820c2),(625,p 0x64941c990628d2c518828c2)] []))])),(7,(dl 10000 [(1250,a112),(625,p 0x32629229482688e628d2c418820c2),(625,p 0x326292314826990628d2c518828c2)] [])),(9,(dl 10000 [(1250,a112),(625,p 0xaa688e628d2c418820c2),(625,p 0xca6990628d2c518828c2)] []))])
+private theorem t40_ok : checkTreeNode 13 99 9 [1,3,0,0,8,0,0,0,6,0,5,2] [] subLbs_13 t40 = true := by
+  decide
+
+private def t41 : CertTree := (.branch false (dl 10007 [(323,a121),(323,a282),(645,p 0xc98a4954d13cd2c418820c2),(323,p 0xc98a4954d13cd24418820c2),(323,p 0xc98a4995534cf34518828c2)] []) [(2,(dl 10007 [(323,a121),(323,a123),(645,p 0x64c524aa689e68a41842082102),(323,p 0x64c524aa689e68841842082102),(323,p 0x64c524caa9a678c41852082902)] [])),(3,(dl 10007 [(323,a121),(323,a282),(645,a122),(323,p 0x64c524aa689e314824418820c2),(323,p 0x64c524caa9a6394834518828c2)] [])),(4,t40),(5,(.branch false (dl 10003 [(1429,p 0x64c524aa649cc3cd2c418820c2)] []) [(2,(dl 10003 [(1429,p 0x32629255324e61e68a41842082102)] [])),(3,(dl 10003 [(1429,p 0x32629255324e61e31482c418820c2)] [])),(4,(.branch false (dl 10003 [(1429,p 0x32629255324e60e728d2c418820c2)] []) [(2,(dl 10000 [(625,a284),(625,a283)] [])),(3,b36),(6,(.branch false (dl 10003 [(1429,p 0xc98a495250712830d2c418820c2)] []) [(2,(.branch false (dl 10002 [(1667,p 0x64c524992838841868841842082102)] []) [(3,.conflictDup 0 4 4 7),(7,.conflictDup 5 7 7 9),(9,.conflictDup 5 7 8 10)])),(3,b59),(7,.conflictDup 4 7 6 9),(9,.conflictDup 4 6 8 10)])),(7,b78),(9,.conflictDup 4 6 9 12)])),(6,b82),(7,(dl 10003 [(1429,p 0x32629229482649cc3cd2c418820c2)] [])),(9,(dl 10003 [(1429,p 0xaa649cc3cd2c418820c2)] []))])),(6,(.branch false (dl 10003 [(1429,p 0x64c524a9283933cd2c418820c2)] []) [(2,(dl 10003 [(1429,p 0x32629254941c99e68a41842082102)] [])),(3,(dl 10003 [(1429,p 0x32629254941c99e31482c418820c2)] [])),(4,(.branch false (dl 10005 [(909,p 0x3262924c941c88e628d24418820c2),(455,a288),(455,a239)] []) [(2,(dl 10003 [(1429,a230),(1429,a287)] [])),(3,(dl 10005 [(909,a146),(455,a288),(455,a242)] [])),(5,(.branch false (dl 10000 [(625,a163),(625,a232)] []) [(2,(.branch false (dl 10005 [(667,p 0xc98a499250712830841478a41852082902),(667,a241)] []) [(3,.conflictDup 0 4 4 7),(7,.conflictDup 5 7 7 9),(9,.conflictDup 5 7 8 10)])),(3,(dl 10000 [(625,a164),(625,a234)] [])),(7,.conflictDup 4 6 6 8),(9,.conflictDup 5 7 9 12)])),(7,(dl 10004 [(909,p 0x64c52488e628d24418820c2),(455,a144),(455,a143)] [])),(9,(dl 10005 [(909,a246),(455,a288),(455,a244)] []))])),(5,b82),(7,(dl 10003 [(1429,p 0x19314914a4133cd2c418820c2)] [])),(9,(dl 10003 [(1429,p 0xa9283933cd2c418820c2)] []))])),(7,(dl 10007 [(323,a121),(323,p 0xf34529418c6),(645,p 0x64c52452904d13cd2c418820c2),(323,p 0x64c52452904d13cd24418820c2),(323,p 0x64c52462905534cf34518828c2)] [])),(9,(dl 10007 [(323,a121),(323,a282),(645,p 0x154d13cd2c418820c2),(323,p 0x154d13cd24418820c2),(323,p 0x195534cf34518828c2)] []))])
+private theorem t41_ok : checkTreeNode 13 99 8 [1,3,0,0,0,0,0,0,6,0,5,2] [] subLbs_13 t41 = true := by
+  dsimp only [t41, checkTreeNode, checkTreeNode.checkGapChildren, fgSet]; rw [t40_ok]; decide
+
+private def t42 : CertTree := (.advance 10 12 t41)
+private theorem t42_ok : checkTreeNode 13 99 7 [1,3,0,0,0,0,0,0,6,0,5,2] [] subLbs_13 t42 = true := by
+  dsimp only [t42, checkTreeNode]; rw [t41_ok]; decide
+
+private def t43 : CertTree := (.branch false (dl 9994 [(526,p 0x194d344f34b1c318818c2),(526,p 0x196534d13cd24418820c2),(526,p 0x1965955344f34518828c2)] []) [(2,(dl 9999 [(909,p 0xca69a279a2908),(909,p 0xaa68a26962108),(303,p 0xcb2aa689e58a41842082102),(606,p 0xcb2aa689e68a41852082902)] [])),(3,t4),(4,t9),(5,t20),(6,t30),(7,t39),(8,t42),(9,(dl 9997 [(714,p 0x4d344f34b1c318818c2),(714,p 0x65344f34b24318818c2),(238,p 0x6594d13cd2c518828c2),(1429,p 0x89e6962108),(476,p 0x6554513cd24418820c2)] []))])
+private theorem t43_ok : checkTreeNode 13 99 6 [1,3,0,0,0,0,0,0,0,0,5,2] [] subLbs_13 t43 = true := by
+  dsimp only [t43, checkTreeNode, checkTreeNode.checkGapChildren, fgSet]; rw [t4_ok, t9_ok, t20_ok, t30_ok, t39_ok, t42_ok]; decide
+
+private def t44 : CertTree := (.branch false (dl 9996 [(714,p 0x32cb2625055344f34518828c2),(714,p 0x32caa4a5045134b24318818c2)] []) [(2,(dl 9996 [(714,p 0x1965931282a9a278c41852082902),(714,p 0x6595494a08a26962106)] [])),(3,(dl 9996 [(714,p 0x1965931282a9a2394834518828c2),(714,p 0x1965525282289a294824318818c2)] [])),(4,(dl 9996 [(714,p 0x1965931282a990628f34518828c2),(714,p 0x1965525282288c628b24318818c2)] [])),(5,(dl 9996 [(714,p 0x1965931282a49cc44f34518828c2),(714,a18)] [])),(6,(dl 9996 [(714,p 0x19659312814939344f34518828c2),(714,p 0xcb2a92941134b24318818c2)] [])),(8,(dl 9996 [(714,p 0x1964c524629055344f34518828c2),(714,p 0xcb2529245134b24318818c2)] [])),(9,(dl 9996 [(714,p 0x19316a32625055344f34518828c2),(714,p 0x19316a2a4a5045134b24318818c2)] [])),(10,(.branch false (dl 9996 [(714,a72),(714,p 0xcaa4a5045134b24318818c2)] []) [(2,(dl 10000 [(1667,a73),(833,p 0x65325282279658841842082102),(2500,p 0x55325281e6962108)] [])),(3,(dl 9996 [(476,p 0x65931282a9a2394834518828c2),(238,p 0x65925282689e314824418820c2),(476,a74),(238,a75),(238,p 0x65525282279a294824418820c2)] [])),(4,(dl 9997 [(769,p 0x65931282a990628f34518828c2),(769,a76)] [])),(5,(.advance 10 12 (.branch false (dl 9996 [(714,a77),(714,a28)] []) [(2,(dl 9996 [(833,p 0x32c98941324e62268c41852082902),(833,p 0xca64a504483986922106)] [])),(3,(.branch false (dl 9996 [(714,a78),(714,p 0x32a92941120e61a294824318818c2)] []) [(2,(dl 9996 [(714,p 0x1964c4a0a9273111ca40c51852882942),(714,p 0x32a92941120e61a2948)] [])),(4,(dl 9996 [(714,p 0x1964c4a0a92730839439c834518828c2),(714,p 0x65525282241cc24318818c2)] [])),(6,b7),(8,(dl 10000 [(625,p 0x19314918a41524e622394834518828c2),(625,a80)] [])),(9,(.branch false b8 [(2,(dl 9996 [(714,p 0x64c4a0a9273111ca40c51852882942),(714,p 0xa92941120e61a2948)] [])),(4,.conflictDup 4 6 9 12),(6,.conflictDup 6 8 9 11),(8,.conflictDup 7 9 9 11)]))])),(4,(dl 9997 [(769,a32),(769,a31)] [])),(6,(dl 10002 [(606,a38),(152,p 0x195494a04a4e3cb24418820c2),(303,a82),(606,p 0x195ca4a04a4e3cd24418820c2)] [])),(8,(dl 10000 [(800,p 0x32629231482a49cc44f34518828c2),(200,p 0x32629231482a49cc44d24418820c2)] [])),(9,(.branch false (dl 9996 [(714,p 0x1931282a49cc44f34518828c2),(714,p 0x1525282241cc34b24318818c2)] []) [(2,(dl 9999 [(2222,a41),(1111,p 0xb9494111ce61a58841842082102)] [])),(3,(.branch false b8 [(2,.conflictDup 0 3 9 11),(4,(.branch false (dl 9996 [(714,p 0x64c4a0a92730839439c834518828c2),(714,p 0x1525282241cc24318818c2)] []) [(2,.conflictDup 1 3 9 11),(6,.conflictDup 6 8 9 12),(8,.conflictDup 3 5 8 10)])),(6,(dl 10000 [(625,p 0x1525281a294824318818c2),(625,a44),(625,a83)] [])),(8,(dl 9996 [(714,p 0x1524e622394834518828c2),(714,p 0x1120e61a294824318818c2)] []))])),(4,.conflictDup 4 6 9 12),(6,.conflictDup 6 8 9 11),(8,.conflictDup 7 9 9 11)]))]))),(6,(dl 9996 [(204,p 0x32a92941134b24318818c2),(510,p 0x32992940f34b1c318818c2),(102,p 0x65931281893954d134618830c2),(306,p 0x65525281293913cb24418820c2),(510,a84)] [])),(8,(dl 10001 [(787,p 0x64c524629055344f34518828c2),(112,p 0x3262924d13cd24418820c2),(112,p 0x64c524629065544d24418820c2),(112,p 0x79a294a1c318818c2)] [])),(9,(dl 10000 [(513,p 0x2a4a5045134b24318818c2),(513,p 0x264a5044f34b1c318818c2),(513,p 0x32625055144d2c518828c2),(256,p 0x3262504d144d2c418820c2),(513,p 0x63182108),(513,a85)] []))]))])
+private theorem t44_ok : checkTreeNode 13 99 6 [1,3,0,0,0,0,0,5,0,0,0,2] [] subLbs_13 t44 = true := by
+  decide
+
+private def t45 : CertTree := (.branch false (dl 9994 [(526,p 0x6594d344f34b1c318818c2),(526,p 0x6596534d13cd24418820c2),(526,p 0x65965955344f34518828c2)] []) [(2,(dl 9990 [(377,p 0x32ca69a279a2908),(456,p 0x32cb29a689e68841842082102),(456,p 0xcaa9a679a314a),(79,p 0x32caa99e79a2108),(357,p 0x32caa9a689a58841842082102),(198,p 0x32cb2aa689e68a41852082902),(317,p 0x32cb2aaa8a268a41852082902)] [])),(3,(dl 10006 [(392,p 0x32cb29a689e314824418820c2),(600,p 0x32cb2caa9a2394834518828c2),(37,p 0x32ca68a2796294824418820c2),(12,p 0x32ca69a289e314824418820c2),(465,p 0x64a52889e318c),(135,p 0x32cb2aa689e39482c518828c2),(24,p 0x32caa8a279a314824418820c2)] [])),(4,(dl 10008 [(108,p 0x32ca69a278c628b1c318818c2),(612,p 0x32cb2caa990628f34518828c2),(108,p 0x32cb2aa688e628d2c518828c2),(108,p 0x32cb2aa6890628f2c518828c2),(504,p 0x32caa9a278e628b1c318818c2),(36,p 0x32aa689e318c1c318818c2)] [])),(5,t1),(6,(.branch false (dl 10000 [(370,a51),(741,a52),(370,p 0x32ca6890838f3491c318818c2)] []) [(2,(dl 10007 [(556,p 0x196594c941c89e68841842082102),(278,p 0x196595ca41c9a278a41852082902),(139,p 0x1965344841c79a2108),(833,p 0x1955344841c7962108),(417,p 0x1965954941c89e58a41852082102)] [])),(3,(dl 10000 [(476,p 0x196594c941c89e314824418820c2),(649,p 0x196595ca41c9a239482c518828c2),(346,p 0xc94a508420318c),(87,p 0x196594c941c8a239482c518828c2),(130,p 0x1965344841c796294824318818c2)] [])),(4,(dl 10009 [(851,p 0x196595ca41c990628f2c518828c2),(43,p 0x1965344841c78c62891c318818c2),(383,p 0x1965544841c78e628b1c318818c2),(43,p 0x1965954941c890628f2c518828c2),(128,p 0x6554c8420318c1c318818c2),(43,p 0x196594c941c88e628b2c418820c2)] [])),(5,(dl 9991 [(690,a17),(345,p 0xcb29a2420e3491c318818c2),(172,p 0x1965964c41c620c4d13c618830c2),(172,p 0x1965964c41c520c4d13c718838c2)] [])),(7,(dl 9999 [(833,p 0x196592d2814939344f2c518828c2),(278,p 0x1965525281293913cb24418820c2),(278,p 0xcb299294113491c318818c2)] [])),(8,(dl 9996 [(612,p 0x1964c52499283913cd24418820c2),(612,p 0x1964c524b94839344f2c518828c2),(204,p 0x1964a524992838f3c91c318818c2)] [])),(9,(dl 10007 [(431,p 0x19316a3299283913cd24418820c2),(56,p 0x19316a26890838f3491c318818c2),(19,p 0x3262d44d121071e59218c6),(506,p 0x19316a32c94839344f2c518828c2),(356,p 0x19316a26890838f2cb1c318818c2),(187,p 0x19316a2a890838f3cb1c318818c2),(150,p 0x19316a32a92839144f2c418820c2)] [])),(10,(.branch false (dl 10000 [(370,a53),(741,p 0xcb2b94839344f2c518828c2),(370,p 0xca6890838f3491c318818c2)] []) [(2,(dl 10005 [(435,p 0x6594c941c89e68841842082102),(435,p 0x65344841c79a2108),(870,p 0x4d121071a294a),(870,p 0x65954941c89e58a41852082902)] [])),(3,(dl 10000 [(513,a54),(641,p 0x6595ca41c9a239482c518828c2),(256,a55),(128,a56),(128,p 0x6554c841c89e294824418820c2)] [])),(4,(.advance 10 12 (.branch false (dl 9999 [(606,p 0x6595ca41c990628f2c518828c2),(606,a57),(303,a58)] []) [(2,(dl 10005 [(435,a59),(870,p 0x32caa4a0e44731458a41842082102),(870,p 0x2a9a2420e3c63142108)] [])),(3,(dl 10000 [(741,p 0x32cae520e4c831439882c518828c2),(370,p 0x32caa4a0e44831431882c518828c2)] [])),(5,(dl 10006 [(417,p 0x32cae520e250610828f2c518828c2),(833,a60),(417,a61)] [])),(7,(dl 9996 [(833,p 0x32c96940a49c990628f2c518828c2),(833,a62)] [])),(8,(dl 10000 [(556,p 0x3262925ca41c990628f2c518828c2),(370,a63),(185,a64),(370,a65)] [])),(9,(dl 9996 [(833,p 0x195ca41c990628f2c518828c2),(833,a66)] []))]))),(5,(dl 10005 [(435,a27),(435,p 0x329a2420e3491c318818c2),(870,a67)] [])),(7,(dl 9992 [(635,p 0x6592d2814939344f2c518828c2),(79,p 0x65725281293913cb24418820c2),(238,p 0xc92948f2c91c318818c2),(79,p 0x65931281893954d134518828c2),(79,p 0x65931281893934512c518828c2),(397,a68)] [])),(8,(dl 10000 [(573,p 0x64c52499283913cd24418820c2),(573,p 0x64c524b94839344f2c518828c2),(156,p 0x64b52499283913cb1c318818c2),(104,a69),(104,p 0x21081a294a1c318818c2)] [])),(9,(dl 10000 [(256,a70),(256,p 0x26890838f3491c318818c2),(513,p 0x32c96839344f2c518828c2),(1026,a71)] []))]))])),(7,t44),(8,(dl 10001 [(321,p 0x32c98a4934d13cd24418820c2),(641,p 0x32c98a49955344f34518828c2),(128,p 0x32b94a4933cf3491c318818c2),(64,p 0x32c98a4934cf3cb24318818c2),(256,p 0x18b58f34529418c6),(64,p 0x32c98a4954d33cd24418820c2),(64,p 0x32c98a4954d13cb24418820c2)] [])),(9,(dl 10005 [(89,p 0x64c5a889e6962108),(580,p 0x3262d455144f34b1c318818c2),(45,p 0x3262d455345134b24418818c2),(179,p 0x3262d45554513cd24418820c2),(45,p 0x3262d465955144f2c518828c2),(491,p 0x3262d465955344f2c518828c2),(357,p 0x3262d46554513cd24418820c2)] [])),(10,t43)])
+private theorem t45_ok : checkTreeNode 13 99 5 [1,3,0,0,0,0,0,0,0,0,0,2] [] subLbs_13 t45 = true := by
+  dsimp only [t45, checkTreeNode, checkTreeNode.checkGapChildren, fgSet]; rw [t1_ok, t43_ok, t44_ok]; decide
+
+private def t46 : CertTree := (.advance 0 2 t45)
+private theorem t46_ok : checkTreeNode 13 99 4 [1,3,0,0,0,0,0,0,0,0,0,2] [] subLbs_13 t46 = true := by
+  dsimp only [t46, checkTreeNode]; rw [t45_ok]; decide
+
+private def t47 : CertTree := (.advance 10 12 (.branch false (dl 9996 [(357,p 0x1965325072289a5922082),(357,p 0x1965931072689e6962882),(357,p 0x1955321072279648e1882),(357,a12)] []) [(1,(.advance 0 2 (.branch false (dl 9996 [(357,p 0xcb2992839144d2c418820c2),(357,p 0xcb2c98839344f34518828c2),(357,p 0xcaa99083913cb24318818c2),(357,p 0xcb299283913cd2c418820c2)] []) [(2,(dl 10003 [(1429,p 0x55344841c7962108),(1429,p 0x6594c941c89e58a41842082102)] [])),(3,(dl 10000 [(351,p 0x6594c941c8a231482c418820c2),(175,p 0x6594c941c89e31482c418820c2),(351,a54),(175,p 0x65344841c79a294824318818c2),(351,p 0x65964c41c9a2414834518828c2)] [])),(4,(.branch false (dl 10002 [(417,p 0x6594c941c890628d2c418820c2),(208,p 0x6594c941c88e628d2c418820c2),(208,p 0x65344841c78c628b1c318818c2),(208,p 0x6574c941c88e628b24318818c2),(417,p 0x65964b41c990628f34518828c2)] []) [(2,(dl 10000 [(1333,p 0x32ca64a0e44731458a41842082102),(667,p 0xca699283911cc5162106)] [])),(3,(dl 9996 [(392,p 0x32ca64a0e44731431882c418820c2),(196,p 0x194d121071e318a1c318818c2),(392,p 0x32ca64a0e44731439882c418820c2),(392,p 0x32cb2620e4c8314418834518828c2)] [])),(5,(dl 9990 [(256,p 0x32ca64a0e210610828d2c418820c2),(256,p 0xca6890838b1c318818c2),(256,p 0x195d3250710830b24318818c2),(513,a162),(256,p 0x32cb2620e29061282913c618830c2)] [])),(7,(.branch false (dl 9996 [(714,p 0x32c98940b49c990628f34518828c2),(357,p 0x194c94a078c628b24318818c2),(357,p 0x194c94a088e628b24318818c2)] []) [(2,(dl 10000 [(645,p 0x1964c4a05a4e4c831478c41852082902),(645,p 0x32992940f18c5162106),(323,p 0x65325281293911cc5162106)] [])),(3,(dl 9996 [(714,a281),(714,p 0x1964c4a05a4e4c8314418834518828c2)] [])),(5,(dl 9996 [(714,p 0xcb262502d2712930f34518828c2),(357,a255),(357,a255)] [])),(8,(dl 9996 [(714,p 0x19314918a40b51c990628f34518828c2),(357,p 0xc52878c628b24318818c2),(357,p 0xc52888e628b24318818c2)] [])),(9,.conflictDup 6 8 9 11)])),(8,(dl 9996 [(714,p 0x3262924c941c88e628d2c418820c2),(357,p 0x325a924c941c88e628b24318818c2),(357,p 0x32629264b41c992628f34518828c2)] [])),(9,(dl 9994 [(526,p 0x1344841c78c628b1c318818c2),(526,p 0x1964b41c990628f34518828c2),(526,p 0x194c941c88e628d24418820c2)] []))])),(5,(dl 10004 [(488,a26),(732,a27),(244,p 0x65964c41c620c4d13c718838c2)] [])),(7,(dl 10000 [(333,p 0x659312818939344f34518828c2),(333,p 0x65925281293913cd2c418820c2),(500,a68),(167,p 0x659312818939345134518828c2),(167,p 0x65325281293913cb24318818c2)] [])),(8,(dl 10005 [(714,p 0x64c52499283913cd2c418820c2),(286,p 0x64b52499283913cb24318818c2),(286,p 0x64c524c9883934cf34518828c2),(143,p 0x64c524992839344d2c418820c2)] [])),(9,(dl 9990 [(370,p 0x32c98839344f34518828c2),(370,p 0x3299283913cd2c418820c2),(370,a70),(370,p 0x4d121071e59218c6),(370,a264)] []))]))),(2,(dl 10005 [(286,p 0xcaa99083913cb10830e1882),(143,p 0xcb2c9883934cf1c83162882),(286,p 0xcaa992838f3cb10830e1882),(286,p 0xcb299283913cb1483121882),(857,p 0xcae99283913cb1483122082)] [])),(3,(dl 10006 [(667,p 0xcb299283914462905922082),(267,p 0xcb2c9883934472906962882),(133,a316),(267,p 0xcb299283913c62904922082),(133,p 0xca6890838f2c529038a1082)] [])),(4,(dl 9996 [(714,p 0xcb2992839120c51a5922082),(357,p 0xcb2c98839320c51e6962882),(357,p 0xcaa990838f1cc51648e1882)] [])),(5,(dl 9996 [(588,p 0xcb2992838841889a5922082),(294,p 0xcb2c98838941889e6962882),(294,a320),(294,a303)] [])),(7,(dl 9994 [(370,p 0xcb2625031272689e6962882),(370,p 0xcb2625025272689e5962882),(741,p 0x65325282269648e1882)] [])),(8,(dl 10003 [(417,a317),(208,p 0xc98a49325072279a4922082),(208,p 0xc98a4932507227964921882),(417,p 0xc98a49931072699e7962882),(208,p 0x34529438a1082)] [])),(9,(dl 10008 [(323,p 0x65931072689e6962882),(430,a318),(538,p 0x4d321071e69638e1882),(323,p 0x65325072279a4922082),(215,p 0x4d121071e69638a1082)] []))]))
+private theorem t47_ok : checkTreeNode 13 99 5 [1,0,0,0,0,0,4,0,0,0,3,2] [] subLbs_13 t47 = true := by
+  decide
+
+private def t48 : CertTree := (.branch false b0 [(1,.conflictDup 0 2 10 12),(2,(dl 10015 [(126,p 0x196594d344f1483162882),(189,p 0x196534cf3cb1483122082),(126,p 0x196534cf3cb14830e1882),(63,p 0x196594d344d1883122082),(755,a1),(189,p 0x196574d344f18831a2882),(126,a2),(189,p 0x196595534cf1883162882)] [])),(3,(dl 10011 [(353,a3),(471,a4),(118,p 0x196554d14472905962882),(59,p 0x421018c60a1082),(176,p 0x5a9444f18c60a1082),(235,p 0x195d34513462904922082),(176,a319),(118,p 0x196595d34482906962882)] [])),(4,(dl 10008 [(571,a5),(286,p 0x196594d320c51e6962882),(286,a319),(286,a8),(286,p 0x196574d120c51a5962882),(286,p 0x1965955320c51e6962882)] [])),(5,(.advance 10 12 (.branch false (dl 9992 [(217,a6),(326,a7),(326,a10),(217,a9),(217,a293),(217,p 0x1955344839879648e1882)] []) [(1,(.advance 0 2 (.branch false (dl 9992 [(217,a153),(326,p 0xcb2ca649cc44f34518828c2),(326,p 0xcb2ca649cc44f34418820c2),(217,p 0xca69a239cc3491c318818c2),(217,p 0xcb29a241cc3cd24418820c2),(217,a19)] []) [(2,(dl 10008 [(556,a20),(556,p 0x65965324e62278c41852082902),(556,p 0x6534d11ce61a2108)] [])),(3,(dl 9996 [(333,p 0x65965324e622394834518828c2),(333,p 0x65965324e622394834418820c2),(667,p 0x6594d120e61e314824418820c2)] [])),(4,(dl 10000 [(678,a124),(169,p 0x329a688e73091c318818c2),(339,p 0x6554d120e60e728b24318818c2),(339,p 0x6594d120e60e728d24318818c2)] [])),(6,(dl 9994 [(526,a27),(263,p 0x65964941c4a0c44f34518828c2),(263,p 0x65964941c4a0c44f34418820c2),(526,a26)] [])),(7,(.branch false (dl 9994 [(256,p 0x65931282649cc44f34518828c2),(513,p 0x65931282649cc44f34418820c2),(256,p 0x65325282239cc3491c318818c2),(256,p 0x65925282241cc3cd24418820c2),(256,a270)] []) [(2,(dl 10008 [(556,p 0x32c98941324e62278c41852082902),(556,a29),(556,p 0x32c92941320e61e68841842082102)] [])),(3,(dl 10000 [(185,p 0x32c98941324e622394834518828c2),(556,p 0x32c98941324e622394834418820c2),(370,p 0x32c92941120e61e314824418820c2),(370,p 0x32992941120e61a294824318818c2)] [])),(4,(dl 10006 [(417,a168),(417,p 0x32c98941324e610728f34418820c2),(833,a31)] [])),(6,(dl 9996 [(833,p 0x32c98940949c4a4c44f34418820c2),(833,a272)] [])),(8,(dl 9999 [(1111,p 0x32629231482649cc44f34418820c2)] [])),(9,(dl 9996 [(588,p 0x1931282649cc44f34418820c2),(588,p 0x1925282241cc3cd24418820c2),(588,a273)] []))])),(8,(dl 10005 [(213,a48),(426,p 0x64c524ca649cc44f34518828c2),(213,a213),(319,p 0x64c5249a641cc3cd24418818c2),(106,p 0x64c524ba649cc44d2c418820c2),(213,p 0xc52899e39cc3491c318818c2)] [])),(9,(dl 9996 [(588,p 0x32ca649cc44f34418820c2),(588,p 0x329a241cc3cd24418820c2),(588,p 0x269a239cc34b1c318818c2)] []))]))),(2,(dl 10008 [(556,a294),(556,a295),(556,a296)] [])),(3,(dl 9996 [(294,a297),(294,a298),(294,a299),(294,a300),(294,p 0xcaa9a241cc3c529048e1882)] [])),(4,(dl 10000 [(700,a301),(100,a302),(300,p 0xcaa9a241cc1ce51648e1882),(200,p 0xcb29a241cc1ce51a48e1882),(100,p 0xcb29a641cc1ce51a48e1882),(100,p 0xcaa99e39cc1ce51238e1882)] [])),(6,(dl 9994 [(526,a303),(263,a304),(263,a305),(526,a320)] [])),(7,(dl 9994 [(256,a306),(513,a308),(256,a307),(256,a309),(256,p 0xca64a5044839869648e1882)] [])),(8,(dl 9999 [(606,a310),(303,a311),(303,a313),(303,a312)] [])),(9,(dl 9996 [(588,a314),(588,a315),(588,p 0x4d344739869638e1882)] []))]))),(6,t47),(7,(dl 9996 [(294,p 0x1964c4a09a689a5922082),(294,p 0x1964c4a09a289a5962882),(588,p 0x194c94a08a269648e1882),(294,p 0x1964c4a0aa68a26962882),(1176,a8)] [])),(8,(dl 10006 [(496,a13),(165,p 0x1931492699e79648e1882),(83,p 0x1931492699e7965922082),(248,p 0xf34529438a1082),(248,p 0xd14a50a1082),(207,a292),(579,p 0x1931492a9a679a5922082)] [])),(9,(dl 10002 [(341,a14),(341,p 0xca68a279a58e1882),(682,p 0xcb28a279a5922082),(227,p 0xca689e69648e1882),(114,p 0x44f34b10840a1082),(1023,p 0x9a289e59638a1082)] []))])
+private theorem t48_ok : checkTreeNode 13 99 4 [1,0,0,0,0,0,0,0,0,0,3,2] [] subLbs_13 t48 = true := by
+  dsimp only [t48, checkTreeNode, checkTreeNode.checkGapChildren, fgSet]; rw [t47_ok]; decide
+
+private def t49 : CertTree := (.branch false (dl 10008 [(556,p 0xcb29a689e69638e1882),(556,p 0xcb2ca69a279a4922082),(556,p 0xcb2cb29a689e5962882)] []) [(1,t46),(2,(dl 9996 [(588,p 0x196534d13cd14840e1882),(294,p 0x6596594d344d1883122082),(588,p 0x6596534d13cb1483122082),(294,p 0x6596554d344d1883162882)] [])),(3,(dl 9993 [(439,p 0x6596534d13c62904922082),(526,p 0x6596594d34472905962882),(29,p 0x6595534513c62904922082),(146,p 0x6595534513462904922082),(205,p 0x325a9444f18c60a1082),(58,p 0x6596596534482905962882),(117,p 0x6596554d14472905962882)] [])),(4,(dl 9999 [(606,p 0x6596594d320c51e5962882),(606,p 0x65955344f1cc51638e1882),(303,p 0x6596554d120c51a5962882)] [])),(5,(.branch false (dl 9998 [(105,p 0x6596534c839879a4922082),(368,a289),(421,p 0x6596594c939889e6962882),(211,p 0x6594d344739869238e1882),(316,p 0x65955344839879a48e1882),(421,p 0x6596554c839879a4922082),(105,p 0x6596554c939889a5922082)] []) [(1,(dl 10001 [(191,p 0x32ca69a239cc3491c318818c2),(318,p 0x32caa9a241cc3cd24318818c2),(573,a16),(127,p 0x32cb2aa649cc44d2c418820c2),(1210,a290),(255,a15),(64,p 0x32cb2caa51cc4d134618830c2)] [])),(2,(dl 9998 [(105,p 0x32cb29a641cc3cd1083122082),(368,a289),(421,p 0x32cb2ca649cc44f1883162882),(211,p 0xcb29a688e730d10840e1882),(316,p 0x32caa9a241cc3cd10830e1882),(421,p 0x32cb2aa641cc3cd1083122082),(105,p 0x32cb2aa649cc44d1483122082)] [])),(3,(dl 9998 [(105,p 0x32cb29a641cc3c62904922082),(368,a289),(421,p 0x32cb2ca649cc4472906962882),(211,p 0xcb29a688e730629438e1882),(316,p 0x32caa9a241cc3c629048e1882),(421,p 0x32cb2aa641cc3c62904922082),(105,p 0x32cb2aa649cc4462905922082)] [])),(4,(dl 9998 [(105,p 0x32cb29a641cc1ce51a4922082),(368,a289),(421,p 0x32cb2ca649cc20e51e6962882),(211,p 0x196534d11ce61238e1882),(316,p 0x32caa9a241cc1ce51a48e1882),(421,p 0x32cb2aa641cc1ce51a4922082),(105,p 0x32cb2aa649cc20e51a5922082)] [])),(6,(dl 9998 [(105,a291),(368,a289),(421,p 0x32cb2c92838941889e6962882),(211,p 0x196534c841c69238e1882),(316,p 0x32caa990838841879a48e1882),(421,p 0x32cb2a92838841879a4922082),(105,p 0x32cb2a92838941889a5922082)] [])),(7,(dl 9998 [(105,p 0x32cb24a504c839879a4922082),(368,a289),(421,p 0x32cb262504c939889e6962882),(211,p 0x32ca64a5044739869238e1882),(316,p 0x32caa4a5044839879a48e1882),(421,p 0x32cb252504c839879a4922082),(105,p 0x32cb252504c939889a5922082)] [])),(8,(dl 9998 [(105,p 0x32c98a4934c839879a4922082),(368,a289),(421,p 0x32c98a4994c939889e6962882),(211,p 0xc98a51344739869238e1882),(316,p 0x32c94a49344839879a48e1882),(421,p 0x32c98a4954c839879a4922082),(105,p 0x32c98a4954c939889a5922082)] [])),(9,(dl 9998 [(105,p 0x3262d46534c839879a4922082),(368,a289),(421,p 0x3262d46594c939889e6962882),(211,p 0x3262d44d344739869238e1882),(316,p 0x3262d455344839879a48e1882),(421,p 0x3262d46554c839879a4922082),(105,p 0x3262d46554c939889a5922082)] [])),(10,(.branch false (dl 10007 [(312,a6),(469,a292),(313,a7),(313,a9),(156,p 0x1955344839879a48e1882),(313,a10),(156,a293)] []) [(1,.conflictDup 0 2 10 12),(2,(dl 10007 [(312,a294),(469,a292),(313,a295),(313,a296),(156,p 0xcaa9a241cc3cd10830e1882),(313,p 0xcb2ca649cc44f1883122082),(156,p 0xcb29a241cc3cd1083122082)] [])),(3,(dl 10007 [(312,a297),(469,a292),(313,a298),(313,p 0x329a688e730629438e1882),(156,p 0xcaa9a241cc3c629048e1882),(313,a299),(156,a300)] [])),(4,(dl 10007 [(312,p 0xcb29a641cc1ce51a4922082),(469,a292),(313,a301),(313,a302),(156,p 0xcaa9a241cc1ce51a48e1882),(313,p 0xcb2ca649cc20e51e6922082),(156,p 0xcb29a241cc1ce51a4922082)] [])),(6,(dl 10007 [(312,a303),(469,a292),(313,a304),(313,p 0x6534c841c69238e1882),(156,p 0xcaa990838841879a48e1882),(313,a305),(156,p 0xcb2990838841879a4922082)] [])),(7,(dl 10006 [(312,p 0xcb24a504c839879a4922082),(469,a292),(313,a306),(313,a307),(156,p 0xcaa4a5044839879a48e1882),(313,a308),(156,a309)] [])),(8,(dl 10007 [(312,a310),(469,a292),(313,a311),(313,a312),(156,p 0xc94a49344839879a48e1882),(313,a313),(156,p 0xc98a49344839879a4922082)] [])),(9,(dl 10007 [(312,p 0x6534c839879a4922082),(469,a292),(313,p 0x6594c939889e6962882),(313,p 0x4d344739869238e1882),(156,p 0x55344839879a48e1882),(313,a314),(156,a315)] []))]))])),(6,(.branch false (dl 10009 [(105,p 0x65965325072279a4922082),(211,p 0x6596592d072689e5962882),(316,p 0x65955325072279648e1882),(211,p 0x6594d121071e69638e1882),(368,a289),(421,p 0x65965325072279a5922082),(211,p 0x65965729072689e5962882),(105,p 0x65965525072289e5922082)] []) [(1,(dl 9997 [(312,a51),(156,p 0x32caa99283913cb24318818c2),(313,p 0x32ca6890838f34b1c318818c2),(625,a52),(156,p 0x32cb299283913cb24418820c2),(938,a290)] [])),(2,(dl 10009 [(105,p 0x32cb299283913cd1083122082),(211,p 0x32cb2c96839344f1483162882),(316,p 0x32caa99283913cb10830e1882),(211,p 0xcb29a2420e3cd14840e1882),(368,a289),(421,p 0x32cb299283913cd1483122082),(211,p 0x32cb2b94839344f1483162882),(105,p 0x32cb2a92839144f1483122082)] [])),(3,(dl 10009 [(105,p 0x32cb299283913c62904922082),(211,p 0x32cb2c9683934472905962882),(316,p 0x32caa99283913c529048e1882),(211,p 0x32ca6890838f34529038e1882),(368,a289),(421,p 0x32cb299283913c62905922082),(211,p 0x32cb2b9483934472905962882),(105,p 0x32cb2a9283914472905922082)] [])),(4,(dl 10009 [(105,p 0x32cb299283911cc51a4922082),(211,p 0x32cb2c96839320c51e5962882),(316,p 0x32caa99283911cc51648e1882),(211,p 0x32ca6890838f18c51638e1882),(368,a289),(421,p 0x32cb299283911cc51a5922082),(211,p 0x32cb2b94839320c51e5962882),(105,p 0x32cb2a92839120c51e5922082)] [])),(5,(dl 10009 [(105,a291),(211,p 0x32cb2c96838941889e5962882),(316,p 0x32caa992838841879648e1882),(211,p 0x1965344841c69638e1882),(368,a289),(421,p 0x32cb2992838841879a5922082),(211,p 0x32cb2b94838941889e5962882),(105,p 0x32cb2a92838841889e5922082)] [])),(7,(dl 10008 [(105,p 0x32cb24a5025272279a4922082),(211,p 0x32cb262502d272689e5962882),(316,p 0x32caa4a5025272279648e1882),(211,p 0x65925291e69638e1882),(368,a289),(421,p 0x32cb24a5025272279a5922082),(211,p 0x32cb25a5029272689e5962882),(105,p 0x32cb2525025272289e5922082)] [])),(8,(dl 10009 [(105,p 0x32c98a49325072279a4922082),(211,p 0x32c98a4992d072689e5962882),(316,p 0x32c94a49325072279648e1882),(211,p 0xc98a51121071e69638e1882),(368,a289),(421,p 0x32c98a49325072279a5922082),(211,p 0x32c98a49729072689e5962882),(105,p 0x32c98a49525072289e5922082)] [])),(9,(dl 10009 [(105,p 0x3262d465325072279a4922082),(211,p 0x3262d46592d072689e5962882),(316,p 0x3262d455325072279648e1882),(211,p 0x3262d44d121071e69638e1882),(368,a289),(421,p 0x3262d465325072279a5922082),(211,p 0x3262d465729072689e5962882),(105,p 0x3262d465525072289e5922082)] [])),(10,(.branch false (dl 9996 [(263,p 0x196592d072689e5962882),(351,p 0x1955325072279648e1882),(175,a11),(439,a292),(526,a12),(88,p 0x1965729072689e5962882),(175,p 0x1965525072289e5922082)] []) [(1,.conflictDup 0 2 10 12),(2,(dl 9996 [(263,p 0xcb2c96839344f1483162882),(351,p 0xcaa99283913cb10830e1882),(175,p 0x329a2420e3cd14840e1882),(439,a292),(526,p 0xcb299283913cd1483122082),(88,p 0xcb2b94839344f1483162882),(175,p 0xcb2a92839144f1483122082)] [])),(3,(dl 9996 [(263,p 0xcb2c9683934472905962882),(351,p 0xcaa99283913c529048e1882),(175,p 0xca6890838f34529038e1882),(439,a292),(526,a316),(88,p 0xcb2b9483934472905962882),(175,p 0xcb2a9283914472905922082)] [])),(4,(dl 9996 [(263,p 0xcb2c96839320c51e5962882),(351,p 0xcaa99283911cc51648e1882),(175,p 0xca6890838f18c51638e1882),(439,a292),(526,p 0xcb299283911cc51a5922082),(88,p 0xcb2b94839320c51e5962882),(175,p 0xcb2a92839120c51e5922082)] [])),(5,(dl 9996 [(263,p 0xcb2c96838941889e5962882),(351,p 0xcaa992838841879648e1882),(175,p 0x65344841c69638e1882),(439,a292),(526,p 0xcb2992838841879a5922082),(88,p 0xcb2b94838941889e5962882),(175,p 0xcb2a92838841889e5922082)] [])),(7,(dl 9996 [(263,p 0xcb262502d272689e5962882),(351,p 0xcaa4a5025272279648e1882),(175,p 0x1925291e69638e1882),(439,a292),(526,p 0xcb24a5025272279a5922082),(88,p 0xcb25a5029272689e5962882),(175,p 0xcb2525025272289e5922082)] [])),(8,(dl 9996 [(263,p 0xc98a4992d072689e5962882),(351,p 0xc94a49325072279648e1882),(175,p 0x18a51121071e69638e1882),(439,a292),(526,a317),(88,p 0xc98a49729072689e5962882),(175,p 0xc98a49525072289e5922082)] [])),(9,(dl 9996 [(263,p 0x6592d072689e5962882),(351,p 0x55325072279648e1882),(175,p 0x4d121071e69638e1882),(439,a292),(526,a318),(88,p 0x65729072689e5962882),(175,p 0x65525072289e5922082)] []))]))])),(7,(dl 9999 [(606,p 0x65964c4a09a689e5962882),(303,p 0x65964c4a09a289a5922082),(606,p 0x6594c94a08a269648e1882)] [])),(8,(dl 9996 [(532,p 0x6593149269a279a4922082),(188,p 0x65931492a99e7965922082),(66,p 0x6593149329a679a4922082),(22,p 0x65931492699e79638e1882),(210,p 0x62d634529438a1082),(55,p 0x18b58f34529438a1082),(476,p 0x659314932aa699e6962882),(338,a289)] [])),(9,(dl 9995 [(321,p 0x64c5a8cb2aa289a5962882),(83,p 0x3262d445134b14840a1082),(214,p 0x64c5a8aa28a279648e1882),(131,p 0x64c5a8cb2caa8a279a3082),(83,p 0x64c5a8cb2aa289e5922082),(488,p 0x64c5a8caa8a279a4922082),(24,p 0x64c5a8caa9a279a4922082),(298,p 0x64c5a8aa289e69638e1882)] [])),(10,t48)])
+private theorem t49_ok : checkTreeNode 13 99 3 [1,0,0,0,0,0,0,0,0,0,0,2] [] subLbs_13 t49 = true := by
+  dsimp only [t49, checkTreeNode, checkTreeNode.checkGapChildren, fgSet]; rw [t46_ok, t48_ok]; decide
+
+private def t50 : CertTree := (.branch false (dl 10008 [(556,p 0x32cb29a689e69638e1882),(556,p 0x32cb2ca69a279a4922082),(556,p 0x32cb2cb29a689e5962882)] []) [(1,(dl 10008 [(556,p 0x196594d344f34b1c318818c2),(556,p 0x196596534d13cd24418820c2),(556,p 0x196596594d344f2c518828c2),(3333,p 0x6318)] [])),(2,(dl 10008 [(556,p 0x6596534d13cd14840e1882),(556,p 0x196596534d13cd1083122082),(556,p 0x196596594d344d1883162882)] [])),(3,(dl 10002 [(606,p 0x196596534d13c62904922082),(606,p 0x196596594d34472905962882),(152,p 0x196594d34513462904922082),(152,p 0xcb2629445134b14a40a1082)] [])),(4,(dl 10002 [(487,p 0x196594d344f18c51638e1882),(779,p 0x196596594d320c51e5962882),(146,p 0x196595d144f1cc51638e1882),(104,p 0x1965965144f1cc51a58e1882),(25,p 0x196596554d324c52279e3882),(19,p 0x19316b12948739c38e1882),(140,p 0x19316b12948739c38a1082)] [])),(5,(dl 9991 [(53,p 0x196596534c839879a4922082),(320,p 0x1965955344839869238e1882),(133,p 0x1965965964c3989a279a3082),(413,p 0x19316b0a1082),(80,p 0x196596574c939889a4922082),(373,p 0x196596594c939889e69a2882),(400,p 0x1965965344839879a4922082)] [])),(6,(dl 9994 [(297,p 0x196594d321071e69638e1882),(678,p 0x1965965325072279a4922082),(42,p 0x196596593107268a25962882),(169,p 0x1965965529072289e5962882),(169,p 0x1965965729072289e5962882),(85,p 0x1965965931072699e5962882),(85,p 0x64c5ac4a5214a50a1082),(212,p 0x196594d325072279648e1882)] [])),(7,(dl 10006 [(448,p 0x196594c94a089e69638e1882),(772,p 0x1965964c4a09a689e5962882),(93,p 0x1964b528318c10840a1082),(77,p 0x1965964c4a09a279a4922082),(139,p 0x196594c94a09a26964922082),(139,p 0x196594c94a08a259238e1882)] [])),(8,(dl 10002 [(606,p 0x196593149269a279a4922082),(606,p 0x196593149329a689e5962882),(152,p 0x1965931492699e79638e1882),(152,p 0x3262d64cf34629438e1882)] [])),(9,(dl 9996 [(588,p 0x1964c5a89a689e69638e1882),(588,p 0x1964c5a8caeaa289e5962082),(588,p 0x1964c5a8caa8a279a4922082)] [])),(10,(.branch false (dl 10008 [(556,p 0x19318b329a689e69638e1882),(556,p 0x19318b32ca69a279a4922082),(556,p 0x19318b32cb29a689e5962882)] []) [(1,(dl 10008 [(556,p 0xc98c5994d344f34b1c318818c2),(556,p 0xc98c5996534d13cd24418820c2),(556,p 0xc98c5996594d344f2c518828c2)] [])),(2,(dl 10008 [(556,p 0x3263166534d13cd14840e1882),(556,p 0xc98c5996534d13cd1083122082),(556,p 0xc98c5996594d344f1483162882)] [])),(3,(dl 10008 [(556,p 0xc98c5994d344f34529038e1882),(556,p 0xc98c5996534d13c62904922082),(556,p 0xc98c5996594d34472905962882)] [])),(4,(dl 10008 [(556,p 0xc98c5994d344f18c51638e1882),(556,p 0xc98c5996534d11cc51a4922082),(556,p 0xc98c5996594d320c51e5962882)] [])),(5,(dl 10008 [(556,p 0xc98c5994d344739869638e1882),(556,p 0xc98c5996534c839879a4922082),(556,p 0xc98c5996594c939889e5962882)] [])),(6,(dl 10008 [(556,p 0xc98c5994d321071e69638e1882),(556,p 0xc98c59965325072279a4922082),(556,p 0xc98c59965925072689e5962882)] [])),(7,(dl 10008 [(556,p 0xc98c5994c94a089e69638e1882),(556,p 0xc98c5996494a09a279a4922082),(556,p 0xc98c59964c4a09a689e5962882)] [])),(8,(dl 10008 [(556,p 0x326316314a2689e69638e1882),(556,p 0xc98c5993149269a279a4922082),(556,p 0xc98c5993149329a689e5962882)] [])),(9,(dl 10008 [(556,p 0xc98c58c6289a689e69638e1882),(556,p 0xc98c58c628ca69a279a4922082),(556,p 0xc98c58c628cb29a689e5962882)] [])),(11,(.branch false b0 [(1,.conflictDup 0 2 10 12),(2,(dl 10003 [(179,p 0x196534d13cb14830e1882),(85,p 0x196596534cf1c83162882),(188,p 0x196594d344f18831a3082),(207,p 0x196594d344d1883162882),(603,a1),(424,a2),(38,p 0x4d13cd14a50e1082)] [])),(3,(dl 9998 [(645,a3),(591,a4),(161,p 0x18a5113cd2c529038a1082),(108,p 0x194d34513c62904922082)] [])),(4,(dl 9998 [(175,p 0x194d344f18c51638e1882),(702,p 0x196594d320c51e5962882),(526,a5),(175,p 0x196534d11cc51a5962882)] [])),(5,(dl 9996 [(392,a6),(196,p 0x1965344839879a48e1882),(196,p 0x194d344839869648e1882),(392,a7),(980,a8),(196,a9),(196,a10)] [])),(6,(dl 10011 [(213,p 0x1965325072279a4922082),(213,p 0x194d321072279648e1882),(213,p 0x196592d072689e6962882),(1064,a8),(213,a11),(426,a12),(213,p 0x1965931072699e6962882)] [])),(7,(dl 9995 [(135,p 0x194c94a089e69638e1882),(809,p 0x1964c4a09a689e5962882),(77,p 0x1964c4a08a279a5922082),(385,p 0x194c94a08a269248e1882),(39,p 0xc52889a59238a1082),(58,p 0x2d4a1e318c10840a1082),(19,p 0x1964c4a0ca68a26962882)] [])),(8,(dl 10000 [(625,p 0x193149269a279a4922082),(532,a13),(57,p 0x3262924cf3c629438e1882),(93,p 0x19314932ca699e5962882),(136,p 0x44f34629438e1882),(43,p 0x34629438a1082)] [])),(9,(dl 9999 [(301,a14),(301,p 0xcb29a689e5962882),(60,p 0xcb29a279a38e1882),(241,p 0xca68a279a48e1882),(602,p 0x21081a59238a1082),(663,p 0xcae8a279a5922082)] []))]))])),(11,t49)])
+private theorem t50_ok : checkTreeNode 13 99 2 [1,0,0,0,0,0,0,0,0,0,0,0] [] subLbs_13 t50 = true := by
+  dsimp only [t50, checkTreeNode, checkTreeNode.checkGapChildren, fgSet]; rw [t49_ok]; decide
+
+private def t51 : CertTree := (.branch true (dl 10008 [(556,p 0x6596534d13cd2c71c7),(556,p 0x6596594d344f349249),(3333,a0),(556,p 0x6596596534d13cb2cb)] []) [(0,t50),(1,(dl 10008 [(556,p 0x32cb29a689e6963863107),(556,p 0x32cb2ca69a279a4883109),(3333,a0),(556,p 0x32cb2cb29a689e58a310b)] [])),(2,(dl 10008 [(556,p 0xcb2ca69a279a29081c7),(556,p 0x32cb2ca69a279a2106249),(3333,a0),(556,p 0x32cb2cb29a689e29062cb)] [])),(3,(dl 10008 [(556,p 0x32cb29a689e68a52071c7),(556,p 0x32cb2ca69a278c5209249),(3333,a0),(556,p 0x32cb2cb29a688e520b2cb)] [])),(4,(dl 10008 [(556,p 0x32cb29a689e318a2c71c7),(556,p 0x32cb2ca69a2398a349249),(3333,a0),(556,p 0x32cb2cb29a6418a3cb2cb)] [])),(5,(dl 10008 [(556,p 0x32cb29a688e730d2c71c7),(556,p 0x32cb2ca6990730f349249),(3333,a0),(556,p 0x32cb2cb299273113cb2cb)] []))])
+private theorem t51_ok : checkTreeNode 13 99 1 [0,0,0,0,0,0,0,0,0,0,0,0] [] subLbs_13 t51 = true := by
+  dsimp only [t51, checkTreeNode, checkTreeNode.checkGapChildren, fgSet]; rw [t50_ok]; decide
+
+private def root_13 : CertTree := t51
+private theorem root_13_ok : checkTree 13 99 subLbs_13 root_13 = true := by
+  unfold checkTree root_13; have hr := t51_ok; simpa [fgInit] using hr
+
+/-- Certified shifted-rank polymatroid lower bound `G(13) >= 99` (`1546` tree nodes). -/
+theorem gap_lower_13 : GolombGapLowerBound 13 99 :=
+  golombGapLowerBound_of_checkTree subLbs_13_valid root_13_ok
+
+/-- Official `LeapsInBounds.Golomb.LowerBound 13 99` theorem. -/
+theorem lower_13 : LowerBound 13 99 :=
+  lowerBound_of_golombGapLowerBound (by decide) gap_lower_13
+
+end LeapsInBounds.Proofs.GolombShiftedPolymatroid.Golomb_n13
