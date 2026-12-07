@@ -1,0 +1,32 @@
+constant: circle-in-circle-21
+bound: upper
+value: '5.252317476'
+kind: witness
+witness:
+  format: points
+  data: |
+    -1.000000000100000, -4.133062292258213
+    1.000000000100000, -4.133062292258213
+    -2.778788027431105, -3.218779428682627
+    2.778788027431105, -3.218779428682627
+    0.000000000000000, -2.401011484519191
+    -3.942874873082047, -1.592464017524742
+    3.942874873082047, -1.592464017524742
+    -1.778788027331105, -1.486728620938353
+    1.778788027331105, -1.486728620938353
+    0.000000000000000, 0.000000000000000
+    -4.234750589366870, 0.386123500643417
+    4.234750589366870, 0.386123500643417
+    -2.236125854251904, 0.460279882600755
+    2.236125854251904, 0.460279882600755
+    -1.000000000100000, 2.032537136836904
+    1.000000000100000, 2.032537136836904
+    -3.589848773255417, 2.279295877468989
+    3.589848773255417, 2.279295877468989
+    -2.150829427784778, 3.668260716534428
+    2.150829427784778, 3.668260716534428
+    0.000000000000000, 4.082224776419682
+submitted_by: DreamingOfClouds
+date: 2026-12-07
+source: packomania-cci
+notes: 'The best known packing, with the coordinates from Packomania (http://www.packomania.com/cci/txt/cci21.txt, retrieved 2026-12-07, 12 decimal places, for circles of radius 0.190392146849 in a unit circle); the literature data credits this packing to Reis (1975) (reis-1975). The centers were divided by that radius exactly, scaled up by 1 + 10^-10 and rounded to 15 decimal places. The radius 5.252317476 is the value recorded here for reis-1975, about 5e-10 above this packing''s radius of about 5.2523174754. Before scaling, the smallest distance between centers is 2 - 3.5e-12, so the scaling leaves every pair at least 2 apart. Converted and checked in exact rational arithmetic by Claude Opus 5.5, an AI agent.'

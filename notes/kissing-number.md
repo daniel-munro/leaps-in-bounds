@@ -39,4 +39,15 @@ The paper splits the 126 roots of E7 into nine cross polytopes, B0 (the coordina
 
 ## Not reached
 
-- 13 dimensions, 1154 points (`zinoviev-ericson-1999`, which also gives 1606 in 14 dimensions): Cohn's table has no coordinates for this size, and the paper wasn't read, since its page on mathnet.ru refused an automated download. The construction is from codes and may have integer coordinates as it stands.
+- 13 dimensions, 1154 points (`zinoviev-ericson-1999`, Theorem 1). The Russian original downloads from mathnet.ru's full-text link (`getFT.phtml?jrnid=ppi&paperid=457&what=fullt`) returned the PDF, which has a text layer. The construction is P13a's 1130 contacts with the 24 vectors ±e_i of the central layer replaced by the 48 vectors (±(sqrt(3)/2) e_i, ±1/2):
+  - 816 vectors: ±1/2 on the blocks of a (12, 4, 4) constant-weight code with 51 words.
+  - 288 vectors: a (12, 144, 4) code as ±1/4 entries, with last coordinate ±1/2.
+  - 48 vectors: the replacements above.
+  - 2 vectors: ±e_13.
+
+  Between the 288 and the 48, the cosines are ±sqrt(3)/8 ± 1/4. Those are irrational, so the configuration can't be given as integer vectors in any number of coordinates. A rational replacement for the 48 was searched for, with the other 1106 vectors of the 1130 certificate held fixed and every inner product checked exactly:
+  - At squared norm 16 (the certificate's scale), all integer vectors in 13 coordinates were enumerated. The only ones compatible with the 1106 are the 24 ±4e_i.
+  - At squared norm 64, the search covered every last coordinate t with |t| <= 4 and up to five nonzero entries among the first 12 coordinates. Again only ±8e_i fit.
+  - Shapes that would fit if the code allowed them: (2, 2, 2 | 2) at norm 16, or (6, 2, 2, 2 | 4) at norm 64. Each needs the 144-word code to miss a sign pattern and its negation on some 3 or 4 coordinates. The certificate's code shows all 16 patterns on every 4 coordinates. On 3 coordinates no (12, 144, 4) code can miss two patterns, since the other six would average 24 words each, above A(9, 4) = 20.
+  - Not tried: supports of six or more at norm 64, larger scales, and other placements of the 144-word code relative to the 51 blocks. The paper treats the two codes as independent, while the certificate derives the blocks from the code.
+- 14 dimensions, 1606 points (Theorem 2 of the same paper): the same scheme, with mixed irrational coordinates (last coordinates sqrt(3)/4 and 1/2, and sqrt(3)/2 e_i). It is below Ganzhinov's 1932 anyway.
