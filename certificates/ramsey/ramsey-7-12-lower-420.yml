@@ -1,0 +1,30 @@
+constant: ramsey-7-12
+bound: lower
+value: 420
+kind: witness
+witness:
+  format: graph6
+  file: ramsey-7-12-lower-420.g6
+submitted_by: 8rulerstar
+date: 2026-12-07
+source: jang-2026
+notes: >-
+  The graph R7_12_419.txt of jang-2026 (folder r7-12, SHA-256 checked against its SHA256SUMS), converted to graph6
+  without relabelling. It is the gluing construction of DS1 item 2.3.h with k = 7, p = 6, q = 7, m = 101: G is the
+  complement of the (6,7)-graph on 114 vertices of exoo-tatarevic-2015, H is the Taylor double cover of P(101), a
+  (7,7)-graph on 204 vertices, and each has P(101), which has no K6, as the subgraph induced by its own vertices
+  0..100; the glued graph has 114 + 204 + 101 = 419 vertices (G on 0..113, H on 114..317, the third copy of P(101) on
+  318..418). Checked by two separately written C checkers in that folder (no K7; no independent
+  set of size 12, about 23 minutes on 5 cores and 2 hours on one core). Built with the help of an AI coding assistant
+  (Claude).
+attestation:
+  by: Byungkun Jang
+  checker: https://github.com/8rulerstar/ramsey-lower-bounds/blob/7b248a9d5cc59fb17a5c3ae959b746cf2d96070b/r7-12/check3.c
+  evidence: https://github.com/8rulerstar/ramsey-lower-bounds/blob/7b248a9d5cc59fb17a5c3ae959b746cf2d96070b/r7-12/R7_12_419.txt
+  command: cd r7-12 && cc -O2 -o check3 check3.c && ./check3 7 12 R7_12_419.txt
+  notes: >-
+    The evidence file is the adjacency matrix of the graph6 witness here (first line 419, then 419 rows of 0/1), the
+    same graph entry by entry with no relabelling. check3 takes about 2 hours on one core. A second, separately
+    written checker in the same folder (vpar.c, run by reproduce.sh) splits the search by root vertex and gives the
+    same result in about 23 minutes on 5 cores. On success check3 prints
+    "OK3: n=419 no K7 (<count> nodes), no independent 12-set (<count> nodes)".
