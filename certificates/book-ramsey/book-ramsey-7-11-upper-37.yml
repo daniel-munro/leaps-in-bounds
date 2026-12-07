@@ -18,7 +18,9 @@ attestation:
     Classical.choice and Quot.sound; there is no sorry and no native_decide. The theorem's type is
     LeapsInBounds.BookRamsey.UpperBound 7 11 37 from the trusted statement file. The proof
     modules take about 1.9 MB, over the 500 kB limit, hence the attestation.
-submitted_by: iFrav
+submitted_by:
+  github: iFrav
+  name: Ruslan Varfolomeev
 date: 2026-12-07
 notes: >-
   Found and formalised by AI agents (Claude Opus 5.5, high effort, in Claude Code) in FravLab, a
