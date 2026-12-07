@@ -48,7 +48,16 @@ lean:
 
 `submitted_by` credits whoever submits the certificate. The site credits a bound's discovery to its earliest record, so a certificate for a bound from the literature doesn't need to cite it: it's matched by the bound. `source` is only for saying where a construction or proof was taken from, as background. Say in `notes` how a new construction or proof was found, including whether an AI agent found it.
 
-If you can't open a pull request, for example because you don't have a GitHub account, you can email a certificate to the maintainer, who will check it and submit it for you. It's then credited by name, with an optional affiliation, which the site shows without a link:
+To be shown by your name rather than your username, linked to your GitHub account, give both, with an optional affiliation:
+
+```yaml
+submitted_by:
+  github: your-username
+  name: Jane Doe
+  affiliation: Example Corp   # optional
+```
+
+If you can't open a pull request, for example because you don't have a GitHub account, you can email a certificate to the maintainer, who will check it and submit it for you. It's then credited by name, with an optional affiliation and no username, which the site shows without a link:
 
 ```yaml
 submitted_by:
