@@ -1,0 +1,14 @@
+constant: snake-in-the-box-13
+bound: upper
+value: 4095
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.SnakeHuang
+  theorem: LeapsInBounds.Proofs.SnakeHuang.upper_thirteen
+submitted_by: ramuza0113-sketch
+date: 2026-12-07
+source: taylor-2026
+notes: >-
+  Formalized in Lean 4 via Huang's induced-subgraph degree theorem: any induced
+  path in the 13-cube has maximum internal degree at most two and therefore at
+  most 4096 vertices (4095 edges).

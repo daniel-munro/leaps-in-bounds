@@ -101,11 +101,17 @@ public theorem upper_seven : UpperBound 7 63 := upper 6 (by decide)
 public theorem upper_eight : UpperBound 8 127 := upper 7 (by decide)
 public theorem upper_nine : UpperBound 9 255 := upper 8 (by decide)
 public theorem upper_ten : UpperBound 10 511 := upper 9 (by decide)
+public theorem upper_eleven : UpperBound 11 1023 := upper 10 (by decide)
+public theorem upper_twelve : UpperBound 12 2047 := upper 11 (by decide)
+public theorem upper_thirteen : UpperBound 13 4095 := upper 12 (by decide)
 
 public theorem coil_six : CoilUpperBound 6 32 := coil 5 (by decide)
 public theorem coil_seven : CoilUpperBound 7 64 := coil 6 (by decide)
 public theorem coil_eight : CoilUpperBound 8 128 := coil 7 (by decide)
 public theorem coil_nine : CoilUpperBound 9 256 := coil 8 (by decide)
 public theorem coil_ten : CoilUpperBound 10 512 := coil 9 (by decide)
+public theorem coil_eleven : CoilUpperBound 11 1024 := coil 10 (by decide)
+public theorem coil_twelve : CoilUpperBound 12 2048 := coil 11 (by decide)
+public theorem coil_thirteen : CoilUpperBound 13 4096 := coil 12 (by decide)
 
 end LeapsInBounds.Proofs.SnakeHuang
