@@ -9172,9 +9172,9 @@ anu-extremal-girth-6:
 
 padhi-2026:
   string: "J. Padhi, New exact values and improved lower bounds for Zarankiewicz numbers z(m,n;3), SSRN preprint 6960039 (2026)."
-  date: "2026-06-17"
+  date: "2026-07-14"
   url: "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=6960039"
-  notes: "Three-page note dated June 2026; the PDF was created on 2026-06-17, and the SSRN posting date couldn't be checked (bot check). Table 2 gives z(17;3) >= 138 and z(18;3) >= 139 from simulated annealing and SAT solving, without the matrices. Its claim z(12;3) = 71 is wrong (Collins et al. 2016 and Tan 2022 give 80), so its square values get no rows beyond these two lower bounds."
+  notes: "Three-page note dated June 2026, posted on SSRN on 2026-07-14. Table 2 gives z(17;3) >= 138 and z(18;3) >= 139 from simulated annealing and SAT solving, without the matrices. Its claim z(12;3) = 71 is wrong (Collins et al. 2016 and Tan 2022 give 80), so its square values get no rows beyond these two lower bounds."
   added_by: daniel-munro
 
 wei-2026:
