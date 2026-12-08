@@ -54,3 +54,23 @@ The form of the K3(9,2) <= 219 code (Östergård and Hämäläinen's Theorem 13)
 - Sphere-covering bound (`formal/LeapsInBounds/Proofs/TernaryCoveringSphere.lean`), exact for the perfect codes: K3(4,1) >= 9, K3(13,1) >= 59049, K3(11,2) >= 729. K3(3,1) >= 5 is in `TernaryCoveringThreeOne.lean`. Both follow Florath's library.
 - `TernaryCoveringShellCG.lean`: for every constant of lengths 5 to 14, the sphere-covering bound where it is the best of these, and otherwise a two-round Chvátal–Gomory shell-convolution bound, each checked by `decide`. All fall below the literature records.
 - The records for the other constants come from counting arguments (Habsieger, Haas, the improved sphere-covering bound) that could be formalized, from exhaustive searches (Kéri and Östergård), or from semidefinite programming (Gijswijt and Polak 2025, solved numerically, so a rigorous version would need exact dual solutions). Hashimoto's preprint (`hashimoto-2026-covering-codes`) claims K3(9,2) >= 133, K3(10,4) >= 19 and K3(12,3) >= 283, and exact versions of Gijswijt and Polak's bounds, from exact rational SDP dual certificates (doi:10.5281/zenodo.24867132) that haven't been checked here.
+
+## Prefix counts for the five-match football pool
+
+For a putative 26-word cover, let a prefix of length m have count a(x).
+Its fibre contains 3^(5−m) outcomes. A ticket with this prefix covers
+11−2m of them, and one in a neighbouring prefix covers one. Split each
+a(x) into three counts for the next symbol. The lower inequalities for
+the other two symbols also give an upper inequality for the first. These
+upper inequalities prune the search before the last coordinate is needed.
+
+At size 26 there are 5, 8 and 9 surviving prefix types at lengths 1, 2 and 3
+under coordinate and symbol permutations. For each of the nine parents,
+already a single fourth-symbol slice is impossible. This applies the
+prefix-count method of Östergård and Weakley, section 2, to size 26.
+Their classification is for size 27. The 27-word linear covering passes
+the slice inequalities along its actual extensions.
+
+An earlier computer proof by Linderoth, Margot and Thain used integer
+programming with isomorphism pruning to establish the same optimum of 27
+([section 2.1](https://jlinderoth.github.io/papers/Linderoth-Margot-Thain-07-TR-2.pdf#page=6)).

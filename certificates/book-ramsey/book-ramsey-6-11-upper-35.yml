@@ -1,0 +1,24 @@
+constant: book-ramsey-6-11
+bound: upper
+value: 35
+kind: lean
+lean:
+  url: https://github.com/tre1d/leaps-in-bounds/blob/2edd8a475f0825edf9f8e479fef489fbdbe04b22/formal/LeapsInBounds/Proofs/BookRamsey611/BookRamsey611Attested.lean
+  theorem: LeapsInBounds.Proofs.BookRamsey611.book_ramsey_6_11_upper_35_attested
+attestation:
+  by: tre1d
+  checker: https://github.com/daniel-munro/leaps-in-bounds/blob/65e1eace6c60a484e6a22af7da2453bdb814680b/scripts/check_lean.lean
+  evidence: https://github.com/tre1d/leaps-in-bounds/blob/2edd8a475f0825edf9f8e479fef489fbdbe04b22/replays/book-ramsey-6-11.json
+  command: python -B replays/check-book-ramsey-6-11.py
+  notes: >-
+    The checker replays the proof through the Lean kernel, compares the
+    theorem to UpperBound 6 11 35, and rejects 34 as a negative control.
+submitted_by: tre1d
+date: 2026-12-07
+notes: >-
+  OpenAI Codex (Record Hunting) developed and formalized the upper bound.
+  Degree and page deficits reduce the problem to 1,568 profiles. Incidence
+  constraints, integer triangle certificates and spectral arguments exclude
+  the nonregular profiles. The regular case forces a trace of −104 to be
+  divisible by 6. The proof improves the prior upper bound of 36 and meets
+  the checked lower bound from kimu3-slime's 34-vertex construction.

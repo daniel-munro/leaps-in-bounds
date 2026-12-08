@@ -687,6 +687,26 @@ Witnesses can certify lower bounds only. A witness for `S(n) >= k` uses `format:
 
 The witness is read as a stream, so a [generator](#generators) can print codes of any size, one word per line. For each length `l` from 1 to `n - 1`, the checker sorts the prefixes of length `l` and looks up every suffix of length `l` among them, which takes about 10 seconds for the 7.5 million words of a code of length 30.
 
+### Zarankiewicz numbers: `zarankiewicz-{n}-{t}`
+
+Formal statements are in [`formal/LeapsInBounds/Statements/Zarankiewicz.lean`](../formal/LeapsInBounds/Statements/Zarankiewicz.lean). `z(n; t)` is the largest number of 1s in an `n × n` matrix of 0s and 1s with no `t × t` submatrix of 1s, on any `t` rows and any `t` columns.
+
+- `LowerBound n t k` means `z(n; t) >= k`: some such matrix has at least `k` 1s.
+- `UpperBound n t k` means `z(n; t) <= k`: every such matrix has at most `k` 1s.
+
+Witnesses can certify lower bounds only. A witness for `z(n; t) >= k` uses `format: matrix`: `n` rows of `n` digits `0` or `1`, separated by whitespace, with exactly `k` 1s, no `t` rows of which share `t` columns of 1s. For example, `z(3; 2) >= 6`:
+
+```yaml
+witness:
+  format: matrix
+  data: |
+    110
+    101
+    011
+```
+
+The checker chooses rows in increasing order, keeping the columns they share, and abandons a choice once fewer than `t` columns remain.
+
 ## Checking locally
 
 To run the checkers on certificates, give their IDs:
