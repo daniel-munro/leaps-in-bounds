@@ -60,7 +60,36 @@ For `n = 28, 29, 30`, we computed exact rational (`Fraction`) **primal** feasibl
 
 Thus the Lean bound `G(30) >= 630` (`GolombWeighted30.lean`) attains the exact integer ceiling `ceil(OPT) = 630` of this polymatroid LP relaxation, and even adding all optimal contiguous sub-ruler lower bounds up to `G(28) = 585` leaves the continuous optimum below `630`.
 
-### What was not tried
+### Fixing the ends before an exhaustive collision search
+
+At span 630, the twelve rows in `GolombWeighted30.identity_30` have only
+`10864 * 630 - 6841482 = 2838` units of weighted slack above their triangular
+minima. Write the first four marks as `(0,x,b,c)` and the last four as offsets
+`(0,y,d,f)` measured inward from 630. Row 9 forces the two outer gaps to sum
+to 3. Reflection allows `x = 1` and `y = 2`. Rows 0 and 5 then give
+`11 <= b+d <= 12` and `3(b+d)+c+f <= 61`. Enumerating those integer offsets
+and rejecting repeats among the twelve within-end differences leaves four
+patterns.
+
+For each pattern, substitute the eight fixed marks into weighted subset-of-pairs
+inequalities. One pattern gives a direct contradiction. In each of the other
+three, two exact integer certificates per interior mark bound its coordinate.
+A search of those intervals using distinct positive differences found no
+completion in 42,337,678 states. An independent implementation recomputed the
+interval certificates and searched for distinct unordered sums, including
+doubled marks. Even with the index-order constraints omitted during that search,
+it found no completion. The largest case, with offsets `(0,1,4,10)` and
+`(0,2,7,15)`, took 37,408,096 states with the sum checker.
+
+From the [pinned replay directory](https://github.com/PanoramicaSystems/leaps-in-bounds/tree/bcf31aca2715685123106f209f999ec1745fa453/research/golomb-30-630),
+run `python3 supplement/recheck.py research-proof` with a C++20 compiler
+available as `c++`. A local run took 18 seconds including compilation and
+controls. The direct difference check is `python3 research-proof/replay.py`
+with C++17. A Lean implementation checked the endpoint reduction, three cases
+and the coordinate bounds of the fourth. Reducing the last search in one kernel
+computation caused the Lean process to exit 137 in the repository verifier.
+
+### Scope of the original LP experiments
 
 - **Stronger LP/MILP relaxations from the literature:** The stronger formulations of Hansen, Jaumard and Meyer and of Meyer and Jaumard (2006) -- using binary difference-indicator variables, conflict/clique cuts, modular/parity cuts, or non-contiguous subset bounds -- were not tested. (Contiguous `29`-mark sub-ruler constraints were also not added to the `n = 30` probe.)
 - **Discrete search for lower bounds:** Integer linear programming (branch-and-cut), SAT/CP encodings, or exhaustive tree search needed to close the integrality gap between the polymatroid LP ceiling (`542` vs `585` at `n = 28`, `585` vs `>= 586` at `n = 29`, `630` at `n = 30`) and true optimal ruler lengths.
