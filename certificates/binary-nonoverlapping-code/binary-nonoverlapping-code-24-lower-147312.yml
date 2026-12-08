@@ -1,0 +1,12 @@
+constant: binary-nonoverlapping-code-24
+bound: lower
+value: 147312
+kind: witness
+witness:
+  format: generator
+  file: binary-nonoverlapping-code-24-lower-147312.py
+  output: codewords
+  output_sha256: 37239f87175aa9626e684420a5a938de725e87f6a83ae05ccdfee06009989827
+submitted_by: daniel-munro
+date: 2026-12-07
+notes: 'The codes W_k(n) of Levenshtein (1970), reversed, which are the construction S_k(n) of Chee, Kiah, Purkayastha and Wang (arXiv:1209.0236, Section III), with k = 4: the words 0^k 1 w 1, where w has length n - k - 2 and no k consecutive zeros. A generator that prints the code, written by Claude Opus 5.5.'

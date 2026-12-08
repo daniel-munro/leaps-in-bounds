@@ -1,0 +1,27 @@
+constant: zarankiewicz-16-3
+bound: lower
+value: 128
+kind: witness
+witness:
+  format: matrix
+  data: |
+    1111111100000000
+    1111000011110000
+    1100110011001100
+    1100001100111100
+    1010101010101010
+    1010010101011010
+    1001100101100110
+    1001011010010110
+    0110100101101001
+    0110011010011001
+    0101101010100101
+    0101010101010101
+    0011110011000011
+    0011001100110011
+    0000111100001111
+    0000000011111111
+submitted_by: daniel-munro
+date: 2026-12-08
+source: tan-2022
+notes: "Jeremy Tan's extremal matrix, from kyoto/data/3x3 in https://github.com/Parcly-Taxel/Kyoto."

@@ -1,0 +1,13 @@
+constant: zarankiewicz-3-2
+bound: lower
+value: 6
+kind: witness
+witness:
+  format: matrix
+  data: |
+    101
+    110
+    011
+submitted_by: daniel-munro
+date: 2026-12-08
+notes: "A circulant matrix, each row the one above shifted one place right, found by Claude Opus 5.5 by exhaustive search over circulant matrices."

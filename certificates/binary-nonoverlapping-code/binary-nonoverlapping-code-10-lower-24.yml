@@ -1,0 +1,34 @@
+constant: binary-nonoverlapping-code-10
+bound: lower
+value: 24
+kind: witness
+witness:
+  format: codewords
+  data: |
+    0001111111
+    0001111101
+    0001111011
+    0001111001
+    0001110111
+    0001110101
+    0001110011
+    0001101111
+    0001101101
+    0001101011
+    0001101001
+    0001100111
+    0001100101
+    0001011111
+    0001011101
+    0001011011
+    0001011001
+    0001010111
+    0001010101
+    0001010011
+    0001001111
+    0001001101
+    0001001011
+    0001001001
+submitted_by: daniel-munro
+date: 2026-12-07
+notes: 'The codes W_k(n) of Levenshtein (1970), reversed, which are the construction S_k(n) of Chee, Kiah, Purkayastha and Wang (arXiv:1209.0236, Section III), with k = 3: the words 0^k 1 w 1, where w has length n - k - 2 and no k consecutive zeros. Listed by Claude Opus 5.5.'

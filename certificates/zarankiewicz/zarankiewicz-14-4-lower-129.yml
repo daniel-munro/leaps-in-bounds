@@ -1,0 +1,24 @@
+constant: zarankiewicz-14-4
+bound: lower
+value: 129
+kind: witness
+witness:
+  format: matrix
+  data: |
+    10111110101011
+    10011101100111
+    11101100011101
+    00110011111101
+    11000011101111
+    11011011011001
+    11110111100100
+    10101111011110
+    01110101111010
+    11111000110110
+    01111001001111
+    01101111110011
+    11010110010111
+    01011110111100
+submitted_by: pinetail-a
+date: "2026-12-05"
+notes: "Discovered with AI-assisted bit-parallel local search (pinetail-a/zarankiewicz-lean). K_{4,4}-free 14x14 matrix found by bit-parallel simulated annealing."
