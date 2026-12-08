@@ -1,0 +1,15 @@
+constant: van-der-waerden-9-4
+bound: lower
+value: 31590
+kind: witness
+witness:
+  format: coloring
+  file: van-der-waerden-9-4-lower-31590.txt
+submitted_by: InfinitySpeed
+date: 2026-12-07
+notes: >-
+  Extends the 31,447-position witness from PR #287 by a sequence of local
+  recolorings and endpoint extensions. The AI-assisted search used Ziad
+  Ramadan's UACD implementation (zizorobotics/pvsnp, commit 070b9714) on
+  reduced recoloring neighborhoods. Every four-term progression in the
+  final witness was checked independently by exhaustive enumeration.

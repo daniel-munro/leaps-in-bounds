@@ -1,0 +1,14 @@
+constant: cage-13-12
+bound: upper
+value: 729066
+kind: witness
+witness:
+  format: generator
+  file: cage-13-12-upper-729066.py
+  output: sparse6
+  output_sha256: "d99b7a9d17fe3db3d8d3e361449710459df22b38da9f67133f89d713b1b46cc9"
+submitted_by: himin397
+date: 2026-12-07
+source: hashimoto-2026-cages
+notes: >-
+  A 13-regular graph of girth 12 on 729066 vertices: the 13-regular induced subgraph H_1(13) of the incidence graph of the split Cayley hexagon H(13) (Hashimoto's Theorem 3.1): delete the lines meeting the conic-cone 4-space S = {e = 0, f = a} and the points on no other line, and the points of the hyperplane a + c + 2f = 0 and the lines inside it (lambda = 2 = gamma(gamma - 1) for gamma = 2; every gamma(gamma - 1) with gamma other than 0, 1 and 1/2, here 2, 4, 6, 7 and 12, gives a 13-regular graph of this order, and the other values of lambda give larger 13-regular graphs), leaving 2(13^5 - 3 * 13^3 - 13^2) = 729066 vertices. The generator is the code of ramuza0113-sketch's generators cage-7-12-upper-31458, cage-7-11-upper-31456, cage-8-10-upper-39214 and cage-10-10-upper-132858, with GF(11) and GF(13) added to the field table and the base graphs and splices as functions; with q = 7 and 9 these functions give the outputs of those four certificates exactly. Built and checked by Claude Opus 5.5, an AI agent.

@@ -53,6 +53,7 @@ from certificates.families.snake_in_the_box import is_snake, read_transitions, t
 from certificates.families.sorting_network import network_depth, read_comparators
 from certificates.families.tammes import read_rational_vectors
 from certificates.families.ternary_covering_code import covered_syndromes, read_ternary_words
+from certificates.families.zarankiewicz import all_ones_rows, read_matrix
 from certificates.geometry import no_three_collinear, read_points
 from certificates.graphs import complement, diameter_at_most, edge_arrays, girth, read_graph
 from certificates.loading import load_certificates
@@ -2309,6 +2310,32 @@ def render_ternary_covering_code(constant_id: str, n: int, R: int) -> Svg | None
     return svg
 
 
+########################
+# Zarankiewicz numbers #
+########################
+
+def render_zarankiewicz(constant_id: str, n: int, t: int) -> Svg | None:
+    """The best known n x n matrix with no t x t submatrix of 1s, with a
+    filled square for each 1."""
+    cert = witness(constant_id, "lower")
+    if cert is None:
+        return None
+    masks = read_matrix(read_witness_data(cert), n)
+    check(sum(m.bit_count() for m in masks) == cert["value"], f"{constant_id}: wrong number of 1s")
+    check(all_ones_rows(masks, t) is None, f"{constant_id}: has a {t} x {t} submatrix of 1s")
+    if exact_value(constant_id) is not None:
+        check(cert["value"] == exact_value(constant_id), f"{constant_id}: witness isn't optimal")
+    svg = Svg(0, 0, n, n)
+    cells, ones = [], []
+    for i, mask in enumerate(masks):
+        for j in range(n):
+            (ones if mask >> j & 1 else cells).append(svg.rect(j + 0.06, n - 1 - i + 0.06, 0.88, 0.88))
+    radius = 1.5 if svg.scale >= 10 else 0.5
+    svg.add(svg.group(cells, fill=MUTED, rx=radius))
+    svg.add(svg.group(ones, fill=EDGE, rx=radius))
+    return svg
+
+
 ############
 
 def ints(constant_id: str, prefix: str) -> list[int]:
@@ -2361,6 +2388,7 @@ FAMILIES: dict[str, tuple[str, Callable[[str], Svg | None]]] = {
     "binary-code": ("binary-code-", lambda c: render_binary_code(c, *ints(c, "binary-code-"))),
     "ternary-covering-code": ("ternary-covering-code-", lambda c: render_ternary_covering_code(c, *ints(c, "ternary-covering-code-"))),
     "binary-nonoverlapping-code": ("binary-nonoverlapping-code-", lambda c: render_nonoverlapping_code(c, *ints(c, "binary-nonoverlapping-code-"))),
+    "zarankiewicz": ("zarankiewicz-", lambda c: render_zarankiewicz(c, *ints(c, "zarankiewicz-"))),
 }
 
 

@@ -1,0 +1,15 @@
+constant: zarankiewicz-5-4
+bound: lower
+value: 22
+kind: witness
+witness:
+  format: matrix
+  data: |
+    10111
+    11110
+    11011
+    11111
+    11111
+submitted_by: daniel-munro
+date: 2026-12-08
+notes: "Found by Claude Opus 5.5 by simulated annealing over 5 x 5 matrices of 0s and 1s, flipping one entry at a time, with a penalty for each 4 x 4 submatrix of 1s."
