@@ -1,0 +1,14 @@
+constant: cage-14-10
+bound: upper
+value: 804466
+kind: witness
+witness:
+  format: generator
+  file: cage-14-10-upper-804466.py
+  output: sparse6
+  output_sha256: "96f57990129dcf09a3a0774267487a307805f075253c5235bed3382ed30f9a3a"
+submitted_by: himin397
+date: 2026-12-07
+source: hashimoto-2026-cages
+notes: >-
+  A 14-regular graph of girth 10 on 804466 vertices: the incidence graph of the split Cayley hexagon H(13) (804468 vertices, girth 12), after Hashimoto's bipartite edge-bijection splice (Theorem 4.1(c)): delete the ends of an edge on a 12-cycle and join the other neighbours of one end one to one to those of the other, pairing the two neighbours on the cycle so that it closes into a 10-cycle. The generator is the code of ramuza0113-sketch's generators cage-7-12-upper-31458, cage-7-11-upper-31456, cage-8-10-upper-39214 and cage-10-10-upper-132858, with GF(11) and GF(13) added to the field table and the base graphs and splices as functions; with q = 7 and 9 these functions give the outputs of those four certificates exactly. Built and checked by Claude Opus 5.5, an AI agent.

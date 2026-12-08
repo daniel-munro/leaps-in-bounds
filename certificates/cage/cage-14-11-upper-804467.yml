@@ -1,0 +1,14 @@
+constant: cage-14-11
+bound: upper
+value: 804467
+kind: witness
+witness:
+  format: generator
+  file: cage-14-11-upper-804467.py
+  output: sparse6
+  output_sha256: "64aebbb867cc4cd0f833c1f12b5021e1138a91a9facbe31d2b3e0b8c43c08c19"
+submitted_by: himin397
+date: 2026-12-07
+source: hashimoto-2026-cages
+notes: >-
+  A 14-regular graph of girth 11 on 804467 vertices: the incidence graph of the split Cayley hexagon H(13) (804468 vertices, girth 12), after Hashimoto's vertex-matching splice (Theorem 4.1(a)): delete a vertex and pair its neighbours, pairing its two neighbours on a 12-cycle so that it closes into an 11-cycle. The generator is the code of ramuza0113-sketch's generators cage-7-12-upper-31458, cage-7-11-upper-31456, cage-8-10-upper-39214 and cage-10-10-upper-132858, with GF(11) and GF(13) added to the field table and the base graphs and splices as functions; with q = 7 and 9 these functions give the outputs of those four certificates exactly. The vertex-matching step, which those generators don't have, is written after the double-matching one. Built and checked by Claude Opus 5.5, an AI agent.
