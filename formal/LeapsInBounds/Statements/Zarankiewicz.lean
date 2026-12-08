@@ -6,14 +6,14 @@ public import Mathlib.Data.Fintype.Prod
 /-!
 # Zarankiewicz numbers
 
-Formal statements of bounds on the Zarankiewicz number `Z(m, n, s, t)`: the
-maximum number of `1`s (edges) in an `m × n` Boolean matrix (bipartite graph
-with parts of size `m` and `n`) that contains no `s × t` all-`1` submatrix
-(`K_{s,t}`).
+Formal statements of bounds on the Zarankiewicz number `z(n; t)`: the largest
+number of `1`s in an `n × n` matrix of `0`s and `1`s with no `t × t` submatrix
+of `1`s, on any `t` rows and any `t` columns. Equivalently, the most edges in a
+bipartite graph with two parts of `n` vertices and no complete bipartite
+subgraph `K_{t,t}`.
 
-A certificate for `zarankiewicz-k33-{m}-{n}` with lower bound `k` must prove
-`LowerBound 3 3 m n k`, and one with upper bound `k` must prove
-`UpperBound 3 3 m n k`. Similarly `zarankiewicz-k44-{n}` uses `s = 4, t = 4, m = n`.
+A certificate for `zarankiewicz-{n}-{t}` with lower bound `k` must prove
+`LowerBound n t k`, and one with upper bound `k` must prove `UpperBound n t k`.
 
 This file is trusted: changing it changes what every certificate means.
 -/
@@ -22,27 +22,29 @@ This file is trusted: changing it changes what every certificate means.
 
 namespace LeapsInBounds.Zarankiewicz
 
-/-- `M` contains an `s × t` all-`true` biclique `K_{s,t}`. -/
-def HasBiclique (m n s t : ℕ) (M : Fin m → Fin n → Bool) : Prop :=
-  ∃ (rs : Finset (Fin m)) (cs : Finset (Fin n)),
-    rs.card = s ∧ cs.card = t ∧ ∀ r ∈ rs, ∀ c ∈ cs, M r c = true
+/-- `M` has a `t × t` submatrix of `true`s: on some `t` rows and `t` columns. -/
+def HasAllOnes {n : ℕ} (t : ℕ) (M : Fin n → Fin n → Bool) : Prop :=
+  ∃ rows cols : Finset (Fin n), rows.card = t ∧ cols.card = t ∧
+    ∀ r ∈ rows, ∀ c ∈ cols, M r c = true
 
-/-- Total number of `true` entries in `M`. -/
-def edgeCount (m n : ℕ) (M : Fin m → Fin n → Bool) : ℕ :=
-  (Finset.univ.filter fun p : Fin m × Fin n => M p.1 p.2 = true).card
+/-- The number of `true` entries of `M`. -/
+def ones {n : ℕ} (M : Fin n → Fin n → Bool) : ℕ :=
+  (Finset.univ.filter fun p : Fin n × Fin n => M p.1 p.2 = true).card
 
-/-- `Z(m, n, s, t) ≥ k`: some `m × n` `K_{s,t}`-free matrix has at least `k` `true` entries. -/
-def LowerBound (s t m n k : ℕ) : Prop :=
-  ∃ M : Fin m → Fin n → Bool, ¬ HasBiclique m n s t M ∧ edgeCount m n M ≥ k
+/-- `z(n; t) ≥ k`: some `n × n` matrix with no `t × t` submatrix of `true`s has
+at least `k` `true` entries. -/
+def LowerBound (n t k : ℕ) : Prop :=
+  ∃ M : Fin n → Fin n → Bool, ¬ HasAllOnes t M ∧ k ≤ ones M
 
-/-- `Z(m, n, s, t) ≤ k`: every `m × n` `K_{s,t}`-free matrix has at most `k` `true` entries. -/
-def UpperBound (s t m n k : ℕ) : Prop :=
-  ∀ M : Fin m → Fin n → Bool, ¬ HasBiclique m n s t M → edgeCount m n M ≤ k
+/-- `z(n; t) ≤ k`: every `n × n` matrix with no `t × t` submatrix of `true`s has
+at most `k` `true` entries. -/
+def UpperBound (n t k : ℕ) : Prop :=
+  ∀ M : Fin n → Fin n → Bool, ¬ HasAllOnes t M → ones M ≤ k
 
 /-- Sanity check on the definitions: a lower bound never exceeds an upper bound. -/
-theorem LowerBound.le_of_upperBound {s t m n a b : ℕ} (hl : LowerBound s t m n a)
-    (hu : UpperBound s t m n b) : a ≤ b := by
-  obtain ⟨M, hfree, hge⟩ := hl
-  exact Nat.le_trans hge (hu M hfree)
+theorem LowerBound.le_of_upperBound {n t k l : ℕ} (hl : LowerBound n t k)
+    (hu : UpperBound n t l) : k ≤ l := by
+  obtain ⟨M, hM, hk⟩ := hl
+  exact hk.trans (hu M hM)
 
 end LeapsInBounds.Zarankiewicz

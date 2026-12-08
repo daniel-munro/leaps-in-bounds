@@ -1,110 +1,78 @@
-"""Zarankiewicz numbers Z(m, n, 3, 3) and Z(n, n, 4, 4)."""
+"""Zarankiewicz numbers z(n; t): the most 1s in an n x n 0-1 matrix with no
+t x t submatrix of 1s."""
 
-import itertools
 import re
 from typing import Any, Mapping
 
 from ..errors import CertificateError
 from ..family import Family
+from ..witness import read_witness_data
 
 
-def zarankiewicz_k33_lean_statement(params: Mapping[str, int], bound: str, value: int) -> tuple[str, list[int]]:
+def zarankiewicz_lean_statement(params: Mapping[str, int], bound: str, value: int) -> tuple[str, list[int]]:
     name = "LowerBound" if bound == "lower" else "UpperBound"
-    return f"LeapsInBounds.Zarankiewicz.{name}", [3, 3, params["m"], params["n"], value]
+    return f"LeapsInBounds.Zarankiewicz.{name}", [params["n"], params["t"], value]
 
 
-def zarankiewicz_k44_lean_statement(params: Mapping[str, int], bound: str, value: int) -> tuple[str, list[int]]:
-    name = "LowerBound" if bound == "lower" else "UpperBound"
-    return f"LeapsInBounds.Zarankiewicz.{name}", [4, 4, params["n"], params["n"], value]
-
-
-def _read_binary_matrix(cert: Mapping[str, Any], m: int, n: int) -> list[int]:
-    witness = cert.get("witness", {})
-    data = witness.get("data", {}) if isinstance(witness, Mapping) else {}
-    rows = data.get("matrix") if isinstance(data, Mapping) else None
-    if not isinstance(rows, list) or len(rows) != m:
-        raise CertificateError(f"Expected 'matrix' to be a list of {m} binary strings")
-    masks: list[int] = []
-    for r, row in enumerate(rows):
-        if not isinstance(row, str) or len(row) != n or any(ch not in ("0", "1") for ch in row):
-            raise CertificateError(f"Row {r} must be a binary string of length {n}")
-        mask = 0
-        for c, ch in enumerate(row):
-            if ch == "1":
-                mask |= 1 << c
-        masks.append(mask)
+def read_matrix(data: str, n: int) -> list[int]:
+    """n rows of n digits 0 or 1, separated by whitespace, as bitmasks of the
+    columns holding a 1."""
+    rows = data.split()
+    if len(rows) != n:
+        raise CertificateError(f"Matrix has {len(rows)} rows, not {n}")
+    masks = []
+    for i, row in enumerate(rows):
+        if len(row) != n or not set(row) <= {"0", "1"}:
+            raise CertificateError(f"Row {i} must be {n} digits 0 or 1, not {row[:40]!r}")
+        masks.append(int(row[::-1], 2))
     return masks
 
 
-def _check_k_free(masks: list[int], s: int, t: int) -> None:
-    m = len(masks)
-    if s == 3:
-        for i in range(m):
-            ri = masks[i]
-            for j in range(i + 1, m):
-                rij = ri & masks[j]
-                if rij.bit_count() < t:
-                    continue
-                for k in range(j + 1, m):
-                    if (rij & masks[k]).bit_count() >= t:
-                        raise CertificateError(f"Matrix contains K_{{3,{t}}} on rows ({i}, {j}, {k})")
-    elif s == 4:
-        for i in range(m):
-            ri = masks[i]
-            for j in range(i + 1, m):
-                rij = ri & masks[j]
-                if rij.bit_count() < t:
-                    continue
-                for k in range(j + 1, m):
-                    rijk = rij & masks[k]
-                    if rijk.bit_count() < t:
-                        continue
-                    for l in range(k + 1, m):
-                        if (rijk & masks[l]).bit_count() >= t:
-                            raise CertificateError(f"Matrix contains K_{{4,{t}}} on rows ({i}, {j}, {k}, {l})")
-    else:
-        for combo in itertools.combinations(range(m), s):
-            acc = masks[combo[0]]
-            for idx in combo[1:]:
-                acc &= masks[idx]
-                if acc.bit_count() < t:
-                    break
-            else:
-                if acc.bit_count() >= t:
-                    raise CertificateError(f"Matrix contains K_{{{s},{t}}} on rows {combo}")
+def all_ones_rows(masks: list[int], t: int) -> tuple[int, ...] | None:
+    """t rows with at least t columns holding a 1 in all of them, if any:
+    rows chosen in increasing order, keeping the columns they share, and
+    abandoning a choice once fewer than t columns remain."""
+    n = len(masks)
+
+    def extend(chosen: tuple[int, ...], common: int, start: int) -> tuple[int, ...] | None:
+        if len(chosen) == t:
+            return chosen
+        for i in range(start, n - (t - len(chosen)) + 1):
+            shared = common & masks[i]
+            if shared.bit_count() >= t:
+                found = extend(chosen + (i,), shared, i + 1)
+                if found is not None:
+                    return found
+        return None
+
+    return extend((), (1 << n) - 1, 0)
 
 
-def zarankiewicz_k33_check_witness(params: Mapping[str, int], bound: str, value: int, cert: Mapping[str, Any]) -> None:
-    m, n = params["m"], params["n"]
-    masks = _read_binary_matrix(cert, m, n)
-    ones = sum(x.bit_count() for x in masks)
-    if ones < value:
-        raise CertificateError(f"Matrix has {ones} ones, fewer than claimed lower bound {value}")
-    _check_k_free(masks, 3, 3)
-
-
-def zarankiewicz_k44_check_witness(params: Mapping[str, int], bound: str, value: int, cert: Mapping[str, Any]) -> None:
-    n = params["n"]
-    masks = _read_binary_matrix(cert, n, n)
-    ones = sum(x.bit_count() for x in masks)
-    if ones < value:
-        raise CertificateError(f"Matrix has {ones} ones, fewer than claimed lower bound {value}")
-    _check_k_free(masks, 4, 4)
+def zarankiewicz_check_witness(params: Mapping[str, int], bound: str, value: int, cert: Mapping[str, Any]) -> None:
+    """z(n; t) >= value is witnessed by an n x n matrix of 0s and 1s with
+    exactly value 1s and no t x t submatrix of 1s."""
+    if bound != "lower":
+        raise CertificateError("Zarankiewicz witnesses can only certify lower bounds")
+    if cert["witness"].get("format") != "matrix":
+        raise CertificateError("Zarankiewicz witnesses must use format: matrix")
+    n, t = params["n"], params["t"]
+    if not 1 <= t <= n <= 128:
+        raise CertificateError("Matrices must have from t to 128 rows")
+    masks = read_matrix(read_witness_data(cert), n)
+    ones = sum(m.bit_count() for m in masks)
+    if ones != value:
+        raise CertificateError(f"Matrix has {ones} ones, not {value}")
+    rows = all_ones_rows(masks, t)
+    if rows is not None:
+        raise CertificateError(f"Rows {', '.join(map(str, rows))} share {t} columns of 1s")
 
 
 FAMILIES = {
-    "zarankiewicz-k33": Family(
-        id_pattern=re.compile(r"zarankiewicz-k33-(?P<m>\d+)-(?P<n>\d+)"),
+    "zarankiewicz": Family(
+        id_pattern=re.compile(r"zarankiewicz-(?P<n>\d+)-(?P<t>\d+)"),
         lean_module="LeapsInBounds.Statements.Zarankiewicz",
-        lean_statement=zarankiewicz_k33_lean_statement,
-        check_witness=zarankiewicz_k33_check_witness,
-        witness_bound="lower",
-    ),
-    "zarankiewicz-k44": Family(
-        id_pattern=re.compile(r"zarankiewicz-k44-(?P<n>\d+)"),
-        lean_module="LeapsInBounds.Statements.Zarankiewicz",
-        lean_statement=zarankiewicz_k44_lean_statement,
-        check_witness=zarankiewicz_k44_check_witness,
+        lean_statement=zarankiewicz_lean_statement,
+        check_witness=zarankiewicz_check_witness,
         witness_bound="lower",
     ),
 }
