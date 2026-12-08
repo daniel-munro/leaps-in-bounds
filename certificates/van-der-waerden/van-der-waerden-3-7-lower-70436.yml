@@ -1,0 +1,19 @@
+constant: van-der-waerden-3-7
+bound: lower
+value: 70436
+kind: witness
+witness:
+  format: coloring
+  file: van-der-waerden-3-7-lower-70436.txt.xz
+submitted_by: yogiso
+date: 2026-12-08
+notes: >-
+  Explicit coloring found by OpenAI GPT-6.2 Astra agents in a Project Tiance
+  mathematical research session. Improves the project's submitted 70426
+  bound by shifting two residue-column origins and then using proof-guided
+  recoloring of old positions and boundary extensions. The starting
+  construction refines Kim (arXiv:2610.32000), building on the December 6
+  witness by Shlok Bendkule and Gemini (l4rp7). Independent scalar and
+  bitset verifiers checked all 413388885 seven-term arithmetic progressions,
+  with no monochromatic progression. No claim of novelty for the general
+  shifted-product principle; see Fox and Hunter, arXiv:2606.02541, Lemma 4.3.
