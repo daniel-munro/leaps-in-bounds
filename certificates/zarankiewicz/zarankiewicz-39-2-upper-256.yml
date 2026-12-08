@@ -1,0 +1,10 @@
+constant: zarankiewicz-39-2
+bound: upper
+value: 256
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.ZarankiewiczUpper
+  theorem: LeapsInBounds.Proofs.ZarankiewiczUpper.upper_39_2
+submitted_by: pinetail-a
+date: 2026-12-08
+notes: "Roman (1975) convexity bound on 26 x 39 matrices (k = 4, giving 178) followed by 13 row-deletion double-counting steps. Pure-kernel Lean 4 formalization (no native_decide), built with AI agent Antigravity."

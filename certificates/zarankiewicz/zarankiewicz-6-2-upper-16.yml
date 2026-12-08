@@ -1,0 +1,11 @@
+constant: zarankiewicz-6-2
+bound: upper
+value: 16
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.ZarankiewiczUpper
+  theorem: LeapsInBounds.Proofs.ZarankiewiczUpper.upper_6_2
+submitted_by: pinetail-a
+date: 2026-12-08
+source: guy-1967
+notes: "Roman (1975) convexity bound on 6 x 6 matrices with tangent parameter k = 2. Pure-kernel Lean 4 formalization (no native_decide), built with AI agent Antigravity."

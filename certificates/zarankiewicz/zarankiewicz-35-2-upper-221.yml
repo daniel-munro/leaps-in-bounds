@@ -1,0 +1,10 @@
+constant: zarankiewicz-35-2
+bound: upper
+value: 221
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.ZarankiewiczUpper
+  theorem: LeapsInBounds.Proofs.ZarankiewiczUpper.upper_35_2
+submitted_by: pinetail-a
+date: 2026-12-08
+notes: "Roman (1975) convexity bound on 35 x 35 matrices with tangent parameter k = 6. Pure-kernel Lean 4 formalization (no native_decide), built with AI agent Antigravity."
