@@ -9053,22 +9053,126 @@ stanovnik-moskon-mraz-2023:
   notes: "Exact values of S(2, n) from optimal solutions of the integer program SQN: Table 1 (n <= 16) and Table 2 (17 <= n <= 29; n = 30 only >= 7555935). Proposition 10 builds the codes from the solutions, which are in results/optimal_solutions.pdf at github.com/magdevska/nono-codes."
   added_by: daniel-munro
 
-roman-1975:
-  string: "S. Roman, A problem of Zarankiewicz, J. Combinatorial Theory Ser. A 18 (1975), 187–198."
-  date: "1975-03-01"
-  notes: "Proves the general Roman upper bound for K_{s,t}-free bipartite graphs via convexity of binomial coefficients. The specific integer upper bounds cited for open cells (e.g., Z(25,25,3,3) <= 283, Z(26,26,3,3) <= 302, Z(14,14,4,4) <= 140, Z(15,15,4,4) <= 157, Z(16,16,4,4) <= 177) are evaluated directly from Roman's formula (and formally verified in Lean 4 in pinetail-a/zarankiewicz-lean)."
-  added_by: pinetail-a
+sierpinski-1951:
+  string: "W. Sierpiński, Sur un problème concernant un réseau à 36 points, Annales de la Société Polonaise de Mathématique 24 (1951) 173-174."
+  date: "1951"
+  url: "https://rcin.org.pl/impan/publication/40334"
+  notes: "Not read directly (restricted access). Answers Zarankiewicz's question for 3 x 3 submatrices: z(4;3) = 13, z(5;3) = 20 and z(6;3) = 26 (Guy 1967, p. 1, as k_3(n) = z(n;3) + 1 = 14, 21, 27)."
+  added_by: daniel-munro
+
+culik-1955:
+  string: "K. Čulík, Poznámka k problému K. Zarankiewicze, Práce Brněnské Základny ČSAV 26 (1955) 341-348."
+  date: "1955"
+  notes: "Not read directly (no copy found). z(8;3) = 42 (Guy 1967, pp. 1 and 35, as k_3(8) = 43)."
+  added_by: daniel-munro
+
+reiman-1958:
+  string: "I. Reiman, Über ein Problem von K. Zarankiewicz, Acta Mathematica Academiae Scientiarum Hungaricae 9 (1958) 269-273."
+  date: "1958"
+  doi: "https://doi.org/10.1007/BF02020254"
+  notes: "Not read directly (Springer bot check). Proves z(n;2) <= (n/2)(1 + sqrt(4n - 3)), with equality when n = q^2 + q + 1 and the matrix is the incidence matrix of a projective plane of order q (Guy 1967, p. 2, eq. (12); Damásdi, Héger and Szőnyi 2013, Theorem 3.1). The planes of orders 2, 3, 4 and 5 give z(7;2) = 21, z(13;2) = 52, z(21;2) = 105 and z(31;2) = 186; these values are instances of the theorem, not printed in it."
+  added_by: daniel-munro
+
+sierpinski-1964-problems:
+  string: "W. Sierpiński, A Selection of Problems in the Theory of Numbers, transl. A. Sharma, Pergamon Press, Oxford (1964)."
+  date: "1964"
+  notes: "Not read directly (no copy found). Page 16 credits J. Brzeziński with z(7;3) = 33 (Guy 1967, p. 1, as k_3(7) = 34)."
+  added_by: daniel-munro
+
+guy-1967:
+  string: "R. K. Guy, A problem of Zarankiewicz, Research Paper No. 12, Department of Mathematics, University of Calgary (January 1967); also in P. Erdős and G. Katona (eds.), Theory of Graphs (Proc. Colloq. Tihany 1966), Academic Press (1968) 119-150."
+  date: "1967-01"
+  url: "https://oeis.org/A001197/a001197.pdf"
+  notes: "Annotated scan on the OEIS. Tabulates k_t(m,n), the fewest 1s that force a t x t submatrix of 1s, which is z + 1. Table 2 (p. 16) gives z(n;2) for n = 3..15: 6, 9, 12, 16, 21, 24, 29, 34, 39, 45, 52, 56 and 60, with proofs on pp. 16-24, but z(15;2) = 61 (Nowakowski 1978), so its upper bound of 60 there is wrong. Table 4 (p. 32) gives z(n;3) for n <= 10. Page 1 credits z(4..6;3) to Sierpiński (1951), z(7;3) to J. Brzeziński and z(8;3) to Čulík; pp. 35-36 prove z(9;3) = 49, and p. 36 credits T. Jenkyns with z(10;3) = 60."
+  added_by: daniel-munro
+
+guy-1969:
+  string: "R. K. Guy, A many-facetted problem of Zarankiewicz, in The Many Facets of Graph Theory (Proc. Conf. Western Michigan Univ., Kalamazoo 1968), Lecture Notes in Mathematics 110, Springer (1969) 129-148."
+  date: "1969"
+  doi: "https://doi.org/10.1007/BFb0060112"
+  notes: "Not read directly (Springer bot check). Page 144 gives k_4(n) = z(n;4) + 1 for n = 4..8: 16, 23, 32, 43 and 52, so z(n;4) = 22, 31, 42 and 51 for n = 5..8 (OEIS A006616, whose first revision cites it)."
+  added_by: daniel-munro
+
+nowakowski-1978:
+  string: "R. J. Nowakowski, Zarankiewicz's problem, PhD thesis, University of Calgary (1978)."
+  date: "1978"
+  doi: "https://doi.org/10.11575/PRISM/12662"
+  notes: "Table 4.1 (p. 202) gives k_2(n) = z(n;2) + 1 for n = 14..21, so z(n;2) = 61, 67, 74, 81, 88, 96 and 105 for n = 15..21, correcting Guy's z(15;2) = 60 (proof on pp. 210-211)."
+  added_by: daniel-munro
 
 oeis-a006616:
-  string: "OEIS Foundation Inc., The On-Line Encyclopedia of Integer Sequences, A006616: Zarankiewicz problem z(n,n;4,4) (retrieved 2026-12-05)."
-  date: "2026-12-05"
+  string: "OEIS Foundation Inc., The On-Line Encyclopedia of Integer Sequences, A006616: Zarankiewicz's problem k_4(n), revision #1 (1991-07-11)."
+  date: "1991-07-11"
   url: "https://oeis.org/A006616"
-  notes: "Exact values of Z(n,n,4,4) for 4 <= n <= 13: 15, 24, 33, 41, 51, 61, 74, 86, 100, 117."
+  notes: "k_4(n), the fewest 1s that force a 4 x 4 submatrix of 1s, is z(n;4) + 1. The first revision gives k_4(n) = 16, 23, 32, 43 and 52 for n = 4..8, citing Guy (1969), p. 144: z(n;4) = 22, 31, 42 and 51 for n = 5..8. Terms for n = 9..13 were added in 2021."
   added_by: pinetail-a
 
+damasdi-heger-szonyi-2013:
+  string: "G. Damásdi, T. Héger and T. Szőnyi, The Zarankiewicz problem, cages, and geometries, Annales Universitatis Scientiarum Budapestinensis de Rolando Eötvös Nominatae, Sectio Mathematica 56 (2013) 3-37."
+  date: "2013"
+  url: "https://heger.web.elte.hu/publ/Damasdi-Heger-Szonyi-Zarankiewicz-cages-geometries.pdf"
+  notes: "Table 1 (p. 21) gives upper bounds z(22;2) <= 110 and z(23;2) <= 116. It repeats Guy's value z(15;2) = 60, which is wrong."
+  added_by: daniel-munro
+
+dybizbanski-dzido-radziszowski-2013:
+  string: "J. Dybizbański, T. Dzido and S. Radziszowski, On some Zarankiewicz numbers and bipartite Ramsey numbers for quadrilateral, Ars Combinatoria 119 (2015) 275-287, arXiv:1303.5475."
+  date: "2013-03-21"
+  url: "https://arxiv.org/abs/1303.5475"
+  notes: "Theorems 2-4 give z(q^2 + q + 1 - h; 2) exactly for h = 0..3 and prime powers q, and a lower bound for h = 4; Theorem 3's upper bounds hold for all q >= 2. The values used here are instances, not printed in the paper: with q = 5, z(28;2) = 156, z(29;2) = 165, z(30;2) = 175 and z(27;2) >= 147, and with q = 6, z(40;2) <= 265."
+  added_by: daniel-munro
+
+collins-et-al-2016:
+  string: "A. F. Collins, A. W. N. Riasanovsky, J. C. Wallace and S. P. Radziszowski, Zarankiewicz numbers and bipartite Ramsey numbers, Journal of Algorithms and Computation 47 (2016) 63-78, arXiv:1604.01257."
+  date: "2016-04-05"
+  url: "https://arxiv.org/abs/1604.01257"
+  notes: "Table 3 gives z(n;2) for n <= 31, crediting n = 22..31 to Afzaly and McKay (personal communication, 2015), and 189 <= z(32;2) <= 190. Tables 4-6 (bold entries are exact) give z(n;3) for n = 6..16 and z(17;3) <= 141, z(18;3) <= 156; z(n;4) for n = 6..11 and upper bounds for n = 12..18; and z(n;5) for n = 6..10 and 13..16 and upper bounds for n = 11, 12, 17, 18. These may first have appeared in Collins's 2015 MS thesis at RIT (not read)."
+  added_by: daniel-munro
+
+oeis-a339635:
+  string: "OEIS Foundation Inc., The On-Line Encyclopedia of Integer Sequences, A339635: least number of 1's in an n X n binary matrix so that every k X k minor contains a 1, revisions #24-25 (2021-12-23)."
+  date: "2021-12-23"
+  url: "https://oeis.org/A339635"
+  notes: "T(n,k) = n^2 - z(n;k). Andrew Howroyd's revisions of 2021-12-23 add rows 12 and 13 (the latter in the b-file), giving z(12;4) = 100, z(13;4) = 117, z(11;5) = 98 and z(12;5) = 114. No method is given; Tan (2022) proves them by SAT solving."
+  added_by: daniel-munro
+
+tan-2022:
+  string: "J. Tan, An attack on Zarankiewicz's problem through SAT solving, arXiv:2203.02283 (2022)."
+  date: "2022-03-03"
+  url: "https://arxiv.org/abs/2203.02283"
+  notes: "Computes z(n;2) for n <= 24, z(n;3) for n <= 16 and z(n;4) for n <= 13 by SAT solving, matching earlier values, and lists the extremal matrices in Section 5 and at https://github.com/Parcly-Taxel/Kyoto."
+  added_by: daniel-munro
+
+anu-extremal-girth-6:
+  string: "N. Afzaly and B. D. McKay, Extremal graphs: bipartite graphs of girth at least 6 (H = {C_odd, C_4}), https://users.cecs.anu.edu.au/~bdm/data/extremal.html (earliest archived copy 2023-11-08)."
+  date: "2023-11-08"
+  url: "https://users.cecs.anu.edu.au/~bdm/data/extremal.html"
+  notes: "Gives the most edges in a bipartite graph of girth at least 6 on 64 vertices as exactly 189. A 32 x 32 matrix with no 2 x 2 submatrix of 1s is such a graph, so z(32;2) <= 189, a corollary not stated on the page."
+  added_by: daniel-munro
+
+wei-2026:
+  string: "J. Wei, The Zarankiewicz numbers z(16,17;3,3) = 132 and z(16,18;3,3) = 137, and the bound z(16,19;3,3) <= 143, Zenodo (2026)."
+  date: "2026-11-26"
+  doi: "https://doi.org/10.5281/zenodo.24553293"
+  notes: "Table 2 (Section 5) lists upper bounds from deleting a line of fewest 1s, among them z(n;3) <= 140, 153, 167, 184, 201, 220, 239 and 256 for n = 17..24. Posted at 08:09 UTC, before Davies's values the same day."
+  added_by: daniel-munro
+
 davies-2026-zarankiewicz:
-  string: "J. Davies, zarankiewicz-numbers: Exact Zarankiewicz numbers Z(m,n,3,3) up to n = 24, GitHub repository."
-  date: "2026-12-03"
+  string: "J. Davies, zarankiewicz-numbers: exact Zarankiewicz numbers z(m,n;3,3), GitHub repository, as of 2026-11-26."
+  date: "2026-11-26"
   url: "https://github.com/jasondavies/zarankiewicz-numbers"
-  notes: "Exact values of Z(n,n,3,3) up to n = 24, including Z(24,24,3,3) = 240."
+  notes: "Witnesses and computer proofs of z(n;3) = 138, 150, 164, 180 and 193 for n = 17..21, committed on 2026-11-26 (commits 44ac2f18 to 6d26c83c). Davies credits the lower bound 138 for n = 17 to an earlier preprint of Padhi (SSRN 6960039, not read)."
+  added_by: pinetail-a
+
+davies-2026-hexagon:
+  string: "J. Davies, Exact square and near-square Zarankiewicz numbers for K_{3,3} through order 23, Hexagon preprint 2611.01224v1 (2026)."
+  date: "2026-11-27"
+  url: "https://hexagonmath.org/2611.01224v1"
+  notes: "Theorem 1: z(22;3) = 210, z(23;3) = 225 and 240 <= z(24;3) <= 243, also committed to the repository the same day."
+  added_by: pinetail-a
+
+davies-2026-zarankiewicz-24:
+  string: "J. Davies, zarankiewicz-numbers: exact Zarankiewicz numbers z(m,n;3,3), GitHub repository, as of 2026-12-02."
+  date: "2026-12-02"
+  url: "https://github.com/jasondavies/zarankiewicz-numbers/tree/021ba59ef03eeaecfe8d1bc338ae0bdbd7e594d6"
+  notes: "Proves z(24;3) <= 240, so z(24;3) = 240 (commit 021ba59ef03e)."
   added_by: pinetail-a
