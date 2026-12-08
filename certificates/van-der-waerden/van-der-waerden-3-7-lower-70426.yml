@@ -1,0 +1,17 @@
+constant: van-der-waerden-3-7
+bound: lower
+value: 70426
+kind: witness
+witness:
+  format: coloring
+  file: van-der-waerden-3-7-lower-70426.txt.xz
+submitted_by: yogiso
+date: 2026-12-08
+notes: >-
+  Explicit coloring found by an OpenAI GPT-6.2 Astra agent during a long-horizon
+  Project Tiance research session. Refines the polychromatic-block construction
+  of Kim (arXiv:2610.32000), building on the December 6, 2026 witness with
+  bound 70361 from Shlok Bendkule and Gemini (l4rp7), by staggering
+  the binary sections in different residue columns and checking all APs.
+  Independently verified before submission. No claim of novelty for the general
+  shifted-product principle; see Fox and Hunter, arXiv:2606.02541, Lemma 4.3.
