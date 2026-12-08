@@ -1,0 +1,16 @@
+constant: book-ramsey-3-11
+bound: upper
+value: 29
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.BookRamsey311
+  theorem: LeapsInBounds.Proofs.BookRamsey311.book_ramsey_3_11_upper
+submitted_by:
+  github: iFrav
+  name: Ruslan Varfolomeev
+date: 2026-12-08
+notes: >-
+  The proof instantiates a general form of the local common-neighbour
+  restriction and the degree-weighted triangle count of the R(B_4, B_9) <= 27
+  proof by tre1d (pull request 220), stated once in BookRamseyWeighted.lean.
+  The previous upper bound was 30. Found and formalised with Claude.
