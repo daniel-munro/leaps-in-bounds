@@ -3191,3 +3191,518 @@ ternary-covering-code-14-8:
   image:
     generated: ternary-covering-code-14-8.svg
     alt_text: "Ternary code of 9 words of length 14, every word of length 14 within 8 positions of one of them, drawn as a grid with one row per word and each square colored by its symbol, gray for 0"
+
+binary-nonoverlapping-code-3:
+  image:
+    generated: binary-nonoverlapping-code-3.svg
+    alt_text: "Binary non-overlapping code of 1 word of length 3, in which no nonempty proper prefix of a word is a suffix of a word, drawn as a grid with one row per word and a filled square for each 1"
+
+binary-nonoverlapping-code-4:
+  image:
+    generated: binary-nonoverlapping-code-4.svg
+    alt_text: "Binary non-overlapping code of 1 word of length 4, in which no nonempty proper prefix of a word is a suffix of a word, drawn as a grid with one row per word and a filled square for each 1"
+
+binary-nonoverlapping-code-5:
+  image:
+    generated: binary-nonoverlapping-code-5.svg
+    alt_text: "Binary non-overlapping code of 2 words of length 5, in which no nonempty proper prefix of a word is a suffix of a word, drawn as a grid with one row per word and a filled square for each 1"
+
+binary-nonoverlapping-code-6:
+  image:
+    generated: binary-nonoverlapping-code-6.svg
+    alt_text: "Binary non-overlapping code of 3 words of length 6, in which no nonempty proper prefix of a word is a suffix of a word, drawn as a grid with one row per word and a filled square for each 1"
+
+binary-nonoverlapping-code-7:
+  image:
+    generated: binary-nonoverlapping-code-7.svg
+    alt_text: "Binary non-overlapping code of 5 words of length 7, in which no nonempty proper prefix of a word is a suffix of a word, drawn as a grid with one row per word and a filled square for each 1"
+
+binary-nonoverlapping-code-8:
+  image:
+    generated: binary-nonoverlapping-code-8.svg
+    alt_text: "Binary non-overlapping code of 8 words of length 8, in which no nonempty proper prefix of a word is a suffix of a word, drawn as a grid with one row per word and a filled square for each 1"
+
+binary-nonoverlapping-code-9:
+  image:
+    generated: binary-nonoverlapping-code-9.svg
+    alt_text: "Binary non-overlapping code of 14 words of length 9, in which no nonempty proper prefix of a word is a suffix of a word, drawn as a grid with one row per word and a filled square for each 1"
+
+binary-nonoverlapping-code-10:
+  image:
+    generated: binary-nonoverlapping-code-10.svg
+    alt_text: "Binary non-overlapping code of 24 words of length 10, in which no nonempty proper prefix of a word is a suffix of a word, drawn as a grid with one row per word and a filled square for each 1"
+
+binary-nonoverlapping-code-11:
+  image:
+    generated: binary-nonoverlapping-code-11.svg
+    alt_text: "Binary non-overlapping code of 44 words of length 11, in which no nonempty proper prefix of a word is a suffix of a word, drawn as a grid with one row per word and a filled square for each 1"
+
+binary-nonoverlapping-code-12:
+  image:
+    generated: binary-nonoverlapping-code-12.svg
+    alt_text: "Binary non-overlapping code of 81 words of length 12, in which no nonempty proper prefix of a word is a suffix of a word, drawn as a grid with one row per word and a filled square for each 1"
+
+binary-nonoverlapping-code-13:
+  image:
+    generated: binary-nonoverlapping-code-13.svg
+    alt_text: "Binary non-overlapping code of 149 words of length 13, in which no nonempty proper prefix of a word is a suffix of a word, drawn as a grid with one row per word and a filled square for each 1"
+
+zarankiewicz-3-2:
+  image:
+    generated: zarankiewicz-3-2.svg
+    alt_text: "3 by 3 matrix of 0s and 1s with 6 1s and no 2 by 2 submatrix of 1s, drawn with a filled square for each 1"
+
+zarankiewicz-4-2:
+  image:
+    generated: zarankiewicz-4-2.svg
+    alt_text: "4 by 4 matrix of 0s and 1s with 9 1s and no 2 by 2 submatrix of 1s, drawn with a filled square for each 1"
+
+zarankiewicz-5-2:
+  image:
+    generated: zarankiewicz-5-2.svg
+    alt_text: "5 by 5 matrix of 0s and 1s with 12 1s and no 2 by 2 submatrix of 1s, drawn with a filled square for each 1"
+
+zarankiewicz-6-2:
+  image:
+    generated: zarankiewicz-6-2.svg
+    alt_text: "6 by 6 matrix of 0s and 1s with 16 1s and no 2 by 2 submatrix of 1s, drawn with a filled square for each 1"
+
+zarankiewicz-7-2:
+  image:
+    generated: zarankiewicz-7-2.svg
+    alt_text: "7 by 7 matrix of 0s and 1s with 21 1s and no 2 by 2 submatrix of 1s, drawn with a filled square for each 1"
+
+zarankiewicz-8-2:
+  image:
+    generated: zarankiewicz-8-2.svg
+    alt_text: "8 by 8 matrix of 0s and 1s with 24 1s and no 2 by 2 submatrix of 1s, drawn with a filled square for each 1"
+
+zarankiewicz-9-2:
+  image:
+    generated: zarankiewicz-9-2.svg
+    alt_text: "9 by 9 matrix of 0s and 1s with 29 1s and no 2 by 2 submatrix of 1s, drawn with a filled square for each 1"
+
+zarankiewicz-10-2:
+  image:
+    generated: zarankiewicz-10-2.svg
+    alt_text: "10 by 10 matrix of 0s and 1s with 34 1s and no 2 by 2 submatrix of 1s, drawn with a filled square for each 1"
+
+zarankiewicz-11-2:
+  image:
+    generated: zarankiewicz-11-2.svg
+    alt_text: "11 by 11 matrix of 0s and 1s with 39 1s and no 2 by 2 submatrix of 1s, drawn with a filled square for each 1"
+
+zarankiewicz-12-2:
+  image:
+    generated: zarankiewicz-12-2.svg
+    alt_text: "12 by 12 matrix of 0s and 1s with 45 1s and no 2 by 2 submatrix of 1s, drawn with a filled square for each 1"
+
+zarankiewicz-13-2:
+  image:
+    generated: zarankiewicz-13-2.svg
+    alt_text: "13 by 13 matrix of 0s and 1s with 52 1s and no 2 by 2 submatrix of 1s, drawn with a filled square for each 1"
+
+zarankiewicz-14-2:
+  image:
+    generated: zarankiewicz-14-2.svg
+    alt_text: "14 by 14 matrix of 0s and 1s with 56 1s and no 2 by 2 submatrix of 1s, drawn with a filled square for each 1"
+
+zarankiewicz-15-2:
+  image:
+    generated: zarankiewicz-15-2.svg
+    alt_text: "15 by 15 matrix of 0s and 1s with 61 1s and no 2 by 2 submatrix of 1s, drawn with a filled square for each 1"
+
+zarankiewicz-16-2:
+  image:
+    generated: zarankiewicz-16-2.svg
+    alt_text: "16 by 16 matrix of 0s and 1s with 67 1s and no 2 by 2 submatrix of 1s, drawn with a filled square for each 1"
+
+zarankiewicz-17-2:
+  image:
+    generated: zarankiewicz-17-2.svg
+    alt_text: "17 by 17 matrix of 0s and 1s with 74 1s and no 2 by 2 submatrix of 1s, drawn with a filled square for each 1"
+
+zarankiewicz-18-2:
+  image:
+    generated: zarankiewicz-18-2.svg
+    alt_text: "18 by 18 matrix of 0s and 1s with 81 1s and no 2 by 2 submatrix of 1s, drawn with a filled square for each 1"
+
+zarankiewicz-19-2:
+  image:
+    generated: zarankiewicz-19-2.svg
+    alt_text: "19 by 19 matrix of 0s and 1s with 88 1s and no 2 by 2 submatrix of 1s, drawn with a filled square for each 1"
+
+zarankiewicz-20-2:
+  image:
+    generated: zarankiewicz-20-2.svg
+    alt_text: "20 by 20 matrix of 0s and 1s with 96 1s and no 2 by 2 submatrix of 1s, drawn with a filled square for each 1"
+
+zarankiewicz-21-2:
+  image:
+    generated: zarankiewicz-21-2.svg
+    alt_text: "21 by 21 matrix of 0s and 1s with 105 1s and no 2 by 2 submatrix of 1s, drawn with a filled square for each 1"
+
+zarankiewicz-22-2:
+  image:
+    generated: zarankiewicz-22-2.svg
+    alt_text: "22 by 22 matrix of 0s and 1s with 108 1s and no 2 by 2 submatrix of 1s, drawn with a filled square for each 1"
+
+zarankiewicz-23-2:
+  image:
+    generated: zarankiewicz-23-2.svg
+    alt_text: "23 by 23 matrix of 0s and 1s with 115 1s and no 2 by 2 submatrix of 1s, drawn with a filled square for each 1"
+
+zarankiewicz-24-2:
+  image:
+    generated: zarankiewicz-24-2.svg
+    alt_text: "24 by 24 matrix of 0s and 1s with 122 1s and no 2 by 2 submatrix of 1s, drawn with a filled square for each 1"
+
+zarankiewicz-25-2:
+  image:
+    generated: zarankiewicz-25-2.svg
+    alt_text: "25 by 25 matrix of 0s and 1s with 130 1s and no 2 by 2 submatrix of 1s, drawn with a filled square for each 1"
+
+zarankiewicz-26-2:
+  image:
+    generated: zarankiewicz-26-2.svg
+    alt_text: "26 by 26 matrix of 0s and 1s with 138 1s and no 2 by 2 submatrix of 1s, drawn with a filled square for each 1"
+
+zarankiewicz-27-2:
+  image:
+    generated: zarankiewicz-27-2.svg
+    alt_text: "27 by 27 matrix of 0s and 1s with 147 1s and no 2 by 2 submatrix of 1s, drawn with a filled square for each 1"
+
+zarankiewicz-28-2:
+  image:
+    generated: zarankiewicz-28-2.svg
+    alt_text: "28 by 28 matrix of 0s and 1s with 156 1s and no 2 by 2 submatrix of 1s, drawn with a filled square for each 1"
+
+zarankiewicz-29-2:
+  image:
+    generated: zarankiewicz-29-2.svg
+    alt_text: "29 by 29 matrix of 0s and 1s with 165 1s and no 2 by 2 submatrix of 1s, drawn with a filled square for each 1"
+
+zarankiewicz-30-2:
+  image:
+    generated: zarankiewicz-30-2.svg
+    alt_text: "30 by 30 matrix of 0s and 1s with 175 1s and no 2 by 2 submatrix of 1s, drawn with a filled square for each 1"
+
+zarankiewicz-31-2:
+  image:
+    generated: zarankiewicz-31-2.svg
+    alt_text: "31 by 31 matrix of 0s and 1s with 186 1s and no 2 by 2 submatrix of 1s, drawn with a filled square for each 1"
+
+zarankiewicz-32-2:
+  image:
+    generated: zarankiewicz-32-2.svg
+    alt_text: "32 by 32 matrix of 0s and 1s with 189 1s and no 2 by 2 submatrix of 1s, drawn with a filled square for each 1"
+
+zarankiewicz-33-2:
+  image:
+    generated: zarankiewicz-33-2.svg
+    alt_text: "33 by 33 matrix of 0s and 1s with 195 1s and no 2 by 2 submatrix of 1s, drawn with a filled square for each 1"
+
+zarankiewicz-34-2:
+  image:
+    generated: zarankiewicz-34-2.svg
+    alt_text: "34 by 34 matrix of 0s and 1s with 201 1s and no 2 by 2 submatrix of 1s, drawn with a filled square for each 1"
+
+zarankiewicz-35-2:
+  image:
+    generated: zarankiewicz-35-2.svg
+    alt_text: "35 by 35 matrix of 0s and 1s with 210 1s and no 2 by 2 submatrix of 1s, drawn with a filled square for each 1"
+
+zarankiewicz-36-2:
+  image:
+    generated: zarankiewicz-36-2.svg
+    alt_text: "36 by 36 matrix of 0s and 1s with 216 1s and no 2 by 2 submatrix of 1s, drawn with a filled square for each 1"
+
+zarankiewicz-37-2:
+  image:
+    generated: zarankiewicz-37-2.svg
+    alt_text: "37 by 37 matrix of 0s and 1s with 228 1s and no 2 by 2 submatrix of 1s, drawn with a filled square for each 1"
+
+zarankiewicz-38-2:
+  image:
+    generated: zarankiewicz-38-2.svg
+    alt_text: "38 by 38 matrix of 0s and 1s with 232 1s and no 2 by 2 submatrix of 1s, drawn with a filled square for each 1"
+
+zarankiewicz-39-2:
+  image:
+    generated: zarankiewicz-39-2.svg
+    alt_text: "39 by 39 matrix of 0s and 1s with 239 1s and no 2 by 2 submatrix of 1s, drawn with a filled square for each 1"
+
+zarankiewicz-40-2:
+  image:
+    generated: zarankiewicz-40-2.svg
+    alt_text: "40 by 40 matrix of 0s and 1s with 245 1s and no 2 by 2 submatrix of 1s, drawn with a filled square for each 1"
+
+zarankiewicz-4-3:
+  image:
+    generated: zarankiewicz-4-3.svg
+    alt_text: "4 by 4 matrix of 0s and 1s with 13 1s and no 3 by 3 submatrix of 1s, drawn with a filled square for each 1"
+
+zarankiewicz-5-3:
+  image:
+    generated: zarankiewicz-5-3.svg
+    alt_text: "5 by 5 matrix of 0s and 1s with 20 1s and no 3 by 3 submatrix of 1s, drawn with a filled square for each 1"
+
+zarankiewicz-6-3:
+  image:
+    generated: zarankiewicz-6-3.svg
+    alt_text: "6 by 6 matrix of 0s and 1s with 26 1s and no 3 by 3 submatrix of 1s, drawn with a filled square for each 1"
+
+zarankiewicz-7-3:
+  image:
+    generated: zarankiewicz-7-3.svg
+    alt_text: "7 by 7 matrix of 0s and 1s with 33 1s and no 3 by 3 submatrix of 1s, drawn with a filled square for each 1"
+
+zarankiewicz-8-3:
+  image:
+    generated: zarankiewicz-8-3.svg
+    alt_text: "8 by 8 matrix of 0s and 1s with 42 1s and no 3 by 3 submatrix of 1s, drawn with a filled square for each 1"
+
+zarankiewicz-9-3:
+  image:
+    generated: zarankiewicz-9-3.svg
+    alt_text: "9 by 9 matrix of 0s and 1s with 49 1s and no 3 by 3 submatrix of 1s, drawn with a filled square for each 1"
+
+zarankiewicz-10-3:
+  image:
+    generated: zarankiewicz-10-3.svg
+    alt_text: "10 by 10 matrix of 0s and 1s with 60 1s and no 3 by 3 submatrix of 1s, drawn with a filled square for each 1"
+
+zarankiewicz-11-3:
+  image:
+    generated: zarankiewicz-11-3.svg
+    alt_text: "11 by 11 matrix of 0s and 1s with 69 1s and no 3 by 3 submatrix of 1s, drawn with a filled square for each 1"
+
+zarankiewicz-12-3:
+  image:
+    generated: zarankiewicz-12-3.svg
+    alt_text: "12 by 12 matrix of 0s and 1s with 80 1s and no 3 by 3 submatrix of 1s, drawn with a filled square for each 1"
+
+zarankiewicz-13-3:
+  image:
+    generated: zarankiewicz-13-3.svg
+    alt_text: "13 by 13 matrix of 0s and 1s with 92 1s and no 3 by 3 submatrix of 1s, drawn with a filled square for each 1"
+
+zarankiewicz-14-3:
+  image:
+    generated: zarankiewicz-14-3.svg
+    alt_text: "14 by 14 matrix of 0s and 1s with 105 1s and no 3 by 3 submatrix of 1s, drawn with a filled square for each 1"
+
+zarankiewicz-15-3:
+  image:
+    generated: zarankiewicz-15-3.svg
+    alt_text: "15 by 15 matrix of 0s and 1s with 120 1s and no 3 by 3 submatrix of 1s, drawn with a filled square for each 1"
+
+zarankiewicz-16-3:
+  image:
+    generated: zarankiewicz-16-3.svg
+    alt_text: "16 by 16 matrix of 0s and 1s with 128 1s and no 3 by 3 submatrix of 1s, drawn with a filled square for each 1"
+
+zarankiewicz-17-3:
+  image:
+    generated: zarankiewicz-17-3.svg
+    alt_text: "17 by 17 matrix of 0s and 1s with 138 1s and no 3 by 3 submatrix of 1s, drawn with a filled square for each 1"
+
+zarankiewicz-18-3:
+  image:
+    generated: zarankiewicz-18-3.svg
+    alt_text: "18 by 18 matrix of 0s and 1s with 150 1s and no 3 by 3 submatrix of 1s, drawn with a filled square for each 1"
+
+zarankiewicz-19-3:
+  image:
+    generated: zarankiewicz-19-3.svg
+    alt_text: "19 by 19 matrix of 0s and 1s with 164 1s and no 3 by 3 submatrix of 1s, drawn with a filled square for each 1"
+
+zarankiewicz-20-3:
+  image:
+    generated: zarankiewicz-20-3.svg
+    alt_text: "20 by 20 matrix of 0s and 1s with 180 1s and no 3 by 3 submatrix of 1s, drawn with a filled square for each 1"
+
+zarankiewicz-21-3:
+  image:
+    generated: zarankiewicz-21-3.svg
+    alt_text: "21 by 21 matrix of 0s and 1s with 193 1s and no 3 by 3 submatrix of 1s, drawn with a filled square for each 1"
+
+zarankiewicz-22-3:
+  image:
+    generated: zarankiewicz-22-3.svg
+    alt_text: "22 by 22 matrix of 0s and 1s with 210 1s and no 3 by 3 submatrix of 1s, drawn with a filled square for each 1"
+
+zarankiewicz-23-3:
+  image:
+    generated: zarankiewicz-23-3.svg
+    alt_text: "23 by 23 matrix of 0s and 1s with 225 1s and no 3 by 3 submatrix of 1s, drawn with a filled square for each 1"
+
+zarankiewicz-24-3:
+  image:
+    generated: zarankiewicz-24-3.svg
+    alt_text: "24 by 24 matrix of 0s and 1s with 240 1s and no 3 by 3 submatrix of 1s, drawn with a filled square for each 1"
+
+zarankiewicz-25-3:
+  image:
+    generated: zarankiewicz-25-3.svg
+    alt_text: "25 by 25 matrix of 0s and 1s with 248 1s and no 3 by 3 submatrix of 1s, drawn with a filled square for each 1"
+
+zarankiewicz-26-3:
+  image:
+    generated: zarankiewicz-26-3.svg
+    alt_text: "26 by 26 matrix of 0s and 1s with 260 1s and no 3 by 3 submatrix of 1s, drawn with a filled square for each 1"
+
+zarankiewicz-27-3:
+  image:
+    generated: zarankiewicz-27-3.svg
+    alt_text: "27 by 27 matrix of 0s and 1s with 270 1s and no 3 by 3 submatrix of 1s, drawn with a filled square for each 1"
+
+zarankiewicz-28-3:
+  image:
+    generated: zarankiewicz-28-3.svg
+    alt_text: "28 by 28 matrix of 0s and 1s with 308 1s and no 3 by 3 submatrix of 1s, drawn with a filled square for each 1"
+
+zarankiewicz-29-3:
+  image:
+    generated: zarankiewicz-29-3.svg
+    alt_text: "29 by 29 matrix of 0s and 1s with 291 1s and no 3 by 3 submatrix of 1s, drawn with a filled square for each 1"
+
+zarankiewicz-30-3:
+  image:
+    generated: zarankiewicz-30-3.svg
+    alt_text: "30 by 30 matrix of 0s and 1s with 330 1s and no 3 by 3 submatrix of 1s, drawn with a filled square for each 1"
+
+zarankiewicz-5-4:
+  image:
+    generated: zarankiewicz-5-4.svg
+    alt_text: "5 by 5 matrix of 0s and 1s with 22 1s and no 4 by 4 submatrix of 1s, drawn with a filled square for each 1"
+
+zarankiewicz-6-4:
+  image:
+    generated: zarankiewicz-6-4.svg
+    alt_text: "6 by 6 matrix of 0s and 1s with 31 1s and no 4 by 4 submatrix of 1s, drawn with a filled square for each 1"
+
+zarankiewicz-7-4:
+  image:
+    generated: zarankiewicz-7-4.svg
+    alt_text: "7 by 7 matrix of 0s and 1s with 42 1s and no 4 by 4 submatrix of 1s, drawn with a filled square for each 1"
+
+zarankiewicz-8-4:
+  image:
+    generated: zarankiewicz-8-4.svg
+    alt_text: "8 by 8 matrix of 0s and 1s with 51 1s and no 4 by 4 submatrix of 1s, drawn with a filled square for each 1"
+
+zarankiewicz-9-4:
+  image:
+    generated: zarankiewicz-9-4.svg
+    alt_text: "9 by 9 matrix of 0s and 1s with 61 1s and no 4 by 4 submatrix of 1s, drawn with a filled square for each 1"
+
+zarankiewicz-10-4:
+  image:
+    generated: zarankiewicz-10-4.svg
+    alt_text: "10 by 10 matrix of 0s and 1s with 74 1s and no 4 by 4 submatrix of 1s, drawn with a filled square for each 1"
+
+zarankiewicz-11-4:
+  image:
+    generated: zarankiewicz-11-4.svg
+    alt_text: "11 by 11 matrix of 0s and 1s with 86 1s and no 4 by 4 submatrix of 1s, drawn with a filled square for each 1"
+
+zarankiewicz-12-4:
+  image:
+    generated: zarankiewicz-12-4.svg
+    alt_text: "12 by 12 matrix of 0s and 1s with 100 1s and no 4 by 4 submatrix of 1s, drawn with a filled square for each 1"
+
+zarankiewicz-13-4:
+  image:
+    generated: zarankiewicz-13-4.svg
+    alt_text: "13 by 13 matrix of 0s and 1s with 117 1s and no 4 by 4 submatrix of 1s, drawn with a filled square for each 1"
+
+zarankiewicz-14-4:
+  image:
+    generated: zarankiewicz-14-4.svg
+    alt_text: "14 by 14 matrix of 0s and 1s with 129 1s and no 4 by 4 submatrix of 1s, drawn with a filled square for each 1"
+
+zarankiewicz-15-4:
+  image:
+    generated: zarankiewicz-15-4.svg
+    alt_text: "15 by 15 matrix of 0s and 1s with 143 1s and no 4 by 4 submatrix of 1s, drawn with a filled square for each 1"
+
+zarankiewicz-16-4:
+  image:
+    generated: zarankiewicz-16-4.svg
+    alt_text: "16 by 16 matrix of 0s and 1s with 160 1s and no 4 by 4 submatrix of 1s, drawn with a filled square for each 1"
+
+zarankiewicz-17-4:
+  image:
+    generated: zarankiewicz-17-4.svg
+    alt_text: "17 by 17 matrix of 0s and 1s with 173 1s and no 4 by 4 submatrix of 1s, drawn with a filled square for each 1"
+
+zarankiewicz-18-4:
+  image:
+    generated: zarankiewicz-18-4.svg
+    alt_text: "18 by 18 matrix of 0s and 1s with 189 1s and no 4 by 4 submatrix of 1s, drawn with a filled square for each 1"
+
+zarankiewicz-6-5:
+  image:
+    generated: zarankiewicz-6-5.svg
+    alt_text: "6 by 6 matrix of 0s and 1s with 33 1s and no 5 by 5 submatrix of 1s, drawn with a filled square for each 1"
+
+zarankiewicz-7-5:
+  image:
+    generated: zarankiewicz-7-5.svg
+    alt_text: "7 by 7 matrix of 0s and 1s with 44 1s and no 5 by 5 submatrix of 1s, drawn with a filled square for each 1"
+
+zarankiewicz-8-5:
+  image:
+    generated: zarankiewicz-8-5.svg
+    alt_text: "8 by 8 matrix of 0s and 1s with 57 1s and no 5 by 5 submatrix of 1s, drawn with a filled square for each 1"
+
+zarankiewicz-9-5:
+  image:
+    generated: zarankiewicz-9-5.svg
+    alt_text: "9 by 9 matrix of 0s and 1s with 72 1s and no 5 by 5 submatrix of 1s, drawn with a filled square for each 1"
+
+zarankiewicz-10-5:
+  image:
+    generated: zarankiewicz-10-5.svg
+    alt_text: "10 by 10 matrix of 0s and 1s with 84 1s and no 5 by 5 submatrix of 1s, drawn with a filled square for each 1"
+
+zarankiewicz-11-5:
+  image:
+    generated: zarankiewicz-11-5.svg
+    alt_text: "11 by 11 matrix of 0s and 1s with 98 1s and no 5 by 5 submatrix of 1s, drawn with a filled square for each 1"
+
+zarankiewicz-12-5:
+  image:
+    generated: zarankiewicz-12-5.svg
+    alt_text: "12 by 12 matrix of 0s and 1s with 114 1s and no 5 by 5 submatrix of 1s, drawn with a filled square for each 1"
+
+zarankiewicz-13-5:
+  image:
+    generated: zarankiewicz-13-5.svg
+    alt_text: "13 by 13 matrix of 0s and 1s with 132 1s and no 5 by 5 submatrix of 1s, drawn with a filled square for each 1"
+
+zarankiewicz-14-5:
+  image:
+    generated: zarankiewicz-14-5.svg
+    alt_text: "14 by 14 matrix of 0s and 1s with 150 1s and no 5 by 5 submatrix of 1s, drawn with a filled square for each 1"
+
+zarankiewicz-15-5:
+  image:
+    generated: zarankiewicz-15-5.svg
+    alt_text: "15 by 15 matrix of 0s and 1s with 171 1s and no 5 by 5 submatrix of 1s, drawn with a filled square for each 1"
+
+zarankiewicz-16-5:
+  image:
+    generated: zarankiewicz-16-5.svg
+    alt_text: "16 by 16 matrix of 0s and 1s with 192 1s and no 5 by 5 submatrix of 1s, drawn with a filled square for each 1"
+
+zarankiewicz-17-5:
+  image:
+    generated: zarankiewicz-17-5.svg
+    alt_text: "17 by 17 matrix of 0s and 1s with 204 1s and no 5 by 5 submatrix of 1s, drawn with a filled square for each 1"
+
+zarankiewicz-18-5:
+  image:
+    generated: zarankiewicz-18-5.svg
+    alt_text: "18 by 18 matrix of 0s and 1s with 224 1s and no 5 by 5 submatrix of 1s, drawn with a filled square for each 1"

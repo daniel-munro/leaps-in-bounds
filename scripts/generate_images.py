@@ -46,17 +46,19 @@ from certificates.families.isosceles_set import affine_dimension, is_isosceles_s
 from certificates.families.kissing_number import orbit_closure, read_symmetries, read_vectors
 from certificates.families.multicolor_ramsey import has_monochromatic_triangle
 from certificates.families.no_three_in_line import read_grid_points
+from certificates.families.nonoverlapping_code import first_overlap, read_code
 from certificates.families.rectilinear_crossing import orientation, read_integer_points, rectilinear_crossings
 from certificates.families.schur import has_monochromatic_sum
 from certificates.families.snake_in_the_box import is_snake, read_transitions, transition_vertices
 from certificates.families.sorting_network import network_depth, read_comparators
 from certificates.families.tammes import read_rational_vectors
 from certificates.families.ternary_covering_code import covered_syndromes, read_ternary_words
+from certificates.families.zarankiewicz import all_ones_rows, read_matrix
 from certificates.geometry import no_three_collinear, read_points
 from certificates.graphs import complement, diameter_at_most, edge_arrays, girth, read_graph
 from certificates.loading import load_certificates
 from certificates.values import Radical
-from certificates.witness import read_witness_data
+from certificates.witness import read_witness_data, witness_lines
 from utils import GENERATED_IMAGES_DIR
 
 #########
@@ -2248,6 +2250,34 @@ def render_binary_code(constant_id: str, n: int, d: int) -> Svg | None:
     return svg
 
 
+def render_nonoverlapping_code(constant_id: str, n: int) -> Svg | None:
+    """The codewords of the best known non-overlapping code, one per row in
+    increasing order, with a filled square for each 1, in side-by-side blocks
+    of rows when there are many. Drawn only for codes of at most 2048 bits in
+    all."""
+    cert = witness(constant_id, "lower")
+    if cert is None or cert["value"] * n > 2048:
+        return None
+    total, code = read_code(witness_lines(cert), n)
+    check(total == code.size == cert["value"], f"{constant_id}: wrong number of codewords")
+    check(first_overlap(code, n) is None, f"{constant_id}: codewords overlap")
+    words = [format(int(w), f"0{n}b") for w in code]
+    blocks = max(1, round(math.sqrt(len(words) / n)))
+    rows = math.ceil(len(words) / blocks)
+    gap = 1.0
+    width = blocks * n + (blocks - 1) * gap
+    svg = Svg(0, 0, width, rows)
+    cells, ones = [], []
+    for k, word in enumerate(words):
+        x0, y = (k // rows) * (n + gap), rows - 1 - k % rows
+        for i, bit in enumerate(word):
+            (ones if bit == "1" else cells).append(svg.rect(x0 + i + 0.06, y + 0.06, 0.88, 0.88))
+    radius = 1.5 if svg.scale >= 10 else 0.5
+    svg.add(svg.group(cells, fill=MUTED, rx=radius))
+    svg.add(svg.group(ones, fill=EDGE, rx=radius))
+    return svg
+
+
 def render_ternary_covering_code(constant_id: str, n: int, R: int) -> Svg | None:
     """The codewords of the best known covering code, one per row in increasing
     order, with a square colored by each coordinate's value (gray for 0), in
@@ -2277,6 +2307,32 @@ def render_ternary_covering_code(constant_id: str, n: int, R: int) -> Svg | None
     radius = 1.5 if svg.scale >= 10 else 0.5
     for v, color in enumerate([MUTED, PALETTE[0], PALETTE[1]]):
         svg.add(svg.group(cells[v], fill=color, rx=radius))
+    return svg
+
+
+########################
+# Zarankiewicz numbers #
+########################
+
+def render_zarankiewicz(constant_id: str, n: int, t: int) -> Svg | None:
+    """The best known n x n matrix with no t x t submatrix of 1s, with a
+    filled square for each 1."""
+    cert = witness(constant_id, "lower")
+    if cert is None:
+        return None
+    masks = read_matrix(read_witness_data(cert), n)
+    check(sum(m.bit_count() for m in masks) == cert["value"], f"{constant_id}: wrong number of 1s")
+    check(all_ones_rows(masks, t) is None, f"{constant_id}: has a {t} x {t} submatrix of 1s")
+    if exact_value(constant_id) is not None:
+        check(cert["value"] == exact_value(constant_id), f"{constant_id}: witness isn't optimal")
+    svg = Svg(0, 0, n, n)
+    cells, ones = [], []
+    for i, mask in enumerate(masks):
+        for j in range(n):
+            (ones if mask >> j & 1 else cells).append(svg.rect(j + 0.06, n - 1 - i + 0.06, 0.88, 0.88))
+    radius = 1.5 if svg.scale >= 10 else 0.5
+    svg.add(svg.group(cells, fill=MUTED, rx=radius))
+    svg.add(svg.group(ones, fill=EDGE, rx=radius))
     return svg
 
 
@@ -2331,6 +2387,8 @@ FAMILIES: dict[str, tuple[str, Callable[[str], Svg | None]]] = {
     "unit-distance": ("unit-distance-", lambda c: render_unit_distance(c, *ints(c, "unit-distance-"))),
     "binary-code": ("binary-code-", lambda c: render_binary_code(c, *ints(c, "binary-code-"))),
     "ternary-covering-code": ("ternary-covering-code-", lambda c: render_ternary_covering_code(c, *ints(c, "ternary-covering-code-"))),
+    "binary-nonoverlapping-code": ("binary-nonoverlapping-code-", lambda c: render_nonoverlapping_code(c, *ints(c, "binary-nonoverlapping-code-"))),
+    "zarankiewicz": ("zarankiewicz-", lambda c: render_zarankiewicz(c, *ints(c, "zarankiewicz-"))),
 }
 
 

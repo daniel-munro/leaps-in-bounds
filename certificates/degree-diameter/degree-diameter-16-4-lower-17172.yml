@@ -1,0 +1,11 @@
+constant: degree-diameter-16-4
+bound: lower
+value: 17172
+kind: witness
+witness:
+  format: sparse6
+  file: degree-diameter-16-4-lower-17172.s6.xz
+submitted_by: DreamingOfClouds
+date: 2026-12-07
+source: yugeswardeenoo-2026-12-06
+notes: 'Dharunish Yugeswardeenoo''s graph deg16_diam4_n17172.txt in the Zenodo record https://doi.org/10.5281/zenodo.24894895 (6 December 2026, CC BY 4.0; SHA-256 of the file eee415c6db5b89bac99a889147eeb9f044813a1a69b58b0519bda21e0a6901ba, whose MD5 matches the record''s listing), given as one line per vertex, the vertex followed by its neighbours, numbered from 0. Converted to sparse6 in the same numbering and compressed with xz; the sparse6 was decoded again and compared with the list edge by edge. Maximum degree 16 and diameter exactly 4 on 17172 vertices, checked on the deposited list by a separate C program (simple and symmetric, breadth-first search from every vertex, 6 s). The record doesn''t say how the graph was found. Converted and checked by Claude Opus 5.5, an AI agent; the record''s own checker wasn''t run.'

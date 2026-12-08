@@ -1,0 +1,11 @@
+constant: degree-diameter-10-4
+bound: lower
+value: 2699
+kind: witness
+witness:
+  format: sparse6
+  file: degree-diameter-10-4-lower-2699.s6
+submitted_by: DreamingOfClouds
+date: 2026-12-07
+source: yugeswardeenoo-2026-12-06
+notes: 'Dharunish Yugeswardeenoo''s graph deg10_diam4_n2699.txt in the Zenodo record https://doi.org/10.5281/zenodo.24894895 (6 December 2026, CC BY 4.0; SHA-256 of the file 2b7ba4c9c33e4d93456fb2a653d53d19038288b1fa5ae4f6b21388ed6b6f10b1, whose MD5 matches the record''s listing), given as one line per vertex, the vertex followed by its neighbours, numbered from 0. Converted to sparse6 in the same numbering; the sparse6 was decoded again and compared with the list edge by edge. Maximum degree 10 and diameter exactly 4 on 2699 vertices, checked on the deposited list by a separate C program (simple and symmetric, breadth-first search from every vertex, 0.2 s). The record doesn''t say how the graph was found. Converted and checked by Claude Opus 5.5, an AI agent; the record''s own checker wasn''t run.'

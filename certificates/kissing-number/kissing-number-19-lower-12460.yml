@@ -1,0 +1,11 @@
+constant: kissing-number-19
+bound: lower
+value: 12460
+kind: witness
+witness:
+  format: vectors
+  file: kissing-number-19-lower-12460.txt.xz
+submitted_by: himin397
+date: 2026-12-07
+source: li-2026
+notes: "Integer realization of Li's construction (Section 4), whose diagonal points have tail entries sqrt(2/3) and whose three kinds of points have squared norms 8, 19 + mu^2 and 18. The body, Cohn and Li's 10668 points mapped into R^19 by the paper's isometry, has integer coordinates and is scaled by 517021, to squared norm 2138485715528. The 768 axis points and 1024 diagonal points use the paper's words (Table 5) and marks, with new weights of that squared norm. Axis points have entries 330667, 330667, 330668, 330672, 330673, 330674, 330675 (eight times) and 330676 on the fifteen unmarked head coordinates in increasing order, 246869 at the mark and 661340 on the tail axis. Diagonal points have entries 344634 (six times), 344635, 344644, 344645 and 344646 (seven times) on the sixteen head coordinates in increasing order and 281691, 281692, 281693 on the tail. Relative to the body's squared norm 8, these are near the weights 0.63957, 0.47748 and 1.27915 (axis) and 0.66659 and 0.54484 (diagonal), chosen by a numerical optimization so that every pair with a new point has cosine below 1/2 by about 6e-5, instead of the paper's weights, which put body and diagonal points at exactly 1/2. The integer entries are those weights times 517021, adjusted by at most 6 to make the norms equal, at the first scale below 2^19 where that worked. The largest cosine of a pair with a new point is 0.49996. Found and checked on all pairs by Claude Opus 5.5, an AI agent."

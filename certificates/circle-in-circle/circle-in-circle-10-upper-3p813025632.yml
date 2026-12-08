@@ -1,0 +1,21 @@
+constant: circle-in-circle-10
+bound: upper
+value: '3.813025632'
+kind: witness
+witness:
+  format: points
+  data: |
+    -1.00000000000399397726, 2.6292799780401813124
+    -2.4945099485619848333, 1.30020510668694245271
+    1.00000000000018095163, 2.6292799780401813124
+    -2.72806993490065633056, -0.68611051093411625187
+    -0.59624237215943982396, 0.6704589607011604108
+    2.49450994855817180767, 1.30020510668694245271
+    -1.58261770950977340311, -2.32560409108231370224
+    0.73283249919761206137, -0.82405098785683044524
+    2.72806993490065633056, -0.68611051093030322624
+    0.36283202327589483361, -2.78952793959881445947
+submitted_by: DreamingOfClouds
+date: 2026-12-07
+source: packomania-cci
+notes: 'The best known packing, with the coordinates from Packomania (https://www.packomania.com/cci/txt/cci10.txt, retrieved 2026-12-07, 12 decimal places, for circles of radius 0.262258924190 in a unit circle); the literature data credits this packing to Pirl (1969) (pirl-1969). The centers were divided by that radius exactly, scaled by 2/d (1 + 10^-14), where d is the smallest distance between them, and rounded to 20 decimal places. The radius 3.813025632 is the value recorded in the literature data, Packomania''s ratio rounded up to 9 decimals; this witness''s largest center norm plus 1 is below it. Checked in exact rational arithmetic (every center within 3.813025632 - 1 of the origin, every pair at least 2 apart) by a separate script and by this family''s checker. Converted by Claude Opus 5.5, an AI agent.'

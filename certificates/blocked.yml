@@ -10,15 +10,6 @@
 #
 # A search that fell short of a record belongs in notes/<family>.md, not here.
 
-- constants: [kissing-number-19, kissing-number-21]
-  bound: lower
-  reason: needs-format
-  checked: 2026-10-30
-  detail: >-
-    The Cohn-Li records use irrational coordinates, and kissing number
-    witnesses must have integer coordinates up to scaling (#26). Lattice
-    witnesses certify weaker bounds.
-
 - constants: [disk-covering-5, disk-covering-6, disk-covering-8, disk-covering-10,
     disk-covering-11, disk-covering-12, disk-covering-13, disk-covering-14, disk-covering-15,
     disk-covering-16, disk-covering-17, disk-covering-18, disk-covering-20,

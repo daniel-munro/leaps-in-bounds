@@ -1,0 +1,27 @@
+constant: zarankiewicz-17-2
+bound: lower
+value: 74
+kind: witness
+witness:
+  format: matrix
+  data: |
+    00001010000000101
+    00000100100001100
+    01100001000000001
+    10010111000000000
+    01010000000100100
+    00100010010001000
+    00010000000011001
+    00000100001000011
+    00000001011000100
+    00000010001110000
+    01000010100000010
+    00111000101000000
+    01001100010010000
+    00001001000101010
+    10000000110100001
+    11000000001001000
+    10100000000010110
+submitted_by: daniel-munro
+date: 2026-12-08
+notes: "Found by Claude Opus 5.5 by simulated annealing over 17 x 17 matrices of 0s and 1s, flipping one entry at a time, with a penalty for each 2 x 2 submatrix of 1s."

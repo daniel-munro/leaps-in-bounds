@@ -87,9 +87,10 @@ kissing-number:
 
 degree-diameter:
   status: complete
-  reviewed: 2026-11-30
-  sources: [comellas-degree-diameter-table, ejc-ds14-degree-diameter, loz-pineda-2010, rajiv-2026-07, rajiv-2026-08, rajiv-2026-09b, rajiv-2026-09c, rajiv-2026-09d, rajiv-2026-10, yugeswardeenoo-2026-10-25, yugeswardeenoo-2026-11-23, yugeswardeenoo-2026-11-27, de-messieres-2026-11-27, mizuno-2026-11-26, taghiyev-2026, lakhotia-et-al-2023, isham-et-al-2026]
+  reviewed: 2026-12-07
+  sources: [comellas-degree-diameter-table, ejc-ds14-degree-diameter, loz-pineda-2010, rajiv-2026-07, rajiv-2026-08, rajiv-2026-09b, rajiv-2026-09c, rajiv-2026-09d, rajiv-2026-10, yugeswardeenoo-2026-10-25, yugeswardeenoo-2026-11-23, yugeswardeenoo-2026-11-27, de-messieres-2026-11-27, mizuno-2026-11-26, taghiyev-2026, lakhotia-et-al-2023, isham-et-al-2026, rajiv-2026-12-02, yugeswardeenoo-2026-12-03, rajiv-2026-12-04, yugeswardeenoo-2026-12-06]
   gaps:
+  - "The update of 2026-12-07 compared Comellas' table as last changed December 5, 2026 (degrees 3 to 16) with the history, read the entry pages for diameters 3 to 6 (changed up to December 6), and added the Zenodo deposits of Rajiv and Yugeswardeenoo from December 2 to 6 found from them and from Zenodo's listing of Yugeswardeenoo's records. Other authors' deposits and repositories (Taghiyev, Bhakar, Mizuno, de Messieres, Hashimoto and others) weren't searched after November 30 beyond what the table shows, and degrees 17 to 20 weren't rechecked."
   - "Dinneen-Hafner 1994 cells credited to unknown authors were left out (#49)."
   - "Comellas' entry pages for orders above about 20,000 keep no history for diameters 7 to 10, so 2026 steps there come only from dated deposits; table values that Rajiv's papers list as previous bounds, such as (8,7) 135621, (9,7) 286770, (11,7) 1031240, (7,9) 1223050 and (9,8) 1697688, have no identified finder and are missing."
   - "Gupta's (6,6) entry of 2026-09-08 is shown in the table with order 2794, a typo; its order is unknown and it isn't in the history. The table's (6,6) 8802 is a typo for 8082 (the deposited graph), which the history uses. The (8,6) entry page likewise shows 40537, a typo for the 40637 of the table and of Yugeswardeenoo's own file deg8_diam6_n40637.txt."
@@ -496,3 +497,22 @@ ternary-covering-code:
   - "Dates: journal papers are dated by their received dates where printed. Hämäläinen-Rankinen (received 1987, but citing 1989 issues) and Östergård-Hämäläinen (research report of March 1993, journal version received 1993-11-18) are dated 1991 and 1993-03; Östergård's 1994 table already has their 1356 for K3(9,1). Habsieger's JTNB note is dated 1996, since it was cited as a preprint in January 1996."
   - "Gijswijt and Polak's bounds (2025) come from semidefinite programs solved numerically, not verified rigorously; K3(10,4) >= 18 rounds up 17.9976. Rows for bounds announced in Kéri's update list before their paper appeared (Haas 2006, Lang-Quistorff-Schneider, Linderoth-Margot-Thain, Haas-Halupczok-Schlage-Puchta, Colbourn et al.) are dated by the update."
   - "arXiv was searched through 2026-12-04. Florath (arXiv:2606.09600) formalizes known bounds in Lean without improving any; Marosi (arXiv:2608.19872) treats only q >= 5."
+
+binary-nonoverlapping-code:
+  status: partial
+  reviewed: 2026-12-07
+  sources: [levenshtein-1970, bilotta-pergola-pinzani-2011, chee-kiah-purkayastha-wang-2012, chee-kiah-purkayastha-wang-2013, stanovnik-moskon-mraz-2023]
+  gaps:
+  - "Levenshtein's 1964 paper (Problemy Kibernetiki 12, 125-136) wasn't read: no online copy was found. Levenshtein 1970 says it used the codes W_k(n) and proved S(n) < 2^n/((1 + sqrt 2)(n - 1)), so it may be the first source of the lower bounds here and of weaker upper bounds; both are credited to Levenshtein 1970 until it's read."
+  - "Gilbert, Synchronization of binary messages (IRE Trans. Inf. Theory 6, 1960, 470-477) wasn't read (paywalled). It may give earlier codes of this kind."
+  - "General upper bounds that never beat Levenshtein's 1970 bound for n <= 35 get no rows: Chee et al.'s 2^n/(2n - 1), Blackburn's version of it (arXiv:1303.1026) and the finite bound in Blackburn's arXiv:2611.21913, whose main result is asymptotic. Bajic 2007 wasn't read; Bilotta et al. quote its code sizes, which are smaller than Levenshtein's. Other papers checked found nothing for binary codes of these lengths: Qin-Chen-Luo arXiv:2309.08915, Wang-Wang arXiv:2108.06934, Levy-Yaakobi arXiv:1804.05371 and Stanovnik et al. arXiv:2410.18458."
+  - "Govindest's exact search for n = 30 to 34 (Zenodo doi:10.5281/zenodo.24841553 and github.com/Govindest/nonoverlap-30 v1.3.0) is unrefereed and isn't recorded as literature; it can be submitted as certificates."
+zarankiewicz:
+  status: complete
+  reviewed: 2026-12-08
+  sources: [reiman-1958, sierpinski-1964-problems, guy-1967, guy-1969, nowakowski-1978, oeis-a006616, griggs-ouyang-1997, balbuena-2007, damasdi-heger-szonyi-2013, dybizbanski-dzido-radziszowski-2013, collins-2015, collins-et-al-2016, oeis-a339635, tan-2022, anu-extremal-girth-6, padhi-2026, wei-2026, davies-2026-zarankiewicz, davies-2026-hexagon, davies-2026-zarankiewicz-24]
+  gaps:
+  - "Sierpiński 1951 and Čulík 1955 weren't read (no copy found); their values are cited through Guy 1967. Nor were the Polish original of Sierpiński's problem book, Guy's 1968 Tihany paper (the published version of his 1967 research paper) or Griggs and Ouyang 1997, which is cited through Balbuena et al. 2007."
+  - "Roman 1975 tabulates only t = 2 and 3 with Guy's values. Its general upper bound, like those of Kővári, Sós and Turán (1954) and Reiman (1958), gets no rows where no source states the number, such as z(30;3) and z(n;2) for 33 <= n <= 39."
+  - "Rowshan and Gholami (arXiv:2108.03572) state z(17;3) = 141, misreading Collins et al.'s upper bound; it gets no row. Collins et al.'s Table 7 gives z(10;6) = 95, which can't be right (the closed form gives 91); t = 6 isn't tracked."
+  - "Davies, Gill and Horsley (arXiv:2411.18842) and the 2026 preprints on rectangular K_{3,3} cases (arXiv:2605.01120, 2608.08154, 2608.08549, 2608.26603) improve no square value. Sadhu (arXiv:2608.01606) bounds z(43;2), outside the range tracked, and withdrew it in v3."

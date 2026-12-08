@@ -10,6 +10,7 @@
 ## Upper bounds in Lean
 
 - Hull argument (`Proofs/HeilbronnHull.lean`), for n = 10 to 36, below Kung's and Goldberg's 1/(n - 1): with h hull vertices, the triangulation gives 2n - h - 2 triangles (b <= 1/(2n - h - 2)), and the hull polygon has L1 perimeter at most 4, so an ear of area at most 8/h^2. The bound is max over h of min(1/(2n - h - 2), 8/h^2), e.g. 1/10 for n = 10 and 1/50 for n = 36, of order 1/(2n - 4 sqrt(n)). For n = 9 it gives only 1/8. Sharper ear bounds for convex h-gons in the square (the regular-polygon value is far smaller than 8/h^2) would improve every n.
+- Cubic hull argument (`Proofs/HeilbronnCubic.lean`, reusing `Proofs/HeilbronnHull.lean`), for n = 9 to 35: uses the cubic ear bound 32/h^3 (Theorem 1.1 of S. Trela, *"The smallest vertex triangle in a fixed polygon"*, arXiv:2611.33233) in place of 8/h^2. With the same 2n - h - 2 triangulation count, this gives max over h of min(1/(2n - h - 2), 32/h^3). Trela's paper doesn't tabulate these finite bounds.
 - Easy target not done: Kung's H(n) <= 1/(n - 1) for n >= 9 (via Goldberg 1972: some point is inside the square, since a side can't hold three points, and the lines from it through the other points cut the square into n - 1 pieces). For n <= 14, H(n) <= H(8) = (√13 - 1)/36 is stronger, given a proof for n = 8.
 - Upper bounds for n = 5 to 8 need Lean proofs that haven't been found (see `certificates/blocked.yml`).
 

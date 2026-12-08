@@ -6,6 +6,7 @@
 - Exact witnesses work for n = 1, 2, 3, 4, 6, 7, 18 and 19: each coordinate was recognized as a + b√m with small rational a, b (m = 2 or 3), then checked exactly at the known optimal radius. Packomania's packings of 18 and 19 both have radius 1 + √2 + √6, with coordinates in Q(√3).
 - n = 13 (R = 2 + √5, proved optimal by Fodor) has an outer ring of 10 centers at distance 1 + √5 from the origin in 5-fold symmetry, so its coordinates involve sin 36° = √(10 − 2√5)/4, which isn't a sum of rational multiples of square roots. It therefore needs a rounded decimal witness; an exact one would need a witness format with nested radicals (a checker change).
 - For the other n, decimals work: scale the packing up by 1 + 10^-8, round centers to 9 places and round the radius up to 8 places, about 4 × 10^-8 above the record.
+- The literature values (Packomania's ratio rounded up to 9 decimals) can be reached too, but only with less slack: divide by the 12-decimal radius, scale by 2/d (1 + 10^-14) with d the smallest distance, and round to 20 places. The margin left was as small as 1.5 × 10^-12 (n = 20); scaling by 1 + 10^-11 and rounding to 15 places failed for n = 20, 26 and 32, and 1 + 10^-25 failed the distances after rounding.
 
 ## Lean lower-bound proofs
 

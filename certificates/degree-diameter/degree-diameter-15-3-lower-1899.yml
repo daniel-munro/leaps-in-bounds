@@ -1,0 +1,11 @@
+constant: degree-diameter-15-3
+bound: lower
+value: 1899
+kind: witness
+witness:
+  format: sparse6
+  file: degree-diameter-15-3-lower-1899.s6
+submitted_by: DreamingOfClouds
+date: 2026-12-07
+source: yugeswardeenoo-2026-12-06
+notes: 'Dharunish Yugeswardeenoo''s graph deg15_diam3_n1899.txt in the Zenodo record https://doi.org/10.5281/zenodo.24894895 (6 December 2026, CC BY 4.0; SHA-256 of the file 4a9c4d35983b524bfcbd7256def4b7e9cc590b05e6f61f0aee909d2475a6c542, whose MD5 matches the record''s listing), given as one line per vertex, the vertex followed by its neighbours, numbered from 0. Converted to sparse6 in the same numbering; the sparse6 was decoded again and compared with the list edge by edge. Maximum degree 15 and diameter exactly 3 on 1899 vertices, checked on the deposited list by a separate C program (simple and symmetric, breadth-first search from every vertex, 0.1 s). The record doesn''t say how the graph was found. Converted and checked by Claude Opus 5.5, an AI agent; the record''s own checker wasn''t run.'

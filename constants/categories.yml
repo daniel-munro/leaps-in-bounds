@@ -24,6 +24,7 @@
     - coil-in-the-box
     - degree-diameter
     - snake-in-the-box
+    - zarankiewicz
 
 - msc: "05D"
   name: "Extremal combinatorics"
@@ -84,3 +85,4 @@
   families:
     - binary-code
     - ternary-covering-code
+    - binary-nonoverlapping-code

@@ -1,0 +1,12 @@
+constant: book-ramsey-4-7
+bound: upper
+value: 23
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.BookRamseyGap34
+  theorem: LeapsInBounds.Proofs.BookRamseyGap34.upper_4_7
+submitted_by:
+  github: iFrav
+  name: Ruslan Varfolomeev
+date: 2026-12-07
+notes: Specialization at n = 7 of the existing gap-three theorem upperBound_sub_three in BookRamseyGap34 (n - 1 = 6 is not a square). The bound itself is from the literature (Lidický, McKinley, Pfender and Van Overberghe); no new bound is claimed. Submitted by Ruslan Varfolomeev. The specialization was added and checked by an AI agent (Claude, Fable 5.2).

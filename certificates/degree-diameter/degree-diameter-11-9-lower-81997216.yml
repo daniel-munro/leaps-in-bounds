@@ -1,0 +1,16 @@
+constant: degree-diameter-11-9
+bound: lower
+value: 81997216
+kind: witness
+witness:
+  format: cayley-metacyclic
+  data:
+    M: 224
+    N: 366059
+    r: 293268
+    connection_set: [[5, 194437], [13, 351204], [24, 106263], [85, 331993], [105, 129370], [112, 118121],
+                     [119, 359248], [139, 86786], [200, 272897], [211, 187167], [219, 157707]]
+submitted_by: DreamingOfClouds
+date: 2026-12-07
+source: yugeswardeenoo-2026-11-08
+notes: 'A Cayley graph of the metacyclic group of order 224 x 366059 = 81997216, 11-regular with diameter 9, found by Dharunish Yugeswardeenoo. From deg11_diam9_n81997216.json in the Zenodo record https://doi.org/10.5281/zenodo.24064364 (8 November 2026, CC BY 4.0; SHA-256 of the file b0207d6e87c6fc454a36471ec5459d1bdef5a958ff6110d474d02b1f73e25bc3, whose MD5 matches the record''s listing), which gives the group Z_m x|_r Z_n with m = 366059, n = 224, r = 9917, the product (i, j)(p, s) = (i + p r^j mod m, j + s mod n), elements numbered j m + i, and half of the connection set: 5 generators and one involution, the inverses left implicit. This format has [x, y][u, v] = [x + u, y r^u + v], so here M = n, N = m, r is the inverse of 9917 modulo m, and each (i, j) became [j, i r^j mod m], which is an isomorphism of the two groups (checked on 2000 random pairs). The connection set here is the whole set of 11 elements, with the inverses (-i r^(-j), -j) added. Searches from the identity in the record''s convention and in this format''s, by two separate C programs, gave the same layer sizes [1, 11, 110, 1100, 11000, 109955, 1091578, 10144683, 52150848, 18487930]. Converted and checked by Claude Opus 5.5, an AI agent; the record doesn''t say how the graph was found.'

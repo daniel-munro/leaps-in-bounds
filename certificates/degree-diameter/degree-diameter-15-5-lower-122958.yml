@@ -1,0 +1,13 @@
+constant: degree-diameter-15-5
+bound: lower
+value: 122958
+kind: witness
+witness:
+  format: generator
+  file: degree-diameter-15-5-lower-122958.py
+  output: sparse6
+  output_sha256: "495a1c6730bc94f760b1ad0f36d6b77d74986a9b0e1f612f6341acbc7f1dc9eb"
+submitted_by: DreamingOfClouds
+date: 2026-12-07
+source: rajiv-2026-12-04
+notes: 'Rishabh Rajiv''s 15-regular graph of diameter 5 on 122958 vertices, from the Zenodo record https://doi.org/10.5281/zenodo.24817972 (4 December 2026, CC BY 4.0). Its 922185 edges are too many for sparse6 within the size limit, so the generator builds it from the record''s description record_15_5_122958.json (SHA-256 08eca7192af2582d197253e17dcd84633752c836fc9e026ffb4964ef70664521, as in the record''s SHA256SUMS), whose parameters it copies: a lift with fibre GF(3)^5 of a 5-regular base graph on 506 vertices, itself a lift of a 2-vertex graph with voltages in Z_23 x|_2 Z_11, where each dart carries an invertible matrix M and a vector d and joins x to M x + t d for t = 0, 1, 2. The generator was written from the JSON file and the record''s verify_15_5_122958.py, which was read as text, not run. It uses only the standard library and runs in about 3 s. Its output, decoded, has exactly the edge set of the record''s edge list record_15_5_122958.edges.gz (SHA-256 cbac98ce796842d61bcda4c5bb8a134f7b716ccbfc42cec686d32ac40342cc4a, as in SHA256SUMS) in the same numbering, and a separate C program found that edge list simple, 15-regular and of diameter exactly 5 by a breadth-first search from every vertex. The record says the graph was found with the help of Gemini 4 Neon. Generator written and checked by Claude Opus 5.5, an AI agent.'

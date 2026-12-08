@@ -16,7 +16,7 @@ Proves two parameterized upper-bound families against
 - Gap four: `R(B_{n-4}, B_n) ≤ 4n - 7` for even `n ≥ 6` whenever an odd prime
   `q ≠ 17` divides `4n + 9` (yielding `(4, 8) ≤ 25` and `(6, 10) ≤ 33`).
 - Gap three: `R(B_{n-3}, B_n) ≤ 4n - 5` for `n ≥ 4` with `n - 1` nonsquare
-  (yielding `(5, 8) ≤ 27`, `(6, 9) ≤ 31`, and `(8, 11) ≤ 39`).
+  (yielding `(4, 7) ≤ 23`, `(5, 8) ≤ 27`, `(6, 9) ≤ 31`, and `(8, 11) ≤ 39`).
 
 The codegree-rigidity and trace methods extend Dai and Lin (arXiv:2606.07214)
 and Kalfus and Lidický (arXiv:2606.05629).
@@ -406,6 +406,13 @@ theorem upper_4_8 : UpperBound 4 8 25 :=
 
 theorem upper_6_10 : UpperBound 6 10 33 :=
   upperBound_sub_four 10 7 (by decide) (by decide) (by decide) (by decide) (by decide) (by decide)
+
+theorem upper_4_7 : UpperBound 4 7 23 :=
+  upperBound_sub_three 7 (by decide) (by
+    rintro ⟨j, hj⟩
+    by_cases h : j ≤ 2
+    · have := Nat.mul_self_le_mul_self h; omega
+    · have := Nat.mul_self_le_mul_self (show 3 ≤ j by omega); omega)
 
 theorem upper_5_8 : UpperBound 5 8 27 :=
   upperBound_sub_three 8 (by decide) (by

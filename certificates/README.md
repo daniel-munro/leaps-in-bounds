@@ -48,7 +48,16 @@ lean:
 
 `submitted_by` credits whoever submits the certificate. The site credits a bound's discovery to its earliest record, so a certificate for a bound from the literature doesn't need to cite it: it's matched by the bound. `source` is only for saying where a construction or proof was taken from, as background. Say in `notes` how a new construction or proof was found, including whether an AI agent found it.
 
-If you can't open a pull request, for example because you don't have a GitHub account, you can email a certificate to the maintainer, who will check it and submit it for you. It's then credited by name, with an optional affiliation, which the site shows without a link:
+To be shown by your name rather than your username, linked to your GitHub account, give both, with an optional affiliation:
+
+```yaml
+submitted_by:
+  github: your-username
+  name: Jane Doe
+  affiliation: Example Corp   # optional
+```
+
+If you can't open a pull request, for example because you don't have a GitHub account, you can email a certificate to the maintainer, who will check it and submit it for you. It's then credited by name, with an optional affiliation and no username, which the site shows without a link:
 
 ```yaml
 submitted_by:
@@ -663,6 +672,41 @@ witness:
   - '1201'
 ```
 
+### Binary non-overlapping codes: `binary-nonoverlapping-code-{n}`
+
+Formal statements are in [`formal/LeapsInBounds/Statements/NonOverlappingCode.lean`](../formal/LeapsInBounds/Statements/NonOverlappingCode.lean). A binary non-overlapping (or cross-bifix-free) code of length `n` is a set of words in `{0, 1}^n` such that no nonempty proper prefix of a word is a suffix of a word, the same word or another.
+
+- `LowerBound n k` means `S(n) >= k`: some binary non-overlapping code of length `n` has at least `k` words.
+- `UpperBound n k` means `S(n) <= k`: every such code has at most `k` words.
+
+Witnesses can certify lower bounds only. A witness for `S(n) >= k` uses `format: codewords`: exactly `k` distinct words of `n` digits `0` or `1`, separated by whitespace, such that no nonempty proper prefix of a word is a suffix of a word. For example, `S(6) >= 3`:
+
+```
+001011 001101 001111
+```
+
+The witness is read as a stream, so a [generator](#generators) can print codes of any size, one word per line. For each length `l` from 1 to `n - 1`, the checker sorts the prefixes of length `l` and looks up every suffix of length `l` among them, which takes about 10 seconds for the 7.5 million words of a code of length 30.
+
+### Zarankiewicz numbers: `zarankiewicz-{n}-{t}`
+
+Formal statements are in [`formal/LeapsInBounds/Statements/Zarankiewicz.lean`](../formal/LeapsInBounds/Statements/Zarankiewicz.lean). `z(n; t)` is the largest number of 1s in an `n × n` matrix of 0s and 1s with no `t × t` submatrix of 1s, on any `t` rows and any `t` columns.
+
+- `LowerBound n t k` means `z(n; t) >= k`: some such matrix has at least `k` 1s.
+- `UpperBound n t k` means `z(n; t) <= k`: every such matrix has at most `k` 1s.
+
+Witnesses can certify lower bounds only. A witness for `z(n; t) >= k` uses `format: matrix`: `n` rows of `n` digits `0` or `1`, separated by whitespace, with exactly `k` 1s, no `t` rows of which share `t` columns of 1s. For example, `z(3; 2) >= 6`:
+
+```yaml
+witness:
+  format: matrix
+  data: |
+    110
+    101
+    011
+```
+
+The checker chooses rows in increasing order, keeping the columns they share, and abandons a choice once fewer than `t` columns remain.
+
 ## Checking locally
 
 To run the checkers on certificates, give their IDs:
@@ -702,4 +746,4 @@ The bounds are marked with their reason in [`unverified_bounds.json`](https://le
 ## Known gaps
 
 - Values are integers, decimals or sums of rational multiples of square roots for now. Other real values, such as most known square packings and disk coverings, will need more general exact arithmetic (such as nested square roots or roots of polynomials).
-- Kissing number witnesses must have integer coordinates (up to scaling). Some record configurations, such as those in dimensions 17 to 21, need irrational coordinates, so they can't be submitted yet.
+- Kissing number witnesses must have integer coordinates (up to scaling). A record configuration with irrational coordinates can't be submitted until it has an integer equivalent.

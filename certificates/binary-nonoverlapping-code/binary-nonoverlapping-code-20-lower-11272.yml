@@ -1,0 +1,12 @@
+constant: binary-nonoverlapping-code-20
+bound: lower
+value: 11272
+kind: witness
+witness:
+  format: generator
+  file: binary-nonoverlapping-code-20-lower-11272.py
+  output: codewords
+  output_sha256: 40591a2b6216a131fbe1815c2ff47cfe12a0844fcbfe5c17ec534a7931b941c6
+submitted_by: daniel-munro
+date: 2026-12-07
+notes: 'The code that Proposition 10 of Stanovnik, Moškon and Mraz (arXiv:2307.12593) builds from their optimal solution of the integer program SQN, in their repository github.com/magdevska/nono-codes. Claude Opus 5.5 found the description as words 0 b_1 ... b_m with blocks 1, 01, 001 and 00011, checked it against Proposition 10, and wrote the generator.'

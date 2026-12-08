@@ -1,0 +1,31 @@
+constant: circle-in-circle-20
+bound: upper
+value: '5.122320737'
+kind: witness
+witness:
+  format: points
+  data: |
+    -1.00000000000257116037, -3.99919095051285866059
+    1.00000000000257116037, -3.99919095051285866059
+    -2.7646162739677548994, -3.05784648345554077212
+    2.7646162739677548994, -3.05784648345554077212
+    -1.00000000000257116037, -1.99919095051283866059
+    1.00000000000257116037, -1.99919095051283866059
+    -3.87848686830973657576, -1.39673471747879995401
+    3.87848686830973657576, -1.39673471747879995401
+    -2.16152453645169710139, -0.37104453472752591112
+    2.16152453645169710139, -0.37104453472752591112
+    0, 0
+    -4.07942477221482046965, 0.59314567058059248182
+    4.07942477221482046965, 0.59314567058059248182
+    -1.54079745152095177039, 1.53019134912505433229
+    1.54079745152095177039, 1.53019134912505433229
+    -3.32013247314944282618, 2.44340922061990468754
+    3.32013247314944282618, 2.44340922061990468754
+    0, 2.80531613258426048934
+    -1.77933502162849105579, 3.7185340040791108446
+    1.77933502162849105579, 3.7185340040791108446
+submitted_by: DreamingOfClouds
+date: 2026-12-07
+source: packomania-cci
+notes: 'The best known packing, with the coordinates from Packomania (https://www.packomania.com/cci/txt/cci20.txt, retrieved 2026-12-07, 12 decimal places, for circles of radius 0.195224011019 in a unit circle); the literature data credits this packing to Goldberg (1971) (goldberg-1971). The centers were divided by that radius exactly, scaled by 2/d (1 + 10^-14), where d is the smallest distance between them, and rounded to 20 decimal places. The radius 5.122320737 is the value recorded in the literature data, Packomania''s ratio rounded up to 9 decimals; this witness''s largest center norm plus 1 is below it. Checked in exact rational arithmetic (every center within 5.122320737 - 1 of the origin, every pair at least 2 apart) by a separate script and by this family''s checker. Converted by Claude Opus 5.5, an AI agent.'

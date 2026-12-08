@@ -1702,6 +1702,41 @@ yugeswardeenoo-2026-11-27:
   notes: "(6,8) 80190, (6,10) 1407672, (7,8) 267512, (11,6) 191656, (14,5) 95790 and (15,5) 103434. The table's legend lists this deposit as (16,5) rather than (15,5); the deposit holds no (16,5) graph."
   added_by: nagayamath
 
+comellas-2026-12-01:
+  string: "Francesc Comellas, December 1, 2026, as listed in his table of largest known (Δ,D)-graphs"
+  date: "2026-12-01"
+  url: "https://web.mat.upc.edu/francesc.comellas/delta-d/desc_g/desc_g4.html#114"
+  notes: "N(11,4) >= 3690, found with OpenAI GPT 6 Astra: the 3444-vertex graph from a double cover of the generalized quadrangle W(9) with a new layer of 246 vertices. The entry page links its edge list."
+  added_by: DreamingOfClouds
+
+rajiv-2026-12-02:
+  string: "Rajiv, R. (2026). Four new lower bounds for the degree-diameter problem from chart lifts and an extension of the split Cayley hexagon H(9). Zenodo."
+  date: "2026-12-02"
+  doi: "https://doi.org/10.5281/zenodo.24762305"
+  notes: "N(15,3) >= 1890, N(16,3) >= 2304, N(15,5) >= 118098 and N(11,6) >= 193673, from the record's description and README table; the edge lists are in its data-and-verification.zip."
+  added_by: DreamingOfClouds
+
+yugeswardeenoo-2026-12-03:
+  string: "D. Yugeswardeenoo, Large graphs of given maximum degree and diameter (Degree-Diameter Problem): 6 constructions, 3 December 2026, Zenodo."
+  date: "2026-12-03"
+  doi: "https://doi.org/10.5281/zenodo.24787217"
+  notes: "(7,9) 1336852, (9,9) 13456702, (10,8) 4574934, (11,8) 9804378, (12,8) 20117979 and (15,7) 9804378, as adjacency lists. Comellas' table, last changed December 5, 2026, lists all six."
+  added_by: DreamingOfClouds
+
+rajiv-2026-12-04:
+  string: "Rajiv, R. (2026). Affine route-chart lifts and edge-pruning constructions for the degree-diameter problem. Zenodo."
+  date: "2026-12-04"
+  doi: "https://doi.org/10.5281/zenodo.24817972"
+  notes: "N(16,4) >= 17010, N(11,5) >= 37698, N(12,5) >= 42525 and N(15,5) >= 122958, from the record's abstract and README table. Comellas' entry page dates the (16,4) graph December 5."
+  added_by: DreamingOfClouds
+
+yugeswardeenoo-2026-12-06:
+  string: "D. Yugeswardeenoo, Large graphs of given maximum degree and diameter (Degree-Diameter Problem): 10 constructions, 6 December 2026, Zenodo."
+  date: "2026-12-06"
+  doi: "https://doi.org/10.5281/zenodo.24894895"
+  notes: "(10,4) 2699, (10,9) 35280175, (11,4) 3783, (11,5) 37711, (11,6) 194758, (11,7) 1211210, (12,5) 43740, (13,4) 7776, (15,3) 1899 and (16,4) 17172, as adjacency lists. Not yet in Comellas' table, last changed December 5, 2026."
+  added_by: DreamingOfClouds
+
 # de Bruijn-Newman
 
 csordas-norfolk-varga-1987:
@@ -8972,3 +9007,200 @@ hashimoto-2026-binary-codes:
   url: "https://github.com/ramuza0113-sketch/binary-codes-lean4"
   notes: "Not peer reviewed. Theorem 2.3 constructs a positive diagonal congruence transforming every block of the quadruple-distance centralizer algebra of Gijswijt, Mittelmann and Schrijver (2012) into pure 4-part multinomial integers over Z, and Theorem 2.1 resolves a gap in Proposition 4 of GMS via a 2x2 Hadamard Schur-complement coset extension. Theorem 3.2, Theorem 3.3 and Corollary 3.4 combine 4-partition quadruple-fiber constant-weight projections, pair-ball complement caps, shortened tail lifting, and a backward rational dominance cascade to certify A(18, 6) <= 672 (floor(6428272279738120656590175052446144921600 / 9555444143152840480654395026901324817) = floor(672.73401250...)), verified from scratch by a standalone zero-float Python standard-library rational LDL^T verifier (scripts/verify_all_records.py). Section 4 constructs an explicit parity-extended 20-coset witness for A(25, 6) >= 20480 over an even-weight [24, 10, 6] subcode of Wagner's extended [24, 14, 6] code, and Section 5 formalizes integral-free Walsh-Krawtchouk positivity and restricted Johnson duality in Lean 4 (0 sorry, 0 native_decide) for all 98 binary-code constants. Developed with Google DeepMind Antigravity under the author's direction."
   added_by: ramuza0113-sketch
+
+hashimoto-2026-snake-coil:
+  string: "K. Hashimoto, Complement-Shell Inequalities, Coupled Terwilliger Semidefinite Hierarchies, and Closed-Form Upper Bounds for Snakes and Coils in Hypercubes, Zenodo preprint, December 2026."
+  date: "2026-12-07"
+  doi: "https://doi.org/10.5281/zenodo.24916160"
+  url: "https://github.com/ramuza0113-sketch/snake-in-the-box-lean4"
+  notes: "Not peer reviewed. Lemma 2.4 and Lemma 2.5 prove sum_{r=0}^3 delta(u_r) >= n + 3 for any 3-leaf star in Y and show across all 34 canonical 7-edge transition patterns that N_1(sigma) cap Y contains a 3-leaf star K_{1,3} for every snake (L >= 7) and coil (V > 10) in Q_n (n >= 6), lowering the heavy-neighbor threshold to M* = floor((3n - 3)/4). Lemma 2.7, Theorem 2.8 and Lemma 2.9 sharpen the Y_{n-1} F_1-incidence coefficient to 2*ceil(n/2), establish explicit linear endpoint-defect bounds for open snakes (n >= 9), and introduce a (p, t) family of empty-square (F_5) cuts (8*F_5 >= n*y_0 - y_{n-1}). Theorem 3.2 and Theorem 3.3 give explicit closed-form rational upper bounds for all n >= 11 for both coils and open snakes (proving s(n) <= 2^{n-1}(1 - 69/(160*n) + O(n^{-2}))). Section 4 and Table 2 couple the complement-shell variables to the 3-point binary Terwilliger SDP hierarchy via exact quadratic and cubic bridges and local subcube cuts, certifying c(9) <= 246, c(10) <= 494, c(11) <= 990, c(12) <= 1984, c(13) <= 3978 and s(9) <= 248, s(10) <= 495, s(11) <= 991, s(12) <= 1986, s(13) <= 3980. Accompanied by 376 pure-kernel Lean 4 declarations (0 sorry, 0 native_decide) and a standalone zero-float Python standard-library Bareiss LDL^T verifier archived at doi:10.5281/zenodo.24916094. Developed with Google DeepMind Antigravity under the author's direction."
+  added_by: ramuza0113-sketch
+
+levenshtein-1970:
+  string: "V. I. Levenshtein, Maximum number of words in codes without overlaps, Problemy Peredachi Informatsii 6:4 (1970) 88–90 (in Russian); Problems of Information Transmission 6:4 (1970) 355–357."
+  date: "1970"
+  url: "https://www.mathnet.ru/eng/ppi1773"
+  notes: "Lower bounds: the codes W_k(n) defined on p. 88 (words that start with a nonzero letter and end in 0^k, with 0^k in no proper prefix), whose sizes, maximized over k, are the Eq. (5) column of Chee et al.'s Table I (their construction is W_k(n) reversed). Upper bounds: eq. (4) on p. 89, L_r(n) <= (1 - 1/n)^(n-1) r^n / n, proved on p. 90 for every n, with r = 2."
+  added_by: daniel-munro
+
+bilotta-pergola-pinzani-2011:
+  string: "S. Bilotta, E. Pergola and R. Pinzani, A new approach to cross-bifix-free sets, IEEE Transactions on Information Theory 58 (2012) 4058–4063, arXiv:1112.3168."
+  date: "2011-12-14"
+  url: "https://arxiv.org/abs/1112.3168"
+  doi: "https://doi.org/10.1109/TIT.2012.2189479"
+  notes: "End of Section 3: the code CBFS_2(n) has 1, 1, 2, 3, 5, 8, 14, 23, 42, 72, 132, 227, 429 words for n = 3 to 15. Only S(9) >= 14 improves on Levenshtein's codes."
+  added_by: daniel-munro
+
+chee-kiah-purkayastha-wang-2012:
+  string: "Y. M. Chee, H. M. Kiah, P. Purkayastha and C. Wang, Cross-bifix-free codes within a constant factor of optimality, arXiv:1209.0236v1 (2012)."
+  date: "2012-09-03"
+  url: "https://arxiv.org/abs/1209.0236v1"
+  notes: "Section III.A and Table I: the largest codes, found by maximum clique search, for n <= 14, the bold entries of Table I, including S(9) = 14 from Bilotta et al. Table I's Eq. (5) column, for n <= 30, gives the sizes of Levenshtein's codes."
+  added_by: daniel-munro
+
+chee-kiah-purkayastha-wang-2013:
+  string: "Y. M. Chee, H. M. Kiah, P. Purkayastha and C. Wang, Cross-bifix-free codes within a constant factor of optimality, IEEE Transactions on Information Theory 59 (2013) 4668–4674, arXiv:1209.0236v2."
+  date: "2013-03-11"
+  url: "https://arxiv.org/abs/1209.0236v2"
+  notes: "Revised version: Section III.A and the bold entries of Table I extend the maximum clique search to n = 15 and 16."
+  added_by: daniel-munro
+
+stanovnik-moskon-mraz-2023:
+  string: "L. Stanovnik, M. Moškon and M. Mraz, In search of maximum non-overlapping codes, Designs, Codes and Cryptography 92 (2024) 1299–1326, arXiv:2307.12593."
+  date: "2023-07-24"
+  url: "https://arxiv.org/abs/2307.12593"
+  doi: "https://doi.org/10.1007/s10623-023-01344-z"
+  notes: "Exact values of S(2, n) from optimal solutions of the integer program SQN: Table 1 (n <= 16) and Table 2 (17 <= n <= 29; n = 30 only >= 7555935). Proposition 10 builds the codes from the solutions, which are in results/optimal_solutions.pdf at github.com/magdevska/nono-codes."
+  added_by: daniel-munro
+
+sierpinski-1951:
+  string: "W. Sierpiński, Sur un problème concernant un réseau à 36 points, Annales de la Société Polonaise de Mathématique 24 (1951) 173-174."
+  date: "1951"
+  url: "https://rcin.org.pl/impan/publication/40334"
+  notes: "Not read directly (restricted access). Answers Zarankiewicz's question for 3 x 3 submatrices: z(4;3) = 13, z(5;3) = 20 and z(6;3) = 26 (Guy 1967, p. 1, as k_3(n) = z(n;3) + 1 = 14, 21, 27)."
+  added_by: daniel-munro
+
+culik-1955:
+  string: "K. Čulík, Poznámka k problému K. Zarankiewicze, Práce Brněnské Základny ČSAV 26 (1955) 341-348."
+  date: "1955"
+  notes: "Not read directly (no copy found). z(8;3) = 42 (Guy 1967, pp. 1 and 35, as k_3(8) = 43)."
+  added_by: daniel-munro
+
+reiman-1958:
+  string: "I. Reiman, Über ein Problem von K. Zarankiewicz, Acta Mathematica Academiae Scientiarum Hungaricae 9 (1958) 269-273."
+  date: "1958"
+  doi: "https://doi.org/10.1007/BF02020254"
+  notes: "Received 1958-03-06. Proves z(n;2) <= (n/2)(1 + sqrt(4n - 3)), with equality when n = q^2 + q + 1 and the matrix is the incidence matrix of a projective plane of order q (Guy 1967, p. 2, eq. (12); Damásdi, Héger and Szőnyi 2013, Theorem 3.1). The planes of orders 2, 3, 4 and 5 give z(7;2) = 21, z(13;2) = 52, z(21;2) = 105 and z(31;2) = 186; the paper constructs the n = 21 case explicitly, and the others are instances of the theorem."
+  added_by: daniel-munro
+
+sierpinski-1964-problems:
+  string: "W. Sierpiński, A Selection of Problems in the Theory of Numbers, transl. A. Sharma, Pergamon Press, Oxford (1964)."
+  date: "1964"
+  notes: "Translated from the Polish edition, whose date isn't given. Page 16 states Zarankiewicz's problem for 3 x 3 submatrices as k(n) = z(n;3) + 1, says k(4) = 14 and k(5) = 21 are easy and k(6) = 27 is Sierpiński's, credits J. Brzeziński with k(7) = 34, so z(7;3) = 33, and says no value is known for n > 7."
+  added_by: daniel-munro
+
+guy-1967:
+  string: "R. K. Guy, A problem of Zarankiewicz, Research Paper No. 12, Department of Mathematics, University of Calgary (January 1967); also in P. Erdős and G. Katona (eds.), Theory of Graphs (Proc. Colloq. Tihany 1966), Academic Press (1968) 119-150."
+  date: "1967-01"
+  url: "https://oeis.org/A001197/a001197.pdf"
+  notes: "Annotated scan on the OEIS. Tabulates k_t(m,n), the fewest 1s that force a t x t submatrix of 1s, which is z + 1. Table 2 (p. 16) gives z(n;2) for n = 3..15: 6, 9, 12, 16, 21, 24, 29, 34, 39, 45, 52, 56 and 60, with proofs on pp. 16-24, but z(15;2) = 61 (Nowakowski 1978), so its upper bound of 60 there is wrong. Table 4 (p. 32) gives z(n;3) for n <= 10. Page 1 credits z(4..6;3) to Sierpiński (1951), z(7;3) to J. Brzeziński and z(8;3) to Čulík; pp. 35-36 prove z(9;3) = 49, and p. 36 credits T. Jenkyns with z(10;3) = 60."
+  added_by: daniel-munro
+
+guy-1969:
+  string: "R. K. Guy, A many-facetted problem of Zarankiewicz, in The Many Facets of Graph Theory (Proc. Conf. Western Michigan Univ., Kalamazoo 1968), Lecture Notes in Mathematics 110, Springer (1969) 129-148."
+  date: "1969"
+  doi: "https://doi.org/10.1007/BFb0060112"
+  notes: "Page 144 (Table 6) gives k_4(n) = z(n;4) + 1 for n = 4..8: 16, 23, 32, 43 and 52, so z(n;4) = 22, 31, 42 and 51 for n = 5..8 (OEIS A006616, whose first revision cites it)."
+  added_by: daniel-munro
+
+nowakowski-1978:
+  string: "R. J. Nowakowski, Zarankiewicz's problem, PhD thesis, University of Calgary (1978)."
+  date: "1978"
+  doi: "https://doi.org/10.11575/PRISM/12662"
+  notes: "Table 4.1 (p. 202) gives k_2(n) = z(n;2) + 1 for n = 14..21, so z(n;2) = 61, 67, 74, 81, 88, 96 and 105 for n = 15..21, correcting Guy's z(15;2) = 60 (proof on pp. 210-211)."
+  added_by: daniel-munro
+
+oeis-a006616:
+  string: "OEIS Foundation Inc., The On-Line Encyclopedia of Integer Sequences, A006616: Zarankiewicz's problem k_4(n), revision #1 (1991-07-11)."
+  date: "1991-07-11"
+  url: "https://oeis.org/A006616"
+  notes: "k_4(n), the fewest 1s that force a 4 x 4 submatrix of 1s, is z(n;4) + 1. The first revision gives k_4(n) = 16, 23, 32, 43 and 52 for n = 4..8, citing Guy (1969), p. 144: z(n;4) = 22, 31, 42 and 51 for n = 5..8. Terms for n = 9..13 were added in 2021."
+  added_by: pinetail-a
+
+griggs-ouyang-1997:
+  string: "J. R. Griggs and J. Ouyang, (0,1)-matrices with no half-half submatrix of ones, European Journal of Combinatorics 18 (1997) 751-761."
+  date: "1997-10"
+  doi: "https://doi.org/10.1006/eujc.1996.0133"
+  notes: "Not read directly. Proves z(2s,2t;s,t) = 4st - (2t + s + 1) when t = ks + r with r = 0 or s <= k + r (Balbuena et al. 2007, eq. (2)), so z(2t;t) = 4t^2 - 3t - 1."
+  added_by: daniel-munro
+
+balbuena-2007:
+  string: "C. Balbuena, P. García-Vázquez, X. Marcote and J. C. Valenzuela, New results on the Zarankiewicz problem, Discrete Mathematics 307 (2007) 2322-2327."
+  date: "2007-01-17"
+  doi: "https://doi.org/10.1016/j.disc.2006.11.002"
+  notes: "Proves z(m,n;s,t) = mn - (m + n - s - t + 1) when max(m, n) <= s + t - 1, so z(n;t) = n^2 - 2n + 2t - 1 for n <= 2t - 1, and quotes Griggs and Ouyang (1997) for z(2s,2t;s,t). Received 2005-09-06, online 2007-01-17. Its Theorem 1.4, for 2t <= n <= 3t - 1, doesn't hold for m = n as printed."
+  added_by: daniel-munro
+
+damasdi-heger-szonyi-2013:
+  string: "G. Damásdi, T. Héger and T. Szőnyi, The Zarankiewicz problem, cages, and geometries, Annales Universitatis Scientiarum Budapestinensis de Rolando Eötvös Nominatae, Sectio Mathematica 56 (2013) 3-37."
+  date: "2013"
+  url: "https://heger.web.elte.hu/publ/Damasdi-Heger-Szonyi-Zarankiewicz-cages-geometries.pdf"
+  notes: "Table 1 (p. 21) gives upper bounds z(22;2) <= 110 and z(23;2) <= 116. It repeats Guy's value z(15;2) = 60, which is wrong."
+  added_by: daniel-munro
+
+dybizbanski-dzido-radziszowski-2013:
+  string: "J. Dybizbański, T. Dzido and S. Radziszowski, On some Zarankiewicz numbers and bipartite Ramsey numbers for quadrilateral, Ars Combinatoria 119 (2015) 275-287, arXiv:1303.5475."
+  date: "2013-03-21"
+  url: "https://arxiv.org/abs/1303.5475"
+  notes: "Theorems 2-4 give z(q^2 + q + 1 - h; 2) exactly for h = 0..3 and prime powers q, and a lower bound for h = 4; Theorem 3's upper bounds hold for all q >= 2. The values used here are instances, not printed in the paper: with q = 5, z(28;2) = 156, z(29;2) = 165, z(30;2) = 175 and z(27;2) >= 147, and with q = 6, z(40;2) <= 265."
+  added_by: daniel-munro
+
+collins-2015:
+  string: "A. F. Collins, Bipartite Ramsey numbers and Zarankiewicz numbers, MS thesis, Rochester Institute of Technology (2015)."
+  date: "2015-05-05"
+  url: "https://repository.rit.edu/cgi/viewcontent.cgi?article=9778&context=theses"
+  notes: "Dated 5 May 2015. Tables 3.1 and C.3-C.6 extend Guy's tables of z(m,n;t) for t = 2..6, with exact values in bold (checked with nauty) and the rest upper bounds from a recursive bound. Its exact values on the diagonal were already known (such as z(n;2) for n <= 21, z(n;4) for n <= 8 and z(n;5) for n = 8..10); the upper bounds include z(n;3) <= 73, 86, 98, 113 and 127 for n = 11..15, z(n;4) <= 63, 75, 90, 104, 121, 140 and 157 for n = 9..15, z(n;5) <= 100, 116, 135, 155, 173, 196, 221 and 243 for n = 11..18, and z(27;2) <= 155 (Table 3.2). Tables 4.0, 4.1 and 5.0 give upper bounds z(24;2) <= 130, z(25;2) <= 138, z(n;3) <= 177, 196, 215, 236, 257, 280, 301, 326, 348, 371, 398 and 422 for n = 18..29, and z(n;4) <= 220 for n = 18. Collins et al. (2016) improve all of these except those for z(n;3) with n >= 19."
+  added_by: daniel-munro
+
+collins-et-al-2016:
+  string: "A. F. Collins, A. W. N. Riasanovsky, J. C. Wallace and S. P. Radziszowski, Zarankiewicz numbers and bipartite Ramsey numbers, Journal of Algorithms and Computation 47 (2016) 63-78, arXiv:1604.01257."
+  date: "2016-04-05"
+  url: "https://arxiv.org/abs/1604.01257"
+  notes: "Table 3 gives z(n;2) for n <= 31, crediting n = 22..31 to Afzaly and McKay (personal communication, 2015), and 189 <= z(32;2) <= 190. Tables 4-6 (bold entries are exact) give z(n;3) for n = 6..16 and z(17;3) <= 141, z(18;3) <= 156; z(n;4) for n = 6..11 and upper bounds for n = 12..18; and z(n;5) for n = 6..10 and 13..16 and upper bounds for n = 11, 12, 17, 18. Collins's 2015 MS thesis has weaker versions of the tables for t = 3, 4 and 5."
+  added_by: daniel-munro
+
+oeis-a339635:
+  string: "OEIS Foundation Inc., The On-Line Encyclopedia of Integer Sequences, A339635: least number of 1's in an n X n binary matrix so that every k X k minor contains a 1, revisions #24-25 (2021-12-23)."
+  date: "2021-12-23"
+  url: "https://oeis.org/A339635"
+  notes: "T(n,k) = n^2 - z(n;k). Andrew Howroyd's revisions of 2021-12-23 add rows 12 and 13 (the latter in the b-file), giving z(12;4) = 100, z(13;4) = 117, z(11;5) = 98 and z(12;5) = 114. No method is given; Tan (2022) proves them by SAT solving."
+  added_by: daniel-munro
+
+tan-2022:
+  string: "J. Tan, An attack on Zarankiewicz's problem through SAT solving, arXiv:2203.02283 (2022)."
+  date: "2022-03-03"
+  url: "https://arxiv.org/abs/2203.02283"
+  notes: "Computes z(n;2) for n <= 24, z(n;3) for n <= 16 and z(n;4) for n <= 13 by SAT solving, matching earlier values, and lists the extremal matrices in Section 5 and at https://github.com/Parcly-Taxel/Kyoto."
+  added_by: daniel-munro
+
+anu-extremal-girth-6:
+  string: "N. Afzaly and B. D. McKay, Extremal graphs: bipartite graphs of girth at least 6 (H = {C_odd, C_4}), https://users.cecs.anu.edu.au/~bdm/data/extremal.html (earliest archived copy 2023-11-08)."
+  date: "2023-11-08"
+  url: "https://users.cecs.anu.edu.au/~bdm/data/extremal.html"
+  notes: "Gives the most edges in a bipartite graph of girth at least 6 on 64 vertices as exactly 189. A 32 x 32 matrix with no 2 x 2 submatrix of 1s is such a graph, so z(32;2) <= 189, a corollary not stated on the page."
+  added_by: daniel-munro
+
+padhi-2026:
+  string: "J. Padhi, New exact values and improved lower bounds for Zarankiewicz numbers z(m,n;3), SSRN preprint 6960039 (2026)."
+  date: "2026-07-14"
+  url: "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=6960039"
+  notes: "Three-page note dated June 2026, posted on SSRN on 2026-07-14. Table 2 gives z(17;3) >= 138 and z(18;3) >= 139 from simulated annealing and SAT solving, without the matrices. Its claim z(12;3) = 71 is wrong (Collins et al. 2016 and Tan 2022 give 80), so its square values get no rows beyond these two lower bounds."
+  added_by: daniel-munro
+
+wei-2026:
+  string: "J. Wei, The Zarankiewicz numbers z(16,17;3,3) = 132 and z(16,18;3,3) = 137, and the bound z(16,19;3,3) <= 143, Zenodo (2026)."
+  date: "2026-11-26"
+  doi: "https://doi.org/10.5281/zenodo.24553293"
+  notes: "Table 2 (Section 5) lists upper bounds from deleting a line of fewest 1s, among them z(n;3) <= 140, 153, 167, 184, 201, 220, 239 and 256 for n = 17..24. Posted at 08:09 UTC, before Davies's values the same day."
+  added_by: daniel-munro
+
+davies-2026-zarankiewicz:
+  string: "J. Davies, zarankiewicz-numbers: exact Zarankiewicz numbers z(m,n;3,3), GitHub repository, as of 2026-11-26."
+  date: "2026-11-26"
+  url: "https://github.com/jasondavies/zarankiewicz-numbers"
+  notes: "Witnesses and computer proofs of z(n;3) = 138, 150, 164, 180 and 193 for n = 17..21, committed on 2026-11-26 (commits 44ac2f18 to 6d26c83c). Davies credits the lower bound 138 for n = 17 to an earlier preprint of Padhi (2026)."
+  added_by: pinetail-a
+
+davies-2026-hexagon:
+  string: "J. Davies, Exact square and near-square Zarankiewicz numbers for K_{3,3} through order 23, Hexagon preprint 2611.01224v1 (2026)."
+  date: "2026-11-27"
+  url: "https://hexagonmath.org/2611.01224v1"
+  notes: "Theorem 1: z(22;3) = 210, z(23;3) = 225 and 240 <= z(24;3) <= 243, also committed to the repository the same day."
+  added_by: pinetail-a
+
+davies-2026-zarankiewicz-24:
+  string: "J. Davies, zarankiewicz-numbers: exact Zarankiewicz numbers z(m,n;3,3), GitHub repository, as of 2026-12-02."
+  date: "2026-12-02"
+  url: "https://github.com/jasondavies/zarankiewicz-numbers/tree/021ba59ef03eeaecfe8d1bc338ae0bdbd7e594d6"
+  notes: "Proves z(24;3) <= 240, so z(24;3) = 240 (commit 021ba59ef03e)."
+  added_by: pinetail-a

@@ -744,13 +744,17 @@ def list_contributors(
     contributors: dict[str, dict[str, Any]] = {}
 
     def credit(name: str, github: str | None) -> dict[str, Any]:
-        """A contributor's counts, by the name shown: a GitHub username, or
-        the name and affiliation credited for a certificate received another
-        way, with no GitHub account."""
-        return contributors.setdefault(name, {
+        """A contributor's counts, by GitHub username, or by the name and
+        affiliation credited for a certificate received another way, with no
+        GitHub account. A contributor with a username is shown by the name a
+        certificate of theirs gives, if any, and otherwise by the username."""
+        entry = contributors.setdefault(github or name, {
             "contributor": name, "github": github,
             "sources": 0, "bounds_sourced": 0, "bounds_verified": 0, "new_bounds": 0,
         })
+        if name != github:
+            entry["contributor"] = name
+        return entry
 
     def check(kind: str, item_id: str, username: Any) -> None:
         if not isinstance(username, str) or not GITHUB_USERNAME.fullmatch(username):

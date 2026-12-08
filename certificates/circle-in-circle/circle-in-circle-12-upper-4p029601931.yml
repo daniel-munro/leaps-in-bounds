@@ -1,0 +1,23 @@
+constant: circle-in-circle-12
+bound: upper
+value: '4.029601931'
+kind: witness
+witness:
+  format: points
+  data: |
+    -0.99999999999920868352, -2.8598055624443413332
+    -2.56419836652968781462, -1.61349762692057780732
+    1.00000000000323828545, -2.8598055624443413332
+    -1.13452391136763220436, -0.21491586232349522808
+    0.75338455213279164014, -0.87506859728453985841
+    -2.97666426696781826351, 0.5638773774315586641
+    2.67942911712799550621, -1.41391211229992281173
+    0.38113935923484056422, 1.08998445960400548456
+    -1.97666426696457997806, 2.29592818500472346525
+    2.97666426696378866158, 0.56387737743961786796
+    -0.11523075059427808966, 3.02740973921647101712
+    1.9766642669565207742, 2.29592818500875306718
+submitted_by: DreamingOfClouds
+date: 2026-12-07
+source: packomania-cci
+notes: 'The best known packing, with the coordinates from Packomania (https://www.packomania.com/cci/txt/cci12.txt, retrieved 2026-12-07, 12 decimal places, for circles of radius 0.248163470572 in a unit circle); the literature data credits this packing to Kravitz (1967) (kravitz-1967). The centers were divided by that radius exactly, scaled by 2/d (1 + 10^-14), where d is the smallest distance between them, and rounded to 20 decimal places. The radius 4.029601931 is the value recorded in the literature data, Packomania''s ratio rounded up to 9 decimals; this witness''s largest center norm plus 1 is below it. Checked in exact rational arithmetic (every center within 4.029601931 - 1 of the origin, every pair at least 2 apart) by a separate script and by this family''s checker. Converted by Claude Opus 5.5, an AI agent.'
