@@ -1,0 +1,15 @@
+constant: degree-diameter-6-9
+bound: lower
+value: 331387
+kind: witness
+witness:
+  format: cayley-metacyclic
+  data:
+    M: 49
+    N: 6763
+    r: 41
+    connection_set: [[2, 1300], [18, 541], [24, 2125], [25, 1254], [31, 3289], [47, 4642]]
+submitted_by: DreamingOfClouds
+date: 2026-12-07
+source: canale12graphs
+notes: 'Alexis Rodríguez and Eduardo Canale''s Cayley graph of the semidirect product Z_49 x|_41 Z_6763, 6-regular with diameter 9 on 331387 vertices. From the Rod_331387 entry of Francesc Comellas''s diameter 9 description page (https://web.mat.upc.edu/francesc.comellas/delta-d/desc_g/desc_g9.html, communicated August 20, 2012), which gives the group and the generators with their inverses as [25,1254]<>[24,2125], [18,541]<>[31,3289] and [47,4642]<>[2,1300], in the page''s convention [x,y] x [u,v] = [(x+u) mod m, (y a^u + v) mod n], the same as this format''s, with m = 49, a = 41 and n = 6763. They were copied unchanged; each pair multiplies to the identity in both orders and 41^49 = 1 (mod 6763). The page also describes the graph as a lift of the bouquet B(0,3) with voltages (1254, 25), (541, 18) and (4642, 47) in Z_6763 x Z_49, matching the generators. A separate C search from the identity gave the layer sizes [1, 6, 30, 150, 750, 3750, 18292, 78464, 179564, 50380], so the average distance is 7.758922, as the page states. Transcribed and checked by Claude Opus 5.5, an AI agent.'

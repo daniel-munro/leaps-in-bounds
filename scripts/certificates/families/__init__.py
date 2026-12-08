@@ -36,6 +36,7 @@ from . import (
     moving_sofa,
     multicolor_ramsey,
     no_three_in_line,
+    nonoverlapping_code,
     ramsey,
     rectilinear_crossing,
     schur,
@@ -89,6 +90,7 @@ FAMILIES: dict[str, Family] = {
     **unit_distance.FAMILIES,
     **binary_code.FAMILIES,
     **ternary_covering_code.FAMILIES,
+    **nonoverlapping_code.FAMILIES,
     **zarankiewicz.FAMILIES,
 }
 

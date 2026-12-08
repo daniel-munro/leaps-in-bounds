@@ -160,11 +160,11 @@ def format_summary(
     else:
         if pending:
             lines.append(
-                "The certificates are well formed. CI doesn't run the checkers, so a maintainer will check the "
-                "evidence and add it to `certificates/verified.yml`."
+                "The certificates are well formed. CI doesn't run the checkers, so a maintainer will verify the "
+                "evidence when merging."
             )
         lines.append(
-            "A maintainer will also review the description before merging. A certificate for a new bound "
+            "A maintainer will also review the description. A certificate for a new bound "
             "should say in `notes` how it was found."
         )
     return "\n".join(lines) + "\n"

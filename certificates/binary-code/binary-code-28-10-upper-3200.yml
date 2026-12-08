@@ -1,0 +1,11 @@
+constant: binary-code-28-10
+bound: upper
+value: 3200
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.BinaryCode
+  theorem: LeapsInBounds.BinaryCode.binary_code_28_10_upper_3200
+submitted_by: ramuza0113-sketch
+date: 2026-12-06
+source: agrell-vardy-zeger-2001
+notes: Pure-kernel Lean 4 formalization via integral-free Walsh-Krawtchouk character orthogonality, recursive restricted Johnson constant-weight bounds, and unified integer dual LP certificate (zero sorry, zero native_decide).

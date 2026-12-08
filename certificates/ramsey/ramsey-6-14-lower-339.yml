@@ -1,0 +1,22 @@
+constant: ramsey-6-14
+bound: lower
+value: 339
+kind: witness
+witness:
+  format: graph6
+  file: ramsey-6-14-lower-339.g6
+submitted_by: l4rp7
+date: 2026-12-05
+notes: >-
+  A 338-vertex graph (19,904 edges, degree range 116..120) with no 6-clique and no independent set of size 14,
+  improving the leaps-in-bounds certified lower bound R(6, 14) >= 334 (ramsey-6-14-lower-334) by +5 and the
+  catalogued literature bound R(6, 14) >= 294 (Xu, Xie and Radziszowski 2004) by +45. Constructed by taking
+  Kuznetsov's (6, 13)-circulant on Z_333 (ramsey-6-13-lower-334, clique number 5, independence number 12) and
+  adjoining 5 non-adjacent twin vertices {333, 334, 335, 336, 337} cloning the 5-clique Q = {0, 2, 4, 23, 25}
+  (preserving edges between distinct twin pairs). Because Q is a clique, any independent set can contain at most
+  one original-twin pair {v, v'}, so alpha(G_338) <= alpha(G_333) + 1 <= 13, while non-adjacency of twins keeps
+  omega(G_338) = omega(G_333) <= 5. Exhaustively dual-verified on all 338 vertices (without symmetry assumptions)
+  by two independent exact C++ clique checkers (Tomita BBMC: 87,632 nodes / 0.015s for K_6, 237,290,317 nodes /
+  58.01s for I_14; Bron-Kerbosch with Tomita pivot: 1,271,452 nodes / 0.036s for K_6, 3,822,587,811 nodes /
+  141.59s for I_14) and validated against the official leaps-in-bounds graphs.py verifier.
+  Constructed and verified by Shlok (l4rp7), December 5, 2026.

@@ -1,0 +1,16 @@
+constant: golomb-ruler-10
+bound: lower
+value: 55
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.GolombShiftedPolymatroid.Golomb_n10
+  theorem: LeapsInBounds.Proofs.GolombShiftedPolymatroid.Golomb_n10.lower_10
+submitted_by: ramuza0113-sketch
+date: "2026-12-07"
+notes: >-
+  Shifted-rank small-difference polymatroid branch-and-cut certificate
+  (458 nodes, pure-kernel Lean 4 verification without native_decide).
+  Companion paper: https://doi.org/10.5281/zenodo.24938744 ;
+  software archive: https://doi.org/10.5281/zenodo.24938591
+  (https://github.com/ramuza0113-sketch/golomb-sidon-lean4).
+  Developed by Katsutoshi Hashimoto with AI assistance and verified in Lean 4.

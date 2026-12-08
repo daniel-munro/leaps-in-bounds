@@ -1,0 +1,17 @@
+constant: degree-diameter-14-8
+bound: lower
+value: 65587703
+kind: witness
+witness:
+  format: cayley-metacyclic
+  data:
+    M: 181
+    N: 362363
+    r: 46686
+    connection_set: [[19, 291104], [20, 82571], [22, 19684], [42, 274820], [51, 276393], [65, 161611],
+                     [82, 4100], [99, 192604], [116, 61591], [130, 98578], [139, 87501], [159, 270767],
+                     [161, 89493], [162, 219515]]
+submitted_by: DreamingOfClouds
+date: 2026-12-07
+source: yugeswardeenoo-2026-11-03
+notes: 'A Cayley graph of the metacyclic group of order 181 x 362363 = 65587703, 14-regular with diameter 8, found by Dharunish Yugeswardeenoo. From deg14_diam8_n65587703.json in the Zenodo record https://doi.org/10.5281/zenodo.23936153 (3 November 2026, CC BY 4.0; SHA-256 of the file 896ceee966d507234aa43d38bd3256880f39782957b5b14e67fd3a3b9628d50b, whose MD5 matches the record''s listing), which gives the group Z_m x|_r Z_n with m = 362363, n = 181, r = 35308, the product (i, j)(p, s) = (i + p r^j mod m, j + s mod n), elements numbered j m + i, and half of the connection set: 7 generators, the inverses left implicit. This format has [x, y][u, v] = [x + u, y r^u + v], so here M = n, N = m, r is the inverse of 35308 modulo m, and each (i, j) became [j, i r^j mod m], which is an isomorphism of the two groups (checked on 2000 random pairs). The connection set here is the whole set of 14 elements, with the inverses (-i r^(-j), -j) added. Searches from the identity in the record''s convention and in this format''s, by two separate C programs, gave the same layer sizes [1, 14, 182, 2366, 30758, 398676, 4968612, 38709224, 21477870]. Converted and checked by Claude Opus 5.5, an AI agent; the record doesn''t say how the graph was found.'

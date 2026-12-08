@@ -1,0 +1,28 @@
+constant: circle-in-circle-17
+bound: upper
+value: '4.792033749'
+kind: witness
+witness:
+  format: points
+  data: |
+    -1.00000000000655784599, 3.65780261201013702785
+    -2.72182659683473137289, 2.64029921130073872344
+    1.00000000000655784599, 3.65780261201013702785
+    -3.68651342638989662458, 0.88833479358411136683
+    -0.979729504965973574, 1.65790533788524568249
+    1.02027049504235008423, 1.65790533788524568249
+    -1.94441633452113882569, -0.09405907982658964037
+    2.81473755970729965998, 2.54101798860735224942
+    -3.5835566766301507908, -1.24001673126438743247
+    0.05558366549197686629, -0.09405907982658964037
+    3.71599221903223650378, 0.75559365834994053097
+    -2.45427097803214278039, -2.89068744675420742212
+    2.04077931350669839464, -0.33695461115514075483
+    -0.68919021831578814663, -1.95021420859141466322
+    1.29600542969893338173, -2.19310973991517374393
+    3.2758698664767422282, -1.91002527898436780838
+    0.09305390509896382786, -3.79089183691467280873
+submitted_by: DreamingOfClouds
+date: 2026-12-07
+source: packomania-cci
+notes: 'The best known packing, with the coordinates from Packomania (https://www.packomania.com/cci/txt/cci17.txt, retrieved 2026-12-07, 12 decimal places, for circles of radius 0.208679665570 in a unit circle); the literature data credits this packing to Reis (1975) (reis-1975). The centers were divided by that radius exactly, scaled by 2/d (1 + 10^-14), where d is the smallest distance between them, and rounded to 20 decimal places. The radius 4.792033749 is the value recorded in the literature data, Packomania''s ratio rounded up to 9 decimals; this witness''s largest center norm plus 1 is below it. Checked in exact rational arithmetic (every center within 4.792033749 - 1 of the origin, every pair at least 2 apart) by a separate script and by this family''s checker. Converted by Claude Opus 5.5, an AI agent.'

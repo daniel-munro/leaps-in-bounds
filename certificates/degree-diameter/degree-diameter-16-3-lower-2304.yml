@@ -1,0 +1,11 @@
+constant: degree-diameter-16-3
+bound: lower
+value: 2304
+kind: witness
+witness:
+  format: sparse6
+  file: degree-diameter-16-3-lower-2304.s6
+submitted_by: DreamingOfClouds
+date: 2026-12-07
+source: rajiv-2026-12-02
+notes: 'Rishabh Rajiv''s graph graph_d16_k3_n2304.edges.xz in data-and-verification.zip of the Zenodo record https://doi.org/10.5281/zenodo.24762305 (2 December 2026, CC BY 4.0; the archive''s MD5 matches the record''s listing, and the SHA-256 of the uncompressed edge list, 329fe5f225e14d82d5a253cc6b44716f3f07ffecbf7eb4ce5f57f7cf76eb3be0, is the one in the record''s witnesses/el_d16_k3_n2304.json). The record describes it as a line lift over GF(4)^3 of a 36-vertex controller with four darts per vertex, some of them semi-edges. Comellas'' (16,3) entry (Rijav_2304 on https://web.mat.upc.edu/francesc.comellas/delta-d/desc_g/desc_g3.html) adds that the controller was found by computer search, with Claude Fable 5.1 and Opus 5.5 as coding agents. The edge list has 2112 vertices of degree 16 and 192 of degree 15. Converted from the edge list (one edge per line, vertices numbered from 0) to sparse6 in the same numbering; the sparse6 was decoded again and compared with the list edge by edge. Maximum degree 16 and diameter exactly 3 on 2304 vertices, checked on the edge list by a separate C program (simple, breadth-first search from every vertex). Converted and checked by Claude Opus 5.5, an AI agent; the record''s own checkers weren''t run.'

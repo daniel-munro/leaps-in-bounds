@@ -24,6 +24,7 @@ public import LeapsInBounds.Statements.MoserWorm
 public import LeapsInBounds.Statements.MovingSofa
 public import LeapsInBounds.Statements.MulticolorRamsey
 public import LeapsInBounds.Statements.NoThreeInLine
+public import LeapsInBounds.Statements.NonOverlappingCode
 public import LeapsInBounds.Statements.Radical
 public import LeapsInBounds.Statements.Ramsey
 public import LeapsInBounds.Statements.RectilinearCrossing

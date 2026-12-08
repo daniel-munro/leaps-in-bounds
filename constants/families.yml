@@ -714,6 +714,21 @@ ternary-covering-code:
   parameters: [n, R]
   parameter_values: [[[3, 14], 1], [[5, 14], 2], [[6, 14], 3], [[8, 14], 4], [[9, 14], 5], [[11, 14], 6], [[12, 14], 7], [14, 8]]
   added_by: daniel-munro
+
+binary-nonoverlapping-code:
+  name: "Binary non-overlapping codes"
+  description: "$S(n)$ is the most binary words of length $n$ such that no nonempty proper prefix of a word is a suffix of a word, the same word or another: a non-overlapping, or cross-bifix-free, code. No codeword can then appear in a sequence of codewords except in its own place, which makes such codes useful for frame synchronization. Lower bounds come from constructions, and upper bounds from exhaustive search and from general bounds valid for every length."
+  external_ids:
+    msc: 94B50
+  display_type: sequence
+  representative_image: binary-nonoverlapping-code-8
+  id_template: "binary-nonoverlapping-code-{n}"
+  name_template: "Binary non-overlapping codes $S({n})$"
+  description_template: "The most binary words of length ${n}$ such that no nonempty proper prefix of a word is a suffix of a word, the same word or another."
+  parameters: [n]
+  parameter_values: [[[3, 35]]]
+  added_by: Govindest
+
 zarankiewicz-k33:
   name: "Zarankiewicz numbers Z(m,n,3,3)"
   description: "The Zarankiewicz number $Z(m,n,3,3)$ is the maximum number of $1$s in an $m \\times n$ binary matrix containing no $3 \\times 3$ all-$1$ submatrix ($K_{3,3}$)."

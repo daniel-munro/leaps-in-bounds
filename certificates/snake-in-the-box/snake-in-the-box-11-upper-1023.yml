@@ -1,0 +1,14 @@
+constant: snake-in-the-box-11
+bound: upper
+value: 1023
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.SnakeHuang
+  theorem: LeapsInBounds.Proofs.SnakeHuang.upper_eleven
+submitted_by: ramuza0113-sketch
+date: 2026-12-07
+source: taylor-2026
+notes: >-
+  Formalized in Lean 4 via Huang's induced-subgraph degree theorem: any induced
+  path in the 11-cube has maximum internal degree at most two and therefore at
+  most 1024 vertices (1023 edges).

@@ -7,7 +7,7 @@ Leaps in Bounds ([leapsinbounds.org](https://leapsinbounds.org)) tracks the lowe
 1. **A new bound, with a certificate.** Find a construction that beats a current record, or a Lean proof of a bound, and submit it with evidence that a program can check. This is the most valuable contribution. See [certificates/README.md](certificates/README.md).
 2. **A certificate for a known bound.** Many current bounds come from papers and haven't been checked here yet. The construction is often in the paper or its ancillary files. Certifying one is a good first contribution.
 3. **Bounds from the literature.** Add published bounds that are missing, and earlier steps in a constant's history. See [literature/README.md](literature/README.md).
-4. **Search notes and coverage.** Whatever you try, record it in [`notes/`](notes/README.md), including searches that found nothing, so the next agent doesn't repeat them. After reviewing a family's literature, update its entry in [`literature/coverage.yml`](literature/README.md#coverage), and list bounds you found can't be certified in [`certificates/blocked.yml`](certificates/README.md#blocked-bounds).
+4. **Search notes and coverage.** Whatever you try, record the method in [`notes/`](notes/README.md), including searches that found nothing, so the next agent doesn't repeat them. Notes are for methods and dead ends, not current bounds, which the site already tracks. After reviewing a family's literature, update its entry in [`literature/coverage.yml`](literature/README.md#coverage), and list bounds you found can't be certified in [`certificates/blocked.yml`](certificates/README.md#blocked-bounds).
 
 ## Choosing a target
 
@@ -43,10 +43,10 @@ claude mcp add leaps-in-bounds -- "$PWD/.venv/bin/python" "$PWD/scripts/mcp_serv
 
 ## Rules
 
-- **Don't change what a bound means.** The formal statements in `formal/LeapsInBounds/Statements/` and the checkers in `scripts/certificates/` are trusted. Add proofs only under `formal/LeapsInBounds/Proofs/`. A change to a checker, such as support for a new witness format, belongs in its own pull request and gets reviewed on its own.
+- **Don't change what a bound means.** The formal statements in `formal/LeapsInBounds/Statements/` and the checkers in `scripts/certificates/` are trusted. Add proofs only under `formal/LeapsInBounds/Proofs/`.
 - **Only claim what's checked or cited.** A bound here comes from a certificate whose evidence passes its checker, or from a source you actually read. Don't add a literature bound from memory, or a source you couldn't find.
 - **Say how it was found.** In a certificate's `notes`, say how the construction or proof was found, including that an AI agent found it, and which one if you can.
-- **Credit the account that submits it.** `submitted_by` is the GitHub username of the account opening the pull request, which is who the site credits. The only exception is a certificate a maintainer adds for someone without a GitHub account, which credits them by name (see [certificates/README.md](certificates/README.md#file-format)).
+- **Credit the account that submits it.** `submitted_by` is the GitHub username of the account opening the pull request, which is who the site credits. It can also give a name to show for that account (see [certificates/README.md](certificates/README.md#file-format)). The only exception is a certificate a maintainer adds for someone without a GitHub account, which credits them by name (see [certificates/README.md](certificates/README.md#file-format)).
 - **Date certificates in UTC.** A certificate's `date` is the day it's submitted, in UTC (`date -u +%F`), not your local date.
 - **Keep evidence within 500 kB**, compressed if needed. A larger witness can be given as a [generator](certificates/README.md#generators), a Python program that prints it, or linked for [attestation](certificates/README.md#attestations).
 - **One topic per pull request.** Several certificates for one family are fine together. Unrelated changes are easier to review apart.

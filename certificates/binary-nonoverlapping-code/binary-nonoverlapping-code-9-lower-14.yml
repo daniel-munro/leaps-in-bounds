@@ -1,0 +1,24 @@
+constant: binary-nonoverlapping-code-9
+bound: lower
+value: 14
+kind: witness
+witness:
+  format: codewords
+  data: |
+    110100000
+    110100010
+    110101010
+    110101100
+    110110000
+    110110010
+    111000000
+    111000010
+    111001010
+    111001100
+    111010010
+    111010100
+    111100010
+    111100100
+submitted_by: daniel-munro
+date: 2026-12-07
+notes: 'Found by Claude Opus 5.5 as a maximum clique, with NetworkX, in the graph of the 148 words of length 9 that overlap neither themselves nor each other. Bilotta, Pergola and Pinzani first gave a code of 14 words.'

@@ -1,0 +1,16 @@
+constant: degree-diameter-9-10
+bound: lower
+value: 89658816
+kind: witness
+witness:
+  format: cayley-metacyclic
+  data:
+    M: 192
+    N: 466973
+    r: 125704
+    connection_set: [[25, 452064], [27, 389873], [67, 260650], [74, 75590], [96, 100334], [118, 263725],
+                     [125, 77987], [165, 57631], [167, 188938]]
+submitted_by: DreamingOfClouds
+date: 2026-12-07
+source: yugeswardeenoo-2026-10-31
+notes: 'A Cayley graph of the metacyclic group of order 192 x 466973 = 89658816, 9-regular with diameter 10, found by Dharunish Yugeswardeenoo. From deg9_diam10_n89658816.json in the Zenodo record https://doi.org/10.5281/zenodo.23837962 (31 October 2026, CC BY 4.0; SHA-256 of the file e25c75f60ed5d659ee443c50742e0d6347f7d838dc95d83127b8ebbbdf221b93, whose MD5 matches the record''s listing), which gives the group Z_m x|_r Z_n with m = 466973, n = 192, r = 72763, the product (i, j)(p, s) = (i + p r^j mod m, j + s mod n), elements numbered j m + i, and half of the connection set: 4 generators and one involution, the inverses left implicit. This format has [x, y][u, v] = [x + u, y r^u + v], so here M = n, N = m, r is the inverse of 72763 modulo m, and each (i, j) became [j, i r^j mod m], which is an isomorphism of the two groups (checked on 2000 random pairs). The connection set here is the whole set of 9 elements, with the inverses (-i r^(-j), -j) added. Searches from the identity in the record''s convention and in this format''s, by two separate C programs, gave the same layer sizes [1, 9, 72, 576, 4608, 36858, 294260, 2315748, 16437629, 57210598, 13358457]. Converted and checked by Claude Opus 5.5, an AI agent; the record doesn''t say how the graph was found.'

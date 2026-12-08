@@ -1,0 +1,11 @@
+constant: degree-diameter-11-4
+bound: lower
+value: 3783
+kind: witness
+witness:
+  format: sparse6
+  file: degree-diameter-11-4-lower-3783.s6
+submitted_by: DreamingOfClouds
+date: 2026-12-07
+source: yugeswardeenoo-2026-12-06
+notes: 'Dharunish Yugeswardeenoo''s graph deg11_diam4_n3783.txt in the Zenodo record https://doi.org/10.5281/zenodo.24894895 (6 December 2026, CC BY 4.0; SHA-256 of the file 6d8f37342f7e9b281d8cdd60107bd59738f287ddeecc2f2f9be14f126ebba16e, whose MD5 matches the record''s listing), given as one line per vertex, the vertex followed by its neighbours, numbered from 0. Converted to sparse6 in the same numbering; the sparse6 was decoded again and compared with the list edge by edge. Maximum degree 11 and diameter exactly 4 on 3783 vertices, checked on the deposited list by a separate C program (simple and symmetric, breadth-first search from every vertex, 0.2 s). The record doesn''t say how the graph was found. Converted and checked by Claude Opus 5.5, an AI agent; the record''s own checker wasn''t run.'

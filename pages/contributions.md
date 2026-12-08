@@ -76,7 +76,7 @@ These {{ found_here.size }} bounds were first recorded by a certificate submitte
 
 ## Contributors
 
-Each contribution is credited to the GitHub account that submitted it, or, for a certificate received by email from someone without one, to them by name. This credits the work of finding, recording and checking the data; the mathematics is credited to the sources cited for each bound, which may be by someone else.
+Each contribution is credited to the GitHub account that submitted it, shown by the name its owner gives, if any, or, for a certificate received by email from someone without one, to them by name. This credits the work of finding, recording and checking the data; the mathematics is credited to the sources cited for each bound, which may be by someone else.
 
 Sources counts the sources a contributor added, and Bounds sourced the bounds from the literature that cite them. Bounds verified counts their certificates that are the best evidence for a bound discovered earlier, and New bounds those that were the discovery of a bound, for a constant with some bound in the literature.
 

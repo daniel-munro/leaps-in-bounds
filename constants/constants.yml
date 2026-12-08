@@ -3191,3 +3191,58 @@ ternary-covering-code-14-8:
   image:
     generated: ternary-covering-code-14-8.svg
     alt_text: "Ternary code of 9 words of length 14, every word of length 14 within 8 positions of one of them, drawn as a grid with one row per word and each square colored by its symbol, gray for 0"
+
+binary-nonoverlapping-code-3:
+  image:
+    generated: binary-nonoverlapping-code-3.svg
+    alt_text: "Binary non-overlapping code of 1 word of length 3, in which no nonempty proper prefix of a word is a suffix of a word, drawn as a grid with one row per word and a filled square for each 1"
+
+binary-nonoverlapping-code-4:
+  image:
+    generated: binary-nonoverlapping-code-4.svg
+    alt_text: "Binary non-overlapping code of 1 word of length 4, in which no nonempty proper prefix of a word is a suffix of a word, drawn as a grid with one row per word and a filled square for each 1"
+
+binary-nonoverlapping-code-5:
+  image:
+    generated: binary-nonoverlapping-code-5.svg
+    alt_text: "Binary non-overlapping code of 2 words of length 5, in which no nonempty proper prefix of a word is a suffix of a word, drawn as a grid with one row per word and a filled square for each 1"
+
+binary-nonoverlapping-code-6:
+  image:
+    generated: binary-nonoverlapping-code-6.svg
+    alt_text: "Binary non-overlapping code of 3 words of length 6, in which no nonempty proper prefix of a word is a suffix of a word, drawn as a grid with one row per word and a filled square for each 1"
+
+binary-nonoverlapping-code-7:
+  image:
+    generated: binary-nonoverlapping-code-7.svg
+    alt_text: "Binary non-overlapping code of 5 words of length 7, in which no nonempty proper prefix of a word is a suffix of a word, drawn as a grid with one row per word and a filled square for each 1"
+
+binary-nonoverlapping-code-8:
+  image:
+    generated: binary-nonoverlapping-code-8.svg
+    alt_text: "Binary non-overlapping code of 8 words of length 8, in which no nonempty proper prefix of a word is a suffix of a word, drawn as a grid with one row per word and a filled square for each 1"
+
+binary-nonoverlapping-code-9:
+  image:
+    generated: binary-nonoverlapping-code-9.svg
+    alt_text: "Binary non-overlapping code of 14 words of length 9, in which no nonempty proper prefix of a word is a suffix of a word, drawn as a grid with one row per word and a filled square for each 1"
+
+binary-nonoverlapping-code-10:
+  image:
+    generated: binary-nonoverlapping-code-10.svg
+    alt_text: "Binary non-overlapping code of 24 words of length 10, in which no nonempty proper prefix of a word is a suffix of a word, drawn as a grid with one row per word and a filled square for each 1"
+
+binary-nonoverlapping-code-11:
+  image:
+    generated: binary-nonoverlapping-code-11.svg
+    alt_text: "Binary non-overlapping code of 44 words of length 11, in which no nonempty proper prefix of a word is a suffix of a word, drawn as a grid with one row per word and a filled square for each 1"
+
+binary-nonoverlapping-code-12:
+  image:
+    generated: binary-nonoverlapping-code-12.svg
+    alt_text: "Binary non-overlapping code of 81 words of length 12, in which no nonempty proper prefix of a word is a suffix of a word, drawn as a grid with one row per word and a filled square for each 1"
+
+binary-nonoverlapping-code-13:
+  image:
+    generated: binary-nonoverlapping-code-13.svg
+    alt_text: "Binary non-overlapping code of 149 words of length 13, in which no nonempty proper prefix of a word is a suffix of a word, drawn as a grid with one row per word and a filled square for each 1"

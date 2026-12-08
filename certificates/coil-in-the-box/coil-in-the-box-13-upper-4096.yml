@@ -1,0 +1,14 @@
+constant: coil-in-the-box-13
+bound: upper
+value: 4096
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.SnakeHuang
+  theorem: LeapsInBounds.Proofs.SnakeHuang.coil_thirteen
+submitted_by: ramuza0113-sketch
+date: 2026-12-07
+source: abbott-1965
+notes: >-
+  Formalized in Lean 4 via Huang's induced-subgraph degree theorem: any induced
+  cycle in the 13-cube has degree two at every vertex and therefore at most 4096
+  edges.

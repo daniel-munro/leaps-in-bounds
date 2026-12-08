@@ -63,27 +63,32 @@ def load_certificates(certificates_dir: str | pathlib.Path = CERTIFICATES_DIR) -
 def submitter(submitted_by: Any, path: Any) -> tuple[str, str | None]:
     """Who a certificate credits, as a name to show and their GitHub username,
     if any. `submitted_by` is either the GitHub username of the account that
-    submitted it, or, for one received another way (such as by email), a
-    mapping with the `name` of the person to credit and optionally their
-    `affiliation`.
+    submitted it, or a mapping with that username (`github`), the `name` to
+    show for it, or both, and optionally an `affiliation`. A certificate
+    received another way (such as by email) has a name and no username.
     """
     if isinstance(submitted_by, str):
         if not GITHUB_USERNAME.fullmatch(submitted_by):
             raise CertificateError(f"{path}: submitted_by must be a GitHub username")
         return submitted_by, submitted_by
     if not isinstance(submitted_by, dict):
-        raise CertificateError(f"{path}: submitted_by must be a GitHub username or a mapping with a name")
-    extra = set(submitted_by) - {"name", "affiliation"}
+        raise CertificateError(f"{path}: submitted_by must be a GitHub username or a mapping")
+    extra = set(submitted_by) - {"github", "name", "affiliation"}
     if extra:
         raise CertificateError(f"{path}: submitted_by has unknown fields {sorted(extra)}")
-    name, affiliation = submitted_by.get("name"), submitted_by.get("affiliation")
-    if not isinstance(name, str) or not name.strip():
-        raise CertificateError(f"{path}: submitted_by must have a name")
+    github, name, affiliation = (submitted_by.get(field) for field in ["github", "name", "affiliation"])
+    if github is not None and (not isinstance(github, str) or not GITHUB_USERNAME.fullmatch(github)):
+        raise CertificateError(f"{path}: submitted_by github must be a GitHub username")
+    if name is not None and (not isinstance(name, str) or not name.strip()):
+        raise CertificateError(f"{path}: submitted_by name must be a non-empty string")
+    if github is None and name is None:
+        raise CertificateError(f"{path}: submitted_by must have a github username or a name")
     if affiliation is not None and (not isinstance(affiliation, str) or not affiliation.strip()):
         raise CertificateError(f"{path}: submitted_by affiliation must be a non-empty string")
-    if affiliation is None:
-        return name.strip(), None
-    return f"{name.strip()} ({affiliation.strip()})", None
+    shown = name.strip() if name is not None else github
+    if affiliation is not None:
+        shown = f"{shown} ({affiliation.strip()})"
+    return shown, github
 
 
 def check_attestation(attestation: Any, path: Any) -> None:
