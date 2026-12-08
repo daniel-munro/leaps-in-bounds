@@ -1,0 +1,10 @@
+constant: binary-code-17-6
+bound: lower
+value: 261
+kind: witness
+witness:
+  format: codewords
+  file: binary-code-17-6-lower-261.txt
+submitted_by: yogiso
+date: 2026-12-08
+notes: 'Found in Project Tiance by GPT-6.2 Astra agents commissioned by @yogiso, by modifying an independently constructed 16-bit distance-5 code, then appending one parity bit. The complete witness has 261 distinct 17-bit words; all 33,930 pairs were independently checked and the minimum distance is 6. Brouwer records a prior lower bound of 260; we request independent validation and do not claim confirmed priority.'
