@@ -1,0 +1,18 @@
+constant: book-ramsey-4-10
+bound: upper
+value: 29
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.BookRamsey410
+  theorem: LeapsInBounds.Proofs.BookRamsey410.book_ramsey_4_10_upper
+submitted_by:
+  github: iFrav
+  name: Ruslan Varfolomeev
+date: 2026-12-08
+notes: >-
+  The weighted triangle criterion of BookRamseyWeighted.lean (after the
+  R(B_4, B_9) <= 27 proof by tre1d, pull request 220) reaches equality only
+  for a 12-regular colouring with no unused pages, a strongly regular graph
+  with parameters (29, 12, 3, 6). That graph is excluded by a quadratic
+  trace argument (lemma after pull request 334 by tre1d). The previous upper
+  bound was 30. Found and formalised with Claude.
