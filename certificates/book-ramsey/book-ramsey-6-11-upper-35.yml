@@ -6,7 +6,7 @@ lean:
   url: https://github.com/tre1d/leaps-in-bounds/blob/2edd8a475f0825edf9f8e479fef489fbdbe04b22/formal/LeapsInBounds/Proofs/BookRamsey611/BookRamsey611Attested.lean
   theorem: LeapsInBounds.Proofs.BookRamsey611.book_ramsey_6_11_upper_35_attested
 attestation:
-  by: OpenAI Codex (Record Hunting)
+  by: tre1d
   checker: https://github.com/daniel-munro/leaps-in-bounds/blob/65e1eace6c60a484e6a22af7da2453bdb814680b/scripts/check_lean.lean
   evidence: https://github.com/tre1d/leaps-in-bounds/blob/2edd8a475f0825edf9f8e479fef489fbdbe04b22/replays/book-ramsey-6-11.json
   command: python -B replays/check-book-ramsey-6-11.py
