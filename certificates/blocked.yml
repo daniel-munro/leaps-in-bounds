@@ -163,3 +163,14 @@
     were published only on their website toto1x2.it, which is offline. The
     Wayback Machine has its tables of system sizes and some system files
     from 2002, before these records, but not these codes.
+
+- constants: [circle-in-circle-21, circle-in-circle-22, circle-in-circle-23]
+  bound: lower
+  reason: needs-format
+  checked: 2026-12-09
+  detail: >-
+    The proposed literature bounds rely on rational interval exclusion and local
+    algebraic certificates. The circle-in-circle points witness checker supports
+    upper bounds only; no Lean lower-bound proof or platform-compatible checked
+    certificate is supplied. Public original archives and replay instructions
+    are linked from the fixed research package. The claims remain under review.

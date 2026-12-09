@@ -9217,3 +9217,24 @@ davies-2026-zarankiewicz-24:
   url: "https://github.com/jasondavies/zarankiewicz-numbers/tree/021ba59ef03eeaecfe8d1bc338ae0bdbd7e594d6"
   notes: "Proves z(24;3) <= 240, so z(24;3) = 240 (commit 021ba59ef03e)."
   added_by: pinetail-a
+
+pokulevskii-2026-cci21:
+  string: "D. Pokulevskii (555tery), Computer-assisted optimality certificates for packings of 21, 22 and 23 congruent disks in a disk, N = 21, public research record and expanded review draft (9 December 2026)."
+  date: "2026-12-03"
+  url: "https://github.com/555tery/quandle-orbit-series/issues/113#issuecomment-7392001667"
+  notes: "Candidate global optimality proof; Section 6 and Theorem 1 of the expanded review draft. The stated lower bound is rounded downward from the lower endpoint of the reported isolating interval (width 2e-48). Brandon Hilde independently replayed the archive and implemented a separate search and local check (github.com/BrandonHilde/arc-chord-bench/tree/main/optimality-21); this corroborates the implementation but does not constitute an independent derivation or peer review. The paper states its conclusions under explicit finite computational soundness and coverage premises; the results are AI-assisted proof candidates, not referee-accepted or Lean-verified theorems. Fixed manuscript, archive links and replay instructions: https://github.com/555tery/quandle-orbit-series/tree/741f7c0b2908f2f7bfebad0f9765d4a45fa59bd8/circle-packing. Dates are UTC dates of the initial public records."
+  added_by: 555tery
+
+pokulevskii-2026-cci22:
+  string: "D. Pokulevskii (555tery), Computer-assisted optimality certificates for packings of 21, 22 and 23 congruent disks in a disk, N = 22, public research record and expanded review draft (9 December 2026)."
+  date: "2026-12-03"
+  url: "https://github.com/lefttosolve2/open-math-agents/pull/185910#issuecomment-7394574573"
+  notes: "Candidate global optimality proof; Section 7 and Theorem 1 of the expanded review draft. The stated lower bound is rounded downward from the separate rational lower endpoint L of a reported enclosure of width 1e-50. Brandon Hilde's separate-code search and replay of the final checks corroborate that enclosure (github.com/BrandonHilde/arc-chord-bench/tree/main/optimality-22), not the stronger exact algebraic identification or the entire original global kernel. The paper states its conclusions under explicit finite computational soundness and coverage premises; the results are AI-assisted proof candidates, not referee-accepted or Lean-verified theorems. Fixed manuscript, archive links and replay instructions: https://github.com/555tery/quandle-orbit-series/tree/741f7c0b2908f2f7bfebad0f9765d4a45fa59bd8/circle-packing. Dates are UTC dates of the initial public records."
+  added_by: 555tery
+
+pokulevskii-2026-cci23:
+  string: "D. Pokulevskii (555tery), Computer-assisted optimality certificates for packings of 21, 22 and 23 congruent disks in a disk, N = 23, public research record and expanded review draft (9 December 2026)."
+  date: "2026-12-04"
+  url: "https://github.com/555tery/quandle-orbit-series/issues/113#issuecomment-7411565004"
+  notes: "Candidate global optimality proof; Section 8 and Theorem 1 of the expanded review draft. The stated lower bound is rounded downward from the lower endpoint of the reported isolating interval (width 2e-90). The author reports replay of 123,501,444 search visits and all 326 continuation/refinement batches, with no unresolved branches. This is same-source replay, not independent verification. The eight public archive attachments are linked from the fixed review package. The paper states its conclusions under explicit finite computational soundness and coverage premises; the results are AI-assisted proof candidates, not referee-accepted or Lean-verified theorems. Fixed manuscript, archive links and replay instructions: https://github.com/555tery/quandle-orbit-series/tree/741f7c0b2908f2f7bfebad0f9765d4a45fa59bd8/circle-packing. Dates are UTC dates of the initial public records."
+  added_by: 555tery
