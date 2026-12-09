@@ -1,0 +1,11 @@
+constant: zarankiewicz-18-2
+bound: upper
+value: 81
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.ZarankiewiczUpper
+  theorem: LeapsInBounds.Proofs.ZarankiewiczUpper.upper_18_2
+submitted_by: pinetail-a
+date: 2026-12-08
+source: nowakowski-1978
+notes: "Roman (1975) convexity bound on 10 x 18 matrices (k = 2, giving 49) followed by 8 row-deletion double-counting steps. Pure-kernel Lean 4 formalization (no native_decide), built with AI agent Antigravity."

@@ -1,0 +1,10 @@
+constant: zarankiewicz-29-3
+bound: upper
+value: 362
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.ZarankiewiczUpper
+  theorem: LeapsInBounds.Proofs.ZarankiewiczUpper.upper_29_3
+submitted_by: pinetail-a
+date: 2026-12-08
+notes: "Roman (1975) convexity bound on 29 x 29 matrices with tangent parameter k = 12 (improves on 422 in the literature). Pure-kernel Lean 4 formalization (no native_decide), built with AI agent Antigravity."

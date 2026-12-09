@@ -1,0 +1,11 @@
+constant: zarankiewicz-6-3
+bound: upper
+value: 26
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.ZarankiewiczUpper
+  theorem: LeapsInBounds.Proofs.ZarankiewiczUpper.upper_6_3
+submitted_by: pinetail-a
+date: 2026-12-08
+source: sierpinski-1951
+notes: "Closed-form bound 4t^2 - 3t - 1 for n = 2t via row-zero partition and pigeonhole argument. Pure-kernel Lean 4 formalization (no native_decide), built with AI agent Antigravity."

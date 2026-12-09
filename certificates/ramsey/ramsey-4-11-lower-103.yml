@@ -1,0 +1,19 @@
+constant: ramsey-4-11
+bound: lower
+value: 103
+kind: witness
+witness:
+  format: graph6
+  file: ramsey-4-11-lower-103.g6
+submitted_by: AlexxRussell
+date: 2026-12-08
+notes: >-
+  A non-circulant graph on 102 vertices (1,583 edges, degrees 27 to 34; 3,568 non-edges, complement degrees 67 to 74)
+  with no 4-clique and no independent set of size 11, improving Exoo and Tatarevic's 2015 bound R(4,11) >= 102 (DS1
+  revision 18, Table Ia). Found on 8 December 2026 via heuristic local search starting from previously known
+  lower-bound constructions. Research direction, target selection, and verification standards were led by Alexander
+  Russell, with implementation, computational search, and verification assisted by AI agents (Google Gemini, OpenAI
+  Codex, and Anthropic Claude). Independently verified with zero symmetry assumptions (FULL_EXACT) by two separately
+  written checkers (C++20 Tomita/BBMC branch and bound on the .g6 file, 555 and 86,996 nodes; pure C99 bitset
+  backtracking on the matching adjacency matrix, 1,066 and 1,160,591 nodes), plus tightness controls confirming
+  concrete 3-clique and independent 10-set witnesses. Data and checkers: github.com/AlexxRussell/ramsey-lower-bounds.

@@ -1,0 +1,11 @@
+constant: zarankiewicz-7-2
+bound: upper
+value: 21
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.ZarankiewiczUpper
+  theorem: LeapsInBounds.Proofs.ZarankiewiczUpper.upper_7_2
+submitted_by: pinetail-a
+date: 2026-12-08
+source: reiman-1958
+notes: "Roman (1975) convexity bound on 7 x 7 matrices with tangent parameter k = 3. Pure-kernel Lean 4 formalization (no native_decide), built with AI agent Antigravity."

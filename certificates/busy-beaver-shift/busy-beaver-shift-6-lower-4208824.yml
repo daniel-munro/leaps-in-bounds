@@ -1,0 +1,11 @@
+constant: busy-beaver-shift-6
+bound: lower
+value: 4208824
+kind: witness
+witness:
+  format: turing-machine
+  data: 1RB1RZ_1RC1RC_1RD1LF_1RE1RA_1RF0RD_1LB0LC
+submitted_by: himin397
+date: 2026-12-08
+source: ludewig-schult-wankmuller-1983
+notes: 'Started in state A on a blank tape, it halts after 4208824 steps with 2075 1s on the tape. It is Uwe Schult''s 6-state machine of December 1982, Fig. 8 in Ludewig, Schult and Wankmüller (1983), reading their state 1 as A and their move S (stop) as the halting transition; their step count includes that transition, as the checker''s does. The next published 6-state machines (Marxen and Buntrock, 1990 onwards) take more than the 10^9 steps the checker simulates. Transcribed from the report''s scan by an AI agent (Claude Opus 5.5) and checked by simulation, reading the report''s 5-state machine of Fig. 7 the same way as a check (it gives the stated 501 1s in 134,467 steps).'

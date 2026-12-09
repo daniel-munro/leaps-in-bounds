@@ -1,0 +1,10 @@
+constant: zarankiewicz-30-3
+bound: upper
+value: 381
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.ZarankiewiczUpper
+  theorem: LeapsInBounds.Proofs.ZarankiewiczUpper.upper_30_3
+submitted_by: pinetail-a
+date: 2026-12-08
+notes: "Roman (1975) convexity bound on 24 x 30 matrices (k = 10, giving 309) followed by 6 row-deletion double-counting steps. Pure-kernel Lean 4 formalization (no native_decide), built with AI agent Antigravity."

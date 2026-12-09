@@ -1,0 +1,11 @@
+constant: busy-beaver-ones-7
+bound: lower
+value: 22961
+kind: witness
+witness:
+  format: turing-machine
+  data: 1LD1LB_1LZ1LA_0LB1LD_0LE0LD_1LF1RC_0LG0LF_1RG1RE
+submitted_by: himin397
+date: 2026-12-08
+source: green-1964
+notes: 'Started in state A on a blank tape, it halts after 197700005 steps with 22961 1s on the tape. It is M. W. Green''s 7-state machine (1964), with the table as written in Shawn Ligocki''s presentation of Green''s machines (https://www.sligocki.com/2023/10/19/greens-machines.html), where Z halts. The checker simulates all 197,700,005 steps. Transcribed by an AI agent (Claude Opus 5.5) and checked by simulation.'

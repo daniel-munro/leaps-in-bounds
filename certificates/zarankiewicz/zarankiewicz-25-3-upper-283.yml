@@ -1,0 +1,10 @@
+constant: zarankiewicz-25-3
+bound: upper
+value: 283
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.ZarankiewiczUpper
+  theorem: LeapsInBounds.Proofs.ZarankiewiczUpper.upper_25_3
+submitted_by: pinetail-a
+date: 2026-12-08
+notes: "Roman (1975) convexity bound on 25 x 25 matrices with tangent parameter k = 11 (improves on 326 in the literature). Pure-kernel Lean 4 formalization (no native_decide), built with AI agent Antigravity."

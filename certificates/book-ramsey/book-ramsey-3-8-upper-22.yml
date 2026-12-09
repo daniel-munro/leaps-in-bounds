@@ -1,0 +1,23 @@
+constant: book-ramsey-3-8
+bound: upper
+value: 22
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.BookRamsey3822.Main
+  theorem: LeapsInBounds.Proofs.BookRamsey3822.upper
+submitted_by:
+  github: iFrav
+  name: Ruslan Varfolomeev
+date: 2026-12-08
+notes: >-
+  Found and formalised with AI agents (Claude Fable 5.2 and Claude Opus 5.5 in Claude Code),
+  directed by Ruslan Varfolomeev. A degree budget and its parity leave 37794 degree histograms
+  on 22 vertices. 34728 are excluded by the weighted count of red triangles of PR 220 and
+  PR 223 (tre1d), using that a red triangle has degree sum at most 27, with weights
+  max(0, k - d) for six k or chosen per degree support (454 histograms).
+  The other 3066 are excluded by a counting linear system over vertex states and pair types (the
+  method of PR 334 by tre1d) with one structural restriction: if a red edge with degree sum at
+  least 18 has two common red neighbours, the four vertices span a red K_4 of degree sum at most
+  30. Integer Farkas certificates (183 row templates, 588 multiplier vectors) are checked by
+  decide +kernel; the checker is proved sound in Lean. With the lower bound 22 this gives
+  R(B_3, B_8) = 22. The previous upper bound was 24.

@@ -5,6 +5,7 @@ These notes cover both `busy-beaver-shift` and `busy-beaver-ones`.
 ## Lower bounds
 
 - For n = 1 to 5 the known champions are simulated step by step by the checker (about 4 s for BB(5) = 47,176,870 and Σ(5) = 4098, Marxen and Buntrock's machine `1RB1LC_1RC1RB_1RD0LE_1LA1LD_1RZ0LA`). The Σ(3) champion (6 ones, 14 steps) differs from the BB(3) champion (21 steps, 5 ones); a small tree-normal-form enumeration found both again.
+- The checker's limit of 10^9 steps reaches older published machines for n = 6 and 7: Uwe Schult's 6-state machine (Fig. 8 of Ludewig, Schult and Wankmüller 1983: 2,075 1s in 4,208,824 steps) and Green's 7-state machine of 1964 (22,961 1s in 197,700,005 steps, about 33 s; the table as written in [Ligocki's post on Green's machines](https://www.sligocki.com/2023/10/19/greens-machines.html)). The next published 6-state machine, Marxen and Buntrock's of 1990 (136,612 1s in 13,122,572,797 steps), is 13 times past the limit. In the 1983 report's tables state 1 starts, a move S halts, and the step counts include the halting step, as the checker's do; its 5-state machine of Fig. 7 (501 1s in 134,467 steps) checks that reading.
 - For n = 6 and 7 the champions (2↑↑2↑↑2↑↑10 and beyond for n = 6) are far beyond simulation, and their values aren't integers the checker can compare. Certifying them would need a proof of the machine's behavior, in Lean against `BusyBeaver.lean`, or checked elsewhere (such as in Coq) and attested, plus a form for up-arrow notation in certificates.
 
 ## Upper bounds

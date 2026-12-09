@@ -1,0 +1,11 @@
+constant: zarankiewicz-21-2
+bound: upper
+value: 105
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.ZarankiewiczUpper
+  theorem: LeapsInBounds.Proofs.ZarankiewiczUpper.upper_21_2
+submitted_by: pinetail-a
+date: 2026-12-08
+source: reiman-1958
+notes: "Roman (1975) convexity bound on 21 x 21 matrices with tangent parameter k = 5. Pure-kernel Lean 4 formalization (no native_decide), built with AI agent Antigravity."

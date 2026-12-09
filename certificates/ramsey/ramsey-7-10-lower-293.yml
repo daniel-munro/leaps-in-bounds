@@ -1,0 +1,19 @@
+constant: ramsey-7-10
+bound: lower
+value: 293
+kind: witness
+witness:
+  format: graph6
+  file: ramsey-7-10-lower-293.g6
+submitted_by: AlexxRussell
+date: 2026-12-08
+notes: >-
+  A non-circulant graph on 292 vertices (20,292 edges, degrees 133 to 144; 22,194 non-edges, complement degrees 147 to
+  158) with no 7-clique and no independent set of size 10, improving Kuznetsov's 2016 bound R(7,10) >= 292 (DS1
+  revision 18, Table Ia). Found on 8 December 2026 via heuristic local search starting from previously known
+  lower-bound constructions. Research direction, target selection, and verification standards were led by Alexander
+  Russell, with implementation, computational search, and verification assisted by AI agents (Google Gemini, OpenAI
+  Codex, and Anthropic Claude). Independently verified with zero symmetry assumptions (FULL_EXACT) by two separately
+  written checkers (C++20 Tomita/BBMC branch and bound on the .g6 file, 597,796 and 1,569,169 nodes; pure C99 bitset
+  backtracking on the matching adjacency matrix, 2,260,110 and 27,404,968 nodes), plus tightness controls confirming
+  concrete 6-clique and independent 9-set witnesses. Data and checkers: github.com/AlexxRussell/ramsey-lower-bounds.

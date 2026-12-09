@@ -8520,6 +8520,13 @@ milshtein-2019:
   notes: "Read. A (16, 258, 5) code, so A(17,6) >= 258: 129 words found by tabu search, listed in Table 1, with their complements. Brouwer's version of 2019-03-28 already listed the bound from Milshtein's email of 2018-11-27. Dated by the paper's online publication."
   added_by: daniel-munro
 
+grauman-2026:
+  string: "V. Grauman, Five-coordinate switching of Preparata codes and a 260-word binary code of length 16, Zenodo."
+  date: "2026-11-25"
+  doi: "https://doi.org/10.5281/zenodo.24542886"
+  notes: "Read. Not peer reviewed. A (16, 260, 5) code, so A(17,6) >= 260, by switching 72 words of a Nordstrom-Robinson translate and adjoining four. Dated by the Zenodo record's creation; the record gives 2026-11-20 as its publication date."
+  added_by: daniel-munro
+
 tseng-lai-yu-2022:
   string: "P.-C. Tseng, C.-Y. Lai and W.-H. Yu, Semidefinite programming bounds for binary codes from a split Terwilliger algebra, Designs, Codes and Cryptography 91 (2023) 3241-3262, arXiv:2203.06568."
   date: "2022-03-13"

@@ -1,0 +1,19 @@
+constant: ramsey-5-10
+bound: lower
+value: 150
+kind: witness
+witness:
+  format: graph6
+  file: ramsey-5-10-lower-150.g6
+submitted_by: AlexxRussell
+date: 2026-12-08
+notes: >-
+  A non-circulant graph on 149 vertices (4,324 edges, degrees 55 to 62; 6,702 non-edges, complement degrees 86 to 93)
+  with no 5-clique and no independent set of size 10, improving Exoo and Tatarevic's 2015 bound R(5,10) >= 149 (DS1
+  revision 18, Table Ia). Found on 8 December 2026 via heuristic local search starting from previously known
+  lower-bound constructions. Research direction, target selection, and verification standards were led by Alexander
+  Russell, with implementation, computational search, and verification assisted by AI agents (Google Gemini, OpenAI
+  Codex, and Anthropic Claude). Independently verified with zero symmetry assumptions (FULL_EXACT) by two separately
+  written checkers (C++20 Tomita/BBMC branch and bound on the .g6 file, 2,647 and 82,050 nodes; pure C99 bitset
+  backtracking on the matching adjacency matrix, 16,466 and 1,523,841 nodes), plus tightness controls confirming
+  concrete 4-clique and independent 9-set witnesses. Data and checkers: github.com/AlexxRussell/ramsey-lower-bounds.

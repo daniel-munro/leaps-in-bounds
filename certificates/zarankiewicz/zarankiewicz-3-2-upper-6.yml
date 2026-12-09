@@ -1,0 +1,11 @@
+constant: zarankiewicz-3-2
+bound: upper
+value: 6
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.ZarankiewiczUpper
+  theorem: LeapsInBounds.Proofs.ZarankiewiczUpper.upper_3_2
+submitted_by: pinetail-a
+date: 2026-12-08
+source: guy-1967
+notes: "Closed-form bound n^2 - 2n + 2t - 1 for t + 1 <= n <= 2t - 1 via zero-counting pigeonhole argument. Pure-kernel Lean 4 formalization (no native_decide), built with AI agent Antigravity."

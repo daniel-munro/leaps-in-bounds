@@ -1,0 +1,41 @@
+constant: ramsey-10-12
+bound: lower
+value: 859
+kind: witness
+witness:
+  format: graph6
+  file: ramsey-10-12-lower-859.g6
+submitted_by: AlexxRussell
+date: 2026-12-08
+notes: >-
+  A graph on 858 vertices (169,561 edges; degrees 43 to 445) with no 10-clique and no independent set of size 12,
+  built by Xu-Xie-Radziszowski Construction 1 (xu-xie-radziszowski-2004, DS1 item 2.3.h) with parameters k = 10,
+  p = 3, q = 10 and m = 24 (797 + 24 + 37 = 858): vertices 0..796 induce the Paley graph P(797), ordered so that
+  0..23 form a 24-vertex common induced subgraph M (residues 0, 17, 41, 52, 72, 73, 110, 140, 267, 276, 280, 289,
+  329, 336, 439, 490, 499, 513, 557, 642, 643, 697, 711, 716 in Z_797; 211 edges, clique number 8, independence
+  number 2); vertices 797..820 are a clone block M_W of M; and vertices 821..857 induce a 37-vertex (10,3)-graph G
+  (508 edges, clique number 9, independence number 2) extending M on 821..844, joined to H by the 24 matching edges
+  {i, 821 + i} (0 <= i < 24). Constructed on 8 December 2026 via Xu-Xie-Radziszowski gluing on Paley(797) with a
+  37-vertex (10,3)-graph obtained by computational search. Research direction, target selection, and verification
+  standards were led by Alexander Russell, with implementation, computational search, and verification assisted by
+  AI agents (Google Gemini, OpenAI Codex, and Anthropic Claude). Independently verified directly on the full
+  858 x 858 graph by two separately written checkers (C++20 Tomita/BBMC branch and bound on the .g6 file with zero
+  symmetry assumptions, and pure C99 bitset backtracking on the matching adjacency matrix after exhaustively auditing
+  all 317,206 pairs of the core shift automorphism), plus tightness controls confirming concrete 9-clique and
+  independent 11-set witnesses. Data and checkers: github.com/AlexxRussell/ramsey-lower-bounds.
+attestation:
+  by: AlexxRussell
+  checker: https://github.com/AlexxRussell/ramsey-lower-bounds/blob/0290c21ef1e17b917bb46c6715511ab840a4472d/check/checker_bb.cpp
+  evidence: https://github.com/AlexxRussell/ramsey-lower-bounds/blob/0290c21ef1e17b917bb46c6715511ab840a4472d/R10_12_K858.g6
+  command: g++ -O3 -std=c++20 -pthread -o checker_bb check/checker_bb.cpp && ./checker_bb R10_12_K858.g6 --color 1 --target 10 && ./checker_bb R10_12_K858.g6 --color 2 --target 12 --split 797 --core-free 10
+  notes: >-
+    The evidence file R10_12_K858.g6 (SHA-256 8d5cba2f4460f322e0c0db1d8e414e46c5e354fd78db1a95c4aaaa0bb2f6bd2e) is
+    byte-for-byte identical to ramsey-10-12-lower-859.g6 here. This repository's pure-Python clique search takes more
+    than 10 seconds on the first of 763 top-level branches for K_10 alone, so full verification in Python exceeds the
+    one-hour budget. With checker_bb (zero symmetry assumptions), Color 1 (edges, K_10) passes FULL_EXACT in 12.7 s
+    (460,394,907 nodes on 18 threads) and Color 2 (non-edges, K_12) passes PARTITION_EXACT (--split 797 --core-free 10,
+    directly proving the induced core [0, 797) has no independent 10-set and checking all 396 of 905 non-empty
+    independent sets of size >= 3 in [797, 858) for extensions into [0, 797)) in 41.9 s (1,404,182,100 nodes on 18
+    threads), both printing STATUS=FREE. A second, separately written C99 reference checker (check/checker_ref.c,
+    no colouring bound) run on the matching 0/1 adjacency matrix R10_12_K858.txt independently confirms STATUS=FREE
+    for both colours and STATUS=FOUND for K_9 and independent 11-set controls.
