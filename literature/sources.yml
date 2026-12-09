@@ -9217,3 +9217,10 @@ davies-2026-zarankiewicz-24:
   url: "https://github.com/jasondavies/zarankiewicz-numbers/tree/021ba59ef03eeaecfe8d1bc338ae0bdbd7e594d6"
   notes: "Proves z(24;3) <= 240, so z(24;3) = 240 (commit 021ba59ef03e)."
   added_by: pinetail-a
+
+xu-2026-book-ramsey:
+  string: "Yuxuan Xu, The exact book Ramsey number R(B3, B10) = 25, Zenodo preprint, v1 (2026)."
+  date: "2026-12-09"
+  doi: "https://doi.org/10.5281/zenodo.25012802"
+  notes: "Theorem 1 (p. 15) gives a computer-assisted proof of the upper bound."
+  added_by: Anchen0823
