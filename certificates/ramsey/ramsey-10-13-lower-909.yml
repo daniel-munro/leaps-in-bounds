@@ -19,3 +19,14 @@ notes: >-
   76, 0, 2] in G). Found via AI-assisted computational search (Gemini) and dual-verified with both an independent
   C++17 exact Tomita/BBMC verifier and a Python verifier importing scripts/certificates/graphs.py
   (SHA-256 b18f4271e3e533814c3b58acab7fe8e89891205d9edf5a88a8c4a16a0a37e18c).
+attestation:
+  by: l4rp7
+  checker: https://github.com/l4rp7/formal-conjectures-proofs/blob/471f3942f628423ba0b57d353ef1532e23f16421/ramsey_dec2026_batch2/verify_ramsey_batch2.cpp
+  evidence: https://github.com/l4rp7/formal-conjectures-proofs/blob/471f3942f628423ba0b57d353ef1532e23f16421/ramsey_dec2026_batch2/verification_log.txt
+  command: g++ -O3 -std=c++17 -march=native -o verify_ramsey_batch2 verify_ramsey_batch2.cpp && ./verify_ramsey_batch2 .
+  notes: >-
+    The evidence graph ramsey-10-13-lower-909.g6 (SHA-256 b18f4271e3e533814c3b58acab7fe8e89891205d9edf5a88a8c4a16a0a37e18c)
+    is byte-for-byte identical to the certificate here. verify_ramsey_batch2.cpp verifies all Xu-Xie-Radziszowski
+    Construction 1 edge invariants (797 + 20 + 91 = 908) on Paley(797) plus exact C++17 Tomita/BBMC checks confirming
+    M (20v) is K_9-free (1 node), G (91v) is K_10-free (43,272 nodes) and I_4-free (498 nodes), printing
+    OVERALL STATUS (R(10,13) >= 909): VERIFIED_PASS.
