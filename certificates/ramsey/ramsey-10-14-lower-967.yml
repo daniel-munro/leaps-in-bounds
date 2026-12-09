@@ -1,0 +1,21 @@
+constant: ramsey-10-14
+bound: lower
+value: 967
+kind: witness
+witness:
+  format: graph6
+  file: ramsey-10-14-lower-967.g6
+submitted_by:
+  github: l4rp7
+  name: Shlok Bendkule
+date: 2026-12-09
+notes: >-
+  A graph on 966 vertices (175,191 edges; degrees 95 to 503) with no 10-clique and no independent set of size 14,
+  improving the certified lower bound of 798 by +169. Built via Xu-Xie-Radziszowski Construction 1 (k = 10, p = 5,
+  q = 10, m = 20; 797 + 20 + 149 = 966) gluing the 797-vertex Paley graph H = P(797) from ramsey-10-10-lower-798.g6
+  and the 149-vertex (10,5)-graph G = complement(ramsey-5-10-lower-150.g6) along an isomorphic 20-vertex K_9-free
+  common induced subgraph M (vertices [0, 792, 598, 139, 521, 636, 243, 244, 652, 155, 725, 480, 393, 671, 307,
+  679, 154, 67, 269, 687] in H matched to [16, 146, 143, 131, 56, 85, 109, 125, 129, 96, 71, 132, 113, 75, 68,
+  11, 14, 88, 49, 18] in G). Found via AI-assisted computational search (Gemini) and dual-verified with both an
+  independent C++17 exact Tomita/BBMC verifier and a Python verifier importing scripts/certificates/graphs.py
+  (SHA-256 0c42d3b20ea118965adf0215237b4814551e4a498054530ac83c09dc18ce871b).

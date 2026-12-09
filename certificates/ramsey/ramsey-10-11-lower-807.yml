@@ -1,0 +1,21 @@
+constant: ramsey-10-11
+bound: lower
+value: 807
+kind: witness
+witness:
+  format: graph6
+  file: ramsey-10-11-lower-807.g6
+submitted_by:
+  github: l4rp7
+  name: Shlok Bendkule
+date: 2026-12-09
+notes: >-
+  A graph on 806 vertices (162,221 edges; degrees 398 to 406) with no 10-clique and no independent set of size 11,
+  improving the certified lower bound of 798 by +9. Built by non-adjacent twin-cloning a 9-clique Q = {0, 1, 10,
+  11, 25, 68, 155, 170, 195} in the 797-vertex Paley graph P(797) from ramsey-10-10-lower-798.g6 (797 + 9 = 806):
+  each clone v' of v in Q is non-adjacent to v and to all other clones, and shares the exact neighborhood of v in
+  P(797) \ {v}; because Q is a clique, clones form an independent set and no clique can contain both v and v',
+  preserving omega = 9 < 10 while increasing the independence number by at most 1 (alpha <= 10 < 11). Found via
+  AI-assisted computational search (Gemini) and dual-verified with both an independent C++17 exact Tomita/BBMC
+  verifier and a Python verifier importing scripts/certificates/graphs.py
+  (SHA-256 e62bb45a58c0cea3da4204c458b3e08e7b072d2e8e87920eb5835236628d4d64).
