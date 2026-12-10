@@ -1,0 +1,14 @@
+constant: rectilinear-crossing-59
+bound: lower
+value: 164836
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.RectilinearCrossingHararyHillBounds
+  theorem: LeapsInBounds.Proofs.RectilinearCrossingHararyHillBounds.lower_59
+submitted_by: pinetail-a
+date: 2026-12-10
+notes: >-
+  Harary-Hill lower bound H(59) = 164836 for the rectilinear crossing number,
+  proved via the Abrego-Fernandez-Merchant (2005) / Lovasz-Vesztergombi-Wagner-Welzl
+  (2004) <=k-edge slope-sweep allowable-sequence bound and quadruple counting.
+  Formalized with Google Gemini.

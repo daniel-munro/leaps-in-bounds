@@ -1,0 +1,14 @@
+constant: rectilinear-crossing-94
+bound: lower
+value: 1118835
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.RectilinearCrossingHararyHillBounds
+  theorem: LeapsInBounds.Proofs.RectilinearCrossingHararyHillBounds.lower_94
+submitted_by: pinetail-a
+date: 2026-12-10
+notes: >-
+  Harary-Hill lower bound H(94) = 1118835 for the rectilinear crossing number,
+  proved via the Abrego-Fernandez-Merchant (2005) / Lovasz-Vesztergombi-Wagner-Welzl
+  (2004) <=k-edge slope-sweep allowable-sequence bound and quadruple counting.
+  Formalized with Google Gemini.
