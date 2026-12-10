@@ -3,9 +3,8 @@ import LeapsInBounds.Proofs.TammesDelsarte
 /-!
 # Delsarte Linear Programming Upper Bounds for the Tammes Problem
 
-This module certifies all 24 missing upper bounds for `tammes-{n}`
-(`n = 2` and `n ∈ {7..17, 19..30}`), including the exact closure `T(2) ≤ 180`
-and the icosahedral enclosure `T(12) ≤ 63.434948824` (matching the known
+This module certifies 23 missing upper bounds for `tammes-{n}`
+(`n ∈ {7..17, 19..30}`), including the icosahedral enclosure `T(12) ≤ 63.434948824` (matching the known
 lower bound `63.43494882` to 8 decimal places).
 -/
 
@@ -15,17 +14,6 @@ open LeapsInBounds.Tammes
 open LeapsInBounds.Proofs.TammesDelsarte
 
 private lemma gegenbauerCoeff_zero (n k : ℕ) : gegenbauerCoeff n k 0 = 1 := rfl
-
-/-- Trivial upper bound `T(2) ≤ 180` from `angle ≤ π`. -/
-theorem tammes_2_upper : RadicalUpperBound 2 [(180, 1)] 1 := by
-  have h : UpperBound 2 180 := by
-    intro b x hx
-    have hle := InnerProductGeometry.angle_le_pi (x 0) (x 1)
-    have hge := hx.2 0 1 (by decide)
-    have : b * Real.pi / 180 ≤ Real.pi := le_trans hge hle
-    have hpi : 0 < Real.pi := Real.pi_pos
-    nlinarith
-  simpa [RadicalUpperBound, radical] using h
 
 /-- Delsarte LP upper bound `T(7) ≤ 81.72422°`. -/
 theorem tammes_7_upper : RadicalUpperBound 7 [(4086211, 1)] 50000 := by
