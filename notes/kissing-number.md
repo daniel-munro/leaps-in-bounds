@@ -66,3 +66,38 @@ Both constructions of `li-2026` add points of a different norm to an integer bas
   - Shapes that would fit if the code allowed them: (2, 2, 2 | 2) at norm 16, or (6, 2, 2, 2 | 4) at norm 64. Each needs the 144-word code to miss a sign pattern and its negation on some 3 or 4 coordinates. The certificate's code shows all 16 patterns on every 4 coordinates. On 3 coordinates no (12, 144, 4) code can miss two patterns, since the other six would average 24 words each, above A(9, 4) = 20.
   - Not tried: supports of six or more at norm 64, larger scales, and other placements of the 144-word code relative to the 51 blocks. The paper treats the two codes as independent, while the certificate derives the blocks from the code.
 - 14 dimensions, 1606 points (Theorem 2 of the same paper): the same scheme, with mixed irrational coordinates (last coordinates sqrt(3)/4 and 1/2, and sqrt(3)/2 e_i). It is below Ganzhinov's 1932 anyway.
+
+## A rational rotation for the 1154 points in dimension 13
+
+Zinoviev and Ericson's 48 replacement vectors can be rotated together in their
+first twelve coordinates. This preserves the angles within the group. The
+following rotation gives a [1154-point integer witness](../certificates/kissing-number/kissing-number-13-lower-1154.yml).
+
+Start with the [1130-point P13a witness](../certificates/kissing-number/kissing-number-13-lower-1130.yml)
+at squared norm 16. Remove the 24 horizontal coordinate axes and multiply
+the remaining 1106 rows by 11. For the replacement group, form a 12-by-12
+block diagonal matrix with three copies of
+
+```text
+19  -1  -1   0
+ 1  19   0   1
+ 1   0  19  -1
+ 0  -1   1  19
+```
+
+For each of its twelve rows u add (2s u, 22t) for all four independent signs
+s,t. The rows u are mutually orthogonal and each has squared norm 363, so the
+new vectors have squared norm 1936 = 44², just like the retained vectors.
+Two new vectors on different axes have dot product ±484. On the same axis,
+distinct sign choices give at most 968.
+
+Each u has absolute coordinate sum 21. A retained central vector has horizontal
+entries of magnitude at most 22 and height zero, so its dot product with a new
+vector is at most 924. The adjacent layers have horizontal entries of magnitude
+11 and height ±22, giving at most 2·21·11 + 22² = 946. A pole gives at most
+44·22 = 968. Thus all pairs meet the bound 968. Dividing by 44 gives rational
+unit coordinates in dimension 13.
+
+OpenAI Codex found the rotation by looking for four integers with squared norm
+3d² and absolute coordinate sum at most 2d. The choice (19,1,1,0) works at
+d = 11. The source of the 1154-point bound is Zinoviev and Ericson (1999).
