@@ -140,6 +140,23 @@ Adding a false twin of a vertex (a new vertex joined to the same neighbors) keep
 
 That graph is too big for sparse6 under the size limit, but it's made of 624 copies of the Hamming graph H(4,4) whose lines are matched in pairs, each pair joined as K_{4,4}, so the `hamming-lines` format stores only the matching and the clone sources (377 kB). See certificates/README.md. The degree-diameter checker runs a numpy BFS from 512 vertices at a time, as bits of eight 64-bit words per vertex, instead of a Python big-integer BFS per vertex: the 167680-vertex graph takes about 2.5 minutes.
 
+## Carrying witnesses over
+
+The statements ask for maximum degree at most d and diameter at most k, so a witness for (d', k') is also one for every (d, k) with d >= d' and k >= k'. It needs no new graph: a `cayley-metacyclic` witness is copied as it is, and a generator under a new file name. This matters only where a constant's own certificates lag far behind its neighbours', as for constants whose only witness was a random Cayley graph on 4000 vertices:
+
+| Constant | Carried from | Share of the record |
+|---|---|---|
+| (14,5) | Mizuno's (13,5) graph on 88452 vertices | 92% |
+| (11,6) | the (10,6) graph on 137234 vertices | 70% |
+| (13,6) | the (12,6) graph on 364272 vertices | 68% |
+| (18,9) | Rajiv's (17,9) group of order 3970800200 | 60% |
+| (14,7) | Bhakar's (13,7) group of order 3691038 (below) | 58% |
+| (14,10) | Taghiyev's (13,10) group of order 3792687274 | 47% |
+
+- The carried witness costs what its own check costs, since the checker does the same work on it.
+- For the other constants of this kind the best carried witness is under 40% of the record: (15,10) and (16,10) from (13,10); (19,9), (20,9) and (17,10) to (20,10) from (17,9); (6,10) from the (6,9) group of order 331387. For (15,6) to (20,6) the largest graph below is the (14,6) one on 825086 vertices, whose check is over the hour, and the next is (12,6).
+- Bhakar's `construction.json` files (see [above](#the-cayley-metacyclic-witness-format)) do better than carrying over for three of these constants, with metacyclic graphs at 99% of the record: (6,10) 1394189, (13,7) 3691038 and (13,8) 36275160.
+
 ## Upper bounds below the Moore bound: Damerell's argument in Lean
 
 `LeapsInBounds.Proofs.DegreeDiameterDamerell` proves N(d,k) <= M(d,k) - 2 for odd d and k >= 3, one pair (d,k) at a time, by Damerell's argument (`damerell-1973`) as presented in Steller's MSc thesis (University of Delaware, 2020), chapter 5.
