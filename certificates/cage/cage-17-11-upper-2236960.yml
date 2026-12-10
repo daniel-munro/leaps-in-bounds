@@ -11,7 +11,7 @@ submitted_by: himin397
 date: 2026-12-10
 source: hashimoto-2026-cages
 attestation:
-  by: himin397 (with Claude Opus 5.5, an AI agent)
+  by: himin397
   checker: https://github.com/daniel-munro/leaps-in-bounds/blob/ea1944653ddf4e8dc3ef5de1b108cb9c32f08752/scripts/certificates/families/cage.py
   command: python scripts/verify_certificates.py --dry-run cage-17-11-upper-2236960
   notes: >-
