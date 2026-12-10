@@ -101,3 +101,12 @@ unit coordinates in dimension 13.
 OpenAI Codex found the rotation by looking for four integers with squared norm
 3d² and absolute coordinate sum at most 2d. The choice (19,1,1,0) works at
 d = 11. The source of the 1154-point bound is Zinoviev and Ericson (1999).
+
+Keeping the 1106 core points above allows exactly 48 further points, even if all
+of them can move to arbitrary heights. Every allowable new point lies in one
+of 48 open spherical caps of radius 30 degrees. Each cap accepts at most one
+point. The core is also collectively jammed up to rotation. The
+[proofs and exact replay scripts](https://github.com/seshat1789/leaps-in-bounds/tree/85b635ec4dbd2f8e1956dbcbfb862ae14f78ce2e/research/kissing-number-13-rational)
+include a second rational construction with just three nonzero coordinates per
+added point, (58s e_i + 6t e_(i+1), 33t)/67 for independent signs s and t
+and indices modulo 12. All its contacts are within the core.
