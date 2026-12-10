@@ -62,7 +62,9 @@ Theorem 3 of `xiaodong-s-r-2011` has a special case (H = M = K_{k-1}, t = 2, k >
 
 Built this way: R(9,10) >= 581 from the 564-vertex R(9,9) graph (the paper's own derivation of that bound), and R(8,13) >= 533 from the complement of the 508-vertex R(7,13) graph. The extended graphs aren't circulant, but the full clique search stays moderate: 11 minutes for the 580-vertex graph (about 1.4e8 search nodes, about half for each colour) and 5 minutes for the 532-vertex one (4e7). The same step on the complement of the Z_588 R(7,15) circulant gives a 616-vertex graph for R(8,15) >= 617 whose search has about 1.1e9 nodes in a C port, nearly all on the independent-set side, so over an hour in the checker.
 
-Not tried: the general case of Corollary 3 of the paper, R(k, s+t-1) >= R(k, s) + R(k, t) + k - 2 for s, t >= 3, which puts two witnesses side by side with a K_{k-1} glued in the same way; and common induced subgraphs M larger than K_{k-1} (Theorem 3 gives n(G) + n(H) + n(M) vertices, and the paper found M on 10 to 14 vertices for its small cases by computer).
+The general case of Corollary 3 of the paper, R(k, s+t-1) >= R(k, s) + R(k, t) + k - 2 for s, t >= 3, puts two witnesses side by side with a K_{k-1} glued in the same way. It builds as easily, but the result is too slow for a full search: for R(9,14) >= 755, from the complement of the 182-vertex R(6,9) graph and the 564-vertex R(9,9) graph (754 vertices), the 9-clique search takes 6.6e7 nodes in the C port, while the search for an independent set of size 14 hadn't finished the first of its 650 top-level branches after 3e9 nodes.
+
+Not tried: common induced subgraphs M larger than K_{k-1} (Theorem 3 gives n(G) + n(H) + n(M) vertices, and the paper found M on 10 to 14 vertices for its small cases by computer).
 
 ## Carrying witnesses over
 
