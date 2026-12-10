@@ -22,7 +22,7 @@ notes: >-
   below the literature bound of 873 and is not a new mathematical result. Built and checked with Claude Fable 5.2
   (an AI agent, Anthropic), December 2026.
 attestation:
-  by: himin397 (with Claude Fable 5.2, an AI agent)
+  by: himin397
   checker: https://github.com/daniel-munro/leaps-in-bounds/blob/423c79290c8aef257f73b418ae37d744dc975bca/scripts/certificates/families/ramsey.py
   command: python scripts/verify_certificates.py --dry-run ramsey-8-15-lower-617
   notes: >-
