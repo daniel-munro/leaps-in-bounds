@@ -12,6 +12,6 @@ date: 2026-12-10
 source: taghiyev-2026-11-08-cages
 notes: >-
   A 10-regular graph of girth 11 on 132811 vertices, from S. Taghiyev's Zenodo deposit
-  (doi:10.5281/zenodo.24060987). The deterministic generator losslessly reconstructs
+  (doi:10.5281/zenodo.24060987; CC BY 4.0). The deterministic generator losslessly reconstructs
   the deposited adjacency data from a compact local delta encoding and emits sparse6;
   it uses no network or external files. Written and run by an AI agent (GitHub Copilot).
