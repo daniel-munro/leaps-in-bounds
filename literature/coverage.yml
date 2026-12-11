@@ -520,7 +520,7 @@ zarankiewicz:
 matmul-rank:
   status: complete
   reviewed: 2026-12-11
-  sources: [sedoglavic-fmm-catalog, fawzi-et-al-2022, kauers-moosbauer-2022, kauers-moosbauer-2023, moosbauer-poole-2025, kauers-wood-2025, novikov-et-al-2025-white-paper, yang-2026c, smirnov-2013, makarov-1987, blaser-2003]
+  sources: [sedoglavic-fmm-catalog, fawzi-et-al-2022, kauers-moosbauer-2022, kauers-moosbauer-2023, moosbauer-poole-2025, kauers-wood-2025, novikov-et-al-2025-white-paper, yang-2026c, jeserigk-2026, smirnov-2013, makarov-1987, blaser-2003]
   gaps:
   - "Not obtained: Alekseyev 1985 (⟨2,2,3⟩ = 11, credited through Smirnov 2013); Fischer 1974 (5×5 ≤ 110) and Schachtel 1978 (5×5 ≤ 103), credited through Makarov 1987; Probert and Fischer 1980; Alekseev and Smirnov 2013 (⟨2,2,4⟩ = 14); Alekseev 2015 (R(⟨2,2,m⟩) ≥ 3m + 2); Burichenko 2024 (⟨2,3,3⟩ = 15); Bläser's 2001 bound 2.5n^2 - 3n."
   - "Shitov's note determining R(⟨2,2,m⟩) = ⌈7m/2⌉ over every field (ResearchGate, 2026-08, found with an AI model) was read, but is self-archived and settles the ⟨2,2,m⟩ formats, so its bounds are left out until it's published or confirmed; Yang's and Tsyganov et al.'s preprints build on it."

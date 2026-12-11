@@ -1,0 +1,31 @@
+constant: matmul-rank-2-4-4
+bound: lower
+value: 26
+kind: lean
+lean:
+  url: https://github.com/Justus42/matmul-rank-n2m/blob/53e9608398bbeaaa7b9306d5b732f23ff6997171/lean/MatMulRank/Challenge.lean
+  theorem: MatMulRank.rank_four_two_four_eq_26
+attestation:
+  by: Palomar
+  checker: https://github.com/PalomarRegistry/PalomarSubmission/blob/046554302064b2c83c2b924bea6db87fc5900c68/.github/workflows/submission.yml
+  command: Palomar's submission workflow (Comparator, with the Lean kernel, nanoda and con-ron)
+  notes: Registered as https://palomar-registry.org/entry?id=PALOMAR-2026-11-26-000064&version=1
+submitted_by: pinetail-a
+date: 2026-12-11
+source: jeserigk-2026
+notes: >-
+  Lean 4 + Mathlib formalization by Justus Jeserigk (Justus42/matmul-rank-n2m, carried out by AI
+  models directed by the author), registered on Palomar as PALOMAR-2026-11-26-000064 v1
+  (2026-11-26) and checked by Comparator, the Lean kernel, nanoda and con-ron using only
+  propext, Quot.sound and Classical.choice. Building on Hopcroft and Kerr (1971), Shitov (2026)
+  and Jason Yang (arXiv:2609.14393, Theorem 2, which proved R(⟨4,2,4⟩) ≥ 25), the theorem
+  `MatMulRank.rank_four_two_four_eq_26` proves `tensorRank K 4 2 4 = 26` for every field `K`.
+  Equivalence with `LeapsInBounds.MatMulRank.LowerBound 2 4 4 26`: specializing `K = ℂ`, any
+  length-`r` decomposition `(u, v, w)` satisfying `IsDecomposition` for `⟨2,4,4⟩` yields a
+  `BilinearAlgorithm ℂ 4 2 4 r` by cyclic permutation of the tensor factors, setting
+  `α_t(A) = ∑_{k',i'} w_t(k',i') A_{k',i'}`, `β_t(B) = ∑_{i,j} u_t(i,j) B_{i,j}`, and
+  `(C_t)_{k,j'} = v_t(j',k)`; then `(∑_t α_t(A) β_t(B) C_t)_{k,j'} = ∑_i A_{k,i} B_{i,j'} = (A*B)_{k,j'}`.
+  Hence `26 = tensorRank ℂ 4 2 4 = sInf {r' | Nonempty (BilinearAlgorithm ℂ 4 2 4 r')} ≤ r` by
+  `Nat.sInf_le`. Together with Hopcroft and Kerr's upper bound 26, this establishes the exact
+  rank R(⟨2,4,4⟩) = 26. Submitted as a Palomar attestation because the full proof development
+  resides in an external repository.
