@@ -9424,3 +9424,16 @@ smirnov-2023:
   url: "https://www.researchgate.net/publication/366989954"
   notes: "Self-archived; gives the algorithm in full, as code. The PDF has no date; January 2023 is the date given by Sedoglavic's catalog, and Kauers and Moosbauer (June 2023) cite it."
   added_by: daniel-munro
+
+luo-su-shen-2001:
+  string: "H. Luo, W. Su and Y.-Q. Shen, New lower bounds of ten classical Ramsey numbers, Australasian Journal of Combinatorics 24 (2001) 81-90."
+  date: "2001-09"
+  url: "https://ajc.maths.uq.edu.au/v24.p081"
+  notes: "[LuSS1] in https://doi.org/10.37236/21. Theorem 1.1 establishes R(4,17) >= 182 via a cyclic graph of prime order."
+  added_by: tearsofphoenix
+
+liang-wu-xu-su-2011:
+  string: "W. Liang, K. Wu, X. Xu and W. Su, New Lower Bounds for Seven Classical Ramsey Numbers, in preparation (2011)."
+  date: "2011"
+  notes: "[LiaWXS] (abbreviated Lia+ in Table IIa) in https://doi.org/10.37236/21 (rev. #18, Section 2.2, Table IIa and note (g)), reporting R(4,17) >= 200."
+  added_by: tearsofphoenix

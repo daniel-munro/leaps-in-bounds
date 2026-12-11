@@ -1,0 +1,25 @@
+constant: ramsey-4-17
+bound: lower
+value: 201
+kind: witness
+witness:
+  format: graph6
+  file: ramsey-4-17-lower-201.g6
+submitted_by:
+  github: tearsofphoenix
+  name: Isaac Liu
+date: 2026-12-11
+notes: >-
+  A 200-vertex graph (5,312 edges, 20,462 triangles, degrees 49 to 55) with
+  clique number 3 (e.g. {0, 5, 44}) and independence number 16 (e.g.
+  {0, 1, 2, 8, 9, 13, 72, 101, 161, 165, 166, 173, 174, 175, 183, 185}),
+  improving the prior lower bound R(4,17) >= 200 (liang-wu-xu-su-2011) by +1.
+  Constructed by reverse vertex thinning of J. Allen's 211-vertex (4,18)-graph
+  (K4_K18_n211.g6) down to 200 vertices (0 K4 and 568 independent 17-sets),
+  followed by exact-obstruction BBMC tabu search with compound 2- and 3-flips.
+  Search code, local-search orchestration, and verification were developed and
+  run by Isaac Liu with AI coding agents (Anthropic Claude and Google Gemini).
+  Passes this repository's unmodified Python checker in ~30 s; independently
+  checked with BBMC, Östergård's algorithm, Cliquer, and a Lean 4 certificate.
+  Archive: https://github.com/tearsofphoenix/ramsey-lower-bounds (Zenodo DOI:
+  10.5281/zenodo.25075903).
