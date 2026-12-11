@@ -1,0 +1,14 @@
+constant: van-der-waerden-15-3
+bound: lower
+value: 4092
+kind: witness
+witness:
+  format: coloring
+  file: van-der-waerden-15-3-lower-4092.txt
+submitted_by: RyanFDing
+date: 2026-12-11
+notes: >-
+  W(15,3) > 4091: a 15-coloring of 4091 consecutive integers with no monochromatic 3-term progression.
+  Found by AI agents (Anthropic Claude models run as autonomous coding agents): a search over colorings of Z_m that are
+  invariant under a multiplier, written out for more than one period, with spare colors used to break the last
+  bad triples. Paper and code: https://github.com/RyanFDing/math-bounds-2026 (10.5281/zenodo.25033718). Previous best known: W(15,3) > 2776 (Roldan-Pensado, Raggi, Garibay, arXiv:2611.41715, Table 2).

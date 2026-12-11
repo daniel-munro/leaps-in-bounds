@@ -9424,3 +9424,10 @@ smirnov-2023:
   url: "https://www.researchgate.net/publication/366989954"
   notes: "Self-archived; gives the algorithm in full, as code. The PDF has no date; January 2023 is the date given by Sedoglavic's catalog, and Kauers and Moosbauer (June 2023) cite it."
   added_by: daniel-munro
+
+roldan-pensado-raggi-garibay-2026:
+  string: "E. Roldan-Pensado, M. Raggi and T. Garibay, Bounds for Sidon-Ramsey and van der Waerden numbers, arXiv:2611.41715."
+  date: "2026-11-30"
+  url: "https://arxiv.org/abs/2611.41715"
+  notes: "Not peer reviewed. Table 2: W(r,3) > 2389, 2461, 2776, 3237, 3602 for r = 13 to 17 (verification code at https://github.com/mraggi/sidon-ramsey-verification)."
+  added_by: RyanFDing
