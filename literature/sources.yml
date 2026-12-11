@@ -9229,3 +9229,117 @@ horton-2026-compendium:
   date: "2026-12-06"
   doi: "https://doi.org/10.5281/zenodo.24899245"
   added_by: tridentintelfree
+
+strassen-1969:
+  string: "V. Strassen, Gaussian elimination is not optimal, Numer. Math. 13 (1969) 354-356."
+  date: "1969-08"
+  doi: "https://doi.org/10.1007/BF02165411"
+  url: "https://gdz.sub.uni-goettingen.de/id/PPN362160546_0013"
+  notes: "Received 1968-12-12. Fact 1: matrices of order m2^k can be multiplied with m^3 7^k multiplications, without commutativity. Ranks 7 for 2×2, 49 for 4×4 (m = 1, k = 2) and 189 for 6×6 (m = 3, k = 1) are this formula's cases; only 2×2 and 2^k × 2^k are spelled out."
+  added_by: daniel-munro
+
+hopcroft-kerr-1971:
+  string: "J.E. Hopcroft and L.R. Kerr, On minimizing the number of multiplications necessary for matrix multiplication, SIAM J. Appl. Math. 20 (1971) 30-36; first as Cornell Computer Science Technical Report TR 69-44 (September 1969)."
+  date: "1969-09"
+  doi: "https://doi.org/10.1137/0120004"
+  url: "https://hdl.handle.net/1813/5902"
+  notes: "Dated by the technical report, which was read. Theorem 1: a p×2 matrix times a 2×n matrix in ⌈(3pn + max(n,p))/2⌉ multiplications without commutativity. The ranks for the formats ⟨2,m,p⟩ here are this formula's values (15 for 3×2 by 2×3 is worked out in the text). The paper's proofs of optimality (for p ≤ 2, and p = n = 3) assume entries mod 2, so they cover algorithms with integer constants, not algorithms over ℂ, and aren't recorded as lower bounds."
+  added_by: daniel-munro
+
+gastinel-1971:
+  string: "N. Gastinel, Sur le calcul des produits de matrices, Numer. Math. 17 (1971) 222-229."
+  date: "1971-06"
+  doi: "https://doi.org/10.1007/BF01436378"
+  url: "https://gdz.sub.uni-goettingen.de/id/PPN362160546_0017"
+  notes: "Received 1970-03-12. Theorem: n×n matrices can be multiplied with n^3 - n + 1 multiplications, using only additions in the linear maps; Section V gives the 25-multiplication algorithm for 3×3. The bound 121 for 5×5 is the theorem's formula at n = 5."
+  added_by: daniel-munro
+
+sedoglavic-2017:
+  string: "A. Sedoglavic, A non-commutative algorithm for multiplying 5×5 matrices using 99 multiplications, arXiv:1707.06860."
+  date: "2017-07-18"
+  url: "https://arxiv.org/abs/1707.06860"
+  notes: "A modification of Makarov's 1987 algorithm with 100 multiplications."
+  added_by: daniel-munro
+
+sedoglavic-smirnov-2021:
+  string: "A. Sedoglavic and A.V. Smirnov, The tensor rank of 5x5 matrices multiplication is bounded by 98 and its border rank by 89, Proc. ISSAC 2021, 345-351, arXiv:2101.12568."
+  date: "2021-01-29"
+  url: "https://arxiv.org/abs/2101.12568"
+  notes: "Theorem 1.1: rank ⟨3,5,5⟩ ≤ 58, which gives ⟨5,5,5⟩ ≤ 98 (58 + 40 from Hopcroft and Kerr's ⟨2,5,5⟩)."
+  added_by: daniel-munro
+
+fawzi-et-al-2022:
+  string: "A. Fawzi, M. Balog, A. Huang, T. Hubert, B. Romera-Paredes, M. Barekatain, A. Novikov, F.J.R. Ruiz, J. Schrittwieser, G. Swirszcz, D. Silver, D. Hassabis and P. Kohli, Discovering faster matrix multiplication algorithms with reinforcement learning, Nature 610 (2022) 47-53."
+  date: "2022-10-05"
+  doi: "https://doi.org/10.1038/s41586-022-05172-4"
+  notes: "AlphaTensor, an AI system. Fig. 3: in standard arithmetic, ranks 47 for ⟨3,4,5⟩ (previously 48), 63 for ⟨4,4,5⟩ (previously 64) and 76 for ⟨4,5,5⟩ (previously 80). Its 47 for ⟨4,4,4⟩ and 96 for ⟨5,5,5⟩ hold only in characteristic 2."
+  added_by: daniel-munro
+
+kauers-moosbauer-2022:
+  string: "M. Kauers and J. Moosbauer, Flip graphs for matrix multiplication, Proc. ISSAC 2023, 381-388, arXiv:2212.01175."
+  date: "2022-12-02"
+  url: "https://arxiv.org/abs/2212.01175"
+  notes: "Table 1: ranks 62 for ⟨4,4,5⟩ and 97 for ⟨5,5,5⟩ over any field (lifted from schemes found mod 2); 60 and 95 hold only mod 2."
+  added_by: daniel-munro
+
+kauers-moosbauer-2023:
+  string: "M. Kauers and J. Moosbauer, Some new non-commutative matrix multiplication algorithms of size (n,m,6), ACM Commun. Comput. Algebra 58 (2025) 1-11, arXiv:2306.00882."
+  date: "2023-06-01"
+  url: "https://arxiv.org/abs/2306.00882"
+  notes: "Rank 56 for ⟨2,6,6⟩, with the scheme in the appendix. The remarks note that their 56 for ⟨2,6,6⟩ and two copies of Smirnov's 40 for ⟨3,3,6⟩ give 136 for ⟨5,6,6⟩, with fractional coefficients."
+  added_by: daniel-munro
+
+moosbauer-poole-2025:
+  string: "J. Moosbauer and M. Poole, Flip graphs with symmetry and new matrix multiplication schemes, Proc. ISSAC 2025, arXiv:2502.04514."
+  date: "2025-02-06"
+  url: "https://arxiv.org/abs/2502.04514"
+  notes: "Ranks 93 for 5×5 and 153 for 6×6, with integer coefficients."
+  added_by: daniel-munro
+
+kauers-wood-2025:
+  string: "M. Kauers and I. Wood, Consequences of the Moosbauer-Poole algorithms, ACM Commun. Comput. Algebra (2025), arXiv:2505.05896."
+  date: "2025-05-09"
+  url: "https://arxiv.org/abs/2505.05896"
+  notes: "Table: ranks 90 for ⟨4,5,6⟩, 110 for ⟨5,5,6⟩ and 130 for ⟨5,6,6⟩, found mod 2 and lifted to integer coefficients except where the paper says otherwise (only 221 for ⟨6,7,7⟩ and 74 and 75 for ⟨4,5,5⟩). Also states that the standard algorithm for ⟨n,m,p⟩ uses nmp multiplications."
+  added_by: daniel-munro
+
+novikov-et-al-2025-white-paper:
+  string: "A. Novikov et al. (Google DeepMind), AlphaEvolve: A coding agent for scientific and algorithmic discovery, white paper, 2025-05-14; later arXiv:2506.13131."
+  date: "2025-05-14"
+  url: "https://web.archive.org/web/20250515160646/https://storage.googleapis.com/deepmind-media/DeepMind.com/Blog/alphaevolve-a-gemini-powered-coding-agent-for-designing-advanced-algorithms/AlphaEvolve.pdf"
+  notes: "Found by AlphaEvolve, an AI system. Tables 2 and 3 (read in the copy archived on 2025-05-15): ranks 32 for ⟨2,4,5⟩, 47 for ⟨2,5,6⟩, 54 for ⟨3,4,6⟩, 68 for ⟨3,5,6⟩, 48 for ⟨4,4,4⟩ (with complex coefficients) and 61 for ⟨4,4,5⟩. Its 90 for ⟨4,5,6⟩ came five days after Kauers and Wood's. Decompositions in the accompanying Colab."
+  added_by: daniel-munro
+
+yang-2026a:
+  string: "J. Yang, New lower bounds on tensor rank of (2,n,m) matrix multiplication with GPT-6, arXiv:2609.14393v1."
+  date: "2026-09-13"
+  url: "https://arxiv.org/abs/2609.14393v1"
+  notes: "Over arbitrary fields: R(⟨n,2,m⟩) ≥ (n+2)m for n ≥ 4 (Theorem 1) and R(⟨3,2,m⟩) ≥ ⌈24m/5⌉ (Theorem 2). The bounds for ⟨2,n,m⟩ here are these formulas' values, for the better of the two orders of n and m. Proofs found with GPT-6, an AI model, building on Shitov's proof that R(⟨2,2,m⟩) ≥ 7m/2."
+  added_by: daniel-munro
+
+tsyganov-et-al-2026:
+  string: "A. Tsyganov, U. Parkina, S. Samsonov and M. Rakhuba, A lower bound for ⟨3,2,m⟩ matrix multiplication, arXiv:2609.22054."
+  date: "2026-09-18"
+  url: "https://arxiv.org/abs/2609.22054"
+  notes: "Over any field, R(⟨3,2,m⟩) > 24m/5; in particular R(⟨3,2,5⟩) = 25. The proof is formally verified in Lean 4; its main idea was found by OpenAI's gpt-6-astra, an AI model."
+  added_by: daniel-munro
+
+yang-2026b:
+  string: "J. Yang, New lower bounds on tensor rank of (n,2,m) matrix multiplication with GPT-6, arXiv:2609.14393v2."
+  date: "2026-09-28"
+  url: "https://arxiv.org/abs/2609.14393v2"
+  notes: "Theorem 2 improved to R(⟨3,2,m⟩) ≥ ⌈(24m+2)/5⌉, which gives R(⟨3,2,6⟩) = 30."
+  added_by: daniel-munro
+
+yang-2026c:
+  string: "J. Yang, New lower bounds on tensor rank of (n,2,m) matrix multiplication with GPT-6, arXiv:2609.14393v3."
+  date: "2026-10-12"
+  url: "https://arxiv.org/abs/2609.14393v3"
+  notes: "Theorem 2: R(⟨n,2,m⟩) ≥ (n+2)m + n - 3 for m ≥ n ≥ 4, over arbitrary fields. The bounds for ⟨2,n,m⟩ here are this formula's values."
+  added_by: daniel-munro
+
+sedoglavic-fmm-catalog:
+  string: "A. Sedoglavic, Yet another catalogue of fast matrix multiplication algorithms, fmm.univ-lille.fr, retrieved 2026-12-10."
+  date: "2026-12-10"
+  url: "https://fmm.univ-lille.fr/"
+  added_by: daniel-munro
