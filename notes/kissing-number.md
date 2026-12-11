@@ -29,6 +29,10 @@ Pitfall: a sequential linear program for the same deformation (maximize the comm
 
 Ideas not tried: an exact description of the 593 and 841 configurations, which might give coordinates with the tight pairs at exactly 1/2. A rational code of 604 points would need another arrangement of the 108 points, not a deformation.
 
+## Covering radius of the 604-point construction
+
+The Bianchi–Kwon–Pappu–Zou configuration has spherical covering radius arccos(1/√3), about 54.7356°. Its 64 deepest directions each have 51 nearest centers. A 605th kissing point would require at least 60° of clearance, so improving this arrangement requires moving or replacing existing centers. The proof checks 12 rational polytopes after sorting coordinate magnitudes. A second proof bounds the same polar body by rational boxes. [Proof and replay scripts](https://github.com/seshat1789/leaps-in-bounds/tree/9947773cae6785fc1552e238907d522bfcb523c2/research/kissing-number-11-604) · [Lean certificate for the 604 points](../certificates/kissing-number/kissing-number-11-lower-604.yml)
+
 ## Leech and Sloane's layered arrangements in 13 to 15 dimensions
 
 The local arrangements P13a, P14b and P15a of `leech-sloane-1971` (section 4.3) have integer coordinates once doubled, except that the last coordinate of P14b is a multiple of sqrt(3) and that of P15a a multiple of sqrt(2). Dividing that coordinate by the root and writing it three times (twice) keeps every inner product and the dimension of the span, as in the 510-point construction in 10 dimensions, so all fit in 16 integer coordinates.
