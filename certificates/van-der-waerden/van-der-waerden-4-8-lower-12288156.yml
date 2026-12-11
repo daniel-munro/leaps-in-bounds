@@ -5,6 +5,7 @@ kind: witness
 witness:
   format: coloring
   file: van-der-waerden-4-8-lower-12288156.txt.xz
+  modulus: 1069
 submitted_by: himin397
 date: 2026-12-11
 source: monroe-2017
@@ -17,10 +18,3 @@ notes: >-
   since no 8 cyclically consecutive residues mod 1069 have their nonzero members in the same class. This is
   the coloring of van-der-waerden-4-8-lower-2999615 without the truncation: its first 2999614 integers are
   that witness. Built and checked with Claude Fable 5.2 (an AI agent, Anthropic), December 2026.
-attestation:
-  by: himin397
-  checker: https://github.com/daniel-munro/leaps-in-bounds/blob/db893c84b03fd65683aff4cd0f414d1328922d63/scripts/certificates/families/van_der_waerden.py
-  command: python scripts/verify_certificates.py --dry-run van-der-waerden-4-8-lower-12288156
-  notes: >-
-    The family's own checker, at the commit linked, passed the witness here in 5.3 hours on a laptop
-    (19243 s, with other checks running at the same time), which is over the time allowed for checking here.
