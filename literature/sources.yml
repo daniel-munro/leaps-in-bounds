@@ -9424,3 +9424,10 @@ smirnov-2023:
   url: "https://www.researchgate.net/publication/366989954"
   notes: "Self-archived; gives the algorithm in full, as code. The PDF has no date; January 2023 is the date given by Sedoglavic's catalog, and Kauers and Moosbauer (June 2023) cite it."
   added_by: daniel-munro
+
+shitov-2026:
+  string: "Y. Shitov, Determining the tensor rank of (2, 2, m) matrix multiplication with GPT-5.6 Sol, ResearchGate preprint (August 2026)."
+  date: "2026-08"
+  doi: "https://doi.org/10.13140/RG.2.2.29432.61441"
+  notes: "Proves R(⟨2,2,m⟩) = ⌈7m/2⌉ over an arbitrary field (found with GPT-5.6 Sol, an AI model), matching Hopcroft and Kerr (1971). Self-archived on ResearchGate; included here alongside verified Lean 4 certificates in LeapsInBounds.Proofs.MatMulRank22m. Note that R(⟨2,2,4⟩) = 14 was earlier proved by Alekseev and Smirnov (2013)."
+  added_by: pinetail-a
