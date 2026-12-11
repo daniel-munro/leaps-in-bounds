@@ -5,7 +5,7 @@ kind: witness
 witness:
   format: coloring
   file: van-der-waerden-5-7-lower-15993265.txt.xz
-  modulus: 7
+  modulus: 4319
 submitted_by: himin397
 date: 2026-12-11
 source: blankenship-c-t-2018
@@ -18,6 +18,8 @@ notes: >-
   colors are a relabeling of the base coloring's along a progression. That colors 7 x 2284752 = 15993264
   integers. Table 2 of monroe-2017 gives W(5,7) > 7 x 2284751 = 15993257 by the same theorem; the 7 more here
   come from the base certificate's coloring being one integer longer. It follows from the theorem and that
-  certificate and is not a new mathematical result. With modulus 7 each column is the base coloring with its
-  colors renamed, so the check is one pass over that coloring, about 10 minutes. Built and checked with
-  Claude Fable 5.2 (an AI agent, Anthropic), December 2026.
+  certificate and is not a new mathematical result. The modulus 4319 = 7 x 617 takes this product and the
+  base's own product with the prime 617 together, so that each column is the 2-coloring of
+  van-der-waerden-2-7-lower-3704 with its colors renamed (with one more integer in the columns of the
+  multiples of 617) and the check takes under a second; with modulus 7 it is one pass over the base coloring,
+  about 10 minutes. Built and checked with Claude Fable 5.2 (an AI agent, Anthropic), December 2026.
