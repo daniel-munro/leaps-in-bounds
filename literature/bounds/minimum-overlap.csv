@@ -2,10 +2,10 @@ constant,lower_bound,upper_bound,source,via
 minimum-overlap,\frac{1}{4},,erdos-1955-overlap,
 minimum-overlap,1-\frac{1}{\sqrt{2}},,erdos-1955-overlap,
 minimum-overlap,,\frac{1}{2},erdos-1956-overlap,
-minimum-overlap,,\frac{2}{5},motzkin-ralston-selfridge-1956,moser-1959
+minimum-overlap,,\frac{2}{5},motzkin-ralston-selfridge-1956,
 minimum-overlap,\frac{4-\sqrt{6}}{5},,swierczkowski-1958,
 minimum-overlap,\sqrt{4-\sqrt{15}},,moser-1959,
-minimum-overlap,,{\approx}0.382002,haugland-1996,haugland-2016
+minimum-overlap,,{\approx}0.38200298812318988,haugland-1996,
 minimum-overlap,,{\approx}0.3809268534330870,haugland-2016,
 minimum-overlap,{\approx}0.379005,,white-2022,
 minimum-overlap,,{\approx}0.380924,novikov-et-al-2025-white-paper,

@@ -9442,10 +9442,10 @@ erdos-1956-overlap:
   added_by: daniel-munro
 
 motzkin-ralston-selfridge-1956:
-  string: "T.S. Motzkin, K.E. Ralston and J.L. Selfridge, Minimal overlap under translation, abstract, Bulletin of the American Mathematical Society 62 (1956) 558."
-  date: "1956"
+  string: "T.S. Motzkin, K.E. Ralston and J.L. Selfridge, Minimal overlapping under translation, abstract 633, Bulletin of the American Mathematical Society 62(6) (1956) 558."
+  date: "1956-08-16"
   url: "https://www.ams.org/journals/bull/1956-62-06/S0002-9904-1956-10067-0/S0002-9904-1956-10067-0.pdf"
-  notes: "Not read (the AMS site refused automated access). Moser (1959), p. 117, reports that they found by computer (SWAC) a partition for n = 15 with largest overlap 6, which gives M(n) <= 0.4n for infinitely many n, hence the upper bound 2/5. Tao's table also attributes 5/12 to this abstract."
+  notes: "Received 1956-08-16. For 2n of the integers up to 4n, partitions into alternating blocks give at most ρn solutions for every shift with ρ = 6/7 (blocks 3, 5, 1, 2, 3), 5/6, and, from a search on SWAC by Ralston and Selfridge, 4/5. Here, with n of 2n, these are 3/7, 5/12 and 2/5; only the last is recorded. Also reports Scherk's lower bound 2 - √2 (1 - 1/√2 here)."
   added_by: daniel-munro
 
 swierczkowski-1958:
@@ -9459,14 +9459,14 @@ moser-1959:
   string: "L. Moser, On the minimum overlap problem of Erdős, Acta Arithmetica 5 (1959) 117-119."
   date: "1958-06-14"
   url: "http://matwbn.icm.edu.pl/ksiazki/aa/aa5/aa521.pdf"
-  notes: "Received 1958-06-14. Eq. (7), p. 118, proves M(n) > (√2/4)(n - 1), and eq. (8) states the stronger M(n) > √(4 - √15)(n - 1), μ >= 0.35639, with 'we will not prove (8) here'. Haugland (1996), which wasn't read, may give the first proof."
+  notes: "Received 1958-06-14. Eq. (7), p. 118, proves M(n) > (√2/4)(n - 1), and eq. (8) states the stronger M(n) > √(4 - √15)(n - 1), μ >= 0.35639, with 'we will not prove (8) here'. Haugland (1996) lists √(4 - √15) as Moser's without proving it, and shows that the term -1 can be dropped."
   added_by: daniel-munro
 
 haugland-1996:
   string: "J.K. Haugland, Advances in the minimum overlap problem, Journal of Number Theory 58(1) (1996) 71-78."
-  date: "1996-05"
+  date: "1995-01-17"
   doi: "https://doi.org/10.1006/jnth.1996.0064"
-  notes: "Not read (the publisher's site refused automated access). Haugland (2016) reports that it gives a step function with 21 steps attaining 0.382002..., and Swinnerton-Dyer's proof that lim M(n)/n equals the infimum over step functions of the continuous problem. The month is the journal issue's."
+  notes: "Received 1994-08-31, revised 1995-01-17; dated by the revision, since the abstract says the bound 0.3820 rests on Swinnerton-Dyer's later theorem, while the first approach gave lim M(n)/n < 0.3857 from an explicit random partition. pp. 73-74: a symmetric step function with 21 steps (values given to 6 digits) attaining 0.38200 29881 23189 88..., with the proof by Swinnerton-Dyer, pp. 74-78, that any function with values in [0, 1] and integral 1 gives an upper bound. Also proves that lim M(n)/n exists (Corollary 1, p. 72)."
   added_by: daniel-munro
 
 haugland-2016:
@@ -9622,7 +9622,7 @@ price-2026:
   string: "L. Price, A certified lower bound for Erdős Problem #36, self-archived proof note and Arb verifier, GitHub (2026)."
   date: "2026-06-29"
   url: "https://github.com/Leeham06972452/erdos-36-lower-bound"
-  notes: "μ > 0.38055470, by a computer-assisted proof checked in ball arithmetic. Independently audited and rerun by occisn (https://github.com/occisn/erdos-36-certified-lower-bound, docs/INDEPENDENT_VERIFICATION.md, 2026-06-30), which confirms the value."
+  notes: "μ > 0.38055470, by a computer-assisted proof checked in ball arithmetic. Independently audited and rerun by occisn (https://github.com/occisn/erdos-36-certified-lower-bound, docs/INDEPENDENT_VERIFICATION.md, 2026-06-30), which confirms the value. Found with GPT Pro, according to the proof claim on Erdős Problems #36 (2026-07-20)."
   added_by: daniel-munro
 
 umaru-2026:
@@ -9644,4 +9644,11 @@ tao-optimization-constants-1b:
   string: "T. Tao et al., Optimization constants in mathematics: 1b, the Erdős minimum overlap constant, GitHub (retrieved 2026-12-11)."
   date: "2026-12-11"
   url: "https://github.com/teorth/optimizationproblems/blob/main/constants/1b.md"
+  added_by: daniel-munro
+
+erdosproblems-36:
+  string: "T. F. Bloom, Erdős Problem #36, https://www.erdosproblems.com/36, last edited 2026-01-23, retrieved 2026-12-11."
+  date: "2026-01-23"
+  url: "https://www.erdosproblems.com/36"
+  notes: "Gives 0.379005 < c < 0.380876 (White; TTT-Discover), with Erdős's 1/2 and Scherk's 1 - 1/√2. Lists proof claims by Liam Price (0.38055470, 2026-07-20) and Drynshock (0.3805634, 2026-09-19)."
   added_by: daniel-munro
