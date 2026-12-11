@@ -231,6 +231,8 @@ Formal statements are in [`formal/LeapsInBounds/Statements/VanDerWaerden.lean`](
 
 Witnesses can certify lower bounds only. A witness for `W(r,k) >= n` uses `format: coloring`: a string of `n - 1` colors from `0` to `r - 1`, the colors of consecutive integers, with no monochromatic arithmetic progression of length `k`. See [Colorings](#colorings).
 
+Checking every progression takes about `r n^2 / (2(k - 1))` steps, which limits a coloring to a few million integers. A coloring built from a short block and a base sequence, as in product constructions such as Rabung's or Kim's, can instead be checked by its structure modulo `q`, given as `modulus: q` in the witness. Column `u` is the sequence of colors of `u, u + q, u + 2q, ...`. The checker requires that for each color `c`, the residues `u` whose column uses `c` contain no `k`-term progression in `Z_q` with nonzero difference, which rules out monochromatic progressions whose difference isn't a multiple of `q`. Those whose difference is a multiple of `q` lie in one column, so it then checks the columns of at least `k` integers progression by progression, but only once for each column up to renaming its colors, and not at all for a column that is, up to renaming, the start of a longer one. If the coloring doesn't have this structure, the certificate fails rather than falling back to checking every progression. For example, Kim's product of a block of size `111` and a base sequence of length `103474`, `W(3,10) >= 11485615`, takes about a second this way.
+
 ### Cages: `cage-{k}-{g}`
 
 Formal statements are in [`formal/LeapsInBounds/Statements/Cage.lean`](../formal/LeapsInBounds/Statements/Cage.lean):
