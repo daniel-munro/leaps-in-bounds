@@ -1,0 +1,12 @@
+constant: matmul-rank-2-3-6
+bound: lower
+value: 29
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.MatMulRank32m
+  theorem: LeapsInBounds.Proofs.MatMulRank32m.lower_2_3_6
+submitted_by: pinetail-a
+date: 2026-12-11
+source: yang-2026a
+notes: >-
+  Certifies R(⟨2,3,6⟩) ≥ 29 (first verified lower bound; originally proved by Yang 2026a, while Yang 2026b improves the literature lower bound to 30) by porting the Lean 4 proof of R(⟨3,2,m⟩) > 24m/5 from Askar Tsyganov, Uliana Parkina, Sergey Samsonov, and Maxim Rakhuba (arXiv:2609.22054, https://github.com/fallnlove/mm325_proof) to Lean 4.36 and bridging it to LeapsInBounds.MatMulRank via transpose symmetry ⟨2,3,m⟩ ≅ ⟨3,2,m⟩.
