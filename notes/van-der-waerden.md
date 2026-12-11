@@ -18,7 +18,7 @@ The bounds of `rabung-lotts-2012` all come out of this with `value - 2 = (k - 1)
 | W(3,9) >= 932746 | 116593 | 10 | 1 | 0 |
 | W(3,10) >= 4173725 | 463747 | 3 | 1 | 0 |
 
-The first matching `s` worked each time, and the multiples of `p` always had a valid coloring. `W(3,11) >= 18603732` is `m = 1` with `p = 1860373` too. Its witness would compress to roughly 500 kB with xz (judging by 124 kB for `W(3,10)`), at the size limit, and the checker in `scripts/certificates/families/van_der_waerden.py` would take hours on it.
+The first matching `s` worked each time, and the multiples of `p` always had a valid coloring. `W(3,11) >= 18603732` is `m = 1` with `p = 1860373` too. Its witness would compress to roughly 500 kB with xz (judging by 124 kB for `W(3,10)`), at the size limit, and the checker in `scripts/certificates/families/van_der_waerden.py` would take hours on it. Checked by its structure modulo `p` instead (`modulus: 1860373`, with the Rabung generator), it took 25 minutes (1527 s). Nearly all of that is the test on the residues, which for each color and each of the `p / 2` differences does up to `k - 1` passes over an array of `p` entries; the one column long enough to check has 11 integers. Timing 900 of the differences for each color and scaling up had predicted 25 minutes (one run).
 
 No plain Rabung prime (`m = 1`) gets close for 3 colors: the best for `W(3,5)` is `p = 241` (964 integers), and for `W(3,7)` it's `p = 7309` (43854).
 
