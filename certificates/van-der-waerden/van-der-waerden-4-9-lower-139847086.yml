@@ -1,0 +1,24 @@
+constant: van-der-waerden-4-9
+bound: lower
+value: 139847086
+kind: witness
+witness:
+  format: generator
+  file: van-der-waerden-4-9-lower-139847086.py
+  output: coloring
+  output_sha256: 2f64e0467c53d2faa53007326ac7140bc58d868a71e62121e61db5b84beec5e9
+  modulus: 3389
+submitted_by: himin397
+date: 2026-12-11
+source: monroe-2017
+notes: >-
+  Xu's product construction (xu-2013, Theorem 4) with the prime 3389 on the 2-coloring of
+  van-der-waerden-2-9-lower-41266, which is how Table 2 of monroe-2017 gives this bound (41,265 x 3,389):
+  integer x from 0 to 139847084 gets color a + 2b, where a is 0 if x mod 3389 is 0 or a nonzero square and 1
+  otherwise (the discrete logarithm of x mod 3389, mod 2), and b is the color of the integer part of x / 3389
+  in that coloring of 41265 integers. A progression whose difference is a multiple of 3389 is broken by b, and
+  any other by a, since no 9 cyclically consecutive residues mod 3389 have their nonzero members in the same
+  class. The same construction as van-der-waerden-4-8-lower-12288156. It is given as a generator, which holds
+  the base coloring in hexadecimal and prints the 140 million colors in under a second; the check by modulus
+  3389 takes a few seconds. Not a new mathematical result. Built and checked with Claude Fable 5.2 (an AI
+  agent, Anthropic), December 2026.
