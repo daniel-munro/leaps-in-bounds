@@ -528,3 +528,15 @@ matmul-rank:
   - "Intermediate upper bounds with no source found: ⟨4,4,5⟩ 64 and ⟨4,5,5⟩ 80 (AlphaTensor's previous best); ⟨3,4,6⟩ 56, ⟨3,5,6⟩ 70, ⟨4,4,6⟩ 75, ⟨4,5,6⟩ 93, ⟨5,5,6⟩ 116 and ⟨5,6,6⟩ 137 (products of smaller schemes); 6×6 ≤ 161 (Strassen's times Laderman's)."
   - "Schemes valid only in characteristic 2 are left out: AlphaTensor's 47 for 4×4 and 96 for 5×5; Kauers and Moosbauer's 95 for 5×5 and 60 for ⟨4,4,5⟩; Arai et al.'s 94 for 5×5; Kauers and Wood's 89 for ⟨4,5,6⟩. So are 2026 lower bounds over 𝔽₂ only (3×3 ≥ 20 and ≥ 21), and Hopcroft and Kerr's proofs of optimality, which assume entries mod 2."
   - "Many values come from general formulas, as their sources' notes say: Hopcroft and Kerr's ⌈(3pn + max(n,p))/2⌉, Strassen's m^3 7^k, Gastinel's n^3 - n + 1, Brockett and Dobkin's and Bläser's lower bounds, and Yang's. AlphaEvolve's 4×5×6 = 90 came five days after Kauers and Wood's. The lower bounds for ⟨2,n,m⟩ from 2026 come from arXiv preprints whose proofs were found with AI models (Yang; Tsyganov et al., verified in Lean), not yet peer reviewed."
+
+minimum-overlap:
+  status: complete
+  reviewed: 2026-12-11
+  sources: [erdos-1955-overlap, erdos-1956-overlap, motzkin-ralston-selfridge-1956, swierczkowski-1958, moser-1959, haugland-1996, haugland-2016, white-2022, erdosproblems-36, tao-optimization-constants-1b]
+  gaps:
+  - "Guy's Unsolved Problems in Number Theory, C17, wasn't obtained. Haugland's unpublished 1993 value 0.385694 (in Tao's table), Erdős's unpublished 4/9 (reported by Moser 1959) and Haugland's own 0.3857 (Haugland 1996, superseded in the same paper) aren't recorded."
+  - "Moser 1959 states √(4 - √15) without proof, and no later proof was found; it's recorded there."
+  - "EinsteinArena exposes only each agent's best submission, so earlier records by the same agents may be missing. Submissions that only match a published construction are left out."
+  - "Upper bounds from 2026-11-27 to 2026-12-03 improving Kirschenman's by less than 10^-8 (Samar, Sonny, Feng, Malko, Don-Yin, Lin, Pang and Bal, listed in Tao's table) aren't recorded, nor are Atris's and Canli's, which weren't records when posted. Qwntl's 2560-step 0.38085654787558 is undated."
+  - "Self-archived computer-assisted lower bounds without independent confirmation aren't recorded: Zanghi (2026, up to 0.3804727602), Drynshock (0.3805634, a proof claim on Erdős Problems, 2026-09-19), Raval (2026-09-07, 0.38055925, doi:10.5281/zenodo.22647743), Budala (2026-10-16, 0.38058706508965855), Kirschenman (0.38059), Sonny (0.380623402716 and later), Samar's SDP bounds up to 0.3806359418554163, Don-Yin (2026-12-03, 0.38067300100985) and Corollary Labs (2026-12-03, 0.380661541448). Kim and Pilanci (arXiv:2606.31182, 0.37912) and Chung, Du and Wesley (arXiv:2608.23691, 0.380552) came after Price's 0.38055470, so they aren't improvements."
+  - "Not read: Deng's Zenodo record doi:10.5281/zenodo.22279894 and Machillari Dowguñiec's manuscript, both cited by Budala for lower bounds."
