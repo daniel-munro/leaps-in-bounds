@@ -1,0 +1,26 @@
+constant: van-der-waerden-4-8
+bound: lower
+value: 12288156
+kind: witness
+witness:
+  format: coloring
+  file: van-der-waerden-4-8-lower-12288156.txt.xz
+submitted_by: himin397
+date: 2026-12-11
+source: monroe-2017
+notes: >-
+  Xu's product construction (xu-2013, Theorem 4) with the prime 1069 on the whole 2-coloring of
+  van-der-waerden-2-8-lower-11496, which is how Table 2 of monroe-2017 gives this bound (11,495 x 1,069):
+  integer x from 0 to 12288154 gets color a + 2b, where a is the discrete logarithm of x mod 1069 base 6
+  mod 2 (0 for multiples of 1069), and b is the color of the integer part of x / 1069 in that coloring of
+  11495 integers. A progression whose difference is a multiple of 1069 is broken by b, and any other by a,
+  since no 8 cyclically consecutive residues mod 1069 have their nonzero members in the same class. This is
+  the coloring of van-der-waerden-4-8-lower-2999615 without the truncation: its first 2999614 integers are
+  that witness. Built and checked with Claude Fable 5.2 (an AI agent, Anthropic), December 2026.
+attestation:
+  by: himin397
+  checker: https://github.com/daniel-munro/leaps-in-bounds/blob/db893c84b03fd65683aff4cd0f414d1328922d63/scripts/certificates/families/van_der_waerden.py
+  command: python scripts/verify_certificates.py --dry-run van-der-waerden-4-8-lower-12288156
+  notes: >-
+    The family's own checker, at the commit linked, passed the witness here in 5.3 hours on a laptop
+    (19243 s, with other checks running at the same time), which is over the time allowed for checking here.
