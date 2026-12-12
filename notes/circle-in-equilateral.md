@@ -118,6 +118,39 @@ include a separate certificate using integer linear combinations, along
 with negative controls. The Lean proof derives the linear implications
 directly.
 
+## Rounding triangle packings with algebraic coordinates
+
+For a construction at separation one, take Cartesian coordinates
+with the lower left corner of the center triangle at the origin.
+Double all coordinates and add (√3, 1) to obtain the centers of
+unit disks. The outer side is twice the original side plus 2√3.
+
+At 42 decimal places, rounding the original centers to nearest
+leaves 9, 13 and 16 overlapping pairs for the orientations used
+for 16, 18 and 19 disks respectively. Increasing the side alone
+cannot fix a pair.
+Instead, first dilate all centers and the triangle about the origin
+by 1 + 10⁻⁴⁰. Round each Cartesian coordinate to 42 places and the
+side up to 36. Each center moves by less than 10⁻⁴² in Euclidean
+distance, so the dilation leaves room for both rounding errors in
+a pair. The exact test can use integers alone. For instance, check
+the signs before squaring √3 x ≥ y + 2 and √3 (s − x) ≥ y + 2.
+
+* The [sixteen-site construction](https://github.com/seshat1789/leaps-in-bounds/blob/46c0827775ef59a3375bc97eb40e72207f7b3d0e/research/circle-in-equilateral-16/PROOF.md)
+  uses the same scalar closure equation for the two frames of
+  Melissen and Schuur. Choose the free point strictly inside its
+  allowed region before rounding.
+* For [eighteen sites](https://github.com/seshat1789/leaps-in-bounds/blob/376e7837c6d284cc4c758b82665e41e345af4eb8/research/circle-in-equilateral-18/PROOF.md)
+  the near-wall gap at site 1 in Graham and Lubachevsky's Fig. 2.2
+  matters. Treating this as a contact changes the equations. Construct
+  the points from the base by circle intersections, then bisect on
+  the distance between sites 12 and 15.
+* For [nineteen sites](https://github.com/seshat1789/leaps-in-bounds/blob/7a9bddc07f119ee006776b9e1d73a393a1dba8a2/research/circle-in-equilateral-19/PROOF.md)
+  the distances from the middle of the base to the two intermediate
+  base sites are equal. Their common value solves a cubic. The
+  remaining coordinates use a single additional square root after
+  dividing vertical coordinates by √3.
+
 ## Twenty centers and weighted comparisons
 
 The same subdivision into fifths leaves five of the 25 cells empty.

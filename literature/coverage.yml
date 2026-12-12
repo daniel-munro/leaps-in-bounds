@@ -168,9 +168,9 @@ circle-in-equilateral:
   reviewed: 2026-12-12
   sources: [oler-groemer-1961, payan-1997, melissen-1994a, melissen-schuur-1995, friedman-circles-in-triangles, wikipedia-circle-in-equilateral, melissen-1993, graham-lubachevsky-1995, tedeschi-2021]
   gaps:
-  - "Milano 1987, credited by Friedman with proving n = 4 and 5, has no full reference (title, venue and date unknown), and Melissen 1993 doesn't cite it; if it can't be confirmed, n = 4 and 5 belong to Melissen 1993."
+  - "Milano's 1987 thesis was not read. Melissen and Schuur (1995), p. 334 and reference [20], confirm the attribution made by Friedman for n = 4 and 5."
   - "Payan 1997 (n = 14 and 20) was checked against the publisher's abstract, which states that the 14-disk proof extends to 20 disks. The full argument for 20 was not located."
-  - "For n = 17, 20 and 27 the area and perimeter estimate follows from Oler 1961. Intermediate lower bounds may be missing. For 17, Melissen 1993 gives a construction and conjectures its optimality. Melissen and Schuur 1995 give three arrangements."
+  - "For n = 16 through 20 and 27 the area and perimeter estimate follows from Oler 1961. Intermediate lower bounds may be missing. For 17, Melissen 1993 gives a construction and conjectures its optimality. Melissen and Schuur 1995 give three arrangements. The 16, 18 and 19 upper entries are conversions of the printed separation digits, with more precise coordinates in the witnesses. The status of independent verification of Moki and Julio's 16-point enclosure was not established."
 
 
 circle-in-square:
