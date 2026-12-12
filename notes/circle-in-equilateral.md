@@ -64,6 +64,60 @@ most r. The label table is in `T14/Coordinates.lean`, the exhaustive
 check of omitted pairs in `T14/Occupancy.lean` and the seven sums in
 `T14/Cycles.lean`.
 
+## Seventeen centers, including one movable center
+
+[Melissen (1993), Figure 2 and Table 1](https://doi.org/10.2307/2324212)
+exhibits a configuration attaining separation (3 − √3)/6 on a triangle
+of side one and marks optimality as conjectural.
+[Melissen and Schuur (1995), Figure 2](https://ris.utwente.nl/ws/portalfiles/portal/6509759/Melissen95packing.pdf#page=5)
+give three arrangements. In (a) one of the points can move. A local
+argument for this arrangement can ignore that point and use the other
+sixteen.
+
+For a strict improvement, scale the triangle of centers to side
+S = 327680. Pairwise distances now exceed ρ = S/(3 + √3). Keep the
+three distances to the sides multiplied by 2/√3 as coordinates.
+Their sum is S and the usual squared distance is half the sum of
+the squares of their differences. At most one center can lie within
+distance ρ of a given vertex, by the angle of 60 degrees. Keep fourteen
+centers outside all three closed sectors and adjoin the vertices.
+Assign these points to distinct cells in the triangular subdivision
+into fifths.
+
+Bound each coordinate in each occupied cell by an integer interval.
+To discard one side of a cut, show that all points on that side
+are too close to all points in some other occupied cell, using its
+current bounds. There are six possible orders of the three coordinate
+differences. For differences x ≥ y ≥ z with zero sum and bounds
+A ≥ x and B ≥ −z, the usual squared distance is at most A² − AB + B².
+Expanding the increase from (x,−z) to (A,B) gives linear terms with
+coefficients x − y and y − z and a nonnegative quadratic remainder.
+Use all six tests and cut either way when both sides need separate
+proofs.
+
+An impossible partial set of occupied cells excludes all its supersets.
+Delete unnecessary occupied labels, close the surviving sets under the
+two coordinate swaps, then branch on which cell of an obstruction is
+missing. Eight missing labels exhaust all omissions. The Lean table
+records which pairs and coordinates to use. It recomputes cut positions
+by bisection and checks each discarded side separately.
+
+Three terminal boxes need a local proof. For each of the corresponding
+reference arrangements, write D for the largest absolute coordinate
+displacement on its fixed sites. The boxes give D ≤ 1700. A displacement
+difference has three entries summing to zero, each of magnitude at most
+2D, so the sum of their squares is at most 8D². For each unit contact
+with reference difference e, round 10000e to an integer triple. Its dot
+product with the displacement difference must exceed −1000D. Indeed
+the quadratic and coefficient errors together cost at most
+(40000D/ρ + 6)D. These linear inequalities and the boundary conditions
+make every signed coordinate displacement strictly less than D.
+
+The [argument and two sets of checkers](https://github.com/seshat1789/leaps-in-bounds/tree/a833d95de24ee7248c77687243b3b60288a469d8/research/circle-in-equilateral-17)
+include a separate certificate using integer linear combinations, along
+with negative controls. The Lean proof derives the linear implications
+directly.
+
 ## Twenty centers and weighted comparisons
 
 The same subdivision into fifths leaves five of the 25 cells empty.

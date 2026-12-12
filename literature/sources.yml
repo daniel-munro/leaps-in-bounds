@@ -2440,7 +2440,7 @@ oler-groemer-1961:
   string: "Groemer, H. (1960). Über die Einlagerung von Kreisen in einen konvexen Bereich. Math. Z., 73, 285-294; Oler, N. (1961). A finite packing problem. Canad. Math. Bull., 4, 153-155."
   date: "1961-05"
   doi: "https://doi.org/10.4153/CMB-1961-018-7"
-  notes: "Oler's inequality: a compact convex set X holds at most (2/sqrt(3)) A(X) + P(X)/2 + 1 points at mutual distance at least 1. Applied to the centers of n unit circles in a square of side s, which lie in a square of side s - 2 at mutual distance at least 2, it gives n <= (2/sqrt(3)) t^2 + 2t + 1 for t = (s - 2)/2, so s(34) >= 11.0991 and s(35) >= 11.2579 (not stated as such). For the equilateral triangle, Oler (pp. 153-154) shows that a triangle of side n holds at most (n+1)(n+2)/2 points at mutual distance at least 1, with equality for the triangular lattice; the packings of 5, 9, 14, 20 and 27 circles in an equilateral triangle use the lattice with one point removed. For unit disks in a triangle of side s, the centers scaled by 1/2 lie in a triangle of side t = (s - 2 sqrt(3))/2. Thus 2n <= t^2 + 3t + 2, giving s >= sqrt(8n+1) - 3 + 2 sqrt(3) for n = 20 and 27. These applications are not stated separately."
+  notes: "Oler's inequality: a compact convex set X holds at most (2/sqrt(3)) A(X) + P(X)/2 + 1 points at mutual distance at least 1. Applied to the centers of n unit circles in a square of side s, which lie in a square of side s - 2 at mutual distance at least 2, it gives n <= (2/sqrt(3)) t^2 + 2t + 1 for t = (s - 2)/2, so s(34) >= 11.0991 and s(35) >= 11.2579 (not stated as such). For the equilateral triangle, Oler (pp. 153-154) shows that a triangle of side n holds at most (n+1)(n+2)/2 points at mutual distance at least 1, with equality for the triangular lattice; the packings of 5, 9, 14, 20 and 27 circles in an equilateral triangle use the lattice with one point removed. For unit disks in a triangle of side s, the centers scaled by 1/2 lie in a triangle of side t = (s - 2 sqrt(3))/2. Thus 2n <= t^2 + 3t + 2, giving s >= sqrt(8n+1) - 3 + 2 sqrt(3) for n = 17, 20 and 27. These applications are not stated separately."
   added_by: daniel-munro
 
 melissen-1993:
@@ -2455,6 +2455,14 @@ melissen-1994a:
   date: "1994-12-01"
   doi: "https://doi.org/10.1007/bf01876040"
   added_by: daniel-munro
+
+melissen-schuur-1995:
+  string: "J. B. M. Melissen and P. C. Schuur, Packing 16, 17 or 18 circles in an equilateral triangle, Discrete Mathematics 145 (1995), 333–342."
+  date: "1995-10-13"
+  doi: "https://doi.org/10.1016/0012-365X(95)90139-C"
+  url: "https://ris.utwente.nl/ws/portalfiles/portal/6509759/Melissen95packing.pdf"
+  notes: "Section 3 and Figure 2 give three arrangements attaining the separation for 17 points listed in Melissen (1993), Table 1. The packing in Figure 2(a) has a movable point. Optimality is conjectured. The journal received the paper in March 1992."
+  added_by: seshat1789
 
 graham-lubachevsky-1995:
   string: "R. L. Graham, B. D. Lubachevsky, Dense packings of equal disks in an equilateral triangle: from 22 to 34 and beyond, Electronic Journal of Combinatorics 2 (1995) #A1, arXiv:math/0406252."

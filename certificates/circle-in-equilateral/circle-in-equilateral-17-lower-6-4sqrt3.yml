@@ -1,0 +1,17 @@
+constant: circle-in-equilateral-17
+bound: lower
+value: '6+4\sqrt{3}'
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.CircleInTriangleSeventeen
+  theorem: T17.lower
+submitted_by: seshat1789
+date: 2026-12-12
+notes: >-
+  OpenAI Codex derived a lower proof matching the 1993 construction.
+  Normalize a hypothetical improvement to 17 separated points. After
+  fixing the corners, eight cells of a 25-cell triangular subdivision
+  are empty. The proof checks 279 trees and exhausts all choices of
+  empty cells. Three leaves use local inequalities from the arrangements
+  in Melissen and Schuur (1995), Figure 2. In (a) the argument uses only
+  the sixteen fixed sites. The proof covers arbitrary real positions.

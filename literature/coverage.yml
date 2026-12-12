@@ -166,11 +166,11 @@ disk-covering:
 circle-in-equilateral:
   status: partial
   reviewed: 2026-12-12
-  sources: [oler-groemer-1961, payan-1997, friedman-circles-in-triangles, wikipedia-circle-in-equilateral, melissen-1993, graham-lubachevsky-1995, tedeschi-2021]
+  sources: [oler-groemer-1961, payan-1997, melissen-1994a, melissen-schuur-1995, friedman-circles-in-triangles, wikipedia-circle-in-equilateral, melissen-1993, graham-lubachevsky-1995, tedeschi-2021]
   gaps:
   - "Milano 1987, credited by Friedman with proving n = 4 and 5, has no full reference (title, venue and date unknown), and Melissen 1993 doesn't cite it; if it can't be confirmed, n = 4 and 5 belong to Melissen 1993."
-  - "Melissen 1994 (n = 11) was reviewed through zbMATH and secondary sources. Payan 1997 was also checked against the publisher's abstract, which states that the 14-disk proof extends to 20 disks. The full argument for 20 was not located."
-  - "For n = 20 and 27 the lattice construction and the area and perimeter estimate follow from Oler 1961. Intermediate improvements on the lower estimate may be missing."
+  - "Payan 1997 (n = 14 and 20) was checked against the publisher's abstract, which states that the 14-disk proof extends to 20 disks. The full argument for 20 was not located."
+  - "For n = 17, 20 and 27 the area and perimeter estimate follows from Oler 1961. Intermediate lower bounds may be missing. For 17, Melissen 1993 gives a construction and conjectures its optimality. Melissen and Schuur 1995 give three arrangements."
 
 
 circle-in-square:

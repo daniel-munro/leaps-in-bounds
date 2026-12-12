@@ -236,7 +236,7 @@ circle-in-equilateral:
   name_template: "Packing ${n}$ unit circles in an equilateral triangle"
   description_template: "The side length of the smallest equilateral triangle into which ${n}$ unit circles (of radius 1) can be packed."
   parameters: [n]
-  parameter_values: [[[1, 15]], [20], [27]]
+  parameter_values: [[[1, 15]], [17], [20], [27]]
   added_by: daniel-munro
 
 circle-in-circle:
