@@ -1912,6 +1912,11 @@ moser-worm:
     generated: moser-worm.svg
     alt_text: "Keller's quadrilateral cover for unit arcs, of area 0.2463, holding three arcs of length 1: a segment along its long diagonal, a semicircle and a right angle with arms of length 1/2"
 
+minimum-overlap:
+  image:
+    generated: minimum-overlap.svg
+    alt_text: "The best known step function for the minimum overlap problem, with 6848 steps on [0, 2], above its overlap with its complement at each shift, which is flat at its largest value 0.38085 over a wide range of shifts"
+
 tammes-2:
   image:
     generated: tammes-2.svg
