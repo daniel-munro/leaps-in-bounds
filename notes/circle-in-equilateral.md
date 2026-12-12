@@ -26,6 +26,97 @@ the two coordinates on its incoming edges sum to at most 3r. Thus
 the six edges together require a total increase greater than 6r,
 but permit at most 3 × (3r − r) = 6r.
 
+## Thirteen centers and an integer search with a local proof
+
+[Joós (2020)](https://doi.org/10.1007/s00010-020-00753-y) proved
+the optimum. The following independent proof uses the coordinates of
+the existing upper witness credited to Melissen (1993). It excludes
+strict improvement and leaves the classification at equality aside.
+
+Write L = 2 + 2√3/3 + √6/3. If a smaller triangle than the claimed
+side 2L + 2√3 held the disks, normalize the three side distances in
+the triangle of centers to sum to 16384. In an equilateral triangle
+of side 16384 the ordinary squared distance between these positions
+is half the sum of squares of their three coordinate differences.
+With ρ = 16384/L, ordinary distances must exceed ρ, so the squared
+distance between any two normalized triples must exceed 2ρ². The
+calculation uses ρ² ≥ 17021467.
+
+A closed sector of ordinary radius ρ about a vertex has diameter ρ
+because its angle is 60 degrees. Remove the points in these three
+sectors and keep ten of the remaining points. Each retained point
+is strictly farther than ρ from all three vertices, so we can adjoin
+the vertices themselves. Divide the triangle into sixteen congruent
+triangles using the grid with spacing 4096 in the triple coordinates.
+The ordinary diameter of a cell is 4096 < ρ, so it contains at most
+one point. Assign each point to any
+containing cell. The three corner cells are occupied, so 286 choices
+of three empty cells remain. Permuting coordinates reduces these to 57.
+
+### Excluding boxes
+
+Each cell starts with three closed coordinate intervals, subject
+to the fixed sum. The three corner points are fixed exactly. After
+every cut we use the sum to tighten all six endpoints. For a pair of
+boxes, let x ≥ y ≥ z be the three differences in some order. They
+sum to zero. If x ≤ A and −z ≤ B, then
+
+    (x² + y² + z²)/2 ≤ A² − AB + B².
+
+At (x,−z) the two partial derivatives of the quadratic on the right
+are x−y and y−z. Both are nonnegative, and the quadratic remainder
+is nonnegative. Subtract opposite endpoints to obtain A and B, using
+zero if a difference is negative. Check all six coordinate orders.
+If all six bounds are at most 17021467 the pair is impossible.
+
+For each current pair of boxes, try cutting off a portion of one box
+by an integer coordinate bound and excluding it against the other
+box. The search used binary searches for cut positions, preferring
+large reductions in the sum of widths. When no cut worked it split
+a widest interval and explored both halves. A backward pass removed
+steps whose omission still allowed the rest of the proof to replay.
+
+The proof table retains 19685 one-sided cuts and 66 two-sided splits.
+Of 123 leaves, 117 end with two incompatible boxes. The other six all
+have empty cells 10, 11 and 13, using the zero-based numbering in
+`T13.cell`.
+
+### The six remaining leaves
+
+Write each position as ρ times its reference triple of sum L plus a
+displacement. In these leaves the largest absolute displacement of
+any coordinate, D, is at most 60. For each of the 18 contact pairs
+let e be the reference difference and δ the difference of the two
+displacements. The identities ‖e‖² = 2 and ‖ρe + δ‖² > 2ρ² force
+2ρ e·δ + ‖δ‖² > 0. Each component of δ has magnitude at most 2D
+and their sum is zero, so ‖δ‖² ≤ 8D².
+
+Take an integer triple r within one of 10000e in each coordinate.
+The rounding costs at most 6D in the dot product, so
+r·δ > −(40000D/ρ + 6)D. As ρ ≥ 4100 and D ≤ 60, the coefficient
+40000D/ρ + 6 is below 592. Hence
+
+    0 < 600D + r·δ.
+
+These 18 inequalities, the fixed vertices, the zero sums of the
+displacements and six constraints at the sides imply that every
+absolute coordinate displacement is strictly below D. This contradicts
+the choice of D, even when D = 0. A numerical linear program helped
+find the scale. Lean proves every linear implication with exact
+coefficients.
+
+The three proof files start with `CircleInTriangleThirteen`. The
+`Base` file contains the normalization and box lemmas. The `Local`
+file checks the reference coordinates, contacts and contraction.
+The last file decodes each integer as i + 16j + 256k + 2048t. For
+k from 0 to 5 the proof keeps one side of the cut at t in cell i,
+using j to rule out the other side. The first three codes retain
+lower bounds and the next three retain upper bounds. Code 6 splits
+cell i along axis j at t and supplies both children in preorder.
+Code 7 ends a branch by a pair conflict when t = 0 or the local
+proof when t = 1. The kernel checks the resulting proof terms and
+the coverage of all triples.
+
 ## Fourteen centers and cycles with turns
 
 Use the same side distances with sum 4r. The subdivision into fourths

@@ -1,0 +1,17 @@
+constant: circle-in-equilateral-13
+bound: lower
+value: '4+\frac{10\sqrt{3}}{3}+\frac{2\sqrt{6}}{3}'
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.CircleInTriangleThirteen
+  theorem: T13.lower
+submitted_by: seshat1789
+date: 2026-12-12
+source: joos-2020
+notes: >-
+  Joós (2020) proved the bound. OpenAI Codex derived an independent
+  proof using the existing upper witness credited to Melissen (1993).
+  Three vertex sectors and a subdivision into fourths leave 57 cases
+  up to symmetry. Integer cuts rule out 117 leaves by distance and
+  six by a local contraction at the witness. The proof tables expand
+  into Lean terms checked by the kernel.
