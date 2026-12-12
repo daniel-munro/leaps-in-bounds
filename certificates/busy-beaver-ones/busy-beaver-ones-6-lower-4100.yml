@@ -1,0 +1,11 @@
+constant: busy-beaver-ones-6
+bound: lower
+value: 4100
+kind: witness
+witness:
+  format: turing-machine
+  data: 1RB1LC_1RC1RB_1RD0LE_1LA1LD_0LF0LA_1RF1RZ
+submitted_by: himin397
+date: 2026-12-12
+source: marxen-1990
+notes: 'Started in state A on a blank tape, it halts after 47176874 steps with 4100 1s on the tape. It is Marxen and Buntrock''s 5-state champion 1RB1LC_1RC1RB_1RD0LE_1LA1LD_1RZ0LA with its halting transition (E, 0) replaced by 0LF and a sixth state F with transitions 1RF and 1RZ. F is reached only through (E, 0), which the 5-state machine first uses when it halts, so the run repeats that machine''s 47,176,869 non-halting steps and then takes 5 more. Found by an AI agent (Claude Opus 5.5) by simulating, up to 10^9 steps, every way of sending the halting transition to a sixth state with at least one halting transition (196 machines). It is far below the published bounds on Sigma(6), whose machines run too long to simulate.'
