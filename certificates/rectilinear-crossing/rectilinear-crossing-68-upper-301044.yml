@@ -1,0 +1,89 @@
+constant: rectilinear-crossing-68
+bound: upper
+value: 301044
+kind: witness
+witness:
+  format: points
+  data: |
+    15913,59755
+    74310,129845
+    17814,67376
+    59762,129832
+    40588,129859
+    32296,127533
+    79730,128976
+    19950,193646
+    31706,146983
+    40454,129809
+    19649,194745
+    16017,60130
+    18981,72233
+    35880,143398
+    21790,80013
+    18997,72299
+    59573,129832
+    32298,127648
+    15931,59820
+    81483,128869
+    19703,194557
+    19958,193615
+    19815,194179
+    35938,143335
+    36286,128697
+    35630,144070
+    26103,169736
+    24211,177366
+    31905,114134
+    35923,143370
+    51847,133341
+    32301,127622
+    80992,128911
+    34328,136573
+    16416,61562
+    36292,128698
+    16099,60438
+    16421,61579
+    50666,133754
+    42684,135084
+    32382,128013
+    38430,135836
+    19716,194513
+    29038,104404
+    19693,194592
+    16406,61527
+    19969,193573
+    15961,59929
+    26276,168565
+    35867,143412
+    52419,133084
+    16132,60573
+    20827,77363
+    51381,133634
+    40460,129824
+    81283,128896
+    81475,128870
+    22228,81995
+    80217,128953
+    61892,129835
+    74454,129823
+    21328,189293
+    40442,129783
+    74261,129852
+    34323,136551
+    20999,190330
+    19795,194244
+    21162,189817
+submitted_by: yowayani517
+date: 2026-12-12
+notes: >-
+  Found by Claude Code (an AI agent, Claude Opus 5.5) with a line-sweep local
+  search: pick a point and a direction (random, or along or perpendicular to
+  the line to another point), get the exact number of crossings in every cell
+  of that line in one sorted sweep (when the point crosses the line through
+  two other points, the left counts of three pairs change by one, and cr =
+  (sum over pairs of (a - b)^2 - 3 C(n,3)) / 4 with a, b the points on each
+  side), and move the point to the best cell; simulated annealing in 10-minute
+  cycles, 128-bit orientation tests, and a brute-force recount at each
+  improvement. Started from the previous best set (301049 crossings, -5).
+  Recounted independently by a separate Python program (4-point subsets with
+  no point inside the triangle of the other three).

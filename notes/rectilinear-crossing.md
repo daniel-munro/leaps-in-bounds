@@ -45,7 +45,8 @@ All in C with 64-bit integer coordinates (128-bit orientation tests in the symme
 
 - Line-sweep local search from the best certified sets (2026-12-12, Claude Code, C with 128-bit orientation tests; 12 runs on one 16-thread machine plus 4 on a laptop, one core each). A move picks a point p and a direction (random, or along or perpendicular to the line from p to another point) and sorts the parameters t at which p + t·d crosses the line through each pair of other points. Crossing such a line changes the left counts of exactly three pairs (pq, pr and qr) by one, and cr = (sum over pairs of (a - b)^2 - 3 C(n,3)) / 4 with a, b the points on each side (checked against brute force for small random sets and the certified sets), so one sweep in each direction gives the exact count in every cell of the line in O(n^2 log n). The point moves to the best cell other than its own (cells narrower than 10^-6 of |t| skipped), rounded to integers and recounted exactly; simulated annealing with T between 0 and 3 in 10-minute cycles, and a return to the best set when 40 above it. Improved sets are recounted by brute force before saving, and again on another machine by a separate Python program.
   - Within 50 minutes: n = 67 (283238 to 283236), 73 (403178 to 403168), 76 (475760 to 475753) and 77 (502003 to 502001). n = 67 had not moved in the earlier searches above.
-  - Nothing yet for n = 42, 47, 53, 57, 59, 62, 66, 68, 71, 75, 79 and 87 in the same time (runs continuing).
+  - Within 7 hours: n = 66 (266133 to 266132), 68 (301049 to 301044), 76 (to 475744), 79 (557733 to 557731) and 87 (828121 to 828117). Most gains came in the first two hours.
+  - Nothing in 7 hours for n = 42, 62, 71 and 75, nor in 6 hours (laptop runs) for n = 47, 53, 57 and 59.
 
 ## Lower bounds from the Harary–Hill formalization
 
