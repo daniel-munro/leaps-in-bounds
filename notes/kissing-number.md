@@ -110,3 +110,14 @@ point. The core is also collectively jammed up to rotation. The
 include a second rational construction with just three nonzero coordinates per
 added point, (58s e_i + 6t e_(i+1), 33t)/67 for independent signs s and t
 and indices modulo 12. All its contacts are within the core.
+
+This obstruction also survives deletions. Retain any 1,105 of the 1,106 core
+points. At most 49 points can be added, and every completion of that size
+restores the deleted point. Two explicit 962-point subsets give a larger
+search exclusion. Keep both poles, all 288 middle-layer points, and the 672
+horizontal points on 42 specified supports. Outside the 48 open caps the
+only allowable points are the 144 deleted horizontal points, so these 962
+points admit exactly 192 additions. A search for a 1,155th point must move
+at least one point of each such fixed subset. OpenAI Codex derived the
+support inequalities and checked the polytope vertices using two independent
+exact algorithms. [Deletion lists, proofs and replay commands](https://github.com/seshat1789/leaps-in-bounds/tree/0667749084b1c5138d7be35e606922a9dd267a80/research/kissing-number-13-rational/punctures).
