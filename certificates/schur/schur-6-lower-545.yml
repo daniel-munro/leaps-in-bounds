@@ -1,0 +1,16 @@
+constant: schur-6
+bound: lower
+value: 545
+kind: witness
+witness:
+  format: coloring
+  file: schur-6-lower-545.txt
+submitted_by:
+  github: Hephaestus-Zero
+  name: Onur Eşer
+date: 2026-12-12
+notes: >-
+  An AI agent (OpenAI Codex, Astra63 run) found this coloring in Onur Eşer's search. A reflected partial
+  coloring modulo 546 left 182 and 364 open. After multiplication by 305 modulo 546, the lower half was
+  repaired and the upper half completed separately. Extending the resulting 539-term prefix by 304010
+  gives this witness. All 74256 unordered pairs, including 272 doubles, were checked directly.

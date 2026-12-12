@@ -1,0 +1,16 @@
+constant: schur-11
+bound: lower
+value: 207248
+kind: witness
+witness:
+  format: coloring
+  file: schur-11-lower-207248.txt.xz
+submitted_by:
+  github: Hephaestus-Zero
+  name: Onur Eşer
+date: 2026-12-12
+notes: >-
+  207248 = 380 * 545 + 148. Apply the width-380 S-template printed in Ageron et al. (arXiv:2112.03175,
+  Table 7) to schur-6-lower-545. The block was taken from the start of schur-11-lower-204588. The base
+  coloring was found by an OpenAI Codex agent (Astra63 run). AI agents also helped construct and check
+  this witness.

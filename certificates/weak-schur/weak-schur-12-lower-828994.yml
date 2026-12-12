@@ -1,0 +1,15 @@
+constant: weak-schur-12
+bound: lower
+value: 828994
+kind: witness
+witness:
+  format: coloring
+  file: weak-schur-12-lower-828994.txt.xz
+submitted_by:
+  github: Hephaestus-Zero
+  name: Onur Eşer
+date: 2026-12-12
+notes: >-
+  828994 = 4 * 207248 + 2. Apply Rowley's construction WS(k+1) >= 4 S(k) + 2 (arXiv:2011.11292) to
+  schur-11-lower-207248. The base coloring was found by an OpenAI Codex agent (Astra63 run). AI agents
+  also helped construct and check this witness.
