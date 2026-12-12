@@ -21,7 +21,7 @@ open LeapsInBounds.CircleInTriangle CircleInTriangleBasic
 
 /-- On the zero-sum plane, the largest absolute coordinate controls
 the squared norm. Two coordinates always have the same weak sign. -/
-private theorem hexagon {x y z r : ℝ} (sum : x+y+z=0)
+public theorem hexagon {x y z r : ℝ} (sum : x+y+z=0)
     (hx : |x| ≤ r) (hy : |y| ≤ r) (hz : |z| ≤ r) :
     x^2 + y^2 + z^2 ≤ 2*r^2 := by
   have xx := sq_le_sq' (abs_le.mp hx).1 (abs_le.mp hx).2
