@@ -1,0 +1,14 @@
+constant: circle-in-equilateral-14
+bound: lower
+value: '8+2\sqrt{3}'
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.CircleInTriangleFourteen
+  theorem: LeapsInBounds.Proofs.CircleInTriangleFourteen.lower
+submitted_by: seshat1789
+date: 2026-12-12
+notes: >-
+  The sharp bound proved by Payan (1997). OpenAI Codex derived and
+  formalized a proof by summing inequalities on cycles of occupied
+  triangular cells. Some cycles bypass a cell by comparing weights
+  on the two ordinary edges next to the turn.

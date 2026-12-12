@@ -1,0 +1,13 @@
+constant: circle-in-equilateral-15
+bound: lower
+value: '8+2\sqrt{3}'
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.CircleInTriangleFifteen
+  theorem: LeapsInBounds.Proofs.CircleInTriangleFifteen.lower
+submitted_by: seshat1789
+date: 2026-12-12
+notes: >-
+  The triangular-number case of Oler's theorem. Removing one disk leaves
+  fourteen in the same triangle, so the sharp lower bound for fourteen
+  also applies to fifteen. Formalized by OpenAI Codex.

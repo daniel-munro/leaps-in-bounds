@@ -1,0 +1,100 @@
+constant: rectilinear-crossing-79
+bound: upper
+value: 557731
+kind: witness
+witness:
+  format: points
+  data: |
+    353199,461402
+    352898,436661
+    339224,413648
+    354649,437664
+    370246,446409
+    363092,447617
+    354270,458081
+    340481,415821
+    384333,444838
+    352674,436438
+    373268,444799
+    340059,415145
+    353736,460560
+    382671,444791
+    382011,444765
+    370321,446369
+    359283,443342
+    351640,463817
+    354656,437668
+    351096,435399
+    382040,444766
+    358884,452524
+    359264,443340
+    342177,418686
+    354274,458061
+    339720,414537
+    372807,445021
+    355011,454986
+    339220,413641
+    351165,464651
+    340552,415934
+    366121,444097
+    351297,464435
+    355162,442900
+    365740,444019
+    340041,415115
+    350717,434699
+    339363,413889
+    382838,444793
+    353984,460171
+    354311,457467
+    384857,444853
+    351202,464591
+    365764,444031
+    354358,456702
+    354162,459898
+    358718,452685
+    351145,435489
+    355211,443036
+    358903,452573
+    355383,438784
+    358728,452679
+    362965,447765
+    339191,413590
+    373254,444806
+    355158,443031
+    373968,444427
+    351112,464737
+    351549,464035
+    358988,452468
+    383483,444814
+    381441,444769
+    351610,463888
+    351283,464460
+    355159,442891
+    381757,444756
+    366101,444094
+    381164,444781
+    357330,448866
+    351293,464442
+    352666,436433
+    381376,444772
+    351527,464070
+    372570,445149
+    355158,443032
+    365805,444052
+    374007,444429
+    339256,413705
+    357334,448877
+submitted_by: yowayani517
+date: 2026-12-12
+notes: >-
+  Found by Claude Code (an AI agent, Claude Opus 5.5) with a line-sweep local
+  search: pick a point and a direction (random, or along or perpendicular to
+  the line to another point), get the exact number of crossings in every cell
+  of that line in one sorted sweep (when the point crosses the line through
+  two other points, the left counts of three pairs change by one, and cr =
+  (sum over pairs of (a - b)^2 - 3 C(n,3)) / 4 with a, b the points on each
+  side), and move the point to the best cell; simulated annealing in 10-minute
+  cycles, 128-bit orientation tests, and a brute-force recount at each
+  improvement. Started from the previous best set (557733 crossings, -2).
+  Recounted independently by a separate Python program (4-point subsets with
+  no point inside the triangle of the other three).

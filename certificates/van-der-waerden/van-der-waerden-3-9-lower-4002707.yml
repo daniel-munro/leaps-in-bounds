@@ -1,0 +1,19 @@
+constant: van-der-waerden-3-9
+bound: lower
+value: 4002707
+kind: witness
+witness:
+  format: generator
+  file: van-der-waerden-3-9-lower-4002707.py
+  output: coloring
+  output_sha256: dbf1bca75a66f186c522366e6b1ae5beb5e8c1174f93bff43cce37187a8096f3
+  modulus: 97
+submitted_by:
+  github: l4rp7
+  name: Shlok Bendkule
+date: '2026-12-11'
+notes: Discovered by Shlok Bendkule (ORCID 0009-0004-8376-4387). Cubic-residue polychromatic block (p
+  = 97, g = 5) on van-der-waerden-2-9-lower-41266 (L = 41265) extended by +1 slack residue (x = 97 * 41265
+  takes color 0), giving 4,002,706 colored integers (+1 over Kim 2026's 4,002,706). Verified directly
+  by official has_monochromatic_ap_by_modulus and two independent C++17 verifiers plus planted negative
+  controls. Discovered and verified with AI assistance (Gemini).

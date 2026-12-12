@@ -1,0 +1,22 @@
+constant: map-folding-3-8
+bound: lower
+value: 201060768
+kind: witness
+witness:
+  format: generator
+  file: map-folding-3-8-lower-201060768.py
+  output: stacks
+  output_sha256: d2f4d531bf0dcc380327f7f68b5ba8ee5f6d3e7d345b35d144a035d8f1b44aaf
+submitted_by: himin397
+date: 2026-12-11
+source: lunnon-irvine-2017
+notes: >-
+  A generator that prints every folding of the 3 x 8 map, cells numbered row by row in base 36, one stack per
+  row from the bottom up, read by the checker as a stream. It is the depth-first search of the generators for
+  the smaller maps here (the cells are inserted into the stack one at a time, in order, and a partial stack is
+  abandoned as soon as two creases on the same edge cross), kept to stacks with cell 0 at the bottom, and it
+  prints each stack it finds with its 24 cyclic turns. With the levels of the stack around a circle the
+  creases are chords, and turning the circle doesn't change which chords cross, so the turns of a folding are
+  foldings, and every folding is a turn of exactly one with cell 0 at the bottom. That divides the search by
+  24: generating and checking took 163 s on an 8-core laptop. The count matches OEIS A001416; it is known, and
+  this is not a new result. Written and checked with Claude Fable 5.2 (an AI agent, Anthropic), December 2026.

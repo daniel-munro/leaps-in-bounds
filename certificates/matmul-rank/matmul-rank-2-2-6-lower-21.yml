@@ -1,0 +1,16 @@
+constant: matmul-rank-2-2-6
+bound: lower
+value: 21
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.MatMulRank22m
+  theorem: LeapsInBounds.Proofs.MatMulRank22m.lower_2_2_6
+submitted_by: pinetail-a
+date: 2026-12-11
+source: shitov-2026
+notes: >-
+  Certifies R(⟨2,2,6⟩) ≥ 21 (matching Hopcroft and Kerr 1971's upper bound 21; proved for all m by Shitov 2026).
+  Lean 4 formalization written with Gemini, following Yaroslav Shitov's August 2026 proof
+  (DOI: 10.13140/RG.2.2.29432.61441) that R(⟨2,2,m⟩) ≥ ⌈7m/2⌉ over any field, using the
+  quotient-free linear-algebra simplification (Remark 4) in Jason Yang, arXiv:2609.14393v1
+  (Section 2).

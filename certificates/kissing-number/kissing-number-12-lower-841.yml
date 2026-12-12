@@ -1,0 +1,19 @@
+constant: kissing-number-12
+bound: lower
+value: 841
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.KissingNumber12Lower841
+  theorem: LeapsInBounds.KissingNumber.lower841
+submitted_by: seshat1789
+date: 2026-12-11
+source: takhanov-assylbekov-yun-2026
+notes: >-
+  R. Takhanov, Z. Assylbekov and S. Yun found the 841-point construction.
+  OpenAI Codex derived this proof from their published gram841_coordinates.txt
+  at k-nic/841_in_12D commit eba37f0368f62828780d1f9d90315b367d2a612f.
+  Each printed decimal is scaled by 100000000 and rounded to the nearest
+  integer. The proof checks a common lower bound on squared lengths and upper
+  bound on twice every distinct pair's inner product, then normalizes each
+  rounded direction. Alexander Ross Cohen previously published a Lean
+  certificate for the unrounded decimal directions (DOI 10.5281/zenodo.24724778).

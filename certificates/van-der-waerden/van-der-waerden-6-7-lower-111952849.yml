@@ -1,0 +1,28 @@
+constant: van-der-waerden-6-7
+bound: lower
+value: 111952849
+kind: witness
+witness:
+  format: generator
+  file: van-der-waerden-6-7-lower-111952849.py
+  output: coloring
+  output_sha256: b55e1617b9028fb22bdb1b54b05a04868c0ed18dfec5b7cfe0ccbd2116b1e8e1
+  modulus: 30233
+submitted_by: himin397
+date: 2026-12-11
+source: blankenship-c-t-2018
+notes: >-
+  Blankenship, Cummings and Taranchuk's construction (Theorem 2.1) with p = 7, the largest prime at most k,
+  on the 5-coloring of 15993264 integers of van-der-waerden-5-7-lower-15993265: integer 7y + j, for j from 0
+  to 6, gets color (c + 1 + j) mod 6, where c is the color of y in that coloring. Residue class j mod 7 never
+  gets color j mod 6, so a progression of 7 terms whose difference isn't divisible by 7, which meets every
+  class, isn't monochromatic; one whose difference is divisible by 7 stays in one class, where the colors are
+  a relabeling of the base coloring's along a progression. That colors 7 x 15993264 = 111952848 integers.
+  Table 2 of monroe-2017 gives W(6,7) > 49 x 2284751 = 111952799 by the same theorem applied twice; the 49
+  more here come from the coloring of van-der-waerden-4-7-lower-2284753 being one integer longer. It follows
+  from the theorem and that certificate and is not a new mathematical result. It is given as a generator,
+  which holds the 2-coloring of van-der-waerden-2-7-lower-3704 in hexadecimal and builds Xu's product with
+  the prime 617, the extra integer and the two products with 7. The modulus 30233 = 49 x 617 takes the three
+  products together, so that each column is that 2-coloring with its colors renamed (with one more integer
+  in the columns of the multiples of 617) and the check takes seconds. Built and checked with Claude Fable 5.2
+  (an AI agent, Anthropic), December 2026.

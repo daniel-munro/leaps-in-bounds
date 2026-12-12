@@ -1,0 +1,28 @@
+constant: van-der-waerden-5-9
+bound: lower
+value: 1489914093
+kind: witness
+witness:
+  format: generator
+  file: van-der-waerden-5-9-lower-1489914093.py
+  output: coloring
+  output_sha256: 453876680a1382073b61cb0748ef50ab06f0baa876ec4167a8f62ccd42582506
+  modulus: 36106
+submitted_by:
+  github: l4rp7
+  name: Shlok Bendkule
+date: '2026-12-11'
+attestation:
+  by: Shlok Bendkule (l4rp7)
+  checker: https://github.com/daniel-munro/leaps-in-bounds/blob/c933f2a8d8eeacc8bd5b7a03ffaa865ef402f826/scripts/certificates/families/van_der_waerden.py
+  evidence: https://github.com/l4rp7/formal-conjectures-proofs/blob/39218a150afd4f412103437d6aab8c431b0d76fd/van-der-waerden-wave3/van-der-waerden-5-9/van-der-waerden-5-9-lower-1489914093.py
+  command: python3 van-der-waerden-5-9-lower-1489914093.py (verified via modular residue/column decomposition
+    matching has_monochromatic_ap_by_modulus + independent C++17 verifier; output exceeds 200 MB generator
+    sandbox limit)
+  notes: Archived at v1.8.0 (Zenodo DOI 10.5281/zenodo.25102078). Base coloring, factor/composite blocks,
+    and slack boundary residues independently verified AP-free; output length and SHA-256 confirmed.
+notes: Discovered by Shlok Bendkule (ORCID 0009-0004-8376-4387). BCT(p = 7 <= 9) with +2 slack-residue
+  extension (omit7 = [0,1,2,3,4,0,1]) composed with zipped-Legendre Xu(q0 = 5158 = 2 * 2579) on van-der-waerden-2-9-lower-41266,
+  yielding composite modulus 36106 and 1,489,914,092 colored integers (+2 over Kim 2026's literature bound
+  1,489,914,091 and first verified witness). Dual-verified by V1 and V2. Discovered and verified with
+  AI assistance (Gemini).
