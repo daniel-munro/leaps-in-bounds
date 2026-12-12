@@ -1,0 +1,17 @@
+constant: ramsey-5-10
+bound: lower
+value: 150
+kind: witness
+witness:
+  format: graph6
+  file: ramsey-5-10-lower-150-turintech.g6
+submitted_by: mike-turintech
+date: 2026-12-12
+notes: >-
+  A second, independently found graph on 149 vertices with no 5-clique and no independent set of size 10. The search
+  started from the K148 colouring of Exoo and Tatarevic and used Artemis, the optimisation platform of TurinTech AI
+  (large language models combined with evolutionary search), together with the optimisation technology of SimpleRose.
+  The SHA-256 of the colouring was written into a manifest that was timestamped on 4 December 2026 (FreeTSA RFC 3161
+  and OpenTimestamps); the file itself carries DigiCert and OpenTimestamps timestamps from 9 December 2026. Joint work
+  of Leslie Kanthan, Mike Basios, Greg Lavender and Carl Ledbetter. Colouring, two independent checkers, timestamps
+  and paper: github.com/turintech/ramsey-r5-10.
