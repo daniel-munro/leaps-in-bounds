@@ -9430,6 +9430,12 @@ jeserigk-2026:
   date: "2026-11-26"
   url: "https://palomar-registry.org/entry?id=PALOMAR-2026-11-26-000064&version=1"
   notes: "Proves R_K(⟨4,2,4⟩) = 26 over every field K in Lean 4 with Mathlib (github.com/Justus42/matmul-rank-n2m, commit 53e9608398bbeaaa7b9306d5b732f23ff6997171), checked by Palomar (Comparator, Lean kernel, nanoda and con-ron). Builds on J. Yang (arXiv:2609.14393, Theorem 2) and Y. Shitov (2026), confirming the Hopcroft-Kerr conjecture for ⟨2,4,4⟩. Carried out by AI models directed by Justus Jeserigk."
+
+shitov-2026:
+  string: "Y. Shitov, Determining the tensor rank of (2, 2, m) matrix multiplication with GPT-5.6 Sol, ResearchGate preprint (August 2026)."
+  date: "2026-08"
+  doi: "https://doi.org/10.13140/RG.2.2.29432.61441"
+  notes: "Proves R(⟨2,2,m⟩) = ⌈7m/2⌉ over an arbitrary field (found with GPT-5.6 Sol, an AI model), matching Hopcroft and Kerr (1971). Self-archived on ResearchGate; included here alongside verified Lean 4 certificates in LeapsInBounds.Proofs.MatMulRank22m. Note that R(⟨2,2,4⟩) = 14 was earlier proved by Alekseev and Smirnov (2013)."
   added_by: pinetail-a
 
 # Erdős minimum overlap problem
