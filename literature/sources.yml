@@ -2432,22 +2432,23 @@ tan-2018:
 # Circle in equilateral triangle
 
 milano-1987:
-  string: "Milano in 1987"
+  string: "R. Milano, Configurations optimales de disques dans un polygone régulier, Mémoire de Licence, Université Libre de Bruxelles, 1987."
   date: "1987"
+  notes: "Melissen and Schuur (1995), p. 334 and reference [20] on p. 341, credit Milano with the equilateral-triangle cases through six points and give this reference. The thesis itself was not consulted."
   added_by: daniel-munro
 
 oler-groemer-1961:
   string: "Groemer, H. (1960). Über die Einlagerung von Kreisen in einen konvexen Bereich. Math. Z., 73, 285-294; Oler, N. (1961). A finite packing problem. Canad. Math. Bull., 4, 153-155."
   date: "1961-05"
   doi: "https://doi.org/10.4153/CMB-1961-018-7"
-  notes: "Oler's inequality: a compact convex set X holds at most (2/sqrt(3)) A(X) + P(X)/2 + 1 points at mutual distance at least 1. Applied to the centers of n unit circles in a square of side s, which lie in a square of side s - 2 at mutual distance at least 2, it gives n <= (2/sqrt(3)) t^2 + 2t + 1 for t = (s - 2)/2, so s(34) >= 11.0991 and s(35) >= 11.2579 (not stated as such). For the equilateral triangle, Oler (pp. 153-154) shows that a triangle of side n holds at most (n+1)(n+2)/2 points at mutual distance at least 1, with equality for the triangular lattice; the packings of 5, 9 and 14 circles used for circles in an equilateral triangle are these lattice packings with one point removed (not stated as such)."
+  notes: "Oler's inequality: a compact convex set X holds at most (2/sqrt(3)) A(X) + P(X)/2 + 1 points at mutual distance at least 1. Applied to the centers of n unit circles in a square of side s, which lie in a square of side s - 2 at mutual distance at least 2, it gives n <= (2/sqrt(3)) t^2 + 2t + 1 for t = (s - 2)/2, so s(34) >= 11.0991 and s(35) >= 11.2579 (not stated as such). For the equilateral triangle, Oler (pp. 153-154) shows that a triangle of side n holds at most (n+1)(n+2)/2 points at mutual distance at least 1, with equality for the triangular lattice; the packings of 5, 9, 14, 20 and 27 circles in an equilateral triangle use the lattice with one point removed. For unit disks in a triangle of side s, the centers scaled by 1/2 lie in a triangle of side t = (s - 2 sqrt(3))/2. Thus 2n <= t^2 + 3t + 2, giving s >= sqrt(8n+1) - 3 + 2 sqrt(3) for n = 16 through 20 and 27. Removing sites from the 21-point triangular array gives s <= 10 + 2 sqrt(3) for n = 16 through 20. These applications are not stated separately."
   added_by: daniel-munro
 
 melissen-1993:
   string: "Melissen, H. (1993). Densest packings of congruent circles in an equilateral triangle. The American Mathematical Monthly, 100(10), 916-925."
   date: "1993-12"
   doi: "https://doi.org/10.2307/2324212"
-  notes: "Figure 2 and Table 1 give packings for n = 2 to 15, 17 and 19, and Section 2 proves them optimal for n = 2 to 10 and 12 (with an alternative proof for the triangular numbers). The n = 11 packing is shown and not marked conjectural, but its proof is deferred to a separate paper (melissen-1994a); n = 13, 14, 17 and 19 are marked conjectured. It says that before it only the triangular numbers had been treated in the literature (Oler 1961; Croft, Falconer and Guy 1991), and doesn't cite Milano."
+  notes: "Figure 2 and Table 1 give packings for n = 2 to 15, 17 and 19, and Section 2 proves them optimal for n = 2 to 10 and 12 (with an alternative proof for the triangular numbers). The n = 11 packing is shown and not marked conjectural, but its proof is deferred to a separate paper (melissen-1994a); n = 13, 14, 17 and 19 are marked conjectured. It says that before it only the triangular numbers had been treated in the literature (Oler 1961; Croft, Falconer and Guy 1991), and doesn't cite Milano. For n = 19, Table 1 gives separation d = 0.200321... in a unit triangle. Converting the printed digits by s = 2/d + 2 sqrt(3) gives about 13.4481 for unit disks. Deleting one disk from the 17- and 19-disk arrangements gives upper bounds for 16 and 18, respectively."
   added_by: daniel-munro
 
 melissen-1994a:
@@ -2456,18 +2457,27 @@ melissen-1994a:
   doi: "https://doi.org/10.1007/bf01876040"
   added_by: daniel-munro
 
+melissen-schuur-1995:
+  string: "J. B. M. Melissen and P. C. Schuur, Packing 16, 17 or 18 circles in an equilateral triangle, Discrete Mathematics 145 (1995), 333–342."
+  date: "1995-10-13"
+  doi: "https://doi.org/10.1016/0012-365X(95)90139-C"
+  url: "https://ris.utwente.nl/ws/portalfiles/portal/6509759/Melissen95packing.pdf"
+  notes: "Sections 2 and 4 give the arrangements in Figures 1 and 3(a) with separations d = 0.216227269... and 0.203465240... for 16 and 18 points in a unit triangle. Converting the printed digits by s = 2/d + 2 sqrt(3) gives about 12.7136288 and 13.2937905 for unit disks. Section 3 and Figure 2 give three arrangements attaining the separation for 17 points listed in Melissen (1993), Table 1. The packing in Figure 2(a) has a movable point. Optimality is conjectured. The journal received the paper in March 1992."
+  added_by: seshat1789
+
 graham-lubachevsky-1995:
   string: "R. L. Graham, B. D. Lubachevsky, Dense packings of equal disks in an equilateral triangle: from 22 to 34 and beyond, Electronic Journal of Combinatorics 2 (1995) #A1, arXiv:math/0406252."
   date: "1995"
   url: "https://arxiv.org/abs/math/0406252"
   doi: "https://doi.org/10.37236/1223"
-  notes: "Introduction: Oler (1961) proved the triangular-number cases; the only other n with known optimal packings were 2, 4, 5, 7, 8, 9, 11 and 12, citing Melissen (1993, 1994). Gives conjectured packings for 22 to 34 circles, beyond this site's range."
+  notes: "Introduction: Oler (1961) proved the triangular-number cases; the only other n with known optimal packings were 2, 4, 5, 7, 8, 9, 11 and 12, citing Melissen (1993, 1994). Section 2 reports numerical tests for n = 27 consistent with deleting one disk from the triangular packing of 28. The paper treats optimality for that case as conjectural. Figures 2.2 (t18a) and 5.11 (t19a) give d = 0.203465240539124 and 0.200321458983439 for the known constructions. The corresponding upper entries use these extra digits in s = 2/d + 2 sqrt(3), with the original arrangements credited to Melissen and Schuur (1995) and Melissen (1993)."
   added_by: daniel-munro
 
 payan-1997:
   string: "Payan, C. (1997). Empilement de cercles égaux dans un triangle équilatéral. À propos d'une conjecture d'Erdős-Oler. Discrete Mathematics, 165-166, 555-565."
   date: "1997-03"
   doi: "https://doi.org/10.1016/S0012-365X(96)00201-4"
+  notes: "The abstract gives the 14-disk result and states that the proof extends to 20 disks. The 20-disk row credits this published announcement. The details of the extension have not been checked in the paper."
   added_by: daniel-munro
 
 # Minimal superpermutations
