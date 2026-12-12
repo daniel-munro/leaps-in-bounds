@@ -13,6 +13,24 @@ Engel et al. searched the Moser lattice up to n = 100 with no improvement for n 
 
 Lean proofs reached n = 4 to 9: u(4) ≤ 5 and u(5) ≤ 7 (`UnitDistanceFour`, `UnitDistanceFive`), and u(6) ≤ 9, u(7) ≤ 12, u(8) ≤ 14 and u(9) ≤ 18 (`UnitDistanceSix` to `UnitDistanceNine`, by deletion counting, with u(8) excluding the forbidden graph F(6,9,1) by a midpoint argument).
 
+For ten points, `UnitDistanceTen` uses the eight- and nine-point proofs
+without enumerating graphs. Suppose there are at least 21 unit pairs.
+Every degree is at least three. Deleting a degree-three vertex leaves
+nine points of degree four each. The three neighborhoods of its former
+neighbors cover all nine points, with each pair overlapping once. This
+forces a path on a unit circle to which the F(6,9,1) exclusion applies.
+
+Otherwise every degree is at least four. Some center has five or more
+neighbors. Counting edges incident with this ring puts all its points
+on one regular hexagon. The sixth power of the complex displacement
+from the center is constant on any connected part of the ring. If two
+different values occur, the short-circle bound applied to one class and
+its complement gives at most r − 2 unit edges among r ring vertices.
+Among points outside the ring and distinct
+from the center, all but at most one touch two ring vertices. Those
+double neighbors lie at radius √3 on a second regular hexagon, so no
+two of them are a unit apart. This contradicts the minimum degree.
+
 For n ≥ 10, Alexeev, Mixon and Parshall's bounds are computer-assisted (enumerating graphs free of 74 forbidden subgraphs, then a custom embedding solver), and Ágoston and Pálvölgyi's for 22 ≤ n ≤ 30 come from a crossing-number inequality (the proposition in their Section 6), which could be more tractable to formalize, though it rests on a multigraph crossing lemma.
 
 ## Ideas
