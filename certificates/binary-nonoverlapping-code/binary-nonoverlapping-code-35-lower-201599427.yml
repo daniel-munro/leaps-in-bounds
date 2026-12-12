@@ -1,0 +1,20 @@
+constant: binary-nonoverlapping-code-35
+bound: lower
+value: 201599427
+kind: witness
+witness:
+  format: generator
+  file: binary-nonoverlapping-code-35-lower-201599427.py
+  output: codewords
+  output_sha256: a78bfeb4a3e069633fe58c49b50caecba9cb027567df21d4562ea865ab374bf4
+submitted_by:
+  github: jicisala
+  name: 宋尚儒
+date: 2026-12-12
+notes: >-
+  OpenAI Codex (AI), working at the request of 宋尚儒, searched the integer
+  split program of Stanovnik, Moškon and Mraz (arXiv:2307.12593) with a
+  coefficientwise power series upper bound and wrote the generator.
+  The nonempty left classes are the singletons 0, 01, 011, 0111 and
+  0001111. At length seven, 0101111 goes right. This certificate
+  claims the lower bound only.
