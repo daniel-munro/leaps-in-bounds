@@ -1,0 +1,16 @@
+constant: circle-in-equilateral-11
+bound: lower
+value: '4+2\sqrt{3}+\frac{4\sqrt{6}}{3}'
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.CircleInTrianglePartitions
+  theorem: LeapsInBounds.Proofs.CircleInTrianglePartitions.Eleven.lower
+submitted_by: seshat1789
+date: 2026-12-12
+source: melissen-1994a
+notes: >-
+  Melissen (1994), figures 2 and 3 suggest the subdivision. OpenAI
+  Codex developed a different proof using 21 spokes and linear
+  interpolation. Strictly separated points in the outer band would
+  have to occupy every third slot. Their interpolation weights would
+  strictly increase all the way around the cycle.

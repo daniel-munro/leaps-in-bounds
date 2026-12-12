@@ -68,6 +68,55 @@ wing, by the vertex distance test. This confines the two wing points
 to BEX and its reflection across AO. Their union has diameter one,
 a contradiction.
 
+## Eleven centers and a cyclic ordering
+
+[Melissen (1994), Figures 2 and 3](https://real-j.mtak.hu/7463/1/MTA_ActaMathHung_65.pdf#page=408)
+suggest the following cuts. This proof leaves the seven outer points in place. It only rules out
+strict improvement and makes no claim about the equality cases.
+
+Let m = 1 + √6/3. If a triangle of side less than
+4m + 2√3 = 4 + 2√3 + 4√6/3 held the disks, rescaling the triangle of
+centers to side 2m would give eleven points at distances strictly
+greater than one. As in the eight-center proof,
+the Lean coordinates use twice this scale. Take A = (0,0), B = (2m,0)
+and the third vertex above the horizontal side AB. Use the points
+
+* E = (1,0), F = (2m − 2,0), D = (m,0), R = (2,0)
+* G = (m/2, (√2 − 1/√3)/2)
+* K = (3/2, √3/2), Q = (m, 1/√3).
+
+Let U and V be the reflections of E and G in the angle bisector at
+A. In cyclic order near A and along AB, draw the seven segments UK, VK, GK, EK, FQ, DQ and RQ. Repeat by rotations of 120
+and 240 degrees about the centroid. These 21 segments are the spokes.
+
+The three corner caps, each congruent to AEGVU, and the central hexagon
+with vertices K, Q and their rotated images each have diameter at most
+one. The other pieces are the convex hulls of consecutive spokes. To
+check coverage, let O be the centroid and N the midpoint of VG. One
+sixth of the triangle, ADO, is covered by AEG, ANG, KNG, EKG, EKF,
+FKQ, FDQ and OKQ. The proof switches the diagonal DK to FQ in the
+quadrilateral FDQK.
+
+Number the spokes cyclically from 0 to 20. A point between spokes i
+and i+1 can be written as (1−t)a + tb, with a on spoke i, b on spoke
+i+1, and 0 ≤ t ≤ 1. Call t its phase. Pick any representation when
+there is a choice. Direct substitution shows that all pairs of endpoints
+on spokes at most three steps apart are at distance at most one.
+Convexity extends this to all pairs of points on those spokes.
+
+Two points in slots at most two steps apart are therefore at distance
+at most one. For slots i and i+3, write the second point as (1−u)c + ud.
+If t ≥ u, the first point minus the second is
+
+    (1−t)(a−c) + (t−u)(b−c) + u(b−d).
+
+This is a convex combination of three vectors of length at most one.
+Strict separation thus forces t < u.
+
+At least seven points must occupy the slots. They must be exactly three
+steps apart around the cycle of 21 slots. Their phases would increase
+strictly all the way around the cycle, a contradiction.
+
 ## Nine centers and a cycle of six cells
 
 Let the triangle of centers have height 3r. For a strict improvement
