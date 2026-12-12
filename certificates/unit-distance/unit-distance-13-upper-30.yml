@@ -1,0 +1,17 @@
+constant: unit-distance-13
+bound: upper
+value: 30
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.UnitDistanceThirteen
+  theorem: LeapsInBounds.Proofs.UnitDistanceThirteen.upper
+submitted_by: seshat1789
+date: 2026-12-12
+notes: >-
+  The sharp bound recorded by Schade (1993). OpenAI Codex derived and
+  formalized a proof by examining the neighbors of a degree-five point.
+  The five neighbors split into two regular-hexagon classes. The
+  displacements of six exterior points from the center must realize
+  all sums of one displacement from each class. The last point would
+  need four neighbors but can have at most
+  one on the circle and one per column of the resulting grid.

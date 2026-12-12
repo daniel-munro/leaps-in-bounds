@@ -231,6 +231,8 @@ Formal statements are in [`formal/LeapsInBounds/Statements/VanDerWaerden.lean`](
 
 Witnesses can certify lower bounds only. A witness for `W(r,k) >= n` uses `format: coloring`: a string of `n - 1` colors from `0` to `r - 1`, the colors of consecutive integers, with no monochromatic arithmetic progression of length `k`. See [Colorings](#colorings).
 
+Checking every progression takes about `r n^2 / (2(k - 1))` steps, which limits a coloring to a few million integers. A coloring built from a short block and a base sequence, as in product constructions such as Rabung's or Kim's, can instead be checked by its structure modulo `q`, given as `modulus: q` in the witness. Column `u` is the sequence of colors of `u, u + q, u + 2q, ...`. The checker requires that for each color `c`, the residues `u` whose column uses `c` contain no `k`-term progression in `Z_q` with nonzero difference, which rules out monochromatic progressions whose difference isn't a multiple of `q`. Those whose difference is a multiple of `q` lie in one column, so it then checks the columns of at least `k` integers progression by progression, but only once for each column up to renaming its colors, and not at all for a column that is, up to renaming, the start of a longer one. If the coloring doesn't have this structure, the certificate fails rather than falling back to checking every progression. For example, Kim's product of a block of size `111` and a base sequence of length `103474`, `W(3,10) >= 11485615`, takes about a second this way.
+
 ### Cages: `cage-{k}-{g}`
 
 Formal statements are in [`formal/LeapsInBounds/Statements/Cage.lean`](../formal/LeapsInBounds/Statements/Cage.lean):
@@ -406,6 +408,27 @@ Formal statements are in [`formal/LeapsInBounds/Statements/SortingNetwork.lean`]
 - `DepthLowerBound n L` and `DepthUpperBound n L` mean `D(n) >= L` and `D(n) <= L`, for the depth.
 
 Witnesses can certify upper bounds only. A witness for `S(n) <= L` or `D(n) <= L` uses `format: comparators`: a sorting network on `n` wires, as its comparators `i,j` in order, separated by whitespace, with at most `L` comparators or depth at most `L`. Writing each step's comparators on one line is clearer, but not needed. For example, `'0,2 1,3 0,1 2,3 1,2'` for `S(4) <= 5` and `D(4) <= 3`. The checker uses the 0-1 principle, and checks only the inputs that the network's first comparators can output, so it's fastest when they make a full layer.
+
+### Ranks of matrix multiplication tensors: `matmul-rank-{n}-{m}-{p}`
+
+Formal statements are in [`formal/LeapsInBounds/Statements/MatMulRank.lean`](../formal/LeapsInBounds/Statements/MatMulRank.lean). The tensor of multiplying an `n × m` matrix by an `m × p` matrix is `⟨n,m,p⟩ = ∑ a_ij ⊗ b_jk ⊗ c_ki`, and its rank is over `ℂ`. Constants are listed only for `n <= m <= p`, since permuting `n`, `m` and `p` doesn't change the rank.
+
+- `LowerBound n m p r` means `R(⟨n,m,p⟩) >= r`: the tensor isn't a sum of fewer than `r` terms `u ⊗ v ⊗ w`.
+- `UpperBound n m p r` means `R(⟨n,m,p⟩) <= r`: it's a sum of at most `r` such terms.
+
+Witnesses can certify upper bounds only. A witness for `R(⟨n,m,p⟩) <= r` uses `format: matmul`: at most `r` lines, one per term, each with the coefficients of `u` (an `n × m` matrix), `v` (`m × p`) and `w` (`p × n`), each row by row and separated by whitespace, with semicolons between the three matrices. Coefficients are integers or fractions, such as `-1` or `1/2`, so schemes that need irrational or complex coefficients can't be given yet. The checker computes the sum exactly. Each term is one multiplication of a combination of the entries of `A` by one of `B`, and entry `(i, k)` of `A B` gets that product times `w_ki`. For example, Strassen's `R(⟨2,2,2⟩) <= 7` in a symmetric form:
+
+```
+1 0 0 1 ; 1 0 0 1 ; 1 0 0 1
+0 1 0 -1 ; 0 0 1 1 ; 1 0 0 0
+-1 0 1 0 ; 1 1 0 0 ; 0 0 0 1
+1 1 0 0 ; 0 0 0 1 ; -1 0 1 0
+1 0 0 0 ; 0 1 0 -1 ; 0 0 1 1
+0 0 0 1 ; -1 0 1 0 ; 1 1 0 0
+0 0 1 1 ; 1 0 0 0 ; 0 1 0 -1
+```
+
+Schemes valid only in characteristic 2, such as many found by flip-graph searches before they are lifted to the integers, don't certify a bound here.
 
 ### Snake-in-the-box and coil-in-the-box: `snake-in-the-box-{n}` and `coil-in-the-box-{n}`
 
@@ -590,6 +613,17 @@ Formal statements are in [`formal/LeapsInBounds/Statements/MoserWorm.lean`](../f
 - `RadicalUpperBound terms d` means it's at most `radical terms d`: some such convex set has at most that area.
 
 Values are written as for disk covering, such as `'0.239'`. Only Lean proofs are accepted, here or attested.
+
+### Erdős minimum overlap problem: `minimum-overlap`
+
+Formal statements are in [`formal/LeapsInBounds/Statements/MinimumOverlap.lean`](../formal/LeapsInBounds/Statements/MinimumOverlap.lean), for the continuous form of the problem, whose infimum is `lim M(n)/n` (Swinnerton-Dyer, in Haugland 1996). A function `h` is admissible if it's measurable, with values in `[0, 1]`, zero outside `[0, 2]` and integral 1, and its overlap at a shift `s` is `∫ h(t) (1_{[0, 2]}(t + s) - h(t + s)) dt`:
+
+- `RadicalLowerBound terms d` means `μ >= radical terms d`: every admissible `h` has an overlap at least that large at some shift.
+- `RadicalUpperBound terms d` means `μ <= radical terms d`: some admissible `h` has an overlap at most that large at every shift.
+
+Values are written as for disk covering, such as `'0.380924'`.
+
+Witnesses can certify upper bounds only. A witness uses `format: steps`: the heights of a step function on `N` equal steps of `[0, 2]`, separated by whitespace or commas, each an integer, a decimal or a fraction `a/b` in `[0, 1]`, summing to exactly `N/2`, so that the integral is 1. Published step functions are often given in floating point, whose sum is off by a rounding error, which has to be added to one step. The overlap of two step functions on the same grid is linear between multiples of the step width, so the checker computes it exactly at each of them, `(2/N) ∑ h_i (1 - h_{i+j})`, with one product of large integers, and compares the largest with the bound. Lower bounds need a Lean proof.
 
 ### Equiangular lines: `equiangular-lines-{d}`
 

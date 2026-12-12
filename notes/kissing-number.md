@@ -19,7 +19,21 @@ Codes with too little slack can't be handled this way. Rounding moves a cosine b
 - 12 dimensions, 841 points (`takhanov-assylbekov-yun-2026`): largest cosine 0.4999999357, with 1382 pairs within 1e-7 of 1/2: too little slack.
 - 11 dimensions, 604 points (`bianchi-et-al-2026`): the table's code has exact-looking coordinates. 496 of its points have all coordinates in 0, ±1/2, ±1. The other 108 have multiples of sqrt(2) in the last three coordinates, such as sqrt(2)/6 and 2 sqrt(2)/3. Inner products between the two kinds take values such as 1/4 + sqrt(2)/6, and 19704 pairs of points have inner product exactly 1/2. Integer vectors of one norm have rational cosines, so this code as given can't be a witness in any number of coordinates, and with so many pairs at exactly 1/2 it can't be rounded either. The 108 points have rational inner products with each other (0, ±1/2 and -1).
 
-Ideas not tried: for the 593 and 841 codes, picking among several nearby sphere points for each vector so that the tightest pairs all move apart, or finding an exact description of the configurations. For the 604 code, whether it can be deformed into a rational one wasn't examined.
+Deforming these three codes first, to gain slack before rounding, doesn't work either. Three cheap tests on a code: count the pairs near 1/2 against the degrees of freedom (n(d - 1) for n points in d dimensions, less d(d - 1)/2 for rotations of the whole code); solve by least squares the linear system asking every near-tight inner product to drop at unit rate under tangent moves of the points, and compare the size of the move with the gain; and minimize the penalty sum of max(0, cos - (1/2 - m))^2 over all pairs from the code, which reaches zero exactly when a nearby code has slack m. Each takes seconds to minutes with numpy and scipy (L-BFGS and LSQR).
+
+- 841 points: 7358 pairs are within 1e-6 of 1/2, 7948 within 1e-5 and 12837 within 1e-3, against 9185 degrees of freedom. The 7948 can all be moved apart to first order, but the least-norm move is 1.6e4 times the gain at some point, so a slack of 1e-5 would take moves of about 0.16, far outside the first-order range and into the range where more pairs than degrees of freedom are in play. The penalty at m = 2.6e-7 was still positive after 30000 iterations.
+- 593 points: 5005 pairs within 1e-6 and 8008 within 1e-5, against 5875 degrees of freedom. The linear system for the 5005 wasn't solved by 200000 LSQR iterations.
+- 604 points: no small deformation makes it rational. It has 19704 pairs at exactly 1/2: 17088 among the 496 points, 1272 among the 108 and 1344 between the two kinds. The penalty's minimum stays within 4e-5 of the code, with weights between 0.33 and 1.22 on those pairs, so they carry an equilibrium stress that is positive on every pair, and a first-order motion that increases none of them must keep all of them. Apart from rotations of the whole code, the motions keeping all of them are 3-dimensional (the null space of the 19704 + 604 linear conditions has dimension 58 = 55 + 3): rotations of the last three coordinates of the 108 points alone. No tight pair between the two kinds has nonzero entries in those coordinates on both sides, so every such rotation R keeps every tight pair, and small ones keep the other pairs below 1/2 (the largest is 0.4857; random rotations reach 0.55 to 0.59). None of these codes is rational: the inner products between the two kinds are all rational only if sqrt(2) R is a rational matrix M, and M M^T = 2I has no rational solution in 3 dimensions, since det(M)^2 would be 8.
+
+Pitfall: a sequential linear program for the same deformation (maximize the common gain over the near-tight pairs, about 10000 variables and 8000 rows for the 841 code) didn't finish one step in 400 to 600 s with either HiGHS method in scipy.
+
+Ideas not tried: an exact description of the 593 and 841 configurations, which might give coordinates with the tight pairs at exactly 1/2. A rational code of 604 points would need another arrangement of the 108 points, not a deformation.
+
+## Covering radius of the 604-point construction
+
+The Bianchi–Kwon–Pappu–Zou configuration has spherical covering radius arccos(1/√3), about 54.7356°. Its 64 deepest directions each have 51 nearest centers. A 605th kissing point would require at least 60° of clearance, so improving this arrangement requires moving or replacing existing centers. The proof checks 12 rational polytopes after sorting coordinate magnitudes. A second proof bounds the same polar body by rational boxes. [Proof and replay scripts](https://github.com/seshat1789/leaps-in-bounds/tree/9947773cae6785fc1552e238907d522bfcb523c2/research/kissing-number-11-604) · [Lean certificate for the 604 points](../certificates/kissing-number/kissing-number-11-lower-604.yml)
+
+Mixing the three [Station constructions](https://dualverse.ai/station/math/kissing-number-dimension-11/), their antipodes and the archived 582-point shell gives 1,332 candidate points. A partition into 604 cliques of mutually incompatible choices proves the maximum in this pool is 604. Exactly eight labelled selections attain it, in four isometry classes. Taking the first 496 rows of Construction 3 and the last 108 of Construction 1 gives 19,640 contacts, distinct from all three published counts. Its 512 deepest directions each have 27 nearest centers, and the covering radius is arccos(1/(2√(11/8 − 4√2/9))), again below 60°. [Search limits, proofs and exact replays](https://github.com/seshat1789/leaps-in-bounds/tree/e5e39e30d93f76a893e7c0e888911a668bd7224d/research/kissing-number-11-604/mixing)
 
 ## Leech and Sloane's layered arrangements in 13 to 15 dimensions
 
@@ -58,3 +72,58 @@ Both constructions of `li-2026` add points of a different norm to an integer bas
   - Shapes that would fit if the code allowed them: (2, 2, 2 | 2) at norm 16, or (6, 2, 2, 2 | 4) at norm 64. Each needs the 144-word code to miss a sign pattern and its negation on some 3 or 4 coordinates. The certificate's code shows all 16 patterns on every 4 coordinates. On 3 coordinates no (12, 144, 4) code can miss two patterns, since the other six would average 24 words each, above A(9, 4) = 20.
   - Not tried: supports of six or more at norm 64, larger scales, and other placements of the 144-word code relative to the 51 blocks. The paper treats the two codes as independent, while the certificate derives the blocks from the code.
 - 14 dimensions, 1606 points (Theorem 2 of the same paper): the same scheme, with mixed irrational coordinates (last coordinates sqrt(3)/4 and 1/2, and sqrt(3)/2 e_i). It is below Ganzhinov's 1932 anyway.
+
+## A rational rotation for the 1154 points in dimension 13
+
+Zinoviev and Ericson's 48 replacement vectors can be rotated together in their
+first twelve coordinates. This preserves the angles within the group. The
+following rotation gives a [1154-point integer witness](../certificates/kissing-number/kissing-number-13-lower-1154.yml).
+
+Start with the [1130-point P13a witness](../certificates/kissing-number/kissing-number-13-lower-1130.yml)
+at squared norm 16. Remove the 24 horizontal coordinate axes and multiply
+the remaining 1106 rows by 11. For the replacement group, form a 12-by-12
+block diagonal matrix with three copies of
+
+```text
+19  -1  -1   0
+ 1  19   0   1
+ 1   0  19  -1
+ 0  -1   1  19
+```
+
+For each of its twelve rows u add (2s u, 22t) for all four independent signs
+s,t. The rows u are mutually orthogonal and each has squared norm 363, so the
+new vectors have squared norm 1936 = 44², just like the retained vectors.
+Two new vectors on different axes have dot product ±484. On the same axis,
+distinct sign choices give at most 968.
+
+Each u has absolute coordinate sum 21. A retained central vector has horizontal
+entries of magnitude at most 22 and height zero, so its dot product with a new
+vector is at most 924. The adjacent layers have horizontal entries of magnitude
+11 and height ±22, giving at most 2·21·11 + 22² = 946. A pole gives at most
+44·22 = 968. Thus all pairs meet the bound 968. Dividing by 44 gives rational
+unit coordinates in dimension 13.
+
+OpenAI Codex found the rotation by looking for four integers with squared norm
+3d² and absolute coordinate sum at most 2d. The choice (19,1,1,0) works at
+d = 11. The source of the 1154-point bound is Zinoviev and Ericson (1999).
+
+Keeping the 1106 core points above allows exactly 48 further points, even if all
+of them can move to arbitrary heights. Every allowable new point lies in one
+of 48 open spherical caps of radius 30 degrees. Each cap accepts at most one
+point. The core is also collectively jammed up to rotation. The
+[proofs and exact replay scripts](https://github.com/seshat1789/leaps-in-bounds/tree/85b635ec4dbd2f8e1956dbcbfb862ae14f78ce2e/research/kissing-number-13-rational)
+include a second rational construction with just three nonzero coordinates per
+added point, (58s e_i + 6t e_(i+1), 33t)/67 for independent signs s and t
+and indices modulo 12. All its contacts are within the core.
+
+This obstruction also survives deletions. Retain any 1,105 of the 1,106 core
+points. At most 49 points can be added, and every completion of that size
+restores the deleted point. Two explicit 962-point subsets give a larger
+search exclusion. Keep both poles, all 288 middle-layer points, and the 672
+horizontal points on 42 specified supports. Outside the 48 open caps the
+only allowable points are the 144 deleted horizontal points, so these 962
+points admit exactly 192 additions. A search for a 1,155th point must move
+at least one point of each such fixed subset. OpenAI Codex derived the
+support inequalities and checked the polytope vertices using two independent
+exact algorithms. [Deletion lists, proofs and replay commands](https://github.com/seshat1789/leaps-in-bounds/tree/0667749084b1c5138d7be35e606922a9dd267a80/research/kissing-number-13-rational/punctures).

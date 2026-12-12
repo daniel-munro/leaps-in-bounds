@@ -1,0 +1,28 @@
+constant: van-der-waerden-3-11
+bound: lower
+value: 210813869
+kind: witness
+witness:
+  format: generator
+  file: van-der-waerden-3-11-lower-210813869.py
+  output: coloring
+  output_sha256: ca95913398ac1ef1efe0e89b4d8e4f4df89cc6ed2515966557be21833daf3c9c
+  modulus: 1087
+submitted_by:
+  github: l4rp7
+  name: Shlok Bendkule
+date: '2026-12-11'
+attestation:
+  by: Shlok Bendkule (l4rp7)
+  checker: https://github.com/daniel-munro/leaps-in-bounds/blob/c933f2a8d8eeacc8bd5b7a03ffaa865ef402f826/scripts/certificates/families/van_der_waerden.py
+  evidence: https://github.com/l4rp7/formal-conjectures-proofs/blob/39218a150afd4f412103437d6aab8c431b0d76fd/van-der-waerden-wave3/van-der-waerden-3-11/van-der-waerden-3-11-lower-210813869.py
+  command: python3 van-der-waerden-3-11-lower-210813869.py (verified via modular residue/column decomposition
+    matching has_monochromatic_ap_by_modulus + independent C++17 verifier; output exceeds 200 MB generator
+    sandbox limit)
+  notes: Archived at v1.8.0 (Zenodo DOI 10.5281/zenodo.25102078). Base coloring, factor/composite blocks,
+    and slack boundary residues independently verified AP-free; output length and SHA-256 confirmed.
+notes: Discovered by Shlok Bendkule (ORCID 0009-0004-8376-4387). Cubic-residue polychromatic block (p
+  = 1087, g = 3) on van-der-waerden-2-11-lower-193942 (L = 193941) extended by +1 slack residue (x = 1087
+  * 193941 takes color 0), yielding 210,813,868 colored integers (+1 over Kim 2026's literature bound
+  210,813,868). Block Z_1087 (+1) and W(2, 11) base dual-verified by V1 and V2 C++17 verifiers plus negative
+  controls. Discovered and verified with AI assistance (Gemini).

@@ -1,0 +1,28 @@
+constant: van-der-waerden-6-8
+bound: lower
+value: 924864726
+kind: witness
+witness:
+  format: generator
+  file: van-der-waerden-6-8-lower-924864726.py
+  output: coloring
+  output_sha256: e42aab8dab344e1ce351d9f49a834a28e4f8bf7c435d682d30139fa1c5884a89
+  modulus: 80458
+submitted_by:
+  github: l4rp7
+  name: Shlok Bendkule
+date: '2026-12-11'
+attestation:
+  by: Shlok Bendkule (l4rp7)
+  checker: https://github.com/daniel-munro/leaps-in-bounds/blob/c933f2a8d8eeacc8bd5b7a03ffaa865ef402f826/scripts/certificates/families/van_der_waerden.py
+  evidence: https://github.com/l4rp7/formal-conjectures-proofs/blob/39218a150afd4f412103437d6aab8c431b0d76fd/van-der-waerden-wave3/van-der-waerden-6-8/van-der-waerden-6-8-lower-924864726.py
+  command: python3 van-der-waerden-6-8-lower-924864726.py (verified via modular residue/column decomposition
+    matching has_monochromatic_ap_by_modulus + independent C++17 verifier; output exceeds 200 MB generator
+    sandbox limit)
+  notes: Archived at v1.8.0 (Zenodo DOI 10.5281/zenodo.25102078). Base coloring, factor/composite blocks,
+    and slack boundary residues independently verified AP-free; output length and SHA-256 confirmed.
+notes: Discovered by Shlok Bendkule (ORCID 0009-0004-8376-4387). Outer BCT(p = 7, +1 slack) applied to
+  W(5, 8) >= 132,123,533, yielding composite modulus q = 49 * 1642 = 80458 and 924,864,725 colored integers
+  (+322,745,130 / +53.60% over Monroe 2017's 602,119,596). Composite block Z_80458 (+15 slack), all factor
+  blocks, and W(2, 8) base verified by independent C++17 verifiers plus planted negative controls. Discovered
+  and verified with AI assistance (Gemini).

@@ -1,0 +1,32 @@
+constant: book-ramsey-3-10
+bound: upper
+value: 25
+kind: lean
+lean:
+  url: https://github.com/Anchen-AI4Math/book-ramsey/blob/fec90256c6bf6f2474a1adb4303a438ba0ecd1f1/Solution.lean
+  theorem: Review.bookUpper
+attestation:
+  by: Anchen0823 (author-side check run by Codex)
+  checker: https://github.com/Anchen-AI4Math/book-ramsey/blob/fec90256c6bf6f2474a1adb4303a438ba0ecd1f1/Check.lean
+  command: lake exe cache get && bash verify.sh
+  notes: >-
+    Lean 4.33.1, incremental run with previously built dependencies (the
+    --incremental path of verify.sh). The full command above also builds
+    the imports from source. Check.lean compared the types of both theorems
+    in separate Challenge and Solution environments and traversed 275397
+    constants, finding only propext, Classical.choice and Quot.sound.
+    leanchecker replayed the roots RamseyExact and Solution against their
+    imports. The separate cold build was interrupted. No third-party
+    attestation or Comparator run is claimed.
+submitted_by: Anchen0823
+date: 2026-12-12
+source: xu-2026-book-ramsey
+notes: >-
+  Review.bookUpper expands UpperBound 3 10 25 and HasBook into Mathlib's
+  SimpleGraph and Finset predicates (StatementMatch.lean proves Iff.rfl).
+  The proof closure is about 40 MB. AI agents including Codex helped find
+  reductions, generate certificates and formalize the proof. Degree and
+  page counts reduce the maximum-degree-nine case to 109 through 112 red
+  edges. The Lean proof uses checked CNF refutations, weighted row bounds
+  and integer cuts on normalized incidence tables. The existing lower
+  witness is due to himin397.

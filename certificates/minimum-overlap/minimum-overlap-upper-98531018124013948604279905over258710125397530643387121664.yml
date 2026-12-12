@@ -1,0 +1,14 @@
+constant: minimum-overlap
+bound: upper
+value: '\frac{98531018124013948604279905}{258710125397530643387121664}'
+kind: witness
+witness:
+  format: steps
+  file: minimum-overlap-upper-98531018124013948604279905over258710125397530643387121664.txt.xz
+submitted_by: daniel-munro
+date: 2026-12-11
+source: quantaegis-2026
+notes: >-
+  QUANTÆGIS's step function with 6848 equal steps and heights over 2^40, from construction.json in
+  https://github.com/quantaegis-research/erdos-minimum-overlap (commit 1940c467bba0), written as fractions. Its
+  largest overlap is exactly the bound. Prepared by an AI agent (Claude Opus 5.5).
