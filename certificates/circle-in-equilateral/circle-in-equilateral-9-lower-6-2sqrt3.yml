@@ -1,0 +1,13 @@
+constant: circle-in-equilateral-9
+bound: lower
+value: '6+2\sqrt{3}'
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.CircleInTriangleNine
+  theorem: LeapsInBounds.Proofs.CircleInTriangleNine.lower
+submitted_by: seshat1789
+date: 2026-12-12
+notes: >-
+  The sharp bound proved by Melissen (1993). OpenAI Codex derived and
+  formalized a proof by summing six strict coordinate inequalities around
+  the central vertex of a threefold triangular subdivision.

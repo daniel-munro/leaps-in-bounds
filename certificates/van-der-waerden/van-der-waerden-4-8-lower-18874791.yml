@@ -1,0 +1,19 @@
+constant: van-der-waerden-4-8
+bound: lower
+value: 18874791
+kind: witness
+witness:
+  format: generator
+  file: van-der-waerden-4-8-lower-18874791.py
+  output: coloring
+  output_sha256: 0d1731f21681b844cb275585840ee53a4e7e7d02a58ee3c71399452db519909e
+  modulus: 1642
+submitted_by:
+  github: l4rp7
+  name: Shlok Bendkule
+date: '2026-12-11'
+notes: Discovered by Shlok Bendkule (ORCID 0009-0004-8376-4387). Generalized Xu product with composite
+  zipped-Legendre block q = 1642 = 2 * 821 on van-der-waerden-2-8-lower-11496 (L = 11495), giving 18,874,790
+  colored integers (+6,586,635 / +53.60% over Monroe 2017's 12,288,156). Verified by official has_monochromatic_ap_by_modulus
+  and two independent C++17 verifiers plus planted negative controls. Discovered and verified with AI
+  assistance (Gemini).

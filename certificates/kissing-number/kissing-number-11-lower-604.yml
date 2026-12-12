@@ -1,0 +1,21 @@
+constant: kissing-number-11
+bound: lower
+value: 604
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.KissingNumber11Lower604
+  theorem: LeapsInBounds.KissingNumber.lower604
+submitted_by: seshat1789
+date: 2026-12-11
+source: bianchi-et-al-2026
+notes: >-
+  OpenAI Codex reconstructed the 604 points of Bianchi, Kwon, Pappu and Zou
+  from Appendix B and derived this Lean proof. The 24 omitted supports
+  come from three disjoint triangle decompositions of K_{2,2,2,2}.
+  Relabeling the first eight coordinates by [0,7,1,5,3,4,6,2] gives
+  the same point set as karlbaker75's exact reconstruction, with the last
+  three coordinates fixed. A signed coordinate permutation also matches the original authors' archived configuration. The proof checks 56 sign orbits over the real
+  embedding of Z[sqrt(2)]. It checks 3950 pairs within orbits and two
+  upper bounds for each pair of distinct orbits (3080 tests).
+  Alexander Ross Cohen previously published a Lean certificate for this
+  bound (DOI 10.5281/zenodo.24724778).

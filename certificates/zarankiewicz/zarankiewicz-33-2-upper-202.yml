@@ -1,0 +1,15 @@
+constant: zarankiewicz-33-2
+bound: upper
+value: 202
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.ZarankiewiczThirtyThree
+  theorem: LeapsInBounds.Proofs.ZarankiewiczThirtyThree.upper
+submitted_by: pinetail-a
+date: 2026-12-10
+notes: >-
+  Improves the Roman (1975) convexity bound (203) to 202 for z(33; 2) using a
+  slackCost accounting argument around degree 6. Both row and column slackCost
+  sums are at most 3, forcing at least two heavy rows (>= 7) while restricting
+  low-degree columns (<= 5) to at most three columns of degree 5, forcing a
+  common pair of columns and hence a K_{2,2}.

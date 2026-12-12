@@ -6,6 +6,7 @@ Lower bounds are certified by listing every folding. Sizes reached, with counts 
 
 - Plain witnesses: 2 × 2 to 2 × 8, 3 × 3 and 4 × 4. The largest (2 × 8, 320,896 foldings) is 330 kB with xz. 3 × 4 (15,552) and 3 × 5 (201,240, 224 kB with xz) likewise.
 - Generators (`format: generator`, output `stacks`): 2 × 9, 2 × 10, 3 × 6, 4 × 5, 3 × 7, 2 × 11 and 4 × 6. The search inserts the cells into the stack one at a time in row-major order. Inserting cell k adds creases to its left and upper neighbours; a gap is allowed for one of them when it's in the same region of the nested creases already on that edge as the neighbour, found by one scan of the stack per edge. Crossings among placed creases can't be undone by later insertions, so this finds every folding once.
+- Generators with cyclic turns: 5 × 5, 3 × 8 and 2 × 12. A stack is a folding when no two creases on the same edge cross. With the levels of the stack around a circle the creases are chords, and turning the circle doesn't change which chords cross, so moving the bottom cell of a folding to the top gives a folding, and every folding is a turn of exactly one that has cell 0 at the bottom. The search is the one above with no cell inserted below cell 0, which makes it `mn` times smaller, and each stack found is printed with its `mn` turns (slices of the stack written twice). For 3 × 6, 2 × 9 and 4 × 5 the output is the same set of stacks as the plain generator's, 14 to 17 times faster.
 
 Generating and checking, on a busy machine:
 
@@ -18,8 +19,11 @@ Generating and checking, on a busy machine:
 | 3 × 7 | 21,582,624 | | about 7 min, with another check alongside | |
 | 2 × 11 | 51,081,844 | | about 25 min, with another check alongside | |
 | 4 × 6 | 94,808,928 | | 16 min alone | 2.9 GB |
+| 5 × 5 | 186,086,600 | 4.8 GB, with turns | 163 s alone | |
+| 3 × 8 | 201,060,768 | 5.0 GB, with turns | 163 s alone | |
+| 2 × 12 | 266,680,992 | 6.7 GB, with turns | 247 s alone | 6.8 GB |
 
-The generator is the limit once the checker reads generator output as a stream: the Python search finds about 100,000 foldings a second on one core, while the checker keeps up with several hundred thousand. 4 × 6 failed verification when run alongside another check, because its generator didn't finish within the checker's hour, so verify it alone. 5 × 5 (186,086,600) and 3 × 8 (201,060,768) also generate correctly but took about an hour each with other jobs running; larger counts are further out.
+For the plain generators the generator is the limit once the checker reads generator output as a stream: the Python search finds about 100,000 foldings a second on one core. 4 × 6 failed verification when run alongside another check, because its generator didn't finish within the checker's hour, so verify it alone. With turns, generating and checking run at about a million foldings a second on 8 cores, and memory is the limit: counting the distinct stacks keeps 8 bytes for each and about three times that while merging. The next sizes, 2 × 13 (1,429,703,548), 4 × 7 (1,483,144,208) and 3 × 9 (1,944,012,744), would take about half an hour at that rate but over 30 GB (estimated, not run).
 
 ## Lean upper bounds by relative-rank insertion
 
@@ -62,6 +66,7 @@ For foldings `s` of the strip of `n` and `t` of the strip of `m` (levels `s(j)`,
 
 ## Ideas
 
-- A faster generator for the exact counts: the Python search is the limit for maps (about 100,000 foldings a second). Keeping the partial stack as bytes of cell numbers instead of a string of digits gave the same output only 16% faster; 5 × 5, 3 × 8 and 2 × 12 need maybe 3 to 5 times faster, such as a search that updates the nesting of the creases on each edge as cells are inserted rather than rescanning the stack.
+- Past 2 × 12 the exact counts need a count of distinct stacks that takes less memory, not a faster generator. If a witness listed only the foldings with cell 0 at the bottom and the checker multiplied their number by `mn` (sound by the argument for cyclic turns above), 2 × 13, 4 × 7 and 3 × 9 would be 53 to 72 million stacks each.
+- Reversing the stack and the symmetries of the map (flips, and the transpose of a square map) also take foldings to foldings, but some foldings are fixed by a combination of them and turns (the 5 × 5 count isn't divisible by 400), so using them needs a canonical form. Not tried, as the generator isn't the limit any more. Before the turns, keeping the partial stack as bytes of cell numbers instead of a string of digits gave the same output only 16% faster.
 - A Lean proof of `count m n >= 2 * count 1 m * count 1 n` (the product construction above) would give much better lower bounds from the stamp counts, once those are proved in Lean.
 - More Lean upper bounds from the counting procedure above, such as 2 × 9.

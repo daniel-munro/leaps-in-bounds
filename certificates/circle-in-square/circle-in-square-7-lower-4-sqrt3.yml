@@ -1,0 +1,17 @@
+constant: circle-in-square-7
+bound: lower
+value: '4+\sqrt{3}'
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.CircleInSquareSeven
+  theorem: LeapsInBounds.Proofs.CircleInSquareSeven.lower
+submitted_by: seshat1789
+date: 2026-12-12
+notes: >-
+  The sharp bound recorded by Nurmela and Östergård (1999). OpenAI Codex
+  derived and formalized a proof by partitioning the center square into
+  quadrants. Integer separation inequalities exclude seven vertical orders
+  directly and reduce the eighth to a small neighborhood of the six
+  constrained centers. A perturbation
+  bound on their eight contacts rules out a strict improvement, regardless
+  of where the seventh center lies.

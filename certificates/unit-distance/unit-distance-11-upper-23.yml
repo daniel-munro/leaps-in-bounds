@@ -1,0 +1,15 @@
+constant: unit-distance-11
+bound: upper
+value: 23
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.UnitDistanceEleven
+  theorem: LeapsInBounds.Proofs.UnitDistanceEleven.upper
+submitted_by: seshat1789
+date: 2026-12-12
+notes: >-
+  The sharp bound recorded by Schade (1993). OpenAI Codex derived and
+  formalized a proof extending the ten-point argument. Counting common
+  neighbors among four degree-five vertices forces two adjacent ones
+  with two common neighbors. A parity argument and three parallelogram
+  identities then rule out the proposed graph.

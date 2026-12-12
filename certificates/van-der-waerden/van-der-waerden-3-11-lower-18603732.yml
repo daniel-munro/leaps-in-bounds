@@ -1,0 +1,23 @@
+constant: van-der-waerden-3-11
+bound: lower
+value: 18603732
+kind: witness
+witness:
+  format: generator
+  file: van-der-waerden-3-11-lower-18603732.py
+  output: coloring
+  output_sha256: 7707a2d12624360f50d6128e2556a151c9ebdeb7e3b599271df73246ace9b857
+  modulus: 1860373
+submitted_by: himin397
+date: 2026-12-11
+source: rabung-lotts-2012
+notes: >-
+  Rabung's construction with p = 1860373, the prime that Table 2 of monroe-2017 lists for this bound, as a
+  generator (the generator of van-der-waerden-3-11-lower-3457392 with this prime and the primitive root 2):
+  integer x from 0 to 18603730 gets the discrete logarithm of x mod 1860373 base 2, mod 3, and the multiples
+  0, 1860373, ..., 18603730 of 1860373 get colors 0, 1, 2, ... mod 3. No 11 cyclically consecutive residues
+  mod 1860373 have their nonzero members all the same color, so no progression with difference not divisible
+  by 1860373 is monochromatic, and the only one with difference divisible by 1860373 is the multiples, which
+  aren't. With modulus 1860373 the check is the test on the residues, for 930186 differences and 3 colors, and
+  one column of 11 integers, about 25 minutes. Not a new mathematical result. Built and checked with Claude Fable 5.2 (an AI
+  agent, Anthropic), December 2026.

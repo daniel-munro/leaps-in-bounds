@@ -1,0 +1,19 @@
+constant: ramsey-3-14
+bound: lower
+value: 67
+kind: witness
+witness:
+  format: graph6
+  file: ramsey-3-14-lower-67.g6
+submitted_by: weiwenlan
+date: 2026-12-10
+source: kolodyazhny-2016
+notes: >-
+  Independent certificate of the (3,14,66)-graph 3-14-66-1, attributed to
+  M. Kolodyazhny (2016) and published in the Ramsey Graph Repository. The
+  source graph6 file has SHA-256
+  9f83f1e0d456daef2590d3d40e6b48d238620b2924ec86b996998feb34cd632c and
+  is copied byte-for-byte as the witness. Exact independent checking finds
+  clique number 2 and independence number 13. This certifies an existing
+  literature construction; it is not a claim of discovering a new Ramsey
+  bound. Preparation was AI-assisted and has not been externally reviewed.

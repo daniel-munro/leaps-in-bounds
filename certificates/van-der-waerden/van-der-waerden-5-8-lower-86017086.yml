@@ -1,0 +1,26 @@
+constant: van-der-waerden-5-8
+bound: lower
+value: 86017086
+kind: witness
+witness:
+  format: generator
+  file: van-der-waerden-5-8-lower-86017086.py
+  output: coloring
+  output_sha256: 6aea31ef2b8fa0f1ddecc4ee19e6884c5d2839e951c49f21b63c26c7fc9d934e
+  modulus: 7483
+submitted_by: himin397
+date: 2026-12-11
+source: monroe-2017
+notes: >-
+  Blankenship, Cummings and Taranchuk's construction (blankenship-c-t-2018, Theorem 2.1) with p = 7, the
+  largest prime at most k = 8, on the 4-coloring of 12288155 integers of van-der-waerden-4-8-lower-12288156,
+  which is how Table 2 of monroe-2017 gives this bound (7 x W'(8,4), in that paper's order of arguments):
+  integer 7y + j, for j from 0 to 6, gets color (c + 1 + j) mod 5, where c is the color of y in that coloring.
+  Residue class j mod 7 never gets color j mod 5, so a progression of 8 terms whose difference isn't divisible
+  by 7, which meets every class, isn't monochromatic; one whose difference is divisible by 7 stays in one
+  class, where the colors are a relabeling of the base coloring's along a progression. That colors
+  7 x 12288155 = 86017085 integers. The modulus 7483 = 7 x 1069 takes this product and the base's own product
+  with the prime 1069 together, so that each column is the 2-coloring of van-der-waerden-2-8-lower-11496 with
+  its colors renamed and the check takes seconds. It is given as a generator, which holds that 2-coloring in
+  hexadecimal and builds both products. Not a new mathematical result. Built and checked with Claude Fable 5.2
+  (an AI agent, Anthropic), December 2026.

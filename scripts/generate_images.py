@@ -44,6 +44,8 @@ from certificates.families.cap_set import is_cap, read_ternary_points
 from certificates.families.golomb import read_marks
 from certificates.families.isosceles_set import affine_dimension, is_isosceles_set, read_radical_points
 from certificates.families.kissing_number import orbit_closure, read_symmetries, read_vectors
+from certificates.families.matmul_rank import matmul_rank_check_witness, read_matrix as read_coefficients
+from certificates.families.minimum_overlap import max_overlap, minimum_overlap_check_witness, read_steps
 from certificates.families.multicolor_ramsey import has_monochromatic_triangle
 from certificates.families.no_three_in_line import read_grid_points
 from certificates.families.nonoverlapping_code import first_overlap, read_code
@@ -2134,6 +2136,51 @@ def render_moser_worm(constant_id: str) -> Svg | None:
     return svg
 
 
+def render_minimum_overlap(constant_id: str) -> Svg | None:
+    """The witness for the best upper bound: a step function h on [0, 2], with
+    integral 1 (the density of the set A), and below it its overlap with
+    1 - h at each shift s in [-2, 2], with a dashed line at its largest value,
+    which is checked against the bound. The overlap is piecewise linear
+    between multiples of the step width, so its values there draw it exactly;
+    both are averaged down to about one point per pixel."""
+    cert = witness(constant_id, "upper")
+    if cert is None:
+        return None
+    minimum_overlap_check_witness({}, "upper", cert["value"], cert)
+    heights = read_steps(read_witness_data(cert))
+    n = len(heights)
+    h = np.array([float(x) for x in heights])
+    # overlap(j w) = w sum_i h_i (1 - h_{i+j}), for j = -n..n
+    shifts = np.concatenate([[0.0], np.correlate(1 - h, h, mode="full"), [0.0]]) * 2 / n
+    peak = float(max_overlap(heights))
+    check(abs(shifts.max() - peak) < 1e-9, f"{constant_id}: the overlap curve doesn't reach its maximum")
+
+    def thin(xs: np.ndarray, ys: np.ndarray, k: int) -> list[tuple[float, float]]:
+        step = max(1, len(xs) // k)
+        return [(float(x), float(y)) for x, y in zip(xs[::step], ys[::step])] + [(float(xs[-1]), float(ys[-1]))]
+
+    # Top: h on [0, 2], drawn over [-1, 1] to line up with the shifts below
+    gap, scale = 0.35, 1.6   # the overlap is drawn 1.6 times taller
+    base = -gap - peak * scale
+    svg = Svg(-2, base - 0.05, 2, 1.02)
+    blocks = max(1, n // 300)
+    m = n // blocks
+    mean = h[:m * blocks].reshape(m, blocks).mean(axis=1)
+    if m * blocks < n:
+        mean = np.append(mean, h[m * blocks:].mean())
+    edges = np.linspace(-1, 1, len(mean) + 1)
+    outline = [(-1.0, 0.0)] + [(float(x), float(y)) for a, b, y in zip(edges, edges[1:], mean) for x in (a, b)] + [(1.0, 0.0)]
+    svg.add(svg.rect(-1, 0, 2, 1, fill="#f1f3f5"))
+    svg.add(svg.polygon(outline, fill=FILL, stroke=EDGE, stroke_width=1, stroke_linejoin="round"))
+    svg.add(svg.rect(-1, 0, 2, 1, fill="none", stroke=INK, stroke_width=1.5))
+    xs = np.linspace(-2, 2, 2 * n + 1)
+    curve = [(x, base + y * scale) for x, y in thin(xs, shifts, 600)]
+    svg.add(svg.polygon([(-2, base)] + curve + [(2, base)], fill=PALETTE[1], fill_opacity=0.2))
+    svg.add(svg.polyline(curve, fill="none", stroke=PALETTE[1], stroke_width=1.5, stroke_linejoin="round"))
+    svg.add(svg.line((-2, base + peak * scale), (2, base + peak * scale), stroke=INK, stroke_width=1, stroke_dasharray="4 3"))
+    svg.add(svg.line((-2, base), (2, base), stroke=INK, stroke_width=1.5))
+    return svg
+
 def render_unit_distance(constant_id: str, n: int) -> Svg | None:
     """The witness points, with a segment for each pair at distance 1, which
     are counted exactly and checked against the bound."""
@@ -2314,6 +2361,61 @@ def render_ternary_covering_code(constant_id: str, n: int, R: int) -> Svg | None
 # Zarankiewicz numbers #
 ########################
 
+def render_matmul_rank(constant_id: str, n: int, m: int, p: int) -> Svg | None:
+    """The best known scheme for multiplying an n x m matrix A by an m x p
+    matrix B: one column per multiplication, with the coefficients of A
+    (n x m) at the top, of B (m x p) in the middle, and at the bottom where
+    the product goes in A B (n x p, the transpose of w). Positive
+    coefficients are blue and negative ones orange, lighter for magnitudes
+    below 1 and darker above."""
+    cert = witness(constant_id, "upper")
+    if cert is None:
+        return None
+    matmul_rank_check_witness({"n": n, "m": m, "p": p}, "upper", cert["value"], cert)
+    terms = []
+    for line in read_witness_data(cert).splitlines():
+        if line.strip():
+            a, b, c = line.split(";")
+            w = read_coefficients(c, p, n, "")
+            terms.append([read_coefficients(a, n, m, ""), read_coefficients(b, m, p, ""),
+                          {(i, k): x for (k, i), x in w.items()}])
+    shapes = [(n, m), (m, p), (n, p)]
+    gap, sep = 0.3, 1.2
+    tile_w = max(m, p)
+    tile_h = n + m + n + 2 * gap
+    r = len(terms)
+
+    def layout(k: int) -> tuple[float, float]:
+        rows = -(-r // k)
+        return k * tile_w + (k - 1) * sep, rows * tile_h + (rows - 1) * sep
+
+    # As close to a 3:2 landscape as the rows allow, with the last row as full as possible
+    cols = min(range(1, r + 1), key=lambda k: (abs(math.log(layout(k)[0] / layout(k)[1] / 1.5)) + ((-r) % k) / k))
+    width, height = layout(cols)
+    svg = Svg(0, 0, width, height)
+    backgrounds = []
+    classes: dict[str, list[str]] = {}
+    for t, term in enumerate(terms):
+        x0 = (t % cols) * (tile_w + sep)
+        top = height - (t // cols) * (tile_h + sep)
+        for matrix, (rows, columns) in zip(term, shapes):
+            backgrounds.append(svg.rect(x0, top - rows, columns, rows))
+            for (i, j), x in matrix.items():
+                color = EDGE if x > 0 else PALETTE[1]
+                if abs(x) < 1:
+                    color = mix(color, "#ffffff", 0.5)
+                elif abs(x) > 1:
+                    color = mix(color, INK, 0.4)
+                px, py = svg.x(x0 + j + 0.08), svg.y(top - i - 0.08)
+                size = 0.84 * svg.scale
+                classes.setdefault(color, []).append(f"M{num(px)} {num(py)}h{num(size)}v{num(size)}h-{num(size)}z")
+            top -= rows + gap
+    svg.add(svg.group(backgrounds, fill="#f1f3f5"))
+    for color, cells in classes.items():
+        svg.add(svg.path("".join(cells), fill=color))
+    return svg
+
+
 def render_zarankiewicz(constant_id: str, n: int, t: int) -> Svg | None:
     """The best known n x n matrix with no t x t submatrix of 1s, with a
     filled square for each 1."""
@@ -2345,6 +2447,7 @@ def ints(constant_id: str, prefix: str) -> list[int]:
 # Each family maps a constant ID to an image, or None if it can't draw that one
 FAMILIES: dict[str, tuple[str, Callable[[str], Svg | None]]] = {
     "ramsey": ("ramsey-", lambda c: render_ramsey(c, *ints(c, "ramsey-"))),
+    "matmul-rank": ("matmul-rank-", lambda c: render_matmul_rank(c, *ints(c, "matmul-rank-"))),
     "book-ramsey": ("book-ramsey-", lambda c: render_book_ramsey(c, *ints(c, "book-ramsey-"))),
     "van-der-waerden": ("van-der-waerden-", lambda c: render_van_der_waerden(c, *ints(c, "van-der-waerden-"))),
     "cage": ("cage-", lambda c: render_cage(c, *ints(c, "cage-"))),
@@ -2383,6 +2486,7 @@ FAMILIES: dict[str, tuple[str, Callable[[str], Svg | None]]] = {
     "moving-sofa": ("moving-sofa", render_moving_sofa),
     "lebesgue-universal-cover": ("lebesgue-universal-cover", render_lebesgue_cover),
     "moser-worm": ("moser-worm", render_moser_worm),
+    "minimum-overlap": ("minimum-overlap", render_minimum_overlap),
     "equiangular-lines": ("equiangular-lines-", lambda c: render_equiangular_lines(c, *ints(c, "equiangular-lines-"))),
     "unit-distance": ("unit-distance-", lambda c: render_unit_distance(c, *ints(c, "unit-distance-"))),
     "binary-code": ("binary-code-", lambda c: render_binary_code(c, *ints(c, "binary-code-"))),

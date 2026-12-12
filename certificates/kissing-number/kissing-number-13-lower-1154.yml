@@ -1,0 +1,20 @@
+constant: kissing-number-13
+bound: lower
+value: 1154
+kind: witness
+witness:
+  format: vectors
+  file: kissing-number-13-lower-1154.txt
+submitted_by: seshat1789
+date: 2026-12-10
+source: zinoviev-ericson-1999
+notes: >-
+  Rational variant of Zinoviev and Ericson's Theorem 1. Starting with the
+  1130-point P13a certificate, keep the 1106 rows other than the 24 horizontal
+  coordinate axes and multiply their integer coordinates by 11. Add the 48
+  rows (2s u_i, 22t) for independent signs s and t. The twelve u_i are the
+  rows of three diagonal copies of the quaternion matrix for (19,1,1,0).
+  They are pairwise orthogonal, of squared norm 363 and absolute coordinate
+  sum 21. All 1154 vectors have 13 integer coordinates and squared norm 1936.
+  OpenAI Codex found the rational rotation and checked it with exact integer
+  arithmetic against the existing P13a coordinates.

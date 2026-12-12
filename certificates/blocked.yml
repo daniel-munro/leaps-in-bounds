@@ -48,25 +48,23 @@
     and n = 20 is beyond the hour. A lower bound could come instead from a Lean
     proof that counts the foldings.
 
-- constants: [map-folding-2-12, map-folding-2-13, map-folding-2-14, map-folding-2-15, map-folding-2-16,
-    map-folding-2-17, map-folding-2-18, map-folding-3-8, map-folding-3-9, map-folding-3-10, map-folding-3-11,
+- constants: [map-folding-2-13, map-folding-2-14, map-folding-2-15, map-folding-2-16,
+    map-folding-2-17, map-folding-2-18, map-folding-3-9, map-folding-3-10, map-folding-3-11,
     map-folding-3-12, map-folding-3-13, map-folding-3-14, map-folding-4-7, map-folding-4-8,
-    map-folding-4-10, map-folding-5-5, map-folding-5-6, map-folding-5-7, map-folding-5-8, map-folding-6-6,
+    map-folding-4-10, map-folding-5-6, map-folding-5-7, map-folding-5-8, map-folding-6-6,
     map-folding-6-7, map-folding-7-7]
   bound: lower
   reason: too-large
-  checked: 2026-11-20
+  checked: 2026-12-11
   detail: >-
     A witness lists every folding. Generators that print them certify the counts
-    up to 4 × 6 (94,808,928 foldings, 16 minutes on an otherwise idle machine),
-    but the Python search that generates them finds about 100,000 foldings a
-    second on one core, and less on a busy machine, while the checker waits at
-    most an hour for a generator's output: 5 × 5 (186,086,600) and 3 × 8
-    (201,060,768) took about an hour each with other jobs running, 2 × 12
-    (266,680,992) would take longer, and 3 × 9 and 4 × 7 (over a billion)
-    several hours. A faster generator might reach 5 × 5 to 2 × 12;
-    beyond that, a lower bound could come from a Lean proof that counts the
-    foldings.
+    up to 2 × 12 (266,680,992 foldings, 4 minutes to generate and check): the
+    search is kept to stacks with cell 0 at the bottom, and each is printed with
+    its cyclic turns. What binds then is the memory to count the distinct
+    stacks, 8 bytes each and about three times that while merging: 6.8 GB for
+    2 × 12, and over 30 GB for 2 × 13, 4 × 7 and 3 × 9 (1.4 to 1.9 billion
+    foldings). Beyond that, a lower bound could come from a Lean proof that
+    counts the foldings.
 
 - constants: [heilbronn-square-5, heilbronn-square-6, heilbronn-square-7, heilbronn-square-8,
     heilbronn-triangle-5, heilbronn-triangle-6, heilbronn-triangle-7]

@@ -29,6 +29,12 @@ Pitfall: a sequential linear program for the same deformation (maximize the comm
 
 Ideas not tried: an exact description of the 593 and 841 configurations, which might give coordinates with the tight pairs at exactly 1/2. A rational code of 604 points would need another arrangement of the 108 points, not a deformation.
 
+## Covering radius of the 604-point construction
+
+The Bianchi–Kwon–Pappu–Zou configuration has spherical covering radius arccos(1/√3), about 54.7356°. Its 64 deepest directions each have 51 nearest centers. A 605th kissing point would require at least 60° of clearance, so improving this arrangement requires moving or replacing existing centers. The proof checks 12 rational polytopes after sorting coordinate magnitudes. A second proof bounds the same polar body by rational boxes. [Proof and replay scripts](https://github.com/seshat1789/leaps-in-bounds/tree/9947773cae6785fc1552e238907d522bfcb523c2/research/kissing-number-11-604) · [Lean certificate for the 604 points](../certificates/kissing-number/kissing-number-11-lower-604.yml)
+
+Mixing the three [Station constructions](https://dualverse.ai/station/math/kissing-number-dimension-11/), their antipodes and the archived 582-point shell gives 1,332 candidate points. A partition into 604 cliques of mutually incompatible choices proves the maximum in this pool is 604. Exactly eight labelled selections attain it, in four isometry classes. Taking the first 496 rows of Construction 3 and the last 108 of Construction 1 gives 19,640 contacts, distinct from all three published counts. Its 512 deepest directions each have 27 nearest centers, and the covering radius is arccos(1/(2√(11/8 − 4√2/9))), again below 60°. [Search limits, proofs and exact replays](https://github.com/seshat1789/leaps-in-bounds/tree/e5e39e30d93f76a893e7c0e888911a668bd7224d/research/kissing-number-11-604/mixing)
+
 ## Leech and Sloane's layered arrangements in 13 to 15 dimensions
 
 The local arrangements P13a, P14b and P15a of `leech-sloane-1971` (section 4.3) have integer coordinates once doubled, except that the last coordinate of P14b is a multiple of sqrt(3) and that of P15a a multiple of sqrt(2). Dividing that coordinate by the root and writing it three times (twice) keeps every inner product and the dimension of the span, as in the 510-point construction in 10 dimensions, so all fit in 16 integer coordinates.
@@ -66,3 +72,58 @@ Both constructions of `li-2026` add points of a different norm to an integer bas
   - Shapes that would fit if the code allowed them: (2, 2, 2 | 2) at norm 16, or (6, 2, 2, 2 | 4) at norm 64. Each needs the 144-word code to miss a sign pattern and its negation on some 3 or 4 coordinates. The certificate's code shows all 16 patterns on every 4 coordinates. On 3 coordinates no (12, 144, 4) code can miss two patterns, since the other six would average 24 words each, above A(9, 4) = 20.
   - Not tried: supports of six or more at norm 64, larger scales, and other placements of the 144-word code relative to the 51 blocks. The paper treats the two codes as independent, while the certificate derives the blocks from the code.
 - 14 dimensions, 1606 points (Theorem 2 of the same paper): the same scheme, with mixed irrational coordinates (last coordinates sqrt(3)/4 and 1/2, and sqrt(3)/2 e_i). It is below Ganzhinov's 1932 anyway.
+
+## A rational rotation for the 1154 points in dimension 13
+
+Zinoviev and Ericson's 48 replacement vectors can be rotated together in their
+first twelve coordinates. This preserves the angles within the group. The
+following rotation gives a [1154-point integer witness](../certificates/kissing-number/kissing-number-13-lower-1154.yml).
+
+Start with the [1130-point P13a witness](../certificates/kissing-number/kissing-number-13-lower-1130.yml)
+at squared norm 16. Remove the 24 horizontal coordinate axes and multiply
+the remaining 1106 rows by 11. For the replacement group, form a 12-by-12
+block diagonal matrix with three copies of
+
+```text
+19  -1  -1   0
+ 1  19   0   1
+ 1   0  19  -1
+ 0  -1   1  19
+```
+
+For each of its twelve rows u add (2s u, 22t) for all four independent signs
+s,t. The rows u are mutually orthogonal and each has squared norm 363, so the
+new vectors have squared norm 1936 = 44², just like the retained vectors.
+Two new vectors on different axes have dot product ±484. On the same axis,
+distinct sign choices give at most 968.
+
+Each u has absolute coordinate sum 21. A retained central vector has horizontal
+entries of magnitude at most 22 and height zero, so its dot product with a new
+vector is at most 924. The adjacent layers have horizontal entries of magnitude
+11 and height ±22, giving at most 2·21·11 + 22² = 946. A pole gives at most
+44·22 = 968. Thus all pairs meet the bound 968. Dividing by 44 gives rational
+unit coordinates in dimension 13.
+
+OpenAI Codex found the rotation by looking for four integers with squared norm
+3d² and absolute coordinate sum at most 2d. The choice (19,1,1,0) works at
+d = 11. The source of the 1154-point bound is Zinoviev and Ericson (1999).
+
+Keeping the 1106 core points above allows exactly 48 further points, even if all
+of them can move to arbitrary heights. Every allowable new point lies in one
+of 48 open spherical caps of radius 30 degrees. Each cap accepts at most one
+point. The core is also collectively jammed up to rotation. The
+[proofs and exact replay scripts](https://github.com/seshat1789/leaps-in-bounds/tree/85b635ec4dbd2f8e1956dbcbfb862ae14f78ce2e/research/kissing-number-13-rational)
+include a second rational construction with just three nonzero coordinates per
+added point, (58s e_i + 6t e_(i+1), 33t)/67 for independent signs s and t
+and indices modulo 12. All its contacts are within the core.
+
+This obstruction also survives deletions. Retain any 1,105 of the 1,106 core
+points. At most 49 points can be added, and every completion of that size
+restores the deleted point. Two explicit 962-point subsets give a larger
+search exclusion. Keep both poles, all 288 middle-layer points, and the 672
+horizontal points on 42 specified supports. Outside the 48 open caps the
+only allowable points are the 144 deleted horizontal points, so these 962
+points admit exactly 192 additions. A search for a 1,155th point must move
+at least one point of each such fixed subset. OpenAI Codex derived the
+support inequalities and checked the polytope vertices using two independent
+exact algorithms. [Deletion lists, proofs and replay commands](https://github.com/seshat1789/leaps-in-bounds/tree/0667749084b1c5138d7be35e606922a9dd267a80/research/kissing-number-13-rational/punctures).

@@ -35,6 +35,11 @@
     - van-der-waerden
     - weak-schur
 
+- msc: "11B"
+  name: "Sequences and sets"
+  families:
+    - minimum-overlap
+
 - msc: "11M"
   name: "Zeta and L-functions: analytic theory"
   families:
@@ -79,6 +84,11 @@
   families:
     - sorting-network-depth
     - sorting-network-size
+
+- msc: "68Q"
+  name: "Theory of computing"
+  families:
+    - matmul-rank
 
 - msc: "94B"
   name: "Theory of error-correcting codes and error-detecting codes"
