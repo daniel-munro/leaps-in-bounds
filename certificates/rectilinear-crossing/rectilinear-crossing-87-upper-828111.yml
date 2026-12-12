@@ -1,0 +1,108 @@
+constant: rectilinear-crossing-87
+bound: upper
+value: 828111
+kind: witness
+witness:
+  format: points
+  data: |
+    5854331,5221445
+    5872623,5199701
+    5852464,5230397
+    5902836,5191606
+    6021800,5161715
+    5852493,5230256
+    5852332,5231031
+    5851917,5231355
+    5822781,5254113
+    5817212,5258504
+    5823171,5253796
+    5790201,5279742
+    5814225,5260860
+    5821373,5255247
+    5813913,5261105
+    5821396,5255229
+    5823072,5253880
+    5900869,5158183
+    5900835,5158182
+    5866127,5157166
+    5866123,5157119
+    5866124,5157138
+    5786065,5082176
+    5866128,5157168
+    5865056,5156020
+    5865171,5156141
+    5822600,5254285
+    5814276,5108534
+    5815639,5109083
+    5822960,5111950
+    5815460,5109000
+    5867706,5138595
+    5815257,5108920
+    5821885,5111529
+    5814071,5108342
+    5814230,5108491
+    5790096,5085885
+    5790940,5086654
+    5787770,5083764
+    5789060,5084968
+    5787887,5083873
+    5789537,5085375
+    5790777,5086506
+    5688759,4992087
+    5577618,4889190
+    5902839,5191605
+    5902774,5191624
+    5926409,5173301
+    5786009,5082124
+    5786338,5082427
+    5926436,5173280
+    5944251,5159451
+    5944268,5159454
+    5944245,5159450
+    5946089,5159652
+    5944614,5159560
+    5811039,5263362
+    6019419,5162281
+    6002673,5165708
+    6007014,5165394
+    5972294,5167904
+    6019202,5162332
+    6018687,5162457
+    6021730,5161713
+    6022793,5161744
+    6052057,5162515
+    6047589,5162465
+    6050855,5162498
+    6051416,5162504
+    6052189,5162517
+    6050182,5162480
+    6048452,5162470
+    6047458,5162464
+    6049876,5162472
+    6049380,5162459
+    6047560,5162465
+    6051574,5162507
+    5887641,5177348
+    5887674,5177379
+    5902820,5191611
+    5902489,5191805
+    5902453,5191828
+    5817562,5258228
+    5852273,5231077
+    5854661,5219645
+    5853007,5228663
+    5944289,5159462
+submitted_by: yowayani517
+date: 2026-12-12
+notes: >-
+  Found by Claude Code (an AI agent, Claude Opus 5.5) with a line-sweep local
+  search: pick a point and a direction (random, or along or perpendicular to
+  the line to another point), get the exact number of crossings in every cell
+  of that line in one sorted sweep (when the point crosses the line through
+  two other points, the left counts of three pairs change by one, and cr =
+  (sum over pairs of (a - b)^2 - 3 C(n,3)) / 4 with a, b the points on each
+  side), and move the point to the best cell; simulated annealing in 10-minute
+  cycles, 128-bit orientation tests, and a brute-force recount at each
+  improvement. Started from the previous best set (828121 crossings, -10).
+  Recounted independently by a separate Python program (4-point subsets with
+  no point inside the triangle of the other three).
