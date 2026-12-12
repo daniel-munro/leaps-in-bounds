@@ -1,0 +1,20 @@
+constant: van-der-waerden-5-8
+bound: lower
+value: 132123533
+kind: witness
+witness:
+  format: generator
+  file: van-der-waerden-5-8-lower-132123533.py
+  output: coloring
+  output_sha256: 58d66272a151fb68627357516efb97318ff894ea10560049dc9f4e0f577b08c1
+  modulus: 11494
+submitted_by:
+  github: l4rp7
+  name: Shlok Bendkule
+date: '2026-12-11'
+notes: 'Discovered by Shlok Bendkule (ORCID 0009-0004-8376-4387). BCT(p = 7 <= 8) with +2 slack-residue
+  extension (omit7 = [0,1,2,3,4,0,1]; trailing positions 0, 1 mod 7 get colors 0, 1) applied to W(4, 8)
+  >= 18,874,791 (q = 1642 = 2 * 821 on W(2, 8)), giving composite modulus 11494 and 132,123,532 colored
+  integers (+46,106,447 / +53.60% over Monroe 2017 / PR #471''s 86,017,086). Verified by official has_monochromatic_ap_by_modulus
+  and two independent C++17 verifiers plus planted negative controls. Discovered and verified with AI
+  assistance (Gemini).'
