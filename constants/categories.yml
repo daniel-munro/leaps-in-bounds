@@ -35,6 +35,11 @@
     - van-der-waerden
     - weak-schur
 
+- msc: "11B"
+  name: "Sequences and sets"
+  families:
+    - minimum-overlap
+
 - msc: "11M"
   name: "Zeta and L-functions: analytic theory"
   families:
