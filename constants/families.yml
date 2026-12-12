@@ -606,6 +606,16 @@ moser-worm:
   parameters: []
   added_by: daniel-munro
 
+minimum-overlap:
+  name: "Erdős minimum overlap problem"
+  description: "Split the integers $1$ to $2n$ into two sets $A$ and $B$ of $n$ elements each, and let $M_k$ be the number of pairs $a \\in A$, $b \\in B$ with $a - b = k$. $M(n)$ is the least possible value of $\\max_k M_k$, and the minimum overlap constant is $\\mu = \\lim_{n \\to \\infty} M(n)/n$. Equivalently, $\\mu$ is the infimum, over functions $h: [0, 2] \\to [0, 1]$ with $\\int h = 1$, of $\\max_s \\int h(t)\\,(1 - h(t + s))\\,dt$, with $1 - h$ taken as $0$ outside $[0, 2]$, and upper bounds come from step functions."
+  external_ids:
+    msc: 11B75
+  display_type: single
+  representative_image: minimum-overlap
+  parameters: []
+  added_by: daniel-munro
+
 tammes:
   name: "Tammes problem"
   description: "$T(n)$ is the largest possible least angle, in degrees, between two of $n$ points on a sphere: equivalently, the largest angular diameter of $n$ equal circles that can be packed on the sphere without overlapping."
