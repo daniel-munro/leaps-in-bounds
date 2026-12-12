@@ -9665,3 +9665,10 @@ erdosproblems-36:
   url: "https://www.erdosproblems.com/36"
   notes: "Gives 0.379005 < c < 0.380876 (White; TTT-Discover), with Erdős's 1/2 and Scherk's 1 - 1/√2. Lists proof claims by Liam Price (0.38055470, 2026-07-20) and Drynshock (0.3805634, 2026-09-19)."
   added_by: daniel-munro
+
+xu-2026-book-ramsey:
+  string: "Yuxuan Xu, The exact book Ramsey number R(B3, B10) = 25, Zenodo preprint, v1 (2026)."
+  date: "2026-12-09"
+  doi: "https://doi.org/10.5281/zenodo.25012802"
+  notes: "Theorem 1 (p. 15) gives a computer-assisted proof of the upper bound."
+  added_by: Anchen0823
