@@ -1,0 +1,23 @@
+constant: van-der-waerden-3-10
+bound: lower
+value: 11485615
+kind: witness
+witness:
+  format: coloring
+  file: van-der-waerden-3-10-lower-11485615.txt.gz
+  modulus: 111
+submitted_by:
+  github: tridentintelfree
+  name: J.B. Horton
+date: 2026-12-10
+source: horton-2026-twisted-cubic-blocks
+notes: >-
+  A 3-colouring of 0..11485613 with no monochromatic 10-term progression, built as a product
+  (Kim, arXiv:2610.32000, Theorem 2.1) of a 10-polychromatic block of size q = 111 = 3*37 and
+  Kim's 2-colouring of length n = 103474 (Legendre base, P = 11497). The block is a cubic-residue
+  colouring mod 37 twisted by u mod 3: m(u) = (I(u mod 37) + (u mod 3)) mod 3 if 37 does not divide u,
+  else u mod 3, where I(y) is the discrete log of y mod 37, mod 3. Found by J.B. Horton with an AI
+  agent (Claude, Anthropic) doing the SAT search, computation and verification; the formula came from
+  drawing a SAT-found block of size 111 as a 3 x 37 grid. Published on Zenodo, doi:10.5281/zenodo.24872105.
+  Given with modulus 111, so that it's checked by its structure mod 111 in about a second; it was
+  attested before this check existed.

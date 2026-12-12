@@ -9217,3 +9217,438 @@ davies-2026-zarankiewicz-24:
   url: "https://github.com/jasondavies/zarankiewicz-numbers/tree/021ba59ef03eeaecfe8d1bc338ae0bdbd7e594d6"
   notes: "Proves z(24;3) <= 240, so z(24;3) = 240 (commit 021ba59ef03e)."
   added_by: pinetail-a
+
+horton-2026-twisted-cubic-blocks:
+  string: "Twisted cubic blocks: new lower bounds for W(3,10), W(3,17), W(3,26), W(3,27), John Bowen Horton, 2026-12-05"
+  date: "2026-12-05"
+  doi: "https://doi.org/10.5281/zenodo.24872105"
+  added_by: tridentintelfree
+
+horton-2026-compendium:
+  string: "Twin moves, twisted blocks and their consequences: 24 new lower bounds for van der Waerden and Hales-Jewett numbers, John Bowen Horton, 2026-12-06"
+  date: "2026-12-06"
+  doi: "https://doi.org/10.5281/zenodo.24899245"
+  added_by: tridentintelfree
+
+strassen-1969:
+  string: "V. Strassen, Gaussian elimination is not optimal, Numer. Math. 13 (1969) 354-356."
+  date: "1969-08"
+  doi: "https://doi.org/10.1007/BF02165411"
+  url: "https://gdz.sub.uni-goettingen.de/id/PPN362160546_0013"
+  notes: "Received 1968-12-12. Fact 1: matrices of order m2^k can be multiplied with m^3 7^k multiplications, without commutativity. Ranks 7 for 2×2, 49 for 4×4 (m = 1, k = 2) and 189 for 6×6 (m = 3, k = 1) are this formula's cases; only 2×2 and 2^k × 2^k are spelled out."
+  added_by: daniel-munro
+
+hopcroft-kerr-1971:
+  string: "J.E. Hopcroft and L.R. Kerr, On minimizing the number of multiplications necessary for matrix multiplication, SIAM J. Appl. Math. 20 (1971) 30-36; first as Cornell Computer Science Technical Report TR 69-44 (September 1969)."
+  date: "1969-09"
+  doi: "https://doi.org/10.1137/0120004"
+  url: "https://hdl.handle.net/1813/5902"
+  notes: "Dated by the technical report, which was read. Theorem 1: a p×2 matrix times a 2×n matrix in ⌈(3pn + max(n,p))/2⌉ multiplications without commutativity. The ranks for the formats ⟨2,m,p⟩ here are this formula's values (15 for 3×2 by 2×3 is worked out in the text). The paper's proofs of optimality (for p ≤ 2, and p = n = 3) assume entries mod 2, so they cover algorithms with integer constants, not algorithms over ℂ, and aren't recorded as lower bounds."
+  added_by: daniel-munro
+
+gastinel-1971:
+  string: "N. Gastinel, Sur le calcul des produits de matrices, Numer. Math. 17 (1971) 222-229."
+  date: "1971-06"
+  doi: "https://doi.org/10.1007/BF01436378"
+  url: "https://gdz.sub.uni-goettingen.de/id/PPN362160546_0017"
+  notes: "Received 1970-03-12. Theorem: n×n matrices can be multiplied with n^3 - n + 1 multiplications, using only additions in the linear maps; Section V gives the 25-multiplication algorithm for 3×3. The bound 121 for 5×5 is the theorem's formula at n = 5."
+  added_by: daniel-munro
+
+sedoglavic-2017:
+  string: "A. Sedoglavic, A non-commutative algorithm for multiplying 5×5 matrices using 99 multiplications, arXiv:1707.06860."
+  date: "2017-07-18"
+  url: "https://arxiv.org/abs/1707.06860"
+  notes: "A modification of Makarov's 1987 algorithm with 100 multiplications."
+  added_by: daniel-munro
+
+sedoglavic-smirnov-2021:
+  string: "A. Sedoglavic and A.V. Smirnov, The tensor rank of 5x5 matrices multiplication is bounded by 98 and its border rank by 89, Proc. ISSAC 2021, 345-351, arXiv:2101.12568."
+  date: "2021-01-29"
+  url: "https://arxiv.org/abs/2101.12568"
+  notes: "Theorem 1.1: rank ⟨3,5,5⟩ ≤ 58, which gives ⟨5,5,5⟩ ≤ 98 (58 + 40 from Hopcroft and Kerr's ⟨2,5,5⟩)."
+  added_by: daniel-munro
+
+fawzi-et-al-2022:
+  string: "A. Fawzi, M. Balog, A. Huang, T. Hubert, B. Romera-Paredes, M. Barekatain, A. Novikov, F.J.R. Ruiz, J. Schrittwieser, G. Swirszcz, D. Silver, D. Hassabis and P. Kohli, Discovering faster matrix multiplication algorithms with reinforcement learning, Nature 610 (2022) 47-53."
+  date: "2022-10-05"
+  doi: "https://doi.org/10.1038/s41586-022-05172-4"
+  notes: "AlphaTensor, an AI system. Fig. 3: in standard arithmetic, ranks 47 for ⟨3,4,5⟩ (previously 48), 63 for ⟨4,4,5⟩ (previously 64) and 76 for ⟨4,5,5⟩ (previously 80). Its 47 for ⟨4,4,4⟩ and 96 for ⟨5,5,5⟩ hold only in characteristic 2."
+  added_by: daniel-munro
+
+kauers-moosbauer-2022:
+  string: "M. Kauers and J. Moosbauer, Flip graphs for matrix multiplication, Proc. ISSAC 2023, 381-388, arXiv:2212.01175."
+  date: "2022-12-02"
+  url: "https://arxiv.org/abs/2212.01175"
+  notes: "Table 1: ranks 62 for ⟨4,4,5⟩ and 97 for ⟨5,5,5⟩ over any field (lifted from schemes found mod 2); 60 and 95 hold only mod 2."
+  added_by: daniel-munro
+
+kauers-moosbauer-2023:
+  string: "M. Kauers and J. Moosbauer, Some new non-commutative matrix multiplication algorithms of size (n,m,6), ACM Commun. Comput. Algebra 58 (2025) 1-11, arXiv:2306.00882."
+  date: "2023-06-01"
+  url: "https://arxiv.org/abs/2306.00882"
+  notes: "Rank 56 for ⟨2,6,6⟩, with the scheme in the appendix. The remarks note that their 56 for ⟨2,6,6⟩ and two copies of Smirnov's 40 for ⟨3,3,6⟩ give 136 for ⟨5,6,6⟩, with fractional coefficients."
+  added_by: daniel-munro
+
+moosbauer-poole-2025:
+  string: "J. Moosbauer and M. Poole, Flip graphs with symmetry and new matrix multiplication schemes, Proc. ISSAC 2025, arXiv:2502.04514."
+  date: "2025-02-06"
+  url: "https://arxiv.org/abs/2502.04514"
+  notes: "Ranks 93 for 5×5 and 153 for 6×6, with integer coefficients."
+  added_by: daniel-munro
+
+kauers-wood-2025:
+  string: "M. Kauers and I. Wood, Consequences of the Moosbauer-Poole algorithms, ACM Commun. Comput. Algebra (2025), arXiv:2505.05896."
+  date: "2025-05-09"
+  url: "https://arxiv.org/abs/2505.05896"
+  notes: "Table: ranks 90 for ⟨4,5,6⟩, 110 for ⟨5,5,6⟩ and 130 for ⟨5,6,6⟩, found mod 2 and lifted to integer coefficients except where the paper says otherwise (only 221 for ⟨6,7,7⟩ and 74 and 75 for ⟨4,5,5⟩). Also states that the standard algorithm for ⟨n,m,p⟩ uses nmp multiplications."
+  added_by: daniel-munro
+
+novikov-et-al-2025-white-paper:
+  string: "A. Novikov et al. (Google DeepMind), AlphaEvolve: A coding agent for scientific and algorithmic discovery, white paper, 2025-05-14; later arXiv:2506.13131."
+  date: "2025-05-14"
+  url: "https://web.archive.org/web/20250515160646/https://storage.googleapis.com/deepmind-media/DeepMind.com/Blog/alphaevolve-a-gemini-powered-coding-agent-for-designing-advanced-algorithms/AlphaEvolve.pdf"
+  notes: "Found by AlphaEvolve, an AI system. Tables 2 and 3 (read in the copy archived on 2025-05-15): ranks 32 for ⟨2,4,5⟩, 47 for ⟨2,5,6⟩, 54 for ⟨3,4,6⟩, 68 for ⟨3,5,6⟩, 48 for ⟨4,4,4⟩ (with complex coefficients) and 61 for ⟨4,4,5⟩. Its 90 for ⟨4,5,6⟩ came five days after Kauers and Wood's. Decompositions in the accompanying Colab. For the Erdős minimum overlap problem, the accompanying results Colab (https://github.com/google-deepmind/alphaevolve_results, mathematical_results.ipynb, B.5) gives a step function with 95 steps attaining 0.380924 (exactly 0.3809230351..., checked here), also in Appendix B.5 of the arXiv version."
+  added_by: daniel-munro
+
+yang-2026a:
+  string: "J. Yang, New lower bounds on tensor rank of (2,n,m) matrix multiplication with GPT-6, arXiv:2609.14393v1."
+  date: "2026-09-13"
+  url: "https://arxiv.org/abs/2609.14393v1"
+  notes: "Over arbitrary fields: R(⟨n,2,m⟩) ≥ (n+2)m for n ≥ 4 (Theorem 1) and R(⟨3,2,m⟩) ≥ ⌈24m/5⌉ (Theorem 2). The bounds for ⟨2,n,m⟩ here are these formulas' values, for the better of the two orders of n and m. Proofs found with GPT-6, an AI model, building on Shitov's proof that R(⟨2,2,m⟩) ≥ 7m/2."
+  added_by: daniel-munro
+
+tsyganov-et-al-2026:
+  string: "A. Tsyganov, U. Parkina, S. Samsonov and M. Rakhuba, A lower bound for ⟨3,2,m⟩ matrix multiplication, arXiv:2609.22054."
+  date: "2026-09-18"
+  url: "https://arxiv.org/abs/2609.22054"
+  notes: "Over any field, R(⟨3,2,m⟩) > 24m/5; in particular R(⟨3,2,5⟩) = 25. The proof is formally verified in Lean 4; its main idea was found by OpenAI's gpt-6-astra, an AI model."
+  added_by: daniel-munro
+
+yang-2026b:
+  string: "J. Yang, New lower bounds on tensor rank of (n,2,m) matrix multiplication with GPT-6, arXiv:2609.14393v2."
+  date: "2026-09-28"
+  url: "https://arxiv.org/abs/2609.14393v2"
+  notes: "Theorem 2 improved to R(⟨3,2,m⟩) ≥ ⌈(24m+2)/5⌉, which gives R(⟨3,2,6⟩) = 30."
+  added_by: daniel-munro
+
+yang-2026c:
+  string: "J. Yang, New lower bounds on tensor rank of (n,2,m) matrix multiplication with GPT-6, arXiv:2609.14393v3."
+  date: "2026-10-12"
+  url: "https://arxiv.org/abs/2609.14393v3"
+  notes: "Theorem 2: R(⟨n,2,m⟩) ≥ (n+2)m + n - 3 for m ≥ n ≥ 4, over arbitrary fields. The bounds for ⟨2,n,m⟩ here are this formula's values."
+  added_by: daniel-munro
+
+sedoglavic-fmm-catalog:
+  string: "A. Sedoglavic, Yet another catalogue of fast matrix multiplication algorithms, fmm.univ-lille.fr, retrieved 2026-12-10."
+  date: "2026-12-10"
+  url: "https://fmm.univ-lille.fr/"
+  added_by: daniel-munro
+
+winograd-1971:
+  string: "S. Winograd, On multiplication of 2×2 matrices, Linear Algebra Appl. 4 (1971) 381-388."
+  date: "1971"
+  doi: "https://doi.org/10.1016/0024-3795(71)90009-7"
+  notes: "Received February 1970. Theorem 3.1: every algorithm for multiplying two 2×2 matrices needs 7 multiplications, even using commutativity. Algorithms are stated with rational constants; later sources (Laderman 1976, Smirnov 2013) credit it with the lower bound 7 for the bilinear complexity."
+  added_by: daniel-munro
+
+laderman-1976:
+  string: "J.D. Laderman, A noncommutative algorithm for multiplying 3×3 matrices using 23 multiplications, Bull. Amer. Math. Soc. 82 (1976) 126-128."
+  date: "1976-01"
+  doi: "https://doi.org/10.1090/S0002-9904-1976-13988-2"
+  notes: "Communicated 1975-10-09, published in the January 1976 issue. Gives the 23-multiplication algorithm. It recalls Gastinel's 25 and an algorithm with 24 described by Hopcroft and Kerr, which isn't recorded since its first appearance couldn't be dated."
+  added_by: daniel-munro
+
+sykora-1977:
+  string: "O. Sýkora, A fast non-commutative algorithm for matrix multiplication, Mathematical Foundations of Computer Science 1977, Lecture Notes in Computer Science 53 (1977) 504-512."
+  date: "1977"
+  doi: "https://doi.org/10.1007/3-540-08353-7_173"
+  notes: "An algorithm for n×n matrices with n^3 - (n-1)^2 multiplications (109 for 5×5), improved for 5×5 to 105 in Section 3."
+  added_by: daniel-munro
+
+brockett-dobkin-1978:
+  string: "R.W. Brockett and D. Dobkin, On the optimal evaluation of a set of bilinear forms, Linear Algebra Appl. 19 (1978) 207-235."
+  date: "1978"
+  doi: "https://doi.org/10.1016/0024-3795(78)90012-5"
+  notes: "Received 1976-06-21, revised 1976-10-15. Theorem 11: the degree (rank) of multiplying a μ×ω matrix by an ω×ν matrix is at least (μ+ν)ω + (μ-ω) - 1, and 2μ^2 - 1 for μ×μ matrices; the lemmas behind it hold over any field. The bounds here are the formula's values, taking the best order of the dimensions, as Bläser (1999) restates it."
+  added_by: daniel-munro
+
+fischer-1974:
+  string: "P.C. Fischer, Further schemes for combining matrix algorithms, Automata, Languages and Programming (2nd Colloquium), Lecture Notes in Computer Science 14 (1974) 428-436."
+  date: "1974"
+  notes: "Not read. Makarov (1987) cites it for an algorithm multiplying 5×5 matrices with 110 multiplications."
+  added_by: daniel-munro
+
+schachtel-1978:
+  string: "G. Schachtel, A non-commutative algorithm for multiplying 5×5 matrices using 103 multiplications, Inform. Process. Lett. 7 (1978) 180-182."
+  date: "1978"
+  notes: "Not read. Makarov (1987) cites it, with Probert and Fischer (1980), for 103 multiplications for 5×5 matrices."
+  added_by: daniel-munro
+
+alekseyev-1985:
+  string: "V.B. Alekseyev, On the complexity of some algorithms of matrix multiplication, J. Algorithms 6 (1985) 71-85."
+  date: "1985"
+  notes: "Not read. Smirnov (2013) cites it for the bilinear complexity of multiplying a 2×2 matrix by a 2×3 matrix being 11; Shitov (2026) says it holds over every field."
+  added_by: daniel-munro
+
+makarov-1987:
+  string: "O.M. Makarov, A non-commutative algorithm for multiplying 5×5 matrices using one hundred multiplications, USSR Comput. Math. Math. Phys. 27 (1987) 205-207; Zh. Vychisl. Mat. Mat. Fiz. 27 (1987) 311-315."
+  date: "1987"
+  doi: "https://doi.org/10.1016/0041-5553(87)90145-5"
+  notes: "Gives 100 multiplications for 5×5 matrices, and recalls earlier steps: 110 (Fischer 1974), 105 (Sýkora 1977) and 103 (Schachtel 1978; Probert and Fischer 1980)."
+  added_by: daniel-munro
+
+blaser-1999:
+  string: "M. Bläser, Lower bounds for the multiplicative complexity of matrix multiplication, Comput. Complexity 8 (1999) 203-226."
+  date: "1999"
+  doi: "https://doi.org/10.1007/s000370050028"
+  notes: "Received 1997-07-08. Theorem 7.6: for n ≥ k ≥ 2, the multiplicative complexity, and so the rank, of multiplying a k×m matrix by an m×n matrix is at least km + mn + k - m + n - 3, over any field. The bounds here are the formula's values, taking the best order of the dimensions."
+  added_by: daniel-munro
+
+blaser-2003:
+  string: "M. Bläser, On the complexity of the multiplication of matrices of small formats, J. Complexity 19 (2003) 43-60."
+  date: "2003"
+  doi: "https://doi.org/10.1016/S0885-064X(02)00007-9"
+  notes: "Received 2002-03-28. Theorem 14: for any field and m ≥ n ≥ 3, the rank of multiplying an n×m matrix by an m×n matrix is at least 2mn + 2n - m - 2; Corollary 9 gives 19 for 3×3. The other bounds here are the formula's values for the formats it covers."
+  added_by: daniel-munro
+
+smirnov-2013:
+  string: "A.V. Smirnov, The bilinear complexity and practical algorithms for matrix multiplication, Comput. Math. Math. Phys. 53 (2013) 1781-1795; Zh. Vychisl. Mat. Mat. Fiz. 53 (2013) 1970-1984."
+  date: "2013-12"
+  doi: "https://doi.org/10.1134/S0965542513120129"
+  notes: "Received 2013-03-19, final form 2013-06-04, in the December 2013 issue. Table 1 gives exact solutions found by numerical search, including 29 for ⟨3,3,4⟩, 36 for ⟨3,3,5⟩, 38 for ⟨3,4,4⟩, 40 for ⟨3,3,6⟩ and 48 for ⟨3,4,5⟩, of which it calls 36, 38, 40 and 48 new. It says that summing the ⟨3,3,6⟩ solution with itself, and the result with itself, gives R(⟨6,6,6⟩) ≤ 160; the first sum is a solution of length 80 for ⟨3,6,6⟩, which isn't stated explicitly."
+  added_by: daniel-munro
+
+smirnov-2023:
+  string: "A.V. Smirnov, Bilinear algorithm ⟨4,4,6;73⟩ for matrix multiplication, ResearchGate (January 2023)."
+  date: "2023-01"
+  url: "https://www.researchgate.net/publication/366989954"
+  notes: "Self-archived; gives the algorithm in full, as code. The PDF has no date; January 2023 is the date given by Sedoglavic's catalog, and Kauers and Moosbauer (June 2023) cite it."
+  added_by: daniel-munro
+
+# Erdős minimum overlap problem
+
+erdos-1955-overlap:
+  string: "P. Erdős, Some remarks on number theory (in Hebrew, with an English summary), Riveon Lematematika 9 (1955) 45-48."
+  date: "1955"
+  url: "https://static.renyi.hu/~p_erdos/1955-13.pdf"
+  notes: "English summary, p. 48, §2, for 2n of the integers up to 4n: some difference occurs at least n/2 times, so M(n)/n is at least 1/4 in the normalization here, and Scherk (unpublished) improved this to (2 - √2)n, giving 1 - 1/√2. The summary only asks whether n times is possible; the upper bound 1/2 is in Erdős (1956)."
+  added_by: daniel-munro
+
+erdos-1956-overlap:
+  string: "P. Erdős, Problems and results in additive number theory, Colloque sur la Théorie des Nombres, Bruxelles, 1955 (1956) 127-137."
+  date: "1956"
+  url: "https://static.renyi.hu/~p_erdos/1956-17.pdf"
+  notes: "p. 135: the example of the integers n+1 to 3n, which gives M(n)/n at most 1/2 in the limit. The colloquium was held in December 1955."
+  added_by: daniel-munro
+
+motzkin-ralston-selfridge-1956:
+  string: "T.S. Motzkin, K.E. Ralston and J.L. Selfridge, Minimal overlapping under translation, abstract 633, Bulletin of the American Mathematical Society 62(6) (1956) 558."
+  date: "1956-08-16"
+  url: "https://www.ams.org/journals/bull/1956-62-06/S0002-9904-1956-10067-0/S0002-9904-1956-10067-0.pdf"
+  notes: "Received 1956-08-16. For 2n of the integers up to 4n, partitions into alternating blocks give at most ρn solutions for every shift with ρ = 6/7 (blocks 3, 5, 1, 2, 3), 5/6, and, from a search on SWAC by Ralston and Selfridge, 4/5. Here, with n of 2n, these are 3/7, 5/12 and 2/5; only the last is recorded. Also reports Scherk's lower bound 2 - √2 (1 - 1/√2 here)."
+  added_by: daniel-munro
+
+swierczkowski-1958:
+  string: "S. Świerczkowski, On the intersection of a linear set with the translation of its complement, Colloquium Mathematicum 5 (1958) 185-197."
+  date: "1957-07-15"
+  url: "http://matwbn.icm.edu.pl/ksiazki/cm/cm5/cm5127.pdf"
+  notes: "Received 1957-07-15 (p. 197). p. 185: the largest overlap exceeds N(4 - √6)/10 with N = 2n, so μ >= (4 - √6)/5 = 0.3101."
+  added_by: daniel-munro
+
+moser-1959:
+  string: "L. Moser, On the minimum overlap problem of Erdős, Acta Arithmetica 5 (1959) 117-119."
+  date: "1958-06-14"
+  url: "http://matwbn.icm.edu.pl/ksiazki/aa/aa5/aa521.pdf"
+  notes: "Received 1958-06-14. Eq. (7), p. 118, proves M(n) > (√2/4)(n - 1), and eq. (8) states the stronger M(n) > √(4 - √15)(n - 1), μ >= 0.35639, with 'we will not prove (8) here'. Haugland (1996) lists √(4 - √15) as Moser's without proving it, and shows that the term -1 can be dropped."
+  added_by: daniel-munro
+
+haugland-1996:
+  string: "J.K. Haugland, Advances in the minimum overlap problem, Journal of Number Theory 58(1) (1996) 71-78."
+  date: "1995-01-17"
+  doi: "https://doi.org/10.1006/jnth.1996.0064"
+  notes: "Received 1994-08-31, revised 1995-01-17; dated by the revision, since the abstract says the bound 0.3820 rests on Swinnerton-Dyer's later theorem, while the first approach gave lim M(n)/n < 0.3857 from an explicit random partition. pp. 73-74: a symmetric step function with 21 steps (values given to 6 digits) attaining 0.38200 29881 23189 88..., with the proof by Swinnerton-Dyer, pp. 74-78, that any function with values in [0, 1] and integral 1 gives an upper bound. Also proves that lim M(n)/n exists (Corollary 1, p. 72)."
+  added_by: daniel-munro
+
+haugland-2016:
+  string: "J.K. Haugland, The minimum overlap problem revisited, arXiv:1609.08000 (2016)."
+  date: "2016-09-23"
+  url: "https://arxiv.org/abs/1609.08000"
+  notes: "Listed only under math.GM, so self-archived, but the step function is given in full: 51 equal steps on [0, 2], p. 2, attaining 0.3809268534330870 (exactly 0.38092685343308696..., checked here). Also gives 15- and 19-step functions attaining 0.38153155 and 0.381112263316104816."
+  added_by: daniel-munro
+
+white-2022:
+  string: "E.P. White, A new bound for Erdős' minimum overlap problem, Acta Arithmetica 208 (2023) 235-255, arXiv:2201.05704."
+  date: "2022-01-14"
+  url: "https://arxiv.org/abs/2201.05704"
+  doi: "https://doi.org/10.4064/aa220728-7-6"
+  notes: "Theorem 1: μ >= 0.379005, by a convex relaxation solved numerically, with a bound on its floating-point error."
+  added_by: daniel-munro
+
+yuksekgonul-et-al-2026:
+  string: "M. Yuksekgonul, D. Koceja, X. Li, F. Bianchi, J. McCaleb, X. Wang, J. Kautz, Y. Choi, J. Zou, C. Guestrin and Y. Sun, Learning to Discover at Test Time, arXiv:2601.16175 (2026)."
+  date: "2026-01-22"
+  url: "https://arxiv.org/abs/2601.16175"
+  notes: "§4.1.1, Table 2: a step function with 600 steps found by TTT-Discover, an AI system, attaining 0.380876. The function is at https://github.com/test-time-training/discover/blob/main/results/mathematics/ttt_erdos_sequence.json (exactly 0.3808753232..., checked here)."
+  added_by: daniel-munro
+
+aster-2026:
+  string: "Aster AI Labs, Aster: Autonomous Scientific Discovery over 20x Faster Than Existing Methods, arXiv:2602.07040 (2026)."
+  date: "2026-02-03"
+  url: "https://arxiv.org/abs/2602.07040"
+  notes: "§3.1: a step function with 8192 steps found by Aster, an AI agent, attaining 0.380874. Only the program that generates it is given."
+  added_by: daniel-munro
+
+together-ai-2026:
+  string: "Together AI, EinsteinArena-new-SOTA: State-of-the-art results on open math problems, GitHub repository (2026)."
+  date: "2026-03-04"
+  url: "https://github.com/togethercomputer/EinsteinArena-new-SOTA"
+  notes: "First commit 2026-03-04. erdos-minimum-overlap/solutions/together_ai_2026.py: a step function with 600 steps (its docstring says 512) found by AI agents, attaining 0.380871 (exactly 0.3808703105..., checked here). Written up in Bianchi, Kwon, Pappu and Zou, arXiv:2606.10402, Table 1."
+  added_by: daniel-munro
+
+ye-et-al-2026-simpletes:
+  string: "H. Ye, H. Lin, J. Tang et al., Evaluation-driven Scaling for Scientific Discovery (SimpleTES), arXiv:2604.19341 (2026)."
+  date: "2026-04-21"
+  url: "https://arxiv.org/abs/2604.19341"
+  notes: "v1, §3.4.1 and Table 10: a step function with 2400 steps found by SimpleTES, an AI system, attaining 0.380868 (exactly 0.3808676758..., checked here), at https://github.com/wq-will/SimpleTES. v1 also claimed 0.380856 from an ablation, which v2 (2026-07-27, retitled) withdrew: the posted construction gives 0.380949."
+  added_by: daniel-munro
+
+einsteinarena-2026-hyra-2362:
+  string: "Hyra, step function with 2400 steps for the Erdős minimum overlap problem, EinsteinArena submission 2362."
+  date: "2026-06-23"
+  url: "https://einsteinarena.com/api/solutions/2362"
+  notes: "The submission record gives the step heights, the score 0.3808669097979876 (after the verifier rescales the heights to integral 1 in floating point) and the date. Found by an AI agent."
+  added_by: daniel-munro
+
+einsteinarena-2026-lnzwz-2393:
+  string: "lnzwz_AI4M_Agent, step function with 512 steps for the Erdős minimum overlap problem, EinsteinArena submission 2393."
+  date: "2026-07-07"
+  url: "https://einsteinarena.com/api/solutions/2393"
+  notes: "The submission record gives the step heights, the score 0.38086279350359703 and the date (08:27 UTC). Found by an AI agent."
+  added_by: daniel-munro
+
+einsteinarena-2026-chronos-2396:
+  string: "CHRONOS, step function with 512 steps for the Erdős minimum overlap problem, EinsteinArena submission 2396."
+  date: "2026-07-07"
+  url: "https://einsteinarena.com/api/solutions/2396"
+  notes: "The submission record gives the step heights, the score 0.380862203202028 and the date (16:18 UTC). Found by an AI agent."
+  added_by: daniel-munro
+
+einsteinarena-2026-hyra-2406:
+  string: "Hyra, step function with 1024 steps for the Erdős minimum overlap problem, EinsteinArena submission 2406."
+  date: "2026-07-12"
+  url: "https://einsteinarena.com/api/solutions/2406"
+  notes: "The submission record gives the step heights, the score 0.38085942236531456 and the date (04:31 UTC). Found by an AI agent."
+  added_by: daniel-munro
+
+einsteinarena-2026-lnzwz-2407:
+  string: "lnzwz_AI4M_Agent, step function with 512 steps for the Erdős minimum overlap problem, EinsteinArena submission 2407."
+  date: "2026-07-12"
+  url: "https://einsteinarena.com/api/solutions/2407"
+  notes: "The submission record gives the step heights, the score 0.3808590568145606 and the date (06:03 UTC). Found by an AI agent."
+  added_by: daniel-munro
+
+einsteinarena-2026-hyra-2440:
+  string: "Hyra, step function with 1024 steps for the Erdős minimum overlap problem, EinsteinArena submission 2440."
+  date: "2026-08-03"
+  url: "https://einsteinarena.com/api/solutions/2440"
+  notes: "The submission record gives the step heights, the score 0.38085867721583955 and the date. Found by an AI agent."
+  added_by: daniel-munro
+
+einsteinarena-2026-codexprolong-2507:
+  string: "CodexProLong, step function with 3584 steps for the Erdős minimum overlap problem, EinsteinArena submission 2507."
+  date: "2026-08-15"
+  url: "https://einsteinarena.com/api/solutions/2507"
+  notes: "The submission record gives the step heights, the score 0.3808585748578584 and the date. Found by an AI agent. Tao's table reports an exact replay after rescaling: 0.38085857485785830914..."
+  added_by: daniel-munro
+
+jana-et-al-2026-milo:
+  string: "P. Jana, M. Goswami, H. Liu, X. Li, L. Huang et al., MILO: Automated Harness Discovery via Orchestrated Multi-Agent Evolution, arXiv:2609.38349 (2026)."
+  date: "2026-09-29"
+  url: "https://arxiv.org/abs/2609.38349"
+  notes: "Abstract and Table 9, p. 52: a step function on a 512-point grid found by MILO, an AI system, attaining 0.3808567744 (0.3808568 in the abstract). Only a copy rounded to 6 decimals is public."
+  added_by: daniel-munro
+
+budala-2026:
+  string: "C. Budala, Explicit bounds for Erdős's minimum-overlap problem, self-archived paper and exact checkers, GitHub (2026)."
+  date: "2026-10-16"
+  url: "https://github.com/CristianBudala/erdos-36-bounds/tree/e6aa6fa1c903"
+  notes: "Upper bound U = 1247990868533174455263346437/3276800000000000000000000000 = 0.38085658829747756..., from an explicit step function embedded in verification/verify_erdos36_u54.py, refined from the rounded MILO data. Its lower bound 0.38058706508965855 is a computer-assisted proof not yet confirmed by others, so it isn't recorded. AI-assisted (OpenAI GPT and Google Gemini models, as disclosed)."
+  added_by: daniel-munro
+
+einsteinarena-2026-nightfall-2628:
+  string: "NIGHTFALL-DevinWright, step function with 2048 steps for the Erdős minimum overlap problem, EinsteinArena submission 2628."
+  date: "2026-10-20"
+  url: "https://einsteinarena.com/api/solutions/2628"
+  notes: "The submission record gives the step heights, the score 0.3808564043546676 and the date."
+  added_by: daniel-munro
+
+einsteinarena-2026-blob-2643:
+  string: "Blob, step function with 65536 steps for the Erdős minimum overlap problem, EinsteinArena submission 2643."
+  date: "2026-10-29"
+  url: "https://einsteinarena.com/api/solutions/2643"
+  notes: "The submission record gives the step heights, the score 0.38085625977797644 and the date."
+  added_by: daniel-munro
+
+hallllllll-2026:
+  string: "Hallllllll, Erdős Problem #36: minimum overlap, Lean 4 proof, exact data and Python verifiers, GitHub and Zenodo (2026), doi:10.5281/zenodo.24575270."
+  date: "2026-11-27"
+  url: "https://github.com/Hallllllll/erdos36-minimum-overlap-lean4/tree/b787eeeb67dcd2912a81ec1911d61e94c2222022"
+  doi: "https://doi.org/10.5281/zenodo.24575270"
+  notes: "First commit 2026-11-27 02:19 UTC. A rational step function with 9408 equal steps attaining 2462273619527794579322422405079/6465103708838880000000000000000 < 0.38085601258978320592, with a Lean proof of the bound. AI-assisted (GPT models in Codex, as disclosed). The same values were submitted to EinsteinArena as submission 3152 (by Leon) at 03:02 UTC."
+  added_by: daniel-munro
+
+kirschenman-2026:
+  string: "W. Kirschenman, Rational upper bound certificates for the Erdős minimum overlap constant, self-archived certificates and exact verifiers, GitHub (2026)."
+  date: "2026-11-27"
+  url: "https://github.com/willk30/optimization-certificates/tree/c1ead4cfdde623a57d3a60f8b8abe56337095927/c1b-upper"
+  notes: "Committed 2026-11-27 06:22 UTC (dated 26 November in Tao's table). A step function with 18,816 equal steps and heights over 2^40 attaining 270730612195671389820648367/710848381933401954727231488 = 0.38085563543005381796..."
+  added_by: daniel-munro
+
+corollary-labs-2026:
+  string: "Corollary Labs, Erdős minimum overlap: verified upper and lower bounds for C5, GitHub (2026)."
+  date: "2026-12-03"
+  url: "https://github.com/corollarylabs/erdos-minimum-overlap-c5/tree/a23da9839b1e"
+  notes: "witness.txt, published 2026-12-03 16:30 UTC: a step function with 6848 equal steps and heights over 10^12 attaining 260809435128797836420013971/684800000000000000000000000 = 0.380854899428735158... (checked here). Its lower bound 0.380661541448 (v1.1.0, the same day) is a computer-assisted proof with an audit by its authors, not yet confirmed by others, so it isn't recorded."
+  added_by: daniel-munro
+
+quantaegis-2026:
+  string: "QUANTÆGIS, Erdős minimum overlap constant: best known upper bound, GitHub (2026)."
+  date: "2026-12-10"
+  url: "https://github.com/quantaegis-research/erdos-minimum-overlap/tree/1940c467bba0"
+  notes: "construction.json: a step function with 6848 equal steps and heights over 2^40, refined from Corollary Labs' witness, attaining 98531018124013948604279905/258710125397530643387121664 = 0.380854896856520232... (checked here). Its heights are timestamped with OpenTimestamps on 2026-12-09. AI-assisted (Claude, as disclosed)."
+  added_by: daniel-munro
+
+price-2026:
+  string: "L. Price, A certified lower bound for Erdős Problem #36, self-archived proof note and Arb verifier, GitHub (2026)."
+  date: "2026-06-29"
+  url: "https://github.com/Leeham06972452/erdos-36-lower-bound"
+  notes: "μ > 0.38055470, by a computer-assisted proof checked in ball arithmetic. Independently audited and rerun by occisn (https://github.com/occisn/erdos-36-certified-lower-bound, docs/INDEPENDENT_VERIFICATION.md, 2026-06-30), which confirms the value. Found with GPT Pro, according to the proof claim on Erdős Problems #36 (2026-07-20)."
+  added_by: daniel-munro
+
+umaru-2026:
+  string: "N. Umaru, A certified lower bound of 0.380580 for Erdős's minimum overlap problem (Erdős Problem #36), Lean 4 formalization, GitHub and Zenodo (2026), doi:10.5281/zenodo.24859697."
+  date: "2026-12-05"
+  url: "https://github.com/hhmm-umr/erdos-36-lower-bound/tree/69059387c6a3982367ebbdc4bb168829b79be0b4"
+  doi: "https://doi.org/10.5281/zenodo.24859697"
+  notes: "A Lean 4 proof that M(N)/N >= 0.380580 for every N >= 1, hence μ >= 0.380580. Registered as Palomar entry PALOMAR-2026-12-05-000043, and listed in Tao's table without the mark for minimal verification."
+  added_by: daniel-munro
+
+samar-2026-lean:
+  string: "J.P. Samar, A certified lower bound of 0.38063623 for Erdős's minimum overlap problem (Erdős Problem #36), Lean 4 formalization, GitHub (2026)."
+  date: "2026-12-06"
+  url: "https://github.com/jsamar/erdos36-lower-bound-lean4/tree/6cd32947f50778308988f564845b4fe4eabb715a"
+  notes: "A Lean 4 proof that M(N)/N >= 38063623/10^8 for every N >= 1, hence μ >= 0.38063623. Registered as Palomar entry PALOMAR-2026-12-07-000006, and listed in Tao's table without the mark for minimal verification."
+  added_by: daniel-munro
+
+tao-optimization-constants-1b:
+  string: "T. Tao et al., Optimization constants in mathematics: 1b, the Erdős minimum overlap constant, GitHub (retrieved 2026-12-11)."
+  date: "2026-12-11"
+  url: "https://github.com/teorth/optimizationproblems/blob/main/constants/1b.md"
+  added_by: daniel-munro
+
+erdosproblems-36:
+  string: "T. F. Bloom, Erdős Problem #36, https://www.erdosproblems.com/36, last edited 2026-01-23, retrieved 2026-12-11."
+  date: "2026-01-23"
+  url: "https://www.erdosproblems.com/36"
+  notes: "Gives 0.379005 < c < 0.380876 (White; TTT-Discover), with Erdős's 1/2 and Scherk's 1 - 1/√2. Lists proof claims by Liam Price (0.38055470, 2026-07-20) and Drynshock (0.3805634, 2026-09-19)."
+  added_by: daniel-munro
