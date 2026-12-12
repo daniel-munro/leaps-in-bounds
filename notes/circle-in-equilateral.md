@@ -63,3 +63,29 @@ There are as many groups as ordinary edges and each contributes at
 most r. The label table is in `T14/Coordinates.lean`, the exhaustive
 check of omitted pairs in `T14/Occupancy.lean` and the seven sums in
 `T14/Cycles.lean`.
+
+## Twenty centers and weighted comparisons
+
+The same subdivision into fifths leaves five of the 25 cells empty.
+Normalize the weights to sum to one. An upright and an inverted
+cell can also meet at a single vertex. If their labels differ by
+(1,1,−1), the three differences of the normalized coordinates are
+u₁ + v₁, u₂ + v₂ and u₃ + v₃ − 2. Hence u₃ + v₃ < 1 is necessary
+for separation. Together with the turns above, this gives comparison
+cycles for 52,599 of the 53,130 choices of empty cells.
+
+For the other choices, a stronger separation test helps. Write the
+coordinate differences in some order and orientation as T, −a, a − T
+with 0 ≤ a ≤ T/2. Then 4T − a > 4 is necessary. Otherwise (T,a) lies
+in the triangle with vertices (0,0), (1,0) and (8/7,4/7). At each
+vertex the squared norm is at most two, and convexity extends this
+bound to the triangle. Branch on the possible coordinates and
+orientations. A positive integer combination of strict inequalities
+at each leaf contradicts the unit sums of the weights.
+
+[Payan (1997)](https://doi.org/10.1016/S0012-365X(96)00201-4)
+announced the extension to twenty centers. A separate
+[certificate and Python checker](https://github.com/seshat1789/leaps-in-bounds/tree/f307ba00694493e4867fd2edbd4839ad23ada57d/research/circle-in-equilateral-20)
+give the argument for the 94 remaining symmetry classes. This
+case lies outside the current catalogue range and has no Lean
+certificate here.
