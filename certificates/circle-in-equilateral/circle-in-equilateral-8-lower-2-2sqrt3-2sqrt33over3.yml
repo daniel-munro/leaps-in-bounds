@@ -1,0 +1,16 @@
+constant: circle-in-equilateral-8
+bound: lower
+value: '2+2\sqrt{3}+\frac{2\sqrt{33}}{3}'
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.CircleInTrianglePartitions
+  theorem: LeapsInBounds.Proofs.CircleInTrianglePartitions.Eight.lower
+submitted_by: seshat1789
+date: 2026-12-12
+source: melissen-1993
+notes: >-
+  Melissen (1993), section 2.3. OpenAI Codex reconstructed the
+  partition from the packing and checked the coverage and all vertex
+  distances in Lean. Eight points force a side strip and both adjacent
+  gaps to be occupied. Cutting the strip at its midpoint precludes that
+  triple.

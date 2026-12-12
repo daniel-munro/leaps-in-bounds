@@ -1,0 +1,17 @@
+constant: circle-in-equilateral-12
+bound: lower
+value: '4+4\sqrt{3}'
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.CircleInTrianglePartitions
+  theorem: LeapsInBounds.Proofs.CircleInTrianglePartitions.Twelve.lower
+submitted_by: seshat1789
+date: 2026-12-12
+source: melissen-1993
+notes: >-
+  Melissen (1993), section 2.5 proves the bound. OpenAI Codex derived
+  and formalized a different symmetric cover inspired by Graham (1967),
+  figures 11 to 14, and Melissen. Twelve points would occupy twelve
+  of thirteen regions, forcing both wings and the two adjacent middle
+  triangles at some vertex. The middle triangles confine those wing
+  points to two inner triangles whose union has diameter two.
