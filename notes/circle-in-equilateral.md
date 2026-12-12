@@ -86,6 +86,38 @@ at each leaf contradicts the unit sums of the weights.
 [Payan (1997)](https://doi.org/10.1016/S0012-365X(96)00201-4)
 announced the extension to twenty centers. A separate
 [certificate and Python checker](https://github.com/seshat1789/leaps-in-bounds/tree/f307ba00694493e4867fd2edbd4839ad23ada57d/research/circle-in-equilateral-20)
-give the argument for the 94 remaining symmetry classes. This
-case lies outside the current catalogue range and has no Lean
-certificate here.
+give the argument for the 94 remaining symmetry classes.
+
+Work backwards from each weighted sum and record exactly which
+inequalities it uses. If a branch does not use the assumption
+introduced by its parent split, its contradiction already applies
+before the split. Dropping redundant splits can also shrink the
+set of cells that must be occupied.
+
+## Twenty-seven centers and a first omitted cell
+
+With six subdivisions there are 36 cells and nine omissions. The
+comparison cycles leave too many choices to test separately. For
+each occupied subset found to be impossible, keep a bit mask of its
+cells. Any realizable assignment must omit a cell of every mask.
+
+Use the stronger inequality 15T − 4a > 15 in the normalization above.
+Indeed, 2(15T − 4a)² − 225(T² + a² + (T − a)²) equals
+210a(T − 2a) + 2a². This is nonnegative, the squared separation
+exceeds two, and 15T − 4a is positive.
+For each branch, sum the strict comparisons with positive integer
+weights. In a weighted sum, each cell can contribute at most the
+largest of its three coefficients, since the local weights are
+nonnegative and add up to one. This can refute the branch without
+explicitly storing the extra inequalities for nonnegativity.
+
+For coverage keep the known omissions and the cells still eligible
+to be omitted. Pick a mask disjoint from the known omissions. Branch
+on its first eligible omitted cell, excluding earlier candidates
+in later branches. With one omission left, several masks avoiding
+the known omissions can finish a branch if no eligible cell belongs to all
+of them. This avoids an explicit list of all 94,143,280 choices.
+
+The [reconstruction scripts and proof](https://github.com/seshat1789/leaps-in-bounds/blob/fd2ed6b871b750df7824e29a18039e5150d265b8/research/circle-in-equilateral-27/complete/README.md)
+use separate batches of exclusions so the whole set of arithmetic
+proofs need not be constructed in memory at once.

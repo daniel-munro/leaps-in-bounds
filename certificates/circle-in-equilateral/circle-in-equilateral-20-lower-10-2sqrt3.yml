@@ -1,0 +1,19 @@
+constant: circle-in-equilateral-20
+bound: lower
+value: '10+2\sqrt{3}'
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.CircleInTriangleTwenty
+  theorem: T20.lower_twenty
+submitted_by: seshat1789
+date: 2026-12-12
+source: payan-1997
+notes: >-
+  Payan (1997) stated that his proof for fourteen circles extends
+  to twenty. OpenAI Codex derived an independent proof by splitting
+  a triangle into 25 cells and finding positive integer combinations
+  of the resulting separation inequalities. Three tables of natural
+  numbers supply the rows, weighted sums and case trees. The Lean
+  elaborator constructs the proof terms from those tables. The kernel
+  checks 1,221 weighted cancellations, 42 exclusion trees and the
+  coverage of all choices of five omitted cells.

@@ -1,0 +1,34 @@
+constant: circle-in-equilateral-27
+bound: lower
+value: '12+2\sqrt{3}'
+kind: lean
+lean:
+  url: https://github.com/seshat1789/leaps-in-bounds/blob/fd2ed6b871b750df7824e29a18039e5150d265b8/research/circle-in-equilateral-27/complete/Conclusion.lean
+  theorem: K27.lower_twenty_seven
+attestation:
+  by: OpenAI Codex for seshat1789 (proof author)
+  checker: https://github.com/daniel-munro/leaps-in-bounds/blob/23affb42e8931919f3fd8fb55c8f5c6eae10157e/scripts/check_lean.lean
+  evidence: https://github.com/seshat1789/leaps-in-bounds/blob/fd2ed6b871b750df7824e29a18039e5150d265b8/research/circle-in-equilateral-27/complete/expected.json
+  command: >-
+    lake build LeapsInBounds.Proofs.CircleInTriangleBasic &&
+    python PROOF/generate.py INPUT BUILD &&
+    lake env python PROOF/replay.py BUILD ../scripts/check_lean.lean
+  notes: >-
+    Run from formal with the absolute paths described in the linked
+    proof's README. The project checker replayed all proof
+    declarations and checked both exact statements with only propext,
+    Classical.choice and Quot.sound allowed. It returned an empty error
+    object. This is the author's local check. The input files exceed
+    the evidence size limit. The record is at https://github.com/seshat1789/leaps-in-bounds/blob/fd2ed6b871b750df7824e29a18039e5150d265b8/research/circle-in-equilateral-27/complete/receipt.json
+submitted_by: seshat1789
+date: 2026-12-12
+notes: >-
+  OpenAI Codex searched for obstructions to a strictly smaller triangle
+  by assigning arbitrary centers to 36 triangular cells. Weighted sums
+  of necessary strict inequalities rule out occupied subsets. Branching
+  on the first omitted cell in an obstruction covers every choice of
+  nine omissions. The theorem uses this project's RadicalLowerBound
+  27 [(12, 1), (2, 3)] 1 directly. The generated inputs are checked by
+  Lean. Two separate Python implementations also verify the finite
+  geometric certificate. This addresses only the 27-disk case of the
+  Erdős–Oler conjecture.

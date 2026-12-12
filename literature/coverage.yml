@@ -164,12 +164,14 @@ disk-covering:
   - "Bezdek's 1979 dissertation and Nagy's 1975 thesis (both Hungarian, unpublished) and Bezdek 1985 (Ann. Univ. Sci. Budapest) weren't read. Bezdek 1983 refers to the dissertation for the details of r(5), so r(5) and r(6) are both credited to 1979. The n = 6 upper bound of 1974 is Grünbaum's conjectured covering, known only from Bezdek 1983's citation of Shklyarsky, Chentsov and Yaglom (1974), pp. 105-106, which wasn't read. No 1996 publication found for G. Fejes Tóth's proof of n = 8, 9 (published in 2005)."
 
 circle-in-equilateral:
-  status: complete
-  reviewed: 2026-11-19
-  sources: [friedman-circles-in-triangles, wikipedia-circle-in-equilateral, melissen-1993, graham-lubachevsky-1995, tedeschi-2021]
+  status: partial
+  reviewed: 2026-12-12
+  sources: [oler-groemer-1961, payan-1997, friedman-circles-in-triangles, wikipedia-circle-in-equilateral, melissen-1993, graham-lubachevsky-1995, tedeschi-2021]
   gaps:
   - "Milano 1987, credited by Friedman with proving n = 4 and 5, has no full reference (title, venue and date unknown), and Melissen 1993 doesn't cite it; if it can't be confirmed, n = 4 and 5 belong to Melissen 1993."
-  - "Melissen 1994 (n = 11) and Payan 1997 (n = 14) not read beyond their zbMATH reviews and secondary sources (Springer and ScienceDirect block automated access)."
+  - "Melissen 1994 (n = 11) was reviewed through zbMATH and secondary sources. Payan 1997 was also checked against the publisher's abstract, which states that the 14-disk proof extends to 20 disks. The full argument for 20 was not located."
+  - "For n = 20 and 27 the lattice construction and the area and perimeter estimate follow from Oler 1961. Intermediate improvements on the lower estimate may be missing."
+
 
 circle-in-square:
   status: complete

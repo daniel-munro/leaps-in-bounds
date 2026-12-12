@@ -2440,7 +2440,7 @@ oler-groemer-1961:
   string: "Groemer, H. (1960). Über die Einlagerung von Kreisen in einen konvexen Bereich. Math. Z., 73, 285-294; Oler, N. (1961). A finite packing problem. Canad. Math. Bull., 4, 153-155."
   date: "1961-05"
   doi: "https://doi.org/10.4153/CMB-1961-018-7"
-  notes: "Oler's inequality: a compact convex set X holds at most (2/sqrt(3)) A(X) + P(X)/2 + 1 points at mutual distance at least 1. Applied to the centers of n unit circles in a square of side s, which lie in a square of side s - 2 at mutual distance at least 2, it gives n <= (2/sqrt(3)) t^2 + 2t + 1 for t = (s - 2)/2, so s(34) >= 11.0991 and s(35) >= 11.2579 (not stated as such). For the equilateral triangle, Oler (pp. 153-154) shows that a triangle of side n holds at most (n+1)(n+2)/2 points at mutual distance at least 1, with equality for the triangular lattice; the packings of 5, 9 and 14 circles used for circles in an equilateral triangle are these lattice packings with one point removed (not stated as such)."
+  notes: "Oler's inequality: a compact convex set X holds at most (2/sqrt(3)) A(X) + P(X)/2 + 1 points at mutual distance at least 1. Applied to the centers of n unit circles in a square of side s, which lie in a square of side s - 2 at mutual distance at least 2, it gives n <= (2/sqrt(3)) t^2 + 2t + 1 for t = (s - 2)/2, so s(34) >= 11.0991 and s(35) >= 11.2579 (not stated as such). For the equilateral triangle, Oler (pp. 153-154) shows that a triangle of side n holds at most (n+1)(n+2)/2 points at mutual distance at least 1, with equality for the triangular lattice; the packings of 5, 9, 14, 20 and 27 circles in an equilateral triangle use the lattice with one point removed. For unit disks in a triangle of side s, the centers scaled by 1/2 lie in a triangle of side t = (s - 2 sqrt(3))/2. Thus 2n <= t^2 + 3t + 2, giving s >= sqrt(8n+1) - 3 + 2 sqrt(3) for n = 20 and 27. These applications are not stated separately."
   added_by: daniel-munro
 
 melissen-1993:
@@ -2461,13 +2461,14 @@ graham-lubachevsky-1995:
   date: "1995"
   url: "https://arxiv.org/abs/math/0406252"
   doi: "https://doi.org/10.37236/1223"
-  notes: "Introduction: Oler (1961) proved the triangular-number cases; the only other n with known optimal packings were 2, 4, 5, 7, 8, 9, 11 and 12, citing Melissen (1993, 1994). Gives conjectured packings for 22 to 34 circles, beyond this site's range."
+  notes: "Introduction: Oler (1961) proved the triangular-number cases; the only other n with known optimal packings were 2, 4, 5, 7, 8, 9, 11 and 12, citing Melissen (1993, 1994). Section 2 reports numerical tests for n = 27 consistent with deleting one disk from the triangular packing of 28. The paper treats optimality for that case as conjectural."
   added_by: daniel-munro
 
 payan-1997:
   string: "Payan, C. (1997). Empilement de cercles égaux dans un triangle équilatéral. À propos d'une conjecture d'Erdős-Oler. Discrete Mathematics, 165-166, 555-565."
   date: "1997-03"
   doi: "https://doi.org/10.1016/S0012-365X(96)00201-4"
+  notes: "The abstract gives the 14-disk result and states that the proof extends to 20 disks. The 20-disk row credits this published announcement. The details of the extension have not been checked in the paper."
   added_by: daniel-munro
 
 # Minimal superpermutations
