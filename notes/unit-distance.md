@@ -55,6 +55,15 @@ give three parallelograms whose vector identities identify two distinct
 vertices. Without such an edge, all three outside vertices see the same
 two private neighbors of A, also impossible.
 
+For twelve points, `UnitDistanceTwelve` reuses the same hexagon lemma.
+At least 28 edges would force minimum degree five by deletion. Around
+any center with d neighbors, the degree sum on the ring is at most
+d + 2d + 2(11 − d), so d = 5. The ring spans at most four edges and
+the six exterior points can each touch it at most twice. Equality in
+both bounds is necessary. The ring therefore lies on a regular hexagon
+and the six exterior points form an independent set, contradicting
+minimum degree five.
+
 For n ≥ 10, Alexeev, Mixon and Parshall's bounds are computer-assisted (enumerating graphs free of 74 forbidden subgraphs, then a custom embedding solver), and Ágoston and Pálvölgyi's for 22 ≤ n ≤ 30 come from a crossing-number inequality (the proposition in their Section 6), which could be more tractable to formalize, though it rests on a multigraph crossing lemma.
 
 ## Ideas
