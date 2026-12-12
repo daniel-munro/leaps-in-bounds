@@ -1,0 +1,15 @@
+constant: minimum-overlap
+bound: upper
+value: '\frac{1653076173370175382888207482794721}{4340435655181457470724711775207424}'
+kind: witness
+witness:
+  format: steps
+  file: minimum-overlap-upper-1653076173370175382888207482794721over4340435655181457470724711775207424.txt.xz
+submitted_by: himin397
+date: 2026-12-12
+notes: >-
+  A step function with 6848 equal steps and heights over 2^50, found by sequential linear programming starting
+  from QUANTÆGIS's 6848-step function (the certificate for 0.380854896856520233): at each step the overlaps at the
+  shifts within 10^-6 of the maximum are linearized in the heights and the largest is minimized over small changes
+  of the heights that keep them in [0, 1] and their sum fixed. Its largest overlap is exactly the bound. Prepared by
+  an AI agent (Claude Opus 5.5).
