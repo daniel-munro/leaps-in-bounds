@@ -1,0 +1,97 @@
+constant: rectilinear-crossing-76
+bound: upper
+value: 475743
+kind: witness
+witness:
+  format: points
+  data: |
+    3290440,5911935
+    2499908,4164013
+    2525860,4210348
+    2932866,4908475
+    3338773,5579516
+    3315404,5540983
+    3113627,6264071
+    3134854,5296599
+    4030554,5723347
+    3714319,5743871
+    3273587,5491782
+    3064908,6356353
+    3385677,5833146
+    3077686,6334778
+    2496622,4158364
+    3629613,5750203
+    4107772,5726584
+    2496318,4157828
+    3383804,5833854
+    3316312,5550084
+    3168185,5361658
+    4111041,5726424
+    3054930,6373926
+    3399771,5680092
+    3071552,6345134
+    3629654,5750200
+    4656005,5702621
+    4656489,5702602
+    3168155,5361598
+    3327454,5664644
+    3260744,6030564
+    3059026,6366285
+    3055084,6373652
+    3498721,5701295
+    3315232,5862577
+    3502018,5703938
+    4651513,5702806
+    4599878,5704683
+    2703814,4527845
+    3715368,5744081
+    3399674,5679944
+    4106927,5726621
+    3447998,5759267
+    4516966,5707700
+    2958283,4951950
+    3360915,5763860
+    2496502,4158151
+    2496526,4158193
+    3498036,5700710
+    3286897,5923777
+    3447887,5759398
+    3377345,5839940
+    3329076,5664989
+    3497657,5700467
+    3277092,5954294
+    4654326,5702683
+    3386121,5832860
+    3274897,5495922
+    2559569,4270594
+    3563723,5753491
+    4028805,5723295
+    3330341,5674032
+    2944951,4929039
+    3211199,6109363
+    4466451,5709349
+    3360935,5763922
+    3384648,5833498
+    3110696,6269593
+    3108324,6274229
+    3328088,5673780
+    3279310,5951778
+    3328090,5673676
+    3238583,6065989
+    3054863,6374048
+    4045929,5724007
+    3627628,5749460
+submitted_by: yowayani517
+date: 2026-12-12
+notes: >-
+  Found by Claude Code (an AI agent, Claude Opus 5.5) with a line-sweep local
+  search: pick a point and a direction (random, or along or perpendicular to
+  the line to another point), get the exact number of crossings in every cell
+  of that line in one sorted sweep (when the point crosses the line through
+  two other points, the left counts of three pairs change by one, and cr =
+  (sum over pairs of (a - b)^2 - 3 C(n,3)) / 4 with a, b the points on each
+  side), and move the point to the best cell; simulated annealing in 10-minute
+  cycles, 128-bit orientation tests, and a brute-force recount at each
+  improvement. Started from the previous best set (475760 crossings, -17).
+  Recounted independently by a separate Python program (4-point subsets with
+  no point inside the triangle of the other three).
