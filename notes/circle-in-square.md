@@ -35,3 +35,31 @@ inconsistent. This last step allows the seventh center to move freely.
 The [optional generator](https://github.com/seshat1789/leaps-in-bounds/tree/a7470db29e42932c5d0b00a9294227d68b1a46de/research/circle-in-square-7)
 reproduces the eight case files. Lean checks the interval inequalities
 and every split without running the generator.
+
+## Sixteen centers using twenty cells
+
+Scale the square of centers to side 3000. A strict improvement on the
+grid would require all distances to exceed 1000. Use five rows of height
+600 and columns of widths 700, 800, 800, 700. Each closed cell has
+diameter at most 1000, so assigning each center to any one containing
+cell leaves exactly four cells empty.
+
+Check the 4,845 choices of empty cells against a list of forbidden
+patterns. A pattern only requires its listed cells to be occupied.
+Consequently a single contradiction can cover many arrangements. Reflect
+patterns and translate by whole rows whenever their cells remain inside
+the square. The proof uses thirty initial patterns. Integer interval
+bounds suffice for twenty-two of them and a single interval split
+followed by more bounds suffices for each of seven others.
+
+In the last pattern, propagation places a point in each of sixteen
+boxes. In either coordinate the four bands are [0,600], [800,1400],
+[1600,2200] and [2400,3000]. Let s be the maximum horizontal spread of
+a column or vertical spread of a row. Then 0 ≤ s ≤ 600, and
+(1000 − s/3)² + s² ≤ 1000². Thus each forward step in a row or column
+exceeds 1000 − s/3. Summing three steps from the two boundaries shows
+that the spread at each position is strictly less than s, a contradiction.
+
+The [optional scripts](https://github.com/seshat1789/leaps-in-bounds/tree/bb2d1b9b70afb0318888e1c2de8f0e14471428f1/research/circle-in-square-16) regenerate the interval proofs
+and the list of transformed patterns. Lean independently checks the
+bounds, the transformations and the coverage of all four-cell choices.
