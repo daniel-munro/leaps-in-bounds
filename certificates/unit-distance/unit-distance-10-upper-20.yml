@@ -1,0 +1,17 @@
+constant: unit-distance-10
+bound: upper
+value: 20
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.UnitDistanceTen
+  theorem: LeapsInBounds.Proofs.UnitDistanceTen.upper
+submitted_by: seshat1789
+date: 2026-12-12
+notes: >-
+  The sharp bound recorded by Schade (1993). OpenAI Codex derived and
+  formalized a proof using the eight- and nine-point certificates. Deleting
+  a degree-three vertex would leave a four-regular graph on nine vertices,
+  where the common-neighbor bounds and the F(6,9,1) exclusion give a
+  contradiction. Otherwise at least five neighbors of a high-degree vertex
+  lie on one regular hexagon. The points outside that ring cannot supply
+  enough unit pairs.

@@ -1,0 +1,16 @@
+constant: unit-distance-12
+bound: upper
+value: 27
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.UnitDistanceTwelve
+  theorem: LeapsInBounds.Proofs.UnitDistanceTwelve.upper
+submitted_by: seshat1789
+date: 2026-12-12
+notes: >-
+  The sharp bound recorded by Schade (1993). OpenAI Codex derived and
+  formalized the proof by deletion from twelve points to eleven. A
+  counterexample would have minimum degree five. Neighborhood counting
+  forces five points of a regular hexagon around a center. Each of the
+  remaining six points touches the hexagon twice, so they have no unit
+  edges between them by the ten-point hexagon lemma.
