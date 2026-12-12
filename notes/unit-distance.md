@@ -64,6 +64,31 @@ both bounds is necessary. The ring therefore lies on a regular hexagon
 and the six exterior points form an independent set, contradicting
 minimum degree five.
 
+For thirteen points, `UnitDistanceThirteen` uses deletion twice. At
+least 31 edges would force every degree to be at least four. No two degree-four
+vertices could be adjacent. Neighborhood counting gives a degree-five
+center whose five neighbors have degree sum at least 24. Three edges
+lie on this ring. At least six of the other seven points touch the
+ring twice. For such a point x with contacts a, b and center o, the
+parallelogram identity gives x − o = (a − o) + (b − o).
+
+The sixth powers of the complex ring displacements split the five points
+into two classes. A sum from a single class would have radius √3.
+Among exterior points with two ring contacts, it could touch at most
+one other point, itself a sum from the other class. To reach degree
+four these points would have to be adjacent and both have degree four.
+Therefore each sum uses both
+classes. Since the classes have five points in total, their product
+has size at most six. Equality forces all six sums of a three-point
+path and a two-point edge.
+
+Each column of this grid is a translated path. Its middle point has
+five known neighbors. A sixth would require a degree-four neighbor on
+the ring, but both of its ring neighbors have degree five. The two
+endpoints already share the middle point and the corresponding ring
+point. The one remaining exterior point can therefore see at most one
+point per column, plus one on the ring, a contradiction.
+
 For n ≥ 10, Alexeev, Mixon and Parshall's bounds are computer-assisted (enumerating graphs free of 74 forbidden subgraphs, then a custom embedding solver), and Ágoston and Pálvölgyi's for 22 ≤ n ≤ 30 come from a crossing-number inequality (the proposition in their Section 6), which could be more tractable to formalize, though it rests on a multigraph crossing lemma.
 
 ## Ideas
