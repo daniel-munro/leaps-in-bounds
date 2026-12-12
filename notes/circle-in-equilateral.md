@@ -1,5 +1,122 @@
 # Packing unit circles in an equilateral triangle
 
+## Seven centers and two displacement bounds
+
+Let r = √3. Following Melissen (1993), §2.2, use three regions near
+vertices and three near sides. Work in the triangle of centers and
+put any point less than two units from a vertex into its corner region.
+Two such points are less than two apart because the corner angle is
+60 degrees. Assign each remaining point to a nearest side, breaking ties
+arbitrarily.
+
+For side distances u, v, w with u smallest, the horizontal coordinate
+along this side, scaled by r, is 2v + u. Outside the adjacent corner
+region its square is at least 12 − 3u². For u between zero and one,
+the chord 2r − (2r − 3)u gives a lower bound for this scaled coordinate.
+For u at least one, use 2v + u ≥ 3u. Apply these bounds from both ends
+of the side. If the triangle of centers has height less than 3 + r,
+two points assigned to this side with vertical displacement t = |Δu|
+have scaled horizontal displacement strictly below both 2r − (2r − 3)t
+and 6 − 3t. In particular t < 2. Squaring the first bound for t ≤ 1
+and the second for 1 ≤ t < 2 gives distance less than two.
+
+## Eight centers and an extra midpoint cut
+
+For eight and twelve centers, assume a strictly smaller triangle and
+rescale the triangle of centers so that distances must be strictly
+greater than one. Distances below are half those in the Lean proofs.
+The separation threshold is one here and two in Lean.
+The diameter of a convex polygon is at most one if every
+pair of its vertices is at most one apart. Thus one can use closed
+pieces and assign boundary points to any piece containing them.
+
+For eight centers, use the partition of Melissen (1993), §2.3.
+Take a triangle of side L = 1 + √33/3, with one corner A at the
+origin and one side along the positive horizontal axis. Let O denote
+the centroid, D = (L/2, 0), E = (1, 0), N = (√33/6, √3/6), and let
+F be the reflection of N in the angle bisector at A.
+
+The six triangles congruent to ADO give three corner pieces, three
+side strips and three intervening gaps. In ADO, join N to all three
+vertices. Split AD at E and AO at the midpoint of NF, joining both
+marks to N. The strip consists of EDON and its reflection across DO.
+The adjacent gap is NFO. The remaining piece at A has vertices A, E,
+N, F and the reflection of E across AO. Eight points leave one of the
+nine labels unoccupied. Some strip and both adjacent gaps must have
+points. But each half of this strip together with the gap next to it
+has diameter at most one, so only two points are possible.
+
+## Twelve centers and two occupied middle triangles
+
+Melissen (1993), §2.5 proves the sharp bound using a twelve-region
+partition. The following symmetric cover uses thirteen regions.
+It uses points from [Graham (1967), Figures 11–14](https://mathweb.ucsd.edu/~ronspubs/67_01_triangle.pdf#page=7).
+
+Keep A, D, E, O as above with L = 2 + r and r = √3. Along AD put
+M = (r, 0). On AO put B = (r/2, 1/2) and X = (3/2, r/2). On DO put
+J = (L/2, 1/2). Cut the sector ADO along EB, MJ and XJ. The piece
+AEB and its reflection in AO form one cap. BEMJX is one wing. MDJ and
+its reflection across DO form one middle triangle. All six copies of
+XJO get a single central label. Each of the three caps, six wings,
+three middle triangles and central region has diameter at most one.
+
+If twelve points occupy twelve distinct labels, some corner has points
+in both its wings and both adjacent middle triangles. Indeed, the one
+missing label can affect at most two corners. A point in a middle
+triangle rules out the entire quadrilateral EMJX in the neighboring
+wing, by the vertex distance test. This confines the two wing points
+to BEX and its reflection across AO. Their union has diameter one,
+a contradiction.
+
+## Eleven centers and a cyclic ordering
+
+[Melissen (1994), Figures 2 and 3](https://real-j.mtak.hu/7463/1/MTA_ActaMathHung_65.pdf#page=408)
+suggest the following cuts. This proof leaves the seven outer points in place. It only rules out
+strict improvement and makes no claim about the equality cases.
+
+Let m = 1 + √6/3. If a triangle of side less than
+4m + 2√3 = 4 + 2√3 + 4√6/3 held the disks, rescaling the triangle of
+centers to side 2m would give eleven points at distances strictly
+greater than one. As in the eight-center proof,
+the Lean coordinates use twice this scale. Take A = (0,0), B = (2m,0)
+and the third vertex above the horizontal side AB. Use the points
+
+* E = (1,0), F = (2m − 2,0), D = (m,0), R = (2,0)
+* G = (m/2, (√2 − 1/√3)/2)
+* K = (3/2, √3/2), Q = (m, 1/√3).
+
+Let U and V be the reflections of E and G in the angle bisector at
+A. In cyclic order near A and along AB, draw the seven segments UK, VK, GK, EK, FQ, DQ and RQ. Repeat by rotations of 120
+and 240 degrees about the centroid. These 21 segments are the spokes.
+
+The three corner caps, each congruent to AEGVU, and the central hexagon
+with vertices K, Q and their rotated images each have diameter at most
+one. The other pieces are the convex hulls of consecutive spokes. To
+check coverage, let O be the centroid and N the midpoint of VG. One
+sixth of the triangle, ADO, is covered by AEG, ANG, KNG, EKG, EKF,
+FKQ, FDQ and OKQ. The proof switches the diagonal DK to FQ in the
+quadrilateral FDQK.
+
+Number the spokes cyclically from 0 to 20. A point between spokes i
+and i+1 can be written as (1−t)a + tb, with a on spoke i, b on spoke
+i+1, and 0 ≤ t ≤ 1. Call t its phase. Pick any representation when
+there is a choice. Direct substitution shows that all pairs of endpoints
+on spokes at most three steps apart are at distance at most one.
+Convexity extends this to all pairs of points on those spokes.
+
+Two points in slots at most two steps apart are therefore at distance
+at most one. For slots i and i+3, write the second point as (1−u)c + ud.
+If t ≥ u, the first point minus the second is
+
+    (1−t)(a−c) + (t−u)(b−c) + u(b−d).
+
+This is a convex combination of three vectors of length at most one.
+Strict separation thus forces t < u.
+
+At least seven points must occupy the slots. They must be exactly three
+steps apart around the cycle of 21 slots. Their phases would increase
+strictly all the way around the cycle, a contradiction.
+
 ## Nine centers and a cycle of six cells
 
 Let the triangle of centers have height 3r. For a strict improvement
