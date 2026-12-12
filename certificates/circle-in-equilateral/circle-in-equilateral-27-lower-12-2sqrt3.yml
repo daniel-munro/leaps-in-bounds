@@ -6,7 +6,7 @@ lean:
   url: https://github.com/seshat1789/leaps-in-bounds/blob/fd2ed6b871b750df7824e29a18039e5150d265b8/research/circle-in-equilateral-27/complete/Conclusion.lean
   theorem: K27.lower_twenty_seven
 attestation:
-  by: OpenAI Codex for seshat1789 (proof author)
+  by: seshat1789
   checker: https://github.com/daniel-munro/leaps-in-bounds/blob/23affb42e8931919f3fd8fb55c8f5c6eae10157e/scripts/check_lean.lean
   evidence: https://github.com/seshat1789/leaps-in-bounds/blob/fd2ed6b871b750df7824e29a18039e5150d265b8/research/circle-in-equilateral-27/complete/expected.json
   command: >-
