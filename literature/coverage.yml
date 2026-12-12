@@ -520,7 +520,7 @@ zarankiewicz:
 matmul-rank:
   status: complete
   reviewed: 2026-12-11
-  sources: [sedoglavic-fmm-catalog, fawzi-et-al-2022, kauers-moosbauer-2022, kauers-moosbauer-2023, moosbauer-poole-2025, kauers-wood-2025, novikov-et-al-2025-white-paper, shitov-2026, yang-2026c, smirnov-2013, makarov-1987, blaser-2003]
+  sources: [sedoglavic-fmm-catalog, fawzi-et-al-2022, kauers-moosbauer-2022, kauers-moosbauer-2023, moosbauer-poole-2025, kauers-wood-2025, novikov-et-al-2025-white-paper, shitov-2026, yang-2026c, jeserigk-2026, smirnov-2013, makarov-1987, blaser-2003]
   gaps:
   - "Not obtained: Alekseyev 1985 (⟨2,2,3⟩ = 11, credited through Smirnov 2013); Fischer 1974 (5×5 ≤ 110) and Schachtel 1978 (5×5 ≤ 103), credited through Makarov 1987; Probert and Fischer 1980; Alekseev and Smirnov 2013 (⟨2,2,4⟩ = 14); Alekseev 2015 (R(⟨2,2,m⟩) ≥ 3m + 2); Burichenko 2024 (⟨2,3,3⟩ = 15); Bläser's 2001 bound 2.5n^2 - 3n."
   - "Winograd 1971 proves 7 for 2×2 for algorithms with rational constants; later sources credit it with the bilinear complexity 7. Laderman 1976 and Sýkora 1977 mention a 3×3 algorithm with 24 multiplications by Hopcroft and Kerr, not recorded since its first appearance wasn't found. Smirnov 2013 lists 29 for ⟨3,3,4⟩ without calling it new, and its original wasn't found. ⟨3,6,6⟩ ≤ 80 is implied by Smirnov's 6×6 construction rather than stated, and ⟨4,6,6⟩ ≤ 105 (Strassen's ⟨2,2,2⟩ times Hopcroft and Kerr's ⟨2,3,3⟩) is credited to Sedoglavic's catalog, the only source read that states it."

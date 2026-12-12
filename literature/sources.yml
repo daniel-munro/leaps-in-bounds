@@ -9425,6 +9425,12 @@ smirnov-2023:
   notes: "Self-archived; gives the algorithm in full, as code. The PDF has no date; January 2023 is the date given by Sedoglavic's catalog, and Kauers and Moosbauer (June 2023) cite it."
   added_by: daniel-munro
 
+jeserigk-2026:
+  string: "J. Jeserigk, The tensor rank of 4x2x4 matrix multiplication is 26 over every field, Palomar Registry PALOMAR-2026-11-26-000064 v1 (2026)."
+  date: "2026-11-26"
+  url: "https://palomar-registry.org/entry?id=PALOMAR-2026-11-26-000064&version=1"
+  notes: "Proves R_K(⟨4,2,4⟩) = 26 over every field K in Lean 4 with Mathlib (github.com/Justus42/matmul-rank-n2m, commit 53e9608398bbeaaa7b9306d5b732f23ff6997171), checked by Palomar (Comparator, Lean kernel, nanoda and con-ron). Builds on J. Yang (arXiv:2609.14393, Theorem 2) and Y. Shitov (2026), confirming the Hopcroft-Kerr conjecture for ⟨2,4,4⟩. Carried out by AI models directed by Justus Jeserigk."
+
 shitov-2026:
   string: "Y. Shitov, Determining the tensor rank of (2, 2, m) matrix multiplication with GPT-5.6 Sol, ResearchGate preprint (August 2026)."
   date: "2026-08"
