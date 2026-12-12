@@ -31,6 +31,30 @@ from the center, all but at most one touch two ring vertices. Those
 double neighbors lie at radius √3 on a second regular hexagon, so no
 two of them are a unit apart. This contradicts the minimum degree.
 
+For eleven points, `UnitDistanceEleven` starts with the same ring
+argument. With at least 24 edges, deletion forces minimum degree four.
+The ring bounds restrict every larger degree to five. A degree-five
+vertex sees three edges among its neighbors and has at most one
+degree-five neighbor. If it has one, every point outside its closed
+neighborhood has exactly two neighbors on its ring.
+
+Choose four degree-five vertices. On the other seven vertices, let k
+count neighbors among the four. The sum S of k is at least 16. If no
+adjacent chosen pair shares two neighbors, counting ordered pairs
+with a common neighbor gives ∑ k² ≤ 2S + 4. But k² ≥ 5k − 6 would
+then give 3S ≤ 46. So there are adjacent vertices A, B among the
+four with two common neighbors P, Q.
+
+Each center has two private neighbors. Each private neighbor sees
+exactly one point among P, Q and the opposite private pair. Since P and
+Q have degree four, this leaves an even number of contacts from P, Q
+to the three vertices outside both neighborhoods. Each of the three
+can see at most one of P, Q, so one sees neither. It must see all four
+private neighbors. An edge between the two private pairs would then
+give three parallelograms whose vector identities identify two distinct
+vertices. Without such an edge, all three outside vertices see the same
+two private neighbors of A, also impossible.
+
 For n ≥ 10, Alexeev, Mixon and Parshall's bounds are computer-assisted (enumerating graphs free of 74 forbidden subgraphs, then a custom embedding solver), and Ágoston and Pálvölgyi's for 22 ≤ n ≤ 30 come from a crossing-number inequality (the proposition in their Section 6), which could be more tractable to formalize, though it rests on a multigraph crossing lemma.
 
 ## Ideas
