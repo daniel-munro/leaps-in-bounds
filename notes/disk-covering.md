@@ -13,6 +13,18 @@
 - The `points` witness format uses exact rational arithmetic, refining squares until each lies in a disk. Optimal coverings are tight (three disk boundaries, or two and the unit circle, meet at a point), so it can't certify an optimal radius itself, only one rounded up: for example 7 disks of radius 0.50001 in the hexagonal arrangement pass in well under a second, and 0.49999 fails.
 - The `voronoi` format checks tight coverings exactly, for centers and radius written as sums of rational multiples of square roots. It tests every critical point of the distance to the nearest center: Voronoi vertices inside the disk, bisector intersections with the unit circle, and the boundary points opposite each center. It handles the optimal coverings for n = 9 (√2−1, the 8-fold ring around a center) and n = 19 (√13/13, a patch of the triangular lattice), and Tan's covering for n = 25 (1/(√6+√3)). Coverings whose radii aren't of this form, or whose exact centers aren't published, can't be checked this way.
 
+## Recovering coverings whose centers aren't published
+
+The `voronoi` format also takes decimal centers and a decimal radius. A covering known only to double precision passes with its centers rounded to 16 decimals and its radius rounded up in the 11th, in 2 to 4 seconds for 21 and 23 disks, so tight coverings need no room to spare beyond that rounding.
+
+A plain numerical search finds coverings with the radii of Liyang1145's index for n = 21 and 23, which has no centers for them (and for n = 22, as a control):
+
+1. Start from n random points, or from 2 to 4 concentric rings with counts increasing outwards (a ring of one is the center).
+2. Assign about 27000 sample points of the disk to their nearest centers and move each center to roughly the center of the smallest circle around its points (40 steps of Bădoiu and Clarkson's iteration), 30 to 80 times. This only gets near a local optimum.
+3. Polish with linear programs. The covering radius is the largest distance to the nearest center over the points `check_voronoi` tests. For each of those points within a few trust radii of the largest, linearize that distance in the centers by central differences, and minimize t subject to the linearized distances being at most t and each coordinate moving by at most ρ. Take the step if the true radius drops, and halve ρ if not. This converges to about 10^-13.
+
+A start takes 2 to 10 seconds in Python with numpy and HiGHS. Of about 300 starts for each n, half of each kind, 6 ended within 10^-12 of the indexed radius for n = 21, 2 for n = 22 (both from rings of 1, 7 and 14) and 2 for n = 23. The others ended at worse local optima. Random starts alone can miss the optimum: for n = 10, 44 of them ended at 0.40144 or worse, against 0.39493 for the ring of nine around a center, which the 4 starts from rings of 1 and 9 all reached.
+
 ## Ideas
 
 - The hexagon bound pi <= n (3 sqrt(3)/2) r^2 holds for n >= 26 (G. Fejes Tóth 1987, for translates), and Bambah and Rogers (1952) give pi <= (n - 1)(3 sqrt(3)/2) r^2 + pi r^2 for every n, which would improve the area bound for n = 21 to 25 (r(21) >= 0.2387). Neither source was read.
