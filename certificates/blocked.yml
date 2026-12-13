@@ -12,8 +12,7 @@
 
 - constants: [disk-covering-5, disk-covering-6, disk-covering-8, disk-covering-10,
     disk-covering-11, disk-covering-12, disk-covering-13, disk-covering-14, disk-covering-15,
-    disk-covering-16, disk-covering-17, disk-covering-18, disk-covering-20,
-    disk-covering-21, disk-covering-22, disk-covering-23, disk-covering-24]
+    disk-covering-16, disk-covering-17, disk-covering-18, disk-covering-20]
   bound: upper
   reason: needs-format
   checked: 2026-12-02
