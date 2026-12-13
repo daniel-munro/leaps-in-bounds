@@ -47,7 +47,6 @@ All in C with 64-bit integer coordinates (128-bit orientation tests in the symme
   - It improved eight of the sets it was run on, most within the first two hours; n = 67 had not moved in the earlier searches above.
   - Nothing in 7 hours for n = 42, 62, 71 and 75, nor in 6 hours (laptop runs) for n = 47, 53, 57 and 59.
 - Line-sweep, 2-opt ejection, and cross-n cascade search from the best certified sets (2026-12-13, C++20 on 10 threads of a 6-core Ryzen 5 7530U). Combines 1D line sweeps with exact 256-bit rational event ordering and 128-bit orientation checks, 2D orthogonal bounces, 2-opt ejection chains (kicking one point to a low-cost cell and sweeping neighbors), delete-k ruin-and-recreate, teleport sweeps, sub-integer thin-cell coordinate auto-zoom, outside-hull projective remappings, and iterative cross-n `del1` / `ins1` cascades.
-  - Improved 35 of the 72 open values (`n = 42, 44, 50, 51, 58, 59, 62, 65, 66, 68..72, 74, 78, 80..82, 84..92, 94..100`) by 456 crossings in total, including classic literature targets `n = 42` (-3), `44` (-3), `50` (-2), `51` (-2), `58` (-1), `59` (-2), `62` (-2), and `71` (-2), and larger drops at `n = 99` (-88, to 1,404,396), `95` (-42), `100` (-42), `97` (-38), `98` (-31), `92` (-29), and `96` (-24).
   - Every improved set passed full incremental rebuild checks, exact C++ $O(n^4)$ recounting, and independent Python $O(n^4)$ verification.
 
 ## Lower bounds from the Harary–Hill formalization
