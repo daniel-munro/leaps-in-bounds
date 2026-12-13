@@ -15,15 +15,15 @@
 
 ## Recovering coverings whose centers aren't published
 
-The `voronoi` format also takes decimal centers and a decimal radius. A covering known only to double precision passes with its centers rounded to 16 decimals and its radius rounded up in the 11th, in 2 to 4 seconds for 21 and 23 disks, so tight coverings need no room to spare beyond that rounding.
+The `voronoi` format also takes decimal centers and a decimal radius. A covering known only to double precision passes with its centers rounded to 16 decimals and its radius rounded up in the 11th, in 1 to 4 seconds for 21 to 24 disks, so tight coverings need no room to spare beyond that rounding.
 
-A plain numerical search finds coverings with the radii of Liyang1145's index for n = 21 and 23, which has no centers for them (and for n = 22, as a control):
+A plain numerical search finds coverings with the radii of Liyang1145's index for n = 21, 23 and 24, which has no centers for them (and for n = 22, as a control):
 
 1. Start from n random points, or from 2 to 4 concentric rings with counts increasing outwards (a ring of one is the center).
 2. Assign about 27000 sample points of the disk to their nearest centers and move each center to roughly the center of the smallest circle around its points (40 steps of Bădoiu and Clarkson's iteration), 30 to 80 times. This only gets near a local optimum.
 3. Polish with linear programs. The covering radius is the largest distance to the nearest center over the points `check_voronoi` tests. For each of those points within a few trust radii of the largest, linearize that distance in the centers by central differences, and minimize t subject to the linearized distances being at most t and each coordinate moving by at most ρ. Take the step if the true radius drops, and halve ρ if not. This converges to about 10^-13.
 
-A start takes 2 to 10 seconds in Python with numpy and HiGHS. Of about 300 starts for each n, half of each kind, 6 ended within 10^-12 of the indexed radius for n = 21, 2 for n = 22 (both from rings of 1, 7 and 14) and 2 for n = 23. The others ended at worse local optima. Random starts alone can miss the optimum: for n = 10, 44 of them ended at 0.40144 or worse, against 0.39493 for the ring of nine around a center, which the 4 starts from rings of 1 and 9 all reached.
+A start takes 2 to 10 seconds in Python with numpy and HiGHS. Of about 300 starts for each n, half of each kind, 6 ended within 10^-12 of the indexed radius for n = 21, 2 for n = 22 (both from rings of 1, 7 and 14) and 2 for n = 23. For n = 24 the first 300 starts stopped at 0.2453453, and 4 of 1200 reached the indexed 0.2453017 (3 of them from rings of 1, 8 and 15). The others ended at worse local optima. Random starts alone can miss the optimum: for n = 10, 44 of them ended at 0.40144 or worse, against 0.39493 for the ring of nine around a center, which the 4 starts from rings of 1 and 9 all reached.
 
 ## Ideas
 
