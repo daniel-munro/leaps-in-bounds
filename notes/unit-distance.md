@@ -11,6 +11,11 @@ Engel et al. searched the Moser lattice up to n = 100 with no improvement for n 
 
 ## Upper bounds
 
+`UnitDistanceTuran` applies Turán's theorem to the four-clique exclusion
+in `UnitDistanceFour`. The resulting bound ⌊n²/3⌋ is sharp for two, three
+and four points. Already at five points it allows eight edges, so the
+four-clique exclusion alone cannot give the sharp bound of seven.
+
 Lean proofs reached n = 4 to 9: u(4) ≤ 5 and u(5) ≤ 7 (`UnitDistanceFour`, `UnitDistanceFive`), and u(6) ≤ 9, u(7) ≤ 12, u(8) ≤ 14 and u(9) ≤ 18 (`UnitDistanceSix` to `UnitDistanceNine`, by deletion counting, with u(8) excluding the forbidden graph F(6,9,1) by a midpoint argument).
 
 For ten points, `UnitDistanceTen` uses the eight- and nine-point proofs
