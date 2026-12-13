@@ -1,0 +1,29 @@
+constant: ramsey-10-12
+bound: lower
+value: 862
+kind: witness
+witness:
+  format: graph6
+  file: ramsey-10-12-lower-862.g6
+submitted_by: mike-turintech
+date: 2026-12-13
+notes: >-
+  This graph has 861 vertices and 170,213 edges. It has no clique of size 10
+  and no independent set of size 12. We found it on 4 December 2026 by
+  computer search using Artemis, TurinTech AI's optimisation platform, which
+  combines large language models with evolutionary search, together with
+  SimpleRose's optimisation technology. We checked both colours independently.
+attestation:
+  by: mike-turintech
+  checker: https://github.com/AlexxRussell/ramsey-lower-bounds/blob/c4c84ccbc4fee09333b858b1fd1617c47d703136/check/checker_bb.cpp
+  command: |
+    g++ -O3 -std=c++20 -pthread -o checker_bb check/checker_bb.cpp
+    ./checker_bb ramsey-10-12-lower-862.g6 --color 1 --target 10 --threads 64
+    ./checker_bb ramsey-10-12-lower-862.g6 --color 2 --target 12 --threads 64
+  notes: >-
+    On 9 December 2026 we checked the graph6 file here (SHA-256
+    dd6abc691f5940ae73a6b3bad25a19af53063700f7dd9896db997c25b849915c)
+    in FULL_EXACT mode without symmetry assumptions. Both searches returned
+    STATUS=FREE. The edge search for a 10-clique visited 465,381,312 nodes and
+    the non-edge search for a 12-clique visited 195,488,077,862 nodes.
+    A separate C program checked both colours on the matching adjacency matrix.
