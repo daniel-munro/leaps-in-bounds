@@ -1,0 +1,15 @@
+constant: multicolor-ramsey-triangle-6
+bound: lower
+value: 547
+kind: witness
+witness:
+  format: coloring
+  file: multicolor-ramsey-triangle-6-lower-547.txt
+submitted_by:
+  github: Hephaestus-Zero
+  name: Onur Eşer
+date: 2026-12-12
+notes: >-
+  Use the coloring in schur-6-lower-545 on differences between vertices 0 through 545 of K_546. The gaps
+  of a triangle satisfy (b-a) + (c-b) = c-a. The base coloring was found by an OpenAI Codex agent (Astra63
+  run). AI agents also helped construct and check this witness.
