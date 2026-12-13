@@ -1,0 +1,32 @@
+constant: circle-in-equilateral-17
+bound: upper
+value: '6+4\sqrt{3}'
+kind: witness
+witness:
+  format: points
+  data: |
+    \sqrt{3}, 1
+    2+\sqrt{3}, 1
+    4+3\sqrt{3}, 1
+    6+3\sqrt{3}, 1
+    2+2\sqrt{3}, 2
+    4+2\sqrt{3}, 2
+    1+\sqrt{3}, 1+\sqrt{3}
+    5+3\sqrt{3}, 1+\sqrt{3}
+    1+2\sqrt{3}, 2+\sqrt{3}
+    3+2\sqrt{3}, 2+\sqrt{3}
+    5+2\sqrt{3}, 2+\sqrt{3}
+    1+2\sqrt{3}, 4+\sqrt{3}
+    3+2\sqrt{3}, 4+\sqrt{3}
+    5+2\sqrt{3}, 4+\sqrt{3}
+    2+2\sqrt{3}, 4+2\sqrt{3}
+    4+2\sqrt{3}, 4+2\sqrt{3}
+    3+2\sqrt{3}, 4+3\sqrt{3}
+submitted_by: seshat1789
+date: 2026-12-12
+source: melissen-schuur-1995
+notes: >-
+  OpenAI Codex reconstructed the symmetric arrangement in Figure
+  2(c), doubled the unit-separation coordinates and translated the
+  base midpoint to (3 + 2 sqrt(3), 1). The upper bound already
+  appears in Melissen (1993), Figure 2 and Table 1.

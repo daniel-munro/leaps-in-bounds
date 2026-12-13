@@ -1,0 +1,15 @@
+constant: weak-schur-10
+bound: lower
+value: 76336
+kind: witness
+witness:
+  format: coloring
+  file: weak-schur-10-lower-76336.txt.xz
+submitted_by:
+  github: Hephaestus-Zero
+  name: Onur Eşer
+date: 2026-12-12
+notes: >-
+  76336 = 140 * 545 + 36. Apply Masbatin's weak Schur template (doi:10.5281/zenodo.24688855, Theorem 3.10
+  and Appendix A.7) to schur-6-lower-545. The base coloring was found by an OpenAI Codex agent (Astra63
+  run). AI agents also helped construct and check this witness.

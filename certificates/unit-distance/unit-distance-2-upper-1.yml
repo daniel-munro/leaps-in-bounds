@@ -1,0 +1,12 @@
+constant: unit-distance-2
+bound: upper
+value: 1
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.UnitDistanceTuran
+  theorem: LeapsInBounds.Proofs.UnitDistanceTuran.upper_two
+submitted_by: xgbtxy
+date: 2026-12-12
+notes: >-
+  OpenAI Codex applied Mathlib's Turán theorem to the four-clique exclusion
+  in UnitDistanceFour and specialized the bound ⌊n²/3⌋ to n = 2.
