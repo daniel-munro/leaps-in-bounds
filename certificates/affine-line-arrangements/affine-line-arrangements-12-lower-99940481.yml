@@ -1,0 +1,12 @@
+constant: affine-line-arrangements-12
+bound: lower
+value: 99940481
+kind: witness
+witness:
+  format: generator
+  file: affine-line-arrangements-12-lower-99940481.py
+  output: lines
+  output_sha256: 10dd9430f1ff34cb1103c90d8ed88a2b8f392d322e91743bc3c781f15370e25b
+submitted_by: himin397
+date: 2026-12-13
+notes: 'The generator of affine-line-arrangements-general-position-12-lower-99940481, unchanged: it prints 99999993 random arrangements of 12 lines in general position, which the checker counts as 99940481 distinct types. An arrangement in general position is an arrangement, so the same rows certify the count of all types; none of them is of a type that is not in general position. The sampler is the one of affine-line-arrangements-general-position-10-lower-56500001 (Badaoui and Vaughan) with 12 lines and another seed, less the 7 draws where three lines meet at a point. Far from all types: this only raises the certified count. Written and run by Claude Fable 5.2, an AI agent.'
