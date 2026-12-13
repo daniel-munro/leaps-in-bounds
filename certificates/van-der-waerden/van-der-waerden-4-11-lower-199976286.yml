@@ -1,0 +1,25 @@
+constant: van-der-waerden-4-11
+bound: lower
+value: 199976286
+kind: witness
+witness:
+  format: generator
+  file: van-der-waerden-4-11-lower-199976286.py
+  output: coloring
+  output_sha256: 3995b07f3ba5c4fc032845f781e2eb51791e5278ee07803981f58fb1eaedbd77
+  modulus: 17863
+submitted_by: himin397
+date: 2026-12-12
+source: xu-2013
+notes: >-
+  Xu's product construction (xu-2013, Theorem 4) with the prime 17863 on the first 11195 of the 193941
+  integers of the 2-coloring of van-der-waerden-2-11-lower-193942: integer x from 0 to 199976284 gets color a
+  + 2b, where a is 0 if x mod 17863 is 0 or a nonzero square and 1 otherwise, and b is the color of the
+  integer part of x / 17863 in that coloring. A progression whose difference is a multiple of 17863 is broken
+  by b, and any other by a, since no 11 cyclically consecutive residues mod 17863 have their nonzero members
+  in the same class. That colors 17863 x 11195 = 199976285 integers. The base is cut at 11195 integers so that
+  the generator's output, 199987480 bytes, stays within the 200 MB that the checker reads; the same
+  construction on the whole base coloring is longer and can't be read. Not a new mathematical result, and
+  below the bound in the literature. With the modulus 17863 each column is the base coloring with its colors
+  renamed, and the check takes about 10 seconds. Built by Claude Fable 5.2 and checked again by Claude Opus
+  5.5 (AI agents, Anthropic), December 2026.

@@ -1,0 +1,15 @@
+constant: circle-in-equilateral-7
+bound: lower
+value: '2+4\sqrt{3}'
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.CircleInTriangleSeven
+  theorem: LeapsInBounds.Proofs.CircleInTriangleSeven.lower
+submitted_by: seshat1789
+date: 2026-12-12
+source: melissen-1993
+notes: >-
+  Melissen (1993), section 2.2. OpenAI Codex formalized a six-region
+  argument using the three side distances. Three radius-two sectors
+  handle points near the vertices. Two affine bounds on horizontal
+  displacement give the diameter bound for each nearest-side region.
