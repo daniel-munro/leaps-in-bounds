@@ -126,3 +126,20 @@ These are symbolic proofs, with no large kernel computation, and each adapts the
 - **`R(B_5, B_11) <= 33`** (`formal/LeapsInBounds/Proofs/BookRamsey511.lean`). In a hypothetical 33-vertex coloring, bound the variation of the red degrees (at most `21`) and count weighted red triangles; the saturated regular cases are excluded by trace arguments modulo `37` (red degree `14`) and modulo `23` (red degree `16`). It matches the 32-vertex lower-bound witness.
 - **`R(B_4, B_9) <= 27`** (`BookRamsey49.lean`, certificate `book-ramsey-4-9-upper-27`). On 27 vertices, avoiding a red four-page book and a blue nine-page book limits the total shortage of red degrees below 12. For a red edge with both ends of degree at least 12, every common red neighbor has degree at most 10, so each red triangle contains at least two units of shortage. Summing over its vertices gives at most 111 red triangles, while the global count requires at least 153.
 - **`R(B_3, B_9) <= 25`** (`BookRamsey39.lean`, certificate `book-ramsey-3-9-upper-25`). It uses the counting lemmas of `BookRamsey49.lean` and ends in a divisibility obstruction. In a coloring on 25 vertices avoiding both books, let `Q = sum_v (d_R(v) - 11)^2` and let `S` count ordered red triangles. Counting gives `Q <= 25` and `475 + Q <= S <= 20Q`. Thus `475 <= 19Q`, so `Q = 25` and `S = 500`. But cyclic rotation partitions the ordered red triangles into triples, so 3 divides `S`, a contradiction.
+
+## A triangle versus a book
+
+[BookTriangle.lean](../formal/LeapsInBounds/Proofs/BookTriangle.lean) uses
+neighborhood unions. On `2n + 3` vertices, avoiding a blue book of `n` pages
+requires the red neighborhoods of every blue pair to cover at least `n + 2`
+vertices between them. In a triangle-free red graph the opposite pairs of
+a red four-cycle would give two disjoint such unions, which cannot fit.
+
+For a red star, split its leaves into a pair and a second disjoint group
+of one or two leaves. The two neighborhood unions meet only at the center
+and avoid its neighbors. This rules out four leaves. With three leaves,
+each leaf has degree at most `n - 1` by putting it alone in the second
+group. Together with the degree cap of three, this contradicts the union
+requirement for two leaves. The smaller degrees then drop out by counting
+their shared center. The restriction `n >= 2` matters because the five-cycle
+and its complement are both triangle-free.

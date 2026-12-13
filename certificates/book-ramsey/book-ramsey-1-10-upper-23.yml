@@ -1,0 +1,13 @@
+constant: book-ramsey-1-10
+bound: upper
+value: 23
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.BookTriangle
+  theorem: LeapsInBounds.Proofs.BookTriangle.upper_1_10
+submitted_by: xgbtxy
+date: 2026-12-13
+notes: >-
+  OpenAI Codex derived a neighborhood proof of the general triangle versus
+  book bound and specialized it to 10 pages. A red four-cycle would force
+  a blue book, so two groups of leaves can share only their center as a neighbor.
