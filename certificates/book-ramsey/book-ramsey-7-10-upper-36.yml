@@ -1,0 +1,15 @@
+constant: book-ramsey-7-10
+bound: upper
+value: 36
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.BookRamseyCount
+  theorem: LeapsInBounds.Proofs.BookRamseyCount.upper_7_10
+submitted_by: iFrav
+date: 2026-12-13
+notes: >-
+  Rousseau and Sheehan's counting of monochromatic triangles (1978), for any
+  pair of book sizes, through the project's Goodman identity: at 36 vertices
+  every possible degree gives a vertex term below the required one. This
+  matches the lower bound in the existing certificate by himin397.
+  The Lean proof was written by Claude Opus 5.5 in Claude Code.
