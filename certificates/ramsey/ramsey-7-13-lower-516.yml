@@ -1,0 +1,29 @@
+constant: ramsey-7-13
+bound: lower
+value: 516
+kind: witness
+witness:
+  format: graph6
+  file: ramsey-7-13-lower-516.g6
+submitted_by: mike-turintech
+date: 2026-12-13
+notes: >-
+  This graph has 515 vertices and 45,109 edges. It has no clique of size 7
+  and no independent set of size 13. We found it on 6 December 2026 by
+  computer search using Artemis, TurinTech AI's optimisation platform, which
+  combines large language models with evolutionary search, together with
+  SimpleRose's optimisation technology. We checked both colours independently.
+attestation:
+  by: mike-turintech
+  checker: https://github.com/AlexxRussell/ramsey-lower-bounds/blob/c4c84ccbc4fee09333b858b1fd1617c47d703136/check/checker_bb.cpp
+  command: |
+    g++ -O3 -std=c++20 -pthread -o checker_bb check/checker_bb.cpp
+    ./checker_bb ramsey-7-13-lower-516.g6 --color 1 --target 7 --threads 64
+    ./checker_bb ramsey-7-13-lower-516.g6 --color 2 --target 13 --threads 64
+  notes: >-
+    On 9 December 2026 we checked the graph6 file here (SHA-256
+    ef8722cb8b549c0f8363db3ab242c6912f72befef8a01677d9a631afccd47b23)
+    in FULL_EXACT mode without symmetry assumptions. Both searches returned
+    STATUS=FREE. The edge search for a 7-clique visited 2,677,066 nodes and
+    the non-edge search for a 13-clique visited 331,840,756,290 nodes.
+    A separate C program checked both colours on the matching adjacency matrix.
