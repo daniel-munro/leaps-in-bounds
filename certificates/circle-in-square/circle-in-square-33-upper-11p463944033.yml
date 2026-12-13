@@ -43,8 +43,9 @@ date: 2026-12-13
 notes: >-
   The packing of the certificate circle-in-square-33-upper-11p463946 (Packomania's, with centers rounded to 9 decimal
   places), with its centers refined and its side rounded up more finely. Sequential linear programming
-  on the centers and the side (distances linearized, which keeps every step a valid packing) moved the
+  on the centers and the side (each distance replaced by its linearization, which never exceeds the
+  true distance, so a step can fall short of a distance only by the solver's tolerance) moved the
   rounded centers back to a tight packing of side about 11.46394403245; the centers were then scaled to
-  the side 11.463944033 and rounded to 12 decimal places. Not a new packing or a new bound: the side is
-  still slightly above the exact side of the record packing. Refined by an AI agent, Claude Fable 5.2,
-  directed by himin397.
+  the side 11.463944033, rounded to 12 decimal places and checked in exact arithmetic. Not a new packing
+  or a new bound: the side is still slightly above the side of the tight packing. Refined by an AI
+  agent, Claude Fable 5.2, directed by himin397.
