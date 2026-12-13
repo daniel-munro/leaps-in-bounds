@@ -1,0 +1,175 @@
+constant,lower_bound,upper_bound,source,via
+sphere-packing-1,1,,trivial,cohn-sphere-packing
+sphere-packing-2,\frac{\sqrt{3} \pi}{6},,lagrange-1773,cohn-sphere-packing
+sphere-packing-3,\frac{\sqrt{2} \pi}{6},,gauss-1831,cohn-sphere-packing
+sphere-packing-4,\frac{\pi^{2}}{16},,korkine-zolotareff-1872,cohn-sphere-packing
+sphere-packing-5,\frac{\sqrt{2} \pi^{2}}{30},,korkine-zolotareff-1873,cohn-sphere-packing
+sphere-packing-6,\frac{\sqrt{3} \pi^{3}}{144},,korkine-zolotareff-1873,cohn-sphere-packing
+sphere-packing-7,\frac{\pi^{3}}{105},,korkine-zolotareff-1873,cohn-sphere-packing
+sphere-packing-8,\frac{\pi^{4}}{384},,korkine-zolotareff-1873,cohn-sphere-packing
+sphere-packing-9,\frac{\sqrt{2} \pi^{4}}{945},,chaundy-1946,cohn-sphere-packing
+sphere-packing-10,\frac{\sqrt{3} \pi^{5}}{5760},,chaundy-1946,cohn-sphere-packing
+sphere-packing-10,\frac{\pi^{5}}{3072},,best-1980,cohn-sphere-packing
+sphere-packing-11,\frac{32 \sqrt{3} \pi^{5}}{280665},,barnes-1959,cohn-sphere-packing
+sphere-packing-11,\frac{\pi^{5}}{4620},,leech-sloane-1971,cohn-elkies-2003
+sphere-packing-11,\frac{577 \pi^{5}}{2661120},,cohn-2026-11-27,cohn-sphere-packing
+sphere-packing-12,\frac{\pi^{6}}{19440},,coxeter-todd-1953,cohn-sphere-packing
+sphere-packing-13,\frac{\pi^{6}}{30030},,leech-sloane-1971,cohn-sphere-packing
+sphere-packing-14,\frac{\sqrt{3} \pi^{7}}{241920},,leech-1964,cohn-sphere-packing
+sphere-packing-14,\frac{5 \sqrt{3} \pi^{7}}{1161216},,kravatskiy-2026-dim14,cohn-sphere-packing
+sphere-packing-15,\frac{8 \sqrt{2} \pi^{7}}{2027025},,barnes-wall-1959,cohn-sphere-packing
+sphere-packing-16,\frac{\pi^{8}}{645120},,barnes-wall-1959,cohn-sphere-packing
+sphere-packing-17,\frac{32 \pi^{8}}{34459425},,leech-1964,cohn-sphere-packing
+sphere-packing-18,\frac{\sqrt{3} \pi^{9}}{8709120},,leech-1964,cohn-sphere-packing
+sphere-packing-18,\frac{243 \pi^{9}}{1174405120},,bierbrauer-edel-2000,cohn-sphere-packing
+sphere-packing-19,\frac{64 \sqrt{2} \pi^{9}}{654729075},,leech-1964,cohn-sphere-packing
+sphere-packing-19,\frac{835308258304 \sqrt{65} \pi^{9}}{48403817545166015625},,chen-et-al-2025,cohn-sphere-packing
+sphere-packing-20,\frac{\pi^{10}}{29030400},,leech-1964,cohn-sphere-packing
+sphere-packing-20,\frac{43046721 \sqrt{5} \pi^{10}}{2240000000000000},,chen-et-al-2025,cohn-sphere-packing
+sphere-packing-21,\frac{256 \sqrt{2} \pi^{10}}{13749310575},,leech-1964,cohn-sphere-packing
+sphere-packing-21,\frac{21611482313284249 \sqrt{129} \pi^{10}}{7845774987581981510860800},,chen-et-al-2025,cohn-sphere-packing
+sphere-packing-22,\frac{\sqrt{3} \pi^{11}}{239500800},,leech-1967,cohn-sphere-packing
+sphere-packing-22,\frac{25937424601 \sqrt{3} \pi^{11}}{5392457551105228800},,conway-sloane-1996,cohn-sphere-packing
+sphere-packing-23,\frac{2048 \pi^{11}}{316234143225},,leech-1967,cohn-sphere-packing
+sphere-packing-23,\frac{41426511213649 \sqrt{23} \pi^{11}}{30647558545242115276800},,chen-et-al-2025,cohn-sphere-packing
+sphere-packing-24,\frac{\pi^{12}}{479001600},,leech-1967,cohn-sphere-packing
+sphere-packing-1,,1,trivial,cohn-sphere-packing
+sphere-packing-2,,\frac{\sqrt{3} \pi}{6},fejes-toth-1940,cohn-sphere-packing
+sphere-packing-3,,{\approx}0.77367,rogers-1958,cohn-elkies-2003
+sphere-packing-4,,{\approx}0.64779,rogers-1958,cohn-elkies-2003
+sphere-packing-5,,{\approx}0.52569,rogers-1958,cohn-elkies-2003
+sphere-packing-6,,{\approx}0.4192,rogers-1958,cohn-elkies-2003
+sphere-packing-7,,{\approx}0.32984,rogers-1958,cohn-elkies-2003
+sphere-packing-8,,{\approx}0.25675,rogers-1958,cohn-elkies-2003
+sphere-packing-9,,{\approx}0.19814,rogers-1958,cohn-elkies-2003
+sphere-packing-10,,{\approx}0.15181,rogers-1958,cohn-elkies-2003
+sphere-packing-11,,{\approx}0.11561,rogers-1958,cohn-elkies-2003
+sphere-packing-12,,{\approx}0.08758,rogers-1958,cohn-elkies-2003
+sphere-packing-13,,{\approx}0.066048,rogers-1958,cohn-elkies-2003
+sphere-packing-14,,{\approx}0.049607,rogers-1958,cohn-elkies-2003
+sphere-packing-15,,{\approx}0.037134,rogers-1958,cohn-elkies-2003
+sphere-packing-16,,{\approx}0.027708,rogers-1958,cohn-elkies-2003
+sphere-packing-17,,{\approx}0.020617,rogers-1958,cohn-elkies-2003
+sphere-packing-18,,{\approx}0.015303,rogers-1958,cohn-elkies-2003
+sphere-packing-19,,{\approx}0.011333,rogers-1958,cohn-elkies-2003
+sphere-packing-20,,{\approx}0.0083754,rogers-1958,cohn-elkies-2003
+sphere-packing-21,,{\approx}0.0061779,rogers-1958,cohn-elkies-2003
+sphere-packing-22,,{\approx}0.0045492,rogers-1958,cohn-elkies-2003
+sphere-packing-23,,{\approx}0.0033445,rogers-1958,cohn-elkies-2003
+sphere-packing-24,,{\approx}0.0024552,rogers-1958,cohn-elkies-2003
+sphere-packing-3,,\frac{\sqrt{2} \pi}{6},hales-2005,cohn-sphere-packing
+sphere-packing-4,,{\approx}0.647742,cohn-elkies-2003,
+sphere-packing-5,,{\approx}0.525063,cohn-elkies-2003,
+sphere-packing-6,,{\approx}0.417758,cohn-elkies-2003,
+sphere-packing-7,,{\approx}0.327568,cohn-elkies-2003,
+sphere-packing-8,,{\approx}0.253710,cohn-elkies-2003,
+sphere-packing-9,,{\approx}0.194612,cohn-elkies-2003,
+sphere-packing-10,,{\approx}0.148012,cohn-elkies-2003,
+sphere-packing-11,,{\approx}0.111765,cohn-elkies-2003,
+sphere-packing-12,,{\approx}0.0838411,cohn-elkies-2003,
+sphere-packing-13,,{\approx}0.0625602,cohn-elkies-2003,
+sphere-packing-14,,{\approx}0.046443,cohn-elkies-2003,
+sphere-packing-15,,{\approx}0.0343261,cohn-elkies-2003,
+sphere-packing-16,,{\approx}0.0252698,cohn-elkies-2003,
+sphere-packing-17,,{\approx}0.018539,cohn-elkies-2003,
+sphere-packing-18,,{\approx}0.0135565,cohn-elkies-2003,
+sphere-packing-19,,{\approx}0.00988471,cohn-elkies-2003,
+sphere-packing-20,,{\approx}0.00718851,cohn-elkies-2003,
+sphere-packing-21,,{\approx}0.00521545,cohn-elkies-2003,
+sphere-packing-22,,{\approx}0.00377595,cohn-elkies-2003,
+sphere-packing-23,,{\approx}0.00272847,cohn-elkies-2003,
+sphere-packing-24,,{\approx}0.00196813,cohn-elkies-2003,
+sphere-packing-4,,0.644422,de-laat-oliveira-vallentin-2014,cohn-de-laat-salmon-2022
+sphere-packing-5,,0.523263,de-laat-oliveira-vallentin-2014,cohn-de-laat-salmon-2022
+sphere-packing-6,,0.416611,de-laat-oliveira-vallentin-2014,cohn-de-laat-salmon-2022
+sphere-packing-7,,0.326921,de-laat-oliveira-vallentin-2014,cohn-de-laat-salmon-2022
+sphere-packing-9,,0.194451,de-laat-oliveira-vallentin-2014,cohn-de-laat-salmon-2022
+sphere-packing-8,,\frac{\pi^{4}}{384},viazovska-2017,cohn-sphere-packing
+sphere-packing-24,,\frac{\pi^{12}}{479001600},cohn-et-al-2017,cohn-sphere-packing
+sphere-packing-10,,0.147954,afkhami-jeddi-et-al-2020,cohn-de-laat-salmon-2022
+sphere-packing-11,,0.111691,afkhami-jeddi-et-al-2020,cohn-de-laat-salmon-2022
+sphere-packing-12,,0.083776,afkhami-jeddi-et-al-2020,cohn-de-laat-salmon-2022
+sphere-packing-13,,0.062482,afkhami-jeddi-et-al-2020,cohn-de-laat-salmon-2022
+sphere-packing-14,,0.046365,afkhami-jeddi-et-al-2020,cohn-de-laat-salmon-2022
+sphere-packing-15,,0.034249,afkhami-jeddi-et-al-2020,cohn-de-laat-salmon-2022
+sphere-packing-16,,0.025195,afkhami-jeddi-et-al-2020,cohn-de-laat-salmon-2022
+sphere-packing-4,,0.636107333,cohn-de-laat-salmon-2022,
+sphere-packing-5,,0.512645131,cohn-de-laat-salmon-2022,
+sphere-packing-6,,0.410303282,cohn-de-laat-salmon-2022,
+sphere-packing-7,,0.321147106,cohn-de-laat-salmon-2022,
+sphere-packing-9,,0.191121,cohn-de-laat-salmon-2022,
+sphere-packing-10,,0.143411,cohn-de-laat-salmon-2022,
+sphere-packing-11,,0.106726,cohn-de-laat-salmon-2022,
+sphere-packing-12,,0.079712,cohn-de-laat-salmon-2022,
+sphere-packing-13,,0.060165,cohn-de-laat-salmon-2022,
+sphere-packing-14,,0.045062,cohn-de-laat-salmon-2022,
+sphere-packing-15,,0.033757,cohn-de-laat-salmon-2022,
+sphere-packing-16,,0.024995,cohn-de-laat-salmon-2022,
+sphere-packing-4,,{\approx}0.63610277,tutunov-et-al-2025,
+sphere-packing-6,,{\approx}0.4102905,tutunov-et-al-2025,
+sphere-packing-7,,{\approx}0.32111475,tutunov-et-al-2025,
+sphere-packing-9,,{\approx}0.19099063,tutunov-et-al-2025,
+sphere-packing-10,,{\approx}0.14340271,tutunov-et-al-2025,
+sphere-packing-11,,{\approx}0.10672201,tutunov-et-al-2025,
+sphere-packing-12,,{\approx}0.0797066,tutunov-et-al-2025,
+sphere-packing-13,,{\approx}0.06012103,tutunov-et-al-2025,
+sphere-packing-14,,{\approx}0.04501031,tutunov-et-al-2025,
+sphere-packing-15,,{\approx}0.03372585,tutunov-et-al-2025,
+sphere-packing-16,,{\approx}0.02492121,tutunov-et-al-2025,
+sphere-packing-4,,0.627861660809877,li-2026-sphere-packing,
+sphere-packing-5,,0.504437299023207,li-2026-sphere-packing,
+sphere-packing-6,,0.400340550250618,li-2026-sphere-packing,
+sphere-packing-7,,\frac{7968534799}{25000000000},li-2026-sphere-packing,
+sphere-packing-4,,0.6278246996082058,kravatskiy-2026-voronoi,cohn-sphere-packing
+sphere-packing-5,,0.5044372990010665,kravatskiy-2026-voronoi,cohn-sphere-packing
+sphere-packing-6,,0.4003404600628735,kravatskiy-2026-voronoi,cohn-sphere-packing
+sphere-packing-7,,0.3186344458845911,kravatskiy-2026-voronoi,cohn-sphere-packing
+sphere-packing-9,,0.190926892,kravatskiy-2026-1cc7ad4,
+sphere-packing-16,,0.024900975,kravatskiy-2026-1cc7ad4,
+sphere-packing-10,,0.14324016750753729,kremer-2026,
+sphere-packing-11,,0.10655615310453395,kremer-2026,
+sphere-packing-12,,0.07933898179990375,kremer-2026,
+sphere-packing-13,,0.05983232174011397,kremer-2026,
+sphere-packing-14,,0.04492099070014719,kremer-2026,
+sphere-packing-15,,0.03366570281594973,kremer-2026,
+sphere-packing-17,,0.01798348702138735,kremer-2026,
+sphere-packing-18,,0.01291600453606946,kremer-2026,
+sphere-packing-19,,0.00920400137239919,kremer-2026,
+sphere-packing-20,,0.00660803319986477,kremer-2026,
+sphere-packing-21,,0.00482695474361433,kremer-2026,
+sphere-packing-22,,0.00357490803239557,kremer-2026,
+sphere-packing-23,,0.00259095568062686,kremer-2026,
+sphere-packing-9,,0.1909161080699100,kravatskiy-2026-cyclic,cohn-sphere-packing
+sphere-packing-10,,0.1430215929880760,kravatskiy-2026-cyclic,cohn-sphere-packing
+sphere-packing-11,,0.1056137761955620,kravatskiy-2026-cyclic,cohn-sphere-packing
+sphere-packing-12,,0.0784925629073958,kravatskiy-2026-cyclic,cohn-sphere-packing
+sphere-packing-13,,0.0593742705544596,kravatskiy-2026-cyclic,cohn-sphere-packing
+sphere-packing-14,,0.0447140474158536,kravatskiy-2026-cyclic,cohn-sphere-packing
+sphere-packing-15,,0.0335653558245324,kravatskiy-2026-cyclic,cohn-sphere-packing
+sphere-packing-16,,0.0248878471037211,kravatskiy-2026-cyclic,cohn-sphere-packing
+sphere-packing-17,,0.0179049393745855,kravatskiy-2026-cyclic,cohn-sphere-packing
+sphere-packing-18,,0.0128257670241295,kravatskiy-2026-cyclic,cohn-sphere-packing
+sphere-packing-19,,0.0091135529613745,kravatskiy-2026-cyclic,cohn-sphere-packing
+sphere-packing-20,,0.0065421549754481,kravatskiy-2026-cyclic,cohn-sphere-packing
+sphere-packing-21,,0.0047844495186265,kravatskiy-2026-cyclic,cohn-sphere-packing
+sphere-packing-22,,0.0035551110078981,kravatskiy-2026-cyclic,cohn-sphere-packing
+sphere-packing-23,,0.0025784846445547,kravatskiy-2026-cyclic,cohn-sphere-packing
+sphere-packing-4,,0.6278220686657682,hashimoto-2026-sphere-packing,
+sphere-packing-5,,0.5044372989922310,hashimoto-2026-sphere-packing,
+sphere-packing-6,,0.4003404371814636,hashimoto-2026-sphere-packing,
+sphere-packing-7,,0.3186119621983869,hashimoto-2026-sphere-packing,
+sphere-packing-9,,0.1908785198608479970,hashimoto-2026-sphere-packing,
+sphere-packing-10,,0.1430208453022718701,hashimoto-2026-sphere-packing,
+sphere-packing-11,,0.1056137215472721194,hashimoto-2026-sphere-packing,
+sphere-packing-12,,0.07849095323100619733,hashimoto-2026-sphere-packing,
+sphere-packing-13,,0.05937298835795182576,hashimoto-2026-sphere-packing,
+sphere-packing-14,,0.04471306556934144515,hashimoto-2026-sphere-packing,
+sphere-packing-15,,0.03356362225227623760,hashimoto-2026-sphere-packing,
+sphere-packing-16,,0.02483997234687226573,hashimoto-2026-sphere-packing,
+sphere-packing-17,,0.01790441582705345773,hashimoto-2026-sphere-packing,
+sphere-packing-18,,0.01282566793341071809,hashimoto-2026-sphere-packing,
+sphere-packing-19,,0.009113474727749610567,hashimoto-2026-sphere-packing,
+sphere-packing-20,,0.006542140847804790227,hashimoto-2026-sphere-packing,
+sphere-packing-21,,0.004784394820030730153,hashimoto-2026-sphere-packing,
+sphere-packing-22,,0.003555001033437748634,hashimoto-2026-sphere-packing,
+sphere-packing-23,,0.002578401094214408669,hashimoto-2026-sphere-packing,

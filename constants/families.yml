@@ -775,3 +775,18 @@ zarankiewicz:
   parameters: [n, t]
   parameter_values: [[[3, 40], 2], [[4, 30], 3], [[5, 18], 4], [[6, 18], 5]]
   added_by: pinetail-a
+
+sphere-packing:
+  name: "Sphere packing densities"
+  description: "The sphere packing density $\\Delta_n$ of $\\mathbb{R}^n$ is the supremum over all packings of congruent Euclidean balls with pairwise disjoint interiors of the fraction of $\\mathbb{R}^n$ covered by the balls. Exact values are known only for $n = 1, 2, 3, 8,$ and $24$: $\\Delta_1 = 1$, $\\Delta_2 = \\pi / \\sqrt{12}$ (Thue and Fejes Tóth), $\\Delta_3 = \\pi / \\sqrt{18}$ (Hales), $\\Delta_8 = \\pi^4 / 384$ (Viazovska), and $\\Delta_{24} = \\pi^{12} / 12!$ (Cohn, Kumar, Miller, Radchenko, and Viazovska). Lower bounds come from lattice and periodic nonlattice constructions, and upper bounds from simplex packing bounds, linear programming, semidefinite programming, and Voronoi cell decomposition. The table tracks dimensions $1 \\le n \\le 24$, following Henry Cohn's table of sphere packing density bounds."
+  external_ids:
+    mathworld: SpherePacking
+    msc: 52C17
+    wikipedia_en: Sphere_packing
+  display_type: sequence
+  id_template: "sphere-packing-{n}"
+  name_template: "Sphere packing density in $\\mathbb{{R}}^{{{n}}}$"
+  description_template: "The supremum of the fraction of $\\mathbb{{R}}^{{{n}}}$ that can be covered by congruent Euclidean balls with pairwise disjoint interiors."
+  parameters: [n]
+  parameter_values: [[[1, 24]]]
+  added_by: ramuza0113-sketch

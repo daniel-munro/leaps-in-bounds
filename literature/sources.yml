@@ -9675,3 +9675,173 @@ erdosproblems-36:
   url: "https://www.erdosproblems.com/36"
   notes: "Gives 0.379005 < c < 0.380876 (White; TTT-Discover), with Erdős's 1/2 and Scherk's 1 - 1/√2. Lists proof claims by Liam Price (0.38055470, 2026-07-20) and Drynshock (0.3805634, 2026-09-19)."
   added_by: daniel-munro
+
+cohn-sphere-packing:
+  string: "H. Cohn, Table of sphere packing density bounds, https://cohn.mit.edu/sphere-packing/ (retrieved 2026-12-14); archived at MIT DSpace, https://dspace.mit.edu/handle/1721.1/153311."
+  date: "2026-12-14"
+  url: "https://dspace.mit.edu/handle/1721.1/153311"
+  added_by: ramuza0113-sketch
+
+lagrange-1773:
+  string: "J.-L. Lagrange, Recherches d'arithmétique, Nouveaux Mémoires de l'Académie Royale des Sciences et Belles-Lettres de Berlin (1773) 265-312."
+  date: "1773"
+  added_by: ramuza0113-sketch
+
+gauss-1831:
+  string: "C. F. Gauss, Untersuchungen über die Eigenschaften der positiven ternären quadratischen Formen von Ludwig August Seeber, Göttingische gelehrte Anzeigen (1831), no. 108, 1065-1077."
+  date: "1831"
+  added_by: ramuza0113-sketch
+
+korkine-zolotareff-1872:
+  string: "A. Korkine and G. Zolotareff, Sur les formes quadratiques positives quaternaires, Mathematische Annalen 5 (1872) 581-583."
+  date: "1872"
+  doi: "https://doi.org/10.1007/BF01442912"
+  added_by: ramuza0113-sketch
+
+fejes-toth-1940:
+  string: "L. Fejes Tóth (as L. Fejes), Über einen geometrischen Satz, Mathematische Zeitschrift 46 (1940) 83-85."
+  date: "1940"
+  doi: "https://doi.org/10.1007/BF01181430"
+  notes: "Gives a complete proof of Δ₂ = π/√12 following Thue's 1892 and 1910 papers."
+  added_by: ramuza0113-sketch
+
+chaundy-1946:
+  string: "T. W. Chaundy, The arithmetic minima of positive quadratic forms (I), Quarterly Journal of Mathematics, Oxford Series 17 (1946) 166-192."
+  date: "1946"
+  doi: "https://doi.org/10.1093/qmath/os-17.1.166"
+  added_by: ramuza0113-sketch
+
+rogers-1958:
+  string: "C. A. Rogers, The packing of equal spheres, Proceedings of the London Mathematical Society (3) 8 (1958) 609-620."
+  date: "1958"
+  doi: "https://doi.org/10.1112/plms/s3-8.4.609"
+  notes: "Density values are converted via vol(B₁ⁿ)·δ from the 5-digit center-density table of Rogers' simplex bound in Table 1 of Cohn and Elkies (arXiv:math/0110009)."
+  added_by: ramuza0113-sketch
+
+barnes-1959:
+  string: "E. S. Barnes, The construction of perfect and extreme forms II, Acta Arithmetica 5 (1959) 205-222."
+  date: "1959"
+  added_by: ramuza0113-sketch
+
+conway-sloane-1996:
+  string: "J. H. Conway and N. J. A. Sloane, The antipode construction for sphere packings, Inventiones Mathematicae 123 (1996) 309-313."
+  date: "1996"
+  doi: "https://doi.org/10.1007/s002220050028"
+  added_by: ramuza0113-sketch
+
+bierbrauer-edel-2000:
+  string: "J. Bierbrauer and Y. Edel, Dense sphere packings from new codes, Journal of Algebraic Combinatorics 11 (2000) 95-100."
+  date: "2000"
+  doi: "https://doi.org/10.1023/A:1008733715001"
+  added_by: ramuza0113-sketch
+
+hales-2005:
+  string: "T. C. Hales, A proof of the Kepler conjecture, Annals of Mathematics (2) 162 (2005) 1065-1185 (preprint series announced 1998, arXiv:math/9811078; formal proof by T. Hales et al., Forum of Mathematics, Pi 5 (2017) e2, arXiv:1501.02155)."
+  date: "1998-11-11"
+  url: "https://arxiv.org/abs/math/9811078"
+  doi: "https://doi.org/10.4007/annals.2005.162.1065"
+  added_by: ramuza0113-sketch
+
+cohn-elkies-2003:
+  string: "H. Cohn and N. Elkies, New upper bounds on sphere packings I, Annals of Mathematics (2) 157 (2003) 689-714, arXiv:math/0110009."
+  date: "2001-10-02"
+  url: "https://arxiv.org/abs/math/0110009"
+  doi: "https://doi.org/10.4007/annals.2003.157.689"
+  notes: "Density values are converted via vol(B₁ⁿ)·δ from the 5-decimal center-density upper bounds in Table 1."
+  added_by: ramuza0113-sketch
+
+de-laat-oliveira-vallentin-2014:
+  string: "D. de Laat, F. M. de Oliveira Filho and F. Vallentin, Upper bounds for packings of spheres of several radii, Forum of Mathematics, Sigma 2 (2014) e23, arXiv:1206.2608."
+  date: "2012-06-12"
+  url: "https://arxiv.org/abs/1206.2608"
+  doi: "https://doi.org/10.1017/fms.2014.24"
+  added_by: ramuza0113-sketch
+
+viazovska-2017:
+  string: "M. S. Viazovska, The sphere packing problem in dimension 8, Annals of Mathematics (2) 185 (2017) 991-1015, arXiv:1603.04246."
+  date: "2016-03-14"
+  url: "https://arxiv.org/abs/1603.04246"
+  doi: "https://doi.org/10.4007/annals.2017.185.3.7"
+  added_by: ramuza0113-sketch
+
+cohn-et-al-2017:
+  string: "H. Cohn, A. Kumar, S. D. Miller, D. Radchenko and M. Viazovska, The sphere packing problem in dimension 24, Annals of Mathematics (2) 185 (2017) 1017-1033, arXiv:1603.06518."
+  date: "2016-03-21"
+  url: "https://arxiv.org/abs/1603.06518"
+  doi: "https://doi.org/10.4007/annals.2017.185.3.8"
+  added_by: ramuza0113-sketch
+
+afkhami-jeddi-et-al-2020:
+  string: "N. Afkhami-Jeddi, H. Cohn, T. Hartman, D. de Laat and A. Tajdini, High-dimensional sphere packing and the modular bootstrap, Journal of High Energy Physics (2020), no. 12, 066, arXiv:2006.02560."
+  date: "2020-06-04"
+  url: "https://arxiv.org/abs/2006.02560"
+  doi: "https://doi.org/10.1007/JHEP12(2020)066"
+  added_by: ramuza0113-sketch
+
+cohn-de-laat-salmon-2022:
+  string: "H. Cohn, D. de Laat and A. Salmon, Three-point bounds for sphere packing, arXiv:2206.15373."
+  date: "2022-06-30"
+  url: "https://arxiv.org/abs/2206.15373"
+  added_by: ramuza0113-sketch
+
+chen-et-al-2025:
+  string: "R. Chen, J. Hu, B. Li, L. Wang and T. Wu, New sphere packings from the antipode construction, arXiv:2505.02394."
+  date: "2025-05-05"
+  url: "https://arxiv.org/abs/2505.02394"
+  added_by: ramuza0113-sketch
+
+tutunov-et-al-2025:
+  string: "R. Tutunov, A. Maraval, A. Grosnit, X. Li, J. Wang and H. Bou-Ammar, Model-based and sample-efficient AI-assisted math discovery in sphere packing, arXiv:2512.04829."
+  date: "2025-12-04"
+  url: "https://arxiv.org/abs/2512.04829"
+  notes: "In Table 1, the n = 5 entry prints 0.5122645 (0.512\\textcolor{blue}{\\textbf{2645}}), duplicating the third decimal digit of Cohn, de Laat, and Salmon's 0.51264513; that row is omitted."
+  added_by: ramuza0113-sketch
+
+kravatskiy-2026-dim14:
+  string: "A. Kravatskiy, Periodic nonlattice Hamming-Witt triangular stack in dimension 14 (center density 25/(384√3)), SpherePackings GitHub repository, November 2026."
+  date: "2026-11-26"
+  url: "https://github.com/alexlegeartis/SpherePackings"
+  added_by: ramuza0113-sketch
+
+cohn-2026-11-27:
+  string: "H. Cohn, 11-dimensional periodic nonlattice sphere packing of center density 577/2¹⁴ (dated 2026-11-27, obtained by modifying a construction of A. Kravatskiy), archived at MIT DSpace hdl:1721.1/153311."
+  date: "2026-11-27"
+  url: "https://dspace.mit.edu/handle/1721.1/153311"
+  added_by: ramuza0113-sketch
+
+li-2026-sphere-packing:
+  string: "K. Li, Global sphere-packing upper bounds in dimensions 4 to 7 via truncated Voronoi cells (commit c575eb6, 2026-11-30), Felpix-Studios/sphere-packing GitHub repository."
+  date: "2026-11-30"
+  url: "https://github.com/Felpix-Studios/sphere-packing/tree/c575eb63575aa1634cbf98afc3a47627136a9fce"
+  added_by: ramuza0113-sketch
+
+kravatskiy-2026-voronoi:
+  string: "A. Kravatskiy, Ridge-weighted and penultimate Voronoi flag exterior upper bounds in dimensions 4 to 7 (2026-12-02), SpherePackings GitHub repository."
+  date: "2026-12-02"
+  url: "https://github.com/alexlegeartis/SpherePackings"
+  added_by: ramuza0113-sketch
+
+kravatskiy-2026-1cc7ad4:
+  string: "A. Kravatskiy, Cyclic kernel sphere-packing upper bounds with spherical shell counts in dimensions 9 and 16 (commit 1cc7ad4, 2026-12-05), SpherePackings GitHub repository."
+  date: "2026-12-05"
+  url: "https://github.com/alexlegeartis/SpherePackings/blob/1cc7ad4f543d0efdd31a91181884f4fd85186869/RESULTS.json"
+  added_by: ramuza0113-sketch
+
+kremer-2026:
+  string: "C. Kremer, Independently verified three-point semidefinite sphere-packing upper bounds (commit ce09729, 2026-12-11), calistra-labs/calistra-math-proofs GitHub repository."
+  date: "2026-12-11"
+  url: "https://github.com/calistra-labs/calistra-math-proofs/blob/ce0972911c3149c4efeb72734eaef8a7f498ef2e/sphere-packing-upper-bounds/replay_endpoints.tsv"
+  added_by: ramuza0113-sketch
+
+kravatskiy-2026-cyclic:
+  string: "A. Kravatskiy, A compact cyclic kernel for unrestricted sphere packing (compact_profiles_20261212, 2026-12-12), SpherePackings GitHub repository."
+  date: "2026-12-12"
+  url: "https://github.com/alexlegeartis/SpherePackings/tree/main/research/compact_profiles_20261212"
+  added_by: ramuza0113-sketch
+
+hashimoto-2026-sphere-packing:
+  string: "K. Hashimoto, Dimensionless Rational Reductions, Facial Reduction, Coupled Voronoi Exterior Bounds, and Multi-Kernel Cyclic Three-Point Certificates for Sphere Packing, Zenodo preprint (v1.0.1, 2026-12-14), doi:10.5281/zenodo.25161938."
+  date: "2026-12-14"
+  url: "https://github.com/ramuza0113-sketch/sphere-packing-3pt-lean4"
+  doi: "https://doi.org/10.5281/zenodo.25161938"
+  added_by: ramuza0113-sketch
