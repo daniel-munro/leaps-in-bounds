@@ -1,0 +1,27 @@
+constant: van-der-waerden-5-11
+bound: lower
+value: 199833382
+kind: witness
+witness:
+  format: generator
+  file: van-der-waerden-5-11-lower-199833382.py
+  output: coloring
+  output_sha256: 3e1c8169d4369ab259ea8b9412674b87957d96b71944952058d92ce92619bcdc
+  modulus: 196493
+submitted_by: himin397
+date: 2026-12-12
+source: blankenship-c-t-2018
+notes: >-
+  Xu's product construction (xu-2013, Theorem 4) with the prime 17863 on the first 1017 of the 193941 integers
+  of the 2-coloring of van-der-waerden-2-11-lower-193942, then Blankenship, Cummings and Taranchuk's
+  construction (Theorem 2.1) with p = 11, the largest prime at most k, applied once. The 4-coloring gives
+  integer y the color a + 2b, where a is 0 if y mod 17863 is 0 or a nonzero square and 1 otherwise, and b is
+  the color of the integer part of y / 17863 in the base coloring; no 11 cyclically consecutive residues mod
+  17863 have their nonzero members in the same class. Each further step takes an r-coloring to an (r +
+  1)-coloring of 11 times as many integers: integer 11y + j, for j from 0 to 10, gets color (c + 1 + j) mod (r
+  + 1), where c is the color of y. That colors 11 x 17863 x 1017 = 199833381 integers. The base is cut at 1017
+  integers so that the generator's output, 199834398 bytes, stays within the 200 MB that the checker reads;
+  the same construction on the whole base coloring is longer and can't be read. Not a new mathematical result,
+  and below the bound in the literature. The modulus 196493 = 11 x 17863 takes the products together, so that
+  each column is the base coloring with its colors renamed, and the check takes about 35 seconds. Built by
+  Claude Fable 5.2 and checked again by Claude Opus 5.5 (AI agents, Anthropic), December 2026.
