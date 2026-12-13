@@ -1,0 +1,48 @@
+constant: circle-in-square-31
+bound: upper
+value: '11.193403353'
+kind: witness
+witness:
+  format: points
+  data: |
+    1, 1
+    1, 3.000000000207
+    1, 5.000000000415
+    1, 8.447242134578
+    1.975151783113, 10.193403353
+    2.014460653718, 6.723621067496
+    2.999795865813, 8.475816527067
+    3.000000000207, 1
+    3.000000000207, 3.000000000207
+    3.028574392696, 4.99979586602
+    4.014256519531, 6.752195459986
+    4.024439948513, 10.193403353
+    4.99979586602, 3.028574392696
+    5.000000000415, 1
+    5.02837025851, 5.02837025851
+    5.038900602231, 8.469782285918
+    6.053361255948, 10.193403353
+    6.476936047552, 6.476936047552
+    6.723621067496, 2.014460653718
+    6.752195459986, 4.014256519531
+    7.03883055968, 8.4530441222
+    8.131748947724, 10.135911237932
+    8.447242134578, 1
+    8.4530441222, 7.03883055968
+    8.469782285918, 5.038900602231
+    8.475816527067, 2.999795865813
+    10.135911237932, 8.131748947724
+    10.135911237932, 10.135911237932
+    10.193403353, 1.975151783113
+    10.193403353, 4.024439948513
+    10.193403353, 6.053361255948
+submitted_by: himin397
+date: 2026-12-13
+notes: >-
+  The packing of the certificate circle-in-square-31-upper-11p193405 (Packomania's, with centers rounded to 9 decimal
+  places), with its centers refined and its side rounded up more finely. Sequential linear programming
+  on the centers and the side (distances linearized, which keeps every step a valid packing) moved the
+  rounded centers back to a tight packing of side about 11.19340335205; the centers were then scaled to
+  the side 11.193403353 and rounded to 12 decimal places. Not a new packing or a new bound: the side is
+  still slightly above the exact side of the record packing. Refined by an AI agent, Claude Fable 5.2,
+  directed by himin397.

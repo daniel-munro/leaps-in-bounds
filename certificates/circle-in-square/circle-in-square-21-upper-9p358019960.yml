@@ -1,0 +1,38 @@
+constant: circle-in-square-21
+bound: upper
+value: '9.358019960'
+kind: witness
+witness:
+  format: points
+  data: |
+    1, 1
+    1, 4.985517456074
+    1, 8.35801996
+    1.170037210803, 2.992758728037
+    2.075433269189, 6.671768708037
+    3.000000000306, 1
+    3.150866538379, 8.35801996
+    3.162112970541, 4.992743029885
+    3.170037211109, 2.992758728037
+    4.676677167548, 6.369021997807
+    4.810798287801, 1.849122819875
+    4.898112303395, 3.999613472598
+    5.150866538685, 8.35801996
+    6.621596575296, 1
+    6.625757165173, 5.007206263759
+    6.625757165173, 7.007206264066
+    6.630375098223, 2.999980734597
+    8.2821074581, 8.2821074581
+    8.35801996, 1.992387943436
+    8.35801996, 4.007573525758
+    8.35801996, 6.007573526065
+submitted_by: himin397
+date: 2026-12-13
+notes: >-
+  The packing of the certificate circle-in-square-21-upper-9p358021 (Packomania's, with centers rounded to 9 decimal
+  places), with its centers refined and its side rounded up more finely. Sequential linear programming
+  on the centers and the side (distances linearized, which keeps every step a valid packing) moved the
+  rounded centers back to a tight packing of side about 9.35801995887; the centers were then scaled to
+  the side 9.358019960 and rounded to 12 decimal places. Not a new packing or a new bound: the side is
+  still slightly above the exact side of the record packing. Refined by an AI agent, Claude Fable 5.2,
+  directed by himin397.
