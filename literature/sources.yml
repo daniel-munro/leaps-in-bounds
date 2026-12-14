@@ -10251,3 +10251,10 @@ seberry-d-optimal-designs:
   url: "https://documents.uow.edu.au/~jennie/D-optimal.html"
   notes: "Supplementary difference sets giving D-optimal designs of orders n ≡ 2 mod 4 that attain the Ehlich–Wojtas bound, as pairs of circulant matrices. In orders 74 and 98 the first listed pair fails the Gram condition, though later pairs pass."
   added_by: daniel-munro
+
+li-2026-weak-schur:
+  string: "Zining Li, Strict upper bounds for weak Schur numbers and optimal two-color shifted templates, Zenodo, v1.0.2 (2026)."
+  date: "2026-12-14"
+  doi: "https://doi.org/10.5281/zenodo.25208000"
+  notes: "Write-up of the Lean certificates submitted here the same day (pull request 522). Theorem 1 proves WS(k) <= k B(k-1) - 1 = 2 floor(e k!) - 3 for every k >= 3, with the values for 5 <= k <= 14 in Table 1. Theorem 2 gives WS(5) <= 644, WS(6) <= 3908 and WS(7) <= 27396 from two C++ prefix searches; those rest on a computer search with no certificate here, so they aren't recorded."
+  added_by: kingsgold
