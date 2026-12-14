@@ -1,0 +1,12 @@
+constant: weak-schur-5
+bound: upper
+value: 649
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.WeakSchurStrictUpperBound
+  theorem: LeapsInBounds.Proofs.WeakSchurStrictUpperBound.weakUpper_5_649
+submitted_by:
+  github: kingsgold
+  name: Zining Li
+date: 2026-12-14
+notes: "Strict bound WS(k) <= k*B(k-1) - 1 = 2*floor(e*k!) - 3 for all k >= 3 with B(0) = 2, B(f) = f*B(f-1) + 2, proved via translated-pattern deficits without inter-pivot difference conditions, two-sided short-lag budgets (r <= 10), and kernel-verified exhaustion of 20-letter prefixes. Formalized and proved with AI assistance."
