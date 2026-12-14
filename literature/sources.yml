@@ -9842,11 +9842,18 @@ oeis-a008407-admissible:
   notes: "Its b-file lists H(k) for k ≤ 342, from Engelsma's exhaustive search."
   added_by: daniel-munro
 
+smith-1957:
+  string: "H. F. Smith, On a generalization of the prime pair problem, Mathematical Tables and Other Aids to Computation 11 (1957) 249–254."
+  date: "1957"
+  doi: "https://doi.org/10.1090/S0025-5718-1957-0094314-8"
+  notes: "Table I gives Δn = H(n) for n ≤ 26, with the narrowest admissible patterns. The lower bounds are proved by assigning prime factors to the terms in every possible way, and the patterns give the upper bounds. Smith proves only for n < 10 that actual primes attain them, which isn't needed for H(n). Leech (Groups of primes having maximum density, MTAC 12 (1958) 144–145, received 1955) gives the maximum densities for n ≤ 11, and notes that Smith published some of the results first."
+  added_by: daniel-munro
+
 clark-jarvis-2001:
   string: "D. A. Clark and N. C. Jarvis, Dense admissible sequences, Mathematics of Computation 70 (2001) 1713–1718."
   date: "2001-03-22"
   doi: "https://doi.org/10.1090/S0025-5718-01-01348-5"
-  notes: "Table 1 lists ρ*(x), the most elements of an admissible sequence in an interval of length x, for x ≤ 1050, which gives H(k) for k ≤ 171 (H(k + 1) is the x listed for ρ*(x) = k). Received 5 August 1996, published electronically 22 March 2001; the computation is from Jarvis's 1996 master's thesis (Brigham Young University), which wasn't read."
+  notes: "Table 1 lists ρ*(x), the most elements of an admissible sequence in an interval of length x, for x ≤ 1050, which gives H(k) for k ≤ 171, beyond Smith's k ≤ 26 (H(k + 1) is the x listed for ρ*(x) = k). Received 5 August 1996, published electronically 22 March 2001; the computation is from Jarvis's 1996 master's thesis (Brigham Young University), which wasn't read."
   added_by: daniel-munro
 
 engelsma-2003-k-tuples:
