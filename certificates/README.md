@@ -778,6 +778,15 @@ Formal statements are in [`formal/LeapsInBounds/Statements/AdmissibleTuple.lean`
 
 Witnesses can certify upper bounds only. A witness for `H(k) <= L` uses `format: tuple`: `k` distinct integers from `0` to `L`, separated by whitespace or commas, that miss a residue class modulo every prime `p <= k` (larger primes can't be covered by `k` integers). For example, `'0 2 6 8 12'` for `H(5) <= 12`. Andrew Sutherland's [database of narrow admissible tuples](https://math.mit.edu/~primegaps/) has the narrowest known tuple for every `k <= 5000`.
 
+### Hadamard maximal determinant: `hadamard-maxdet-{n}`
+
+Formal statements are in [`formal/LeapsInBounds/Statements/HadamardMaxdet.lean`](../formal/LeapsInBounds/Statements/HadamardMaxdet.lean):
+
+- `LowerBound n d` means `D(n) >= d`: some `n × n` matrix with entries `±1` has determinant at least `d` in absolute value.
+- `UpperBound n d` means `D(n) <= d`: every `n × n` matrix with entries `±1` has determinant at most `d` in absolute value.
+
+Witnesses can certify lower bounds only. A witness for `D(n) >= d` uses `format: matrix`: `n` rows of `n` characters, `+` for `1` and `-` for `-1`, separated by whitespace. The checker computes the determinant exactly. Since `D(n)` is divisible by `2^(n-1)`, values are often written as `d × 2^(n-1)`, but a certificate's value must be the integer itself. Orrick and Solomon's [maximal determinant database](https://web.archive.org/web/2019/http://www.indiana.edu/~maxdet/) (archived) has a record matrix for most orders below 120, some given as circulant blocks.
+
 ## Checking locally
 
 To run the checkers on certificates, give their IDs:

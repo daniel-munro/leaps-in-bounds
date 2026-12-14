@@ -276,3 +276,48 @@
     k <= 171, Engelsma for k <= 342) and, for larger k, from partitioning and inclusion-exclusion
     bounds that build on Engelsma's exact values. A Lean proof would have to formalize such a
     search; a kernel computation might reach small k, but not the range of these records.
+
+- constants: [hadamard-maxdet-89]
+  bound: lower
+  reason: unpublished
+  checked: 2026-12-14
+  detail: >-
+    The record, 220 × 22^43 × 2^88, is Farmakis and Kounias's (1987), from an 88 × 88 Hadamard
+    matrix of the largest known excess with a row and column added. Orrick and Solomon's database
+    gives the value but says it has no matrix attaining it, and none of the sources read here has
+    that Hadamard matrix. See notes/hadamard-maxdet.md.
+
+- constants: [hadamard-maxdet-1, hadamard-maxdet-2, hadamard-maxdet-3, hadamard-maxdet-5,
+    hadamard-maxdet-6, hadamard-maxdet-7, hadamard-maxdet-9, hadamard-maxdet-10,
+    hadamard-maxdet-11, hadamard-maxdet-13, hadamard-maxdet-14, hadamard-maxdet-15,
+    hadamard-maxdet-17, hadamard-maxdet-18, hadamard-maxdet-19, hadamard-maxdet-21,
+    hadamard-maxdet-22, hadamard-maxdet-23, hadamard-maxdet-25, hadamard-maxdet-26,
+    hadamard-maxdet-27, hadamard-maxdet-29, hadamard-maxdet-30, hadamard-maxdet-31,
+    hadamard-maxdet-33, hadamard-maxdet-34, hadamard-maxdet-35, hadamard-maxdet-37,
+    hadamard-maxdet-38, hadamard-maxdet-39, hadamard-maxdet-41, hadamard-maxdet-42,
+    hadamard-maxdet-43, hadamard-maxdet-45, hadamard-maxdet-46, hadamard-maxdet-47,
+    hadamard-maxdet-49, hadamard-maxdet-50, hadamard-maxdet-51, hadamard-maxdet-53,
+    hadamard-maxdet-54, hadamard-maxdet-55, hadamard-maxdet-57, hadamard-maxdet-58,
+    hadamard-maxdet-59, hadamard-maxdet-61, hadamard-maxdet-62, hadamard-maxdet-63,
+    hadamard-maxdet-65, hadamard-maxdet-66, hadamard-maxdet-67, hadamard-maxdet-69,
+    hadamard-maxdet-70, hadamard-maxdet-71, hadamard-maxdet-73, hadamard-maxdet-74,
+    hadamard-maxdet-75, hadamard-maxdet-77, hadamard-maxdet-78, hadamard-maxdet-79,
+    hadamard-maxdet-81, hadamard-maxdet-82, hadamard-maxdet-83, hadamard-maxdet-85,
+    hadamard-maxdet-86, hadamard-maxdet-87, hadamard-maxdet-89, hadamard-maxdet-90,
+    hadamard-maxdet-91, hadamard-maxdet-93, hadamard-maxdet-94, hadamard-maxdet-95,
+    hadamard-maxdet-97, hadamard-maxdet-98, hadamard-maxdet-99, hadamard-maxdet-101,
+    hadamard-maxdet-102, hadamard-maxdet-103, hadamard-maxdet-105, hadamard-maxdet-106,
+    hadamard-maxdet-107, hadamard-maxdet-109, hadamard-maxdet-110, hadamard-maxdet-111,
+    hadamard-maxdet-113, hadamard-maxdet-114, hadamard-maxdet-115, hadamard-maxdet-117,
+    hadamard-maxdet-118, hadamard-maxdet-119]
+  bound: upper
+  reason: out-of-reach
+  checked: 2026-12-14
+  detail: >-
+    Upper bounds need Lean proofs. The general bounds of Hadamard (1893), Barba (1933), Ehlich and
+    Wojtas (1964) and Ehlich (1964) rest on Hadamard's inequality and bounds on determinants of
+    positive definite Gram matrices, which Mathlib doesn't have, and Ehlich's bound for n ≡ 3 mod 4
+    involves an optimization over block structures. The exact values below the general bounds
+    (orders 3, 7, 9, 11, 15, 17, 19, 21, 22 and 37) and Brent, Orrick, Osborn and Zimmermann's
+    bounds for orders 29 to 57 come from computer searches that rule out candidate Gram matrices,
+    which a Lean proof would have to reproduce.
