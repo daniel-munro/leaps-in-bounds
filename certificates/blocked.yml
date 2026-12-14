@@ -10,9 +10,7 @@
 #
 # A search that fell short of a record belongs in notes/<family>.md, not here.
 
-- constants: [disk-covering-5, disk-covering-6, disk-covering-8, disk-covering-10,
-    disk-covering-11, disk-covering-12, disk-covering-13, disk-covering-14, disk-covering-15,
-    disk-covering-16, disk-covering-17, disk-covering-18, disk-covering-20]
+- constants: [disk-covering-5, disk-covering-6]
   bound: upper
   reason: needs-format
   checked: 2026-12-02
