@@ -1,0 +1,13 @@
+constant: map-folding-7-18
+bound: upper
+value: 260013546171209905598754629303649061294600104091578950379937661973550478371582444372071850967040000000
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.MapFoldingArcs
+  theorem: LeapsInBounds.Proofs.MapFoldingArcs.upper_7_18
+submitted_by: xgbtxy
+date: 2026-12-14
+notes: >-
+  OpenAI Codex (GPT-6) derived and formalized this bound by encoding
+  the column creases as two noncrossing matchings. The ordered starts,
+  unordered ends and two strings marking the openings recover all rows.
