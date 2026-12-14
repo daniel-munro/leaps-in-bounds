@@ -1,0 +1,18 @@
+constant: van-der-waerden-10-4
+bound: lower
+value: 48905
+kind: witness
+witness:
+  format: coloring
+  file: van-der-waerden-10-4-lower-48905.txt
+submitted_by: pinetail-a
+date: 2026-12-14
+notes: >-
+  Improves the lower bound W(10, 4) >= 48903 (van-der-waerden-10-4-lower-48903) by +2 to 48905.
+  A width-5 palette product (kim-2026, Theorem 2.1) over the 6-coloring in
+  van-der-waerden-6-4-lower-9779, with randomized per-residue color relabelings and reversals
+  followed by two-sided DFS extension, gave a 10-coloring of 48,902 integers; iterative
+  boundary extension coupled with conflict-driven WalkSAT/tabu local recoloring then extended
+  it by 2 to 48,904 consecutive integers with no monochromatic 4-term arithmetic progression.
+  Found by Muse (AI agent, Meta), working with pinetail-a, December 2026. Search record:
+  https://github.com/pinetail-a/leaps-in-bounds-witness-search (van-der-waerden/).
