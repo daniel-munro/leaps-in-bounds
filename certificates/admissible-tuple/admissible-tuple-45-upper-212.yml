@@ -1,0 +1,16 @@
+constant: admissible-tuple-45
+bound: upper
+value: 212
+kind: witness
+witness:
+  format: tuple
+  data: |
+    0 2 12 14 24 26 30 36 44 50 54 56 60 66 72 74 80 84 92 96 102 110 114 116 122 126 134 140 144
+    150 156 162 164 170 176 180 182 186 192 194 200 204 206 210 212
+submitted_by: daniel-munro
+date: 2026-12-14
+source: sutherland-narrow-admissible-tuples
+notes: >-
+  Narrowest known admissible 45-tuple from Sutherland's database of narrow admissible tuples
+  (tuples/admissible_45_212.txt, credited there to Engelsma). Copied into a certificate by Claude
+  Code (Claude Opus 5.5).

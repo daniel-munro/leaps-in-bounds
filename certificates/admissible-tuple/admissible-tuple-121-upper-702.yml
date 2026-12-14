@@ -1,0 +1,19 @@
+constant: admissible-tuple-121
+bound: upper
+value: 702
+kind: witness
+witness:
+  format: tuple
+  data: |
+    0 10 16 22 30 40 42 46 52 54 60 72 82 84 94 96 100 102 106 112 120 124 126 130 144 150 154 156
+    166 184 186 190 192 196 204 210 214 226 232 234 250 262 264 270 276 280 282 292 304 306 316 322
+    330 336 340 352 354 360 364 366 372 382 390 394 396 406 414 420 424 430 432 436 442 450 456 460
+    462 472 474 486 490 492 502 504 514 516 520 526 534 540 544 550 556 562 564 570 574 582 586 592
+    604 612 616 624 630 634 640 646 652 654 660 666 670 672 676 684 690 694 696 700 702
+submitted_by: daniel-munro
+date: 2026-12-14
+source: sutherland-narrow-admissible-tuples
+notes: >-
+  Narrowest known admissible 121-tuple from Sutherland's database of narrow admissible tuples
+  (tuples/admissible_121_702.txt, credited there to Engelsma). Copied into a certificate by Claude
+  Code (Claude Opus 5.5).

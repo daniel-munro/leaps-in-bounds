@@ -1,0 +1,17 @@
+constant: admissible-tuple-75
+bound: upper
+value: 398
+kind: witness
+witness:
+  format: tuple
+  data: |
+    0 2 6 12 18 26 32 36 48 50 56 60 62 68 78 86 90 92 102 110 116 120 126 128 138 146 152 156 158
+    168 170 182 186 188 198 200 210 212 216 222 230 236 240 246 252 258 260 266 270 278 282 288 296
+    300 302 308 312 320 326 330 336 342 348 350 356 362 366 368 372 380 386 390 392 396 398
+submitted_by: daniel-munro
+date: 2026-12-14
+source: sutherland-narrow-admissible-tuples
+notes: >-
+  Narrowest known admissible 75-tuple from Sutherland's database of narrow admissible tuples
+  (tuples/admissible_75_398.txt, credited there to Engelsma). Copied into a certificate by Claude
+  Code (Claude Opus 5.5).

@@ -1,0 +1,19 @@
+constant: admissible-tuple-123
+bound: upper
+value: 714
+kind: witness
+witness:
+  format: tuple
+  data: |
+    0 6 10 12 22 24 30 42 52 54 64 66 70 72 76 90 94 106 114 120 124 132 136 142 150 156 160 162 166
+    180 184 196 202 204 210 222 226 232 240 244 246 250 252 262 264 274 276 282 286 292 300 304 310
+    316 330 334 336 342 352 360 364 366 370 376 384 394 400 402 406 414 426 430 432 436 442 454 460
+    462 472 474 484 486 490 504 510 514 516 520 532 540 546 552 556 562 570 574 576 582 586 600 604
+    612 616 622 624 630 636 640 642 646 652 660 664 666 670 672 682 694 700 702 706 712 714
+submitted_by: daniel-munro
+date: 2026-12-14
+source: sutherland-narrow-admissible-tuples
+notes: >-
+  Narrowest known admissible 123-tuple from Sutherland's database of narrow admissible tuples
+  (tuples/admissible_123_714.txt, credited there to Engelsma). Copied into a certificate by Claude
+  Code (Claude Opus 5.5).

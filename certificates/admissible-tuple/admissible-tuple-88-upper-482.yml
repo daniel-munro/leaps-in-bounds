@@ -1,0 +1,18 @@
+constant: admissible-tuple-88
+bound: upper
+value: 482
+kind: witness
+witness:
+  format: tuple
+  data: |
+    0 6 8 20 30 32 36 38 42 48 56 60 62 72 78 80 86 92 98 102 108 116 120 126 128 132 140 146 150
+    158 168 170 176 182 188 192 198 206 210 212 216 228 230 240 242 246 260 270 272 276 282 290 296
+    300 302 308 312 318 326 336 338 342 350 360 366 368 372 378 380 392 396 402 410 416 422 426 428
+    438 440 450 452 456 462 468 470 476 480 482
+submitted_by: daniel-munro
+date: 2026-12-14
+source: sutherland-narrow-admissible-tuples
+notes: >-
+  Narrowest known admissible 88-tuple from Sutherland's database of narrow admissible tuples
+  (tuples/admissible_88_482.txt, credited there to Engelsma). Copied into a certificate by Claude
+  Code (Claude Opus 5.5).

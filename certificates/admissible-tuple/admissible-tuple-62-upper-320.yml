@@ -1,0 +1,17 @@
+constant: admissible-tuple-62
+bound: upper
+value: 320
+kind: witness
+witness:
+  format: tuple
+  data: |
+    0 8 12 14 32 38 42 48 50 54 60 68 74 78 80 90 104 108 110 120 122 132 134 138 144 152 158 162
+    164 168 174 180 182 188 192 200 204 210 218 222 224 230 234 242 248 252 258 264 270 272 278 284
+    288 290 294 300 302 308 312 314 318 320
+submitted_by: daniel-munro
+date: 2026-12-14
+source: sutherland-narrow-admissible-tuples
+notes: >-
+  Narrowest known admissible 62-tuple from Sutherland's database of narrow admissible tuples
+  (tuples/admissible_62_320.txt, credited there to Engelsma). Copied into a certificate by Claude
+  Code (Claude Opus 5.5).

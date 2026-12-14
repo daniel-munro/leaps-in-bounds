@@ -1,0 +1,19 @@
+constant: admissible-tuple-113
+bound: upper
+value: 646
+kind: witness
+witness:
+  format: tuple
+  data: |
+    0 6 12 16 18 28 30 42 46 48 52 60 66 70 72 82 88 90 96 100 108 112 118 130 132 136 138 142 150
+    156 166 172 186 192 196 198 202 208 210 220 222 226 238 240 250 252 268 270 276 280 282 286 298
+    306 312 318 328 340 342 346 348 352 360 370 376 378 382 390 396 402 408 412 418 420 426 430 436
+    438 448 450 460 462 468 472 480 486 490 496 502 508 510 516 522 528 546 550 552 556 562 576 580
+    588 592 598 600 606 612 616 618 628 640 642 646
+submitted_by: daniel-munro
+date: 2026-12-14
+source: sutherland-narrow-admissible-tuples
+notes: >-
+  Narrowest known admissible 113-tuple from Sutherland's database of narrow admissible tuples
+  (tuples/admissible_113_646.txt, credited there to Engelsma). Copied into a certificate by Claude
+  Code (Claude Opus 5.5).

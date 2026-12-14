@@ -1,0 +1,17 @@
+constant: admissible-tuple-68
+bound: upper
+value: 356
+kind: witness
+witness:
+  format: tuple
+  data: |
+    0 2 6 14 20 26 30 32 36 42 44 50 54 62 72 74 84 92 96 102 110 114 116 120 126 132 134 140 146
+    152 156 162 170 174 176 182 186 194 200 204 212 222 224 230 236 240 246 252 264 266 270 272 282
+    284 296 300 302 306 312 314 324 326 330 336 344 350 354 356
+submitted_by: daniel-munro
+date: 2026-12-14
+source: sutherland-narrow-admissible-tuples
+notes: >-
+  Narrowest known admissible 68-tuple from Sutherland's database of narrow admissible tuples
+  (tuples/admissible_68_356.txt, credited there to Engelsma). Copied into a certificate by Claude
+  Code (Claude Opus 5.5).

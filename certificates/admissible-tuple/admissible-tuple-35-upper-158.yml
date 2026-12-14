@@ -1,0 +1,16 @@
+constant: admissible-tuple-35
+bound: upper
+value: 158
+kind: witness
+witness:
+  format: tuple
+  data: |
+    0 2 6 12 18 20 26 30 38 42 48 56 60 62 68 72 80 86 90 96 102 108 110 116 122 126 128 132 138 140
+    146 150 152 156 158
+submitted_by: daniel-munro
+date: 2026-12-14
+source: sutherland-narrow-admissible-tuples
+notes: >-
+  Narrowest known admissible 35-tuple from Sutherland's database of narrow admissible tuples
+  (tuples/admissible_35_158.txt, credited there to Engelsma). Copied into a certificate by Claude
+  Code (Claude Opus 5.5).

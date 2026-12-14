@@ -1,0 +1,16 @@
+constant: admissible-tuple-34
+bound: upper
+value: 156
+kind: witness
+witness:
+  format: tuple
+  data: |
+    0 4 10 16 18 24 28 36 40 46 54 58 60 66 70 78 84 88 94 100 106 108 114 120 124 126 130 136 138
+    144 148 150 154 156
+submitted_by: daniel-munro
+date: 2026-12-14
+source: sutherland-narrow-admissible-tuples
+notes: >-
+  Narrowest known admissible 34-tuple from Sutherland's database of narrow admissible tuples
+  (tuples/admissible_34_156.txt, credited there to Engelsma). Copied into a certificate by Claude
+  Code (Claude Opus 5.5).

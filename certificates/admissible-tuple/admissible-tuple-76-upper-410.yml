@@ -1,0 +1,17 @@
+constant: admissible-tuple-76
+bound: upper
+value: 410
+kind: witness
+witness:
+  format: tuple
+  data: |
+    0 12 14 18 24 30 38 44 48 60 62 68 72 74 80 90 98 102 104 114 122 128 132 138 140 150 158 164
+    168 170 180 182 194 198 200 210 212 222 224 228 234 242 248 252 258 264 270 272 278 282 290 294
+    300 308 312 314 320 324 332 338 342 348 354 360 362 368 374 378 380 384 392 398 402 404 408 410
+submitted_by: daniel-munro
+date: 2026-12-14
+source: sutherland-narrow-admissible-tuples
+notes: >-
+  Narrowest known admissible 76-tuple from Sutherland's database of narrow admissible tuples
+  (tuples/admissible_76_410.txt, credited there to Engelsma). Copied into a certificate by Claude
+  Code (Claude Opus 5.5).

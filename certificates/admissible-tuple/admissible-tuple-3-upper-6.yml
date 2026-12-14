@@ -1,0 +1,14 @@
+constant: admissible-tuple-3
+bound: upper
+value: 6
+kind: witness
+witness:
+  format: tuple
+  data: '0 4 6'
+submitted_by: daniel-munro
+date: 2026-12-14
+source: sutherland-narrow-admissible-tuples
+notes: >-
+  Narrowest known admissible 3-tuple from Sutherland's database of narrow admissible tuples
+  (tuples/admissible_3_6.txt, credited there to Engelsma). Copied into a certificate by Claude
+  Code (Claude Opus 5.5).

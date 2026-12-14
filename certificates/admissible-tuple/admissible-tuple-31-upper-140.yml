@@ -1,0 +1,16 @@
+constant: admissible-tuple-31
+bound: upper
+value: 140
+kind: witness
+witness:
+  format: tuple
+  data: |
+    0 2 8 12 20 24 30 38 42 44 50 54 62 68 72 78 84 90 92 98 104 108 110 114 120 122 128 132 134 138
+    140
+submitted_by: daniel-munro
+date: 2026-12-14
+source: sutherland-narrow-admissible-tuples
+notes: >-
+  Narrowest known admissible 31-tuple from Sutherland's database of narrow admissible tuples
+  (tuples/admissible_31_140.txt, credited there to Engelsma). Copied into a certificate by Claude
+  Code (Claude Opus 5.5).

@@ -1,0 +1,20 @@
+constant: admissible-tuple-143
+bound: upper
+value: 848
+kind: witness
+witness:
+  format: tuple
+  data: |
+    0 6 8 20 30 32 36 38 42 48 50 56 60 66 72 86 92 98 102 108 116 120 122 126 140 146 156 162 168
+    170 186 188 192 198 206 212 218 230 240 246 248 252 266 270 272 276 290 296 302 308 312 330 332
+    336 338 342 350 360 368 372 378 380 396 402 408 410 416 422 426 428 438 440 450 452 456 462 468
+    476 482 492 498 500 506 510 512 518 528 536 540 542 552 560 566 570 576 578 582 588 602 608 618
+    620 630 632 636 638 648 650 662 666 668 680 686 690 696 702 708 710 716 720 728 732 738 746 750
+    752 758 762 770 776 786 792 798 800 806 816 822 830 836 840 842 846 848
+submitted_by: daniel-munro
+date: 2026-12-14
+source: sutherland-narrow-admissible-tuples
+notes: >-
+  Narrowest known admissible 143-tuple from Sutherland's database of narrow admissible tuples
+  (tuples/admissible_143_848.txt, credited there to Engelsma). Copied into a certificate by Claude
+  Code (Claude Opus 5.5).

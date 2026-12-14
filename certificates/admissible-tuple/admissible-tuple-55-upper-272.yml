@@ -1,0 +1,17 @@
+constant: admissible-tuple-55
+bound: upper
+value: 272
+kind: witness
+witness:
+  format: tuple
+  data: |
+    0 2 6 12 20 26 30 32 42 56 60 62 72 74 84 86 90 96 104 110 114 116 120 126 132 134 140 144 152
+    156 162 170 174 176 182 186 194 200 204 210 216 222 224 230 236 240 242 246 252 254 260 264 266
+    270 272
+submitted_by: daniel-munro
+date: 2026-12-14
+source: sutherland-narrow-admissible-tuples
+notes: >-
+  Narrowest known admissible 55-tuple from Sutherland's database of narrow admissible tuples
+  (tuples/admissible_55_272.txt, credited there to Engelsma). Copied into a certificate by Claude
+  Code (Claude Opus 5.5).

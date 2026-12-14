@@ -1,0 +1,20 @@
+constant: admissible-tuple-145
+bound: upper
+value: 864
+kind: witness
+witness:
+  format: tuple
+  data: |
+    0 8 12 18 20 24 32 38 42 48 54 68 74 84 90 92 98 104 110 120 122 132 140 144 150 152 158 162 174
+    180 182 194 204 210 218 222 224 228 242 248 252 258 260 270 272 284 288 294 302 308 314 318 320
+    330 332 348 350 354 360 362 374 378 384 390 392 398 404 414 434 438 440 444 452 468 474 480 482
+    488 494 500 512 518 522 528 530 540 552 554 558 560 570 582 584 588 594 600 612 614 620 624 638
+    642 644 650 662 668 672 678 684 690 692 698 704 710 714 720 722 728 734 738 750 752 764 768 770
+    774 780 782 788 792 794 798 804 812 818 822 824 830 840 848 852 854 858 860 864
+submitted_by: daniel-munro
+date: 2026-12-14
+source: sutherland-narrow-admissible-tuples
+notes: >-
+  Narrowest known admissible 145-tuple from Sutherland's database of narrow admissible tuples
+  (tuples/admissible_145_864.txt, credited there to Engelsma). Copied into a certificate by Claude
+  Code (Claude Opus 5.5).

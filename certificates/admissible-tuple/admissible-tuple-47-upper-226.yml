@@ -1,0 +1,16 @@
+constant: admissible-tuple-47
+bound: upper
+value: 226
+kind: witness
+witness:
+  format: tuple
+  data: |
+    0 4 6 12 16 30 34 40 42 46 52 54 60 66 70 72 76 82 84 90 94 96 112 114 130 132 136 142 144 150
+    154 156 166 172 174 180 184 186 192 196 202 210 214 216 220 222 226
+submitted_by: daniel-munro
+date: 2026-12-14
+source: sutherland-narrow-admissible-tuples
+notes: >-
+  Narrowest known admissible 47-tuple from Sutherland's database of narrow admissible tuples
+  (tuples/admissible_47_226.txt, credited there to Engelsma). Copied into a certificate by Claude
+  Code (Claude Opus 5.5).

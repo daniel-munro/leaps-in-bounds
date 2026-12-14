@@ -1,0 +1,20 @@
+constant: admissible-tuple-142
+bound: upper
+value: 842
+kind: witness
+witness:
+  format: tuple
+  data: |
+    0 2 14 24 26 30 32 36 42 44 50 54 60 66 80 86 92 96 102 110 114 116 120 134 140 150 156 162 164
+    180 182 186 192 200 206 212 224 234 240 242 246 260 264 266 270 284 290 296 302 306 324 326 330
+    332 336 344 354 362 366 372 374 390 396 402 404 410 416 420 422 432 434 444 446 450 456 462 470
+    476 486 492 494 500 504 506 512 522 530 534 536 546 554 560 564 570 572 576 582 596 602 612 614
+    624 626 630 632 642 644 656 660 662 674 680 684 690 696 702 704 710 714 722 726 732 740 744 746
+    752 756 764 770 780 786 792 794 800 810 816 824 830 834 836 840 842
+submitted_by: daniel-munro
+date: 2026-12-14
+source: sutherland-narrow-admissible-tuples
+notes: >-
+  Narrowest known admissible 142-tuple from Sutherland's database of narrow admissible tuples
+  (tuples/admissible_142_842.txt, credited there to Engelsma). Copied into a certificate by Claude
+  Code (Claude Opus 5.5).

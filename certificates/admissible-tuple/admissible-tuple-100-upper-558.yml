@@ -1,0 +1,18 @@
+constant: admissible-tuple-100
+bound: upper
+value: 558
+kind: witness
+witness:
+  format: tuple
+  data: |
+    0 6 12 22 28 40 42 46 48 52 60 66 70 82 88 90 96 106 108 118 120 126 130 132 136 138 148 160 162
+    166 172 178 186 192 196 208 210 216 220 222 228 238 246 250 252 262 270 280 286 288 292 298 306
+    312 318 328 330 342 346 348 358 360 370 372 376 382 390 396 400 402 406 412 420 426 430 438 442
+    448 456 460 462 468 472 480 496 502 508 510 516 522 526 528 532 538 540 546 550 552 556 558
+submitted_by: daniel-munro
+date: 2026-12-14
+source: sutherland-narrow-admissible-tuples
+notes: >-
+  Narrowest known admissible 100-tuple from Sutherland's database of narrow admissible tuples
+  (tuples/admissible_100_558.txt, credited there to Engelsma). Copied into a certificate by Claude
+  Code (Claude Opus 5.5).

@@ -1,0 +1,21 @@
+constant: admissible-tuple-151
+bound: upper
+value: 908
+kind: witness
+witness:
+  format: tuple
+  data: |
+    0 6 8 18 20 26 32 42 60 66 68 80 90 92 96 98 102 108 110 116 120 126 132 146 152 158 162 168 176
+    180 182 186 200 206 216 222 228 230 246 248 252 258 266 272 278 290 300 306 308 312 326 330 332
+    336 350 356 362 368 372 390 392 396 398 402 410 420 428 432 438 440 456 462 468 470 476 482 486
+    488 498 500 510 512 516 522 528 536 542 552 558 560 566 570 572 578 588 596 600 602 612 620 626
+    630 636 638 642 648 662 668 678 680 690 692 696 698 708 710 722 726 728 740 746 750 756 762 768
+    770 776 780 788 792 798 806 810 812 818 822 830 836 846 852 858 860 866 876 882 890 896 900 902
+    906 908
+submitted_by: daniel-munro
+date: 2026-12-14
+source: sutherland-narrow-admissible-tuples
+notes: >-
+  Narrowest known admissible 151-tuple from Sutherland's database of narrow admissible tuples
+  (tuples/admissible_151_908.txt, credited there to Engelsma). Copied into a certificate by Claude
+  Code (Claude Opus 5.5).

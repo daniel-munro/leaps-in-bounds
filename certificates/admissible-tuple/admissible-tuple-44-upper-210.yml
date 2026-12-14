@@ -1,0 +1,16 @@
+constant: admissible-tuple-44
+bound: upper
+value: 210
+kind: witness
+witness:
+  format: tuple
+  data: |
+    0 10 12 22 24 28 34 42 48 52 54 58 64 70 72 78 82 90 94 100 108 112 114 120 124 132 138 142 148
+    154 160 162 168 174 178 180 184 190 192 198 202 204 208 210
+submitted_by: daniel-munro
+date: 2026-12-14
+source: sutherland-narrow-admissible-tuples
+notes: >-
+  Narrowest known admissible 44-tuple from Sutherland's database of narrow admissible tuples
+  (tuples/admissible_44_210.txt, credited there to Engelsma). Copied into a certificate by Claude
+  Code (Claude Opus 5.5).

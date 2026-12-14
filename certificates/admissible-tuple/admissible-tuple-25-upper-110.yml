@@ -1,0 +1,14 @@
+constant: admissible-tuple-25
+bound: upper
+value: 110
+kind: witness
+witness:
+  format: tuple
+  data: '0 8 12 14 20 24 32 38 42 48 54 60 62 68 74 78 80 84 90 92 98 102 104 108 110'
+submitted_by: daniel-munro
+date: 2026-12-14
+source: sutherland-narrow-admissible-tuples
+notes: >-
+  Narrowest known admissible 25-tuple from Sutherland's database of narrow admissible tuples
+  (tuples/admissible_25_110.txt, credited there to Engelsma). Copied into a certificate by Claude
+  Code (Claude Opus 5.5).

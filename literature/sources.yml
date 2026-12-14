@@ -9827,3 +9827,127 @@ hashimoto-2026-sphere-packing:
   url: "https://github.com/ramuza0113-sketch/sphere-packing-3pt-lean4"
   doi: "https://doi.org/10.5281/zenodo.25161938"
   added_by: ramuza0113-sketch
+
+sutherland-narrow-admissible-tuples:
+  string: "A. V. Sutherland, Narrow admissible tuples: bounds on H(k), database of the narrowest known admissible k-tuples for k ≤ 5000 (MIT, started for Polymath8 in 2013; retrieved 2026-12-13)."
+  date: "2026-12-13"
+  url: "https://math.mit.edu/~primegaps/"
+  notes: "Gives one tuple per k, with the submitter and a date, which is 2013-06-27 for every tuple imported from Engelsma's tables, so it doesn't date earlier records. Calls H(2), H(3) and H(4) classical and marks k ≤ 342 optimal."
+  added_by: daniel-munro
+
+oeis-a008407-admissible:
+  string: "OEIS A008407: Minimal difference s(n) between beginning and end of n consecutive large primes (n-tuplet) permitted by divisibility considerations (retrieved 2026-12-13)."
+  date: "2026-12-13"
+  url: "https://oeis.org/A008407"
+  notes: "Its b-file lists H(k) for k ≤ 342, from Engelsma's exhaustive search."
+  added_by: daniel-munro
+
+clark-jarvis-2001:
+  string: "D. A. Clark and N. C. Jarvis, Dense admissible sequences, Mathematics of Computation 70 (2001) 1713–1718."
+  date: "2001-03-22"
+  doi: "https://doi.org/10.1090/S0025-5718-01-01348-5"
+  notes: "Table 1 lists ρ*(x), the most elements of an admissible sequence in an interval of length x, for x ≤ 1050, which gives H(k) for k ≤ 171 (H(k + 1) is the x listed for ρ*(x) = k). Received 5 August 1996, published electronically 22 March 2001; the computation is from Jarvis's 1996 master's thesis (Brigham Young University), which wasn't read."
+  added_by: daniel-munro
+
+engelsma-2003-k-tuples:
+  string: "T. J. Engelsma, K-Tuples: findings using an exhaustive search (web page, opertech.com, last updated 15 October 2003; Internet Archive snapshot of 2003-10-15)."
+  date: "2003-10-15"
+  url: "https://web.archive.org/web/20031015213448/http://www.opertech.com/primes/k-tuples.html"
+  notes: "Lists the minimum width w = H(k) + 1 for every k ≤ 330, with all min-width k-tuples identified by exhaustive search for k ≤ 305, and the widths of tuples found so far for 306 ≤ k ≤ 330. The earliest archived version of the page; for k ≤ 171 the exact values were already in Clark and Jarvis (2001). Engelsma's exhaustive search is unpublished, but Polymath8a (arXiv:1402.0811v1, Section 3.8) relies on it and OEIS A008407 lists it."
+  added_by: daniel-munro
+
+engelsma-2006-k-tuples:
+  string: "T. J. Engelsma, K-tuple summary table, as of 10 August 2006 (opertech.com/primes/summary.txt; Internet Archive snapshot of 2006-08-13)."
+  date: "2006-08-10"
+  url: "https://web.archive.org/web/20060813083137/http://www.opertech.com/primes/summary.txt"
+  notes: "For each width w up to 41741, the largest k known to fit and the first width found for each k, which gives H(k) ≤ w - 1 for every k ≤ 4505. The earliest archived version of the table."
+  added_by: daniel-munro
+
+engelsma-2006b-k-tuples:
+  string: "T. J. Engelsma, K-tuple summary table, as of 4 October 2006 (opertech.com/primes/summary.txt; Internet Archive snapshot of 2006-10-16)."
+  date: "2006-10-04"
+  url: "https://web.archive.org/web/20061016200322/http://www.opertech.com/primes/summary.txt"
+  added_by: daniel-munro
+
+engelsma-2008-k-tuples:
+  string: "T. J. Engelsma, K-tuple Permissible Patterns, update history: 8 October 2008, 'Completed exhaustive search thru 2203' (opertech.com/primes/updates.html; Internet Archive)."
+  date: "2008-10-08"
+  url: "https://web.archive.org/web/2019/http://www.opertech.com/primes/updates.html"
+  notes: "Exhaustive search through width 2203 settles H(k) for k ≤ 325 (H(325) = 2200). The update history begins in December 2005 and doesn't say when the search passed widths below 2203, so the k for which this date is late aren't known."
+  added_by: daniel-munro
+
+engelsma-2009a-k-tuples:
+  string: "T. J. Engelsma, K-tuple Permissible Patterns, update history: 7 January 2009, 'Completed exhaustive search thru 2263' (opertech.com/primes/updates.html; Internet Archive)."
+  date: "2009-01-07"
+  url: "https://web.archive.org/web/2019/http://www.opertech.com/primes/updates.html"
+  notes: "Settles H(k) for k ≤ 334 (H(334) = 2262)."
+  added_by: daniel-munro
+
+engelsma-2009b-k-tuples:
+  string: "T. J. Engelsma, K-tuple Permissible Patterns, update history: 1 February 2009, 'Completed exhaustive search thru 2303' (opertech.com/primes/updates.html; Internet Archive)."
+  date: "2009-02-01"
+  url: "https://web.archive.org/web/2019/http://www.opertech.com/primes/updates.html"
+  notes: "Settles H(k) for k ≤ 339 (H(339) = 2300)."
+  added_by: daniel-munro
+
+engelsma-2009c-k-tuples:
+  string: "T. J. Engelsma, K-tuple Permissible Patterns, update history: 7 February 2009, 'Completed exhaustive search thru 2311' (opertech.com/primes/updates.html; Internet Archive)."
+  date: "2009-02-07"
+  url: "https://web.archive.org/web/2019/http://www.opertech.com/primes/updates.html"
+  notes: "Settles H(340) = 2310."
+  added_by: daniel-munro
+
+engelsma-2009d-k-tuples:
+  string: "T. J. Engelsma, K-tuple Permissible Patterns, update history: 1 May 2009, 'Raised lower bound from 2405 to 2529' (opertech.com/primes/updates.html; Internet Archive)."
+  date: "2009-05-01"
+  url: "https://web.archive.org/web/2019/http://www.opertech.com/primes/updates.html"
+  notes: "The home page states that π(x + 2529) - π(x) = π(2529) = 369 is verified as the maximum density, so no 370 admissible integers lie within a width of 2529. Polymath8a (arXiv:1402.0811v1, Section 3.9.2) states the resulting bound as Engelsma's H(370) ≥ 2530."
+  added_by: daniel-munro
+
+engelsma-2009e-k-tuples:
+  string: "T. J. Engelsma, K-tuple Permissible Patterns, update history: 2 June 2009, 'Added width of 2655 to verified widths' (opertech.com/primes/updates.html; Internet Archive)."
+  date: "2009-06-02"
+  url: "https://web.archive.org/web/2019/http://www.opertech.com/primes/updates.html"
+  notes: "Verifies π(x + 2655) - π(x) = π(2655) = 384 as the maximum density. Polymath8a (arXiv:1402.0811v1, Section 3.9.2) states the resulting bound as Engelsma's H(385) ≥ 2656."
+  added_by: daniel-munro
+
+engelsma-2009f-k-tuples:
+  string: "T. J. Engelsma, K-tuple Permissible Patterns (web page, opertech.com, last updated 12 September 2009; Internet Archive), with its summary table as of 12 September 2009."
+  date: "2009-09-12"
+  url: "https://web.archive.org/web/20101129054201/http://www.opertech.com/primes/k-tuples.html"
+  notes: "Exhaustive search through width 2331 identifies all minimum-width k-tuples for k ≤ 342 (H(342) = 2328). The summary table of the same date (https://web.archive.org/web/20091121181745/http://www.opertech.com/primes/summary.txt) gives H(1000) ≤ 7802. The update history says the exhaustive search reached width 2331 on 12 September 2009."
+  added_by: daniel-munro
+
+sutherland-2013-admissible-5000:
+  string: "A. V. Sutherland, admissible 5000-tuple of diameter 46806, in Narrow admissible tuples: bounds on H(k) (MIT database, entry dated 2013-07-02)."
+  date: "2013-07-02"
+  url: "https://math.mit.edu/~primegaps/tuples/admissible_5000_46806.txt"
+  added_by: daniel-munro
+
+sutherland-2013-admissible-1783:
+  string: "A. V. Sutherland, admissible 1783-tuple of diameter 14950, Polymath8 (2013-08-17), recorded in the Polymath wiki's Timeline of prime gap bounds."
+  date: "2013-08-17"
+  url: "https://web.archive.org/web/20210715221328/http://michaelnielsen.org/polymath1/index.php?title=Timeline_of_prime_gap_bounds"
+  notes: "The tuple is at https://math.mit.edu/~primegaps/tuples/admissible_1783_14950.txt, whose database entry carries the import date 2013-06-27."
+  added_by: daniel-munro
+
+polymath-wiki-narrow-tuples-2013:
+  string: "Polymath wiki, Finding narrow admissible tuples, revision of 2 September 2013 (Benchmarks tables; Internet Archive)."
+  date: "2013-09-02"
+  url: "https://web.archive.org/web/20130902134036/http://michaelnielsen.org/polymath1/index.php?title=Finding_narrow_admissible_tuples"
+  notes: "Lower bounds by partitioning (k = 632 and 1000) and by inclusion-exclusion with exhaustive sieving (k = 1783, 2000 and 5000), computed by Polymath8 participants. Unchanged in the page's last revision (12 July 2015). The bounds for k = 632, 1000 and 1783 are also stated in Polymath8a (arXiv:1402.0811v1, Table 6 and Section 3.9.2)."
+  added_by: daniel-munro
+
+sutherland-partition-bounds:
+  string: "A. V. Sutherland, Lower bounds on H(k) for 342 < k ≤ 4,000,000 by partitioning (partition_bounds_342_plus_4000000.txt, MIT), linked from the Polymath wiki's Finding narrow admissible tuples page from its revision of 2 September 2013."
+  date: "2013-09-02"
+  url: "https://math.mit.edu/~drew/partition_bounds_342_plus_4000000.txt"
+  notes: "Read in its current version (retrieved 2026-12-13); the earliest Internet Archive copy is from 2019. Dated by the wiki revision that links it. Its entries for k = 343 (2330) and k = 1000 (6806) are below the bounds Polymath8a gives in February 2014 (2334 and 6810), consistent with that date. Computed by the partition method of Polymath8a (arXiv:1402.0811v1, Section 3.9.2), from Engelsma's exact values."
+  added_by: daniel-munro
+
+polymath-2014-zhang-v1:
+  string: "D.H.J. Polymath, New equidistribution estimates of Zhang type, and bounded gaps between primes, arXiv:1402.0811v1 (2014); Algebra & Number Theory 8 (2014) 2067–2199."
+  date: "2014-02-04"
+  url: "https://arxiv.org/abs/1402.0811v1"
+  notes: "Section 3 on narrow admissible tuples is in arXiv v1. Section 3.9.2 derives H(343) ≥ 2334 by a case analysis of Engelsma's 16 optimal 342-tuples."
+  added_by: daniel-munro

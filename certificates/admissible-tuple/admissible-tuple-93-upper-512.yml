@@ -1,0 +1,18 @@
+constant: admissible-tuple-93
+bound: upper
+value: 512
+kind: witness
+witness:
+  format: tuple
+  data: |
+    0 2 6 14 20 24 36 42 44 50 60 62 72 74 80 84 86 90 92 102 114 116 120 126 132 140 146 150 162
+    164 170 174 176 182 192 200 204 206 216 224 234 240 242 246 252 260 266 272 282 296 300 302 312
+    314 324 326 330 336 344 350 354 356 360 366 374 380 384 392 396 402 410 414 416 422 426 434 444
+    450 456 462 464 470 476 480 482 486 492 494 500 504 506 510 512
+submitted_by: daniel-munro
+date: 2026-12-14
+source: sutherland-narrow-admissible-tuples
+notes: >-
+  Narrowest known admissible 93-tuple from Sutherland's database of narrow admissible tuples
+  (tuples/admissible_93_512.txt, credited there to Engelsma). Copied into a certificate by Claude
+  Code (Claude Opus 5.5).

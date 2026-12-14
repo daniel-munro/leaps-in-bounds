@@ -1,0 +1,19 @@
+constant: admissible-tuple-120
+bound: upper
+value: 692
+kind: witness
+witness:
+  format: tuple
+  data: |
+    0 6 12 20 30 32 36 42 44 50 62 72 74 84 86 90 92 96 102 110 114 116 120 134 140 144 146 156 174
+    176 180 182 186 194 200 204 216 222 224 240 252 254 260 266 270 272 282 294 296 306 312 320 326
+    330 342 344 350 354 356 362 372 380 384 386 396 404 410 414 420 422 426 432 440 446 450 452 462
+    464 476 480 482 492 494 504 506 510 516 524 530 534 540 546 552 554 560 564 572 576 582 594 602
+    606 614 620 624 630 636 642 644 650 656 660 662 666 674 680 684 686 690 692
+submitted_by: daniel-munro
+date: 2026-12-14
+source: sutherland-narrow-admissible-tuples
+notes: >-
+  Narrowest known admissible 120-tuple from Sutherland's database of narrow admissible tuples
+  (tuples/admissible_120_692.txt, credited there to Engelsma). Copied into a certificate by Claude
+  Code (Claude Opus 5.5).

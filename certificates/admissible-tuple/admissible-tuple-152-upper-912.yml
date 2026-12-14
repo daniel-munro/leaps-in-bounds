@@ -1,0 +1,21 @@
+constant: admissible-tuple-152
+bound: upper
+value: 912
+kind: witness
+witness:
+  format: tuple
+  data: |
+    0 4 10 12 22 24 30 36 46 64 70 72 84 94 96 100 102 106 112 114 120 124 130 136 150 156 162 166
+    172 180 184 186 190 204 210 220 226 232 234 250 252 256 262 270 276 282 294 304 310 312 316 330
+    334 336 340 354 360 366 372 376 394 396 400 402 406 414 424 432 436 442 444 460 466 472 474 480
+    486 490 492 502 504 514 516 520 526 532 540 546 556 562 564 570 574 576 582 592 600 604 606 616
+    624 630 634 640 642 646 652 666 672 682 684 694 696 700 702 712 714 726 730 732 744 750 754 760
+    766 772 774 780 784 792 796 802 810 814 816 822 826 834 840 850 856 862 864 870 880 886 894 900
+    904 906 910 912
+submitted_by: daniel-munro
+date: 2026-12-14
+source: sutherland-narrow-admissible-tuples
+notes: >-
+  Narrowest known admissible 152-tuple from Sutherland's database of narrow admissible tuples
+  (tuples/admissible_152_912.txt, credited there to Engelsma). Copied into a certificate by Claude
+  Code (Claude Opus 5.5).

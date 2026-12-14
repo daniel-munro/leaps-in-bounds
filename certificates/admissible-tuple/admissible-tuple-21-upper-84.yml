@@ -1,0 +1,14 @@
+constant: admissible-tuple-21
+bound: upper
+value: 84
+kind: witness
+witness:
+  format: tuple
+  data: '0 4 6 10 12 16 24 30 34 40 42 46 52 54 60 66 70 72 76 82 84'
+submitted_by: daniel-munro
+date: 2026-12-14
+source: sutherland-narrow-admissible-tuples
+notes: >-
+  Narrowest known admissible 21-tuple from Sutherland's database of narrow admissible tuples
+  (tuples/admissible_21_84.txt, credited there to Engelsma). Copied into a certificate by Claude
+  Code (Claude Opus 5.5).

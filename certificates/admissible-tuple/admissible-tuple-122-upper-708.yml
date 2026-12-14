@@ -1,0 +1,19 @@
+constant: admissible-tuple-122
+bound: upper
+value: 708
+kind: witness
+witness:
+  format: tuple
+  data: |
+    0 6 16 22 28 36 46 48 52 58 60 66 78 88 90 100 102 106 108 112 118 126 130 132 136 150 156 160
+    162 172 190 192 196 198 202 210 216 220 232 238 240 256 268 270 276 282 286 288 298 310 312 322
+    328 336 342 346 358 360 366 370 372 378 388 396 400 402 412 420 426 430 436 438 442 448 456 462
+    466 468 478 480 492 496 498 508 510 520 522 526 532 540 546 550 556 562 568 570 576 580 588 592
+    598 610 618 622 630 636 640 646 652 658 660 666 672 676 678 682 690 696 700 702 706 708
+submitted_by: daniel-munro
+date: 2026-12-14
+source: sutherland-narrow-admissible-tuples
+notes: >-
+  Narrowest known admissible 122-tuple from Sutherland's database of narrow admissible tuples
+  (tuples/admissible_122_708.txt, credited there to Engelsma). Copied into a certificate by Claude
+  Code (Claude Opus 5.5).

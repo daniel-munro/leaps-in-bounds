@@ -1,0 +1,14 @@
+constant: admissible-tuple-11
+bound: upper
+value: 36
+kind: witness
+witness:
+  format: tuple
+  data: '0 4 6 10 16 18 24 28 30 34 36'
+submitted_by: daniel-munro
+date: 2026-12-14
+source: sutherland-narrow-admissible-tuples
+notes: >-
+  Narrowest known admissible 11-tuple from Sutherland's database of narrow admissible tuples
+  (tuples/admissible_11_36.txt, credited there to Engelsma). Copied into a certificate by Claude
+  Code (Claude Opus 5.5).

@@ -1,0 +1,20 @@
+constant: admissible-tuple-131
+bound: upper
+value: 774
+kind: witness
+witness:
+  format: tuple
+  data: |
+    0 4 6 10 12 16 24 34 40 42 46 52 60 66 70 72 76 82 84 90 94 96 100 112 114 130 136 142 144 150
+    154 160 166 172 174 180 186 192 196 202 214 220 222 226 240 244 250 252 264 270 276 280 282 294
+    304 306 310 312 324 334 336 342 346 352 364 370 376 382 384 390 396 402 412 420 424 426 430 450
+    460 466 472 474 480 486 490 502 504 510 514 516 532 534 544 546 550 556 562 570 576 580 592 594
+    604 606 612 616 622 636 640 642 646 654 660 670 682 684 690 702 706 712 714 720 724 732 742 744
+    754 760 766 772 774
+submitted_by: daniel-munro
+date: 2026-12-14
+source: sutherland-narrow-admissible-tuples
+notes: >-
+  Narrowest known admissible 131-tuple from Sutherland's database of narrow admissible tuples
+  (tuples/admissible_131_774.txt, credited there to Engelsma). Copied into a certificate by Claude
+  Code (Claude Opus 5.5).

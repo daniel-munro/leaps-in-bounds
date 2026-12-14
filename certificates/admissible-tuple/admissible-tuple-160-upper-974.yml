@@ -1,0 +1,21 @@
+constant: admissible-tuple-160
+bound: upper
+value: 974
+kind: witness
+witness:
+  format: tuple
+  data: |
+    0 2 8 14 18 30 32 38 42 44 48 62 74 80 84 90 92 98 104 108 114 120 132 134 140 150 164 168 170
+    174 182 192 198 200 212 218 228 234 242 248 252 260 270 272 282 288 290 294 302 312 314 318 324
+    330 344 350 354 360 368 372 374 378 380 392 398 402 410 420 422 428 438 444 450 458 462 464 470
+    482 498 504 510 512 522 524 534 542 548 552 554 560 564 578 582 588 590 594 602 608 612 620 624
+    630 632 644 654 660 662 668 678 690 692 702 704 708 714 720 728 734 744 750 758 762 764 770 780
+    788 792 798 800 812 818 822 828 834 840 854 858 860 864 872 878 884 888 890 900 902 912 918 920
+    924 930 932 938 942 948 954 962 968 972 974
+submitted_by: daniel-munro
+date: 2026-12-14
+source: sutherland-narrow-admissible-tuples
+notes: >-
+  Narrowest known admissible 160-tuple from Sutherland's database of narrow admissible tuples
+  (tuples/admissible_160_974.txt, credited there to Engelsma). Copied into a certificate by Claude
+  Code (Claude Opus 5.5).

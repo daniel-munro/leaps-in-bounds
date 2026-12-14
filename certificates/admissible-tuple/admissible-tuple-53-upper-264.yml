@@ -1,0 +1,16 @@
+constant: admissible-tuple-53
+bound: upper
+value: 264
+kind: witness
+witness:
+  format: tuple
+  data: |
+    0 10 12 16 22 24 30 36 42 52 54 60 64 66 70 82 94 96 100 102 112 114 120 126 130 136 142 144 154
+    156 162 166 180 184 186 190 192 196 204 210 214 220 222 226 232 234 240 246 250 252 256 262 264
+submitted_by: daniel-munro
+date: 2026-12-14
+source: sutherland-narrow-admissible-tuples
+notes: >-
+  Narrowest known admissible 53-tuple from Sutherland's database of narrow admissible tuples
+  (tuples/admissible_53_264.txt, credited there to Engelsma). Copied into a certificate by Claude
+  Code (Claude Opus 5.5).

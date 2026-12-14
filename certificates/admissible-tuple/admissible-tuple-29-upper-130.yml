@@ -1,0 +1,15 @@
+constant: admissible-tuple-29
+bound: upper
+value: 130
+kind: witness
+witness:
+  format: tuple
+  data: |
+    0 4 10 12 16 22 24 30 36 42 46 52 54 60 64 66 70 72 82 94 96 100 102 112 114 120 124 126 130
+submitted_by: daniel-munro
+date: 2026-12-14
+source: sutherland-narrow-admissible-tuples
+notes: >-
+  Narrowest known admissible 29-tuple from Sutherland's database of narrow admissible tuples
+  (tuples/admissible_29_130.txt, credited there to Engelsma). Copied into a certificate by Claude
+  Code (Claude Opus 5.5).

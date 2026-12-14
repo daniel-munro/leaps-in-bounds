@@ -1,0 +1,21 @@
+constant: admissible-tuple-158
+bound: upper
+value: 960
+kind: witness
+witness:
+  format: tuple
+  data: |
+    0 4 6 16 18 24 28 30 34 48 60 66 70 76 78 84 90 94 100 106 120 126 136 144 150 154 156 160 168
+    178 184 186 190 198 204 214 220 226 228 234 238 246 258 268 274 276 280 288 298 300 304 310 316
+    330 336 340 346 354 358 360 366 378 384 388 396 406 408 414 424 430 436 444 448 450 456 468 484
+    490 496 498 508 510 520 528 534 538 540 546 550 564 568 574 576 580 588 594 598 606 610 616 618
+    630 640 646 648 654 664 676 678 688 690 694 696 700 706 708 714 720 730 736 744 750 756 766 774
+    778 784 786 798 804 814 820 826 840 844 846 850 858 864 870 874 876 886 888 898 904 906 910 916
+    918 924 928 934 940 948 954 958 960
+submitted_by: daniel-munro
+date: 2026-12-14
+source: sutherland-narrow-admissible-tuples
+notes: >-
+  Narrowest known admissible 158-tuple from Sutherland's database of narrow admissible tuples
+  (tuples/admissible_158_960.txt, credited there to Engelsma). Copied into a certificate by Claude
+  Code (Claude Opus 5.5).

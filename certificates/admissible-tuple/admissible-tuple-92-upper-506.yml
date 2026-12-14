@@ -1,0 +1,18 @@
+constant: admissible-tuple-92
+bound: upper
+value: 506
+kind: witness
+witness:
+  format: tuple
+  data: |
+    0 2 12 20 24 30 32 44 54 56 60 62 66 72 80 84 86 96 102 104 110 116 122 126 132 140 144 150 152
+    156 164 170 174 182 192 194 200 206 212 216 222 230 234 236 240 252 254 264 266 270 284 294 296
+    300 306 314 320 324 326 332 336 342 350 360 362 366 374 384 390 392 396 402 404 416 420 426 434
+    440 446 450 452 462 464 474 476 480 486 492 494 500 504 506
+submitted_by: daniel-munro
+date: 2026-12-14
+source: sutherland-narrow-admissible-tuples
+notes: >-
+  Narrowest known admissible 92-tuple from Sutherland's database of narrow admissible tuples
+  (tuples/admissible_92_506.txt, credited there to Engelsma). Copied into a certificate by Claude
+  Code (Claude Opus 5.5).

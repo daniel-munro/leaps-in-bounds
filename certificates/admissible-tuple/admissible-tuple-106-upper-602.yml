@@ -1,0 +1,19 @@
+constant: admissible-tuple-106
+bound: upper
+value: 602
+kind: witness
+witness:
+  format: tuple
+  data: |
+    0 2 12 14 26 30 32 36 44 50 54 56 66 72 74 80 84 92 96 102 114 116 120 122 126 134 140 150 156
+    170 176 180 182 186 192 194 204 206 210 222 224 234 236 252 254 260 264 266 270 282 290 296 302
+    312 324 326 330 332 336 344 354 360 362 366 374 380 386 392 396 402 404 410 414 420 422 432 434
+    444 446 452 456 464 470 474 480 486 492 494 500 506 512 530 534 536 540 546 560 564 572 576 582
+    584 590 596 600 602
+submitted_by: daniel-munro
+date: 2026-12-14
+source: sutherland-narrow-admissible-tuples
+notes: >-
+  Narrowest known admissible 106-tuple from Sutherland's database of narrow admissible tuples
+  (tuples/admissible_106_602.txt, credited there to Engelsma). Copied into a certificate by Claude
+  Code (Claude Opus 5.5).

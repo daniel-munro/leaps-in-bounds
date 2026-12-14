@@ -1,0 +1,18 @@
+constant: admissible-tuple-80
+bound: upper
+value: 432
+kind: witness
+witness:
+  format: tuple
+  data: |
+    0 6 10 12 22 34 36 40 46 52 60 66 70 82 84 90 94 96 102 112 120 124 126 136 144 150 154 160 162
+    172 180 186 190 192 202 204 216 220 222 232 234 244 246 250 256 264 270 274 280 286 292 294 300
+    304 312 316 322 330 334 336 342 346 354 360 364 370 376 382 384 390 396 400 402 406 414 420 424
+    426 430 432
+submitted_by: daniel-munro
+date: 2026-12-14
+source: sutherland-narrow-admissible-tuples
+notes: >-
+  Narrowest known admissible 80-tuple from Sutherland's database of narrow admissible tuples
+  (tuples/admissible_80_432.txt, credited there to Engelsma). Copied into a certificate by Claude
+  Code (Claude Opus 5.5).

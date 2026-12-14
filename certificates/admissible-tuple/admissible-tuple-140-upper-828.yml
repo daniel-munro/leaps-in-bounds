@@ -1,0 +1,20 @@
+constant: admissible-tuple-140
+bound: upper
+value: 828
+kind: witness
+witness:
+  format: tuple
+  data: |
+    0 10 12 16 18 22 28 30 36 40 46 52 66 72 78 82 88 96 100 102 106 120 126 136 142 148 150 166 168
+    172 178 186 192 198 210 220 226 228 232 246 250 252 256 270 276 282 288 292 310 312 316 318 322
+    330 340 348 352 358 360 376 382 388 390 396 402 406 408 418 420 430 432 436 442 448 456 462 472
+    478 480 486 490 492 498 508 516 520 522 532 540 546 550 556 558 562 568 582 588 598 600 610 612
+    616 618 628 630 642 646 648 660 666 670 676 682 688 690 696 700 708 712 718 726 730 732 738 742
+    750 756 766 772 778 780 786 796 802 810 816 820 822 826 828
+submitted_by: daniel-munro
+date: 2026-12-14
+source: sutherland-narrow-admissible-tuples
+notes: >-
+  Narrowest known admissible 140-tuple from Sutherland's database of narrow admissible tuples
+  (tuples/admissible_140_828.txt, credited there to Engelsma). Copied into a certificate by Claude
+  Code (Claude Opus 5.5).

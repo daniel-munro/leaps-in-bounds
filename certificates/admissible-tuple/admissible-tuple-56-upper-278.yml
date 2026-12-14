@@ -1,0 +1,17 @@
+constant: admissible-tuple-56
+bound: upper
+value: 278
+kind: witness
+witness:
+  format: tuple
+  data: |
+    0 6 8 12 18 26 32 36 38 48 62 66 68 78 80 90 92 96 102 110 116 120 122 126 132 138 140 146 150
+    158 162 168 176 180 182 188 192 200 206 210 216 222 228 230 236 242 246 248 252 258 260 266 270
+    272 276 278
+submitted_by: daniel-munro
+date: 2026-12-14
+source: sutherland-narrow-admissible-tuples
+notes: >-
+  Narrowest known admissible 56-tuple from Sutherland's database of narrow admissible tuples
+  (tuples/admissible_56_278.txt, credited there to Engelsma). Copied into a certificate by Claude
+  Code (Claude Opus 5.5).

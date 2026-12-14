@@ -1,0 +1,16 @@
+constant: admissible-tuple-38
+bound: upper
+value: 176
+kind: witness
+witness:
+  format: tuple
+  data: |
+    0 8 14 18 20 24 30 36 38 44 48 56 60 66 74 78 80 86 90 98 104 108 114 120 126 128 134 140 144
+    146 150 156 158 164 168 170 174 176
+submitted_by: daniel-munro
+date: 2026-12-14
+source: sutherland-narrow-admissible-tuples
+notes: >-
+  Narrowest known admissible 38-tuple from Sutherland's database of narrow admissible tuples
+  (tuples/admissible_38_176.txt, credited there to Engelsma). Copied into a certificate by Claude
+  Code (Claude Opus 5.5).

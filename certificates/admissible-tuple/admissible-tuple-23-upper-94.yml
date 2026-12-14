@@ -1,0 +1,14 @@
+constant: admissible-tuple-23
+bound: upper
+value: 94
+kind: witness
+witness:
+  format: tuple
+  data: '0 4 10 12 18 22 24 28 34 40 42 48 52 54 60 64 70 78 82 84 88 90 94'
+submitted_by: daniel-munro
+date: 2026-12-14
+source: sutherland-narrow-admissible-tuples
+notes: >-
+  Narrowest known admissible 23-tuple from Sutherland's database of narrow admissible tuples
+  (tuples/admissible_23_94.txt, credited there to Engelsma). Copied into a certificate by Claude
+  Code (Claude Opus 5.5).

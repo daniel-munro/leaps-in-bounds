@@ -1,0 +1,20 @@
+constant: admissible-tuple-146
+bound: upper
+value: 872
+kind: witness
+witness:
+  format: tuple
+  data: |
+    0 6 14 20 24 30 32 42 50 56 60 62 66 72 74 80 84 86 90 102 116 120 126 132 134 140 144 146 150
+    156 162 164 176 182 186 192 204 210 212 216 230 234 242 254 260 266 270 272 276 284 294 296 300
+    302 314 324 326 332 336 350 354 360 366 372 374 380 384 386 392 414 416 420 426 440 450 452 456
+    462 464 476 480 492 494 500 504 506 522 524 534 536 540 542 552 560 566 570 582 584 594 596 602
+    606 612 626 630 632 636 644 650 660 672 674 680 690 696 702 704 710 714 722 732 734 744 756 762
+    764 770 780 786 792 794 800 806 812 816 822 830 834 836 842 846 854 860 864 870 872
+submitted_by: daniel-munro
+date: 2026-12-14
+source: sutherland-narrow-admissible-tuples
+notes: >-
+  Narrowest known admissible 146-tuple from Sutherland's database of narrow admissible tuples
+  (tuples/admissible_146_872.txt, credited there to Engelsma). Copied into a certificate by Claude
+  Code (Claude Opus 5.5).

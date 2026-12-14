@@ -769,6 +769,15 @@ witness:
 
 The checker finds every lattice vector `v` with `vᵀ G v < m`, and every `xᵢ - xⱼ + v` that short, by a Fincke–Pohst enumeration in floating point, widened by far more than its rounding error, and checks each candidate exactly. It bounds the density below with interval arithmetic. The density of an optimal packing involves `π`, so round it down, in the tenth significant figure, say. Henry Cohn's [table of sphere packing density bounds](https://cohn.mit.edu/sphere-packing/) links to its data at [MIT DSpace](https://dspace.mit.edu/handle/1721.1/153311), including `recordpackings.toml`, which gives record packings in this form, with integral Gram matrices.
 
+### Narrow admissible tuples: `admissible-tuple-{k}`
+
+Formal statements are in [`formal/LeapsInBounds/Statements/AdmissibleTuple.lean`](../formal/LeapsInBounds/Statements/AdmissibleTuple.lean). A set of natural numbers is admissible if, for every prime `p`, some residue class modulo `p` contains none of them:
+
+- `LowerBound k L` means `H(k) >= L`: every admissible set of `k` natural numbers has two elements at least `L` apart.
+- `UpperBound k L` means `H(k) <= L`: some admissible set of `k` natural numbers lies in `0, …, L`.
+
+Witnesses can certify upper bounds only. A witness for `H(k) <= L` uses `format: tuple`: `k` distinct integers from `0` to `L`, separated by whitespace or commas, that miss a residue class modulo every prime `p <= k` (larger primes can't be covered by `k` integers). For example, `'0 2 6 8 12'` for `H(5) <= 12`. Andrew Sutherland's [database of narrow admissible tuples](https://math.mit.edu/~primegaps/) has the narrowest known tuple for every `k <= 5000`.
+
 ## Checking locally
 
 To run the checkers on certificates, give their IDs:

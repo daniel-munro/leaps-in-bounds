@@ -1,0 +1,19 @@
+constant: admissible-tuple-104
+bound: upper
+value: 590
+kind: witness
+witness:
+  format: tuple
+  data: |
+    0 2 14 18 20 24 32 38 42 44 54 60 62 68 72 80 84 90 102 104 108 110 114 122 128 138 144 158 164
+    168 170 174 180 182 192 194 198 210 212 222 224 240 242 248 252 254 258 270 278 284 290 300 312
+    314 318 320 324 332 342 348 350 354 362 368 374 380 384 390 392 398 402 408 410 420 422 432 434
+    440 444 452 458 462 468 474 480 482 488 494 500 518 522 524 528 534 548 552 560 564 570 572 578
+    584 588 590
+submitted_by: daniel-munro
+date: 2026-12-14
+source: sutherland-narrow-admissible-tuples
+notes: >-
+  Narrowest known admissible 104-tuple from Sutherland's database of narrow admissible tuples
+  (tuples/admissible_104_590.txt, credited there to Engelsma). Copied into a certificate by Claude
+  Code (Claude Opus 5.5).

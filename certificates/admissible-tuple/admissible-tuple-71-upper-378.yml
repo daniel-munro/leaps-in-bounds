@@ -1,0 +1,17 @@
+constant: admissible-tuple-71
+bound: upper
+value: 378
+kind: witness
+witness:
+  format: tuple
+  data: |
+    0 8 12 14 18 24 30 32 38 42 44 54 60 68 78 80 84 92 98 102 108 110 114 120 122 128 134 140 144
+    150 164 168 170 180 192 194 198 210 212 218 222 224 228 234 242 252 254 260 264 278 284 288 290
+    294 302 312 318 320 324 330 332 338 344 348 350 354 362 368 372 374 378
+submitted_by: daniel-munro
+date: 2026-12-14
+source: sutherland-narrow-admissible-tuples
+notes: >-
+  Narrowest known admissible 71-tuple from Sutherland's database of narrow admissible tuples
+  (tuples/admissible_71_378.txt, credited there to Engelsma). Copied into a certificate by Claude
+  Code (Claude Opus 5.5).

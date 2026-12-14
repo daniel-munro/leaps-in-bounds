@@ -791,3 +791,19 @@ sphere-packing:
   parameters: [n]
   parameter_values: [[[1, 24]]]
   added_by: ramuza0113-sketch
+
+admissible-tuple:
+  name: "Narrow admissible tuples"
+  description: "A set of integers is admissible if, for every prime $p$, it misses at least one residue class modulo $p$. Only primes $p \\le k$ matter for a set of $k$ integers. $H(k)$ is the smallest diameter, the difference between the largest and smallest elements, of an admissible set of $k$ integers. The prime $k$-tuples conjecture says that every admissible set occurs infinitely often as a pattern of primes $n + h_1, \\ldots, n + h_k$, so $H(k)$ would be the narrowest window that holds $k$ primes infinitely often. Zhang, Maynard and the Polymath8 project proved that some admissible $k$-tuple contains at least two primes infinitely often for each $k$ above an explicit threshold, so that $\\liminf (p_{n+1} - p_n) \\le H(k)$, giving $246 = H(50)$ as the current bound on gaps between primes that occur infinitely often. Upper bounds come from constructions, by sieving and local optimization, and lower bounds from exhaustive search, for $k \\le 342$, and from sieve inequalities."
+  external_ids:
+    mathworld: PrimeConstellation
+    msc: 11N05
+    oeis: A008407
+    wikipedia_en: Prime_k-tuple
+  display_type: sequence
+  id_template: "admissible-tuple-{k}"
+  name_template: "Narrowest admissible ${k}$-tuple $H({k})$"
+  description_template: "The smallest diameter of a set of ${k}$ integers that misses at least one residue class modulo every prime."
+  parameters: [k]
+  parameter_values: [[[2, 400]], [632], [1000], [1783], [2000], [5000]]
+  added_by: daniel-munro

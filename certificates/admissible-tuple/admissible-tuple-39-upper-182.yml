@@ -1,0 +1,16 @@
+constant: admissible-tuple-39
+bound: upper
+value: 182
+kind: witness
+witness:
+  format: tuple
+  data: |
+    0 6 14 20 24 26 30 36 42 44 50 54 62 66 72 80 84 86 92 96 104 110 114 120 126 132 134 140 146
+    150 152 156 162 164 170 174 176 180 182
+submitted_by: daniel-munro
+date: 2026-12-14
+source: sutherland-narrow-admissible-tuples
+notes: >-
+  Narrowest known admissible 39-tuple from Sutherland's database of narrow admissible tuples
+  (tuples/admissible_39_182.txt, credited there to Engelsma). Copied into a certificate by Claude
+  Code (Claude Opus 5.5).

@@ -1,0 +1,21 @@
+constant: admissible-tuple-153
+bound: upper
+value: 926
+kind: witness
+witness:
+  format: tuple
+  data: |
+    0 2 6 14 20 24 30 32 42 44 54 62 66 74 80 84 90 96 104 110 114 126 132 146 150 152 156 170 180
+    182 186 192 194 206 212 224 230 234 236 240 252 264 266 272 282 284 290 296 300 306 312 314 324
+    326 332 336 350 354 356 360 362 366 374 380 384 390 392 396 402 404 410 416 420 422 426 462 464
+    500 504 506 510 516 522 524 530 534 536 542 546 552 560 564 570 572 590 594 600 602 612 614 620
+    626 630 636 642 644 654 656 660 662 674 686 690 692 696 702 704 720 726 732 734 740 744 746 756
+    770 774 776 780 794 800 810 812 816 822 830 836 842 846 852 860 864 872 882 884 894 896 902 906
+    912 920 924 926
+submitted_by: daniel-munro
+date: 2026-12-14
+source: sutherland-narrow-admissible-tuples
+notes: >-
+  Narrowest known admissible 153-tuple from Sutherland's database of narrow admissible tuples
+  (tuples/admissible_153_926.txt, credited there to Engelsma). Copied into a certificate by Claude
+  Code (Claude Opus 5.5).

@@ -1,0 +1,20 @@
+constant: admissible-tuple-135
+bound: upper
+value: 804
+kind: witness
+witness:
+  format: tuple
+  data: |
+    0 6 20 24 26 30 44 54 56 60 66 68 74 80 86 98 104 110 114 126 138 140 144 146 156 158 164 174
+    180 186 188 198 200 206 210 224 228 230 234 236 240 248 254 258 264 266 270 276 278 284 290 296
+    300 306 336 338 368 374 378 384 390 396 398 404 408 410 416 420 426 434 438 440 444 446 450 464
+    468 474 476 486 488 494 500 504 510 516 518 528 530 534 536 548 560 564 566 570 576 578 588 594
+    600 606 608 618 620 630 644 648 650 654 668 674 684 686 690 696 704 710 716 720 726 734 738 746
+    756 758 768 770 776 780 786 794 798 800 804
+submitted_by: daniel-munro
+date: 2026-12-14
+source: sutherland-narrow-admissible-tuples
+notes: >-
+  Narrowest known admissible 135-tuple from Sutherland's database of narrow admissible tuples
+  (tuples/admissible_135_804.txt, credited there to Engelsma). Copied into a certificate by Claude
+  Code (Claude Opus 5.5).

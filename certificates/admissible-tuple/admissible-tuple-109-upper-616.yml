@@ -1,0 +1,19 @@
+constant: admissible-tuple-109
+bound: upper
+value: 616
+kind: witness
+witness:
+  format: tuple
+  data: |
+    0 4 10 12 16 22 24 36 40 42 54 60 64 66 70 84 94 100 102 106 112 114 120 126 130 136 142 144 154
+    156 166 180 186 190 192 196 204 214 220 222 226 232 234 240 246 256 264 270 274 276 282 292 304
+    310 312 322 330 334 336 340 346 352 364 366 372 376 390 394 396 402 406 414 420 424 430 432 442
+    444 450 460 466 472 480 484 486 502 504 516 520 522 526 532 534 544 546 550 562 564 570 574 576
+    582 586 600 604 606 610 612 616
+submitted_by: daniel-munro
+date: 2026-12-14
+source: sutherland-narrow-admissible-tuples
+notes: >-
+  Narrowest known admissible 109-tuple from Sutherland's database of narrow admissible tuples
+  (tuples/admissible_109_616.txt, credited there to Engelsma). Copied into a certificate by Claude
+  Code (Claude Opus 5.5).

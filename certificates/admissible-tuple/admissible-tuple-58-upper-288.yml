@@ -1,0 +1,17 @@
+constant: admissible-tuple-58
+bound: upper
+value: 288
+kind: witness
+witness:
+  format: tuple
+  data: |
+    0 6 10 16 18 22 28 36 42 46 48 58 72 76 78 88 90 100 102 106 112 120 126 130 132 136 142 148 150
+    156 160 168 172 178 186 190 192 198 202 210 216 220 226 232 238 240 246 252 256 258 262 268 270
+    276 280 282 286 288
+submitted_by: daniel-munro
+date: 2026-12-14
+source: sutherland-narrow-admissible-tuples
+notes: >-
+  Narrowest known admissible 58-tuple from Sutherland's database of narrow admissible tuples
+  (tuples/admissible_58_288.txt, credited there to Engelsma). Copied into a certificate by Claude
+  Code (Claude Opus 5.5).

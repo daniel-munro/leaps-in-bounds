@@ -1,0 +1,20 @@
+constant: admissible-tuple-141
+bound: upper
+value: 840
+kind: witness
+witness:
+  format: tuple
+  data: |
+    0 12 22 24 28 30 34 40 42 48 52 58 64 78 84 90 94 100 108 112 114 118 132 138 148 154 160 162
+    178 180 184 190 198 204 210 222 232 238 240 244 258 262 264 268 282 288 294 300 304 322 324 328
+    330 334 342 352 360 364 370 372 388 394 400 402 408 414 418 420 430 432 442 444 448 454 460 468
+    474 484 490 492 498 502 504 510 520 528 532 534 544 552 558 562 568 570 574 580 594 600 610 612
+    622 624 628 630 640 642 654 658 660 672 678 682 688 694 700 702 708 712 720 724 730 738 742 744
+    750 754 762 768 778 784 790 792 798 808 814 822 828 832 834 838 840
+submitted_by: daniel-munro
+date: 2026-12-14
+source: sutherland-narrow-admissible-tuples
+notes: >-
+  Narrowest known admissible 141-tuple from Sutherland's database of narrow admissible tuples
+  (tuples/admissible_141_840.txt, credited there to Engelsma). Copied into a certificate by Claude
+  Code (Claude Opus 5.5).

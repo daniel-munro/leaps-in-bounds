@@ -1,0 +1,18 @@
+constant: admissible-tuple-83
+bound: upper
+value: 450
+kind: witness
+witness:
+  format: tuple
+  data: |
+    0 4 10 12 18 24 28 30 40 42 52 54 58 64 70 78 84 88 100 102 108 112 114 120 130 138 142 144 154
+    162 168 172 178 180 184 190 198 204 208 210 220 234 238 240 250 252 264 268 270 274 282 288 292
+    298 304 310 312 322 330 334 340 348 352 354 360 364 372 378 382 388 394 400 402 408 418 420 424
+    432 438 442 444 448 450
+submitted_by: daniel-munro
+date: 2026-12-14
+source: sutherland-narrow-admissible-tuples
+notes: >-
+  Narrowest known admissible 83-tuple from Sutherland's database of narrow admissible tuples
+  (tuples/admissible_83_450.txt, credited there to Engelsma). Copied into a certificate by Claude
+  Code (Claude Opus 5.5).

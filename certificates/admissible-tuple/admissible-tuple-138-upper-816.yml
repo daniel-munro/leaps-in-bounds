@@ -1,0 +1,20 @@
+constant: admissible-tuple-138
+bound: upper
+value: 816
+kind: witness
+witness:
+  format: tuple
+  data: |
+    0 4 6 10 16 24 30 40 46 48 54 60 70 76 84 88 94 96 100 108 114 118 126 130 136 138 144 150 156
+    160 166 178 180 184 196 198 208 210 214 216 226 228 238 244 258 264 268 270 276 280 286 294 304
+    306 310 318 328 334 336 340 346 348 354 364 370 378 384 390 394 396 406 408 418 420 424 430 436
+    438 444 450 466 468 474 478 486 496 504 508 510 514 516 534 538 544 550 556 570 574 576 580 594
+    598 600 606 616 628 634 640 648 654 658 660 676 678 684 690 700 706 720 724 726 730 738 744 748
+    754 760 774 780 786 790 796 798 804 808 810 814 816
+submitted_by: daniel-munro
+date: 2026-12-14
+source: sutherland-narrow-admissible-tuples
+notes: >-
+  Narrowest known admissible 138-tuple from Sutherland's database of narrow admissible tuples
+  (tuples/admissible_138_816.txt, credited there to Engelsma). Copied into a certificate by Claude
+  Code (Claude Opus 5.5).

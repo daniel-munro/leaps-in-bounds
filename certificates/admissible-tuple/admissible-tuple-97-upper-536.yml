@@ -1,0 +1,18 @@
+constant: admissible-tuple-97
+bound: upper
+value: 536
+kind: witness
+witness:
+  format: tuple
+  data: |
+    0 6 18 20 24 26 30 38 44 48 60 66 68 74 84 86 96 98 104 108 110 114 116 126 138 140 144 150 156
+    164 170 174 186 188 194 198 200 206 216 224 228 230 240 248 258 264 266 270 276 284 290 296 306
+    308 320 324 326 336 338 348 350 354 360 368 374 378 380 384 390 398 404 408 416 420 426 434 438
+    440 446 450 458 474 480 486 488 494 500 504 506 510 516 518 524 528 530 534 536
+submitted_by: daniel-munro
+date: 2026-12-14
+source: sutherland-narrow-admissible-tuples
+notes: >-
+  Narrowest known admissible 97-tuple from Sutherland's database of narrow admissible tuples
+  (tuples/admissible_97_536.txt, credited there to Engelsma). Copied into a certificate by Claude
+  Code (Claude Opus 5.5).

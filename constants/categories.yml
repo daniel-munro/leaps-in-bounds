@@ -45,6 +45,11 @@
   families:
     - debruijn-newman
 
+- msc: "11N"
+  name: "Multiplicative number theory"
+  families:
+    - admissible-tuple
+
 - msc: "49Q"
   name: "Manifolds and measure-geometric topics"
   families:

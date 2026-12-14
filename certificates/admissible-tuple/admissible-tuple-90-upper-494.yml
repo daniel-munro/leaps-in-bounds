@@ -1,0 +1,18 @@
+constant: admissible-tuple-90
+bound: upper
+value: 494
+kind: witness
+witness:
+  format: tuple
+  data: |
+    0 8 12 18 20 32 42 44 48 50 54 60 68 72 74 84 90 92 98 104 110 114 120 128 132 138 140 144 152
+    158 162 170 180 182 188 194 200 204 210 218 222 224 228 240 242 252 254 258 272 282 284 288 294
+    302 308 312 314 320 324 330 338 348 350 354 362 372 378 380 384 390 392 404 408 414 422 428 434
+    438 440 450 452 462 464 468 474 480 482 488 492 494
+submitted_by: daniel-munro
+date: 2026-12-14
+source: sutherland-narrow-admissible-tuples
+notes: >-
+  Narrowest known admissible 90-tuple from Sutherland's database of narrow admissible tuples
+  (tuples/admissible_90_494.txt, credited there to Engelsma). Copied into a certificate by Claude
+  Code (Claude Opus 5.5).

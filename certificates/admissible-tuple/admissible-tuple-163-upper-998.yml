@@ -1,0 +1,21 @@
+constant: admissible-tuple-163
+bound: upper
+value: 998
+kind: witness
+witness:
+  format: tuple
+  data: |
+    0 2 6 12 18 20 30 38 42 48 56 62 68 80 86 90 96 108 110 116 122 126 132 138 140 146 152 156 158
+    168 170 182 188 192 198 200 210 212 216 222 228 240 242 248 270 272 276 278 282 290 300 306 308
+    326 338 342 348 356 360 368 378 380 390 392 396 398 402 410 416 420 422 426 438 452 458 462 476
+    480 482 486 488 500 506 510 528 530 546 548 552 558 566 572 576 578 590 600 602 606 608 612 618
+    620 630 632 642 650 656 662 668 686 696 698 702 710 716 720 728 732 738 746 756 762 768 770 776
+    782 786 798 800 810 812 816 822 828 836 840 852 858 860 866 870 872 878 888 896 900 906 920 926
+    930 936 938 942 948 950 966 968 972 980 990 992 996 998
+submitted_by: daniel-munro
+date: 2026-12-14
+source: sutherland-narrow-admissible-tuples
+notes: >-
+  Narrowest known admissible 163-tuple from Sutherland's database of narrow admissible tuples
+  (tuples/admissible_163_998.txt, credited there to Engelsma). Copied into a certificate by Claude
+  Code (Claude Opus 5.5).

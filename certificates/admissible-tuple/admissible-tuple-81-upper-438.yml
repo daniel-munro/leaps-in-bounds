@@ -1,0 +1,18 @@
+constant: admissible-tuple-81
+bound: upper
+value: 438
+kind: witness
+witness:
+  format: tuple
+  data: |
+    0 6 12 16 18 28 40 42 46 52 58 66 72 76 88 90 96 100 102 108 118 126 130 132 142 150 156 160 166
+    168 178 186 192 196 198 208 210 222 226 228 238 240 250 252 256 262 270 276 280 286 292 298 300
+    306 310 318 322 328 336 340 342 348 352 360 366 370 376 382 388 390 396 402 406 408 412 420 426
+    430 432 436 438
+submitted_by: daniel-munro
+date: 2026-12-14
+source: sutherland-narrow-admissible-tuples
+notes: >-
+  Narrowest known admissible 81-tuple from Sutherland's database of narrow admissible tuples
+  (tuples/admissible_81_438.txt, credited there to Engelsma). Copied into a certificate by Claude
+  Code (Claude Opus 5.5).

@@ -1,0 +1,16 @@
+constant: admissible-tuple-36
+bound: upper
+value: 162
+kind: witness
+witness:
+  format: tuple
+  data: |
+    0 4 6 10 16 22 24 30 34 42 46 52 60 64 66 72 76 84 90 94 100 106 112 114 120 126 130 132 136 142
+    144 150 154 156 160 162
+submitted_by: daniel-munro
+date: 2026-12-14
+source: sutherland-narrow-admissible-tuples
+notes: >-
+  Narrowest known admissible 36-tuple from Sutherland's database of narrow admissible tuples
+  (tuples/admissible_36_162.txt, credited there to Engelsma). Copied into a certificate by Claude
+  Code (Claude Opus 5.5).

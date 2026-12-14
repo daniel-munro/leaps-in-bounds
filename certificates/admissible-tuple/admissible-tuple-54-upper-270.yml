@@ -1,0 +1,17 @@
+constant: admissible-tuple-54
+bound: upper
+value: 270
+kind: witness
+witness:
+  format: tuple
+  data: |
+    0 4 10 18 24 28 30 40 54 58 60 70 72 82 84 88 94 102 108 112 114 118 124 130 132 138 142 150 154
+    160 168 172 174 180 184 192 198 202 208 214 220 222 228 234 238 240 244 250 252 258 262 264 268
+    270
+submitted_by: daniel-munro
+date: 2026-12-14
+source: sutherland-narrow-admissible-tuples
+notes: >-
+  Narrowest known admissible 54-tuple from Sutherland's database of narrow admissible tuples
+  (tuples/admissible_54_270.txt, credited there to Engelsma). Copied into a certificate by Claude
+  Code (Claude Opus 5.5).

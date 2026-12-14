@@ -1,0 +1,21 @@
+constant: admissible-tuple-150
+bound: upper
+value: 902
+kind: witness
+witness:
+  format: tuple
+  data: |
+    0 2 12 14 20 26 36 54 60 62 74 84 86 90 92 96 102 104 110 114 120 126 140 146 152 156 162 170
+    174 176 180 194 200 210 216 222 224 240 242 246 252 260 266 272 284 294 300 302 306 320 324 326
+    330 344 350 356 362 366 384 386 390 392 396 404 414 422 426 432 434 450 456 462 464 470 476 480
+    482 492 494 504 506 510 516 522 530 536 546 552 554 560 564 566 572 582 590 594 596 606 614 620
+    624 630 632 636 642 656 662 672 674 684 686 690 692 702 704 716 720 722 734 740 744 750 756 762
+    764 770 774 782 786 792 800 804 806 812 816 824 830 840 846 852 854 860 870 876 884 890 894 896
+    900 902
+submitted_by: daniel-munro
+date: 2026-12-14
+source: sutherland-narrow-admissible-tuples
+notes: >-
+  Narrowest known admissible 150-tuple from Sutherland's database of narrow admissible tuples
+  (tuples/admissible_150_902.txt, credited there to Engelsma). Copied into a certificate by Claude
+  Code (Claude Opus 5.5).

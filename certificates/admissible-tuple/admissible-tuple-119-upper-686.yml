@@ -1,0 +1,19 @@
+constant: admissible-tuple-119
+bound: upper
+value: 686
+kind: witness
+witness:
+  format: tuple
+  data: |
+    0 6 14 24 26 30 36 38 44 56 66 68 78 80 84 86 90 96 104 108 110 114 128 134 138 140 150 168 170
+    174 176 180 188 194 198 210 216 218 234 246 248 254 260 264 266 276 288 290 300 306 314 320 324
+    336 338 344 348 350 356 366 374 378 380 390 398 404 408 414 416 420 426 434 440 444 446 456 458
+    470 474 476 486 488 498 500 504 510 518 524 528 534 540 546 548 554 558 566 570 576 588 596 600
+    608 614 618 624 630 636 638 644 650 654 656 660 668 674 678 680 684 686
+submitted_by: daniel-munro
+date: 2026-12-14
+source: sutherland-narrow-admissible-tuples
+notes: >-
+  Narrowest known admissible 119-tuple from Sutherland's database of narrow admissible tuples
+  (tuples/admissible_119_686.txt, credited there to Engelsma). Copied into a certificate by Claude
+  Code (Claude Opus 5.5).

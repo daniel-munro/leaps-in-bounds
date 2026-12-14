@@ -1,0 +1,16 @@
+constant: admissible-tuple-48
+bound: upper
+value: 236
+kind: witness
+witness:
+  format: tuple
+  data: |
+    0 6 8 14 18 24 26 48 50 54 56 60 66 68 74 78 80 84 90 96 98 104 110 116 120 126 134 138 144 150
+    158 164 168 176 180 186 188 194 200 204 206 210 216 224 228 230 234 236
+submitted_by: daniel-munro
+date: 2026-12-14
+source: sutherland-narrow-admissible-tuples
+notes: >-
+  Narrowest known admissible 48-tuple from Sutherland's database of narrow admissible tuples
+  (tuples/admissible_48_236.txt, credited there to Engelsma). Copied into a certificate by Claude
+  Code (Claude Opus 5.5).

@@ -1,0 +1,16 @@
+constant: admissible-tuple-33
+bound: upper
+value: 152
+kind: witness
+witness:
+  format: tuple
+  data: |
+    0 6 12 14 20 24 32 36 42 50 54 56 62 66 74 80 84 90 96 102 104 110 116 120 122 126 132 134 140
+    144 146 150 152
+submitted_by: daniel-munro
+date: 2026-12-14
+source: sutherland-narrow-admissible-tuples
+notes: >-
+  Narrowest known admissible 33-tuple from Sutherland's database of narrow admissible tuples
+  (tuples/admissible_33_152.txt, credited there to Engelsma). Copied into a certificate by Claude
+  Code (Claude Opus 5.5).

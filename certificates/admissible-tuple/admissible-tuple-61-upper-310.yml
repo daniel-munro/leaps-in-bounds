@@ -1,0 +1,17 @@
+constant: admissible-tuple-61
+bound: upper
+value: 310
+kind: witness
+witness:
+  format: tuple
+  data: |
+    0 6 10 12 22 24 34 36 40 42 52 54 64 66 70 72 76 90 94 96 100 112 114 120 124 132 136 142 150
+    154 156 162 166 174 180 184 190 196 202 204 210 216 226 232 234 240 244 246 250 252 262 274 276
+    282 286 292 294 300 304 306 310
+submitted_by: daniel-munro
+date: 2026-12-14
+source: sutherland-narrow-admissible-tuples
+notes: >-
+  Narrowest known admissible 61-tuple from Sutherland's database of narrow admissible tuples
+  (tuples/admissible_61_310.txt, credited there to Engelsma). Copied into a certificate by Claude
+  Code (Claude Opus 5.5).

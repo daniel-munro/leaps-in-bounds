@@ -12,6 +12,7 @@ from ..errors import CertificateError
 from ..family import Family
 from ..generator import GeneratorOutput, generated_witness
 from . import (
+    admissible_tuple,
     binary_code,
     book_ramsey,
     busy_beaver,
@@ -98,6 +99,7 @@ FAMILIES: dict[str, Family] = {
     **ternary_covering_code.FAMILIES,
     **nonoverlapping_code.FAMILIES,
     **zarankiewicz.FAMILIES,
+    **admissible_tuple.FAMILIES,
 }
 
 

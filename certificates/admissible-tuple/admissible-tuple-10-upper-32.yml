@@ -1,0 +1,14 @@
+constant: admissible-tuple-10
+bound: upper
+value: 32
+kind: witness
+witness:
+  format: tuple
+  data: '0 2 6 12 14 20 24 26 30 32'
+submitted_by: daniel-munro
+date: 2026-12-14
+source: sutherland-narrow-admissible-tuples
+notes: >-
+  Narrowest known admissible 10-tuple from Sutherland's database of narrow admissible tuples
+  (tuples/admissible_10_32.txt, credited there to Engelsma). Copied into a certificate by Claude
+  Code (Claude Opus 5.5).

@@ -1,0 +1,14 @@
+constant: admissible-tuple-15
+bound: upper
+value: 56
+kind: witness
+witness:
+  format: tuple
+  data: '0 6 8 14 20 24 26 30 36 38 44 48 50 54 56'
+submitted_by: daniel-munro
+date: 2026-12-14
+source: sutherland-narrow-admissible-tuples
+notes: >-
+  Narrowest known admissible 15-tuple from Sutherland's database of narrow admissible tuples
+  (tuples/admissible_15_56.txt, credited there to Engelsma). Copied into a certificate by Claude
+  Code (Claude Opus 5.5).

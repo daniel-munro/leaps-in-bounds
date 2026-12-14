@@ -1,0 +1,16 @@
+constant: admissible-tuple-46
+bound: upper
+value: 216
+kind: witness
+witness:
+  format: tuple
+  data: |
+    0 4 6 16 18 28 30 34 40 48 54 58 60 64 70 76 78 84 88 96 100 106 114 118 120 126 130 138 144 148
+    154 160 166 168 174 180 184 186 190 196 198 204 208 210 214 216
+submitted_by: daniel-munro
+date: 2026-12-14
+source: sutherland-narrow-admissible-tuples
+notes: >-
+  Narrowest known admissible 46-tuple from Sutherland's database of narrow admissible tuples
+  (tuples/admissible_46_216.txt, credited there to Engelsma). Copied into a certificate by Claude
+  Code (Claude Opus 5.5).

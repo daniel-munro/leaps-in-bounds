@@ -1,0 +1,20 @@
+constant: admissible-tuple-147
+bound: upper
+value: 878
+kind: witness
+witness:
+  format: tuple
+  data: |
+    0 6 12 20 26 30 36 38 48 56 62 66 68 72 78 80 86 90 92 96 108 122 126 132 138 140 146 150 152
+    156 162 168 170 182 188 192 198 210 216 218 222 236 240 248 260 266 272 276 278 282 290 300 302
+    306 308 320 330 332 338 342 356 360 366 372 378 380 386 390 392 398 420 422 426 432 446 456 458
+    462 468 470 482 486 498 500 506 510 512 528 530 540 542 546 548 558 566 572 576 588 590 600 602
+    608 612 618 632 636 638 642 650 656 666 678 680 686 696 702 708 710 716 720 728 738 740 750 762
+    768 770 776 786 792 798 800 806 812 818 822 828 836 840 842 848 852 860 866 870 876 878
+submitted_by: daniel-munro
+date: 2026-12-14
+source: sutherland-narrow-admissible-tuples
+notes: >-
+  Narrowest known admissible 147-tuple from Sutherland's database of narrow admissible tuples
+  (tuples/admissible_147_878.txt, credited there to Engelsma). Copied into a certificate by Claude
+  Code (Claude Opus 5.5).
