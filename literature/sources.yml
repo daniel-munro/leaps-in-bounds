@@ -9809,28 +9809,10 @@ cohn-2026-11-27:
   url: "https://dspace.mit.edu/handle/1721.1/153311"
   added_by: ramuza0113-sketch
 
-li-2026-sphere-packing:
-  string: "K. Li, Global sphere-packing upper bounds in dimensions 4 to 7 via truncated Voronoi cells (commit c575eb6, 2026-11-30), Felpix-Studios/sphere-packing GitHub repository."
-  date: "2026-11-30"
-  url: "https://github.com/Felpix-Studios/sphere-packing/tree/c575eb63575aa1634cbf98afc3a47627136a9fce"
-  added_by: ramuza0113-sketch
-
 kravatskiy-2026-voronoi:
   string: "A. Kravatskiy, Ridge-weighted and penultimate Voronoi flag exterior upper bounds in dimensions 4 to 7 (2026-12-02), SpherePackings GitHub repository."
   date: "2026-12-02"
   url: "https://github.com/alexlegeartis/SpherePackings"
-  added_by: ramuza0113-sketch
-
-kravatskiy-2026-1cc7ad4:
-  string: "A. Kravatskiy, Cyclic kernel sphere-packing upper bounds with spherical shell counts in dimensions 9 and 16 (commit 1cc7ad4, 2026-12-05), SpherePackings GitHub repository."
-  date: "2026-12-05"
-  url: "https://github.com/alexlegeartis/SpherePackings/blob/1cc7ad4f543d0efdd31a91181884f4fd85186869/RESULTS.json"
-  added_by: ramuza0113-sketch
-
-kremer-2026:
-  string: "C. Kremer, Independently verified three-point semidefinite sphere-packing upper bounds (commit ce09729, 2026-12-11), calistra-labs/calistra-math-proofs GitHub repository."
-  date: "2026-12-11"
-  url: "https://github.com/calistra-labs/calistra-math-proofs/blob/ce0972911c3149c4efeb72734eaef8a7f498ef2e/sphere-packing-upper-bounds/replay_endpoints.tsv"
   added_by: ramuza0113-sketch
 
 kravatskiy-2026-cyclic:
