@@ -1,0 +1,35 @@
+constant: circle-in-square-17
+bound: upper
+value: '8.532660348'
+kind: witness
+witness:
+  format: points
+  data: |
+    1, 1
+    1, 3.000000000154
+    1, 5.000000000307
+    1, 7.532660348
+    2.548033556297, 6.266330174154
+    2.788340010196, 3.895455196435
+    3.000000000154, 1
+    4.263997667235, 7.399675416476
+    4.266330174, 2.548033556297
+    4.266330174, 5.242876836573
+    5.532660347846, 1
+    5.744320337804, 3.895455196435
+    5.984626791703, 6.266330174154
+    7.532660348, 1
+    7.532660348, 3.000000000154
+    7.532660348, 5.000000000307
+    7.532660348, 7.532660348
+submitted_by: himin397
+date: 2026-12-13
+notes: >-
+  The packing of the certificate circle-in-square-17-upper-8p532662 (Packomania's, with centers rounded to 9 decimal
+  places), with its centers refined and its side rounded up more finely. Sequential linear programming
+  on the centers and the side (each distance replaced by its linearization, which never exceeds the
+  true distance, so a step can fall short of a distance only by the solver's tolerance) moved the
+  rounded centers back to a tight packing of side about 8.53266034750; the centers were then scaled to
+  the side 8.532660348, rounded to 12 decimal places and checked in exact arithmetic. Not a new packing
+  or a new bound: the side is still slightly above the side of the tight packing. Refined by an AI
+  agent, Claude Fable 5.2, directed by himin397.

@@ -12,8 +12,7 @@
 
 - constants: [disk-covering-5, disk-covering-6, disk-covering-8, disk-covering-10,
     disk-covering-11, disk-covering-12, disk-covering-13, disk-covering-14, disk-covering-15,
-    disk-covering-16, disk-covering-17, disk-covering-18, disk-covering-20,
-    disk-covering-21, disk-covering-22, disk-covering-23, disk-covering-24]
+    disk-covering-16, disk-covering-17, disk-covering-18, disk-covering-20]
   bound: upper
   reason: needs-format
   checked: 2026-12-02
@@ -22,17 +21,6 @@
     their exact centers aren't published, so the voronoi format can't state
     them. The points format can only certify a radius rounded up from a tight
     covering's (#74). See notes/disk-covering.md for coordinate availability.
-
-- constants: [circle-in-square-10, circle-in-square-11, circle-in-square-13, circle-in-square-17,
-    circle-in-square-19, circle-in-square-21, circle-in-square-22, circle-in-square-31,
-    circle-in-square-33]
-  bound: upper
-  reason: needs-format
-  checked: 2026-11-16
-  detail: >-
-    Packomania's coordinates for these packings aren't sums of rational
-    multiples of square roots, so rounded packings certify slightly weaker
-    bounds (#72). Certifying the records needs more general exact arithmetic.
 
 - constants: [stamp-folding-19, stamp-folding-20, stamp-folding-21, stamp-folding-22, stamp-folding-23,
     stamp-folding-24, stamp-folding-25, stamp-folding-26, stamp-folding-27, stamp-folding-28,

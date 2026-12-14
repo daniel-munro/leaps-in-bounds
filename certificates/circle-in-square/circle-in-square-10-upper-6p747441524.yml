@@ -1,0 +1,28 @@
+constant: circle-in-square-10
+bound: upper
+value: '6.747441524'
+kind: witness
+witness:
+  format: points
+  data: |
+    1, 1.054489930943
+    1, 3.054489931264
+    1, 5.747441524
+    2.478851896262, 4.400965727632
+    2.999257574378, 1
+    3.747441523679, 2.854783216253
+    3.957703792525, 5.747441524
+    4.999257574699, 1
+    5.747441524, 2.854783216253
+    5.747441524, 4.854783216574
+submitted_by: himin397
+date: 2026-12-13
+notes: >-
+  The packing of the certificate circle-in-square-10-upper-6p747443 (Packomania's, with centers rounded to 9 decimal
+  places), with its centers refined and its side rounded up more finely. Sequential linear programming
+  on the centers and the side (each distance replaced by its linearization, which never exceeds the
+  true distance, so a step can fall short of a distance only by the solver's tolerance) moved the
+  rounded centers back to a tight packing of side about 6.74744152324; the centers were then scaled to
+  the side 6.747441524, rounded to 12 decimal places and checked in exact arithmetic. Not a new packing
+  or a new bound: the side is still slightly above the side of the tight packing. Refined by an AI
+  agent, Claude Fable 5.2, directed by himin397.

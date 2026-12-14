@@ -63,3 +63,7 @@ that the spread at each position is strictly less than s, a contradiction.
 The [optional scripts](https://github.com/seshat1789/leaps-in-bounds/tree/bb2d1b9b70afb0318888e1c2de8f0e14471428f1/research/circle-in-square-16) regenerate the interval proofs
 and the list of transformed patterns. Lean independently checks the
 bounds, the transformations and the coverage of all four-cell choices.
+
+## Rounded packings without closed forms
+
+For packings whose coordinates aren't sums of rational multiples of square roots (n = 10, 11, 13, 17, 19, 21, 22, 31 and 33), a decimal witness has to round the side up. Centers rounded to 9 decimal places can be refined to a tight packing again by sequential linear programming: each step minimizes the side over the centers, with every distance replaced by its linearization at the current centers and a small box on the step. A linearized distance never exceeds the true one, so a step can fall short of a distance only by the solver's tolerance, and the side settles to about 12 digits in a few steps. Scaling the refined centers to a side rounded up at the 9th decimal place leaves about 10^-10 of slack in the distances, enough to round the centers to 12 places. The refined sides agree with the literature table to all the digits given there.

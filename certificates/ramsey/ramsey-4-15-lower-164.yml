@@ -1,0 +1,15 @@
+constant: ramsey-4-15
+bound: lower
+value: 164
+kind: witness
+witness:
+  format: graph6
+  file: ramsey-4-15-lower-164.g6
+submitted_by: mike-turintech
+date: 2026-12-13
+notes: >-
+  This graph has 163 vertices and 3,856 edges. It has no clique of size 4
+  and no independent set of size 15. We found it on 11 December 2026 by
+  computer search using Artemis, TurinTech AI's optimisation platform, which
+  combines large language models with evolutionary search, together with
+  SimpleRose's optimisation technology. We checked both colours independently.
