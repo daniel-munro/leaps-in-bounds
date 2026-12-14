@@ -1,0 +1,33 @@
+constant: book-ramsey-3-10
+bound: upper
+value: 25
+kind: lean
+lean:
+  url: https://github.com/Anchen-AI4Math/book-ramsey/blob/88ad94d852b64e487ea933195f3806800ad56da0/LeapsInBounds/Proofs/Book310/Solution.lean
+  theorem: Review.bookUpper
+attestation:
+  by: Anchen0823
+  checker: https://github.com/daniel-munro/leaps-in-bounds/blob/08b56cc03341816eb268e1358915c17fce95bf9b/scripts/check_lean.lean
+  evidence: https://github.com/Anchen-AI4Math/book-ramsey/blob/88ad94d852b64e487ea933195f3806800ad56da0/replays/book-ramsey-3-10.json
+  command: lake exe cache get && python3 -B replays/check.py
+  notes: >-
+    Run from the pinned proof checkout. The JSON requests both bounds at
+    25 and two negative controls using the same theorems. After an
+    incremental build on Lean 4.36.0, the unchanged platform checker
+    replayed the proof with all 1127 local proof modules in scope.
+    It accepted both bounds at 25 and rejected only upper 24 and lower 26
+    on type. The replay took 79241 seconds. The raw output is in
+    replays/author-result.json at the evidence commit.
+submitted_by: Anchen0823
+date: 2026-12-14
+source: xu-2026-book-ramsey
+notes: >-
+  Review.bookUpper expands UpperBound 3 10 25 and HasBook into Mathlib
+  predicates. StatementMatch.lean proves the equivalence by Iff.rfl.
+  With himin397's order-24 witness this gives the exact value.
+  Codex and other AI agents assisted with discovery, search, Lean proofs,
+  certificate generation and checks. Ruslan Varfolomeev's degree histograms
+  inspired the low-degree obstruction. Degree and page deficits reduce the
+  maximum-degree-nine case to 109 through 112 red edges. Lean checks 19 RUP
+  refutations, normalized incidence tables, weighted certificates and
+  integer separating inequalities.

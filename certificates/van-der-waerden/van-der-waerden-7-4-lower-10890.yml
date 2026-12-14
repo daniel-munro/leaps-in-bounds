@@ -1,0 +1,18 @@
+constant: van-der-waerden-7-4
+bound: lower
+value: 10890
+kind: witness
+witness:
+  format: coloring
+  file: van-der-waerden-7-4-lower-10890.txt
+submitted_by:
+  github: rodrigueroland
+  name: Rodrigue ROLAND
+date: 2026-12-13
+notes: >-
+  Improves the lower bound W(7, 4) >= 10866 (van-der-waerden-7-4-lower-10866)
+  by +24 to 10890 via iterative two-sided boundary extension and conflict-driven
+  tabu local recoloring, yielding a 7-coloring of 10,889 consecutive integers with
+  no monochromatic 4-term arithmetic progression. Independently verified; discovered
+  with AI assistance (Antigravity / Google Gemini).
+  ORCID: https://orcid.org/0009-0007-1319-7083

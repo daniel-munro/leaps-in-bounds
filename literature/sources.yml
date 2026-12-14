@@ -10252,6 +10252,13 @@ seberry-d-optimal-designs:
   notes: "Supplementary difference sets giving D-optimal designs of orders n ≡ 2 mod 4 that attain the Ehlich–Wojtas bound, as pairs of circulant matrices. In orders 74 and 98 the first listed pair fails the Gram condition, though later pairs pass."
   added_by: daniel-munro
 
+xu-2026-book-ramsey:
+  string: "Yuxuan Xu, The exact book Ramsey number R(B3, B10) = 25, Zenodo preprint, v1 (2026)."
+  date: "2026-12-09"
+  doi: "https://doi.org/10.5281/zenodo.25012802"
+  notes: "Theorem 1 (p. 15) gives a computer-assisted proof of the upper bound."
+  added_by: Anchen0823
+
 li-2026-weak-schur:
   string: "Zining Li, Strict upper bounds for weak Schur numbers and optimal two-color shifted templates, Zenodo, v1.0.2 (2026)."
   date: "2026-12-14"

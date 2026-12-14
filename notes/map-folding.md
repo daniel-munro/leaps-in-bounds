@@ -49,6 +49,14 @@ In Lean 4, `LeapsInBounds.Proofs.MapFoldingBlocks` proves the restriction theore
 
 Lunnon's "Multi-dimensional map-folding" (*The Computer Journal* 14(1), 1971) gives no finite upper bounds of this kind for these sizes.
 
+## Two noncrossing matchings along the rows
+
+In each row join successive columns, separating the arcs by the parity of the smaller column index (numbered from zero). For each parity record one bit per level, marking the lower endpoints. Record the first-column levels in row order and the last-column levels as an unordered set. These tell us which levels are unmatched on each side. Skip those levels, push each marked level and pop at each unmarked level. Matching to an earlier opening while a later one is still on the stack would force a crossing.
+
+From each first-column level, follow the reconstructed pairs with alternating parity to read off a whole row. Thus for $N = mn$ and $n > 0$ we get
+$$F(m,n) \le \frac{N!}{(N-m)!} \binom{N}{m} 4^N.$$
+The proof in `MapFoldingArcs.lean` uses induction on the closing level for uniqueness. The estimate ignores the creases between rows and counts even bit strings with impossible numbers of openings. Restricting each string to the correct weight could tighten it further.
+
 ## Trivial upper bound
 
 (mn)! in Lean (`MapFoldingFactorial.lean`, using `StampFoldingSmall.count_le`). The factorial is checked by `rfl` with `maxRecDepth` raised, about a second for 126!.
