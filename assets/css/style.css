@@ -247,6 +247,13 @@ h1 {
     color: #212529 !important;
 }
 
+/* Bounds first recorded by certificates, in columns within each family */
+.first-recorded {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(20rem, 1fr));
+    column-gap: 1.5rem;
+}
+
 /* Hover cards for constants in the tables */
 .constant-card-popover {
     --bs-popover-max-width: 380px;

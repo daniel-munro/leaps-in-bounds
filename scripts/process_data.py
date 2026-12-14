@@ -112,6 +112,15 @@ def load_updates(
     return updates
 
 
+def short_name(name_template: str, params: Mapping[str, Any]) -> str:
+    """A constant's name without its family's, for lists grouped by family:
+    the notation that ends its name, such as $R(5,5)$, or else its
+    parameters, such as $n = 10$."""
+    if match := re.search(r"\$[^$]*\$$", name_template):
+        return match.group().format(**params)
+    return "$" + ", ".join(f"{p} = {v}" for p, v in params.items()) + "$"
+
+
 def get_constants(families: Mapping[str, Mapping[str, Any]]) -> dict[str, dict[str, Any]]:
     """Generate constants from families.
 
@@ -153,6 +162,7 @@ def get_constants(families: Mapping[str, Mapping[str, Any]]) -> dict[str, dict[s
             constant = {}
             id = family["id_template"].format(**params)
             constant["name"] = family["name_template"].format(**params)
+            constant["short_name"] = short_name(family["name_template"], params)
             constant["description"] = family["description_template"].format(**params)
             constant["family"] = family_id
             constants[id] = constant
@@ -339,8 +349,10 @@ def bound_events(
     The best evidence for a bound comes from the strongest record at that
     value or a stronger one, since evidence for a stronger bound proves the
     weaker one too: a verified certificate, then an attested one, then the
-    literature. Ties go to a certificate for exactly that value, then the
-    earliest.
+    literature. Among certificates of the same status, the strongest bound
+    wins, then the earliest, so that one certificate per status is the
+    evidence for every bound it proves, rather than older bounds each
+    keeping a weaker certificate of their own.
     """
     records = [("source", u, u["value"].decimal_approx, u["date"]) for u in updates]
     records += [("certificate", c, cert_approx(c), c["date"]) for c in certificates]
@@ -394,7 +406,7 @@ def bound_events(
         ]
         candidates.sort(key=lambda c: (
             -EVIDENCE_RANK[c["status"]],
-            str(c["value"]) != event["value"].key,
+            -cert_approx(c) if side == "lower" else cert_approx(c),
             c["date"],
             c["id"],
         ))
@@ -558,10 +570,6 @@ def list_certificates(constants: Mapping[str, Mapping[str, Any]]) -> list[dict[s
     "superseded" when other certificates are better evidence for every bound
     it proves, or "weaker" when it's weaker than every recorded bound.
     "current" says whether it's the best evidence for the current bound.
-    "listed" says whether the site's overviews of recent certificates list
-    it: not when it's superseded, or was a discovery since improved on, so
-    that a run of incremental improvements shows only the latest. It's
-    dropped from the downloads.
     Call after build_histories, before the values are written out.
     """
     rows = []
@@ -595,7 +603,6 @@ def list_certificates(constants: Mapping[str, Mapping[str, Any]]) -> list[dict[s
                 "status": cert["status"],
                 "role": role,
                 "current": current,
-                "listed": role != "superseded" and (role != "discovery" or current),
                 "event_date": event["date"] if event else None,
                 "event_discovery": event["discovery"]["id"] if event else None,
                 "attested_by": cert["attestation"]["by"] if "attestation" in cert else None,
@@ -723,8 +730,9 @@ def list_discoveries(constants: Mapping[str, Mapping[str, Any]], latest: int = 5
     with no bound in the literature (see in_literature) are left out of both
     and counted under "certificate_unstudied". Discoveries by certificates
     that have since been improved on are left out of "certificate", which
-    lists only current bounds, and counted under "certificate_improved". Call
-    after build_histories, before the values are written out.
+    lists only current bounds, in the order of the constants within each
+    family, and counted under "certificate_improved". Call after
+    build_histories, before the values are written out.
     """
     rows = []
     unstudied = 0
@@ -737,8 +745,11 @@ def list_discoveries(constants: Mapping[str, Mapping[str, Any]], latest: int = 5
             for i, event in enumerate(events):
                 discovery = event["discovery"]
                 previous = events[i - 1]["value"] if i > 0 else None
+                cert = next((c for c in constant["certificates"] if c["id"] == discovery["id"]), None) \
+                    if discovery["kind"] == "certificate" else None
                 rows.append({
                     "constant": constant_id,
+                    "family": constant["family"],
                     "bound": side,
                     "value": event["value"].to_dict(),
                     "previous": previous.to_dict() if previous is not None else None,
@@ -748,6 +759,8 @@ def list_discoveries(constants: Mapping[str, Mapping[str, Any]], latest: int = 5
                     "via": discovery["via"],
                     "submitted_by": discovery.get("submitted_by"),
                     "submitted_by_github": discovery.get("submitted_by_github"),
+                    "certificate_status": cert["status"] if cert else None,
+                    "certificate_path": cert["path"] if cert else None,
                     "evidence": {"tier": event["evidence"]["tier"], "kind": event["evidence"]["kind"]},
                     "current": i == len(events) - 1,
                 })
@@ -755,9 +768,12 @@ def list_discoveries(constants: Mapping[str, Mapping[str, Any]], latest: int = 5
     rows.sort(key=lambda row: row["date"] or "", reverse=True)
     certificate = [row for row in rows if row["discovery_kind"] == "certificate"]
     improved = [row for row in certificate if not row["current"]]
+    order = {constant_id: i for i, constant_id in enumerate(constants)}
+    current = sorted((row for row in certificate if row["current"]),
+                     key=lambda row: (order[row["constant"]], row["bound"]))
     return {
         "latest": [row for row in rows if row["date"] is not None][:latest],
-        "certificate": [row for row in certificate if row["current"]],
+        "certificate": current,
         "certificate_improved": len(improved),
         "certificate_unstudied": unstudied,
     }
@@ -773,10 +789,11 @@ def list_contributors(
     """List the contributors credited with sources (by `added_by`) or
     certificates (by `submitted_by`), each by GitHub username, or by name for
     a certificate received another way: the sources each added, the bounds
-    from the literature citing them, and the certificates that are the best
-    evidence for a bound discovered earlier or the discovery of a new one.
-    New bounds for constants with no bound in the literature (see
-    in_literature) aren't counted.
+    from the literature citing them, and the certificates that were the
+    discovery of a new bound or verified a bound discovered earlier. Each
+    counts whether or not it has since been improved on or superseded, since
+    it was an improvement when it was submitted. New bounds for constants
+    with no bound in the literature (see in_literature) aren't counted.
     Families are credited too but not counted here. Most new bounds first.
     """
     contributors: dict[str, dict[str, Any]] = {}
@@ -810,10 +827,10 @@ def list_contributors(
         if source is not None and source.get("added_by") is not None:
             credit(source["added_by"], source["added_by"])["bounds_sourced"] += 1
     for cert in certificates:
-        if cert["role"] == "discovery" and in_literature(constants[cert["constant"]]):
-            credit(cert["submitted_by"], cert["submitted_by_github"])["new_bounds"] += 1
-        elif cert["role"] == "evidence":
+        if cert["role"] != "discovery":
             credit(cert["submitted_by"], cert["submitted_by_github"])["bounds_verified"] += 1
+        elif in_literature(constants[cert["constant"]]):
+            credit(cert["submitted_by"], cert["submitted_by_github"])["new_bounds"] += 1
     return sorted(
         contributors.values(),
         key=lambda c: (-c["new_bounds"], -(c["bounds_sourced"] + c["bounds_verified"]),

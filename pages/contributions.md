@@ -10,8 +10,8 @@ sidebar: section_nav.html
 sections:
   - id: latest-discoveries
     title: Latest discoveries
-  - id: found-here-first
-    title: Found here first
+  - id: first-recorded-here
+    title: First recorded here
   - id: contributors
     title: Contributors
   - id: recent-certificates
@@ -50,35 +50,34 @@ The most recent bounds in the histories of constants, from the literature or fro
 
 <p class="text-muted small">Showing the 50 most recent dated discoveries. The full history of every constant is in the <a href="{{ site.baseurl }}/download/">downloads</a>.</p>
 
-## Found here first
+## First recorded here
 
 {% assign found_here = site.data.discoveries.certificate %}
-These {{ found_here.size }} bounds were first recorded by a certificate submitted here, not by a source in the literature. Each is either a new result, or one whose original source hasn't been found yet. If you know of an earlier source for one, please [add it]({{ site.repository }}/blob/main/literature/README.md).{% if site.data.discoveries.certificate_improved > 0 %} Another {{ site.data.discoveries.certificate_improved }} bounds first recorded by certificates have since been improved on, and are left out here. They're in the histories of their constants.{% endif %}{% if site.data.discoveries.certificate_unstudied > 0 %} Another {{ site.data.discoveries.certificate_unstudied }} bounds first recorded by certificates are for constants with no bound in the literature, on either side, and are left out here, in the latest discoveries and in the contributors' new bounds. A constant no one has published on is easy to be first at.{% endif %}
+These {{ found_here.size }} current bounds were first recorded by a certificate submitted here, rather than by a source in the literature. Some are new results, presented here for the first time. Others may also have been posted elsewhere, such as in a preprint, a repository or a forum, that isn't counted as a literature source, or have an original source that hasn't been found yet. If you know of one, please [add it]({{ site.repository }}/blob/main/literature/README.md). Each links to its certificate, which is checked here unless marked attested.{% if site.data.discoveries.certificate_improved > 0 %} Another {{ site.data.discoveries.certificate_improved }} bounds first recorded by certificates have since been improved on.{% endif %}{% if site.data.discoveries.certificate_unstudied > 0 %} Another {{ site.data.discoveries.certificate_unstudied }} are for constants with no bound in the literature, and are left out here, in the latest discoveries and in the contributors' new bounds, since a constant no one has published on is easy to be first at.{% endif %}
 
-<div class="table-responsive">
-<table class="table table-sm small">
-  <thead>
-    <tr>
-      <th>Date</th>
-      <th>Constant</th>
-      <th>Bound</th>
-      <th>Discovery</th>
-      <th>Best evidence</th>
-    </tr>
-  </thead>
-  <tbody>
-    {% for row in found_here %}
-      {% include discovery_row.html row=row %}
-    {% endfor %}
-  </tbody>
-</table>
-</div>
+{% for category in site.data.categories %}
+{% for family_id in category.families %}
+{% assign rows = found_here | where: "family", family_id %}
+{% if rows.size > 0 %}
+<h3 class="h6 mt-3 mb-1"><a href="{{ site.baseurl }}/constants/#{{ family_id }}">{{ site.data.families[family_id].name }}</a> <span class="text-muted fw-normal">({{ rows.size }})</span></h3>
+<ul class="first-recorded list-unstyled small">
+  {% for row in rows %}
+    {% if row.bound == "lower" %}{% assign relation = "\ge" %}{% else %}{% assign relation = "\le" %}{% endif %}
+    {% assign strict = row.value.latex | slice: 0, 3 %}{% if strict == "\lt" or strict == "\gt" %}{% assign relation = "" %}{% endif %}
+    <li><a href="{{ site.baseurl }}/constants/{{ row.constant }}">{{ site.data.constants[row.constant].short_name }}</a>
+      <a href="{{ site.repository }}/blob/main/{{ row.certificate_path }}" class="text-nowrap">{% if row.previous %}${{ relation }} {{ row.previous.latex }} \to {{ row.value.latex }}${% else %}${{ relation }} {{ row.value.latex }}$ <span class="text-muted">(first recorded)</span>{% endif %}</a>
+      <span class="text-muted">·</span> {% include contributor_link.html name=row.submitted_by github=row.submitted_by_github %}{% if row.certificate_status == "attested" %} <span class="badge bg-attested">Attested</span>{% endif %}</li>
+  {% endfor %}
+</ul>
+{% endif %}
+{% endfor %}
+{% endfor %}
 
 ## Contributors
 
 Each contribution is credited to the GitHub account that submitted it, shown by the name its owner gives, if any, or, for a certificate received by email from someone without one, to them by name. This credits the work of finding, recording and checking the data; the mathematics is credited to the sources cited for each bound, which may be by someone else.
 
-Sources counts the sources a contributor added, and Bounds sourced the bounds from the literature that cite them. Bounds verified counts their certificates that are the best evidence for a bound discovered earlier, and New bounds those that were the discovery of a bound, for a constant with some bound in the literature.
+Sources counts the sources a contributor added, and Bounds sourced the bounds from the literature that cite them. Bounds verified counts their certificates for bounds discovered earlier, and New bounds those that were the discovery of a bound, for a constant with some bound in the literature. Both count certificates that have since been improved on or superseded, since each was an improvement when it was submitted.
 
 {% assign contributors = site.data.contributors %}
 <div class="table-responsive">
@@ -108,9 +107,9 @@ Sources counts the sources a contributor added, and Bounds sourced the bounds fr
 
 ## Recent certificates
 
-Certificates submitted here, grouped by who submitted them and when, leaving out those for new bounds that have since been improved on. All {{ site.data.certificates.size }} certificates are listed on their constants' pages, and available as [YAML]({{ site.baseurl }}/data/certificates.yml), [JSON]({{ site.baseurl }}/data/certificates.json), [CSV]({{ site.baseurl }}/data/certificates.csv) or [TSV]({{ site.baseurl }}/data/certificates.tsv).
+Certificates submitted here, grouped by who submitted them and when. All {{ site.data.certificates.size }} certificates are listed on their constants' pages, and available as [YAML]({{ site.baseurl }}/data/certificates.yml), [JSON]({{ site.baseurl }}/data/certificates.json), [CSV]({{ site.baseurl }}/data/certificates.csv) or [TSV]({{ site.baseurl }}/data/certificates.tsv).
 
-{% assign batches = site.data.certificates | where: "listed", true | group_by_exp: "cert", "cert.date | append: ' ' | append: cert.submitted_by" %}
+{% assign batches = site.data.certificates | group_by_exp: "cert", "cert.date | append: ' ' | append: cert.submitted_by" %}
 <div class="table-responsive">
 <table class="table table-sm small">
   <thead>
@@ -143,9 +142,11 @@ Certificates submitted here, grouped by who submitted them and when, leaving out
             {% assign n_new = batch.items | where: "role", "discovery" | size %}
             {% assign n_evidence = batch.items | where: "role", "evidence" | size %}
             {% assign n_weaker = batch.items | where: "role", "weaker" | size %}
+            {% assign n_superseded = batch.items | where: "role", "superseded" | size %}
             {% assign n_attested = batch.items | where: "status", "attested" | size %}
             {% if n_new > 0 %}<span class="badge bg-verified-new">{{ n_new }} new</span>{% endif %}
             {% if n_evidence > 0 %}<span class="badge bg-success">{{ n_evidence }} evidence</span>{% endif %}
+            {% if n_superseded > 0 %}<span class="badge bg-secondary">{{ n_superseded }} superseded</span>{% endif %}
             {% if n_weaker > 0 %}<span class="badge bg-secondary">{{ n_weaker }} weaker</span>{% endif %}
             {% if n_attested > 0 %}<span class="badge bg-attested">{{ n_attested }} attested</span>{% endif %}
           </td>
