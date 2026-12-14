@@ -1,6 +1,8 @@
 """Read source data and use templates to generate the data files.
 
-1. Generate list of constants from families.
+1. Generate list of constants from families. Bounds, certificates and other
+   records for constants outside their family's parameter_values are left
+   out, as if never added, until the family is extended to include them.
 2. Use sources to assign dates to updates.
 3. Check each constant's updates from the literature for consistency.
 4. Attach certificates, then merge them with the updates into each
@@ -15,11 +17,14 @@
 8. List who added sources and families, to credit them.
 """
 
+import functools
 import itertools
 import pathlib
+import re
+import string
 import yaml
 import csv
-from typing import Any, Mapping
+from typing import Any, Callable, Mapping
 from certificates import (
     FAMILIES,
     GITHUB_USERNAME,
@@ -152,6 +157,39 @@ def get_constants(families: Mapping[str, Mapping[str, Any]]) -> dict[str, dict[s
             constant["family"] = family_id
             constants[id] = constant
     return constants
+
+
+@functools.cache
+def id_pattern(id_template: str) -> re.Pattern[str]:
+    """A regular expression for the IDs an id_template can produce, with any
+    integers for its parameters."""
+    pattern = ""
+    for literal, field, _, _ in string.Formatter().parse(id_template):
+        pattern += re.escape(literal)
+        if field is not None:
+            pattern += r"-?\d+"
+    return re.compile(pattern)
+
+
+def constant_filter(
+    constants: Mapping[str, Any],
+    families: Mapping[str, Mapping[str, Any]],
+) -> Callable[[str], bool]:
+    """A function that says whether a constant ID in the data is one of the
+    constants. An ID that fits a family's id_template but is outside its
+    parameter_values is out of range: its records are kept in their files but
+    left out of the site, so a family can be narrowed without deleting data.
+    Any other ID, such as a typo, raises ValueError."""
+    templates = [f["id_template"] for f in families.values() if f.get("id_template")]
+
+    def in_range(constant_id: str) -> bool:
+        if constant_id in constants:
+            return True
+        if any(id_pattern(t).fullmatch(constant_id) for t in templates):
+            return False
+        raise ValueError(f"Unknown constant {constant_id}")
+
+    return in_range
 
 
 def assign_updates_and_values(
@@ -825,12 +863,17 @@ def main() -> None:
     with open('constants/constants.yml', 'r') as file:
         constants_metadata = yaml.load(file, Loader=yaml.CSafeLoader) or {}
 
-    updates = load_updates("literature/bounds", sources)
-
     constants = get_constants(families)
+    in_range = constant_filter(constants, families)
+    updates = load_updates("literature/bounds", sources)
+    out_of_range = [u for u in updates if not in_range(u["constant"])]
+    if out_of_range:
+        print(f"Leaving out {len(out_of_range)} literature bounds for constants outside their family's range")
+    updates = [u for u in updates if in_range(u["constant"])]
     assign_updates_and_values(constants, updates)
 
     # Cache images and update constants with image metadata
+    constants_metadata = {k: v for k, v in constants_metadata.items() if in_range(k)}
     process_constant_images(constants_metadata)
     for constant_id, data in constants_metadata.items():
         if data:
@@ -838,9 +881,13 @@ def main() -> None:
                 constants[constant_id][field] = data[field]
 
     coverage = load_coverage(families, sources)
-    blocked = load_blocked(constants)
+    blocked = load_blocked(in_range)
 
     certificates = load_certificates()
+    out_of_range = [c for c in certificates.values() if not in_range(c["constant"])]
+    if out_of_range:
+        print(f"Leaving out {len(out_of_range)} certificates for constants outside their family's range")
+    certificates = {k: c for k, c in certificates.items() if in_range(c["constant"])}
     attach_certificates(constants, certificates, load_manifest())
     build_histories(constants)
     with open("_data/unverified_bounds.yml", "w") as file:

@@ -3,6 +3,7 @@ shown for constants in the tables."""
 
 import json
 import os
+import pathlib
 import re
 import yaml
 from html import escape
@@ -293,6 +294,12 @@ with open("assets/generated/constant_cards.json", "w") as file:
     json.dump({id: generate_card_html(constant, sources) for id, constant in constants.items()}, file)
 
 os.makedirs("pages/constants", exist_ok=True)
+
+# Remove pages for constants no longer listed, such as those outside a
+# narrowed family's range
+for path in pathlib.Path("pages/constants").glob("*.md"):
+    if path.stem not in constants:
+        path.unlink()
 
 for id, constant in constants.items():
     fname = f"pages/constants/{id}.md"

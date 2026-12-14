@@ -125,13 +125,13 @@ cage:
     wikipedia_en: Cage_(graph_theory)
   display_type: grid
   display_rows: [3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20]
-  display_columns: [3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17]
+  display_columns: [3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16]
   representative_image: cage-3-8
   id_template: "cage-{k}-{g}"
   name_template: "Cage order $n({k},{g})$"
   description_template: "The order of a $({k},{g})$-cage, a ${k}$-regular graph of girth ${g}$ with the fewest possible vertices."
   parameters: [k, g]
-  parameter_values: [[[3, 20], [3, 16]], [3, 17]]
+  parameter_values: [[[3, 20], [3, 16]]]
   added_by: daniel-munro
 
 debruijn-newman:
@@ -794,7 +794,7 @@ sphere-packing:
 
 admissible-tuple:
   name: "Narrow admissible tuples"
-  description: "A set of integers is admissible if, for every prime $p$, it misses at least one residue class modulo $p$. Only primes $p \\le k$ matter for a set of $k$ integers. $H(k)$ is the smallest diameter, the difference between the largest and smallest elements, of an admissible set of $k$ integers. The prime $k$-tuples conjecture says that every admissible set occurs infinitely often as a pattern of primes $n + h_1, \\ldots, n + h_k$, so $H(k)$ would be the narrowest window that holds $k$ primes infinitely often. Zhang, Maynard and the Polymath8 project proved that some admissible $k$-tuple contains at least two primes infinitely often for each $k$ above an explicit threshold, so that $\\liminf (p_{n+1} - p_n) \\le H(k)$, giving $246 = H(50)$ as the current bound on gaps between primes that occur infinitely often. Upper bounds come from constructions, by sieving and local optimization, and lower bounds from exhaustive search, for $k \\le 342$, and from sieve inequalities."
+  description: "A set of integers is admissible if, for every prime $p$, it misses at least one residue class modulo $p$. Only primes $p \\le k$ matter for a set of $k$ integers. $H(k)$ is the smallest diameter, the difference between the largest and smallest elements, of an admissible set of $k$ integers. The prime $k$-tuples conjecture says that every admissible set occurs infinitely often as a pattern of primes $n + h_1, \\ldots, n + h_k$, so $H(k)$ would be the narrowest window that holds $k$ primes infinitely often. Zhang, Maynard and the Polymath8 project proved that some admissible $k$-tuple contains at least two primes infinitely often for each $k$ above an explicit threshold, so that $\\liminf (p_{n+1} - p_n) \\le H(k)$, giving $246 = H(50)$ as the current bound on gaps between primes that occur infinitely often. Upper bounds come from constructions, by sieving and local optimization, and lower bounds from exhaustive search, for $k \\le 342$, and from sieve inequalities. Of the solved cases, only $k = 50$ and $k = 105$ are listed, which Polymath8b and Maynard used to bound prime gaps by 246 and 600."
   external_ids:
     mathworld: PrimeConstellation
     msc: 11N05
@@ -805,5 +805,5 @@ admissible-tuple:
   name_template: "Narrowest admissible ${k}$-tuple $H({k})$"
   description_template: "The smallest diameter of a set of ${k}$ integers that misses at least one residue class modulo every prime."
   parameters: [k]
-  parameter_values: [[[2, 400]], [632], [1000], [1783], [2000], [5000]]
+  parameter_values: [[50], [105], [[343, 400]], [632], [1000], [1783], [2000], [5000]]
   added_by: daniel-munro

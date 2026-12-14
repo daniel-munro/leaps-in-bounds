@@ -15,6 +15,10 @@ for local builds. --new names the certificate files a pull request adds, which
 must be at least as strong as every other certificate for the same bound.
 --summary writes a Markdown report on them, which CI posts as a comment on the
 pull request.
+
+Certificates for constants outside their family's parameter_values are left
+alone, like the site leaves them out, and a new one fails: the family has to
+be extended first, in constants/families.yml.
 """
 
 import argparse
@@ -38,7 +42,7 @@ from certificates import (
     load_certificates,
     load_manifest,
 )
-from process_data import assign_updates_and_values, get_constants, load_updates, cert_approx
+from process_data import assign_updates_and_values, constant_filter, get_constants, load_updates, cert_approx
 
 
 SUMMARY_MARKER = "<!-- certificate-check -->"
@@ -185,7 +189,9 @@ def main() -> None:
     with open("literature/sources.yml") as file:
         sources = yaml.load(file, Loader=yaml.CSafeLoader)
     constants = get_constants(families)
-    assign_updates_and_values(constants, load_updates("literature/bounds", sources))
+    in_range = constant_filter(constants, families)
+    updates = load_updates("literature/bounds", sources)
+    assign_updates_and_values(constants, [u for u in updates if in_range(u["constant"])])
 
     errors = []
     try:
@@ -193,9 +199,19 @@ def main() -> None:
         manifest = load_manifest()
     except CertificateError as e:
         sys.exit(f"Error: {e}")
+    out_of_range = {}
+    for cert_id, cert in certificates.items():
+        try:
+            if not in_range(cert["constant"]):
+                out_of_range[cert_id] = cert
+        except ValueError as e:
+            sys.exit(f"Error: {cert_id}: {e}")
+    if out_of_range:
+        print(f"Leaving out {len(out_of_range)} certificates for constants outside their family's range")
+    certificates = {k: v for k, v in certificates.items() if k not in out_of_range}
 
     for cert_id, entry in manifest.items():
-        if cert_id not in certificates:
+        if cert_id not in certificates and cert_id not in out_of_range:
             errors.append(f"{MANIFEST_PATH} has an entry for {cert_id}, which is not a certificate")
         if entry["verified_by"] not in TRUSTED_VERIFIERS:
             errors.append(f"{MANIFEST_PATH} entry for {cert_id} is by {entry['verified_by']}, who is not a trusted verifier")
@@ -266,6 +282,12 @@ def main() -> None:
         report.append(row)
         if cert_id in failed:
             row["error"] = failed[cert_id]
+            continue
+        if cert_id in out_of_range:
+            constant = out_of_range[cert_id]["constant"]
+            row["error"] = (f"{constant} is outside its family's parameter_values in constants/families.yml, "
+                            "so the site doesn't list it")
+            errors.append(f"{cert_id}: {row['error']}")
             continue
         if cert_id not in certificates:
             row["error"] = "not a certificate"

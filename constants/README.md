@@ -23,6 +23,8 @@ parameter_values: [[[3, 20], [3, 16]]]   # k from 3 to 20, g from 3 to 16
 
 Constants with no bounds yet are shown as blank cells, which can be useful in a grid, but it's best to add bounds for the new constants in the same pull request.
 
+`parameter_values` also limits a family: bounds, certificates and other records for a constant outside it are kept in their files but left out of the site and its data, as if never added. So a family can be narrowed, by a maintainer, without deleting anything, and extending it again brings them back. The build reports how many records it leaves out, and a new certificate for a constant outside the range fails CI.
+
 ## New families
 
 A good new family is a set of specific constants whose bounds have been improved over time, with sources for those improvements. Families under active work, where new bounds keep appearing, are especially welcome, such as problems that have recently seen bounds from computer searches. Constants that are just functions with a known closed form aren't a good fit, nor are general asymptotic bounds, which the site doesn't show yet.

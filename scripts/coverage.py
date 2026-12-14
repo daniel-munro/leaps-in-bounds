@@ -23,7 +23,7 @@ import datetime
 import json
 import pathlib
 import re
-from typing import Any, Mapping
+from typing import Any, Callable, Mapping
 
 import yaml
 
@@ -101,11 +101,13 @@ def load_coverage(families: Mapping[str, Any], sources: Mapping[str, Any]) -> di
     return coverage
 
 
-def load_blocked(constants: Mapping[str, Any]) -> dict[tuple[str, str], dict[str, Any]]:
+def load_blocked(in_range: Callable[[str], bool]) -> dict[tuple[str, str], dict[str, Any]]:
     """Load certificates/blocked.yml, checking it against the constants.
 
     Returns {(constant, side): {"reason", "checked", "detail"}}. An entry can
-    list several constants that are blocked for the same reason.
+    list several constants that are blocked for the same reason. in_range
+    (from process_data.constant_filter) raises on unknown constants, and
+    those outside their family's range are left out.
     """
     if not BLOCKED_PATH.exists():
         return {}
@@ -123,8 +125,10 @@ def load_blocked(constants: Mapping[str, Any]) -> dict[tuple[str, str], dict[str
         ids = _string_list(entry.get("constants"), f"{where}: constants")
         if not ids:
             raise ValueError(f"{where}: constants is required")
-        if unknown := [c for c in ids if c not in constants]:
-            raise ValueError(f"{where}: unknown constants {unknown}")
+        try:
+            ids = [c for c in ids if in_range(c)]
+        except ValueError as e:
+            raise ValueError(f"{where}: {e}") from None
         if entry.get("bound") not in ("lower", "upper"):
             raise ValueError(f"{where}: bound must be lower or upper")
         if entry.get("reason") not in BLOCKED_REASONS:
