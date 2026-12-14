@@ -10058,7 +10058,7 @@ yang-1976:
 galil-kiefer-1980:
   string: "Z. Galil and J. Kiefer, D-optimum weighing designs, Annals of Statistics 8 (1980) 1293–1306."
   date: "1980"
-  notes: "Orrick's database says Ehlich proved the three Gram matrices it lists for order 11 are the complete set of optimal forms, a proof first published here."
+  notes: "Section 2.3 describes Ehlich's unpublished proof, communicated to the authors in 1978, that the maximal determinant of order 11 is 5 × 2^16 (Gram determinant (5 × 2^16)^2): a computer search over normalized Gram matrices, using his 1964 bound, leaves seven candidates, which give the three optimal forms of Table 9. Received November 1978."
   added_by: daniel-munro
 
 bridges-hall-hayden-1981:
