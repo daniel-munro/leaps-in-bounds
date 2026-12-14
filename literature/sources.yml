@@ -9958,3 +9958,296 @@ polymath-2014-zhang-v1:
   url: "https://arxiv.org/abs/1402.0811v1"
   notes: "Section 3 on narrow admissible tuples is in arXiv v1. Section 3.9.2 derives H(343) ≥ 2334 by a case analysis of Engelsma's 16 optimal 342-tuples."
   added_by: daniel-munro
+
+orrick-maxdet:
+  string: "W. P. Orrick and B. Solomon, The Hadamard maximal determinant problem (website, Indiana University, last modified 17 October 2012; Internet Archive snapshot of 2019)."
+  date: "2012-10-17"
+  url: "https://web.archive.org/web/2019/http://www.indiana.edu/~maxdet/"
+  notes: "A page for every order up to 119 (and some beyond) gives the largest known determinant, as d × 2^(n-1), a matrix attaining it, the Gram matrix, and who found it, with an update log from April 2005 to October 2012. The site is no longer online. For order 89 it has no matrix, only Farmakis and Kounias's value. Dates of records added in 2005 to 2012 come from the update log."
+  added_by: daniel-munro
+
+browne-egan-hegarty-ocathain-2021:
+  string: "P. Browne, R. Egan, F. Hegarty and P. Ó Catháin, A survey of the Hadamard maximal determinant problem, Electronic Journal of Combinatorics 28(4) (2021) P4.41."
+  date: "2021-04-14"
+  url: "https://arxiv.org/abs/2104.06756"
+  notes: "Surveys the bounds of Hadamard, Barba, Ehlich and Wojtas, and the exact values known, including Chasiotis, Kounias and Farmakis's solution of order 22 (Section 5)."
+  added_by: daniel-munro
+
+hadamard-1893:
+  string: "J. Hadamard, Résolution d'une question relative aux déterminants, Bulletin des Sciences Mathématiques 17 (1893) 240–246."
+  date: "1893"
+  notes: "|det R| ≤ n^(n/2) for an n × n matrix with entries ±1, attained only by Hadamard matrices, which need n = 1, 2 or a multiple of 4."
+  added_by: daniel-munro
+
+barba-1933:
+  string: "G. Barba, Intorno al teorema di Hadamard sui determinanti a valore massimo, Giornale di Matematiche di Battaglini 71 (1933) 70–86."
+  date: "1933"
+  notes: "|det R| ≤ √(2n-1) (n-1)^((n-1)/2) for odd n, attainable only if 2n - 1 is a square."
+  added_by: daniel-munro
+
+williamson-1946:
+  string: "J. Williamson, Determinants whose elements are 0 and 1, American Mathematical Monthly 53 (1946) 427–434."
+  date: "1946"
+  notes: "Orrick's database and the survey credit Williamson with the maximal determinants of orders 3, 6 and 7."
+  added_by: daniel-munro
+
+mood-1946:
+  string: "A. M. Mood, On Hotelling's weighing problem, Annals of Mathematical Statistics 17 (1946) 432–446."
+  date: "1946"
+  added_by: daniel-munro
+
+bhattacharya-1944:
+  string: "K. N. Bhattacharya, On a new symmetrical balanced incomplete block design, Bulletin of the Calcutta Mathematical Society 36 (1944) 91–96."
+  date: "1944"
+  notes: "A (25, 9, 3) design, whose ±1 incidence matrix attains Barba's bound in order 25."
+  added_by: daniel-munro
+
+raghavarao-1959:
+  string: "D. Raghavarao, Some optimum weighing designs, Annals of Mathematical Statistics 30 (1959) 295–303."
+  date: "1959"
+  notes: "Gives a matrix of order 13 attaining Barba's bound (P_13), and one of order 25 (P_25), the (-1, 1)-incidence matrix of a (25, 9, 3) design. Received 24 October 1958."
+  added_by: daniel-munro
+
+ehlich-zeller-1962:
+  string: "H. Ehlich and K. Zeller, Binäre Matrizen, Zeitschrift für Angewandte Mathematik und Mechanik 42 (1962) T20–T21."
+  date: "1962"
+  notes: "Lists the largest determinants of n × n 0/1 matrices for n ≤ 12 as now known, which give the maximal ±1 determinants of orders up to 13, including 14336 in order 9 and 73728 in order 10. The value for order 11, 327680, is marked with a question mark."
+  added_by: daniel-munro
+
+ehlich-1964a:
+  string: "H. Ehlich, Determinantenabschätzungen für binäre Matrizen, Mathematische Zeitschrift 83 (1964) 123–132."
+  date: "1964"
+  notes: "|det R| ≤ (2n-2)(n-2)^((n-2)/2) for n ≡ 2 mod 4, attainable only if 2n - 2 is a sum of two squares, proved independently by Wojtas (Colloquium Mathematicum 12 (1964) 73–83, received 26 February 1963, with maximal matrices of orders 10 and 26). Also gives circulant block matrices attaining the bound in orders 6, 10, 14, 18, 26, 30 and 38. The odd-order bound it proves is Barba's."
+  added_by: daniel-munro
+
+ehlich-1964b:
+  string: "H. Ehlich, Determinantenabschätzungen für binäre Matrizen mit N ≡ 3 mod 4, Mathematische Zeitschrift 84 (1964) 438–447."
+  date: "1964"
+  notes: "The bound for n ≡ 3 mod 4: the square of the determinant is at most the largest determinant of a Gram matrix of block form, with 5 blocks for n = 7, 6 for 11 ≤ n ≤ 59 and 7 for n ≥ 63. It doesn't determine the maximum in order 11. Received 3 January 1964."
+  added_by: daniel-munro
+
+yang-1966a:
+  string: "C. H. Yang, Some designs for maximal (+1, -1)-determinant of order n ≡ 2 (mod 4), Mathematics of Computation 20 (1966) 147–148."
+  date: "1966"
+  notes: "Maximal matrices of orders 42 and 46, in Ehlich's block circulant form, and one of order 50 with both blocks equal to Raghavarao's matrix of order 25. Received 16 June 1965."
+  added_by: daniel-munro
+
+yang-1966b:
+  string: "C. H. Yang, A construction for maximal (+1, -1)-matrix of order 54, Bulletin of the American Mathematical Society 72 (1966) 293."
+  date: "1966"
+  added_by: daniel-munro
+
+yang-1969:
+  string: "C. H. Yang, On designs of maximal (+1, -1)-matrices of order n ≡ 2 (mod 4), II, Mathematics of Computation 23 (1969) 201–205."
+  date: "1969"
+  notes: "A maximal matrix of order 62, and circulant block forms in orders 50 and 54. Received 10 July 1967."
+  added_by: daniel-munro
+
+schmidt-1973:
+  string: "K. W. Schmidt, Problem 72-19, A bound for a 4k-order maximal (0, 1) determinant, SIAM Review 15 (1973) 673–674."
+  date: "1973"
+  notes: "A construction attaining the maximal determinant of order 17, conjectured optimal."
+  added_by: daniel-munro
+
+yang-1976:
+  string: "C. H. Yang, Maximal binary matrices and sum of two squares, Mathematics of Computation 30 (1976) 148–153."
+  date: "1976"
+  notes: "A maximal matrix of order 66."
+  added_by: daniel-munro
+
+galil-kiefer-1980:
+  string: "Z. Galil and J. Kiefer, D-optimum weighing designs, Annals of Statistics 8 (1980) 1293–1306."
+  date: "1980"
+  notes: "Section 2.3 describes Ehlich's unpublished proof, communicated to the authors in 1978, that the maximal determinant of order 11 is 5 × 2^16 (Gram determinant (5 × 2^16)^2): a computer search over normalized Gram matrices, using his 1964 bound, leaves seven candidates, which give the three optimal forms of Table 9. Received November 1978."
+  added_by: daniel-munro
+
+bridges-hall-hayden-1981:
+  string: "W. G. Bridges, M. Hall, Jr. and J. L. Hayden, Codes and designs, Journal of Combinatorial Theory, Series A 31 (1981) 155–174."
+  date: "1981"
+  notes: "A symmetric (41, 16, 6) design, whose ±1 incidence matrix attains Barba's bound in order 41."
+  added_by: daniel-munro
+
+moyssiadis-kounias-1982:
+  string: "C. Moyssiadis and S. Kounias, The exact D-optimal first order saturated design with 17 observations, Journal of Statistical Planning and Inference 7 (1982) 13–27."
+  date: "1982"
+  notes: "Proves the maximal determinant of order 17."
+  added_by: daniel-munro
+
+brouwer-1983:
+  string: "A. E. Brouwer, An infinite series of symmetric designs, Mathematisch Centrum Amsterdam Report ZW 202/83 (1983)."
+  date: "1983"
+  notes: "Designs of order 2q(q+1)+1 attaining Barba's bound, giving orders 61 and 113."
+  added_by: daniel-munro
+
+chadjipantelis-kounias-1985:
+  string: "T. Chadjipantelis and S. Kounias, Supplementary difference sets and D-optimal designs for n ≡ 2 mod 4, Discrete Mathematics 57 (1985) 211–216."
+  date: "1985"
+  notes: "Maximal matrices of order 86."
+  added_by: daniel-munro
+
+chadjipantelis-kounias-moyssiadis-1987:
+  string: "T. Chadjipantelis, S. Kounias and C. Moyssiadis, The maximum determinant of 21 × 21 (+1, -1)-matrices and D-optimal designs, Journal of Statistical Planning and Inference 16 (1987) 167–178."
+  date: "1987"
+  added_by: daniel-munro
+
+farmakis-kounias-1987:
+  string: "N. Farmakis and S. Kounias, The excess of Hadamard matrices and optimal designs, Discrete Mathematics 67 (1987) 165–176."
+  date: "1987"
+  notes: "Adds a row and column to a Hadamard matrix of order n - 1 of largest known excess, giving determinant (n - 1)^((n-3)/2) (n - 1 + σ) for n ≡ 1 mod 4, where σ is the excess. Table 2 lists the largest excess known for each order up to 100 (that of order 96 found by Sathe and Shenoy), and the matrices for orders 56, 60, 68, 72, 76, 88 and 92 are 'available on request'."
+  added_by: daniel-munro
+
+smith-1988:
+  string: "W. D. Smith, Studies in Computational Geometry Motivated by Mesh Generation, PhD dissertation, Princeton University (1988)."
+  date: "1988"
+  notes: "Found the maximal determinants of orders 15 and 19 by hill climbing, and records in orders 23, 27 and 31 quoted by Orrick, Solomon, Dowdeswell and Smith (2003)."
+  added_by: daniel-munro
+
+cohn-1989:
+  string: "J. H. E. Cohn, On determinants with elements ±1, II, Bulletin of the London Mathematical Society 21 (1989) 36–42."
+  date: "1989"
+  notes: "Maximal matrices of orders 74, 82, 90 and 98, and a record in order 22 quoted by Orrick, Solomon, Dowdeswell and Smith (2003)."
+  added_by: daniel-munro
+
+koukouvinos-kounias-seberry-1991:
+  string: "C. Koukouvinos, S. Kounias and J. Seberry, Supplementary difference sets and optimal designs, Discrete Mathematics 88 (1991) 49–58."
+  date: "1991"
+  notes: "Maximal matrices of order 114."
+  added_by: daniel-munro
+
+cohn-1992:
+  string: "J. H. E. Cohn, A D-optimal design of order 102, Discrete Mathematics 102 (1992) 61–65."
+  date: "1992"
+  added_by: daniel-munro
+
+koukouvinos-1997:
+  string: "C. Koukouvinos, On almost D-optimal first order saturated designs and their efficiency, Utilitas Mathematica 52 (1997) 113–121."
+  date: "1997"
+  notes: "A record in order 29, 43 × 7^13 × 2^28, quoted by Orrick, Solomon, Dowdeswell and Smith (2003)."
+  added_by: daniel-munro
+
+fletcher-seberry-2001:
+  string: "R. J. Fletcher and J. Seberry, New D-optimal designs of order 110, Australasian Journal of Combinatorics 23 (2001) 49–52."
+  date: "2001"
+  added_by: daniel-munro
+
+orrick-solomon-dowdeswell-smith-2003:
+  string: "W. P. Orrick, B. Solomon, R. Dowdeswell and W. D. Smith, New lower bounds for the maximal determinant problem, arXiv:math/0304410 (2003)."
+  date: "2003-04-25"
+  url: "https://arxiv.org/abs/math/0304410"
+  notes: "Records in orders 22, 23, 27, 29, 31, 33, 34, 35, 39, 45, 47, 53, 63, 69, 73, 77, 79, 93 and 95, each with the previous record, and a table of large determinants in orders 67, 75, 83, 87, 91 and 99. Some of these were reported on the authors' website in 2002 (Solomon's records in orders 33 and 29 on 18 June and 6 July 2002); earlier records by Welsh (personal communication, 2002) in orders 39 and 47 aren't recorded."
+  added_by: daniel-munro
+
+orrick-solomon-2003:
+  string: "W. P. Orrick and B. Solomon, Large-determinant sign matrices of order 4k+1, arXiv:math/0311292 (2003)."
+  date: "2003-11-17"
+  url: "https://arxiv.org/abs/math/0311292"
+  notes: "Constructs matrices of order n + 1 from 3-normalized Hadamard matrices of order n, setting records in orders 37, 49, 65, 73, 77, 85, 93 and 97 (Table 1, μ × k^(2k-1) × 2^n for order n + 1 = 4k + 1)."
+  added_by: daniel-munro
+
+orrick-2004:
+  string: "W. P. Orrick, The maximal {-1, 1}-determinant of order 15, arXiv:math/0401179 (2004)."
+  date: "2004-01-15"
+  url: "https://arxiv.org/abs/math/0401179"
+  added_by: daniel-munro
+
+fletcher-koukouvinos-seberry-2004:
+  string: "R. J. Fletcher, C. Koukouvinos and J. Seberry, New skew-Hadamard matrices of order 4·59 and new D-optimal designs of order 2·59, Discrete Mathematics 286 (2004) 251–253."
+  date: "2004"
+  notes: "Maximal matrices of order 118."
+  added_by: daniel-munro
+
+rokicki-2005:
+  string: "T. Rokicki, New determinant records from circulant pairs (web page, tomas.rokicki.com/newrec.html; Internet Archive snapshot of 2019-12-21)."
+  date: "2005-04"
+  url: "https://web.archive.org/web/20191221101858/http://tomas.rokicki.com/newrec.html"
+  notes: "Records from pairs of circulant matrices, found during and after Lars Backstrom's programming contest in April 2005, with the full matrices on subpages. Orders here are one more than the 0/1 sizes the page gives. Dated by Orrick's database, which credits these records to Rokicki in April 2005 and added them from April to November 2005, and some in October 2012. Several were found independently by Kazmenko and Trofimov, and by Meyrignac and Wroblewski."
+  added_by: daniel-munro
+
+orrick-2005a:
+  string: "W. P. Orrick, record in order 34, in W. P. Orrick and B. Solomon, The Hadamard maximal determinant problem (website, Indiana University), update log, 19 April 2005."
+  date: "2005-04-19"
+  url: "https://web.archive.org/web/2019/http://www.indiana.edu/~maxdet/update.html"
+  notes: "A two-circulant construction with border, found on 13 March 2005."
+  added_by: daniel-munro
+
+meyrignac-2005:
+  string: "J.-C. Meyrignac, record in order 57, in W. P. Orrick and B. Solomon, The Hadamard maximal determinant problem (website, Indiana University), update log, 21 April 2005."
+  date: "2005-04-21"
+  url: "https://web.archive.org/web/2019/http://www.indiana.edu/~maxdet/update.html"
+  notes: "Found on 17 April 2005 by hill climbing from a matrix of Bertram Felgenhauer's from Lars Backstrom's programming contest."
+  added_by: daniel-munro
+
+orrick-solomon-2005a:
+  string: "W. P. Orrick and B. Solomon, record in order 85, in W. P. Orrick and B. Solomon, The Hadamard maximal determinant problem (website, Indiana University), update log, 22 April 2005."
+  date: "2005-04-22"
+  url: "https://web.archive.org/web/2019/http://www.indiana.edu/~maxdet/update.html"
+  notes: "Constructed on 8 December 2003 from a doubly 3-normalized Hadamard matrix of order 84."
+  added_by: daniel-munro
+
+orrick-2005b:
+  string: "W. P. Orrick, record in order 106, in W. P. Orrick and B. Solomon, The Hadamard maximal determinant problem (website, Indiana University), update log, 24 April 2005."
+  date: "2005-04-24"
+  url: "https://web.archive.org/web/2019/http://www.indiana.edu/~maxdet/update.html"
+  added_by: daniel-munro
+
+orrick-solomon-2005b:
+  string: "W. P. Orrick and B. Solomon, record in order 101, in W. P. Orrick and B. Solomon, The Hadamard maximal determinant problem (website, Indiana University), update log, 7 September 2005."
+  date: "2005-09-07"
+  url: "https://web.archive.org/web/2019/http://www.indiana.edu/~maxdet/update.html"
+  notes: "Constructed on 8 December 2003 from a Goethals–Seidel Hadamard matrix of order 100."
+  added_by: daniel-munro
+
+tamura-2005:
+  string: "H. Tamura, records in orders 27, 31 and 59, in W. P. Orrick and B. Solomon, The Hadamard maximal determinant problem (website, Indiana University), update log, 12 November 2005."
+  date: "2005-11-12"
+  url: "https://web.archive.org/web/2019/http://www.indiana.edu/~maxdet/update.html"
+  notes: "Reported to the site on 26 August 2005."
+  added_by: daniel-munro
+
+tamura-2012:
+  string: "H. Tamura, records in orders 35, 39, 43 and 63, in W. P. Orrick and B. Solomon, The Hadamard maximal determinant problem (website, Indiana University), update log, 2 October 2012."
+  date: "2012-10-02"
+  url: "https://web.archive.org/web/2019/http://www.indiana.edu/~maxdet/update.html"
+  notes: "Reported to the site on 20 January 2011; the matrices were added on 6 October 2012."
+  added_by: daniel-munro
+
+brent-orrick-osborn-zimmermann-2011:
+  string: "R. P. Brent, W. P. Orrick, J. Osborn and P. Zimmermann, Maximal determinants and saturated D-optimal designs of orders 19 and 37, arXiv:1112.4160 (2011)."
+  date: "2011-12-18"
+  url: "https://arxiv.org/abs/1112.4160"
+  notes: "Proves the maximal determinants of orders 19 and 37, gives upper bounds for orders 29, 33, 45, 49, 53 and 57 (Table 4), and a record in order 45 from a doubly 3-normalized Hadamard matrix (constructed in August 2009)."
+  added_by: daniel-munro
+
+chasiotis-kounias-farmakis-2018:
+  string: "V. Chasiotis, S. Kounias and N. Farmakis, The D-optimal saturated designs of order 22, Discrete Mathematics 341 (2018) 380–387; corrigendum 342 (2019) 2161."
+  date: "2017-10-06"
+  notes: "Proves that 40 × 20^10, the determinant of the design of order 22 in Orrick's database, is the maximum, by ruling out every candidate Gram matrix with a larger square determinant. The corrigendum rules out one candidate left out of the paper's table."
+  added_by: daniel-munro
+
+butbaia-2026a:
+  string: "G. Butbaia, J. Tan, P. Vipulanandan, X. Huang, T. Saunders-A'Court, L. Fagan, D. Passaro, M. Tarquini and S. Gukov, New records for the Hadamard maximal determinant problem, arXiv:2608.22518v1 (2026)."
+  date: "2026-08-23"
+  url: "https://arxiv.org/abs/2608.22518v1"
+  notes: "Records in orders 51, 107 and 115, found by reinforcement-learning-based searches over structured constructions, with the matrices."
+  added_by: daniel-munro
+
+butbaia-2026b:
+  string: "G. Butbaia, J. Tan, P. Vipulanandan, X. Huang, T. Saunders-A'Court, L. Fagan, D. Passaro, M. Tarquini and S. Gukov, New records for the Hadamard maximal determinant problem, arXiv:2608.22518v2 (2026)."
+  date: "2026-08-31"
+  url: "https://arxiv.org/abs/2608.22518v2"
+  notes: "Adds records in orders 111 and 119."
+  added_by: daniel-munro
+
+butbaia-2026c:
+  string: "G. Butbaia, J. Tan, P. Vipulanandan, X. Huang, T. Saunders-A'Court, L. Fagan, D. Passaro, M. Tarquini and S. Gukov, New records for the Hadamard maximal determinant problem, arXiv:2608.22518v3 (2026)."
+  date: "2026-10-01"
+  url: "https://arxiv.org/abs/2608.22518v3"
+  notes: "Adds a record in order 103 and improves order 115."
+  added_by: daniel-munro
+
+seberry-d-optimal-designs:
+  string: "J. Seberry, D-optimal designs (web pages, University of Wollongong; retrieved 2026-12-14)."
+  date: "2026-12-14"
+  url: "https://documents.uow.edu.au/~jennie/D-optimal.html"
+  notes: "Supplementary difference sets giving D-optimal designs of orders n ≡ 2 mod 4 that attain the Ehlich–Wojtas bound, as pairs of circulant matrices. In orders 74 and 98 the first listed pair fails the Gram condition, though later pairs pass."
+  added_by: daniel-munro

@@ -28,7 +28,15 @@ class Value:
         self.key = latex_expr  # The value as given, for telling values apart
         self.decimal_approx = self._parse_latex_value(latex_expr)
         patterns = [r'\sqrt', r'\frac', r'\over', r'\pi', r'^{', r'_{']
-        if latex_expr.isdigit() and len(latex_expr) > self.MAX_DIGITS:
+        if isinstance(self.decimal_approx, int) and not latex_expr.isdigit():
+            # An integer written as an expression, such as 5 \cdot 12^{6},
+            # kept exactly for comparisons, as long integers are
+            digits = len(str(self.decimal_approx))
+            if digits > self.MAX_DIGITS:
+                self.alt_display = f"≈{float(f'{self.decimal_approx:.7g}')}"
+            else:
+                self.alt_display = f"{self.decimal_approx:,}" if digits > 4 else None
+        elif latex_expr.isdigit() and len(latex_expr) > self.MAX_DIGITS:
             # Integers too long to show, such as (mn)! for map folding, are
             # shown rounded, with the exact value kept in decimal_approx
             digits = latex_expr.lstrip('0') or '0'
@@ -79,6 +87,12 @@ class Value:
             else:
                 expr = parse_latex(latex_str).subs(Symbol('pi'), pi)  # \pi is read as a symbol
                 exact = float(N(expr))
+                if ('.' not in latex_str and abs(exact) < 1e300
+                        and re.fullmatch(r"[\d\s{}^]*(\\cdot[\d\s{}^]*)*", latex_str)):
+                    # Products of powers of integers, such as
+                    # 42411 \cdot 5^{6} \cdot 2^{22}, are kept exactly, like
+                    # long integers
+                    return int(expr.doit())
             decimal_approx = float(f"{exact:.7g}")  # Keep 7 significant digits
             if decimal_approx == float('inf') or decimal_approx == float('-inf'):
                 return None

@@ -42,6 +42,7 @@ from certificates.families.binary_code import minimum_distance_from, orbit_closu
 from certificates.families.book_ramsey import largest_book
 from certificates.families.cap_set import is_cap, read_ternary_points
 from certificates.families.golomb import read_marks
+from certificates.families.hadamard_maxdet import determinant
 from certificates.families.isosceles_set import affine_dimension, is_isosceles_set, read_radical_points
 from certificates.families.kissing_number import orbit_closure, read_symmetries, read_vectors
 from certificates.families.matmul_rank import matmul_rank_check_witness, read_matrix as read_coefficients
@@ -2492,6 +2493,28 @@ def render_zarankiewicz(constant_id: str, n: int, t: int) -> Svg | None:
     return svg
 
 
+def render_hadamard_maxdet(constant_id: str, n: int) -> Svg | None:
+    """The ±1 matrix of largest known determinant, with a filled square for
+    each +1, for orders small enough to see the pattern."""
+    cert = witness(constant_id, "lower")
+    if cert is None or n > 31:
+        return None
+    rows = read_witness_data(cert).split()
+    check(len(rows) == n and all(len(row) == n and set(row) <= {"+", "-"} for row in rows), f"{constant_id}: not an {n} x {n} matrix of + and -")
+    check(abs(determinant([[1 if c == "+" else -1 for c in row] for row in rows])) >= cert["value"], f"{constant_id}: determinant too small")
+    if exact_value(constant_id) is not None:
+        check(float(cert["value"]) == exact_value(constant_id), f"{constant_id}: witness isn't optimal")
+    svg = Svg(0, 0, n, n)
+    minus, plus = [], []
+    for i, row in enumerate(rows):
+        for j, c in enumerate(row):
+            (plus if c == "+" else minus).append(svg.rect(j + 0.06, n - 1 - i + 0.06, 0.88, 0.88))
+    radius = 1.5 if svg.scale >= 10 else 0.5
+    svg.add(svg.group(minus, fill=MUTED, rx=radius))
+    svg.add(svg.group(plus, fill=EDGE, rx=radius))
+    return svg
+
+
 ############
 
 def ints(constant_id: str, prefix: str) -> list[int]:
@@ -2548,6 +2571,7 @@ FAMILIES: dict[str, tuple[str, Callable[[str], Svg | None]]] = {
     "ternary-covering-code": ("ternary-covering-code-", lambda c: render_ternary_covering_code(c, *ints(c, "ternary-covering-code-"))),
     "binary-nonoverlapping-code": ("binary-nonoverlapping-code-", lambda c: render_nonoverlapping_code(c, *ints(c, "binary-nonoverlapping-code-"))),
     "zarankiewicz": ("zarankiewicz-", lambda c: render_zarankiewicz(c, *ints(c, "zarankiewicz-"))),
+    "hadamard-maxdet": ("hadamard-maxdet-", lambda c: render_hadamard_maxdet(c, *ints(c, "hadamard-maxdet-"))),
 }
 
 

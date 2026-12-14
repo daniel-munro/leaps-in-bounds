@@ -28,6 +28,7 @@ from . import (
     equiangular_lines,
     folding,
     golomb,
+    hadamard_maxdet,
     heilbronn,
     isosceles_set,
     kissing_number,
@@ -100,6 +101,7 @@ FAMILIES: dict[str, Family] = {
     **nonoverlapping_code.FAMILIES,
     **zarankiewicz.FAMILIES,
     **admissible_tuple.FAMILIES,
+    **hadamard_maxdet.FAMILIES,
 }
 
 

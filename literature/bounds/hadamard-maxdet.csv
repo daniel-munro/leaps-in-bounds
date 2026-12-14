@@ -1,0 +1,364 @@
+constant,lower_bound,upper_bound,source,via
+hadamard-maxdet-1,,1,hadamard-1893,orrick-maxdet
+hadamard-maxdet-1,1,,trivial,orrick-maxdet
+hadamard-maxdet-2,,2,hadamard-1893,orrick-maxdet
+hadamard-maxdet-2,2,,trivial,orrick-maxdet
+hadamard-maxdet-3,,3^{\frac{3}{2}},hadamard-1893,orrick-maxdet
+hadamard-maxdet-3,,\sqrt{5} \cdot 2^{1},barba-1933,orrick-maxdet
+hadamard-maxdet-3,4,,williamson-1946,orrick-maxdet
+hadamard-maxdet-3,,4,williamson-1946,orrick-maxdet
+hadamard-maxdet-5,,5^{\frac{5}{2}},hadamard-1893,orrick-maxdet
+hadamard-maxdet-5,,48,barba-1933,orrick-maxdet
+hadamard-maxdet-5,48,,mood-1946,orrick-maxdet
+hadamard-maxdet-6,,6^{3},hadamard-1893,orrick-maxdet
+hadamard-maxdet-6,,160,ehlich-1964a,
+hadamard-maxdet-6,160,,williamson-1946,orrick-maxdet
+hadamard-maxdet-7,,7^{\frac{7}{2}},hadamard-1893,orrick-maxdet
+hadamard-maxdet-7,,\sqrt{13} \cdot 6^{3},barba-1933,orrick-maxdet
+hadamard-maxdet-7,576,,williamson-1946,orrick-maxdet
+hadamard-maxdet-7,,576,williamson-1946,orrick-maxdet
+hadamard-maxdet-9,,9^{\frac{9}{2}},hadamard-1893,orrick-maxdet
+hadamard-maxdet-9,,\sqrt{17} \cdot 8^{4},barba-1933,orrick-maxdet
+hadamard-maxdet-9,14336,,ehlich-zeller-1962,
+hadamard-maxdet-9,,14336,ehlich-zeller-1962,
+hadamard-maxdet-10,,10^{5},hadamard-1893,orrick-maxdet
+hadamard-maxdet-10,,73728,ehlich-zeller-1962,
+hadamard-maxdet-10,73728,,ehlich-zeller-1962,
+hadamard-maxdet-11,,11^{\frac{11}{2}},hadamard-1893,orrick-maxdet
+hadamard-maxdet-11,,\sqrt{21} \cdot 10^{5},barba-1933,orrick-maxdet
+hadamard-maxdet-11,,256 \cdot \sqrt{7} \cdot 8^{3},ehlich-1964b,
+hadamard-maxdet-11,327680,,ehlich-zeller-1962,
+hadamard-maxdet-11,,327680,galil-kiefer-1980,
+hadamard-maxdet-13,,13^{\frac{13}{2}},hadamard-1893,orrick-maxdet
+hadamard-maxdet-13,,5 \cdot 12^{6},barba-1933,orrick-maxdet
+hadamard-maxdet-13,5 \cdot 12^{6},,raghavarao-1959,
+hadamard-maxdet-14,,14^{7},hadamard-1893,orrick-maxdet
+hadamard-maxdet-14,,26 \cdot 12^{6},ehlich-1964a,
+hadamard-maxdet-14,26 \cdot 12^{6},,ehlich-1964a,
+hadamard-maxdet-15,,15^{\frac{15}{2}},hadamard-1893,orrick-maxdet
+hadamard-maxdet-15,,\sqrt{29} \cdot 14^{7},barba-1933,orrick-maxdet
+hadamard-maxdet-15,,5760 \cdot \sqrt{13} \cdot 12^{4},ehlich-1964b,
+hadamard-maxdet-15,418037760,,smith-1988,orrick-maxdet
+hadamard-maxdet-15,,418037760,orrick-2004,orrick-maxdet
+hadamard-maxdet-17,,17^{\frac{17}{2}},hadamard-1893,orrick-maxdet
+hadamard-maxdet-17,,\sqrt{33} \cdot 16^{8},barba-1933,orrick-maxdet
+hadamard-maxdet-17,21474836480,,schmidt-1973,orrick-maxdet
+hadamard-maxdet-17,,21474836480,moyssiadis-kounias-1982,orrick-maxdet
+hadamard-maxdet-18,,18^{9},hadamard-1893,orrick-maxdet
+hadamard-maxdet-18,,34 \cdot 16^{8},ehlich-1964a,
+hadamard-maxdet-18,34 \cdot 16^{8},,ehlich-1964a,
+hadamard-maxdet-19,,19^{\frac{19}{2}},hadamard-1893,orrick-maxdet
+hadamard-maxdet-19,,\sqrt{37} \cdot 18^{9},barba-1933,orrick-maxdet
+hadamard-maxdet-19,,12544 \cdot \sqrt{19} \cdot 16^{6},ehlich-1964b,
+hadamard-maxdet-19,894426939392,,smith-1988,orrick-maxdet
+hadamard-maxdet-19,,894426939392,brent-orrick-osborn-zimmermann-2011,orrick-maxdet
+hadamard-maxdet-21,,21^{\frac{21}{2}},hadamard-1893,orrick-maxdet
+hadamard-maxdet-21,,\sqrt{41} \cdot 20^{10},barba-1933,orrick-maxdet
+hadamard-maxdet-21,29 \cdot 5^{9} \cdot 2^{20},,chadjipantelis-kounias-moyssiadis-1987,orrick-maxdet
+hadamard-maxdet-21,,29 \cdot 5^{9} \cdot 2^{20},chadjipantelis-kounias-moyssiadis-1987,orrick-maxdet
+hadamard-maxdet-22,,22^{11},hadamard-1893,orrick-maxdet
+hadamard-maxdet-22,,42 \cdot 20^{10},ehlich-1964a,
+hadamard-maxdet-22,184769649 \cdot 2^{21},,cohn-1989,orrick-solomon-dowdeswell-smith-2003
+hadamard-maxdet-22,100 \cdot 5^{9} \cdot 2^{21},,orrick-solomon-dowdeswell-smith-2003,orrick-maxdet
+hadamard-maxdet-22,,100 \cdot 5^{9} \cdot 2^{21},chasiotis-kounias-farmakis-2018,
+hadamard-maxdet-23,,23^{\frac{23}{2}},hadamard-1893,orrick-maxdet
+hadamard-maxdet-23,,\sqrt{45} \cdot 22^{11},barba-1933,orrick-maxdet
+hadamard-maxdet-23,,5184 \cdot \sqrt{505} \cdot 20^{8},ehlich-1964b,
+hadamard-maxdet-23,626222539 \cdot 2^{22},,smith-1988,orrick-solomon-dowdeswell-smith-2003
+hadamard-maxdet-23,42411 \cdot 5^{6} \cdot 2^{22},,orrick-solomon-dowdeswell-smith-2003,
+hadamard-maxdet-25,,25^{\frac{25}{2}},hadamard-1893,orrick-maxdet
+hadamard-maxdet-25,,7 \cdot 24^{12},barba-1933,orrick-maxdet
+hadamard-maxdet-25,7 \cdot 24^{12},,bhattacharya-1944,orrick-maxdet
+hadamard-maxdet-26,,26^{13},hadamard-1893,orrick-maxdet
+hadamard-maxdet-26,,50 \cdot 24^{12},ehlich-1964a,
+hadamard-maxdet-26,50 \cdot 24^{12},,ehlich-1964a,
+hadamard-maxdet-27,,27^{\frac{27}{2}},hadamard-1893,orrick-maxdet
+hadamard-maxdet-27,,\sqrt{53} \cdot 26^{13},barba-1933,orrick-maxdet
+hadamard-maxdet-27,,14080 \cdot \sqrt{237} \cdot 24^{10},ehlich-1964b,
+hadamard-maxdet-27,180109849942 \cdot 2^{26},,smith-1988,orrick-solomon-dowdeswell-smith-2003
+hadamard-maxdet-27,518 \cdot 6^{11} \cdot 2^{26},,orrick-solomon-dowdeswell-smith-2003,
+hadamard-maxdet-27,546 \cdot 6^{11} \cdot 2^{26},,tamura-2005,orrick-maxdet
+hadamard-maxdet-29,,29^{\frac{29}{2}},hadamard-1893,orrick-maxdet
+hadamard-maxdet-29,,\sqrt{57} \cdot 28^{14},barba-1933,orrick-maxdet
+hadamard-maxdet-29,,329 \cdot 7^{12} \cdot 2^{28},brent-orrick-osborn-zimmermann-2011,
+hadamard-maxdet-29,42 \cdot 7^{13} \cdot 2^{28},,farmakis-kounias-1987,
+hadamard-maxdet-29,43 \cdot 7^{13} \cdot 2^{28},,koukouvinos-1997,orrick-solomon-dowdeswell-smith-2003
+hadamard-maxdet-29,320 \cdot 7^{12} \cdot 2^{28},,orrick-solomon-dowdeswell-smith-2003,
+hadamard-maxdet-30,,30^{15},hadamard-1893,orrick-maxdet
+hadamard-maxdet-30,,58 \cdot 28^{14},ehlich-1964a,
+hadamard-maxdet-30,58 \cdot 28^{14},,ehlich-1964a,
+hadamard-maxdet-31,,31^{\frac{31}{2}},hadamard-1893,orrick-maxdet
+hadamard-maxdet-31,,\sqrt{61} \cdot 30^{15},barba-1933,orrick-maxdet
+hadamard-maxdet-31,,9216 \cdot \sqrt{1589} \cdot 28^{12},ehlich-1964b,
+hadamard-maxdet-31,69187876305625 \cdot 2^{30},,smith-1988,orrick-solomon-dowdeswell-smith-2003
+hadamard-maxdet-31,5324 \cdot 7^{12} \cdot 2^{30},,orrick-solomon-dowdeswell-smith-2003,
+hadamard-maxdet-31,784 \cdot 7^{13} \cdot 2^{30},,tamura-2005,orrick-maxdet
+hadamard-maxdet-33,,33^{\frac{33}{2}},hadamard-1893,orrick-maxdet
+hadamard-maxdet-33,,\sqrt{65} \cdot 32^{16},barba-1933,orrick-maxdet
+hadamard-maxdet-33,,470 \cdot 8^{14} \cdot 2^{32},brent-orrick-osborn-zimmermann-2011,
+hadamard-maxdet-33,51 \cdot 8^{15} \cdot 2^{32},,farmakis-kounias-1987,
+hadamard-maxdet-33,441 \cdot 8^{14} \cdot 2^{32},,orrick-solomon-dowdeswell-smith-2003,
+hadamard-maxdet-34,,34^{17},hadamard-1893,orrick-maxdet
+hadamard-maxdet-34,,66 \cdot 32^{16},ehlich-1964a,
+hadamard-maxdet-34,224 \cdot 8^{15} \cdot 2^{33},,orrick-solomon-dowdeswell-smith-2003,
+hadamard-maxdet-34,256 \cdot 8^{15} \cdot 2^{33},,orrick-2005a,orrick-maxdet
+hadamard-maxdet-35,,35^{\frac{35}{2}},hadamard-1893,orrick-maxdet
+hadamard-maxdet-35,,\sqrt{69} \cdot 34^{17},barba-1933,orrick-maxdet
+hadamard-maxdet-35,,50176 \cdot \sqrt{134} \cdot 32^{14},ehlich-1964b,
+hadamard-maxdet-35,33564208544938521 \cdot 2^{34},,orrick-solomon-dowdeswell-smith-2003,
+hadamard-maxdet-35,34277093385716188 \cdot 2^{34},,rokicki-2005,orrick-maxdet
+hadamard-maxdet-35,1064 \cdot 8^{15} \cdot 2^{34},,tamura-2012,orrick-maxdet
+hadamard-maxdet-37,,37^{\frac{37}{2}},hadamard-1893,orrick-maxdet
+hadamard-maxdet-37,,\sqrt{73} \cdot 36^{18},barba-1933,orrick-maxdet
+hadamard-maxdet-37,72 \cdot 9^{17} \cdot 2^{36},,orrick-solomon-2003,orrick-maxdet
+hadamard-maxdet-37,,72 \cdot 9^{17} \cdot 2^{36},brent-orrick-osborn-zimmermann-2011,orrick-maxdet
+hadamard-maxdet-37,63 \cdot 9^{17} \cdot 2^{36},,farmakis-kounias-1987,
+hadamard-maxdet-38,,38^{19},hadamard-1893,orrick-maxdet
+hadamard-maxdet-38,,74 \cdot 36^{18},ehlich-1964a,
+hadamard-maxdet-38,74 \cdot 36^{18},,ehlich-1964a,
+hadamard-maxdet-39,,39^{\frac{39}{2}},hadamard-1893,orrick-maxdet
+hadamard-maxdet-39,,\sqrt{77} \cdot 38^{19},barba-1933,orrick-maxdet
+hadamard-maxdet-39,,46080 \cdot \sqrt{357} \cdot 36^{16},ehlich-1964b,
+hadamard-maxdet-39,1241 \cdot 9^{17} \cdot 2^{38},,orrick-solomon-dowdeswell-smith-2003,
+hadamard-maxdet-39,22999238901574021485 \cdot 2^{38},,rokicki-2005,orrick-maxdet
+hadamard-maxdet-39,1440 \cdot 9^{17} \cdot 2^{38},,tamura-2012,orrick-maxdet
+hadamard-maxdet-41,,41^{\frac{41}{2}},hadamard-1893,orrick-maxdet
+hadamard-maxdet-41,,9 \cdot 40^{20},barba-1933,orrick-maxdet
+hadamard-maxdet-41,9 \cdot 40^{20},,bridges-hall-hayden-1981,orrick-maxdet
+hadamard-maxdet-42,,42^{21},hadamard-1893,orrick-maxdet
+hadamard-maxdet-42,,82 \cdot 40^{20},ehlich-1964a,
+hadamard-maxdet-42,82 \cdot 40^{20},,yang-1966a,
+hadamard-maxdet-43,,43^{\frac{43}{2}},hadamard-1893,orrick-maxdet
+hadamard-maxdet-43,,\sqrt{85} \cdot 42^{21},barba-1933,orrick-maxdet
+hadamard-maxdet-43,,36992 \cdot \sqrt{1145} \cdot 40^{18},ehlich-1964b,
+hadamard-maxdet-43,17051 \cdot 10^{18} \cdot 2^{42},,rokicki-2005,orrick-maxdet
+hadamard-maxdet-43,1890 \cdot 10^{19} \cdot 2^{42},,tamura-2012,orrick-maxdet
+hadamard-maxdet-45,,45^{\frac{45}{2}},hadamard-1893,orrick-maxdet
+hadamard-maxdet-45,,\sqrt{89} \cdot 44^{22},barba-1933,orrick-maxdet
+hadamard-maxdet-45,,99 \cdot 11^{21} \cdot 2^{44},brent-orrick-osborn-zimmermann-2011,
+hadamard-maxdet-45,81 \cdot 11^{21} \cdot 2^{44},,farmakis-kounias-1987,
+hadamard-maxdet-45,83 \cdot 11^{21} \cdot 2^{44},,orrick-solomon-dowdeswell-smith-2003,
+hadamard-maxdet-45,89 \cdot 11^{21} \cdot 2^{44},,brent-orrick-osborn-zimmermann-2011,
+hadamard-maxdet-46,,46^{23},hadamard-1893,orrick-maxdet
+hadamard-maxdet-46,,90 \cdot 44^{22},ehlich-1964a,
+hadamard-maxdet-46,90 \cdot 44^{22},,yang-1966a,
+hadamard-maxdet-47,,47^{\frac{47}{2}},hadamard-1893,orrick-maxdet
+hadamard-maxdet-47,,\sqrt{93} \cdot 46^{23},barba-1933,orrick-maxdet
+hadamard-maxdet-47,,23104 \cdot \sqrt{5665} \cdot 44^{20},ehlich-1964b,
+hadamard-maxdet-47,3037500 \cdot 11^{18} \cdot 2^{46},,orrick-solomon-dowdeswell-smith-2003,
+hadamard-maxdet-49,,49^{\frac{49}{2}},hadamard-1893,orrick-maxdet
+hadamard-maxdet-49,,\sqrt{97} \cdot 48^{24},barba-1933,orrick-maxdet
+hadamard-maxdet-49,,114 \cdot 12^{23} \cdot 2^{48},brent-orrick-osborn-zimmermann-2011,
+hadamard-maxdet-49,93 \cdot 12^{23} \cdot 2^{48},,farmakis-kounias-1987,
+hadamard-maxdet-49,96 \cdot 12^{23} \cdot 2^{48},,orrick-solomon-2003,
+hadamard-maxdet-50,,50^{25},hadamard-1893,orrick-maxdet
+hadamard-maxdet-50,,98 \cdot 48^{24},ehlich-1964a,
+hadamard-maxdet-50,98 \cdot 48^{24},,yang-1966a,
+hadamard-maxdet-51,,51^{\frac{51}{2}},hadamard-1893,orrick-maxdet
+hadamard-maxdet-51,,\sqrt{101} \cdot 50^{25},barba-1933,orrick-maxdet
+hadamard-maxdet-51,,322560 \cdot \sqrt{53} \cdot 48^{22},ehlich-1964b,
+hadamard-maxdet-51,19411357284056059263451801549851446388719616,,rokicki-2005,orrick-maxdet
+hadamard-maxdet-51,20014133020330450207361534092252282880000000,,butbaia-2026a,
+hadamard-maxdet-53,,53^{\frac{53}{2}},hadamard-1893,orrick-maxdet
+hadamard-maxdet-53,,\sqrt{105} \cdot 52^{26},barba-1933,orrick-maxdet
+hadamard-maxdet-53,,129 \cdot 13^{25} \cdot 2^{52},brent-orrick-osborn-zimmermann-2011,
+hadamard-maxdet-53,104 \cdot 13^{25} \cdot 2^{52},,farmakis-kounias-1987,
+hadamard-maxdet-53,105 \cdot 13^{25} \cdot 2^{52},,orrick-solomon-dowdeswell-smith-2003,
+hadamard-maxdet-54,,54^{27},hadamard-1893,orrick-maxdet
+hadamard-maxdet-54,,106 \cdot 52^{26},ehlich-1964a,
+hadamard-maxdet-54,106 \cdot 52^{26},,yang-1966b,orrick-maxdet
+hadamard-maxdet-55,,55^{\frac{55}{2}},hadamard-1893,orrick-maxdet
+hadamard-maxdet-55,,\sqrt{109} \cdot 54^{27},barba-1933,orrick-maxdet
+hadamard-maxdet-55,,30976 \cdot \sqrt{9997} \cdot 52^{24},ehlich-1964b,
+hadamard-maxdet-55,406626375128386037259596346985070127990859366400,,rokicki-2005,orrick-maxdet
+hadamard-maxdet-57,,57^{\frac{57}{2}},hadamard-1893,orrick-maxdet
+hadamard-maxdet-57,,\sqrt{113} \cdot 56^{28},barba-1933,orrick-maxdet
+hadamard-maxdet-57,,145 \cdot 14^{27} \cdot 2^{56},brent-orrick-osborn-zimmermann-2011,
+hadamard-maxdet-57,114 \cdot 14^{27} \cdot 2^{56},,farmakis-kounias-1987,
+hadamard-maxdet-57,133 \cdot 14^{27} \cdot 2^{56},,meyrignac-2005,orrick-maxdet
+hadamard-maxdet-58,,58^{29},hadamard-1893,orrick-maxdet
+hadamard-maxdet-58,,114 \cdot 56^{28},ehlich-1964a,
+hadamard-maxdet-58,947899148925698263781916349599815072687770216431616,,rokicki-2005,orrick-maxdet
+hadamard-maxdet-59,,59^{\frac{59}{2}},hadamard-1893,orrick-maxdet
+hadamard-maxdet-59,,\sqrt{117} \cdot 58^{29},barba-1933,orrick-maxdet
+hadamard-maxdet-59,,73728 \cdot \sqrt{2947} \cdot 56^{26},ehlich-1964b,
+hadamard-maxdet-59,9776277154242029529668662265131330441862888361558016,,rokicki-2005,orrick-maxdet
+hadamard-maxdet-59,4312 \cdot 14^{27} \cdot 2^{58},,tamura-2005,orrick-maxdet
+hadamard-maxdet-61,,61^{\frac{61}{2}},hadamard-1893,orrick-maxdet
+hadamard-maxdet-61,,11 \cdot 60^{30},barba-1933,orrick-maxdet
+hadamard-maxdet-61,11 \cdot 60^{30},,brouwer-1983,orrick-maxdet
+hadamard-maxdet-62,,62^{31},hadamard-1893,orrick-maxdet
+hadamard-maxdet-62,,122 \cdot 60^{30},ehlich-1964a,
+hadamard-maxdet-62,122 \cdot 60^{30},,yang-1969,
+hadamard-maxdet-63,,63^{\frac{63}{2}},hadamard-1893,orrick-maxdet
+hadamard-maxdet-63,,\sqrt{125} \cdot 62^{31},barba-1933,orrick-maxdet
+hadamard-maxdet-63,,884736 \cdot \sqrt{33} \cdot 60^{28},ehlich-1964b,
+hadamard-maxdet-63,893871739 \cdot 15^{24} \cdot 2^{62},,orrick-solomon-dowdeswell-smith-2003,
+hadamard-maxdet-63,5115 \cdot 15^{29} \cdot 2^{62},,tamura-2012,orrick-maxdet
+hadamard-maxdet-65,,65^{\frac{65}{2}},hadamard-1893,orrick-maxdet
+hadamard-maxdet-65,,\sqrt{129} \cdot 64^{32},barba-1933,orrick-maxdet
+hadamard-maxdet-65,144 \cdot 16^{31} \cdot 2^{64},,farmakis-kounias-1987,
+hadamard-maxdet-65,148 \cdot 16^{31} \cdot 2^{64},,orrick-solomon-2003,
+hadamard-maxdet-66,,66^{33},hadamard-1893,orrick-maxdet
+hadamard-maxdet-66,,130 \cdot 64^{32},ehlich-1964a,
+hadamard-maxdet-66,130 \cdot 64^{32},,yang-1976,orrick-maxdet
+hadamard-maxdet-67,,67^{\frac{67}{2}},hadamard-1893,orrick-maxdet
+hadamard-maxdet-67,,\sqrt{133} \cdot 66^{33},barba-1933,orrick-maxdet
+hadamard-maxdet-67,,83200 \cdot \sqrt{5837} \cdot 64^{30},ehlich-1964b,
+hadamard-maxdet-67,4765 \cdot 16^{31} \cdot 2^{66},,orrick-solomon-dowdeswell-smith-2003,
+hadamard-maxdet-67,8411937324455659338760898032960608900378909583057868873007104,,rokicki-2005,orrick-maxdet
+hadamard-maxdet-69,,69^{\frac{69}{2}},hadamard-1893,orrick-maxdet
+hadamard-maxdet-69,,\sqrt{137} \cdot 68^{34},barba-1933,orrick-maxdet
+hadamard-maxdet-69,153 \cdot 17^{33} \cdot 2^{68},,farmakis-kounias-1987,
+hadamard-maxdet-69,155 \cdot 17^{33} \cdot 2^{68},,orrick-solomon-dowdeswell-smith-2003,
+hadamard-maxdet-70,,70^{35},hadamard-1893,orrick-maxdet
+hadamard-maxdet-70,,138 \cdot 68^{34},ehlich-1964a,
+hadamard-maxdet-70,1156 \cdot 17^{33} \cdot 2^{69},,rokicki-2005,orrick-maxdet
+hadamard-maxdet-71,,71^{\frac{71}{2}},hadamard-1893,orrick-maxdet
+hadamard-maxdet-71,,\sqrt{141} \cdot 70^{35},barba-1933,orrick-maxdet
+hadamard-maxdet-71,,419904 \cdot \sqrt{349} \cdot 68^{32},ehlich-1964b,
+hadamard-maxdet-71,31186944 \cdot 17^{30} \cdot 2^{70},,rokicki-2005,orrick-maxdet
+hadamard-maxdet-73,,73^{\frac{73}{2}},hadamard-1893,orrick-maxdet
+hadamard-maxdet-73,,\sqrt{145} \cdot 72^{36},barba-1933,orrick-maxdet
+hadamard-maxdet-73,162 \cdot 18^{35} \cdot 2^{72},,farmakis-kounias-1987,
+hadamard-maxdet-73,163 \cdot 18^{35} \cdot 2^{72},,orrick-solomon-dowdeswell-smith-2003,
+hadamard-maxdet-73,174 \cdot 18^{35} \cdot 2^{72},,orrick-solomon-2003,
+hadamard-maxdet-74,,74^{37},hadamard-1893,orrick-maxdet
+hadamard-maxdet-74,,146 \cdot 72^{36},ehlich-1964a,
+hadamard-maxdet-74,146 \cdot 72^{36},,cohn-1989,orrick-maxdet
+hadamard-maxdet-75,,75^{\frac{75}{2}},hadamard-1893,orrick-maxdet
+hadamard-maxdet-75,,\sqrt{149} \cdot 74^{37},barba-1933,orrick-maxdet
+hadamard-maxdet-75,,215296 \cdot \sqrt{1974} \cdot 72^{34},ehlich-1964b,
+hadamard-maxdet-75,6064 \cdot 18^{35} \cdot 2^{74},,orrick-solomon-dowdeswell-smith-2003,
+hadamard-maxdet-75,11619252819560410182605936484428519087965437074741286048929417533587456,,rokicki-2005,orrick-maxdet
+hadamard-maxdet-77,,77^{\frac{77}{2}},hadamard-1893,orrick-maxdet
+hadamard-maxdet-77,,\sqrt{153} \cdot 76^{38},barba-1933,orrick-maxdet
+hadamard-maxdet-77,174 \cdot 19^{37} \cdot 2^{76},,farmakis-kounias-1987,
+hadamard-maxdet-77,177 \cdot 19^{37} \cdot 2^{76},,orrick-solomon-dowdeswell-smith-2003,
+hadamard-maxdet-77,183 \cdot 19^{37} \cdot 2^{76},,orrick-solomon-2003,
+hadamard-maxdet-78,,78^{39},hadamard-1893,orrick-maxdet
+hadamard-maxdet-78,,154 \cdot 76^{38},ehlich-1964a,
+hadamard-maxdet-78,43887522060437553982157417996088761666025802452040679424000000000000000000,,rokicki-2005,orrick-maxdet
+hadamard-maxdet-79,,79^{\frac{79}{2}},hadamard-1893,orrick-maxdet
+hadamard-maxdet-79,,\sqrt{157} \cdot 78^{39},barba-1933,orrick-maxdet
+hadamard-maxdet-79,,57600 \cdot \sqrt{40145} \cdot 76^{36},ehlich-1964b,
+hadamard-maxdet-79,501831832013952641901322157770428839837435397036514299152423459828623474688,,orrick-solomon-dowdeswell-smith-2003,
+hadamard-maxdet-79,507628598971257089660990430384621524046353727627411360378097638721282113536,,rokicki-2005,orrick-maxdet
+hadamard-maxdet-81,,81^{\frac{81}{2}},hadamard-1893,orrick-maxdet
+hadamard-maxdet-81,,\sqrt{161} \cdot 80^{40},barba-1933,orrick-maxdet
+hadamard-maxdet-81,196 \cdot 20^{39} \cdot 2^{80},,farmakis-kounias-1987,
+hadamard-maxdet-82,,82^{41},hadamard-1893,orrick-maxdet
+hadamard-maxdet-82,,162 \cdot 80^{40},ehlich-1964a,
+hadamard-maxdet-82,162 \cdot 80^{40},,cohn-1989,orrick-maxdet
+hadamard-maxdet-83,,83^{\frac{83}{2}},hadamard-1893,orrick-maxdet
+hadamard-maxdet-83,,\sqrt{165} \cdot 82^{41},barba-1933,orrick-maxdet
+hadamard-maxdet-83,,1048576 \cdot \sqrt{173} \cdot 80^{38},ehlich-1964b,
+hadamard-maxdet-83,157788 \cdot 20^{38} \cdot 2^{82},,orrick-solomon-dowdeswell-smith-2003,
+hadamard-maxdet-83,24521826048260297377867765332640025873739507418491742351608637047903397259247616,,rokicki-2005,orrick-maxdet
+hadamard-maxdet-85,,85^{\frac{85}{2}},hadamard-1893,orrick-maxdet
+hadamard-maxdet-85,,13 \cdot 84^{42},barba-1933,orrick-maxdet
+hadamard-maxdet-85,210 \cdot 21^{41} \cdot 2^{84},,farmakis-kounias-1987,
+hadamard-maxdet-85,213 \cdot 21^{41} \cdot 2^{84},,orrick-solomon-2003,
+hadamard-maxdet-85,4509 \cdot 21^{40} \cdot 2^{84},,orrick-solomon-2005a,orrick-maxdet
+hadamard-maxdet-86,,86^{43},hadamard-1893,orrick-maxdet
+hadamard-maxdet-86,,170 \cdot 84^{42},ehlich-1964a,
+hadamard-maxdet-86,170 \cdot 84^{42},,chadjipantelis-kounias-1985,orrick-maxdet
+hadamard-maxdet-87,,87^{\frac{87}{2}},hadamard-1893,orrick-maxdet
+hadamard-maxdet-87,,\sqrt{173} \cdot 86^{43},barba-1933,orrick-maxdet
+hadamard-maxdet-87,,215424 \cdot \sqrt{5753} \cdot 84^{40},ehlich-1964b,
+hadamard-maxdet-87,8777 \cdot 21^{41} \cdot 2^{86},,orrick-solomon-dowdeswell-smith-2003,
+hadamard-maxdet-87,1303760429540869207566939544397193649049925727672253989237425232133875928248809947136,,rokicki-2005,orrick-maxdet
+hadamard-maxdet-89,,89^{\frac{89}{2}},hadamard-1893,orrick-maxdet
+hadamard-maxdet-89,,\sqrt{177} \cdot 88^{44},barba-1933,orrick-maxdet
+hadamard-maxdet-89,220 \cdot 22^{43} \cdot 2^{88},,farmakis-kounias-1987,
+hadamard-maxdet-90,,90^{45},hadamard-1893,orrick-maxdet
+hadamard-maxdet-90,,178 \cdot 88^{44},ehlich-1964a,
+hadamard-maxdet-90,178 \cdot 88^{44},,cohn-1989,orrick-maxdet
+hadamard-maxdet-91,,91^{\frac{91}{2}},hadamard-1893,orrick-maxdet
+hadamard-maxdet-91,,\sqrt{181} \cdot 90^{45},barba-1933,orrick-maxdet
+hadamard-maxdet-91,,19208000 \cdot 88^{42},ehlich-1964b,
+hadamard-maxdet-91,9826 \cdot 22^{43} \cdot 2^{90},,orrick-solomon-dowdeswell-smith-2003,
+hadamard-maxdet-91,76068505557917732287517041996385515130005268546818684606149529120089568294989727306612736,,rokicki-2005,orrick-maxdet
+hadamard-maxdet-93,,93^{\frac{93}{2}},hadamard-1893,orrick-maxdet
+hadamard-maxdet-93,,\sqrt{185} \cdot 92^{46},barba-1933,orrick-maxdet
+hadamard-maxdet-93,230 \cdot 23^{45} \cdot 2^{92},,farmakis-kounias-1987,
+hadamard-maxdet-93,231 \cdot 23^{45} \cdot 2^{92},,orrick-solomon-dowdeswell-smith-2003,
+hadamard-maxdet-93,239 \cdot 23^{45} \cdot 2^{92},,orrick-solomon-2003,
+hadamard-maxdet-94,,94^{47},hadamard-1893,orrick-maxdet
+hadamard-maxdet-94,,186 \cdot 92^{46},ehlich-1964a,
+hadamard-maxdet-94,389323558522700061855587815203208004247597604564081967157514827590677068747490875098844364800,,rokicki-2005,orrick-maxdet
+hadamard-maxdet-95,,95^{\frac{95}{2}},hadamard-1893,orrick-maxdet
+hadamard-maxdet-95,,\sqrt{189} \cdot 94^{47},barba-1933,orrick-maxdet
+hadamard-maxdet-95,,85248 \cdot \sqrt{69153} \cdot 92^{44},ehlich-1964b,
+hadamard-maxdet-95,4635355915790411456809681656699959307234585595422835446645682455660881736844833990269057630208,,orrick-solomon-dowdeswell-smith-2003,
+hadamard-maxdet-95,4830318119060189643218905164420815886509967898620252448376964497243581565617401573808720052224,,rokicki-2005,orrick-maxdet
+hadamard-maxdet-97,,97^{\frac{97}{2}},hadamard-1893,orrick-maxdet
+hadamard-maxdet-97,,\sqrt{193} \cdot 96^{48},barba-1933,orrick-maxdet
+hadamard-maxdet-97,254 \cdot 24^{47} \cdot 2^{96},,farmakis-kounias-1987,
+hadamard-maxdet-97,256 \cdot 24^{47} \cdot 2^{96},,orrick-solomon-2003,
+hadamard-maxdet-98,,98^{49},hadamard-1893,orrick-maxdet
+hadamard-maxdet-98,,194 \cdot 96^{48},ehlich-1964a,
+hadamard-maxdet-98,194 \cdot 96^{48},,cohn-1989,orrick-maxdet
+hadamard-maxdet-99,,99^{\frac{99}{2}},hadamard-1893,orrick-maxdet
+hadamard-maxdet-99,,\sqrt{197} \cdot 98^{49},barba-1933,orrick-maxdet
+hadamard-maxdet-99,,184832 \cdot \sqrt{19779} \cdot 96^{46},ehlich-1964b,
+hadamard-maxdet-99,12118 \cdot 24^{47} \cdot 2^{98},,orrick-solomon-dowdeswell-smith-2003,
+hadamard-maxdet-99,114487974849 \cdot 24^{42} \cdot 2^{98},,rokicki-2005,orrick-maxdet
+hadamard-maxdet-101,,101^{\frac{101}{2}},hadamard-1893,orrick-maxdet
+hadamard-maxdet-101,,\sqrt{201} \cdot 100^{50},barba-1933,orrick-maxdet
+hadamard-maxdet-101,275 \cdot 25^{49} \cdot 2^{100},,farmakis-kounias-1987,
+hadamard-maxdet-101,7110 \cdot 25^{48} \cdot 2^{100},,orrick-solomon-2005b,orrick-maxdet
+hadamard-maxdet-102,,102^{51},hadamard-1893,orrick-maxdet
+hadamard-maxdet-102,,202 \cdot 100^{50},ehlich-1964a,
+hadamard-maxdet-102,202 \cdot 100^{50},,cohn-1992,orrick-maxdet
+hadamard-maxdet-103,,103^{\frac{103}{2}},hadamard-1893,orrick-maxdet
+hadamard-maxdet-103,,\sqrt{205} \cdot 102^{51},barba-1933,orrick-maxdet
+hadamard-maxdet-103,,102400 \cdot \sqrt{85605} \cdot 100^{48},ehlich-1964b,
+hadamard-maxdet-103,25266192731512001857865697179573614607826416769017801251307802396761568397263453730839531869938349244416,,rokicki-2005,orrick-maxdet
+hadamard-maxdet-103,25266202675031214679687598937767893998043946800962381320625374853391292792008781869285537547285656764416,,butbaia-2026c,
+hadamard-maxdet-105,,105^{\frac{105}{2}},hadamard-1893,orrick-maxdet
+hadamard-maxdet-105,,\sqrt{209} \cdot 104^{52},barba-1933,orrick-maxdet
+hadamard-maxdet-105,7803530274869855841621339358778160088398752928775643810317154889567373828629799155737707628661728870400000,,rokicki-2005,
+hadamard-maxdet-106,,106^{53},hadamard-1893,orrick-maxdet
+hadamard-maxdet-106,,210 \cdot 104^{52},ehlich-1964a,
+hadamard-maxdet-106,155496851731639459869010976619383442694133845466162007980051824153640015563983744635472324744996039197458432,,rokicki-2005,orrick-maxdet
+hadamard-maxdet-106,2704 \cdot 26^{51} \cdot 2^{105},,orrick-2005b,orrick-maxdet
+hadamard-maxdet-107,,107^{\frac{107}{2}},hadamard-1893,orrick-maxdet
+hadamard-maxdet-107,,\sqrt{213} \cdot 106^{53},barba-1933,orrick-maxdet
+hadamard-maxdet-107,,215168 \cdot \sqrt{25473} \cdot 104^{50},ehlich-1964b,
+hadamard-maxdet-107,2052152440435173207456840164291464131346875471637752986695503979728492473926939115997690822211928725156528128,,rokicki-2005,orrick-maxdet
+hadamard-maxdet-107,2061107370292017993775463049189285650009660621164757749912492834832492565583239795472926238433614615566876672,,butbaia-2026a,
+hadamard-maxdet-109,,109^{\frac{109}{2}},hadamard-1893,orrick-maxdet
+hadamard-maxdet-109,,\sqrt{217} \cdot 108^{54},barba-1933,orrick-maxdet
+hadamard-maxdet-109,609278340869108361491353053488187584962719951281044298558967422964087921831701151393340140199747815290397786112,,rokicki-2005,
+hadamard-maxdet-110,,110^{55},hadamard-1893,orrick-maxdet
+hadamard-maxdet-110,,218 \cdot 108^{54},ehlich-1964a,
+hadamard-maxdet-110,218 \cdot 108^{54},,fletcher-seberry-2001,orrick-maxdet
+hadamard-maxdet-111,,111^{\frac{111}{2}},hadamard-1893,orrick-maxdet
+hadamard-maxdet-111,,\sqrt{221} \cdot 110^{55},barba-1933,orrick-maxdet
+hadamard-maxdet-111,,355008 \cdot \sqrt{12169} \cdot 108^{52},ehlich-1964b,
+hadamard-maxdet-111,179183975115822106894445989772860678005867748879179349144262471529068337347029456036561948460239909659200192512000,,rokicki-2005,orrick-maxdet
+hadamard-maxdet-111,181446967901057698144354566758375305786783637485163894833076576171200949262423155671106212096253236775168770048000,,butbaia-2026b,
+hadamard-maxdet-113,,113^{\frac{113}{2}},hadamard-1893,orrick-maxdet
+hadamard-maxdet-113,,15 \cdot 112^{56},barba-1933,orrick-maxdet
+hadamard-maxdet-113,15 \cdot 112^{56},,brouwer-1983,orrick-maxdet
+hadamard-maxdet-114,,114^{57},hadamard-1893,orrick-maxdet
+hadamard-maxdet-114,,226 \cdot 112^{56},ehlich-1964a,
+hadamard-maxdet-114,226 \cdot 112^{56},,koukouvinos-kounias-seberry-1991,orrick-maxdet
+hadamard-maxdet-115,,115^{\frac{115}{2}},hadamard-1893,orrick-maxdet
+hadamard-maxdet-115,,\sqrt{229} \cdot 114^{57},barba-1933,orrick-maxdet
+hadamard-maxdet-115,,506880 \cdot \sqrt{7689} \cdot 112^{54},ehlich-1964b,
+hadamard-maxdet-115,16848823436994981828743277962816513698589866445760944453013696482891967224207093560453086298931193263840764965674811392,,rokicki-2005,orrick-maxdet
+hadamard-maxdet-115,17131995115428851866600228794401558214409620204359571859121427361159462610315999071096574440519506299570609932281577472,,butbaia-2026a,
+hadamard-maxdet-115,17156948806223673699693152362892152520571176494746705183189365949799857075924170375091876127116868543716934993798234112,,butbaia-2026c,
+hadamard-maxdet-117,,117^{\frac{117}{2}},hadamard-1893,orrick-maxdet
+hadamard-maxdet-117,,\sqrt{233} \cdot 116^{58},barba-1933,orrick-maxdet
+hadamard-maxdet-117,6007694679891091791998560001966518166591214187042150862030789117668752156572447319285866232297563156677122281783836016640,,rokicki-2005,
+hadamard-maxdet-118,,118^{59},hadamard-1893,orrick-maxdet
+hadamard-maxdet-118,,234 \cdot 116^{58},ehlich-1964a,
+hadamard-maxdet-118,234 \cdot 116^{58},,fletcher-koukouvinos-seberry-2004,orrick-maxdet
+hadamard-maxdet-119,,119^{\frac{119}{2}},hadamard-1893,orrick-maxdet
+hadamard-maxdet-119,,\sqrt{237} \cdot 118^{59},barba-1933,orrick-maxdet
+hadamard-maxdet-119,,6229504 \cdot \sqrt{65} \cdot 116^{56},ehlich-1964b,
+hadamard-maxdet-119,1702152052285041350643515881592810354692569441914801262332723229926459692632715106157847352256947205763829930346765663338496,,rokicki-2005,orrick-maxdet
+hadamard-maxdet-119,1738245196717854487477400034841166140384218093448074368721208351494394928717526918224985925005141684381917859375272643526656,,butbaia-2026b,

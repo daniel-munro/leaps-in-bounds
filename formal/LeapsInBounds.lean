@@ -16,6 +16,7 @@ public import LeapsInBounds.Statements.DiskCovering
 public import LeapsInBounds.Statements.EquiangularLines
 public import LeapsInBounds.Statements.Folding
 public import LeapsInBounds.Statements.Golomb
+public import LeapsInBounds.Statements.HadamardMaxdet
 public import LeapsInBounds.Statements.Heilbronn
 public import LeapsInBounds.Statements.IsoscelesSet
 public import LeapsInBounds.Statements.KissingNumber
