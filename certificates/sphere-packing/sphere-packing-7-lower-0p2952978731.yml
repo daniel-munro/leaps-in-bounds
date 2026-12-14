@@ -1,0 +1,19 @@
+constant: sphere-packing-7
+bound: lower
+value: '0.2952978731'
+kind: witness
+witness:
+  format: periodic
+  min_norm: 2
+  data: |
+    2 1 1 -1 -1 1 -1
+    1 2 0 0 0 1 -1
+    1 0 2 0 -1 1 -1
+    -1 0 0 2 0 0 0
+    -1 0 -1 0 2 0 0
+    1 1 1 0 0 2 -1
+    -1 -1 -1 0 0 -1 2
+submitted_by: daniel-munro
+date: 2026-12-14
+source: korkine-zolotareff-1873
+notes: "The E7 root lattice (lattice), from Henry Cohn's file of record packings (recordpackings.toml, MIT DSpace hdl:1721.1/153311, retrieved 2026-12-14), with its Gram matrix as given there. min_norm is the least squared distance between centers, from the file's center density. The density is rounded down to 10 significant figures. Converted by Claude Code (Claude Opus 5.5)."

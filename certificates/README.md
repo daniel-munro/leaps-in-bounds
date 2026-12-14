@@ -741,6 +741,34 @@ witness:
 
 The checker chooses rows in increasing order, keeping the columns they share, and abandons a choice once fewer than `t` columns remain.
 
+### Sphere packing densities: `sphere-packing-{n}`
+
+Formal statements are in [`formal/LeapsInBounds/Statements/SpherePacking.lean`](../formal/LeapsInBounds/Statements/SpherePacking.lean). A packing is a set of centers of unit balls, any two at distance at least 2, and its density is the `limsup`, as `R → ∞`, of the fraction of the ball of radius `R` about the origin that the balls cover:
+
+- `RadicalLowerBound n terms d` means `Δₙ >= radical terms d`: some packing in `ℝⁿ` has at least that density.
+- `RadicalUpperBound n terms d` means `Δₙ <= radical terms d`: every packing in `ℝⁿ` has at most that density.
+
+Values are written as for disk covering, such as `'0.2536695079'` or `1`.
+
+Witnesses can certify lower bounds only, at a rational density. A witness for `Δₙ >= a` uses `format: periodic`: a periodic packing, the union of `N` translates `x₁ + Λ, …, x_N + Λ` of a lattice `Λ`. Its `data` (or `file`) gives the `n` rows of the Gram matrix of a basis of `Λ`, then, unless `N = 1`, a line `translates` and the `N` translation vectors in coordinates relative to that basis, one per line. Entries are rational (integers, decimals or fractions `a/b`), separated by whitespace. `min_norm` is a rational `m` such that every two centers are at squared distance at least `m`. The packing's density is then at least `N · vol(B) · (√m / 2)ⁿ / √det G`, where `vol(B)` is the volume of the unit ball. For example, the `E_8` root lattice:
+
+```yaml
+witness:
+  format: periodic
+  min_norm: 2
+  data: |
+    2 -1 1 -1 -1 1 1 -1
+    -1 2 0 0 1 -1 -1 0
+    1 0 2 0 -1 0 0 -1
+    -1 0 0 2 0 -1 -1 0
+    -1 1 -1 0 2 -1 0 0
+    1 -1 0 -1 -1 2 1 0
+    1 -1 0 -1 0 1 2 0
+    -1 0 -1 0 0 0 0 2
+```
+
+The checker finds every lattice vector `v` with `vᵀ G v < m`, and every `xᵢ - xⱼ + v` that short, by a Fincke–Pohst enumeration in floating point, widened by far more than its rounding error, and checks each candidate exactly. It bounds the density below with interval arithmetic. The density of an optimal packing involves `π`, so round it down, in the tenth significant figure, say. Henry Cohn's [table of sphere packing density bounds](https://cohn.mit.edu/sphere-packing/) links to its data at [MIT DSpace](https://dspace.mit.edu/handle/1721.1/153311), including `recordpackings.toml`, which gives record packings in this form, with integral Gram matrices.
+
 ## Checking locally
 
 To run the checkers on certificates, give their IDs:

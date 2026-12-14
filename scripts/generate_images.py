@@ -53,6 +53,7 @@ from certificates.families.rectilinear_crossing import orientation, read_integer
 from certificates.families.schur import has_monochromatic_sum
 from certificates.families.snake_in_the_box import is_snake, read_transitions, transition_vertices
 from certificates.families.sorting_network import network_depth, read_comparators
+from certificates.families.sphere_packing import read_periodic
 from certificates.families.tammes import read_rational_vectors
 from certificates.families.ternary_covering_code import covered_syndromes, read_ternary_words
 from certificates.families.zarankiewicz import all_ones_rows, read_matrix
@@ -687,6 +688,59 @@ def render_kissing_number(constant_id: str, n: int) -> Svg | None:
                         f'<stop offset="1" stop-color="{color}"/></radialGradient>')
     svg.add(svg.group((svg.circle((p[0], p[2]), 1, fill=f"url(#{name})") for p, name in balls),
                       stroke=INK, stroke_width=0.75, stroke_opacity=0.6, fill_opacity=0.9))
+    return svg
+
+
+def render_sphere_packing(constant_id: str, n: int) -> Svg | None:
+    """The witness packing of balls in dimensions 1 to 3: intervals on a line,
+    disks in a window of the plane, or a cluster of balls about one center,
+    shaded in perspective-free projection."""
+    cert = witness(constant_id, "lower")
+    if cert is None or n > 3:
+        return None
+    gram, translates = read_periodic(read_witness_data(cert), n)
+    m = float(Fraction(str(cert["witness"]["min_norm"])))
+    basis = np.linalg.cholesky(np.array(gram, dtype=float)).T  # columns: basis vectors
+    r = math.sqrt(m) / 2
+    span = range(-8, 9)
+    centers = [basis @ (np.array(v, dtype=float) + np.array(t, dtype=float))
+               for v in itertools.product(span, repeat=n) for t in translates]
+    if n == 1:
+        xs = sorted(c[0] for c in centers if abs(c[0]) <= 4 * r + 1e-9)
+        check(all(b - a >= 2 * r - 1e-9 for a, b in zip(xs, xs[1:])), f"{constant_id}: intervals overlap")
+        w = 5 * r
+        svg = Svg(-w, -r, w, r)
+        svg.add(svg.group((svg.rect(x - r, -r * 0.35, 2 * r, r * 0.7, rx=r * 0.15 * svg.scale) for x in xs),
+                          fill=FILL, stroke=EDGE, stroke_width=1.5))
+        svg.add(svg.group((svg.circle((x, 0), r * 0.06) for x in xs), fill=EDGE))
+        return svg
+    if n == 2:
+        w = 4.5 * r
+        pts = [c for c in centers if abs(c[0]) <= w + r and abs(c[1]) <= w + r]
+        svg = Svg(-w, -w, w, w)
+        svg.defs.append(f'<clipPath id="window"><rect{attrs(x=svg.x(-w), y=svg.y(w), width=2 * w * svg.scale, height=2 * w * svg.scale)}/></clipPath>')
+        svg.add(svg.group((svg.circle(c, r) for c in pts), fill=FILL, stroke=EDGE, stroke_width=1.5, clip_path="url(#window)"))
+        svg.add(svg.rect(-w, -w, 2 * w, 2 * w, fill="none", stroke=INK, stroke_width=2))
+        return svg
+    # A center and its first three shells (12, 6 and 24 balls in the
+    # face-centered cubic lattice), viewed obliquely
+    pts = [c for c in centers if np.linalg.norm(c) <= 2 * math.sqrt(3) * r + 1e-9]
+    check(len(pts) == 43, f"{constant_id}: expected the 43 balls of the face-centered cubic lattice's first shells")
+    def rotate(p: Sequence[float], axis: int, degrees: float) -> list[float]:
+        t = math.radians(degrees)
+        i, j = [a for a in range(3) if a != axis]
+        q = list(p)
+        q[i], q[j] = p[i] * math.cos(t) - p[j] * math.sin(t), p[i] * math.sin(t) + p[j] * math.cos(t)
+        return q
+    balls = [rotate(rotate(list(c), 2, 20), 0, -25) for c in pts]
+    balls.sort(key=lambda p: -p[1])  # y is depth: larger is farther
+    w = 5.02 * r
+    svg = Svg(-w, -w, w, w)
+    svg.defs.append('<radialGradient id="ball" cx="0.35" cy="0.3" r="0.75">'
+                    f'<stop offset="0" stop-color="white"/><stop offset="0.45" stop-color="{FILL}"/>'
+                    '<stop offset="1" stop-color="#7f9fc6"/></radialGradient>')
+    svg.add(svg.group((svg.circle((p[0], p[2]), r, fill="url(#ball)") for p in balls),
+                      stroke=INK, stroke_width=0.75, stroke_opacity=0.6))
     return svg
 
 
@@ -2458,6 +2512,7 @@ FAMILIES: dict[str, tuple[str, Callable[[str], Svg | None]]] = {
     "disk-covering": ("disk-covering-", lambda c: render_disk_covering(c, *ints(c, "disk-covering-"))),
     "square-packing": ("square-packing-in-square-", lambda c: render_square_packing(c, *ints(c, "square-packing-in-square-"))),
     "kissing-number": ("kissing-number-", lambda c: render_kissing_number(c, *ints(c, "kissing-number-"))),
+    "sphere-packing": ("sphere-packing-", lambda c: render_sphere_packing(c, *ints(c, "sphere-packing-"))),
     "minimal-superpermutation": ("minimal-superpermutation-", lambda c: render_superpermutation(c, *ints(c, "minimal-superpermutation-"))),
     "stamp-folding": ("stamp-folding-", lambda c: render_stamp_folding(c, *ints(c, "stamp-folding-"))),
     "affine-line-arrangements": ("affine-line-arrangements-", lambda c: render_line_arrangements(c, *ints(c, "affine-line-arrangements-"), general=False)),

@@ -149,3 +149,22 @@
     were published only on their website toto1x2.it, which is offline. The
     Wayback Machine has its tables of system sizes and some system files
     from 2002, before these records, but not these codes.
+
+- constants: [sphere-packing-2, sphere-packing-3, sphere-packing-4, sphere-packing-5,
+    sphere-packing-6, sphere-packing-7, sphere-packing-8, sphere-packing-9, sphere-packing-10,
+    sphere-packing-11, sphere-packing-12, sphere-packing-13, sphere-packing-14, sphere-packing-15,
+    sphere-packing-16, sphere-packing-17, sphere-packing-18, sphere-packing-19, sphere-packing-20,
+    sphere-packing-21, sphere-packing-22, sphere-packing-23, sphere-packing-24]
+  bound: upper
+  reason: out-of-reach
+  checked: 2026-12-14
+  detail: >-
+    Upper bounds can only be certified by Lean proofs. Thue's n = 2 and
+    Hales's n = 3 are long geometric arguments (Hales's formalized in HOL Light
+    and Isabelle, not Lean). The n = 8 and 24 bounds rest on Viazovska's
+    modular-form magic functions and the Cohn–Elkies linear programming bound,
+    which would have to be formalized in Lean for this statement. The other records
+    are computer-assisted linear, three-point semidefinite or Voronoi-cell
+    bounds, which would need the Cohn–Elkies or three-point bound proved in
+    Lean, with Poisson summation over lattices, plus an exact check of each
+    numerical certificate.

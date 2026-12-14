@@ -1,0 +1,12 @@
+constant: sphere-packing-1
+bound: upper
+value: 1
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.SpherePackingOne
+  theorem: LeapsInBounds.Proofs.SpherePackingOne.upper
+submitted_by: daniel-munro
+date: 2026-12-14
+notes: >-
+  The balls' part of the ball of radius R is at most that ball, so every
+  packing's density is at most 1. Written by Claude Code (Claude Opus 5.5).

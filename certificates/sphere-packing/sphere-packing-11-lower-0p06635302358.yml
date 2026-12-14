@@ -1,0 +1,12 @@
+constant: sphere-packing-11
+bound: lower
+value: '0.06635302358'
+kind: witness
+witness:
+  format: periodic
+  min_norm: 4
+  file: sphere-packing-11-lower-0p06635302358.txt.xz
+submitted_by: daniel-munro
+date: 2026-12-14
+source: cohn-2026-11-27
+notes: "The 11-dimensional Cohn packing (periodic packing, 577 translates of a lattice), from Henry Cohn's file of record packings (recordpackings.toml, MIT DSpace hdl:1721.1/153311, retrieved 2026-12-14), with its Gram matrix and translation vectors as given there. min_norm is the least squared distance between centers, from the file's center density. The density is rounded down to 10 significant figures. Converted by Claude Code (Claude Opus 5.5)."

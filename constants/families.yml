@@ -784,6 +784,7 @@ sphere-packing:
     msc: 52C17
     wikipedia_en: Sphere_packing
   display_type: sequence
+  representative_image: sphere-packing-3
   id_template: "sphere-packing-{n}"
   name_template: "Sphere packing density in $\\mathbb{{R}}^{{{n}}}$"
   description_template: "The supremum of the fraction of $\\mathbb{{R}}^{{{n}}}$ that can be covered by congruent Euclidean balls with pairwise disjoint interiors."
