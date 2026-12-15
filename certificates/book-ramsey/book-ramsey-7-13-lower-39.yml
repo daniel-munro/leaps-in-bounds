@@ -1,0 +1,10 @@
+constant: book-ramsey-7-13
+bound: lower
+value: 39
+kind: witness
+witness:
+  format: graph6
+  data: 'ehfJLdXJKkxXxX[kvJIxXJdcVJGVJGJdcAxX?VJG@[k_AxX_AxXO@[ks?VJM_AxXy?Jdds?VJHs?VJKy?JddM_AxXhs?VJMfO@[klM_AxXLM_AxXefO@[k_'
+submitted_by: iFrav
+date: 2026-12-15
+notes: 'The circulant graph on Z_38 with connection set +-{1, 4, 5, 7, 10, 11, 12, 14}. A graph on 38 vertices with 304 edges. The ends of every edge have at most 6 common neighbours, and the ends of every non-edge at most 12 common non-neighbours. The same graph certifies book-ramsey-7-14 >= 39. Obtained by a computer search over circulant graphs, run with AI tools (Claude Opus 5.5 and Claude Fable 5.2 in Claude Code, and ChatGPT (GPT-6.2)) directed by the submitter. A record with all witnesses of this batch and an independent check: https://doi.org/10.5281/zenodo.24949655.'

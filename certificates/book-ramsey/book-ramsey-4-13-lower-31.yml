@@ -1,0 +1,10 @@
+constant: book-ramsey-4-13
+bound: lower
+value: 31
+kind: witness
+witness:
+  format: graph6
+  data: ']zK[YMbSXPqbQbHPaSWQb@IKASWAS[@IL?QbGAS[_HPh?Qbh?QbS_HPdGASWh?Qbac@INDGASW'
+submitted_by: iFrav
+date: 2026-12-15
+notes: 'The circulant graph on Z_30 with connection set +-{1, 2, 6, 8, 11}. A graph on 30 vertices with 150 edges. The ends of every edge have at most 3 common neighbours, and the ends of every non-edge at most 12 common non-neighbours. Obtained by a computer search over circulant graphs, run with AI tools (Claude Opus 5.5 and Claude Fable 5.2 in Claude Code, and ChatGPT (GPT-6.2)) directed by the submitter. A record with all witnesses of this batch and an independent check: https://doi.org/10.5281/zenodo.24949655.'

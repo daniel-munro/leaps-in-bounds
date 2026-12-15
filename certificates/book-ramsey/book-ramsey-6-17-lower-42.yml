@@ -1,0 +1,10 @@
+constant: book-ramsey-6-17
+bound: lower
+value: 42
+kind: witness
+witness:
+  format: graph6
+  data: 'hCO_cRCwbaVCVCjaYwfVC\[Oyw_yw_\[OFVC?yw_Bja?FVC?FVC?BjaO?ywe?FVCw?\[Po?ywdo?ywaw?\[Qm?FVCto?ywfV?BjaMm?FVCMm?FVCFV?BjaPto?ywaMm?FVCGyw?\[O'
+submitted_by: iFrav
+date: 2026-12-15
+notes: 'The circulant graph on Z_41 with connection set +-{3, 7, 8, 9, 11, 13, 14, 15}. A graph on 41 vertices with 328 edges. The ends of every edge have at most 5 common neighbours, and the ends of every non-edge at most 16 common non-neighbours. Obtained by a computer search over circulant graphs, run with AI tools (Claude Opus 5.5 and Claude Fable 5.2 in Claude Code, and ChatGPT (GPT-6.2)) directed by the submitter. A record with all witnesses of this batch and an independent check: https://doi.org/10.5281/zenodo.24949655.'

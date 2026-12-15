@@ -1,0 +1,10 @@
+constant: book-ramsey-4-15
+bound: lower
+value: 34
+kind: witness
+witness:
+  format: graph6
+  data: '`UxpsxMHof@M`MofKHp`MECwKHoKHoECy@`MoKHr?ofE@`ME@`MB?ofOoKHqE@`MGWECyOoKHuOoKHvGWECxqE@`M'
+submitted_by: iFrav
+date: 2026-12-15
+notes: 'The circulant graph on Z_33 with connection set +-{2, 3, 4, 7, 12, 13}. A graph on 33 vertices with 198 edges. The ends of every edge have at most 3 common neighbours, and the ends of every non-edge at most 14 common non-neighbours. Obtained by a computer search over circulant graphs, run with AI tools (Claude Opus 5.5 and Claude Fable 5.2 in Claude Code, and ChatGPT (GPT-6.2)) directed by the submitter. A record with all witnesses of this batch and an independent check: https://doi.org/10.5281/zenodo.24949655.'

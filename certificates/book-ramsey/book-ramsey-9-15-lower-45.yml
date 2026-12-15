@@ -1,0 +1,10 @@
+constant: book-ramsey-9-15
+bound: lower
+value: 45
+kind: witness
+witness:
+  format: graph6
+  data: 'kCpderk\`uBkbkpu[\fbk]Mq{\a{\`]MoVbkA{\_Jpu?Vbk?Vbk?Jpu?A{\c?VbkO@]Mq_A{\e_A{\fO@]Mrs?Vbk]_A{\`y?JpuBs?Vbkbs?Vbkpy?Jpu[]_A{\bbs?VbkmNO@]Mr[]_A{\b[]_A{\`mNO@]Mo'
+submitted_by: iFrav
+date: 2026-12-15
+notes: 'The circulant graph on Z_44 with connection set +-{3, 4, 6, 7, 8, 12, 13, 14, 15, 17}. A graph on 44 vertices with 440 edges. The ends of every edge have at most 8 common neighbours, and the ends of every non-edge at most 14 common non-neighbours. Obtained by a computer search over circulant graphs, run with AI tools (Claude Opus 5.5 and Claude Fable 5.2 in Claude Code, and ChatGPT (GPT-6.2)) directed by the submitter. A record with all witnesses of this batch and an independent check: https://doi.org/10.5281/zenodo.24949655.'

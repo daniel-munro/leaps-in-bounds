@@ -1,0 +1,10 @@
+constant: book-ramsey-8-15
+bound: lower
+value: 43
+kind: witness
+witness:
+  format: graph6
+  data: 'izl\YkjdYTsjSjITqdYSjHQmQd]QdZHQkqSjEQdWXIT_qSj_qSjoXITkEQdX_qSjeBHQlKEQdXKEQd[eBHQlH_qSjhKEQdYcoXITdH_qSjdH_qSjQcoXITshKEQdYdH_qSjiSeBHQnShKEQdW'
+submitted_by: iFrav
+date: 2026-12-15
+notes: 'The circulant graph on Z_42 with connection set +-{1, 2, 4, 6, 9, 11, 14, 17, 18}. A graph on 42 vertices with 378 edges. The ends of every edge have at most 7 common neighbours, and the ends of every non-edge at most 14 common non-neighbours. Obtained by a computer search over circulant graphs, run with AI tools (Claude Opus 5.5 and Claude Fable 5.2 in Claude Code, and ChatGPT (GPT-6.2)) directed by the submitter. A record with all witnesses of this batch and an independent check: https://doi.org/10.5281/zenodo.24949655.'

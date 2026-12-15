@@ -1,0 +1,10 @@
+constant: book-ramsey-8-14
+bound: lower
+value: 40
+kind: witness
+witness:
+  format: graph6
+  data: 'flSkmVd[hqrdrdXqu[irdJMSU[gU[gJMSArd?U[g@Xq_Ard?Ard_@Xqg?U[l?Ards?JMTg?U[hg?U[ks?JMVL?Ardxg?U[je_@XqfL?ArdfL?ArdRe_@Xqsxg?U[g'
+submitted_by: iFrav
+date: 2026-12-15
+notes: 'The circulant graph on Z_39 with connection set +-{1, 3, 6, 7, 8, 11, 12, 14}. A graph on 39 vertices with 312 edges. The ends of every edge have at most 7 common neighbours, and the ends of every non-edge at most 13 common non-neighbours. Obtained by a computer search over circulant graphs, run with AI tools (Claude Opus 5.5 and Claude Fable 5.2 in Claude Code, and ChatGPT (GPT-6.2)) directed by the submitter. A record with all witnesses of this batch and an independent check: https://doi.org/10.5281/zenodo.24949655.'

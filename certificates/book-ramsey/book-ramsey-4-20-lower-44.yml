@@ -1,0 +1,10 @@
+constant: book-ramsey-4-20
+bound: lower
+value: 44
+kind: witness
+witness:
+  format: graph6
+  data: 'j???C@?gA_D?D?a_WgFD?[SAwgEwgB[S?vD?Ewg?Za_?vD??vD?_Za_WEwgB?vD?kB[SBWEwgFWEwgBkB[S?z?vD?FWEwgC\_Za_Gz?vD?gz?vD?S\_Za_DFWEwg?gz?vD?AbkB[S?DFWEwg?DFWEwg?'
+submitted_by: iFrav
+date: 2026-12-15
+notes: 'The circulant graph on Z_43 with connection set +-{7, 9, 13, 14, 15, 17, 18}. A graph on 43 vertices with 301 edges. The ends of every edge have at most 3 common neighbours, and the ends of every non-edge at most 19 common non-neighbours. Obtained by a computer search over circulant graphs, run with AI tools (Claude Opus 5.5 and Claude Fable 5.2 in Claude Code, and ChatGPT (GPT-6.2)) directed by the submitter. A record with all witnesses of this batch and an independent check: https://doi.org/10.5281/zenodo.24949655.'

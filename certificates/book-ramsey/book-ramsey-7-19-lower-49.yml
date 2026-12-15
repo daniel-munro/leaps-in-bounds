@@ -1,0 +1,10 @@
+constant: book-ramsey-7-19
+bound: lower
+value: 49
+kind: witness
+witness:
+  format: graph6
+  data: 'o?bFBawVD[YwYwl[JV@YwDjaJVAJV@DjaPYwQJV@Gl[APYwAPYw@Gl[?QJV?APYw_HDj`?QJV@?QJVC_HDj`GAPYwH?QJV?c@Gl[PGAPYwPGAPYwgc@Gl[YH?QJVBPGAPYwlC_HDj`YH?QJVDYH?QJVElC_HDjbjPGAPYw\YH?QJV@tgc@Gl[BjPGAPYw'
+submitted_by: iFrav
+date: 2026-12-15
+notes: 'The circulant graph on Z_48 with connection set +-{4, 5, 6, 8, 10, 11, 13, 17, 20}. A graph on 48 vertices with 432 edges. The ends of every edge have at most 6 common neighbours, and the ends of every non-edge at most 18 common non-neighbours. Obtained by a computer search over circulant graphs, run with AI tools (Claude Opus 5.5 and Claude Fable 5.2 in Claude Code, and ChatGPT (GPT-6.2)) directed by the submitter. A record with all witnesses of this batch and an independent check: https://doi.org/10.5281/zenodo.24949655.'
