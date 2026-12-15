@@ -1,0 +1,15 @@
+constant: van-der-waerden-10-3
+bound: lower
+value: 951
+kind: witness
+witness:
+  format: coloring
+  file: van-der-waerden-10-3-lower-951.txt
+submitted_by: johnbaur8
+date: 2026-12-15
+notes: >-
+  I used OpenAI Codex to find this coloring with GPU scoring, local search
+  and SAT solving. I aligned four shorter colorings, kept the shared groups
+  at 733 positions and used CaDiCaL to pair the groups and color the
+  remaining 217 positions.
+  https://doi.org/10.5281/zenodo.25244208
