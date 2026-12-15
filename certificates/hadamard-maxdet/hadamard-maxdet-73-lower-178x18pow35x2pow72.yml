@@ -81,7 +81,10 @@ witness:
 submitted_by: ahluwalij
 date: 2026-12-15
 notes: >-
-  Order-73 sign matrix Gamma(N_72) constructed via Orrick-Solomon Theorem 3.1 from a
-  3-normalized Hadamard matrix N_72 of excess nu=568 (Octonion O_8 symmetric cyclic Hadamard matrix (w=9)).
-  Exact |det| = 178 * 18^35 * 2^72. Independently verified via exact integer Bareiss
-  elimination and 15-prime 460-bit CRT.
+  Order-73 sign matrix Gamma(N_72) built with Orrick and Solomon's Theorem 3.1
+  from the 3-normalized Hadamard matrix N_72 of order 72 and excess nu=568.
+  N_72 was found by enumerating and scanning matrices in the octonion
+  (eight-circulant) array built from symmetric cyclic blocks of length 9,
+  keeping those that satisfy the Hadamard orthogonality condition and have the
+  largest excess. Exact |det| = 178 * 18^35 * 2^72, checked by exact integer
+  determinant computation (Bareiss elimination and a 15-prime CRT).

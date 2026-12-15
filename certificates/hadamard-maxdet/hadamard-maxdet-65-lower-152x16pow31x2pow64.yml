@@ -73,7 +73,11 @@ witness:
 submitted_by: ahluwalij
 date: 2026-12-15
 notes: >-
-  Order-65 sign matrix Gamma(N_64) constructed via Orrick-Solomon Theorem 3.1 from a
-  3-normalized Hadamard matrix N_64 of excess nu=480 (GPU-guided re-rooted closed-quadruple
-  switching from Sylvester/Kronecker seeds). Exact |det| = 152 * 16^31 * 2^64.
-  Independently verified via exact integer Bareiss elimination and 15-prime 460-bit CRT.
+  Order-65 sign matrix Gamma(N_64) built with Orrick and Solomon's Theorem 3.1
+  from the 3-normalized Hadamard matrix N_64 of order 64 and excess nu=480.
+  N_64 was found by a simulated-annealing search over closed-quadruple row and
+  column switches that preserve the Hadamard property, started from several
+  known Hadamard matrices of order 64 and restarted from candidate matrices
+  reached along the way, keeping the matrix with the largest excess. Exact
+  |det| = 152 * 16^31 * 2^64, checked by exact integer determinant computation
+  (Bareiss elimination and a 15-prime CRT).

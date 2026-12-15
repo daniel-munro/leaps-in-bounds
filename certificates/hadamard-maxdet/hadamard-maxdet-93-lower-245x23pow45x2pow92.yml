@@ -101,7 +101,12 @@ witness:
 submitted_by: ahluwalij
 date: 2026-12-15
 notes: >-
-  Order-93 sign matrix Gamma(N_92) constructed via Orrick-Solomon Theorem 3.1 from a
-  3-normalized Hadamard matrix N_92 of excess nu=796 (Cyclic Goethals-Seidel Hadamard matrix (v=23); attains exact 3-normalized ceiling nu*_92 = 796).
-  Exact |det| = 245 * 23^45 * 2^92. Independently verified via exact integer Bareiss
-  elimination and 15-prime 460-bit CRT.
+  Order-93 sign matrix Gamma(N_92) built with Orrick and Solomon's Theorem 3.1
+  from the 3-normalized Hadamard matrix N_92 of order 92 and excess nu=796.
+  N_92 was found by scanning cyclic Goethals-Seidel arrays built from four
+  cyclic sequences of length 23 with vanishing periodic autocorrelation sums,
+  together with their cyclic shifts, reversals and first-entry variants,
+  keeping the matrices with the largest excess. The value nu=796 is the
+  largest excess a 3-normalized Hadamard matrix of order 92 can have. Exact
+  |det| = 245 * 23^45 * 2^92, checked by exact integer determinant computation
+  (Bareiss elimination and a 15-prime CRT).

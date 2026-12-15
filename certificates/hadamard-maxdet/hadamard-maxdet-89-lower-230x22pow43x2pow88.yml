@@ -97,7 +97,10 @@ witness:
 submitted_by: ahluwalij
 date: 2026-12-15
 notes: >-
-  Order-89 sign matrix Gamma(N_88) constructed via Orrick-Solomon Theorem 3.1 from a
-  3-normalized Hadamard matrix N_88 of excess nu=744 (Negacyclic Goethals-Seidel Hadamard matrix (v=22)).
-  Exact |det| = 230 * 22^43 * 2^88. Independently verified via exact integer Bareiss
-  elimination and 15-prime 460-bit CRT.
+  Order-89 sign matrix Gamma(N_88) built with Orrick and Solomon's Theorem 3.1
+  from the 3-normalized Hadamard matrix N_88 of order 88 and excess nu=744.
+  N_88 was found by scanning negacyclic Goethals-Seidel arrays built from four
+  negacyclic sequences of length 22 whose non-periodic autocorrelation sums
+  vanish, keeping the matrices with the largest excess. Exact |det| = 230 *
+  22^43 * 2^88, checked by exact integer determinant computation (Bareiss
+  elimination and a 15-prime CRT).

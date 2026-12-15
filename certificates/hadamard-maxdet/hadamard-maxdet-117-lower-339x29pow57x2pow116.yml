@@ -125,7 +125,10 @@ witness:
 submitted_by: ahluwalij
 date: 2026-12-15
 notes: >-
-  Order-117 sign matrix Gamma(N_116) constructed via Orrick-Solomon Theorem 3.1 from a
-  3-normalized Hadamard matrix N_116 of excess nu=1124 (Negacyclic Goethals-Seidel Hadamard matrix (v=29)).
-  Exact |det| = 339 * 29^57 * 2^116. Independently verified via exact integer Bareiss
-  elimination and 15-prime 460-bit CRT.
+  Order-117 sign matrix Gamma(N_116) built with Orrick and Solomon's Theorem
+  3.1 from the 3-normalized Hadamard matrix N_116 of order 116 and excess
+  nu=1124. N_116 was found by scanning negacyclic Goethals-Seidel arrays built
+  from four negacyclic sequences of length 29 whose non-periodic
+  autocorrelation sums vanish, keeping the matrices with the largest excess.
+  Exact |det| = 339 * 29^57 * 2^116, checked by exact integer determinant
+  computation (Bareiss elimination and a 15-prime CRT).
