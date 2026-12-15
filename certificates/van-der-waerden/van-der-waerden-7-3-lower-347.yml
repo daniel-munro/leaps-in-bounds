@@ -1,0 +1,14 @@
+constant: van-der-waerden-7-3
+bound: lower
+value: 347
+kind: witness
+witness:
+  format: coloring
+  file: van-der-waerden-7-3-lower-347.txt
+submitted_by: johnbaur8
+date: 2026-12-15
+notes: >-
+  I used OpenAI Codex to find this coloring. A symmetry under multiplication
+  by 64 modulo 171 let me fix 312 positions and search for a valid coloring
+  of the remaining 34 positions.
+  https://doi.org/10.5281/zenodo.25246068
