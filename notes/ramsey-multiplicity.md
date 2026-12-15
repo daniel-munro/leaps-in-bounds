@@ -16,7 +16,11 @@
 
 ## Lower bounds
 
-All lower bounds come from flag algebra computations (Sperfeld, Nieß, Vaughan's Flagmatic, Grzesik, Lee, Lidický and Volec, and 2026 entries on Tao's pages). Each needs a Lean proof; none was tried.
+For the lower bound on $c_3$, put $s_{xy}=1$ on red edges, $-1$ on blue edges and $0$ on the diagonal. On three distinct vertices, $1 + s_{xy}s_{xz} + s_{yx}s_{yz} + s_{zx}s_{zy}$ is four for a monochromatic triangle and zero otherwise. Summing over all ordered triples gives $n^3+3\sum_x(\sum_y s_{xy})^2$. Triples with exactly two equal entries contribute $6n(n-1)$ in total, and the constant triples contribute $n$.
+
+Removing these terms and accounting for the six orders of a triangle gives Goodman's formula in the form $24M=n(n-1)(n-5)+3\sum_x(d_R(x)-d_B(x))^2$. Dropping the squares gives a monochromatic fraction of at least $1/4-3/(4(n-2))$ for $n\ge3$. The proof in `RamseyMultiplicityThree.lean` counts the six orders directly against the graph and complement clique sets.
+
+For t ≥ 4, the lower bounds come from flag algebra computations (Sperfeld, Nieß, Vaughan's Flagmatic, Grzesik, Lee, Lidický and Volec, and 2026 entries on Tao's pages). Each needs a Lean proof; none was tried.
 
 ## Pitfalls
 
