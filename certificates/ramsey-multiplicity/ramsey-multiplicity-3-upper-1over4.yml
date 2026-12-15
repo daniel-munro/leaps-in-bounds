@@ -1,0 +1,12 @@
+constant: ramsey-multiplicity-3
+bound: upper
+value: '\frac{1}{4}'
+kind: witness
+witness:
+  format: graph6
+  file: ramsey-multiplicity-3-upper-1over4.g6
+submitted_by: daniel-munro
+date: 2026-12-15
+notes: >-
+  K_2: its blow-ups color K_n red between two halves and blue inside each, so the monochromatic triangles are the blue
+  ones inside a half, a quarter of all triangles in the limit. Prepared by an AI agent (Claude Opus 5.5).

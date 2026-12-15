@@ -42,6 +42,7 @@ from . import (
     no_three_in_line,
     nonoverlapping_code,
     ramsey,
+    ramsey_multiplicity,
     rectilinear_crossing,
     schur,
     snake_in_the_box,
@@ -102,6 +103,7 @@ FAMILIES: dict[str, Family] = {
     **zarankiewicz.FAMILIES,
     **admissible_tuple.FAMILIES,
     **hadamard_maxdet.FAMILIES,
+    **ramsey_multiplicity.FAMILIES,
 }
 
 

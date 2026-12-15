@@ -4021,3 +4021,23 @@ hadamard-maxdet-31:
   image:
     generated: hadamard-maxdet-31.svg
     alt_text: "31 by 31 matrix of 1s and -1s with the largest known determinant, drawn with a filled square for each 1"
+
+ramsey-multiplicity-3:
+  image:
+    generated: ramsey-multiplicity-3.svg
+    alt_text: "Two-coloring of the edges of six points, two triangles of one color joined by edges of the other color, a blow-up of a single edge"
+
+ramsey-multiplicity-5:
+  image:
+    generated: ramsey-multiplicity-5.svg
+    alt_text: "Grid of the 256 elements of the group Z2^8, colored by the edge color they give a Cayley graph, with a few elements shaded for a fractional density"
+
+ramsey-multiplicity-6:
+  image:
+    generated: ramsey-multiplicity-6.svg
+    alt_text: "Grid of the 1024 elements of the group Z2^10, colored by the edge color they give a Cayley graph"
+
+ramsey-multiplicity-7:
+  image:
+    generated: ramsey-multiplicity-7.svg
+    alt_text: "Grid of the 1024 elements of the group Z2^10, colored by the edge color they give a Cayley graph"

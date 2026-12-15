@@ -1,0 +1,14 @@
+constant: ramsey-multiplicity-5
+bound: upper
+value: '\frac{15058298592194934908767847}{9131939205947984819238469632}'
+kind: witness
+witness:
+  format: cayley
+  file: ramsey-multiplicity-5-upper-15058298592194934908767847over9131939205947984819238469632.txt
+submitted_by: daniel-munro
+date: 2026-12-15
+source: pinho-2026-k5-round4
+notes: >-
+  Pinho's step graphon on 256 parts indexed by Z_2^8, from the two masks in c5_cayley256_definition.json at commit
+  1d38853 of rpinho/math-certificates (c89b/round4): red density 1 on the 120 differences in the first mask, 2648/4041
+  on the 16 in the second and 0 on the rest. Written out by an AI agent (Claude Opus 5.5).

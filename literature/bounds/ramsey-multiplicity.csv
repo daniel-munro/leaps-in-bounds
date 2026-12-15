@@ -1,0 +1,53 @@
+constant,lower_bound,upper_bound,source,via
+ramsey-multiplicity-3,\frac{1}{4},,goodman-1959,
+ramsey-multiplicity-3,,\frac{1}{4},goodman-1959,
+ramsey-multiplicity-4,,\frac{1}{32},erdos-1962-cliques,
+ramsey-multiplicity-4,\frac{1}{46},,giraud-1979,
+ramsey-multiplicity-4,,\frac{1}{33},thomason-1989,
+ramsey-multiplicity-4,,\frac{3769}{124416},thomason-1997,even-zohar-linial-2013
+ramsey-multiplicity-4,\frac{1}{34.7858},,sperfeld-2011,
+ramsey-multiplicity-4,\frac{204603019}{7112448000},,niess-2012,
+ramsey-multiplicity-4,{\approx}0.0294343,,vaughan-2013-flagmatic,even-zohar-linial-2013
+ramsey-multiplicity-4,,\frac{1411}{46592},even-zohar-linial-2013,
+ramsey-multiplicity-4,\frac{1}{33.77},,grzesik-lee-lidicky-volec-2020,
+ramsey-multiplicity-4,,\frac{4551721}{150994944},parczyk-pokutta-spiegel-szabo-2022,
+ramsey-multiplicity-4,,\frac{10486266368}{347892350976},mckay-2024-ramsey-multiplicity,
+ramsey-multiplicity-4,,\frac{8450462766487926638466333426306607129}{280384030360880691940646801777885184000},van-seters-jothimani-2026,tao-optimization-constants-89a
+ramsey-multiplicity-4,,\frac{1126728298914655736634696330762614467}{37384537381450758925419573570384691200},koshta-2026,tao-optimization-constants-89a
+ramsey-multiplicity-4,,\frac{27220838459434583306277336063848530765605851167}{903180180540490237232196590042258640992206848000},sk-2026-k4,tao-optimization-constants-89a
+ramsey-multiplicity-4,,\frac{31383468324407329838135970970371081393990727093313271428891812741}{1041295852679825698551191435837073366434387539971249757275291648000},patankar-2026,tao-optimization-constants-89a
+ramsey-multiplicity-4,,\frac{73070278155526479765345578606645339095483962096083909137}{2424455836135488232949728695296387575646833376892026880000},inan-2026,tao-optimization-constants-89a
+ramsey-multiplicity-4,,\frac{3402599865074642607619208992710681433031188189}{112897522567561279654024573755282330124025856000},iqbal-2026,tao-optimization-constants-89a
+ramsey-multiplicity-4,,\frac{1347908690412308066654391025445228768846182874475220525538088850924656102407}{44723324857499088630017415751205910180002103085636290898536363352672413155328},du-2026-k4,tao-optimization-constants-89a
+ramsey-multiplicity-5,,\frac{1}{512},erdos-1962-cliques,
+ramsey-multiplicity-5,,0.906 \cdot 2^{-9},thomason-1989,
+ramsey-multiplicity-5,,0.88012 \cdot 2^{-9},thomason-1997,franek-2002
+ramsey-multiplicity-5,0.001524,,parczyk-pokutta-spiegel-szabo-2022,
+ramsey-multiplicity-5,,\frac{2320651}{1358954496},parczyk-pokutta-spiegel-szabo-2022,
+ramsey-multiplicity-5,,\frac{107218716425177032911811117405568916263805081691166740697}{63555655070790142733837367909977622463036348875198349443072},sk-2026-k5,tao-optimization-constants-89b
+ramsey-multiplicity-5,,\frac{2405659597}{1427496763392},pinho-2026-k5,tao-optimization-constants-89b
+ramsey-multiplicity-5,,\frac{15058298592194934908767847}{9131939205947984819238469632},pinho-2026-k5-round4,tao-optimization-constants-89b
+ramsey-multiplicity-5,,\frac{62996970773869175491}{38208246329257435856896},nutz-2026,tao-optimization-constants-89b
+ramsey-multiplicity-6,,2^{-14},erdos-1962-cliques,
+ramsey-multiplicity-6,,0.936 \cdot 2^{-14},thomason-1989,
+ramsey-multiplicity-6,,0.835 \cdot 2^{-14},jagger-stovicek-thomason-1996,
+ramsey-multiplicity-6,,0.7641 \cdot 2^{-14},thomason-1997,
+ramsey-multiplicity-6,,51162598917 \cdot 2^{-50},franek-2002,
+ramsey-multiplicity-6,,0.7445 \cdot 2^{-14},deza-franek-liu-2012,
+ramsey-multiplicity-6,,\frac{180244428715156181493112659521741405180580225001966676111887908798425648907356856409}{3978585891278293137243057985174566720803649206378781739523711815145275976100267004264448},sk-2026-k6,tao-optimization-constants-89c
+ramsey-multiplicity-6,,\frac{67432845284234356713012367110897548622422530589772294031336898680659579871445572986246952507783885816983659288359622409120016266716137}{1488565707357402911845015158554633286356257506687627387456491927921949262056238946972039271861787782268441644249633132407878864135402815488},sciel-2026,tao-optimization-constants-89c
+ramsey-multiplicity-6,0.000025987181439,,pinho-2026-k6-flag,tao-optimization-constants-89c
+ramsey-multiplicity-6,\frac{8280981029}{250000000000000},,pinho-2026-k6-flag-round3,tao-optimization-constants-89c
+ramsey-multiplicity-6,,1083231255329250500234212073078539693680720094445 \cdot 2^{-174},pullagurla-2026,tao-optimization-constants-89c
+ramsey-multiplicity-6,,\frac{4757458776713226325231370030032091}{105233402846062332139835966609296457728},jacob-2026,tao-optimization-constants-89c
+ramsey-multiplicity-6,,\frac{291642684592835492281149}{6451130939727446197512699904},parmar-2026,tao-optimization-constants-89c
+ramsey-multiplicity-6,,\frac{164822746211390042296618987193}{3645876183002948623203822745944064},du-2026-k6,tao-optimization-constants-89c
+ramsey-multiplicity-7,,2^{-20},erdos-1962-cliques,
+ramsey-multiplicity-7,,0.936 \cdot 2^{-20},thomason-1989,
+ramsey-multiplicity-7,,0.835 \cdot 2^{-20},jagger-stovicek-thomason-1996,
+ramsey-multiplicity-7,,0.6869 \cdot 2^{-20},deza-franek-liu-2012,
+ramsey-multiplicity-7,,{\approx}0.6825446529 \cdot 2^{-20},demirbas-2026,tao-optimization-constants-89d
+ramsey-multiplicity-7,,{\approx}0.6614986139 \cdot 2^{-20},van-horn-2026,tao-optimization-constants-89d
+ramsey-multiplicity-7,,{\approx}0.661372438711 \cdot 2^{-20},pinho-2026-k7,tao-optimization-constants-89d
+ramsey-multiplicity-7,{\approx}1.69556 \cdot 10^{-9},,roehrig-2026,tao-optimization-constants-89d
+ramsey-multiplicity-7,\frac{47282007}{10^{16}},,eriksson-2026,tao-optimization-constants-89d

@@ -1,0 +1,15 @@
+constant: ramsey-multiplicity-6
+bound: upper
+value: '\frac{1489}{32768000}'
+kind: witness
+witness:
+  format: cayley
+  file: ramsey-multiplicity-6-upper-1489over32768000.txt
+submitted_by: daniel-munro
+date: 2026-12-15
+source: deza-franek-liu-2012
+notes: >-
+  The graph of Deza, Franek and Liu for c_6: subsets of {1, ..., 10}, as vectors in Z_2^10, joined when their
+  symmetric difference has 1, 3, 4, 7 or 8 elements, with red inside the blocks of the blow-ups. Its blow-ups give
+  25578849643 × 2^-49 = 0.744442503... × 2^-14, below their 0.7445 × 2^-14. Written out by an AI agent (Claude Opus
+  5.5).

@@ -787,6 +787,33 @@ Formal statements are in [`formal/LeapsInBounds/Statements/HadamardMaxdet.lean`]
 
 Witnesses can certify lower bounds only. A witness for `D(n) >= d` uses `format: matrix`: `n` rows of `n` characters, `+` for `1` and `-` for `-1`, separated by whitespace. The checker computes the determinant exactly. Since `D(n)` is divisible by `2^(n-1)`, values are often written as `d × 2^(n-1)`, but a certificate's value must be the integer itself. Orrick and Solomon's [maximal determinant database](https://web.archive.org/web/2019/http://www.indiana.edu/~maxdet/) (archived) has a record matrix for most orders below 120, some given as circulant blocks.
 
+### Ramsey multiplicity constants: `ramsey-multiplicity-{t}`
+
+Formal statements are in [`formal/LeapsInBounds/Statements/RamseyMultiplicity.lean`](../formal/LeapsInBounds/Statements/RamseyMultiplicity.lean), for values that are sums of rational multiples of square roots, as for [the minimum overlap problem](#erdős-minimum-overlap-problem-minimum-overlap):
+
+- `RadicalLowerBound t terms d` means `c_t >= a`, for `a = radical terms d`: for each `ε > 0`, every red/blue coloring of `K_n` with `n` large enough has at least `(a - ε) C(n, t)` monochromatic `K_t`.
+- `RadicalUpperBound t terms d` means `c_t <= a`: for each `ε > 0`, there are colorings of `K_n` with at most `(a + ε) C(n, t)` of them for arbitrarily large `n`.
+
+Witnesses can certify upper bounds only. A witness is a red/blue coloring of a finite complete graph, with loops, or more generally a step graphon: `n` parts of equal weight, with a red density `q(x, y)` between parts `x` and `y`, the diagonal included. Coloring each edge of `K_N`, with its vertices spread evenly over the parts, red with probability `q` gives an expected `c_t(q) C(N, t)` monochromatic `K_t` as `N → ∞`, where
+
+`c_t(q) = n^-t ∑ ∏ q(x_i, x_j) + ∏ (1 - q(x_i, x_j))`,
+
+summing over all maps `x` from `{1, …, t}` to the parts (not only injective ones), with products over the pairs `i < j`. The checker computes it exactly. Two formats are accepted:
+
+- `format: graph6`: a graph on `n` vertices in graph6, its edges red and its non-edges blue, with blue inside each part (the diagonal). The constructions of Parczyk, Pokutta, Spiegel and Szabó are of this kind.
+- `format: cayley`: a step graphon on an abelian group `Z_{m_1} × … × Z_{m_k}`, with `q(x, y)` depending only on `y - x`. The first line gives `m_1 … m_k`, separated by spaces, and each further line a group element, its coordinates separated by commas, followed by its red density (an integer, decimal or fraction `a/b` in `(0, 1]`, `1` if omitted). Unlisted elements have red density 0, an element and its inverse must have the same density, and the identity gives the diagonal. Text after `#` is ignored. For example, a red clique inside each part of a blow-up of the 5-cycle, with red between neighbors:
+
+  ```
+  5
+  0
+  1
+  4
+  ```
+
+  Checking takes time about `n^(t-2)` for `0/1` densities, and `n^(t-1)` otherwise; a few minutes for `t = 7` on `Z_2^10` with `0/1` densities, but much longer with fractional ones.
+
+Most records since 2026 are step graphons with thousands of parts that aren't Cayley, which are too slow to check here (see [`blocked.yml`](blocked.yml)). Lower bounds need Lean proofs.
+
 ## Checking locally
 
 To run the checkers on certificates, give their IDs:

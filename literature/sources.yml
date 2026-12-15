@@ -10265,3 +10265,292 @@ li-2026-weak-schur:
   doi: "https://doi.org/10.5281/zenodo.25208000"
   notes: "Write-up of the Lean certificates submitted here the same day (pull request 522). Theorem 1 proves WS(k) <= k B(k-1) - 1 = 2 floor(e k!) - 3 for every k >= 3, with the values for 5 <= k <= 14 in Table 1. Theorem 2 gives WS(5) <= 644, WS(6) <= 3908 and WS(7) <= 27396 from two C++ prefix searches; those rest on a computer search with no certificate here, so they aren't recorded."
   added_by: kingsgold
+
+# Ramsey multiplicity constants
+goodman-1959:
+  string: "A. W. Goodman, On sets of acquaintances and strangers at any party, Amer. Math. Monthly 66 (1959) 778-783."
+  date: "1959"
+  doi: "https://doi.org/10.2307/2310464"
+  added_by: daniel-munro
+
+erdos-1962-cliques:
+  string: "P. Erdős, On the number of complete subgraphs contained in certain graphs, Magyar Tud. Akad. Mat. Kutató Int. Közl. 7 (1962) 459-464."
+  date: "1962"
+  notes: "The random coloring gives at most 2^(1-C(t,2)) C(n,t) monochromatic K_t on average, and Erdős conjectured that this is asymptotically the minimum."
+  added_by: daniel-munro
+
+giraud-1979:
+  string: "G. Giraud, Sur le problème de Goodman pour les quadrangles et la majoration des nombres de Ramsey, J. Combin. Theory Ser. B 27 (1979) 237-253."
+  date: "1979"
+  doi: "https://doi.org/10.1016/0095-8956(79)90016-9"
+  added_by: daniel-munro
+
+thomason-1989:
+  string: "A. Thomason, A disproof of a conjecture of Erdős in Ramsey theory, J. London Math. Soc. (2) 39 (1989) 246-255."
+  date: "1989"
+  doi: "https://doi.org/10.1112/jlms/s2-39.2.246"
+  added_by: daniel-munro
+
+jagger-stovicek-thomason-1996:
+  string: "C. Jagger, P. Šťovíček and A. Thomason, Multiplicities of subgraphs, Combinatorica 16 (1996) 123-141."
+  date: "1996"
+  doi: "https://doi.org/10.1007/BF01300130"
+  added_by: daniel-munro
+
+thomason-1997:
+  string: "A. Thomason, Graph products and monochromatic multiplicities, Combinatorica 17 (1997) 125-134."
+  date: "1997"
+  doi: "https://doi.org/10.1007/BF01196136"
+  added_by: daniel-munro
+
+franek-2002:
+  string: "F. Franek, On Erdős's conjecture on multiplicities of complete subgraphs: lower upper bound for cliques of size 6, Combinatorica 22 (2002) 451-454."
+  date: "2002"
+  url: "https://www.cas.mcmaster.ca/~franek/journals/erdos-revisited-2.pdf"
+  doi: "https://doi.org/10.1007/s004930200024"
+  notes: "Section 3 gives c_6 <= 51162598917/2^36 × 2^-14 = 51162598917 × 2^-50, from blow-ups of the Cayley graph on subsets of {1, ..., 10} joined when their symmetric difference has size 1, 3, 4, 7, 8 or 10, with cliques inside the blocks. It also quotes c_5 <= 0.88012 × 2^-9 and c_6 <= 0.7641 × 2^-14 from Jagger, Šťovíček and Thomason, and the referee's unverified c_7 <= 0.715527 × 2^-20 for the same graph (not recorded: the exact value, 786730270789 × 2^-60, is slightly larger)."
+  added_by: daniel-munro
+
+sperfeld-2011:
+  string: "K. Sperfeld, On the minimal monochromatic K4-density, arXiv:1106.1030."
+  date: "2011-06-06"
+  url: "https://arxiv.org/abs/1106.1030"
+  notes: "Theorem 2: m_4 >= 1/34.7858 (the abstract says m_4 > 1/35), by flag algebras. Quotes Giraud's m_4 > 1/46 and Thomason's m_4 < 1/33."
+  added_by: daniel-munro
+
+niess-2012:
+  string: "S. Nieß, Counting monochromatic copies of K_4: a new lower bound for the Ramsey multiplicity problem, arXiv:1207.4714."
+  date: "2012-07-19"
+  url: "https://arxiv.org/abs/1207.4714"
+  added_by: daniel-munro
+
+deza-franek-liu-2012:
+  string: "A. Deza, F. Franek and M. J. Liu, On a conjecture of Erdős for multiplicities of cliques, J. Discrete Algorithms 17 (2012) 9-14."
+  date: "2012-10-31"
+  url: "https://www.cas.mcmaster.ca/~franek/journals/jda2012b.pdf"
+  doi: "https://doi.org/10.1016/j.jda.2012.10.005"
+  notes: "Proposition 1: c_6 <= 0.7445 × 2^-14 and c_7 <= 0.6869 × 2^-20 (and c_8 <= 0.7002 × 2^-27), from blow-ups of Cayley graphs on subsets of {1, ..., X} joined when their symmetric difference has size in F, with cliques inside the blocks: (10, {1, 3, 4, 7, 8}) for c_6 and (11, {3, 4, 7, 8, 10, 11}) for c_7. Section 4 says 0.74444 for c_6, but the exact value is 25578849643 × 2^-49 = 0.744442503... × 2^-14, so the proposition's rounding is recorded. The introduction quotes the earlier bounds of Thomason (1989, 1997), Jagger, Šťovíček and Thomason (1996) and Franek (2002)."
+  added_by: daniel-munro
+
+vaughan-2013-flagmatic:
+  string: "E. R. Vaughan, flag algebra computation with Flagmatic 2.0 (2013), as cited by Even-Zohar and Linial (arXiv:1312.1205) and Grzesik, Lee, Lidický and Volec (arXiv:2012.02057)."
+  date: "2013"
+  added_by: daniel-munro
+
+even-zohar-linial-2013:
+  string: "C. Even-Zohar and N. Linial, A note on the inducibility of 4-vertex graphs, Graphs Combin. 31 (2015) 1367-1380, arXiv:1312.1205."
+  date: "2013-12-04"
+  url: "https://arxiv.org/abs/1312.1205"
+  doi: "https://doi.org/10.1007/s00373-014-1475-4"
+  notes: "Proposition 2: i(K4+A4) = c_4 <= 1411/46592, from iterated compositions M4 ⊗ K4 ⊗ (K3 ⊗ K3)^⊙n. Says Thomason showed c_4 is strictly smaller than 3769/124416, and that Vaughan's 0.0294343 ≈ 1/33.9739 is the best lower bound."
+  added_by: daniel-munro
+
+grzesik-lee-lidicky-volec-2020:
+  string: "A. Grzesik, J. Lee, B. Lidický and J. Volec, On tripartite common graphs, Combin. Probab. Comput. 31 (2022) 907-923, arXiv:2012.02057."
+  date: "2020-12-03"
+  url: "https://arxiv.org/abs/2012.02057"
+  notes: "Concluding remarks: a flag algebra calculation with 9-vertex subgraph densities gives C(K4) >= 1/33.77 ≈ 0.0296."
+  added_by: daniel-munro
+
+parczyk-pokutta-spiegel-szabo-2022:
+  string: "O. Parczyk, S. Pokutta, C. Spiegel and T. Szabó, New Ramsey multiplicity bounds and search heuristics, Found. Comput. Math. (2024), arXiv:2206.04036."
+  date: "2022-06-08"
+  url: "https://arxiv.org/abs/2206.04036"
+  doi: "https://doi.org/10.1007/s10208-024-09675-6"
+  notes: "Theorem 1.1: c_4 <= 4551721 × 2^-24 × 3^-2, from blow-ups of a Cayley graph on 768 vertices; Theorem 1.2: 0.001524 < c_5 <= 2320651 × 2^-24 × 3^-4, from blow-ups of a Cayley graph on 192 vertices and flag algebras. The graphs are on Zenodo (doi:10.5281/zenodo.6602512)."
+  added_by: daniel-munro
+
+mckay-2024-ramsey-multiplicity:
+  string: "B. McKay, personal communication, in the note at the end of O. Parczyk, S. Pokutta, C. Spiegel and T. Szabó, New Ramsey multiplicity bounds and search heuristics, arXiv:2206.04036v3."
+  date: "2024-09-13"
+  url: "https://arxiv.org/abs/2206.04036v3"
+  notes: "A local search from the 768-vertex Cayley graph of Parczyk et al. gives a graph with value 10486266368/768^4. The graph isn't published."
+  added_by: daniel-munro
+
+tao-optimization-constants-89a:
+  string: "T. Tao et al., Optimization constants in mathematics: 89a, the Ramsey multiplicity constant of K_4, GitHub (retrieved 2026-12-14)."
+  date: "2026-12-14"
+  url: "https://github.com/teorth/optimizationproblems/blob/main/constants/89a.md"
+  added_by: daniel-munro
+
+tao-optimization-constants-89b:
+  string: "T. Tao et al., Optimization constants in mathematics: 89b, the Ramsey multiplicity constant of K_5, GitHub (retrieved 2026-12-14)."
+  date: "2026-12-14"
+  url: "https://github.com/teorth/optimizationproblems/blob/main/constants/89b.md"
+  added_by: daniel-munro
+
+tao-optimization-constants-89c:
+  string: "T. Tao et al., Optimization constants in mathematics: 89c, the Ramsey multiplicity constant of K_6, GitHub (retrieved 2026-12-14)."
+  date: "2026-12-14"
+  url: "https://github.com/teorth/optimizationproblems/blob/main/constants/89c.md"
+  added_by: daniel-munro
+
+tao-optimization-constants-89d:
+  string: "T. Tao et al., Optimization constants in mathematics: 89d, the Ramsey multiplicity constant of K_7, GitHub (retrieved 2026-12-14)."
+  date: "2026-12-14"
+  url: "https://github.com/teorth/optimizationproblems/blob/main/constants/89d.md"
+  added_by: daniel-munro
+
+van-seters-jothimani-2026:
+  string: "L. Van Seters and M. Jothimani, Twelve Clebsch graphs and a new upper bound for the Ramsey multiplicity of K_4, GitHub repository lukevs/k4-ramsey, commit 2cf216b."
+  date: "2026-10-03"
+  url: "https://github.com/lukevs/k4-ramsey/tree/2cf216ba885f"
+  notes: "A step graphon with 3840 equal parts, refined from the graph of Parczyk et al.; the bound is also proved in Lean there. Reported as found by an AI research system (GPT-6 Astra agents in Codex)."
+  added_by: daniel-munro
+
+koshta-2026:
+  string: "D. Koshta, A third sign refinement of the Van Seters-Jothimani construction for the Ramsey multiplicity of K_4, GitHub repository DennisKoshta/c89-k4-ramsey-multiplicity-certificate, commit 4fdbe0c."
+  date: "2026-10-23"
+  url: "https://github.com/DennisKoshta/c89-k4-ramsey-multiplicity-certificate/tree/4fdbe0cecbb2519a17b90468a592c789a818f744"
+  notes: "A step graphon with 7680 equal parts. Prepared with Claude Opus 5.5."
+  added_by: daniel-munro
+
+sk-2026-k4:
+  string: "J. SK, Certified step graphon for the Ramsey multiplicity of K_4, GitHub repository JeetuSK0808/tao-constants-certificates, commit 3d9431a."
+  date: "2026-10-25"
+  url: "https://github.com/JeetuSK0808/tao-constants-certificates/tree/3d9431a00abf03be3752f8f9f126dec81ac34987/c89-k4-ramsey-multiplicity"
+  notes: "A step graphon with 3840 equal parts, by gradient refinement of Van Seters and Jothimani's."
+  added_by: daniel-munro
+
+patankar-2026:
+  string: "V. Patankar, Exact step-graphon certificates for C_89 <= 0.0301388585, GitHub repository vidigoat/optimization-records, commit fb80010."
+  date: "2026-10-26"
+  url: "https://github.com/vidigoat/optimization-records/tree/fb800103581d5c63fa096805f73eff48fce32c98/tao/certificates/c89"
+  notes: "A step graphon with 3840 equal parts, refined from SK's by L-BFGS."
+  added_by: daniel-munro
+
+inan-2026:
+  string: "E. Inan, Ramsey multiplicity of K_4: a step graphon certificate for C_89 <= 0.0301388366, Zenodo, doi:10.5281/zenodo.24517224."
+  date: "2026-11-24"
+  url: "https://github.com/emirhaninan/ramsey-multiplicity-k4"
+  doi: "https://doi.org/10.5281/zenodo.24517224"
+  notes: "A step graphon with 7680 equal parts. Developed with Claude."
+  added_by: daniel-munro
+
+iqbal-2026:
+  string: "R. Iqbal, Certified 3840-block step graphon for the Ramsey multiplicity of K_4: C_89 <= 0.0301388356, GitHub repository abdulrahimiqbal/verified-world-records, commit 00d4e4a."
+  date: "2026-12-05"
+  url: "https://github.com/abdulrahimiqbal/verified-world-records/tree/00d4e4acac99c86358b61959a5b7b0019b10a453/examples/erdos_c89a"
+  notes: "Dated by its pull request to Tao's list; the pinned commit is 2026-12-12. A step graphon with 3840 equal parts, refined from Aslam's. Prepared with Antigravity (Gemini)."
+  added_by: daniel-munro
+
+du-2026-k4:
+  string: "G. Du, Unequal-weight 7680-block step-graphon upper bound for the Ramsey multiplicity of K_4, GitHub repository math-optimization-problems/c89a-ramsey-multiplicity-constant, commit 7a90379."
+  date: "2026-12-11"
+  url: "https://github.com/math-optimization-problems/c89a-ramsey-multiplicity-constant/tree/7a90379e6ccdb4b74fc9b5367e3d151960dbc837"
+  notes: "A step graphon with 7680 parts of unequal weights. Prepared with AI assistance."
+  added_by: daniel-munro
+
+sk-2026-k5:
+  string: "J. SK, Certified step graphon for the Ramsey multiplicity of K_5, GitHub repository JeetuSK0808/tao-constants-certificates, commit 82a6e4d."
+  date: "2026-10-26"
+  url: "https://github.com/JeetuSK0808/tao-constants-certificates/tree/82a6e4def9c63e9a7254bc2393f61a872891c480/c89b-k5-ramsey-multiplicity"
+  notes: "A step graphon on the 192 parts of the graph of Parczyk et al."
+  added_by: daniel-munro
+
+pinho-2026-k5:
+  string: "R. Pinho, C89b < 0.00168523: breaking the symmetry of the step graphon, GitHub repository rpinho/math-certificates, commit c88a026."
+  date: "2026-11-01"
+  url: "https://github.com/rpinho/math-certificates/tree/c88a0267d4a4c24f8f25abf5926f4429a86572b8/c89b-symmetry-break"
+  added_by: daniel-munro
+
+pinho-2026-k5-round4:
+  string: "R. Pinho, C89b < 0.001648970526: a binary Cayley step graphon, GitHub repository rpinho/math-certificates, commit 1d38853."
+  date: "2026-11-03"
+  url: "https://github.com/rpinho/math-certificates/tree/1d38853f31112da873c632fb3d3bd05519eb832a/c89b/round4"
+  notes: "A Cayley step graphon on 256 parts with red densities 0, 19/29 and 1. A four-layer graphon giving 0.001653032 was posted the same day (round 3) and isn't recorded."
+  added_by: daniel-munro
+
+nutz-2026:
+  string: "nütz (cybergenesis621), An improved upper bound on C_89b via rank-2 bilinear non-Cayley sign-refinement, GitHub repository cybergenesis621/math, commit a790712, doi:10.5281/zenodo.24609497."
+  date: "2026-11-27"
+  url: "https://github.com/cybergenesis621/math/tree/a79071215ee6698489da598fcafd4ebf7d978997/proofs/world-records/erdos-c89b-k5-ramsey"
+  doi: "https://doi.org/10.5281/zenodo.24609497"
+  notes: "A step graphon on 512 parts with a Lean proof of the bound."
+  added_by: daniel-munro
+
+sk-2026-k6:
+  string: "J. SK, Certified step graphon for the Ramsey multiplicity of K_6, GitHub repository JeetuSK0808/tao-constants-certificates, commit 98b6ee3."
+  date: "2026-10-27"
+  url: "https://github.com/JeetuSK0808/tao-constants-certificates/tree/98b6ee34e8f51f82be85517e4b7f0e7e7af393b8/c89c-k6-ramsey-multiplicity"
+  notes: "A Cayley step graphon on the 1024 parts of Franek's construction, with red densities depending on the Hamming weight of the difference."
+  added_by: daniel-munro
+
+sciel-2026:
+  string: "SCiEL (A. Kharlamova, J. Kang, Y. Zhao, X. Liu and B. He), Upper bound 0.7422042116·2^-14 on the Ramsey multiplicity constant of K_6, Zenodo, doi:10.5281/zenodo.23974391."
+  date: "2026-11-05"
+  doi: "https://doi.org/10.5281/zenodo.23974391"
+  notes: "A Cayley step graphon on Z_2^10 with red densities depending on the Hamming weight of the difference, found by an AI system running Qwen3.8-27B."
+  added_by: daniel-munro
+
+pullagurla-2026:
+  string: "A. R. Pullagurla, Certified S_4 × S_4 × S_2 Cayley step graphon for the Ramsey multiplicity of K_6, Zenodo, doi:10.5281/zenodo.24571557."
+  date: "2026-11-26"
+  doi: "https://doi.org/10.5281/zenodo.24571557"
+  added_by: daniel-munro
+
+jacob-2026:
+  string: "Jacob (Jac0xb), Certified VO^-(10,2) + 32-cut step graphon and Lean 4 formalization for the Ramsey multiplicity of K_6, GitHub repository Jac0xb/c89c-ramsey-k6-lean, commit 7fbd2cd."
+  date: "2026-11-27"
+  url: "https://github.com/Jac0xb/c89c-ramsey-k6-lean/tree/7fbd2cd272f753e1a41c5f5f7a98fe24b89738ce"
+  notes: "A Cayley step graphon on Z_2^10 with red densities 0, 1105/1541 and 1, with a Lean proof of the bound."
+  added_by: daniel-munro
+
+parmar-2026:
+  string: "A. V. Parmar, Certified 2048-block non-Cayley balanced sign-split VO^-(10,2) step graphon and Lean 4 formalization for the Ramsey multiplicity of K_6, GitHub repository avp1598/c89c-ramsey-k6, commit cd0b303."
+  date: "2026-12-01"
+  url: "https://github.com/avp1598/c89c-ramsey-k6/tree/cd0b303dc2371606359651f13a026dac4ee12cb5"
+  added_by: daniel-munro
+
+du-2026-k6:
+  string: "G. Du, Rational edge-weight refinement (183/422) and Lean 4.36.0 formalization for the Ramsey multiplicity of K_6, GitHub repository math-optimization-problems/c89c-ramsey-multiplicity-k6, commit 834b98b."
+  date: "2026-12-11"
+  url: "https://github.com/math-optimization-problems/c89c-ramsey-multiplicity-k6/tree/834b98b2b97ec83816a40ba15d0d753ff7e23a72/upper-bound-lean"
+  added_by: daniel-munro
+
+pinho-2026-k6-flag:
+  string: "R. Pinho, C89c >= 0.000025987: exact flag-algebra certificates, GitHub repository rpinho/math-certificates, commit 0d82162."
+  date: "2026-11-02"
+  url: "https://github.com/rpinho/math-certificates/tree/0d821621bab3d3d9408015f2679b89d5d5e9b379/c89c/round2"
+  notes: "Exact flag algebra certificates on 8- and 9-vertex graphs, replayed independently by J. SK."
+  added_by: daniel-munro
+
+pinho-2026-k6-flag-round3:
+  string: "R. Pinho, C89c >= 0.000033123924116: an ordered-root flag-algebra certificate, GitHub repository rpinho/math-certificates, commit 603b40c."
+  date: "2026-11-03"
+  url: "https://github.com/rpinho/math-certificates/tree/603b40c6fee0f0c8a5b6cfa2b07f6f96545fb857/c89c/round3"
+  notes: "The finite inequality on 8-vertex graphs was replayed independently by A. Canli."
+  added_by: daniel-munro
+
+demirbas-2026:
+  string: "A. Demirbas, Step graphon for the Ramsey multiplicity of K_7, GitHub repository factory-ahmet-demirbas/ramsey-multiplicity-k7-certificate, commit 96c3554."
+  date: "2026-11-29"
+  url: "https://github.com/factory-ahmet-demirbas/ramsey-multiplicity-k7-certificate/tree/96c3554b6814bbf17e08622dfa592dd310fefcc8"
+  notes: "A Cayley step graphon on Z_2^10. The same repository's earlier Cayley coloring of Z_3 × Z_2^10, with 0.686660 × 2^-20, isn't recorded."
+  added_by: daniel-munro
+
+van-horn-2026:
+  string: "M. Van Horn, Degree-4 bent-function step graphon for the Ramsey multiplicity of K_7, GitHub repository mvanhorn/beat-alphaevolve, commit e705249."
+  date: "2026-12-01"
+  url: "https://github.com/mvanhorn/beat-alphaevolve/tree/e7052491aefa78e4b4e4b5eeb1c416159ef4466a/c89d_k7_bent"
+  added_by: daniel-munro
+
+pinho-2026-k7:
+  string: "R. Pinho, A fractional refinement of Van Horn's switching for the Ramsey multiplicity of K_7, GitHub repository rpinho/math-certificates, commit 23d9cab."
+  date: "2026-12-02"
+  url: "https://github.com/rpinho/math-certificates/tree/23d9cab3fe328eff6a92e9bd77524ae338db5732/c89d/round2"
+  added_by: daniel-munro
+
+roehrig-2026:
+  string: "A. Röhrig, A lower bound for the Ramsey multiplicity of the seven-clique, GitHub repository AndreRoehrig/optimization-constants-certificates, commit 3d7a6b8."
+  date: "2026-12-07"
+  url: "https://github.com/AndreRoehrig/optimization-constants-certificates/tree/3d7a6b8f49496d5e7931dbdc45570453bc554435/c89d"
+  notes: "Combines Pinho's six-clique flag algebra bound with a flag algebra inequality and averaging over a vertex's neighborhoods. Replayed independently by A. Canli and J. SK."
+  added_by: daniel-munro
+
+eriksson-2026:
+  string: "L. Eriksson, Sharp N=7 flag-algebra certificates and an exponent-preserving neighborhood cascade for the Ramsey multiplicities of K_7 and K_8, AIRR.SCIENCE ARR-2026-7K0R56KZ3T9EZ94R, GitHub repository lluiseriksson/ramsey-k7-flag-cascade, commit dc9778a."
+  date: "2026-12-11"
+  url: "https://github.com/lluiseriksson/ramsey-k7-flag-cascade/tree/dc9778a20f79ed56660affa17f30a622a7f49683"
+  notes: "Replayed independently by J. SK."
+  added_by: daniel-munro

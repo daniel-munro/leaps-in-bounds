@@ -1,0 +1,15 @@
+constant: ramsey-multiplicity-4
+bound: upper
+value: '\frac{4551721}{150994944}'
+kind: witness
+witness:
+  format: graph6
+  file: ramsey-multiplicity-4-upper-4551721over150994944.g6
+submitted_by: daniel-munro
+date: 2026-12-15
+source: parczyk-pokutta-spiegel-szabo-2022
+notes: >-
+  The Cayley graph on 768 vertices of Parczyk, Pokutta, Spiegel and Szabó, found by search heuristics over generating
+  sets of Cayley graphs of Z_3 × Z_2^8: c4.graph6.txt from graphs.zip in their Zenodo record
+  (doi:10.5281/zenodo.6602512). Its blow-ups give exactly 4551721 × 2^-24 × 3^-2. Prepared by an AI agent (Claude Opus
+  5.5).

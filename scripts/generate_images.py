@@ -50,6 +50,7 @@ from certificates.families.minimum_overlap import max_overlap, minimum_overlap_c
 from certificates.families.multicolor_ramsey import has_monochromatic_triangle
 from certificates.families.no_three_in_line import read_grid_points
 from certificates.families.nonoverlapping_code import first_overlap, read_code
+from certificates.families.ramsey_multiplicity import cayley_density, graph6_density, read_cayley
 from certificates.families.rectilinear_crossing import orientation, read_integer_points, rectilinear_crossings
 from certificates.families.schur import has_monochromatic_sum
 from certificates.families.snake_in_the_box import is_snake, read_transitions, transition_vertices
@@ -61,7 +62,7 @@ from certificates.families.zarankiewicz import all_ones_rows, read_matrix
 from certificates.geometry import no_three_collinear, read_points
 from certificates.graphs import complement, diameter_at_most, edge_arrays, girth, read_graph
 from certificates.loading import load_certificates
-from certificates.values import Radical
+from certificates.values import Radical, parse_radical
 from certificates.witness import read_witness_data, witness_lines
 from utils import GENERATED_IMAGES_DIR
 
@@ -2515,6 +2516,47 @@ def render_hadamard_maxdet(constant_id: str, n: int) -> Svg | None:
     return svg
 
 
+def render_ramsey_multiplicity(constant_id: str, t: int) -> Svg | None:
+    """The coloring whose blow-ups give the best checked upper bound: a small
+    graph's blow-up drawn as a two-coloring of a complete graph, or for a
+    Cayley coloring, the red density of each group element on a grid, the
+    elements split between rows and columns by their coordinates."""
+    cert = witness(constant_id, "upper")
+    if cert is None:
+        return None
+    value = parse_radical(cert["value"])
+    if cert["witness"]["format"] == "graph6":
+        adj = read_graph(cert)
+        check((value - Radical({1: graph6_density(adj, t)})).sign() >= 0, f"{constant_id}: density above the value")
+        if len(adj) > 4:
+            return None
+        # Three vertices for each vertex of the graph, blue inside the blocks
+        m = 3
+        blown = [0] * (m * len(adj))
+        for u in range(m * len(adj)):
+            for v in range(m * len(adj)):
+                if adj[u // m] >> (v // m) & 1:
+                    blown[u] |= 1 << v
+        return draw_two_coloring(blown)
+    moduli, red = read_cayley(read_witness_data(cert))
+    check((value - Radical({1: cayley_density(moduli, red, t)})).sign() >= 0, f"{constant_id}: density above the value")
+    split = len(moduli) // 2
+    rows, cols = math.prod(moduli[:split]), math.prod(moduli[split:])
+    svg = Svg(0, 0, cols, rows)
+    blue, shades = [], []
+    for k, g in enumerate(np.ndindex(*moduli)):
+        i, j = divmod(k, cols)
+        cell = svg.rect(j + 0.06, rows - 1 - i + 0.06, 0.88, 0.88)
+        density = red.get(tuple(int(x) for x in g), Fraction(0))
+        if density < 1:
+            blue.append(cell)
+        if density > 0:
+            shades.append(svg.rect(j + 0.06, rows - 1 - i + 0.06, 0.88, 0.88, fill_opacity=f"{float(density):.3g}") if density < 1 else cell)
+    svg.add(svg.group(blue, fill=PALETTE[1]))
+    svg.add(svg.group(shades, fill=PALETTE[0]))
+    return svg
+
+
 ############
 
 def ints(constant_id: str, prefix: str) -> list[int]:
@@ -2572,6 +2614,7 @@ FAMILIES: dict[str, tuple[str, Callable[[str], Svg | None]]] = {
     "binary-nonoverlapping-code": ("binary-nonoverlapping-code-", lambda c: render_nonoverlapping_code(c, *ints(c, "binary-nonoverlapping-code-"))),
     "zarankiewicz": ("zarankiewicz-", lambda c: render_zarankiewicz(c, *ints(c, "zarankiewicz-"))),
     "hadamard-maxdet": ("hadamard-maxdet-", lambda c: render_hadamard_maxdet(c, *ints(c, "hadamard-maxdet-"))),
+    "ramsey-multiplicity": ("ramsey-multiplicity-", lambda c: render_ramsey_multiplicity(c, *ints(c, "ramsey-multiplicity-"))),
 }
 
 

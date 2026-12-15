@@ -31,6 +31,7 @@ public import LeapsInBounds.Statements.NoThreeInLine
 public import LeapsInBounds.Statements.NonOverlappingCode
 public import LeapsInBounds.Statements.Radical
 public import LeapsInBounds.Statements.Ramsey
+public import LeapsInBounds.Statements.RamseyMultiplicity
 public import LeapsInBounds.Statements.RectilinearCrossing
 public import LeapsInBounds.Statements.Schur
 public import LeapsInBounds.Statements.SnakeInTheBox

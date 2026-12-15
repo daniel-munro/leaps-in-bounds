@@ -321,3 +321,24 @@
     (orders 3, 7, 9, 11, 15, 17, 19, 21, 22 and 37) and Brent, Orrick, Osborn and Zimmermann's
     bounds for orders 29 to 57 come from computer searches that rule out candidate Gram matrices,
     which a Lean proof would have to reproduce.
+
+- constants: [ramsey-multiplicity-4, ramsey-multiplicity-5, ramsey-multiplicity-6, ramsey-multiplicity-7]
+  bound: upper
+  reason: too-slow
+  checked: 2026-12-15
+  detail: >-
+    The records are step graphons with thousands of parts (7680 of unequal weights for c_4, 512 for c_5, 2048 for c_6)
+    that aren't Cayley, or for c_7 a Cayley step graphon on Z_2^10 with fractional densities. The checker computes
+    their densities exactly by summing over (t - 1)-tuples of parts, which takes hours to years in Python; the
+    submitters' own exact counters (in C, or modulo primes) take minutes to hours with the symmetries of each
+    construction. Several also have Lean proofs of their own, which could be attested.
+
+- constants: [ramsey-multiplicity-4, ramsey-multiplicity-5, ramsey-multiplicity-6, ramsey-multiplicity-7]
+  bound: lower
+  reason: out-of-reach
+  checked: 2026-12-15
+  detail: >-
+    The lower bounds come from flag algebras: exact sums of squares certificates over all 2-colored graphs on 7 to 9
+    vertices (thousands to millions of them), with an averaging argument relating subgraph densities to the limit, and
+    for c_7 a further recursion over vertex neighborhoods. A Lean proof would need the flag algebra framework and
+    checks over all those graphs.
