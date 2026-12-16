@@ -1,0 +1,19 @@
+constant: book-ramsey-5-5
+bound: upper
+value: 21
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.BookRamseyConference.Upper
+  theorem: LeapsInBounds.Proofs.BookRamseyConference.upper_5_5
+submitted_by:
+  github: iFrav
+  name: Ruslan Varfolomeev
+date: 2026-12-16
+notes: >-
+  Found and formalised with AI agents (Claude Opus 5.5 and Claude Fable 5.2 in Claude Code) and
+  ChatGPT (GPT-6.2), directed by Ruslan Varfolomeev. The mod-3 lemma is due to ChatGPT (GPT-6.2). At
+  21 vertices the counting argument of Rousseau and Sheehan (1978) is tight, so the red graph would
+  be a conference graph SRG(21, 10, 4, 5). Its Seidel border C is a symmetric integer matrix of
+  order 22 with C^2 = 21I. Reduced mod 3, its image would be an 11-dimensional totally isotropic
+  subspace of F_3^22, which does not exist because 11 is odd. With the lower-bound witness of order
+  20 (book-ramsey-5-5-lower-21), this gives R(B_5, B_5) = 21.

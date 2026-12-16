@@ -5,14 +5,15 @@ kind: lean
 lean:
   module: LeapsInBounds.Proofs.BookRamsey211
   theorem: LeapsInBounds.Proofs.BookRamsey211.upper_2_11
-submitted_by: iFrav
-date: 2026-12-13
+submitted_by:
+  github: iFrav
+  name: Ruslan Varfolomeev
+date: 2026-12-16
 notes: >-
-  The counting argument of Rousseau and Sheehan (1978) is tight at 28
-  vertices: an avoiding coloring would be 12-regular with every red edge in
-  one red triangle and every blue edge in ten blue triangles. Then M = 2A + 7I
-  satisfies M^2 = 65I + 32J, so det(M)^2 = 65^27 * 961, which is not a square.
-  The equality case follows a derivation by ChatGPT (GPT-6.2); the Lean proof
-  uses the determinant form. This matches the lower bound in the existing
-  certificate by himin397.
-  The Lean proof was written by Claude Opus 5.5 in Claude Code.
+  Found and formalised with AI agents (Claude Opus 5.5 and Claude Fable 5.2 in Claude Code) and
+  ChatGPT (GPT-6.2), directed by Ruslan Varfolomeev. The equality case is due to ChatGPT (GPT-6.2).
+  The counting argument of Rousseau and Sheehan (1978) is tight at 28 vertices: an avoiding coloring
+  would be 12-regular, with every red edge in one red triangle and every blue edge in ten blue
+  triangles. Then M = 2A + 7I satisfies M^2 = 65I + 32J, so det(M)^2 = 65^27 * 961, which is not a
+  square. With the lower-bound witness of order 27 (book-ramsey-2-11-lower-28), this gives R(B_2,
+  B_11) = 28.

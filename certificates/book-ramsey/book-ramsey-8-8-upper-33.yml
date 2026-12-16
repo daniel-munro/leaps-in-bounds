@@ -1,0 +1,19 @@
+constant: book-ramsey-8-8
+bound: upper
+value: 33
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.BookRamseyConference.Upper
+  theorem: LeapsInBounds.Proofs.BookRamseyConference.upper_8_8
+submitted_by:
+  github: iFrav
+  name: Ruslan Varfolomeev
+date: 2026-12-16
+notes: >-
+  Found and formalised with AI agents (Claude Opus 5.5 and Claude Fable 5.2 in Claude Code) and
+  ChatGPT (GPT-6.2), directed by Ruslan Varfolomeev. The mod-3 lemma is due to ChatGPT (GPT-6.2). At
+  33 vertices the counting argument of Rousseau and Sheehan (1978) is tight, so the red graph would
+  be a conference graph SRG(33, 16, 7, 8). Its Seidel border C is a symmetric integer matrix of
+  order 34 with C^2 = 33I. Reduced mod 3, its image would be a 17-dimensional totally isotropic
+  subspace of F_3^34, which does not exist because 17 is odd. With the lower-bound witness of order
+  32 (book-ramsey-8-8-lower-33), this gives R(B_8, B_8) = 33.

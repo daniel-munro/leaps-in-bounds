@@ -5,11 +5,13 @@ kind: lean
 lean:
   module: LeapsInBounds.Proofs.BookRamseyCount
   theorem: LeapsInBounds.Proofs.BookRamseyCount.upper_2_5
-submitted_by: iFrav
-date: 2026-12-13
+submitted_by:
+  github: iFrav
+  name: Ruslan Varfolomeev
+date: 2026-12-16
 notes: >-
-  Rousseau and Sheehan's counting of monochromatic triangles (1978), for any
-  pair of book sizes, through the project's Goodman identity: at 16 vertices
-  every possible degree gives a vertex term below the required one. This
-  matches the lower bound in the existing certificate by himin397.
-  The Lean proof was written by Claude Opus 5.5 in Claude Code.
+  Formalised with AI agents (Claude Opus 5.5 and Claude Fable 5.2 in Claude Code), directed by
+  Ruslan Varfolomeev. Rousseau and Sheehan's counting of monochromatic triangles (1978), through the
+  project's Goodman identity: at 16 vertices every possible red degree gives a vertex term below the
+  required one. With the lower-bound witness of order 15 (book-ramsey-2-5-lower-16), this gives
+  R(B_2, B_5) = 16.
