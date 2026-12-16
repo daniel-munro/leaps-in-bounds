@@ -10,8 +10,8 @@ submitted_by:
   name: Ruslan Varfolomeev
 date: 2026-12-16
 notes: >-
-  Formalised with AI agents (Claude Opus 5.5 and Claude Fable 5.2 in Claude Code), directed by
-  Ruslan Varfolomeev. Rousseau and Sheehan's counting of monochromatic triangles (1978), through the
-  project's Goodman identity: at 36 vertices every possible red degree gives a vertex term below the
-  required one. With the lower-bound witness of order 35 (book-ramsey-7-10-lower-36), this gives
-  R(B_7, B_10) = 36.
+  Found and formalised with AI agents (Claude Opus 5.5 and Claude Fable 5.2 in Claude Code) and
+  ChatGPT (GPT-6.2), directed by Ruslan Varfolomeev. Rousseau and Sheehan's counting of
+  monochromatic triangles (1978), through the project's Goodman identity: at 36 vertices every
+  possible red degree gives a vertex term below the required one. With the lower-bound witness of
+  order 35 (book-ramsey-7-10-lower-36), this gives R(B_7, B_10) = 36.
