@@ -1,0 +1,36 @@
+constant: circle-in-equilateral-21
+bound: upper
+value: '10+2\sqrt{3}'
+kind: witness
+witness:
+  format: points
+  data: |
+    \sqrt{3}, 1
+    2+\sqrt{3}, 1
+    4+\sqrt{3}, 1
+    6+\sqrt{3}, 1
+    8+\sqrt{3}, 1
+    10+\sqrt{3}, 1
+    1+\sqrt{3}, 1+\sqrt{3}
+    3+\sqrt{3}, 1+\sqrt{3}
+    5+\sqrt{3}, 1+\sqrt{3}
+    7+\sqrt{3}, 1+\sqrt{3}
+    9+\sqrt{3}, 1+\sqrt{3}
+    2+\sqrt{3}, 1+2\sqrt{3}
+    4+\sqrt{3}, 1+2\sqrt{3}
+    6+\sqrt{3}, 1+2\sqrt{3}
+    8+\sqrt{3}, 1+2\sqrt{3}
+    3+\sqrt{3}, 1+3\sqrt{3}
+    5+\sqrt{3}, 1+3\sqrt{3}
+    7+\sqrt{3}, 1+3\sqrt{3}
+    4+\sqrt{3}, 1+4\sqrt{3}
+    6+\sqrt{3}, 1+4\sqrt{3}
+    5+\sqrt{3}, 1+5\sqrt{3}
+submitted_by:
+  github: DanielSiwecki
+  name: Daniel Siwecki
+date: 2026-12-16
+notes: >-
+  Standard triangular lattice of six rows, reconstructed with assistance
+  from ChatGPT (GPT-6.2). This certifies the known upper bound, not a
+  new packing record.
