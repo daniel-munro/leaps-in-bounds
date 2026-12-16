@@ -1,0 +1,35 @@
+constant: ternary-covering-code-9-4
+bound: lower
+value: 15
+kind: lean
+lean:
+  url: https://github.com/juice-jpg/K3-9-4-Ternary-Covering-Codes/blob/c9dbb6042424b256ffd4c0e74072f7384ed19418/proof/LowerFifteen.lean
+  theorem: K3.lower15
+attestation:
+  by: "juice-jpg (project-side attestation; GPT-6.3 Astra operated the replay)"
+  checker: https://github.com/juice-jpg/K3-9-4-Ternary-Covering-Codes/blob/c9dbb6042424b256ffd4c0e74072f7384ed19418/verify_graph.py
+  command: >-
+    sha256sum -c INTEGRITY.sha256 &&
+    python3 -I -B verify_graph.py "$LEAN" LowerFifteen FjordSummary
+    --workers 1 --cache fresh --budget 1200 --resume --receipt checked.json &&
+    python3 -I -B record_audit.py checked.json
+  notes: >-
+    Run from the pinned checkout, with LEAN set to the actual Lean 4.19.0
+    executable (commit 6caaee842e9495688c1567e78c0e68dbb96942aa) and a new
+    cache for a full source replay. The author-side replay used the
+    pinned checker: 3,884 cached dependency objects matched their staged
+    hashes, and LowerFifteen was recompiled with Lean --trust=0. The
+    record audit passed all 3,885 modules. This was not a full cold or
+    independent human replay. The final theorem depends only on
+    propext, Classical.choice, and Quot.sound.
+submitted_by: juice-jpg
+date: 2026-12-16
+notes: >-
+  AI agents helped discover and formalize the proof; GPT-6.3 Astra
+  operated the project-side replay and the Lean kernel checked it.
+  The theorem rules out covering by fourteen or fewer words.
+  Enumerate the site's finite set as a list and encode each word as a
+  nine-digit base-three integer. The encoding enumerates all integers
+  below 3^9 and preserves Hamming distances, by the lemmas in Numerals.lean.
+  Mapping it over the list preserves its length, which equals the set's
+  cardinality. Thus K3.lower15 implies the site's LowerBound 9 4 15.
