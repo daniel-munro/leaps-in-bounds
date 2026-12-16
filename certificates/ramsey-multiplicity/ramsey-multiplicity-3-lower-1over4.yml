@@ -1,0 +1,15 @@
+constant: ramsey-multiplicity-3
+bound: lower
+value: '\frac{1}{4}'
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.RamseyMultiplicityThree
+  theorem: LeapsInBounds.Proofs.RamseyMultiplicityThree.lower
+submitted_by: xgbtxy
+date: 2026-12-15
+source: goodman-1959
+notes: >-
+  OpenAI Codex (GPT-6) formalized Goodman's lower bound by summing
+  products of signed adjacencies over ordered triples. Correcting for
+  repeated vertices leaves a sum of squares of red minus blue degrees
+  and yields the required bound for every positive epsilon.
