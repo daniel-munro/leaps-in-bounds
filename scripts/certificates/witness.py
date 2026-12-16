@@ -5,6 +5,8 @@ import pathlib
 import zlib
 from typing import Any, Iterator, Mapping
 
+import numpy as np
+
 from .errors import CertificateError
 
 
@@ -15,6 +17,9 @@ MAX_UNCOMPRESSED_BYTES = 200_000_000
 
 # Symbols for colorings and strings with more than 10 colors or symbols
 BASE36 = "0123456789abcdefghijklmnopqrstuvwxyz"
+
+# The ASCII characters that str.split() treats as whitespace
+ASCII_WHITESPACE = b" \t\n\r\x0b\x0c\x1c\x1d\x1e\x1f"
 
 
 def read_witness_file(cert: Mapping[str, Any]) -> bytes:
@@ -62,6 +67,14 @@ def witness_lines(cert: Mapping[str, Any]) -> Iterator[str]:
     return iter(read_witness_data(cert).splitlines())
 
 
+def witness_chunks(cert: Mapping[str, Any]) -> Iterator[bytes]:
+    """The witness as bytes, in chunks. A generator's output is read as a
+    stream, so it can be any size; other witnesses come in one chunk."""
+    if "generated" in cert["witness"]:
+        return cert["witness"]["generated"].chunks()
+    return iter([read_witness_data(cert).encode("ascii")])
+
+
 def decompress(data: bytes, suffix: str, name: str) -> bytes:
     """Decompress gzip (.gz) or xz (.xz) data, refusing more than
     MAX_UNCOMPRESSED_BYTES."""
@@ -87,11 +100,38 @@ def read_symbols(cert: Mapping[str, Any], symbols: str, what: str) -> str:
     return text
 
 
-def read_coloring(cert: Mapping[str, Any], colors: int) -> str:
-    """Read a coloring with the given number of colors, written in base 36:
-    0 to 9, then a to z."""
+def read_symbol_chunks(cert: Mapping[str, Any], symbols: str, what: str) -> Iterator[np.ndarray]:
+    """Read a witness as read_symbols does, but as a stream (see
+    witness_chunks): arrays of each symbol's index in symbols."""
+    index = np.full(256, 255, dtype=np.uint8)
+    for i, symbol in enumerate(symbols):
+        index[ord(symbol)] = index[ord(symbol.upper())] = i
+    index[np.frombuffer(ASCII_WHITESPACE, dtype=np.uint8)] = 254
+    for chunk in witness_chunks(cert):
+        values = index[np.frombuffer(chunk, dtype=np.uint8)]
+        values = values[values != 254]
+        if (values == 255).any():
+            raise CertificateError(f"{what} must use the symbols {symbols[0]} to {symbols[-1]}")
+        if len(values):
+            yield values
+
+
+def check_coloring_format(cert: Mapping[str, Any], colors: int) -> None:
     if cert["witness"].get("format") != "coloring":
         raise CertificateError("Witness must use format: coloring")
     if not 1 <= colors <= len(BASE36):
         raise CertificateError(f"Colorings can have at most {len(BASE36)} colors")
+
+
+def read_coloring(cert: Mapping[str, Any], colors: int) -> str:
+    """Read a coloring with the given number of colors, written in base 36:
+    0 to 9, then a to z."""
+    check_coloring_format(cert, colors)
     return read_symbols(cert, BASE36[:colors], "Coloring")
+
+
+def read_coloring_chunks(cert: Mapping[str, Any], colors: int) -> Iterator[np.ndarray]:
+    """Read a coloring as read_coloring does, but as a stream of arrays of
+    colors, 0 to colors - 1 (see read_symbol_chunks)."""
+    check_coloring_format(cert, colors)
+    return read_symbol_chunks(cert, BASE36[:colors], "Coloring")
