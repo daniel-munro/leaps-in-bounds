@@ -277,16 +277,6 @@
     bounds that build on Engelsma's exact values. A Lean proof would have to formalize such a
     search; a kernel computation might reach small k, but not the range of these records.
 
-- constants: [hadamard-maxdet-89]
-  bound: lower
-  reason: unpublished
-  checked: 2026-12-14
-  detail: >-
-    The record, 220 × 22^43 × 2^88, is Farmakis and Kounias's (1987), from an 88 × 88 Hadamard
-    matrix of the largest known excess with a row and column added. Orrick and Solomon's database
-    gives the value but says it has no matrix attaining it, and none of the sources read here has
-    that Hadamard matrix. See notes/hadamard-maxdet.md.
-
 - constants: [hadamard-maxdet-1, hadamard-maxdet-2, hadamard-maxdet-3, hadamard-maxdet-5,
     hadamard-maxdet-6, hadamard-maxdet-7, hadamard-maxdet-9, hadamard-maxdet-10,
     hadamard-maxdet-11, hadamard-maxdet-13, hadamard-maxdet-14, hadamard-maxdet-15,
