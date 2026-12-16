@@ -78,7 +78,9 @@ witness:
     +--+++++-++-+-------++--++---++++++--+-+--++-++-+-++-+--+-++++++----+-++-
     +--++-+++--+-+--+--++-+++-+---++--++------+++-++++-+++-++++-+----+-+-+++-
     +++--+--------++++++++-+++--+++-----++-+---+--+++--+++++++++++-------+-++
-submitted_by: ahluwalij
+submitted_by:
+  github: ahluwalij
+  name: Jasdeep Ahluwalia
 date: 2026-12-15
 notes: >-
   Order-73 sign matrix Gamma(N_72) built with Orrick and Solomon's Theorem 3.1
