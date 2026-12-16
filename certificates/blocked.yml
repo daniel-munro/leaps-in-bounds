@@ -128,7 +128,7 @@
     A(26,8) >= 4104 is Henk van der Zee's, a personal communication to
     Brouwer (2012); no published construction was found.
 
-- constants: [ternary-covering-code-12-3, ternary-covering-code-13-4]
+- constants: [covering-code-3-12-3, covering-code-3-13-4]
   bound: upper
   reason: unpublished
   checked: 2026-12-04
@@ -138,7 +138,7 @@
     which is offline; the Wayback Machine has only its software installers,
     not the codes.
 
-- constants: [ternary-covering-code-10-3, ternary-covering-code-12-4]
+- constants: [covering-code-3-10-3, covering-code-3-12-4]
   bound: upper
   reason: unpublished
   checked: 2026-12-04
