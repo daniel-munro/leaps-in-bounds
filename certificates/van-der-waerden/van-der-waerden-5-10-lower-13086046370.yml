@@ -1,0 +1,38 @@
+constant: van-der-waerden-5-10
+bound: lower
+value: 13086046370
+kind: witness
+witness:
+  format: generator
+  file: van-der-waerden-5-10-lower-13086046370.py
+  output: coloring
+  output_sha256: b84162bd701ef994253c48e727f3fe44f902873598cdb3d857458583c0440528
+  modulus: 126467
+submitted_by:
+  github: tridentintelfree
+  name: J.B. Horton
+date: '2026-12-15'
+source: kim-2026
+attestation:
+  by: tridentintelfree
+  checker: https://github.com/TridentIntelFree/RNG-coherence-monitor-/blob/70d6d72058da491b993352d08452c75e8c51b233/research/van-der-waerden/slack-sweep-2026-12-14/modcheck.c
+  evidence: https://github.com/TridentIntelFree/RNG-coherence-monitor-/blob/70d6d72058da491b993352d08452c75e8c51b233/research/van-der-waerden/slack-sweep-2026-12-14/van-der-waerden-5-10-lower-13086046370.py
+  command: gcc -O3 -o modcheck modcheck.c && python3 van-der-waerden-5-10-lower-13086046370.py | ./modcheck 1 10 126467 && python3 van-der-waerden-5-10-lower-13086046370.py | ./modcheck 2 10 126467 0 11
+  notes: >-
+    modcheck.c streams the generator's output (13,086,046,369 integers, over the 200 MB reader limit) and applies the
+    same method as has_monochromatic_ap_by_modulus with q = 126467 = 11 * 11497. Pass 1: for each colour, the residues
+    mod q it uses contain no 10-term progression mod q (all five pass), and columns fall into 2 classes up to renaming
+    (representatives 0, length 103475, and 11, length 103474). Pass 2: both representative columns have no
+    monochromatic 10-term progression. Log: https://github.com/TridentIntelFree/RNG-coherence-monitor-/blob/70d6d72058da491b993352d08452c75e8c51b233/research/van-der-waerden/slack-sweep-2026-12-14/full_check_log.txt (pass 1 took 2.6 min, pass 2 1 min).
+    Control: on a prefix, modulus 11 at length 9 is rejected. The evidence file is identical to the generator here.
+notes: >-
+  Kim's Corollary 2.2 (arXiv:2610.32000) with h = 5 and the block q = 11: W(5,10) > 11 (W(4,10) - 1). Residue u mod 11
+  gets its quintic class j(u) = dlog_2(u) mod 5 (j(0) = 0). Each class is a pair {x, -x}, and a 10-term progression
+  mod 11 with nonzero difference misses only one residue, so it meets all five classes. Integer 11y + u gets the
+  b(y)-th colour of {0,...,4} without j(u), where b is the 4-colouring of van-der-waerden-4-10-lower-1189640580
+  (S. Bendkule: Xu's product with p = 11497 on the verified van-der-waerden-2-10-lower-103475 coloring, plus one
+  integer); its generator's base string is decoded here and matches that verified certificate exactly. A prefix of
+  758,802 integers also passes has_monochromatic_ap and has_monochromatic_ap_by_modulus (q = 11 and q = 126467).
+  Found by J.B. Horton with an AI agent (Claude, Anthropic) doing the search: a sweep of power-residue blocks for all
+  (colours, overlap) types at lengths 3 to 11, stacked over the current table, flagged this one. Symmetric SAT found
+  no 10-polychromatic 5-colouring of Z_q for q = 12 to 395. Write-up: https://github.com/TridentIntelFree/RNG-coherence-monitor-/blob/70d6d72058da491b993352d08452c75e8c51b233/research/van-der-waerden/slack-sweep-2026-12-14/README.md

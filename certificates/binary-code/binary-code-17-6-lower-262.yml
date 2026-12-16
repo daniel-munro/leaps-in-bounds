@@ -1,0 +1,22 @@
+constant: binary-code-17-6
+bound: lower
+value: 262
+kind: witness
+witness:
+  format: codewords
+  file: binary-code-17-6-lower-262.txt
+submitted_by: Nijatzz
+date: 2026-12-15
+notes: >-
+  Found by an AI-agent search pipeline run by @Nijatzz. Gemini 4 Neon (Google
+  Antigravity) wrote and ran the search program, an OpenAI Codex agent planned
+  the iteration, and Claude Opus 5.5 (Claude Code) audited and independently
+  checked the result. The construction works in the equivalent form A(16, 5)
+  and appends an even-parity bit. It starts from the (16, 256, 6)
+  Nordstrom-Robinson code, as the 261 certificate does, and inserts 6 words
+  (hex 09f9, 7171, 78bb, 9933, c0f3, d1b8), each at distance 4 from the code.
+  These 6 are pairwise at distance 6 and any two of them are within distance 4
+  of exactly 4 common codewords, so together they displace only 76 codewords.
+  Each of those 76 is replaced by a word one bit away from it, found by a tabu
+  search, giving 180 + 76 + 6 = 262 words. All 34,191 pairs were checked
+  independently; the minimum distance is 6.
