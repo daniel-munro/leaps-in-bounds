@@ -1,0 +1,17 @@
+constant: degree-diameter-20-3
+bound: lower
+value: 4480
+kind: witness
+witness:
+  format: sparse6
+  file: base-4480.s6
+submitted_by: soraixy
+date: 2026-12-17
+notes: >-
+  AI-assisted construction and independent computational verification. The
+  70-vertex five-dart controller is recovered from the labelled 1890-vertex
+  edge list of Rishabh Rajiv (https://doi.org/10.5281/zenodo.24762305,
+  CC BY 4.0, https://creativecommons.org/licenses/by/4.0/). The controller
+  is unchanged; the lift uses fibres over GF(4), vertex-dependent port
+  directions and semilinear quotient maps. The simple graph has 44720 edges,
+  maximum degree 20 and diameter 3. No regularizing edges were added.
