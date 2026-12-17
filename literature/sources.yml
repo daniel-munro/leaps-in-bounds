@@ -7683,11 +7683,18 @@ kalfus-lidicky-2026:
   notes: "Theorem 1 proves R(B8, B10) <= 37 via Goodman's triangle identity, regularity and SRG rigidity, and a ZMod 41 nilpotence-trace argument (with a Lean 4.29 formalization in the arXiv ancillary files using native_decide), giving R(B8, B10) = 37 with the existing lower bound. Appeared one day before Dai and Lin (arXiv:2606.07214)."
   added_by: NeoKazuya
 
+chen-lin-2024:
+  string: "X. Chen and Q. Lin, New upper bounds for Ramsey numbers of books, European Journal of Combinatorics 115 (2024) 103785."
+  date: "2024-01"
+  doi: "https://doi.org/10.1016/j.ejc.2023.103785"
+  notes: "Theorem 1.1 restates Rousseau and Sheehan's results, with the general bound r(B_m, B_n) <= m + n + 2 + floor((2/3) sqrt(3(m^2 + mn + n^2))) for all m, n, which it attributes to Rousseau and Sheehan (1978) and also to Parsons (Ramsey graph theory, 1978). Read in the publisher's article preview; dated by the journal volume (January 2024), the online date wasn't checked. Used as `via` for the upper bounds where Rousseau and Sheehan's condition (n - m)^2 < 6(m + n) + 3 fails."
+  added_by: iFrav
+
 dai-lin-2026:
   string: "L. Dai and Q. Lin, Book Ramsey numbers via algebraic constructions, arXiv:2606.07214."
   date: "2026-06-05"
   url: "https://arxiv.org/abs/2606.07214"
-  notes: "Theorem 1.2 (Section 4.1, present in v1 on 2026-06-05 and v2 on 2026-10-13) proves R(B_{n-2}, B_n) <= 4n - 3 for all integers n >= 3 with n != 6, removing Rousseau and Sheehan's n = 2 (mod 3) restriction. This gives R(B5, B7) <= 25 and R(B7, B9) <= 33 (making both exact with existing lower bounds), and also proves R(B8, B10) <= 37 one day after Kalfus and Lidický (arXiv:2606.05629)."
+  notes: "Theorem 1.2 (Section 4.1, present in v1 on 2026-06-05 and v2 on 2026-10-13) proves R(B_{n-2}, B_n) <= 4n - 3 for all integers n >= 3 with n != 6, removing Rousseau and Sheehan's n = 2 (mod 3) restriction. This gives R(B5, B7) <= 25 and R(B7, B9) <= 33 (making both exact with existing lower bounds), and also proves R(B8, B10) <= 37 one day after Kalfus and Lidický (arXiv:2606.05629). It also gives R(B10, B12) <= 45; the paragraph after Theorem 1.2 (v2, p. 3) states R(B_{n-2}, B_n) = 4n - 3 for n in {7, 9, 10, 12, 13, 15, 16} with the lower bounds of Wesley's Table 2."
   added_by: NeoKazuya
 
 hitesh4577-2026-book-ramsey:
