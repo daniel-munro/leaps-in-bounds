@@ -17,14 +17,15 @@ Suppose not, and let `d_x` be the red degree of `x`.
   The slacks in these two caps, summed over ordered pairs, equal
   `T = Σ_x (-3 d_x² + 100 d_x - 828) ≥ 0`.
 * Lemma 1: a red `K₄` has degree sum at most 57.
-* Lemma 2: a red edge `uv` with `d_u + d_v ≥ 32` (heavy) and an independent common
-  neighborhood has at most one common neighbor. Otherwise the equality case of the caps
-  forces four common neighbors with pairwise disjoint sets of six private neighbors of
-  `u` or `v`, among only 22 such vertices.
-* Lemma 3: a heavy edge with two common neighbors therefore lies in the neighborhood of a
-  vertex of degree at most 12; each such neighborhood spans at most 24 red edges. Every other
-  heavy edge has slack at least 3, so `3 M ≤ T + 144 q` for the number `M` of heavy ordered
-  pairs and the number `q` of vertices of degree at most 12.
+* Lemma 2: call a red edge `uv` heavy if `d_u + d_v ≥ 32`. If a heavy edge has at least
+  two common red neighbors and its whole common neighborhood is independent, the caps force
+  four common neighbors whose six-element private-neighbor sets must be pairwise disjoint
+  within a set of size 22, a contradiction. So a heavy edge with at least two common
+  neighbors lies in a red `K₄`.
+* Lemma 3: by Lemma 1, one of those common neighbors has degree at most 12, and each such
+  vertex has at most 24 red edges in its neighborhood. So at most `24 q` heavy edges have
+  slack less than 3, where `q` counts vertices of degree at most 12, and
+  `3 M ≤ T + 144 q` for the number `M` of heavy ordered pairs.
 * Section 5: linear inequalities on the degree histogram leave only twenty vertices of
   degree 15 and seventeen of degree 16. Then the slack at a vertex of degree 15 allows at
   most seven neighbors of degree 16, so at least 132 ordered red pairs join two vertices
