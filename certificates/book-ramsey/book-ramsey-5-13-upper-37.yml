@@ -5,7 +5,9 @@ kind: lean
 lean:
   module: LeapsInBounds.Proofs.BookRamsey513
   theorem: LeapsInBounds.Proofs.BookRamsey513.book_ramsey_5_13_upper
-submitted_by: iFrav
+submitted_by:
+  github: iFrav
+  name: Ruslan Varfolomeev
 date: 2026-12-17
 notes: >-
   An elementary counting proof. In a coloring of K_37 with no red B_5 and no
@@ -30,4 +32,4 @@ notes: >-
   strongly regular (36,14,4,6) graph (McKay and Spence 2001; witness
   submitted in #570), this establishes R(B_5,B_13) = 37. The proof was found
   by ChatGPT (GPT-6.2) and formalized by Claude Opus 5.5 and Claude Fable
-  5.2 in Claude Code, with AI tools directed by the submitter.
+  5.2 in Claude Code, directed by Ruslan Varfolomeev.
