@@ -23,8 +23,9 @@ notes: >-
   slack less than 3, where q counts vertices of degree at most 12. Linear
   inequalities on the degree histogram then leave only 20 vertices of degree
   15 and 17 of degree 16, where a row count gives at least 66 heavy edges
-  and T >= 396, but T = 8. Together with the known lower bound 37 from a
-  strongly regular (36,14,4,6) graph (McKay and Spence 2001; witness
-  submitted in #570), this establishes R(B_5,B_13) = 37. The proof was found
-  by ChatGPT (GPT-6.2) and formalized by Claude Opus 5.5 and Claude Fable
-  5.2 in Claude Code, with AI tools directed by the submitter.
+  and T >= 396, but T = 8. The method follows tre1d's book Ramsey proofs
+  (#213, #220, #223). Together with the known lower bound 37 from a strongly
+  regular (36,14,4,6) graph (McKay and Spence 2001; witness submitted in
+  #570), this establishes R(B_5,B_13) = 37. The proof was found by ChatGPT
+  (GPT-6.2) and formalized by Claude Opus 5.5 and Claude Fable 5.2 in Claude
+  Code, with AI tools directed by the submitter.

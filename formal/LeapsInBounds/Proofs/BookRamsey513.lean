@@ -31,7 +31,14 @@ Suppose not, and let `d_x` be the red degree of `x`.
   most seven neighbors of degree 16, so at least 132 ordered red pairs join two vertices
   of degree 16, all heavy, while `T = 8 < 3 · 132`.
 
-The proof was found by ChatGPT (GPT-6.2).
+The method follows tre1d's book Ramsey proofs: the local clique lemma for a red edge with a
+large degree sum (pull request 213, `R(B₅, B₁₁) ≤ 33`) and the deficit budget with the weighted
+triangle count (pull requests 220 and 223), which adapt HITESH4577's `R(B₅, B₉)` formalization
+(pull request 129, <https://doi.org/10.5281/zenodo.24559340>). This file is new and imports only the repository
+statement and Mathlib.
+
+The proof was found by ChatGPT (GPT-6.2) and formalized by Claude Opus 5.5 and Claude Fable 5.2
+in Claude Code, directed by Ruslan Varfolomeev (iFrav).
 -/
 
 namespace LeapsInBounds.Proofs.BookRamsey513
