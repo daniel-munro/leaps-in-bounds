@@ -7663,6 +7663,13 @@ wesley-2024:
   notes: "[We2] in https://doi.org/10.37236/21. Version 1, section 4.1: new upper bounds R(B2, B8) <= 21, R(B2, B9) <= 22 and R(B3, B7) <= 20 by SAT with DRAT certificates; Theorem 3 (Table 1) also gives R(B2, B10) = 25, whose upper bound version 2 (2025-09-04) lists with the SAT proofs. Its lower bounds for these numbers and in Tables 2 and 3 were found independently of Van Overberghe and of Lidický, McKinley and Pfender, who posted them earlier. The table of critical graph counts in version 2 gives R(B4, B4) = 17, apparently a misprint for 18."
   added_by: daniel-munro
 
+wesley-2024-v2:
+  string: "W.J. Wesley, Lower bounds for book Ramsey numbers, version 2, arXiv:2410.03625v2."
+  date: "2025-09-04"
+  url: "https://arxiv.org/abs/2410.03625v2"
+  notes: "Version 2 of wesley-2024. Theorem 3, Table 1 adds R(B2, B13) = 29, which version 1 doesn't give."
+  added_by: daniel-munro
+
 van-overberghe-2026:
   string: "S. Van Overberghe, personal communication to S. Radziszowski, [VO1] in Small Ramsey Numbers (DS1) revision #18, 2026-04-24."
   date: "2026-04-24"
