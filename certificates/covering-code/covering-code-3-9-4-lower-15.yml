@@ -1,0 +1,39 @@
+constant: covering-code-3-9-4
+bound: lower
+value: 15
+kind: lean
+lean:
+  url: https://github.com/juice-jpg/K3-9-4-Ternary-Covering-Codes/blob/84d64c75700b01a712fb9aa37d246adb78edff54/bridge/Lower15Mathlib.lean
+  theorem: K3.lower15_mathlib
+attestation:
+  by: juice-jpg
+  checker: https://github.com/juice-jpg/K3-9-4-Ternary-Covering-Codes/blob/84d64c75700b01a712fb9aa37d246adb78edff54/bridge/check.py
+  command: >-
+    sha256sum --quiet -c INTEGRITY.sha256 &&
+    sha256sum --quiet -c bridge/SHA256SUMS &&
+    python3 -I -B verify_graph.py "$LEAN" LowerFifteen FjordSummary
+    --workers 2 --cache fresh --budget 1200 --resume --receipt checked.json &&
+    python3 -I -B bridge/check.py "$LEAN" "$MATHLIB" "$LEAPS" fresh checked.json
+  notes: >-
+    Project-side check, not independent verification by Leaps. From the
+    pinned checkout with an empty cache, use the Lean 4.19.0 binary,
+    Mathlib v4.19.0 and Leaps commit 8c54c102b7c0d1c073725987d04f6acb4a871903
+    as described in bridge/README.md. The checker removes only newer
+    module syntax from a temporary copy of the pinned statement. It checks
+    Iff.rfl and the actual theorem at the Leaps type, allowing only
+    propext, Classical.choice and Quot.sound.
+submitted_by: juice-jpg
+date: 2026-12-16
+notes: >-
+  AI agents assisted with discovery, formalization and replay. A smaller
+  covering extends to 14 distinct words. In a hypothetical 14-word cover
+  every symbol occurs at least four times per coordinate. Two four-row
+  symbol classes in different coordinates must meet in at most one row.
+  If disjoint, a third coordinate forces a pair meeting in one row.
+  Fixing the two symbols of such a pair leaves a seven-dimensional
+  covering by one radius-4, six radius-3 and seven radius-2 balls.
+  A finite case analysis in Lean rules this out under the projected
+  multiplicity constraints. The final theorem unfolds LowerBound and
+  IsCovering into Finset and hammingDist. Its bridge to K3.lower15
+  proves that base-three encoding is onto and preserves distance,
+  and that enumerating the code preserves its cardinality.
