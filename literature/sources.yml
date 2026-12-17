@@ -7685,9 +7685,9 @@ kalfus-lidicky-2026:
 
 chen-lin-2024:
   string: "X. Chen and Q. Lin, New upper bounds for Ramsey numbers of books, European Journal of Combinatorics 115 (2024) 103785."
-  date: "2024-01"
+  date: "2023-08-06"
   doi: "https://doi.org/10.1016/j.ejc.2023.103785"
-  notes: "Theorem 1.1 restates Rousseau and Sheehan's results, with the general bound r(B_m, B_n) <= m + n + 2 + floor((2/3) sqrt(3(m^2 + mn + n^2))) for all m, n, which it attributes to Rousseau and Sheehan (1978) and also to Parsons (Ramsey graph theory, 1978). Read in the publisher's article preview; dated by the journal volume (January 2024), the online date wasn't checked. The 21 numerical upper bounds recorded via this source are corollaries obtained by direct substitution into Theorem 1.1, not individually stated in the paper; they cover the pairs for which (n - m)^2 < 6(m + n) + 3 fails."
+  notes: "Theorem 1.1 restates Rousseau and Sheehan's results, with the general bound r(B_m, B_n) <= m + n + 2 + floor((2/3) sqrt(3(m^2 + mn + n^2))) for all m, n, which it attributes to Rousseau and Sheehan (1978) and also to Parsons (Ramsey graph theory, 1978). Received 2023-02-06; dated by its online publication (2023-08-06). The 21 numerical upper bounds recorded via this source are corollaries obtained by direct substitution into Theorem 1.1, not individually stated in the paper; they cover the pairs for which (n - m)^2 < 6(m + n) + 3 fails."
   added_by: iFrav
 
 dai-lin-2026:
