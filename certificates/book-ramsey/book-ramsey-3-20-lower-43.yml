@@ -5,6 +5,8 @@ kind: witness
 witness:
   format: graph6
   data: 'i???????????????????????????????????~~~~~~~^~~{~~~w~~~w^~~{F~~~?~~~wB~~~_F~~~?F~~~?B~~~_?~~~w?F~~~??^~~{??~~~w??~~~w??^~~{??F~~~???~~~w??B~~~_???'
-submitted_by: iFrav
+submitted_by:
+  github: iFrav
+  name: Ruslan Varfolomeev
 date: 2026-12-17
 notes: 'The complete bipartite graph K_{21,21}. A graph on 42 vertices with 441 edges. The ends of every edge have at most 0 common neighbours, and the ends of every non-edge at most 19 common non-neighbours. This is the classical construction behind R(B_1, B_n) = 2n + 3 (Rousseau and Sheehan 1978); it certifies every pair (m, 20) with m >= 1.'

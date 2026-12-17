@@ -5,6 +5,8 @@ kind: witness
 witness:
   format: graph6
   data: '[ltlk@@GG_`@@@?oshadLiC|THXVG[hdLIXrMSoGzR?@}aA`maAofP@[HoQR`MAQ'
-submitted_by: iFrav
+submitted_by:
+  github: iFrav
+  name: Ruslan Varfolomeev
 date: 2026-12-17
 notes: 'The graph of the certificate book-ramsey-4-11-lower-29 in this repository (submitted by kimu3-slime), which also certifies this pair since R(B_m, B_n) is monotone in n. A graph on 28 vertices with 147 edges. The ends of every edge have at most 3 common neighbours, and the ends of every non-edge at most 10 common non-neighbours.'

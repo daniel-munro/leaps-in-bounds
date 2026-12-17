@@ -5,6 +5,8 @@ kind: witness
 witness:
   format: graph6
   data: 'p~~~}@`KWr`n@~_~sKA``IEKSKwSL{GF|B@~cSKAPOoca`bCa`fa@OvggONxDB@~aQIE@CcSKHCcSK[_QIE\HCA`nHGgONwca`_~ogca`_Ogca``gCQPOpiH?cSKxPHCA`nDCcSGF{IHGgWN{EDCcSKE@AaQIED`OGca`bKIH?cSKwogca@Ov``PHDA@~@`PHDB@~'
-submitted_by: iFrav
+submitted_by:
+  github: iFrav
+  name: Ruslan Varfolomeev
 date: 2026-12-17
 notes: 'The Latin square graph L_3(7), strongly regular with parameters (49, 18, 7, 6): vertices (i, j) in Z_7^2, adjacent when they agree in i, in j, or in i + j. By Faudree, Rousseau and Sheehan 1982 it gives R(B_8, B_18) >= 50, and by monotonicity this pair (see also M. Maksimovic, Symmetry 10 (2018) 212, Section 4.4). A graph on 49 vertices with 441 edges. The ends of every edge have at most 7 common neighbours, and the ends of every non-edge at most 17 common non-neighbours.'

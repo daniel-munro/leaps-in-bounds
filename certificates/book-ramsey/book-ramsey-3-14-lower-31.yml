@@ -5,6 +5,8 @@ kind: witness
 witness:
   format: graph6
   data: ']QGSUHakUpLaLaEp@kOLa?uG@kO@kO?uI?Lao@kR?EpU?Lau?LaZ?EpEo@kOu?LabW?uHEo@kO'
-submitted_by: iFrav
+submitted_by:
+  github: iFrav
+  name: Ruslan Varfolomeev
 date: 2026-12-17
-notes: 'The circulant graph on Z_30 with connection set +-{2, 6, 7, 9, 10}. A graph on 30 vertices with 150 edges. The ends of every edge have at most 2 common neighbours, and the ends of every non-edge at most 13 common non-neighbours. Obtained by a tabu search over circulant graphs, run with AI tools (Claude Opus 5.5 and Claude Fable 5.2 in Claude Code, and ChatGPT (GPT-6.2)) directed by the submitter.'
+notes: 'The circulant graph on Z_30 with connection set +-{2, 6, 7, 9, 10}. A graph on 30 vertices with 150 edges. The ends of every edge have at most 2 common neighbours, and the ends of every non-edge at most 13 common non-neighbours. Obtained by a tabu search over circulant graphs, run with AI tools (Claude Opus 5.5 and Claude Fable 5.2 in Claude Code, and ChatGPT (GPT-6.2)) directed by Ruslan Varfolomeev.'
