@@ -11045,7 +11045,7 @@ georgiev-et-al-2025-v2:
   string: "B. Georgiev, J. Gómez-Serrano, T. Tao, and A. Z. Wagner, Mathematical exploration and discovery at scale, arXiv:2511.02864v2."
   date: "2025-12-15"
   url: "https://arxiv.org/abs/2511.02864v2"
-  notes: "Found by AlphaEvolve, an AI system. Problem 6.4(a), from v2 (2025-12-15) on: C_{6.4} <= 1.4688 for the signed variant max_t |f*f(t)|, improving a value 1.4993 attributed there to Matolcsi and Vinuesa (not found in their paper, arXiv:0907.1379, whose signed example, 1.45810, is for the one-sided max of f*f). In v1 (2025-11-03) Problem 6.4 had only the signed variant, with the bounds 1.45810 and 1.4557 that belong to the one-sided variant (C'_{6.4} from v2 on). The step function, with 150 steps, is height_sequence_4 in Section B.3 of the AlphaEvolve results Colab (https://github.com/google-deepmind/alphaevolve_results/blob/39d0c63fa97c7820a79b5c939dc8c114b1b1a56b/mathematical_results.ipynb, committed 2025-12-19); its exact value, with the printed decimals read exactly, is 1.46876206974102..."
+  notes: "Found by AlphaEvolve, an AI system. Problem 6.4(a), from v2 (2025-12-15) on: C_{6.4} <= 1.4688 for the signed variant max_t |f*f(t)|, improving a value 1.4993 attributed there to Matolcsi and Vinuesa (their journal version gives 1.4992..., see matolcsi-vinuesa-2010; the signed example in arXiv:0907.1379, 1.45810, is for the one-sided max of f*f). In v1 (2025-11-03) Problem 6.4 had only the signed variant, with the bounds 1.45810 and 1.4557 that belong to the one-sided variant (C'_{6.4} from v2 on). The step function, with 150 steps, is height_sequence_4 in Section B.3 of the AlphaEvolve results Colab (https://github.com/google-deepmind/alphaevolve_results/blob/39d0c63fa97c7820a79b5c939dc8c114b1b1a56b/mathematical_results.ipynb, committed 2025-12-19); its exact value, with the printed decimals read exactly, is 1.46876206974102..."
   added_by: daniel-munro
 
 maximusrufus-2026-c1d:
@@ -11208,7 +11208,14 @@ matolcsi-vinuesa-2009-v2:
   string: "M. Matolcsi and C. Vinuesa, Improved bounds on the supremum of autoconvolutions, arXiv:0907.1379v2."
   date: "2009-09-04"
   url: "https://arxiv.org/abs/0907.1379v2"
-  notes: "§4 and appendix: a step function with 208 equal steps on [-1/4, 1/4] attaining ‖f ∗ f‖∞ = 1.50972... (stated as S ≤ 1.5098; exactly 1.50972015074587866..., checked here from the copy in ThetaEvolve's repository, Results/FirstAutoCorrIneq/data.json, entry HumanBest). Later papers, including Tao's table, print this bound as 1.50992."
+  notes: "§4 and appendix: a step function with 208 equal steps on [-1/4, 1/4] attaining ‖f ∗ f‖∞ = 1.50972... (stated as S ≤ 1.5098; exactly 1.50972015074587866..., checked here from the copy in ThetaEvolve's repository, Results/FirstAutoCorrIneq/data.json, entry HumanBest). Later papers, including Tao's table, print this bound as 1.50992, a misprint: the journal version (matolcsi-vinuesa-2010) also states 1.50972... and S ≤ 1.5098."
+  added_by: daniel-munro
+
+matolcsi-vinuesa-2010:
+  string: "M. Matolcsi and C. Vinuesa, Improved bounds on the supremum of autoconvolutions, J. Math. Anal. Appl. 372 (2010) 439-447."
+  date: "2010-07-24"
+  doi: "https://doi.org/10.1016/j.jmaa.2010.07.030"
+  notes: "Received 2009-09-17, available online 2010-07-24. States 1.2748 ≤ S ≤ 1.5098 (1.50972... for the 208-step function in Appendix A), as arXiv v2 does. The last remark, not in either arXiv version, is about f of either sign with ∫ f = 1: a step function with 40 steps (Appendix A) reaching ‖f ∗ f‖∞ = 1.4992..., below the best value known for nonnegative f. With the printed coefficients its exact value is 1.49923144274954..., checked here; the largest absolute value of f ∗ f is its largest value."
   added_by: daniel-munro
 
 cloninger-steinerberger-2016:

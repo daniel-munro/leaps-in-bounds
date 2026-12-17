@@ -1,5 +1,6 @@
 constant,lower_bound,upper_bound,source,via
 signed-autoconvolution-supremum,1,,trivial,tao-optimization-constants-1d
+signed-autoconvolution-supremum,,{\approx}1.4992,matolcsi-vinuesa-2010,tao-optimization-constants-1d
 signed-autoconvolution-supremum,,1.4688,georgiev-et-al-2025-v2,tao-optimization-constants-1d
 signed-autoconvolution-supremum,,\frac{2039224160683882663565441886346340189798400}{1393796574908163689489385839036226787118881},maximusrufus-2026-c1d,tao-optimization-constants-1d
 signed-autoconvolution-supremum,,\frac{20684250041098457118804665472}{14167400834233061222366701921},unclegareth-2026-c1d,tao-optimization-constants-1d
