@@ -1,0 +1,176 @@
+import LeapsInBounds.Proofs.A21L45.Templates
+namespace A21L45
+/- These are existence predicates, NOT assumptions. The first five rows
+   are i, j, k, l, u, with 16-edges i-j, i-k, i-l, j-u. The next b rows
+   are at 14 from i and the last 8-b at 14 from j. Every unmarked pair
+   is forced to have distance exactly 10. No embedding is supplied. -/
+
+def Pattern2 : Prop :=
+  ∃ i j k l u a0 a1 b0 b1 b2 b3 b4 b5 : Word,
+    dist i j = 16 ∧
+    dist i k = 16 ∧
+    dist i l = 16 ∧
+    dist j u = 16 ∧
+    dist i a0 = 14 ∧
+    dist i a1 = 14 ∧
+    dist j b0 = 14 ∧
+    dist j b1 = 14 ∧
+    dist j b2 = 14 ∧
+    dist j b3 = 14 ∧
+    dist j b4 = 14 ∧
+    dist j b5 = 14 ∧
+    dist i u = 10 ∧
+    dist i b0 = 10 ∧
+    dist i b1 = 10 ∧
+    dist i b2 = 10 ∧
+    dist i b3 = 10 ∧
+    dist i b4 = 10 ∧
+    dist i b5 = 10 ∧
+    dist j k = 10 ∧
+    dist j l = 10 ∧
+    dist j a0 = 10 ∧
+    dist j a1 = 10 ∧
+    dist k l = 10 ∧
+    dist k u = 10 ∧
+    dist k a0 = 10 ∧
+    dist k a1 = 10 ∧
+    dist k b0 = 10 ∧
+    dist k b1 = 10 ∧
+    dist k b2 = 10 ∧
+    dist k b3 = 10 ∧
+    dist k b4 = 10 ∧
+    dist k b5 = 10 ∧
+    dist l u = 10 ∧
+    dist l a0 = 10 ∧
+    dist l a1 = 10 ∧
+    dist l b0 = 10 ∧
+    dist l b1 = 10 ∧
+    dist l b2 = 10 ∧
+    dist l b3 = 10 ∧
+    dist l b4 = 10 ∧
+    dist l b5 = 10 ∧
+    dist u a0 = 10 ∧
+    dist u a1 = 10 ∧
+    dist u b0 = 10 ∧
+    dist u b1 = 10 ∧
+    dist u b2 = 10 ∧
+    dist u b3 = 10 ∧
+    dist u b4 = 10 ∧
+    dist u b5 = 10 ∧
+    dist a0 a1 = 10 ∧
+    dist a0 b0 = 10 ∧
+    dist a0 b1 = 10 ∧
+    dist a0 b2 = 10 ∧
+    dist a0 b3 = 10 ∧
+    dist a0 b4 = 10 ∧
+    dist a0 b5 = 10 ∧
+    dist a1 b0 = 10 ∧
+    dist a1 b1 = 10 ∧
+    dist a1 b2 = 10 ∧
+    dist a1 b3 = 10 ∧
+    dist a1 b4 = 10 ∧
+    dist a1 b5 = 10 ∧
+    dist b0 b1 = 10 ∧
+    dist b0 b2 = 10 ∧
+    dist b0 b3 = 10 ∧
+    dist b0 b4 = 10 ∧
+    dist b0 b5 = 10 ∧
+    dist b1 b2 = 10 ∧
+    dist b1 b3 = 10 ∧
+    dist b1 b4 = 10 ∧
+    dist b1 b5 = 10 ∧
+    dist b2 b3 = 10 ∧
+    dist b2 b4 = 10 ∧
+    dist b2 b5 = 10 ∧
+    dist b3 b4 = 10 ∧
+    dist b3 b5 = 10 ∧
+    dist b4 b5 = 10 ∧
+    True
+
+def Pattern3 : Prop :=
+  ∃ i j k l u a0 a1 a2 b0 b1 b2 b3 b4 : Word,
+    dist i j = 16 ∧
+    dist i k = 16 ∧
+    dist i l = 16 ∧
+    dist j u = 16 ∧
+    dist i a0 = 14 ∧
+    dist i a1 = 14 ∧
+    dist i a2 = 14 ∧
+    dist j b0 = 14 ∧
+    dist j b1 = 14 ∧
+    dist j b2 = 14 ∧
+    dist j b3 = 14 ∧
+    dist j b4 = 14 ∧
+    dist i u = 10 ∧
+    dist i b0 = 10 ∧
+    dist i b1 = 10 ∧
+    dist i b2 = 10 ∧
+    dist i b3 = 10 ∧
+    dist i b4 = 10 ∧
+    dist j k = 10 ∧
+    dist j l = 10 ∧
+    dist j a0 = 10 ∧
+    dist j a1 = 10 ∧
+    dist j a2 = 10 ∧
+    dist k l = 10 ∧
+    dist k u = 10 ∧
+    dist k a0 = 10 ∧
+    dist k a1 = 10 ∧
+    dist k a2 = 10 ∧
+    dist k b0 = 10 ∧
+    dist k b1 = 10 ∧
+    dist k b2 = 10 ∧
+    dist k b3 = 10 ∧
+    dist k b4 = 10 ∧
+    dist l u = 10 ∧
+    dist l a0 = 10 ∧
+    dist l a1 = 10 ∧
+    dist l a2 = 10 ∧
+    dist l b0 = 10 ∧
+    dist l b1 = 10 ∧
+    dist l b2 = 10 ∧
+    dist l b3 = 10 ∧
+    dist l b4 = 10 ∧
+    dist u a0 = 10 ∧
+    dist u a1 = 10 ∧
+    dist u a2 = 10 ∧
+    dist u b0 = 10 ∧
+    dist u b1 = 10 ∧
+    dist u b2 = 10 ∧
+    dist u b3 = 10 ∧
+    dist u b4 = 10 ∧
+    dist a0 a1 = 10 ∧
+    dist a0 a2 = 10 ∧
+    dist a0 b0 = 10 ∧
+    dist a0 b1 = 10 ∧
+    dist a0 b2 = 10 ∧
+    dist a0 b3 = 10 ∧
+    dist a0 b4 = 10 ∧
+    dist a1 a2 = 10 ∧
+    dist a1 b0 = 10 ∧
+    dist a1 b1 = 10 ∧
+    dist a1 b2 = 10 ∧
+    dist a1 b3 = 10 ∧
+    dist a1 b4 = 10 ∧
+    dist a2 b0 = 10 ∧
+    dist a2 b1 = 10 ∧
+    dist a2 b2 = 10 ∧
+    dist a2 b3 = 10 ∧
+    dist a2 b4 = 10 ∧
+    dist b0 b1 = 10 ∧
+    dist b0 b2 = 10 ∧
+    dist b0 b3 = 10 ∧
+    dist b0 b4 = 10 ∧
+    dist b1 b2 = 10 ∧
+    dist b1 b3 = 10 ∧
+    dist b1 b4 = 10 ∧
+    dist b2 b3 = 10 ∧
+    dist b2 b4 = 10 ∧
+    dist b3 b4 = 10 ∧
+    True
+
+/-- Unconditional structural reduction, not a proof excluding either pattern. -/
+def Reduction : Prop := ¬ LeapsInBounds.BinaryCode.UpperBound 21 10 45 → Pattern2 ∨ Pattern3
+
+def Conditional : Prop := (¬ Pattern2) → (¬ Pattern3) → LeapsInBounds.BinaryCode.UpperBound 21 10 45
+end A21L45

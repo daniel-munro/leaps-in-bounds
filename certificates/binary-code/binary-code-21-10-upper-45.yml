@@ -1,0 +1,17 @@
+constant: binary-code-21-10
+bound: upper
+value: 45
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.A21L45.Final
+  theorem: LeapsInBounds.Proofs.A21L45.upper45
+submitted_by: moro-no-kimi
+date: 2026-12-17
+notes: >-
+  AI-assisted research. An exploratory search suggested splitting two
+  exceptional 13-word distance matrices by their column histograms.
+  The proof replaces the global profile search with moment inequalities,
+  a charge argument on distance-16 edges and a norm bound on ten rows.
+  It excludes all four local cases by comparing exact squared norms of
+  signed sums of agreement indicators with integer lower bounds in each
+  column class. Lean checks the case splits without external search data.
