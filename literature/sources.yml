@@ -11378,3 +11378,17 @@ akhtyamov-2026d:
   url: "https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-27-000088&version=4"
   notes: "Proves C_1a ≥ 143/100 in Lean 4 with Mathlib (github.com/akhtyamovpavel/c1a-lower-bound-lean4; proof first committed 2026-12-12 in commit 72d41a0e, registered at commit 60bee91e05b788c44e31c576f9b6c50983cee5bb); registered by Palomar 2026-12-15, after the retrieval of Tao's table, which still lists it as pending. AI-assisted (Gemini, as disclosed in Tao's table)."
   added_by: daniel-munro
+
+mckay-spence-2001:
+  string: "B. D. McKay and E. Spence, Classification of regular two-graphs on 36 and 38 vertices, Australasian Journal of Combinatorics 24 (2001), 293-300."
+  date: "2001"
+  url: "https://ajc.maths.uq.edu.au/pdf/24/ocr-ajc-v24-p293.pdf"
+  notes: "Classifies the strongly regular (36, 14, 4, 6) graphs (180 of them). Graph6 data: https://users.cecs.anu.edu.au/~bdm/data/sr361446.g6."
+  added_by: iFrav
+
+maksimovic-2018:
+  string: "M. Maksimović, Enumeration of Strongly Regular Graphs on up to 50 Vertices Having S3 as an Automorphism Group, Symmetry 10 (2018), 212."
+  date: "2018-06-11"
+  doi: "https://doi.org/10.3390/sym10060212"
+  notes: "Theorem 9: 45 strongly regular (50, 21, 8, 9) graphs, adjacency data in its reference 23: https://www.math.uniri.hr/~mmaksimovic/srg50.txt."
+  added_by: iFrav
