@@ -8865,7 +8865,7 @@ ostergard-wassermann-2002:
 keri-ostergard-2003:
   string: "G. Kéri and P.R.J. Östergård, On the covering radius of small codes, Studia Scientiarum Mathematicarum Hungarica 40 (2003) 243-256."
   date: "2003"
-  notes: "Not read. Kéri's table credits it with K3(9,5) >= 6, and its 2004 version with K3(9,4) >= 9, which Kéri and Östergård's later paper (2007) presents as its own improvement. Kéri's binary, quaternary and quinary tables credit it with K2(16,6) >= 9, K2(18,7) >= 9, K2(20,8) >= 9, K2(22,9) >= 9, K4(8,5) >= 8, K4(10,6) >= 8 and K4(11,7) >= 8. The binary table keys its bounds 'Kéri-Östergård, 2003-2006', so they may come from one of their later papers instead."
+  notes: "Not read. Kéri's quaternary and quinary table credits it with K4(8,5) >= 8, K4(10,6) >= 8 and K4(11,7) >= 8, and his ternary table with K3(9,5) >= 6, and its 2004 version with K3(9,4) >= 9, which Kéri and Östergård's later paper (2007) presents as its own improvement."
   added_by: daniel-munro
 
 di-pasquale-ostergard-2003:
@@ -8885,7 +8885,7 @@ bertolo-ostergard-weakley-2004:
 keri-ostergard-2007:
   string: "G. Kéri and P.R.J. Östergård, Further results on the covering radius of small codes, Discrete Mathematics 307 (2007) 69-77."
   date: "2003-10-16"
-  notes: "Read. Theorem 9 (p. 74): K3(3t+2,2t) = 9 for t >= 2, giving K3(8,4) >= 9, K3(11,6) >= 9 and K3(14,8) >= 9, and with it K3(9,4), K3(10,5), K3(12,6), K3(13,7) and K3(14,7) >= 9, improving 8, 6, 7, 6 and 8 from Table 6.2 of Covering Codes (1997). Theorem 15 (p. 76): K3(3t+4,2t) <= 36 for t >= 2, so K3(13,6) <= 36 (from 45, Bhandari-Durairajan), from a normal code built from Östergård's (1991) K3(10,4) <= 36, whose parts are listed on pp. 76-77. These are the bounds Kéri's table keys q (Kéri-Östergård, 2003-2006). Dated by its received date (revised 2006-02-20)."
+  notes: "Read. Theorem 9 (p. 74): K3(3t+2,2t) = 9 for t >= 2, giving K3(8,4) >= 9, K3(11,6) >= 9 and K3(14,8) >= 9, and with it K3(9,4), K3(10,5), K3(12,6), K3(13,7) and K3(14,7) >= 9, improving 8, 6, 7, 6 and 8 from Table 6.2 of Covering Codes (1997). Theorem 15 (p. 76): K3(3t+4,2t) <= 36 for t >= 2, so K3(13,6) <= 36 (from 45, Bhandari-Durairajan), from a normal code built from Östergård's (1991) K3(10,4) <= 36, whose parts are listed on pp. 76-77. These are the bounds Kéri's table keys q (Kéri-Östergård, 2003-2006). Kéri and Östergård (2008) say this paper proved K2(2R+4,R) >= 9 for all R, which gives K2(16,6), K2(18,7), K2(20,8) and K2(22,9) >= 9, keyed the same way in Kéri's binary table. Dated by its received date (revised 2006-02-20)."
   added_by: daniel-munro
 
 rivas-soriano-2005:
@@ -9020,6 +9020,27 @@ hashimoto-2026-covering-codes:
 
 # Covering codes K_q(n,R) for q = 2, 4 and 5
 
+brualdi-pless-1990:
+  string: "R.A. Brualdi and V.S. Pless, On the length of codes with a given covering radius, in Coding Theory and Design Theory, Part I (Springer, 1990)."
+  date: "1990"
+  doi: "https://doi.org/10.1007/978-1-4613-8994-1_2"
+  notes: "Read. Its table of the length function gives l(9,3) <= 18, from Kibler's construction (a private communication), so a linear [18,9] code with covering radius 3 and K2(18,3) <= 512."
+  added_by: daniel-munro
+
+mollard-1981:
+  string: "M. Mollard, Les invariants du n-cube, thesis, Université Scientifique et Médicale de Grenoble (1981)."
+  date: "1981"
+  url: "https://theses.hal.science/tel-00295196"
+  notes: "Read. The theorem on p. 80 gives K2(2n+1,1) <= 2^n K2(n,1), from the words (x, c + x, parity of x). With K2(10,1) <= 120 this is K2(21,1) <= 122880, as Kéri's table credits it; the thesis doesn't state the number."
+  added_by: daniel-munro
+
+keri-ostergard-2008:
+  string: "G. Kéri and P.R.J. Östergård, On the minimum size of binary codes with length 2R + 4 and covering radius R, Designs, Codes and Cryptography 48 (2008) 165-169."
+  date: "2007-12-20"
+  doi: "https://doi.org/10.1007/s10623-007-9156-4"
+  notes: "Read. Proves K2(10,3) = 12 (Theorem 6), K2(12,4) >= 11 (Theorem 7), K2(14,5) >= 10 (Theorem 8) and K2(11,3) >= 15 (Theorem 10), announced earlier in Kéri's tables and credited there (ostergard-2005, ostergard-2005-b, keri-2006-b, keri-2006). Says K2(2R+4,R) >= 9 was proved in Kéri and Östergård, Discrete Mathematics 307 (2007). Dated by its online publication."
+  added_by: daniel-munro
+
 keri-binary-covering-table:
   string: "G. Kéri, Tables for bounds on covering codes: Bounds on K(n,R), http://www.sztaki.hu/~keri/codes/2_tables.pdf (last updated 2011-11-21), retrieved 2026-12-16."
   date: "2011-11-21"
@@ -9103,7 +9124,7 @@ zhang-lo-1992:
 etzion-greenberg-1993:
   string: "T. Etzion and G. Greenberg, Constructions for perfect mixed codes and other covering codes, IEEE Transactions on Information Theory 39 (1993) 209-214."
   date: "1993-01"
-  notes: "Not read. Kéri's binary table credits it with K2(21,2) <= 14336 and K2(22,2) <= 24576. Kéri's key names only 'Etzion-Greenberg, 1993'; this is their 1993 paper on covering-code constructions (his bibliography lists only Etzion, Greenberg and Honkala, Normal and abnormal codes, of the same year)."
+  notes: "Read. Theorems 16 and 17 give K2(21,2) <= 7 * 2^11 = 14336 and K2(22,2) <= 3 * 2^13 = 24576. Received 1991-11-15."
   added_by: daniel-munro
 
 hamalainen-honkala-kaikkonen-litsyn-1993:
@@ -9146,7 +9167,7 @@ bhandari-chanduka-lal-1998:
   string: "M.C. Bhandari, K.K.P. Chanduka and A.K. Lal, On lower bounds for covering codes, Designs, Codes and Cryptography 15 (1998) 237-243."
   date: "1998-12"
   doi: "https://doi.org/10.1023/A:1008364924033"
-  notes: "Not read. Kéri's binary table credits it with K2(14,4) >= 16, K2(19,3) >= 513 and K2(20,6) >= 24. Kéri's bibliography doesn't list it; the citation is from Crossref."
+  notes: "Read. Corollary 2 gives K2(19,3) >= 513, K2(14,4) >= 16 and K2(20,6) >= 24. Received 1997-07-30."
   added_by: daniel-munro
 
 ostergard-weakley-1999:
@@ -9212,19 +9233,19 @@ gijswijt-2005:
 ostergard-2005:
   string: "P.R.J. Östergård, K2(10,3) = 12, reported in Kéri's tables for covering codes (update of 2005-10-17)."
   date: "2005-10-17"
-  notes: "Kéri's bibliography also lists Kéri and Östergård, On the minimum size of binary codes with length 2R+4 and covering radius R, Designs, Codes and Cryptography 48 (2008) 165-169, which may publish it; not read."
+  notes: "Kéri and Östergård (2008) prove it as Theorem 6, with the 11481 inequivalent optimal codes."
   added_by: daniel-munro
 
 ostergard-2005-b:
   string: "P.R.J. Östergård, K2(12,4) >= 11, reported in Kéri's tables for covering codes (update of 2005-10-27)."
   date: "2005-10-27"
-  notes: "See ostergard-2005."
+  notes: "See ostergard-2005. Kéri and Östergård (2008) prove it as Theorem 7."
   added_by: daniel-munro
 
 keri-2006:
   string: "G. Kéri, K2(11,3) >= 15, reported in his tables for covering codes (update of 2006-01-17)."
   date: "2006-01-17"
-  notes: "The update gives the method as stepwise refinement and names no author; the table keys it 'Kéri, 2006'."
+  notes: "The update gives the method as stepwise refinement and names no author; the table keys it 'Kéri, 2006'. Kéri and Östergård (2008) prove it as Theorem 10."
   added_by: daniel-munro
 
 bertolo-2006-d:
@@ -9266,7 +9287,7 @@ bertolo-2006-c:
 keri-2006-b:
   string: "G. Kéri, K2(14,5) >= 10, reported in his tables for covering codes (update of 2006-11-02)."
   date: "2006-11-02"
-  notes: "The update gives the method as stepwise refinement and names no author; the table keys it 'Kéri, 2006'."
+  notes: "The update gives the method as stepwise refinement and names no author; the table keys it 'Kéri, 2006'. Kéri and Östergård (2008) prove it as Theorem 8."
   added_by: daniel-munro
 
 rivas-soriano-2006-d:
@@ -9282,9 +9303,10 @@ haas-2007-c:
   added_by: daniel-munro
 
 haas-schlage-puchta-quistorff-2008:
-  string: "W. Haas, J.-C. Schlage-Puchta and J. Quistorff, K5(4,2) = 11, K5(5,3) = 9 and other lower bounds, reported in Kéri's tables for covering codes (update of 2008-01-22)."
+  string: "W. Haas, J.-C. Schlage-Puchta and J. Quistorff, Lower bounds on covering codes via partition matrices, Journal of Combinatorial Theory, Series A 116 (2009) 478-484."
   date: "2008-01-22"
-  notes: "Kéri's quaternary and quinary table credits it with K5(4,2) >= 11, K5(5,3) >= 9 and K5(8,5) >= 11. The update names K5(4,2) = 11 and K5(5,3) = 9 and 'five more new lower bounds for quinary codes', which is taken to include K5(8,5) >= 11 (keyed k, Haas-Schlage-Puchta-Quistorff 2008-2009, in the table). Kéri's bibliography lists their paper Lower bounds on covering codes via partition matrices (Journal of Combinatorial Theory, Series A) as to appear; not read."
+  doi: "https://doi.org/10.1016/j.jcta.2008.06.008"
+  notes: "Read. Received 2007-12-22; dated by Kéri's update of 2008-01-22, which announced its results. Theorem 9 proves K5(5,3) = 9, and Table 1 gives K5(9,6) >= 9 (from 8). It announces K5(4,2) = 11 without a proof. K5(8,5) >= 11, which Kéri's table keys 'Haas-Schlage-Puchta-Quistorff, 2008-2009', isn't in it, but is credited here as the update's 'five more new lower bounds for quinary codes'."
   added_by: daniel-munro
 
 keri-2008-b:

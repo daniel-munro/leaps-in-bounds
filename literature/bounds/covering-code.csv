@@ -291,7 +291,7 @@ covering-code-2-16-4,34,,gijswijt-polak-2025,
 covering-code-2-16-5,13,,honkala-1991,keri-binary-covering-table
 covering-code-2-16-5,,28,cohen-honkala-litsyn-lobstein-1997,keri-binary-covering-table
 covering-code-2-16-5,14,,gijswijt-polak-2025,
-covering-code-2-16-6,9,,keri-ostergard-2003,keri-binary-covering-table
+covering-code-2-16-6,9,,keri-ostergard-2007,keri-ostergard-2008
 covering-code-2-16-6,,12,cohen-lobstein-sloane-1986,keri-binary-covering-table
 covering-code-2-16-7,4,,cohen-lobstein-sloane-1986,keri-binary-covering-table
 covering-code-2-17-1,7419,,haas-2007-c,keri-binary-covering-table
@@ -317,7 +317,7 @@ covering-code-2-18-1,14666,,wu-chen-2022,
 covering-code-2-18-2,1702,,zhang-1991,keri-binary-covering-table
 covering-code-2-18-2,,2944,ostergard-kaikkonen-1998,keri-binary-covering-table
 covering-code-2-18-3,316,,zhang-lo-1992,keri-binary-covering-table
-covering-code-2-18-3,,512,,keri-binary-covering-table
+covering-code-2-18-3,,512,brualdi-pless-1990,keri-binary-covering-table
 covering-code-2-18-4,83,,zhang-1991,keri-binary-covering-table
 covering-code-2-18-4,,192,cohen-honkala-litsyn-lobstein-1997,keri-binary-covering-table
 covering-code-2-18-5,27,,zhang-lo-1992,keri-binary-covering-table
@@ -326,7 +326,7 @@ covering-code-2-18-5,28,,gijswijt-polak-2025,
 covering-code-2-18-6,12,,habsieger-plagne-2000,keri-binary-covering-table
 covering-code-2-18-6,,28,cohen-honkala-litsyn-lobstein-1997,keri-binary-covering-table
 covering-code-2-18-6,13,,gijswijt-polak-2025,
-covering-code-2-18-7,9,,keri-ostergard-2003,keri-binary-covering-table
+covering-code-2-18-7,9,,keri-ostergard-2007,keri-ostergard-2008
 covering-code-2-18-7,,12,cohen-lobstein-sloane-1986,keri-binary-covering-table
 covering-code-2-18-8,4,,cohen-lobstein-sloane-1986,keri-binary-covering-table
 covering-code-2-19-1,26309,,habsieger-plagne-2000,keri-binary-covering-table
@@ -360,11 +360,11 @@ covering-code-2-20-6,24,,bhandari-chanduka-lal-1998,keri-binary-covering-table
 covering-code-2-20-6,,64,trivial,keri-binary-covering-table
 covering-code-2-20-7,12,,keri-2009-b,keri-binary-covering-table
 covering-code-2-20-7,,28,cohen-honkala-litsyn-lobstein-1997,keri-binary-covering-table
-covering-code-2-20-8,9,,keri-ostergard-2003,keri-binary-covering-table
+covering-code-2-20-8,9,,keri-ostergard-2007,keri-ostergard-2008
 covering-code-2-20-8,,12,cohen-lobstein-sloane-1986,keri-binary-covering-table
 covering-code-2-20-9,4,,cohen-lobstein-sloane-1986,keri-binary-covering-table
 covering-code-2-21-1,96125,,cohen-lobstein-sloane-1986,keri-binary-covering-table
-covering-code-2-21-1,,122880,,keri-binary-covering-table
+covering-code-2-21-1,,122880,mollard-1981,keri-binary-covering-table
 covering-code-2-21-1,96477,,gijswijt-polak-2025,
 covering-code-2-21-2,9900,,haas-2009,keri-binary-covering-table
 covering-code-2-21-2,,14336,etzion-greenberg-1993,keri-binary-covering-table
@@ -402,7 +402,7 @@ covering-code-2-22-7,,64,trivial,keri-binary-covering-table
 covering-code-2-22-7,21,,gijswijt-polak-2025,
 covering-code-2-22-8,11,,keri-2009-b,keri-binary-covering-table
 covering-code-2-22-8,,28,cohen-honkala-litsyn-lobstein-1997,keri-binary-covering-table
-covering-code-2-22-9,9,,keri-ostergard-2003,keri-binary-covering-table
+covering-code-2-22-9,9,,keri-ostergard-2007,keri-ostergard-2008
 covering-code-2-22-9,,12,cohen-lobstein-sloane-1986,keri-binary-covering-table
 covering-code-2-22-10,4,,cohen-lobstein-sloane-1986,keri-binary-covering-table
 covering-code-4-3-1,8,,kalbfleisch-stanton-1969,keri-quaternary-quinary-covering-table
@@ -547,5 +547,6 @@ covering-code-5-9-4,64,,haas-halupczok-schlage-puchta-2009,keri-quaternary-quina
 covering-code-5-9-4,,255,bhandari-durairajan-1996,keri-quaternary-quinary-covering-table
 covering-code-5-9-5,19,,haas-halupczok-schlage-puchta-2009,keri-quaternary-quinary-covering-table
 covering-code-5-9-5,,55,bhandari-durairajan-1996,keri-quaternary-quinary-covering-table
+covering-code-5-9-6,9,,haas-schlage-puchta-quistorff-2008,
 covering-code-5-9-6,10,,haas-schlage-puchta-quistorff-2009,keri-quaternary-quinary-covering-table
 covering-code-5-9-6,,12,rivas-soriano-2008,keri-quaternary-quinary-covering-table
