@@ -11413,3 +11413,479 @@ maksimovic-2018:
   doi: "https://doi.org/10.3390/sym10060212"
   notes: "Theorem 9: 45 strongly regular (50, 21, 8, 9) graphs, adjacency data in its reference 23: https://www.math.uniri.hr/~mmaksimovic/srg50.txt."
   added_by: iFrav
+
+la-jolla-covering-repository:
+  string: "D. M. Gordon, La Jolla Covering Repository, frozen after 2026-03-01, released as La Jolla Coverings Repository v1.2.1 (Zenodo, 2026-11-10), doi:10.5281/zenodo.24119701, retrieved 2026-12-17."
+  date: "2026-03-01"
+  url: "https://doi.org/10.5281/zenodo.24119701"
+  notes: "The best known covering designs for v <= 99, k <= 25 and t <= 8 with at most about 150,000 blocks (covers.json), and for each the best lower bound known and a log of improvements since 1996 with submitter, method and date (coverdata.json). The lower bounds are given without sources. Started from the tables of Gordon, Kuperberg and Patashnik (1995), entered in the log as 'JCD article'; the repository was online from 1996 until 2026 (ljcr.dmgordon.org) and is now at dmgordon.org/covering-designs and github.com/dmgordo/LJCR. CC BY 4.0."
+  added_by: daniel-munro
+
+de-heer-2000-01-03:
+  string: "J. de Heer, covering design submitted to the La Jolla Covering Repository (2000-01-03): C(12,7,6) <= 176."
+  date: "2000-01-03"
+  url: "https://doi.org/10.5281/zenodo.24119701"
+  notes: "From the repository's improvement log (Zenodo record 24119701, coverdata.json), which gives the submitter, the date and the size; the covering itself is in covers.json."
+  added_by: daniel-munro
+
+ljcr-1996-12-01:
+  string: "La Jolla Covering Repository, covering designs added 1996-12-01: C(13,7,5) <= 78, C(14,5,3) <= 43, C(14,8,7) <= 471, C(15,7,4) <= 57."
+  date: "1996-12-01"
+  url: "https://doi.org/10.5281/zenodo.24119701"
+  notes: "From the repository's improvement log (Zenodo record 24119701, coverdata.json), which gives the submitter, the date and the size; the covering itself is in covers.json. Method given: C(13,7,5) <= 78: hill-climb on cyclic orbits; C(14,5,3) <= 43: nurmela and ostergard simulated annealing cover; C(14,8,7) <= 471: simple construction: induced on c(15,9,8) covering; C(15,7,4) <= 57: simple construction: induced on c(16,8,5) covering. No submitter is named."
+  added_by: daniel-munro
+
+ljcr-1997-01-15:
+  string: "La Jolla Covering Repository, covering designs added 1997-01-15: C(13,8,4) <= 18, C(14,6,5) <= 371, C(15,6,5) <= 603, C(15,7,6) <= 847, C(16,7,6) <= 1457, C(16,8,7) <= 1761."
+  date: "1997-01-15"
+  url: "https://doi.org/10.5281/zenodo.24119701"
+  notes: "From the repository's improvement log (Zenodo record 24119701, coverdata.json), which gives the submitter, the date and the size; the covering itself is in covers.json. Method given: C(13,8,4) <= 18: Random Greedy Covering; C(14,6,5) <= 371: Hill-climb on affine orbits; C(15,6,5) <= 603: Simple Construction: combined (14,6,5) and (14,5,4)-coverings; C(15,7,6) <= 847: Sidorenko method; C(16,7,6) <= 1457: Simple Construction: combined (15,7,6) and (15,6,5)-coverings; C(16,8,7) <= 1761: Sidorenko method. No submitter is named."
+  added_by: daniel-munro
+
+dai-li-toulouse-2005-06-28:
+  string: "C. Dai, B. Li and M. Toulouse, covering designs submitted to the La Jolla Covering Repository (2005-06-28): C(13,8,5) <= 42, C(13,8,6) <= 99."
+  date: "2005-06-28"
+  url: "https://doi.org/10.5281/zenodo.24119701"
+  notes: "From the repository's improvement log (Zenodo record 24119701, coverdata.json), which gives the submitter, the date and the size; the covering itself is in covers.json."
+  added_by: daniel-munro
+
+belic-1997-08-28:
+  string: "R. Belic, covering design submitted to the La Jolla Covering Repository (1997-08-28): C(13,8,6) <= 101."
+  date: "1997-08-28"
+  url: "https://doi.org/10.5281/zenodo.24119701"
+  notes: "From the repository's improvement log (Zenodo record 24119701, coverdata.json), which gives the submitter, the date and the size; the covering itself is in covers.json."
+  added_by: daniel-munro
+
+rodriguez-martin-2001-07-17:
+  string: "F. Rodriguez Martin, covering design submitted to the La Jolla Covering Repository (2001-07-17): C(13,8,6) <= 100."
+  date: "2001-07-17"
+  url: "https://doi.org/10.5281/zenodo.24119701"
+  notes: "From the repository's improvement log (Zenodo record 24119701, coverdata.json), which gives the submitter, the date and the size; the covering itself is in covers.json."
+  added_by: daniel-munro
+
+dai-li-toulouse-2006-04-11:
+  string: "C. Dai, B. Li and M. Toulouse, covering design submitted to the La Jolla Covering Repository (2006-04-11): C(13,8,7) <= 295."
+  date: "2006-04-11"
+  url: "https://doi.org/10.5281/zenodo.24119701"
+  notes: "From the repository's improvement log (Zenodo record 24119701, coverdata.json), which gives the submitter, the date and the size; the covering itself is in covers.json."
+  added_by: daniel-munro
+
+belic-1997-08-29:
+  string: "R. Belic, covering design submitted to the La Jolla Covering Repository (1997-08-29): C(14,5,4) <= 231."
+  date: "1997-08-29"
+  url: "https://doi.org/10.5281/zenodo.24119701"
+  notes: "From the repository's improvement log (Zenodo record 24119701, coverdata.json), which gives the submitter, the date and the size; the covering itself is in covers.json."
+  added_by: daniel-munro
+
+belic-1998-01-08:
+  string: "R. Belic, covering designs submitted to the La Jolla Covering Repository (1998-01-08): C(14,5,4) <= 230, C(16,7,3) <= 24."
+  date: "1998-01-08"
+  url: "https://doi.org/10.5281/zenodo.24119701"
+  notes: "From the repository's improvement log (Zenodo record 24119701, coverdata.json), which gives the submitter, the date and the size; the covering itself is in covers.json."
+  added_by: daniel-munro
+
+de-heer-muir-2011-11-13:
+  string: "J. de Heer and S. Muir, covering design submitted to the La Jolla Covering Repository (2011-11-13): C(14,5,4) <= 229."
+  date: "2011-11-13"
+  url: "https://doi.org/10.5281/zenodo.24119701"
+  notes: "From the repository's improvement log (Zenodo record 24119701, coverdata.json), which gives the submitter, the date and the size; the covering itself is in covers.json. Method given: C(14,5,4) <= 229: Private tools."
+  added_by: daniel-munro
+
+muehl-1996-12-01:
+  string: "A. Muehl, covering design submitted to the La Jolla Covering Repository (1996-12-01): C(14,6,4) <= 80."
+  date: "1996-12-01"
+  url: "https://doi.org/10.5281/zenodo.24119701"
+  notes: "From the repository's improvement log (Zenodo record 24119701, coverdata.json), which gives the submitter, the date and the size; the covering itself is in covers.json."
+  added_by: daniel-munro
+
+belic-1997-08-06:
+  string: "R. Belic, covering designs submitted to the La Jolla Covering Repository (1997-08-06): C(14,7,5) <= 138, C(15,7,5) <= 191, C(15,8,6) <= 285, C(16,5,3) <= 65, C(16,5,4) <= 408, C(16,7,5) <= 301, C(16,8,6) <= 445."
+  date: "1997-08-06"
+  url: "https://doi.org/10.5281/zenodo.24119701"
+  notes: "From the repository's improvement log (Zenodo record 24119701, coverdata.json), which gives the submitter, the date and the size; the covering itself is in covers.json."
+  added_by: daniel-munro
+
+belic-1997-11-13:
+  string: "R. Belic, covering designs submitted to the La Jolla Covering Repository (1997-11-13): C(14,7,6) <= 508, C(14,8,6) <= 159, C(15,8,7) <= 979, C(16,7,5) <= 285."
+  date: "1997-11-13"
+  url: "https://doi.org/10.5281/zenodo.24119701"
+  notes: "From the repository's improvement log (Zenodo record 24119701, coverdata.json), which gives the submitter, the date and the size; the covering itself is in covers.json."
+  added_by: daniel-munro
+
+de-heer-1999-06-04:
+  string: "J. de Heer, covering design submitted to the La Jolla Covering Repository (1999-06-04): C(14,7,6) <= 501."
+  date: "1999-06-04"
+  url: "https://doi.org/10.5281/zenodo.24119701"
+  notes: "From the repository's improvement log (Zenodo record 24119701, coverdata.json), which gives the submitter, the date and the size; the covering itself is in covers.json."
+  added_by: daniel-munro
+
+belic-1997-04-25:
+  string: "R. Belic, covering designs submitted to the La Jolla Covering Repository (1997-04-25): C(14,8,4) <= 24, C(14,8,5) <= 58, C(16,7,4) <= 76."
+  date: "1997-04-25"
+  url: "https://doi.org/10.5281/zenodo.24119701"
+  notes: "From the repository's improvement log (Zenodo record 24119701, coverdata.json), which gives the submitter, the date and the size; the covering itself is in covers.json. Method given: C(14,8,4) <= 24: Covering provided by Rade Belic; C(14,8,5) <= 58: Covering provided by Rade Belic; C(16,7,4) <= 76: covering provided by rade belic."
+  added_by: daniel-munro
+
+belic-1997-05-09:
+  string: "R. Belic, covering designs submitted to the La Jolla Covering Repository (1997-05-09): C(14,8,5) <= 55, C(15,8,5) <= 98."
+  date: "1997-05-09"
+  url: "https://doi.org/10.5281/zenodo.24119701"
+  notes: "From the repository's improvement log (Zenodo record 24119701, coverdata.json), which gives the submitter, the date and the size; the covering itself is in covers.json. Method given: C(14,8,5) <= 55: Covering provided by Rade Belic; C(15,8,5) <= 98: Covering provided by Rade Belic."
+  added_by: daniel-munro
+
+ljcr-1997-05-29:
+  string: "La Jolla Covering Repository, covering designs added 1997-05-29: C(14,8,6) <= 161, C(15,8,6) <= 305."
+  date: "1997-05-29"
+  url: "https://doi.org/10.5281/zenodo.24119701"
+  notes: "From the repository's improvement log (Zenodo record 24119701, coverdata.json), which gives the submitter, the date and the size; the covering itself is in covers.json. Method given: C(14,8,6) <= 161: Simple Construction: induced on C(15,9,7) covering; C(15,8,6) <= 305: Simple Construction: combined (14,8,6) and (14,7,5)-coverings. No submitter is named."
+  added_by: daniel-munro
+
+de-heer-1999-11-29:
+  string: "J. de Heer, covering design submitted to the La Jolla Covering Repository (1999-11-29): C(14,8,6) <= 151."
+  date: "1999-11-29"
+  url: "https://doi.org/10.5281/zenodo.24119701"
+  notes: "From the repository's improvement log (Zenodo record 24119701, coverdata.json), which gives the submitter, the date and the size; the covering itself is in covers.json."
+  added_by: daniel-munro
+
+morais-2000-03-03:
+  string: "D. Morais, covering design submitted to the La Jolla Covering Repository (2000-03-03): C(15,5,3) <= 56."
+  date: "2000-03-03"
+  url: "https://doi.org/10.5281/zenodo.24119701"
+  notes: "From the repository's improvement log (Zenodo record 24119701, coverdata.json), which gives the submitter, the date and the size; the covering itself is in covers.json."
+  added_by: daniel-munro
+
+iorio-2020-01-15:
+  string: "C. Iorio, covering design submitted to the La Jolla Covering Repository (2020-01-15): C(15,5,3) <= 55."
+  date: "2020-01-15"
+  url: "https://doi.org/10.5281/zenodo.24119701"
+  notes: "From the repository's improvement log (Zenodo record 24119701, coverdata.json), which gives the submitter, the date and the size; the covering itself is in covers.json."
+  added_by: daniel-munro
+
+belic-1997-07-03:
+  string: "R. Belic, covering design submitted to the La Jolla Covering Repository (1997-07-03): C(15,5,4) <= 299."
+  date: "1997-07-03"
+  url: "https://doi.org/10.5281/zenodo.24119701"
+  notes: "From the repository's improvement log (Zenodo record 24119701, coverdata.json), which gives the submitter, the date and the size; the covering itself is in covers.json."
+  added_by: daniel-munro
+
+belic-1997-08-18:
+  string: "R. Belic, covering design submitted to the La Jolla Covering Repository (1997-08-18): C(15,5,4) <= 295."
+  date: "1997-08-18"
+  url: "https://doi.org/10.5281/zenodo.24119701"
+  notes: "From the repository's improvement log (Zenodo record 24119701, coverdata.json), which gives the submitter, the date and the size; the covering itself is in covers.json."
+  added_by: daniel-munro
+
+bigmax-2019-02-18:
+  string: "BigMax, covering design submitted to the La Jolla Covering Repository (2019-02-18): C(15,5,4) <= 294."
+  date: "2019-02-18"
+  url: "https://doi.org/10.5281/zenodo.24119701"
+  notes: "From the repository's improvement log (Zenodo record 24119701, coverdata.json), which gives the submitter, the date and the size; the covering itself is in covers.json."
+  added_by: daniel-munro
+
+bluskov-hamalainen-1997-01-24:
+  string: "I. Bluskov and K. Hämäläinen, covering designs submitted to the La Jolla Covering Repository (1997-01-24): C(15,6,4) <= 118, C(16,5,4) <= 416."
+  date: "1997-01-24"
+  url: "https://doi.org/10.5281/zenodo.24119701"
+  notes: "From the repository's improvement log (Zenodo record 24119701, coverdata.json), which gives the submitter, the date and the size; the covering itself is in covers.json. Method given: C(15,6,4) <= 118: Covering constructed by Bluskov and Hamalainen; C(16,5,4) <= 416: Covering found by Bluskov and Hamalainen, using Nurmela-Ostergard simulated-annealing program."
+  added_by: daniel-munro
+
+friis-2003-09-14:
+  string: "C. Friis, covering design submitted to the La Jolla Covering Repository (2003-09-14): C(15,6,4) <= 117."
+  date: "2003-09-14"
+  url: "https://doi.org/10.5281/zenodo.24119701"
+  notes: "From the repository's improvement log (Zenodo record 24119701, coverdata.json), which gives the submitter, the date and the size; the covering itself is in covers.json."
+  added_by: daniel-munro
+
+muehl-pree-1997-06-27:
+  string: "A. Muehl and D. Pree, covering design submitted to the La Jolla Covering Repository (1997-06-27): C(15,6,5) <= 596."
+  date: "1997-06-27"
+  url: "https://doi.org/10.5281/zenodo.24119701"
+  notes: "From the repository's improvement log (Zenodo record 24119701, coverdata.json), which gives the submitter, the date and the size; the covering itself is in covers.json."
+  added_by: daniel-munro
+
+muehl-belic-pree-1997-07-02:
+  string: "A. Muehl, R. Belic and D. Pree, covering design submitted to the La Jolla Covering Repository (1997-07-02): C(15,6,5) <= 591."
+  date: "1997-07-02"
+  url: "https://doi.org/10.5281/zenodo.24119701"
+  notes: "From the repository's improvement log (Zenodo record 24119701, coverdata.json), which gives the submitter, the date and the size; the covering itself is in covers.json."
+  added_by: daniel-munro
+
+pree-1997-08-28:
+  string: "D. Pree, covering design submitted to the La Jolla Covering Repository (1997-08-28): C(15,6,5) <= 590."
+  date: "1997-08-28"
+  url: "https://doi.org/10.5281/zenodo.24119701"
+  notes: "From the repository's improvement log (Zenodo record 24119701, coverdata.json), which gives the submitter, the date and the size; the covering itself is in covers.json."
+  added_by: daniel-munro
+
+ljcr-1997-09-19:
+  string: "La Jolla Covering Repository, covering designs added 1997-09-19: C(15,6,5) <= 580, C(15,7,6) <= 834, C(16,7,6) <= 1330, C(16,8,7) <= 1745."
+  date: "1997-09-19"
+  url: "https://doi.org/10.5281/zenodo.24119701"
+  notes: "From the repository's improvement log (Zenodo record 24119701, coverdata.json), which gives the submitter, the date and the size; the covering itself is in covers.json. Method given: C(15,6,5) <= 580: Simple Construction: induced on C(16,7,6) covering; C(15,7,6) <= 834: Nurmela-Ostergard symmetric covering; C(16,7,6) <= 1330: Nurmela-Ostergard symmetric covering; C(16,8,7) <= 1745: Sidorenko method. No submitter is named."
+  added_by: daniel-munro
+
+rodriguez-martin-2000-11-13:
+  string: "F. Rodriguez Martin, covering design submitted to the La Jolla Covering Repository (2000-11-13): C(15,6,5) <= 579."
+  date: "2000-11-13"
+  url: "https://doi.org/10.5281/zenodo.24119701"
+  notes: "From the repository's improvement log (Zenodo record 24119701, coverdata.json), which gives the submitter, the date and the size; the covering itself is in covers.json."
+  added_by: daniel-munro
+
+toth-2007-07-16:
+  string: "B. Toth, covering design submitted to the La Jolla Covering Repository (2007-07-16): C(15,6,5) <= 578."
+  date: "2007-07-16"
+  url: "https://doi.org/10.5281/zenodo.24119701"
+  notes: "From the repository's improvement log (Zenodo record 24119701, coverdata.json), which gives the submitter, the date and the size; the covering itself is in covers.json."
+  added_by: daniel-munro
+
+pree-1997-08-20:
+  string: "D. Pree, covering designs submitted to the La Jolla Covering Repository (1997-08-20): C(15,7,5) <= 190, C(15,8,6) <= 283."
+  date: "1997-08-20"
+  url: "https://doi.org/10.5281/zenodo.24119701"
+  notes: "From the repository's improvement log (Zenodo record 24119701, coverdata.json), which gives the submitter, the date and the size; the covering itself is in covers.json."
+  added_by: daniel-munro
+
+de-heer-2001-11-20:
+  string: "J. de Heer, covering design submitted to the La Jolla Covering Repository (2001-11-20): C(15,7,5) <= 189."
+  date: "2001-11-20"
+  url: "https://doi.org/10.5281/zenodo.24119701"
+  notes: "From the repository's improvement log (Zenodo record 24119701, coverdata.json), which gives the submitter, the date and the size; the covering itself is in covers.json."
+  added_by: daniel-munro
+
+belic-1997-09-30:
+  string: "R. Belic, covering designs submitted to the La Jolla Covering Repository (1997-09-30): C(15,7,6) <= 825, C(16,7,6) <= 1329, C(16,8,7) <= 1723."
+  date: "1997-09-30"
+  url: "https://doi.org/10.5281/zenodo.24119701"
+  notes: "From the repository's improvement log (Zenodo record 24119701, coverdata.json), which gives the submitter, the date and the size; the covering itself is in covers.json."
+  added_by: daniel-munro
+
+liesener-2009-05-25:
+  string: "M. Liesener, covering designs submitted to the La Jolla Covering Repository (2009-05-25): C(15,7,6) <= 818, C(16,8,7) <= 1636."
+  date: "2009-05-25"
+  url: "https://doi.org/10.5281/zenodo.24119701"
+  notes: "From the repository's improvement log (Zenodo record 24119701, coverdata.json), which gives the submitter, the date and the size; the covering itself is in covers.json. Method given: C(15,7,6) <= 818: Simulated Annealing; C(16,8,7) <= 1636: Several methods (including SA)."
+  added_by: daniel-munro
+
+milshtein-2024-01-19:
+  string: "M. Milshtein, covering design submitted to the La Jolla Covering Repository (2024-01-19): C(15,7,6) <= 817."
+  date: "2024-01-19"
+  url: "https://doi.org/10.5281/zenodo.24119701"
+  notes: "From the repository's improvement log (Zenodo record 24119701, coverdata.json), which gives the submitter, the date and the size; the covering itself is in covers.json. Method given: C(15,7,6) <= 817: Tabu Search started from a 818-block covering previously created by Mathias Liesener."
+  added_by: daniel-munro
+
+katskov-1997-03-27:
+  string: "K. Katskov, covering designs submitted to the La Jolla Covering Repository (1997-03-27): C(15,8,3) <= 13, C(16,7,4) <= 82."
+  date: "1997-03-27"
+  url: "https://doi.org/10.5281/zenodo.24119701"
+  notes: "From the repository's improvement log (Zenodo record 24119701, coverdata.json), which gives the submitter, the date and the size; the covering itself is in covers.json. Method given: C(15,8,3) <= 13: Covering provided by Konstantin Katskov, found by exhaustive search; C(16,7,4) <= 82: Covering provided by Konstantin Katskov, variant of a greedy covering."
+  added_by: daniel-munro
+
+ljcr-1997-04-25:
+  string: "La Jolla Covering Repository, covering design added 1997-04-25: C(15,8,5) <= 100."
+  date: "1997-04-25"
+  url: "https://doi.org/10.5281/zenodo.24119701"
+  notes: "From the repository's improvement log (Zenodo record 24119701, coverdata.json), which gives the submitter, the date and the size; the covering itself is in covers.json. Method given: C(15,8,5) <= 100: Simple Construction: combined (14,8,5) and (14,7,4)-coverings. No submitter is named."
+  added_by: daniel-munro
+
+belic-1997-05-15:
+  string: "R. Belic, covering design submitted to the La Jolla Covering Repository (1997-05-15): C(15,8,5) <= 94."
+  date: "1997-05-15"
+  url: "https://doi.org/10.5281/zenodo.24119701"
+  notes: "From the repository's improvement log (Zenodo record 24119701, coverdata.json), which gives the submitter, the date and the size; the covering itself is in covers.json. Method given: C(15,8,5) <= 94: Covering provided by Rade Belic."
+  added_by: daniel-munro
+
+pree-1997-05-16:
+  string: "D. Pree, covering design submitted to the La Jolla Covering Repository (1997-05-16): C(15,8,5) <= 89."
+  date: "1997-05-16"
+  url: "https://doi.org/10.5281/zenodo.24119701"
+  notes: "From the repository's improvement log (Zenodo record 24119701, coverdata.json), which gives the submitter, the date and the size; the covering itself is in covers.json. Method given: C(15,8,5) <= 89: Covering provided by Dietmar Pree."
+  added_by: daniel-munro
+
+de-heer-muir-2008-02-05:
+  string: "J. de Heer and S. Muir, covering design submitted to the La Jolla Covering Repository (2008-02-05): C(15,8,6) <= 281."
+  date: "2008-02-05"
+  url: "https://doi.org/10.5281/zenodo.24119701"
+  notes: "From the repository's improvement log (Zenodo record 24119701, coverdata.json), which gives the submitter, the date and the size; the covering itself is in covers.json."
+  added_by: daniel-munro
+
+ljcr-1999-06-04:
+  string: "La Jolla Covering Repository, covering design added 1999-06-04: C(15,8,7) <= 972."
+  date: "1999-06-04"
+  url: "https://doi.org/10.5281/zenodo.24119701"
+  notes: "From the repository's improvement log (Zenodo record 24119701, coverdata.json), which gives the submitter, the date and the size; the covering itself is in covers.json. Method given: C(15,8,7) <= 972: Simple Construction: combined (14,8,7) and (14,7,6)-coverings. No submitter is named."
+  added_by: daniel-munro
+
+ljcr-2001-01-08:
+  string: "La Jolla Covering Repository, covering design added 2001-01-08: C(15,8,7) <= 971."
+  date: "2001-01-08"
+  url: "https://doi.org/10.5281/zenodo.24119701"
+  notes: "From the repository's improvement log (Zenodo record 24119701, coverdata.json), which gives the submitter, the date and the size; the covering itself is in covers.json. Method given: C(15,8,7) <= 971: Simple Construction: induced on C(16,9,8) covering. No submitter is named."
+  added_by: daniel-munro
+
+milshtein-2021-11-17:
+  string: "M. Milshtein, covering design submitted to the La Jolla Covering Repository (2021-11-17): C(15,8,7) <= 968."
+  date: "2021-11-17"
+  url: "https://doi.org/10.5281/zenodo.24119701"
+  notes: "From the repository's improvement log (Zenodo record 24119701, coverdata.json), which gives the submitter, the date and the size; the covering itself is in covers.json. Method given: C(15,8,7) <= 968: Local search."
+  added_by: daniel-munro
+
+muehl-1997-07-10:
+  string: "A. Muehl, covering design submitted to the La Jolla Covering Repository (1997-07-10): C(16,5,4) <= 415."
+  date: "1997-07-10"
+  url: "https://doi.org/10.5281/zenodo.24119701"
+  notes: "From the repository's improvement log (Zenodo record 24119701, coverdata.json), which gives the submitter, the date and the size; the covering itself is in covers.json."
+  added_by: daniel-munro
+
+pree-1997-09-05:
+  string: "D. Pree, covering design submitted to the La Jolla Covering Repository (1997-09-05): C(16,5,4) <= 407."
+  date: "1997-09-05"
+  url: "https://doi.org/10.5281/zenodo.24119701"
+  notes: "From the repository's improvement log (Zenodo record 24119701, coverdata.json), which gives the submitter, the date and the size; the covering itself is in covers.json."
+  added_by: daniel-munro
+
+pree-1997-09-09:
+  string: "D. Pree, covering design submitted to the La Jolla Covering Repository (1997-09-09): C(16,5,4) <= 405."
+  date: "1997-09-09"
+  url: "https://doi.org/10.5281/zenodo.24119701"
+  notes: "From the repository's improvement log (Zenodo record 24119701, coverdata.json), which gives the submitter, the date and the size; the covering itself is in covers.json."
+  added_by: daniel-munro
+
+liesener-2024-04-07:
+  string: "M. Liesener, covering design submitted to the La Jolla Covering Repository (2024-04-07): C(16,5,4) <= 404."
+  date: "2024-04-07"
+  url: "https://doi.org/10.5281/zenodo.24119701"
+  notes: "From the repository's improvement log (Zenodo record 24119701, coverdata.json), which gives the submitter, the date and the size; the covering itself is in covers.json. Method given: C(16,5,4) <= 404: Different methods (mainly Simulated Annealing)."
+  added_by: daniel-munro
+
+ljcr-1997-10-31:
+  string: "La Jolla Covering Repository, covering designs added 1997-10-31: C(16,6,4) <= 152, C(16,7,5) <= 288, C(16,8,6) <= 408."
+  date: "1997-10-31"
+  url: "https://doi.org/10.5281/zenodo.24119701"
+  notes: "From the repository's improvement log (Zenodo record 24119701, coverdata.json), which gives the submitter, the date and the size; the covering itself is in covers.json. Method given: C(16,6,4) <= 152: Nurmela-Ostergard symmetric covering; C(16,7,5) <= 288: Nurmela-Ostergard symmetric covering; C(16,8,6) <= 408: Nurmela-Ostergard symmetric covering. No submitter is named."
+  added_by: daniel-munro
+
+schlegl-1996-12-01:
+  string: "G. Schlegl, covering design submitted to the La Jolla Covering Repository (1996-12-01): C(16,6,5) <= 808."
+  date: "1996-12-01"
+  url: "https://doi.org/10.5281/zenodo.24119701"
+  notes: "From the repository's improvement log (Zenodo record 24119701, coverdata.json), which gives the submitter, the date and the size; the covering itself is in covers.json."
+  added_by: daniel-munro
+
+belic-1997-04-02:
+  string: "R. Belic, covering design submitted to the La Jolla Covering Repository (1997-04-02): C(16,7,4) <= 81."
+  date: "1997-04-02"
+  url: "https://doi.org/10.5281/zenodo.24119701"
+  notes: "From the repository's improvement log (Zenodo record 24119701, coverdata.json), which gives the submitter, the date and the size; the covering itself is in covers.json. Method given: C(16,7,4) <= 81: Covering provided by Rade Belic."
+  added_by: daniel-munro
+
+ljcr-1997-01-24:
+  string: "La Jolla Covering Repository, covering design added 1997-01-24: C(16,7,5) <= 321."
+  date: "1997-01-24"
+  url: "https://doi.org/10.5281/zenodo.24119701"
+  notes: "From the repository's improvement log (Zenodo record 24119701, coverdata.json), which gives the submitter, the date and the size; the covering itself is in covers.json. Method given: C(16,7,5) <= 321: Simple Construction: combined (15,7,5) and (15,6,4)-coverings. No submitter is named."
+  added_by: daniel-munro
+
+rodriguez-martin-2001-01-25:
+  string: "F. Rodriguez Martin, covering design submitted to the La Jolla Covering Repository (2001-01-25): C(16,7,5) <= 284."
+  date: "2001-01-25"
+  url: "https://doi.org/10.5281/zenodo.24119701"
+  notes: "From the repository's improvement log (Zenodo record 24119701, coverdata.json), which gives the submitter, the date and the size; the covering itself is in covers.json."
+  added_by: daniel-munro
+
+rodriguez-martin-2001-10-25:
+  string: "F. Rodriguez Martin, covering design submitted to the La Jolla Covering Repository (2001-10-25): C(16,7,5) <= 283."
+  date: "2001-10-25"
+  url: "https://doi.org/10.5281/zenodo.24119701"
+  notes: "From the repository's improvement log (Zenodo record 24119701, coverdata.json), which gives the submitter, the date and the size; the covering itself is in covers.json."
+  added_by: daniel-munro
+
+ljcr-1997-01-16:
+  string: "La Jolla Covering Repository, covering design added 1997-01-16: C(16,7,6) <= 1450."
+  date: "1997-01-16"
+  url: "https://doi.org/10.5281/zenodo.24119701"
+  notes: "From the repository's improvement log (Zenodo record 24119701, coverdata.json), which gives the submitter, the date and the size; the covering itself is in covers.json. Method given: C(16,7,6) <= 1450: Simple Construction: combined (15,7,6) and (15,6,5)-coverings. No submitter is named."
+  added_by: daniel-munro
+
+ljcr-1997-06-27:
+  string: "La Jolla Covering Repository, covering design added 1997-06-27: C(16,7,6) <= 1443."
+  date: "1997-06-27"
+  url: "https://doi.org/10.5281/zenodo.24119701"
+  notes: "From the repository's improvement log (Zenodo record 24119701, coverdata.json), which gives the submitter, the date and the size; the covering itself is in covers.json. Method given: C(16,7,6) <= 1443: Simple Construction: combined (15,7,6) and (15,6,5)-coverings. No submitter is named."
+  added_by: daniel-munro
+
+ljcr-1997-07-02:
+  string: "La Jolla Covering Repository, covering design added 1997-07-02: C(16,7,6) <= 1438."
+  date: "1997-07-02"
+  url: "https://doi.org/10.5281/zenodo.24119701"
+  notes: "From the repository's improvement log (Zenodo record 24119701, coverdata.json), which gives the submitter, the date and the size; the covering itself is in covers.json. Method given: C(16,7,6) <= 1438: Simple Construction: combined (15,7,6) and (15,6,5)-coverings. No submitter is named."
+  added_by: daniel-munro
+
+belic-1997-07-17:
+  string: "R. Belic, covering design submitted to the La Jolla Covering Repository (1997-07-17): C(16,7,6) <= 1423."
+  date: "1997-07-17"
+  url: "https://doi.org/10.5281/zenodo.24119701"
+  notes: "From the repository's improvement log (Zenodo record 24119701, coverdata.json), which gives the submitter, the date and the size; the covering itself is in covers.json."
+  added_by: daniel-munro
+
+de-heer-muir-2015-07-19:
+  string: "J. de Heer and S. Muir, covering design submitted to the La Jolla Covering Repository (2015-07-19): C(16,7,6) <= 1328."
+  date: "2015-07-19"
+  url: "https://doi.org/10.5281/zenodo.24119701"
+  notes: "From the repository's improvement log (Zenodo record 24119701, coverdata.json), which gives the submitter, the date and the size; the covering itself is in covers.json. Method given: C(16,7,6) <= 1328: Private Tools."
+  added_by: daniel-munro
+
+milshtein-2024-01-15:
+  string: "M. Milshtein, covering design submitted to the La Jolla Covering Repository (2024-01-15): C(16,7,6) <= 1326."
+  date: "2024-01-15"
+  url: "https://doi.org/10.5281/zenodo.24119701"
+  notes: "From the repository's improvement log (Zenodo record 24119701, coverdata.json), which gives the submitter, the date and the size; the covering itself is in covers.json. Method given: C(16,7,6) <= 1326: Tabu Search started from a 1328-block covering previously created by Jan de Heer and Steve Muir."
+  added_by: daniel-munro
+
+jurcovich-2006-05-08:
+  string: "A. Jurcovich, covering design submitted to the La Jolla Covering Repository (2006-05-08): C(16,8,5) <= 115."
+  date: "2006-05-08"
+  url: "https://doi.org/10.5281/zenodo.24119701"
+  notes: "From the repository's improvement log (Zenodo record 24119701, coverdata.json), which gives the submitter, the date and the size; the covering itself is in covers.json."
+  added_by: daniel-munro
+
+belic-1997-08-12:
+  string: "R. Belic, covering design submitted to the La Jolla Covering Repository (1997-08-12): C(16,8,6) <= 444."
+  date: "1997-08-12"
+  url: "https://doi.org/10.5281/zenodo.24119701"
+  notes: "From the repository's improvement log (Zenodo record 24119701, coverdata.json), which gives the submitter, the date and the size; the covering itself is in covers.json."
+  added_by: daniel-munro
+
+ferlaino-1999-05-19:
+  string: "P. Ferlaino, covering design submitted to the La Jolla Covering Repository (1999-05-19): C(16,8,6) <= 395."
+  date: "1999-05-19"
+  url: "https://doi.org/10.5281/zenodo.24119701"
+  notes: "From the repository's improvement log (Zenodo record 24119701, coverdata.json), which gives the submitter, the date and the size; the covering itself is in covers.json."
+  added_by: daniel-munro
+
+rodriguez-martin-2001-02-07:
+  string: "F. Rodriguez Martin, covering design submitted to the La Jolla Covering Repository (2001-02-07): C(16,8,6) <= 394."
+  date: "2001-02-07"
+  url: "https://doi.org/10.5281/zenodo.24119701"
+  notes: "From the repository's improvement log (Zenodo record 24119701, coverdata.json), which gives the submitter, the date and the size; the covering itself is in covers.json."
+  added_by: daniel-munro
+
+tampakis-2008-04-24:
+  string: "A. Tampakis, covering design submitted to the La Jolla Covering Repository (2008-04-24): C(16,8,6) <= 390."
+  date: "2008-04-24"
+  url: "https://doi.org/10.5281/zenodo.24119701"
+  notes: "From the repository's improvement log (Zenodo record 24119701, coverdata.json), which gives the submitter, the date and the size; the covering itself is in covers.json."
+  added_by: daniel-munro
+
+pree-1997-10-06:
+  string: "D. Pree, covering design submitted to the La Jolla Covering Repository (1997-10-06): C(16,8,7) <= 1722."
+  date: "1997-10-06"
+  url: "https://doi.org/10.5281/zenodo.24119701"
+  notes: "From the repository's improvement log (Zenodo record 24119701, coverdata.json), which gives the submitter, the date and the size; the covering itself is in covers.json."
+  added_by: daniel-munro
+
+de-heer-2000-05-31:
+  string: "J. de Heer, covering design submitted to the La Jolla Covering Repository (2000-05-31): C(16,8,7) <= 1668."
+  date: "2000-05-31"
+  url: "https://doi.org/10.5281/zenodo.24119701"
+  notes: "From the repository's improvement log (Zenodo record 24119701, coverdata.json), which gives the submitter, the date and the size; the covering itself is in covers.json."
+  added_by: daniel-munro
