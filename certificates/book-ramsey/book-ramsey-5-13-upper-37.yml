@@ -10,16 +10,16 @@ date: 2026-12-17
 notes: >-
   An elementary counting proof. In a coloring of K_37 with no red B_5 and no
   blue B_13, a red edge has at most 4 common red neighbors and a red
-  non-edge xy at most d_x + d_y - 23, so the slacks in these caps sum to
-  T = sum_x (-3 d_x^2 + 100 d_x - 828) >= 0. A red K_4 has degree sum at
-  most 57, and a red edge with degree sum at least 32 and an independent
-  common neighborhood has at most one common neighbor: otherwise the
-  equality case of the caps needs four disjoint sets of six private
-  neighbors among 22 vertices. Hence all but 24 such edges per vertex of
-  degree at most 12 have slack at least 3. Linear inequalities on the
-  degree histogram then leave only 20 vertices of degree 15 and 17 of
+  non-edge xy at most d_x + d_y - 23, so the slacks in these caps, summed
+  over ordered pairs, give T = sum_x (-3 d_x^2 + 100 d_x - 828) >= 0. A red
+  K_4 has degree sum at most 57, and a red edge with degree sum at least 32
+  and an independent common neighborhood has at most one common neighbor:
+  otherwise the equality case of the caps needs four disjoint sets of six
+  private neighbors among 22 vertices. Hence all but 24 such edges per
+  vertex of degree at most 12 have slack at least 3. Linear inequalities on
+  the degree histogram then leave only 20 vertices of degree 15 and 17 of
   degree 16, where a row count gives at least 66 heavy edges and T >= 396,
   but T = 8. Together with the lower bound 37 from the strongly regular
-  graph srg(36,14,4,6), this gives R(B_5,B_13) = 37. The proof was found by
-  ChatGPT (GPT-6.2) and formalized by Claude Opus 5.5 and Claude Fable 5.2
-  in Claude Code.
+  graph srg(36,14,4,6) (certificate book-ramsey-5-13-lower-37), this gives
+  R(B_5,B_13) = 37. The proof was found by ChatGPT (GPT-6.2) and formalized
+  by Claude Opus 5.5 and Claude Fable 5.2 in Claude Code.
