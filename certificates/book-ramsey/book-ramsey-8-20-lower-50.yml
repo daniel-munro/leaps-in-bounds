@@ -1,0 +1,10 @@
+constant: book-ramsey-8-20
+bound: lower
+value: 50
+kind: witness
+witness:
+  format: graph6
+  data: 'pUxpsxMHof@M`Mof[Hv`M]Cw{Ho{Ho]CyF`MO{HpBofQF`MQF`MHBofQO{HqQF`MHG]CyQO{HqQO{HpHG]CwQQF`MAQO{HsHHBofWQQF`MwQQF`M{HHBofNAQO{HpwQQF`MF`HG]CwNAQO{HsNAQO{HqF`HG]Cw`wQQF`McNAQO{HuO{HHBof[`wQQF`M[`wQQF`M'
+submitted_by: iFrav
+date: 2026-12-17
+notes: 'The circulant graph on Z_49 with connection set +-{2, 3, 4, 7, 12, 13, 14, 15, 20, 23}. A graph on 49 vertices with 490 edges. The ends of every edge have at most 7 common neighbours, and the ends of every non-edge at most 19 common non-neighbours. Obtained by a tabu search over circulant graphs, run with AI tools (Claude Opus 5.5 and Claude Fable 5.2 in Claude Code, and ChatGPT (GPT-6.2)) directed by the submitter.'

@@ -1,0 +1,11 @@
+constant: book-ramsey-10-13
+bound: lower
+value: 45
+kind: witness
+witness:
+  format: graph6
+  data: 'khEILFPYLgzPzP\gvYMzPZlEvYIvYHZlCUzPavYGBQzoEduoEduwBQzM?sntoEdmv?YUzm?sdrm?sdtv?YQx\oEcmJm?sdsmwBAVH\oFCmh\oDCmsmw?aVLJm@Gdph\oHCmEdvAcQwLJmLGdoLJm\GdoEdvMcQw'
+source: wesley-2024
+submitted_by: iFrav
+date: 2026-12-17
+notes: 'The 2-block circulant graph of Wesley for R(B_10, B_12) >= 45 (Appendix A, D11 = {1, 5, 7, 8, 10, 11, 12, 14, 15, 17, 21}, D12 = {1, 2, 3, 5, 6, 7, 9, 12, 14, 15}, D22 the complement of D11 in Z_22 minus 0), which also certifies this pair by monotonicity in n. A graph on 44 vertices with 451 edges. The ends of every edge have at most 9 common neighbours, and the ends of every non-edge at most 11 common non-neighbours.'

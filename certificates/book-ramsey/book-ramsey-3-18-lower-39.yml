@@ -1,0 +1,11 @@
+constant: book-ramsey-3-18
+bound: lower
+value: 39
+kind: witness
+witness:
+  format: graph6
+  data: 'e????????????????????????????F~~~~~}~~~f~~{^~~o~~~_~~~_^~~oF~~{?~~~_B~~}?F~~{?F~~{?B~~}??~~~_?F~~{??^~~o??~~~_??~~~_???'
+source: rousseau-sheehan-1978
+submitted_by: iFrav
+date: 2026-12-17
+notes: 'The complete bipartite graph K_{19,19}. A graph on 38 vertices with 361 edges. The ends of every edge have at most 0 common neighbours, and the ends of every non-edge at most 17 common non-neighbours. This is the classical construction behind R(B_1, B_n) = 2n + 3 (Rousseau and Sheehan 1978); it certifies every pair (m, 18) with m >= 1.'

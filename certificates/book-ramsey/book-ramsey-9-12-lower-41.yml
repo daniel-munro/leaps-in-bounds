@@ -1,0 +1,10 @@
+constant: book-ramsey-9-12
+bound: lower
+value: 41
+kind: witness
+witness:
+  format: graph6
+  data: 'glvjhs\bmMk\k\uMlblk\UpslbglbgUpsDk\?lbgAuM_Dk\?Dk\_AuMg?lbl?Dk\s?Uptg?lblg?lbms?Uptl?Dk\Lg?lbgu_AuMpl?Dk\pl?Dk\wu_AuMmLg?lblpl?Dk\'
+submitted_by: iFrav
+date: 2026-12-17
+notes: 'The circulant graph on Z_40 with connection set +-{1, 3, 4, 5, 9, 10, 12, 13, 15}. A graph on 40 vertices with 360 edges. The ends of every edge have at most 8 common neighbours, and the ends of every non-edge at most 11 common non-neighbours. Obtained by a tabu search over circulant graphs, run with AI tools (Claude Opus 5.5 and Claude Fable 5.2 in Claude Code, and ChatGPT (GPT-6.2)) directed by the submitter.'

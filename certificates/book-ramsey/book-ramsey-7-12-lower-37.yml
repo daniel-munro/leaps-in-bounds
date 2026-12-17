@@ -1,0 +1,10 @@
+constant: book-ramsey-7-12
+bound: lower
+value: 37
+kind: witness
+witness:
+  format: graph6
+  data: 'chCKMF`[Loz`z`\of[Gz`BmEF[LX@ak_ojGMdX@uTcFKjG]KjG]ETcN@dXBoKjK]_qkPx@dWbp@dWbs_qkPzGKjC]X@dwbtcEVaNJGKnC]'
+submitted_by: iFrav
+date: 2026-12-17
+notes: 'The graph of the certificate book-ramsey-7-11-lower-37 in this repository, which also certifies this pair since R(B_m, B_n) is monotone in n. A graph on 36 vertices with 279 edges. The ends of every edge have at most 6 common neighbours, and the ends of every non-edge at most 10 common non-neighbours.'

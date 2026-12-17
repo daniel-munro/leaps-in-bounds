@@ -1,0 +1,10 @@
+constant: book-ramsey-10-18
+bound: lower
+value: 52
+kind: witness
+witness:
+  format: graph6
+  data: 'rQIQTJQYPhBQbQphKYPbQeLHKYPKYOeLGHbQ@KYSCphWHbQwHbQ{Cph^@KYVwHbQ~_eLJ~@KYR~@KYP~_eLG^wHbQB~@KYON{CphO^wHbQO^wHbQGN{CphQB~@KYUO^wHbQX@~_eLGqB~@KYOqB~@KYSX@~_eLJEO^wHbQWqB~@KYTbGN{CphJEO^wHbQJEO^wHbQdbGN{CphHWqB~@KYO'
+submitted_by: iFrav
+date: 2026-12-17
+notes: 'The circulant graph on Z_51 with connection set +-{2, 5, 7, 8, 12, 13, 16, 22, 23, 24, 25}. A graph on 51 vertices with 561 edges. The ends of every edge have at most 9 common neighbours, and the ends of every non-edge at most 17 common non-neighbours. Obtained by a tabu search over circulant graphs, run with AI tools (Claude Opus 5.5 and Claude Fable 5.2 in Claude Code, and ChatGPT (GPT-6.2)) directed by the submitter.'

@@ -1,0 +1,11 @@
+constant: book-ramsey-6-14
+bound: lower
+value: 37
+kind: witness
+witness:
+  format: graph6
+  data: 'c}rCCA?b[lSwigkWRWAFoQot`cqLHRDaDWcp[QcakaWHhOg@WwnArO^Ao]g`ck`[EJR`CWuEX`HTXQ?ikR`SpWjCUIeHUaPWbcbsD`jCSe'
+source: faudree-rousseau-sheehan-1982
+submitted_by: iFrav
+date: 2026-12-17
+notes: 'A strongly regular graph with parameters (36, 14, 4, 6): the first of the 180 such graphs in B. D. McKay''s list sr361446.g6 (B. D. McKay and E. Spence, Classification of regular two-graphs on 36 and 38 vertices, Australas. J. Combin. 24 (2001) 293-300). A strongly regular (v, k, l, mu) graph gives R(B_{l+1}, B_{v-2k+mu-1}) >= v + 1 (Faudree, Rousseau and Sheehan 1982), here R(B_5, B_13) >= 37, and by monotonicity this pair. A graph on 36 vertices with 252 edges. The ends of every edge have at most 4 common neighbours, and the ends of every non-edge at most 12 common non-neighbours.'

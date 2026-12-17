@@ -1,0 +1,10 @@
+constant: book-ramsey-6-15
+bound: lower
+value: 38
+kind: witness
+witness:
+  format: graph6
+  data: 'dCO_cPCgaaDCDCAaOgeDCWSQogeogfWSRuDC]ogdzAaZuDCZuDCLzAaB]og_ZuDC`nWSPB]ogdB]oga`nWSOgZuDCDB]ogcSLzAaGgZuDCGgZuDC'
+submitted_by: iFrav
+date: 2026-12-17
+notes: 'The circulant graph on Z_37 with connection set +-{3, 7, 9, 14, 15, 17, 18}. A graph on 37 vertices with 259 edges. The ends of every edge have at most 5 common neighbours, and the ends of every non-edge at most 14 common non-neighbours. Obtained by a tabu search over circulant graphs, run with AI tools (Claude Opus 5.5 and Claude Fable 5.2 in Claude Code, and ChatGPT (GPT-6.2)) directed by the submitter.'
