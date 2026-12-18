@@ -1,0 +1,68 @@
+constant: covering-code-4-6-2
+bound: upper
+value: 48
+kind: witness
+witness:
+  format: codewords
+  data: |
+    001031
+    003203
+    011323
+    013030
+    020102
+    020122
+    020132
+    022012
+    022212
+    022312
+    031200
+    033321
+    101113
+    103032
+    110211
+    110221
+    110231
+    112001
+    112101
+    112301
+    121030
+    123323
+    131322
+    133110
+    201202
+    203111
+    211110
+    213322
+    221321
+    223200
+    230003
+    230013
+    230023
+    232133
+    232233
+    232333
+    300300
+    300310
+    300330
+    302020
+    302120
+    302220
+    311032
+    313113
+    321203
+    323031
+    331111
+    333202
+submitted_by:
+  github: sc0ttbr0wn
+  name: Scott Brown
+  affiliation: Presencis
+date: 2026-12-18
+notes: >
+  Explicit 48-word quaternary covering code of length 6 and radius 2,
+  providing a verified witness for K_4(6, 2) <= 48 (first reported by
+  Tamal Maharaj, arXiv:2610.03760, 2026-09-27). Found by AI-assisted
+  redundancy audit and local-search pruning of Ostergard's 1999 52-word
+  certificate (covering-code-4-6-2-upper-52.yml): deleting the single
+  redundant 4-word coset {022322, 112031, 232203, 302110} leaves a valid
+  48-word cover verified exhaustively over all 4^6 = 4,096 vectors.
