@@ -1,0 +1,17 @@
+constant: binary-code-25-12
+bound: upper
+value: 54
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.A25.Upper54
+  theorem: A25.upper54
+submitted_by: moro-no-kimi
+date: 2026-12-18
+notes: >-
+  After parity normalization, the argument compares two sums over ordered
+  paths of length two in the distance-18 graph on 55 words. A tight norm
+  bound at degree five controls the coefficients of the column inner
+  products. Reduction modulo four bounds the error in those products.
+  The resulting inequality conflicts with the moment identity and the
+  constraints on the matching of pairs at distance at least 20.
+  OpenAI Codex assisted with the submission and independent numerical checks.
