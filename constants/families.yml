@@ -529,7 +529,7 @@ multicolor-ramsey-triangle:
 
 three-color-ramsey:
   name: "Three-color Ramsey numbers"
-  description: "The three-color Ramsey number $R(r,s,t)$ is the smallest number $n$ such that any coloring of the edges of the complete graph $K_n$ with three colors contains a monochromatic $K_r$ in the first color, a monochromatic $K_s$ in the second color or a monochromatic $K_t$ in the third color. It doesn't change when $r$, $s$ and $t$ are permuted, so only $r \\le s \\le t$ are listed. $R(3,3,3) = 17$ is in the family of multicolor Ramsey numbers for triangles, as $R_3(3)$, and the only other known value is $R(3,3,4) = 30$ (Codish, Frank, Itzhakov and Miller, 2016). The table covers $t \\le 10$, and $t \\le 16$ for $R(3,3,t)$."
+  description: "The three-color Ramsey number $R(r,s,t)$ is the smallest number $n$ such that any coloring of the edges of the complete graph $K_n$ with three colors contains a monochromatic $K_r$ in the first color, a monochromatic $K_s$ in the second color or a monochromatic $K_t$ in the third color. It doesn't change when $r$, $s$ and $t$ are permuted, so only $r \\le s \\le t$ are listed. $R(3,3,3)$ is in the family of multicolor Ramsey numbers for triangles, as $R_3(3)$. The table covers $t \\le 10$, and $t \\le 16$ for $R(3,3,t)$."
   external_ids:
     msc: 05D10
     wikipedia_en: Ramsey's_theorem
