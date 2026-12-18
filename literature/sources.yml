@@ -11930,9 +11930,10 @@ morley-1991:
 
 applegate-rains-sloane-2002:
   string: "D. Applegate, E.M. Rains and N.J.A. Sloane, On asymmetric coverings and covering numbers, Journal of Combinatorial Designs 11 (2003) 218-228."
-  date: "2002-05-28"
+  date: "2002-02-05"
+  doi: "https://doi.org/10.1002/jcd.10022"
   url: "https://arxiv.org/abs/math/0205303"
-  notes: "Read (arXiv v1). By branch and bound, Table 4 (p. 6) and the text after it give the new values C(10,5,4) = 51, C(11,7,6) = 84, C(12,8,7) = 126, C(13,9,8) = 185 and C(14,10,9) = 259, and the new lower bounds C(11,6,5) >= 96, C(12,7,6) >= 165 and C(13,8,7) >= 269 (p. 7). It also states C(13,7,6) >= 257 as new, which the La Jolla Covering Repository doesn't record (its lower bound is 251), so that bound is left out here. Dated by the arXiv preprint."
+  notes: "Read (arXiv v1 and the journal version). By branch and bound, Table IV and the text after it give the new values C(10,5,4) = 51, C(11,7,6) = 84, C(12,8,7) = 126, C(13,9,8) = 185 and C(14,10,9) = 259, and the new lower bounds C(11,6,5) >= 96, C(12,7,6) >= 165, C(13,7,6) >= 257 and C(13,8,7) >= 269. The La Jolla Covering Repository gives C(13,7,6) >= 251 only. Dated by the journal version's received date."
   added_by: daniel-munro
 
 gordon-stinson-2007:
@@ -11954,4 +11955,37 @@ krug-2026:
   date: "2026-07-26"
   url: "https://arxiv.org/abs/2607.23766"
   notes: "Read (v1, math.CO). Proves that no 4-(12,6,1) covering with 40 blocks exists, so C(12,6,4) = 41 (the 41-block covering was already known), by SAT solving with DRAT/LRAT certificates checked by drat-trim and cake_lpr. Corollary 17 derives C(13,7,5) >= 77 and C(14,8,6) >= 135 (and C(15,9,7) >= 225, C(16,10,8) >= 360, out of scope) by the Schönheim inequality. Mentions an independent computer proof of C(12,6,4) = 41 by Bertram, self-archived on GitHub (24 July 2026)."
+  added_by: daniel-munro
+
+mills-1979:
+  string: "W.H. Mills, Covering designs I: coverings by a small number of subsets, Ars Combinatoria 8 (1979) 199-315."
+  date: "1979"
+  notes: "Not read. Todorov (1985) quotes its Theorems 1 and 2: for n > k >= t >= 1 and m <= 3t, C(n,k,t) > m if n/k > (3t+3-m)/(3t+1-m) or (n,k) = ((3t+3-m)v+w+1, (3t+1-m)v+w) with w <= t-1, and these give a complete description of the pairs (n,k) with C(n,k,t) = m for t+1 <= m <= 3(t+1)/2. The values credited here are those that theorem settles, computed from it."
+  added_by: daniel-munro
+
+stanton-kalbfleisch-mullin-1970:
+  string: "R.G. Stanton, J.G. Kalbfleisch and R.C. Mullin, Covering and packing designs, Proceedings of the Second Chapel Hill Conference on Combinatorial Mathematics and its Applications (1970) 428-450."
+  date: "1970"
+  notes: "Not read. Todorov (1985) says that cases (B) and (C) of his Theorem 4 for s = 1, the lower bounds C(n,k,2) > 5 and C(n,k,2) > 6, were first treated here (see also Mills 1979)."
+  added_by: daniel-munro
+
+todorov-1985:
+  string: "D.T. Todorov, On some covering designs, Journal of Combinatorial Theory, Series A 39 (1985) 83-101."
+  date: "1983-02-14"
+  doi: "https://doi.org/10.1016/0097-3165(85)90084-6"
+  notes: "Read. Theorems 3 and 4 determine the pairs (n,k) with C(n,k,t) = m for 3(t+1)/2 < m <= 3(t+2)/2: constructions giving C(n,k,2s-1) <= 3s+1, C(n,k,2s) <= 3s+2 and C(n,k,2s) <= 3s+3, and the conditions under which C exceeds them. Also quotes Mills's (1979) Theorems 1 and 2 for smaller m. The values credited here are those these theorems settle, computed from their conditions; none contradicts the La Jolla Covering Repository. Upper bounds C(n,k,2) <= 5 or 6 are credited to its Theorem 3 too, though such coverings may well be older. Dated by its received date."
+  added_by: daniel-munro
+
+de-caen-kreher-radziszowski-mills-1991:
+  string: "D. de Caen, D.L. Kreher, S.P. Radziszowski and W.H. Mills, On the covering of t-sets with (t+1)-sets: C(9,5,4) and C(10,6,5), Discrete Mathematics 92 (1991) 65-77."
+  date: "1989-09-19"
+  doi: "https://doi.org/10.1016/0012-365X(91)90267-6"
+  notes: "Read. Proves C(9,5,4) = 30 (three systems) and C(10,6,5) = 50 (unique, also found by G. Giraud in a letter of 1987). Section 4 states C(11,7,6) <= 84 and 120 <= C(12,8,7) <= 126, the upper bounds derivable from de Caen, Kreher and Wiseman (Congr. Numer. 65, 1988, not read), details omitted. Dated by its received date."
+  added_by: daniel-munro
+
+sidorenko-1995:
+  string: "A. Sidorenko, What we know and what we do not know about Turán numbers, Graphs and Combinatorics 11 (1995) 179-199."
+  date: "1994-07-15"
+  doi: "https://doi.org/10.1007/BF01929486"
+  notes: "Read. In covering numbers, C(n,m,p) = T(n,n-p,n-m). Section 6 gives T(n,5,3) for n <= 13, determined in Surányi (1971), Stanton and Bate (1980) and Boyer, Kreher, Radziszowski, Zou and Sidorenko (1994), without saying which: in range, C(8,5,3) = 8, C(9,6,4) = 12, C(10,7,5) = 20 and C(11,8,6) = 29. Section 8 (Construction 9) gives T(11,7,4) <= 17, C(11,7,4) <= 17, and says the construction is optimal for n <= 10 with T(10,7,4) = 10, C(10,6,3) = 10; its T(9,7,4) = 4, C(9,5,2) = 4, contradicts Mills's theorem (C(9,5,2) = 5), and its T(12,8,4) <= 26 doesn't fit C(12,8,4) = 12 (T(12,7,4) = C(12,8,5) = 26 was perhaps meant), so only T(11,7,4) <= 17 is taken from it. Dated by its received date."
   added_by: daniel-munro
