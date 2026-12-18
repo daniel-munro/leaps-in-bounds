@@ -242,6 +242,19 @@ Formal statements are in [`formal/LeapsInBounds/Statements/Cage.lean`](../formal
 
 Witnesses can certify upper bounds only. A witness for `n(k,g) <= n` is a `k`-regular graph of girth exactly `g` on `n` vertices.
 
+The checker finds the girth by a breadth-first search from every vertex, 512 at a time, which takes about `n^2 k g / 128` word operations: hours for a graph of a million vertices or more. Large records are mostly algebraic constructions with many automorphisms, and a witness can give some of them to make this much faster. Add `automorphisms: true` to the witness, use `format: sparse6` (or a [generator](#generators) with `output: sparse6`), and write the graph on the first line, followed by one automorphism per line: the vertices that `0, 1, ..., n - 1` map to, as decimal numbers separated by spaces. For example, a Cayley graph joining each element `x` of a group to `x s` for `s` in a connection set has the automorphisms `x -> h x`, so a few generators `h` of the group give a single orbit (or a few, for generators of a subgroup):
+
+```yaml
+witness:
+  format: generator
+  file: cage-5-16-upper-3869736.py
+  output: sparse6
+  output_sha256: "..."
+  automorphisms: true
+```
+
+The checker checks that each automorphism maps the vertices one to one onto themselves and the edges onto themselves, finds the orbits of the group they generate, and searches only from the least vertex of each orbit. A search never finds a cycle shorter than the girth, and finds one as short from any vertex of a shortest cycle, which an automorphism moves to a shortest cycle through every other vertex of its orbit, so the girth found is the same. A group with up to a few hundred orbits costs about as much as a transitive one, since the searches run 512 at a time, and the automorphisms don't need to generate the whole automorphism group. Checking an automorphism costs about as much as sorting the edges. The lines are read one at a time, so a generator's output can be larger than the [size limit](#size-limit) for reading it all at once.
+
 ### Degree-diameter problem: `degree-diameter-{d}-{k}`
 
 Formal statements are in [`formal/LeapsInBounds/Statements/DegreeDiameter.lean`](../formal/LeapsInBounds/Statements/DegreeDiameter.lean):
