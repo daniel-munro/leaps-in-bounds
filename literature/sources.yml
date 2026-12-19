@@ -12106,5 +12106,5 @@ maharaj-2026:
   string: "T. Maharaj, Quaternary Preparata codes are quasi-perfect covering codes in the Hamming metric, arXiv:2610.03760 (2026)."
   date: "2026-09-27"
   url: "https://arxiv.org/abs/2610.03760"
-  notes: "Read abstract (v1, submitted 2026-09-27). Proves that Z_4-linear quaternary Preparata codes of length 2^m have Hamming covering radius 2 for odd m; m = 3 is the octacode giving K_4(8, 2) <= 256 (improving 352), and also gives a quaternary code showing K_4(6, 2) <= 48 (improving 52)."
+  notes: "Proves that Z_4-linear quaternary Preparata codes of length 2^m have Hamming covering radius 2 for odd m, so K_4(n, 2) <= 4^(n-m-1) for n >= 2^m; m = 3 is the octacode, giving K_4(8, 2) <= 256 (Corollary 10, improving 352). Table 2 lists a 48-word code showing K_4(6, 2) <= 48 (Proposition 12, improving 52). For n = 9 to 11 the corollary gives nothing better than earlier bounds."
   added_by: sc0ttbr0wn
