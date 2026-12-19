@@ -18,5 +18,6 @@ notes: >-
   Proof developed and formalized with OpenAI's ChatGPT, directed by John Fairfax-Ball.
   The theorem is UpperBound 9 240 with the definitions unfolded into Mathlib's, except
   that the two parts of IsSnake are separate hypotheses instead of a conjunction. It implies
-  the statement here by `fun m p hp => Snake240.snake_9_upper m p hp.1 hp.2`.
+  the statement here by `fun m p hp => Snake240.snake_9_upper m p hp.1 hp.2` (checked against
+  LeapsInBounds.Statements.SnakeInTheBox when this was added).
   Builds on this project's complement-shell modules. Improves the bound 247.
