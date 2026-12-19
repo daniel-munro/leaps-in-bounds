@@ -6,7 +6,7 @@ lean:
   url: https://github.com/moro-no-kimi/leaps-in-bounds/blob/b373845e66fa5ff27cc6cd0f2a154729e1adb172/formal/LeapsInBounds/Proofs/A25/Upper53.lean
   theorem: A25.upper53
 attestation:
-  by: OpenAI Codex via GitHub Actions on moro-no-kimi/leaps-in-bounds
+  by: moro-no-kimi
   checker: https://github.com/daniel-munro/leaps-in-bounds/blob/2c31a220eb37ba71a8dc1e6a85135c487e6c778a/scripts/check_lean.lean
   command: sh a25-replay/replay.sh
   notes: >-
