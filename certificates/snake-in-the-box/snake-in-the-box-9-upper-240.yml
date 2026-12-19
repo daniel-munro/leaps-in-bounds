@@ -1,0 +1,22 @@
+constant: snake-in-the-box-9
+bound: upper
+value: 240
+kind: lean
+lean:
+  url: https://github.com/jfairfaxball-348/snake-in-a-box/blob/c82539f1b4ab08151f05191d321646c2e4a8e94e/formal/Challenge.lean
+  theorem: Snake240.snake_9_upper
+attestation:
+  by: Palomar
+  checker: https://github.com/PalomarRegistry/PalomarSubmission/blob/371b10270cd842146ac1d535cfa756092da526ff/.github/workflows/submission.yml
+  command: Palomar's submission workflow (Comparator, with the Lean kernel, nanoda and con-ron)
+  notes: Registered as https://palomar-registry.org/entry?id=PALOMAR-2026-12-19-000064&version=1
+submitted_by:
+  github: jfairfaxball-348
+  name: John Fairfax-Ball
+date: 2026-12-19
+notes: >-
+  Proof developed and formalized with OpenAI's ChatGPT, directed by John Fairfax-Ball.
+  The theorem is UpperBound 9 240 with the definitions unfolded into Mathlib's, except
+  that the two parts of IsSnake are separate hypotheses instead of a conjunction. It implies
+  the statement here by `fun m p hp => Snake240.snake_9_upper m p hp.1 hp.2`.
+  Builds on this project's complement-shell modules. Improves the bound 247.
