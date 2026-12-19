@@ -1,0 +1,31 @@
+constant: golomb-ruler-29
+bound: lower
+value: 586
+kind: lean
+lean:
+  url: https://github.com/bargainlandz-code/Golomb-586-Palomar/blob/fa726cf2940f1915d01345b9bf0c03af6ddfcf09/Challenge.lean
+  theorem: LeapsInBounds.Golomb.lower_29_palomar
+attestation:
+  by: Palomar
+  checker: https://github.com/PalomarRegistry/PalomarSubmission/blob/351a8fde2398f75215fc3e4ada37061d0ef4f151/.github/workflows/submission.yml
+  command: Palomar's submission workflow (Comparator, with the Lean kernel and nanoda)
+  notes: Registered as https://palomar-registry.org/entry?id=PALOMAR-2026-12-19-000193&version=1
+submitted_by:
+  github: bargainlandz-code
+  name: Sami Hani Badaoui and Sarah Ellen Mary Vaughan
+  affiliation: Badaoui–Vaughan Research
+date: "2026-11-28"
+notes: >-
+  Research contributors Sami Hani Badaoui and Sarah Ellen Mary Vaughan,
+  Sydney, Australia. Human-directed mathematical research and proof preparation
+  with AI assistance. Weighted distance inequalities prove the preliminary bound
+  585; an endpoint classification and finite case certificates eliminate all
+  length-585 possibilities. This is an independent direct formal proof of the
+  known numerical bound, without assuming distributed.net's OGR-28 optimality
+  result. As requested in the original review, the pinned Challenge copies the
+  definitions of IsGolomb and LowerBound verbatim from
+  formal/LeapsInBounds/Statements/Golomb.lean. They match the current definitions
+  in this repository. The registered theorem states LowerBound 29 586.
+  Palomar's independent mechanical verification passed using Lean 4.35.0
+  and NanoDa, with only propext, Classical.choice and Quot.sound permitted.
+  The registered record is version 1, published on 2026-12-19.
