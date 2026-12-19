@@ -1,0 +1,21 @@
+constant: covering-code-2-20-6
+bound: upper
+value: 56
+kind: witness
+witness:
+  format: codewords
+  data: |-
+    00000000000000000000
+    10101111001010010000
+    01001100111001111000
+    00011110111000111000
+    11101100001011010000
+    01010011000000000000
+    10100010110011101000
+  linear:
+  - '11110101111101000100'
+  - '00110011011101110010'
+  - '01101010011110001001'
+submitted_by: pinetail-a
+date: '2026-12-19'
+notes: Constructed by AI agent (Antigravity) using Free-Basis FWHT + LAHC + exact 2-column simultaneous search over F_2 (r=17, M_s=7, 516.0s, 7140 iters).
