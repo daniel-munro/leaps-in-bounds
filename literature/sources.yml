@@ -12109,10 +12109,9 @@ maharaj-2026:
   notes: "Proves that Z_4-linear quaternary Preparata codes of length 2^m have Hamming covering radius 2 for odd m, so K_4(n, 2) <= 4^(n-m-1) for n >= 2^m; m = 3 is the octacode, giving K_4(8, 2) <= 256 (Corollary 10, improving 352). Table 2 lists a 48-word code showing K_4(6, 2) <= 48 (Proposition 12, improving 52). For n = 9 to 11 the corollary gives nothing better than earlier bounds."
   added_by: sc0ttbr0wn
 
-hamilton-2026-book-ramsey:
-  string: "C. Hamilton, The Book-Ramsey Number R(B4, B7) = 22 and the Lower Bounds R(6, 7) >= 116, R(6, 8) >= 138, and R(8, 11) >= 461, Zenodo / Hexagon preprint (2026)."
-  date: "2026-12-19"
-  doi: "https://doi.org/10.5281/zenodo.25435254"
-  url: "https://hexagonmath.org/abs/2612.04608"
-  notes: "Not peer reviewed. Proves R(B4, B7) <= 22 (closing [22, 23] to R(B4, B7) = 22 with K(7, 2) lower bound) via 6,247 non-isomorphic degree-bounded neighborhood cubes (d0 in 9..13, recounted with nauty-geng and bliss): 6,246 non-Petersen cubes refuted via CaDiCaL LRAT + cake_lpr across two zero-shared-code CNF encoders (E0-revlex-tot and cross-checked by E0-lex-slim), plus the Second Petersen Neighborhood Theorem splitting the lone Petersen cube (d0 = 10) into 15 exact cases (11 Case A 4-bit prefix histograms and 4 acyclic Case B induced C6 matchings), each machine-checked UNSAT with zero splits (13,205 CNF SHA-256 hashes matched; 654/659 zero-lex E0-lite spot check verified including 100% of d0 in {11, 12, 13})."
+varfolomeev-2026-book-ramsey:
+  string: "R. Varfolomeev, The book Ramsey number R(B4, B7) = 22, Zenodo preprint (2026)."
+  date: "2026-12-11"
+  doi: "https://doi.org/10.5281/zenodo.25073636"
+  notes: "Not peer reviewed. Proves R(B4, B7) <= 22 (closing [22, 23] with the 21-vertex coloring of Lidicky, McKinley and Pfender) via a computer-assisted census of 199,424 cases plus histogram-tree, degree-7, and 9-regular checks (Python + C, reproducible via code/run.sh). Independently confirmed on 2026-12-19 by C. Hamilton (DOI 10.5281/zenodo.25435254, Hexagon 2612.04608) via a separate dual-encoder CaDiCaL LRAT + cake_lpr proof across 6,247 neighborhood cubes and a 15-case Second Petersen Neighborhood lemma."
   added_by: hamiltoneyeinc
