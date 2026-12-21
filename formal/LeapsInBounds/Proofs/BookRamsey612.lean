@@ -86,7 +86,7 @@ theorem book_ramsey_6_12_upper : BookRamsey.UpperBound 6 12 37 := by
   · right
     by_contra hb
     refine BookRamsey612.ramsey_book_6_12_le_37 (fun i j => G.Adj i j)
-      (fun _ _ h => G.symm h) (fun i => G.loopless i) ?_ ?_
+      (fun _ _ h => G.symm.symm _ _ h) (fun i => G.loopless.irrefl i) ?_ ?_
     · intro i j _ hij
       by_contra hlt
       have h6 : 6 ≤ (Finset.univ.filter (fun k : Fin 37 => G.Adj i k ∧ G.Adj j k)).card := by omega
