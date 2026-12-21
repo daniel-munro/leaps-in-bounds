@@ -1,0 +1,10 @@
+constant: covering-code-2-7-1
+bound: lower
+value: 16
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.BinaryCoveringRadiusOne
+  theorem: LeapsInBounds.Proofs.BinaryCoveringRadiusOne.lower_seven
+submitted_by: Ranbaixin
+date: 2026-12-20
+notes: OpenAI Codex formalized the classical sphere-covering argument. Every binary word is a center with at most one flipped bit, so 128 words require at least 16 centers.

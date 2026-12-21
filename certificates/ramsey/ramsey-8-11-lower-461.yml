@@ -1,0 +1,23 @@
+constant: ramsey-8-11
+bound: lower
+value: 461
+kind: witness
+witness:
+  format: graph6
+  file: ramsey-8-11-lower-461.g6
+submitted_by:
+  github: hamiltoneyeinc
+  name: Christopher Hamilton
+date: 2026-12-19
+notes: >-
+  Explicit 460-vertex (8,11)-Ramsey graph (clique number <= 7, independence number <= 10) proving
+  R(8,11) >= 461 (+4 over prior bound 457): 41,510 red edges (degrees 166..238), 64,060 blue edges
+  (degrees 221..293), Goodman triangle sum 1,020,848 + 3,570,060 = 4,590,908 (SHA-256 of .g6:
+  1e1b139266e0e96153140e89d47dbb63c9211ef3d87b90d273373e3b63362cae). Constructed via an AI-assisted
+  pipeline as the 4-copy complement blowup of our 115-vertex (6,7)-Ramsey witness
+  (ramsey-6-7-lower-116.g6) using Theorem 9 of Xu, Xie, Exoo, and Radziszowski (2004), R(2k-1, l) >=
+  4*R(k, l-1) - 3 at k = 6, l = 8 (same construction family as ramsey-8-11-lower-457). Exhaustive red
+  K_8 = 0 machine-checked across all 460 vertices (2.08s in scripts/certificates/graphs.py; 10/10
+  negative red-K_8 controls); blue K_11 = 0 follows by exact Theorem 9 projection onto the verified
+  115-vertex (6,7) witness (standalone verifier at hamiltoneyeinc/verified-research commit eb8686c).
+  Author: Christopher Hamilton (ORCID 0009-0007-5367-8615). Archive DOI: 10.5281/zenodo.25435254.
