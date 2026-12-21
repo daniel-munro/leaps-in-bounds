@@ -8,8 +8,8 @@ witness:
 submitted_by: cmx-zju
 date: 2026-12-21
 notes: >-
-  Sol 6.2 High found this coloring during the Math Witness benchmark, task EG26-20.
-  It searched inverse-closed connection sets of the semidirect product of Z_11
+  We found this coloring with AI assistance in Math Witness (EG26-20).
+  An AI agent generated the construction by searching inverse-closed connection sets of the semidirect product of Z_11
   by Z_5 with the latter acting by multiplication by 3. The 55-vertex graph
   has 605 edges. The largest books in the graph and its complement have
   8 and 19 pages, respectively. The original witness is public at
