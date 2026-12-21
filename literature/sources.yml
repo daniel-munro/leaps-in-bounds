@@ -3122,6 +3122,13 @@ schur-1916:
   notes: "The Hilfssatz (p. 114, proved on p. 116) shows that 1, ..., N can't be split into m rows with no row containing the difference of two of its numbers once N > m! e, so S(m) <= floor(m! e): 65, 326, 1957, 13700, 109601 and 986410 for m = 4 to 9 (evaluated here). P. 117 proves S(m+1) >= 3 S(m) + 1, so S(m) >= (3^m - 1)/2, and a footnote claims without proof that equality holds only for m <= 3, which would give S(3) = 13 and S(4) >= 41; neither is recorded from it. Heule (arXiv:1711.08076) and Ageron et al. date it 1917. The values (3^m - 1)/2 and floor(m! e) for m = 10 to 14 are also evaluated here."
   added_by: daniel-munro
 
+taylor-1981:
+  string: "A.D. Taylor, Bounds for the disjoint unions theorem, Journal of Combinatorial Theory, Series A 30 (1981) 339-344."
+  date: "1981-05"
+  doi: "https://doi.org/10.1016/0097-3165(81)90031-5"
+  notes: "Writes U(r, k) for FU_r(k). Theorem 3.1 (p. 342) bounds U(r, k), for r, k >= 2, by the tower k^(3^(k^(...^3))) of height 2k(r - 1), with k and 3 alternating. The values for r = 2 and k = 2 to 5 are evaluated here. The much smaller bound FU_2(k) <= R_k(3) - 1 isn't stated in the paper. Received 1980-06-25."
+  added_by: flound1129
+
 golomb-baumert-1965:
   string: "S.W. Golomb and L.D. Baumert, Backtrack Programming, Journal of the ACM 12 (1965) 516-524."
   date: "1965-10"

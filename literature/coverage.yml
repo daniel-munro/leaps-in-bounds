@@ -262,6 +262,16 @@ weak-schur:
   - "Sierpiński 1964 (p. 410) credits WS(3) >= 23 to T. Kaczmarczyk, undated; it stays credited to Walker 1952."
   - "The lower bounds WS(n) >= S(n) implied by the Schur family, such as WS(8) >= 5286 and WS(9) >= 17694 from Rowley's 2019 Schur partitions, aren't included unless a source states them for WS."
 
+finite-unions:
+  status: partial
+  reviewed: 2026-12-21
+  sources: [taylor-1981]
+  gaps:
+  - "Also checked, with no bound stated for FU_2(k) at a specific k: Graham and Rothschild 1971 (Ramsey's theorem for n-parameter sets, Corollary 3, the first statement of the theorem), Hindman 1974 (Finite sums from sequences within cells of a partition of N), Sanders 2017 (arXiv:1712.03620, an excerpt from his 1968 dissertation), Mohsenipour and Shelah 2018 (arXiv:1806.04917, which cites Taylor's bound) and Radziszowski's survey (DS1, 2026). Setyawan's 1998 M.Sc. thesis (Simon Fraser University, Theorem 6.1) proves the same tower bound as Taylor 1981, so it isn't recorded."
+  - "FU_2(k) >= S(k) + 1 (color a subset by its size) and FU_2(k) <= R_k(3) - 1 (color the edge uv by the interval from u + 1 to v) give much better bounds than the literature, but no published source was found that states them for FU_2, so they aren't recorded: FU_2(1) = 2, FU_2(2) = 5, FU_2(3) <= 16, FU_2(4) <= 61 from R_4(3) <= 62, and FU_2(5) >= 161 from S(5) = 160."
+  - "FU_2(3) <= 14 is proved in McKenna 2026 (https://doi.org/10.5281/zenodo.25371007), a self-archived note with a Lean 4 proof. It isn't recorded, since it needs an attested certificate first."
+  - "Papers citing Taylor 1981 or Graham and Rothschild 1971 weren't searched systematically, and only m = 2 was reviewed."
+
 snake-in-the-box:
   status: complete
   reviewed: 2026-11-23

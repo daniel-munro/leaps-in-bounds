@@ -1,0 +1,14 @@
+constant: finite-unions-2-3
+bound: lower
+value: 14
+kind: witness
+witness:
+  format: block-coloring
+  blocks: [13]
+  data: '0110222220110'
+submitted_by: flound1129
+date: 2026-12-21
+notes: >-
+  Colors each subset of a 13-element set by the class of its size in the partition of 1, ..., 13 into the
+  sum-free sets {1, 4, 10, 13}, {2, 3, 11, 12} and {5, 6, 7, 8, 9}, as in the proof of Theorem 2 of
+  https://doi.org/10.5281/zenodo.25371007. Certificate prepared by an AI agent (Claude, Anthropic).
