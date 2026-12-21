@@ -1,0 +1,16 @@
+constant: book-ramsey-9-20
+bound: lower
+value: 56
+kind: witness
+witness:
+  format: graph6
+  data: 'vCO__QCO`ADVdUqj[iRdQmSH[gT[_QmOIjcAT[_SBU]WEK{WEK{kBE[Z?peBWMKoL`wr?ZBpe?ZBpe?Lhwb?B]]?obDOSzIK\@RkSWYAfWSXY?fWIKlARkAbJPcxCSPYKfGpODiq[`a_J\ch@agJ\cH?pSDmqC`YuWIIG^JUr@PTB{lRKDDsMxYEXIJgXXYEXINgPkkBMdFs?jJ_qhP|?LX[EDINg@tcoWSg}_DjH_wh@|?LjH_gh`|?G'
+submitted_by: cmx-zju
+date: 2026-12-21
+notes: >-
+  Sol 6.2 High found this coloring during the Math Witness benchmark, task EG26-20.
+  It searched inverse-closed connection sets of the semidirect product of Z_11
+  by Z_5 with the latter acting by multiplication by 3. The 55-vertex graph
+  has 605 edges. The largest books in the graph and its complement have
+  8 and 19 pages, respectively. The original witness is public at
+  https://github.com/ZJUVAI/math-witness/blob/026f1066743f0e440c253d49bcd7012eb8725607/docs/v2/scenes/EG26-20.json
