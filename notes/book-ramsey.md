@@ -127,6 +127,38 @@ These are symbolic proofs, with no large kernel computation, and each adapts the
 - **`R(B_4, B_9) <= 27`** (`BookRamsey49.lean`, certificate `book-ramsey-4-9-upper-27`). On 27 vertices, avoiding a red four-page book and a blue nine-page book limits the total shortage of red degrees below 12. For a red edge with both ends of degree at least 12, every common red neighbor has degree at most 10, so each red triangle contains at least two units of shortage. Summing over its vertices gives at most 111 red triangles, while the global count requires at least 153.
 - **`R(B_3, B_9) <= 25`** (`BookRamsey39.lean`, certificate `book-ramsey-3-9-upper-25`). It uses the counting lemmas of `BookRamsey49.lean` and ends in a divisibility obstruction. In a coloring on 25 vertices avoiding both books, let `Q = sum_v (d_R(v) - 11)^2` and let `S` count ordered red triangles. Counting gives `Q <= 25` and `475 + Q <= S <= 20Q`. Thus `475 <= 19Q`, so `Q = 25` and `S = 500`. But cyclic rotation partitions the ordered red triangles into triples, so 3 divides `S`, a contradiction.
 
+## Combining rooted counts with walks through triangles
+
+For red and blue page caps 2 and 14 on 34 vertices, the deficit sum
+alone leaves considerable room. One way to isolate a useful local
+configuration is to optimize over induced subgraphs of order six with
+one marked vertex, grouping the counts by the ambient degree of the
+mark. Forgetting the mark and summing over degrees gives an unmarked
+count. This allows an inequality for one degree class to compensate
+for slack in another without fixing the degree distribution.
+
+For an ordered red triangle, the three degrees, the codegrees of the
+opposite edges and the size of the triple intersection determine the
+eight adjacency-mask counts outside it. Drawing three further vertices
+without replacement evaluates a linear form on six-vertex counts.
+An ordered pair gives a similar test with four draws. Combining these
+tests with squares and remaining page budgets can force a full edge
+with prescribed endpoint degrees even when none of the individual
+degree classes can be ruled out.
+
+In [B315](../formal/LeapsInBounds/Proofs/B315/Upper.lean), a red edge
+with two red pages and two degree-12 endpoints attains equality in the
+diamond inequality. Once a triangle of three degree-12 vertices with
+such an edge is forced, following its adjacent triangles gives a binary
+word recording changes of pivot. Local matching and incidence rules
+exclude short words, leaving a few long repetitive windows for weighted
+counts. The walk allows repeated vertex labels. Assuming they were
+distinct would miss the short cycles. The 26 forbidden words in
+[Words.lean](../formal/LeapsInBounds/Proofs/B315/Words.lean) leave
+only two strings of length 60 and none of length 61. This can be
+checked by extending each surviving string by both bits and discarding
+extensions with a forbidden suffix.
+
 ## A triangle versus a book
 
 [BookTriangle.lean](../formal/LeapsInBounds/Proofs/BookTriangle.lean) uses

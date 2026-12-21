@@ -1,0 +1,24 @@
+constant: book-ramsey-3-15
+bound: upper
+value: 34
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.B315.Upper
+  theorem: LeapsInBounds.Proofs.B315.upper34
+submitted_by: dschobel
+date: 2026-12-21
+notes: >-
+  Independent Lean proof of the value reported by Christopher Hamilton
+  (doi:10.5281/zenodo.25467818, PR #634). The matching lower bound is
+  laserbear's construction in #580. This proof uses the two-page
+  inequality from that PR, BookRamseyMore (#589) and work by iFrav
+  (#346, #350), tre1d (#213, #220, #223) and HITESH4577 (#129).
+  Integer inequalities on induced six-vertex graphs with a marked vertex
+  force a red edge with two common neighbors and both endpoints of
+  degree 12. A parity and incidence argument then forces a triangle of
+  degree-12 vertices containing such an edge. Following adjacent triangles
+  produces a walk with no possible sequence of turns.
+  OpenAI Codex (GPT-6 family, Persistent mode), directed by dschobel,
+  found and formalized the proof. Numerical optimization and SAT helped
+  discover weights and local cases. The proof uses only the standard
+  Lean axioms.

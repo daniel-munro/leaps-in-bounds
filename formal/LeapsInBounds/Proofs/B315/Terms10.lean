@@ -1,0 +1,41 @@
+module
+
+import LeapsInBounds.Proofs.B315.Bridge10
+public import LeapsInBounds.Proofs.B315.RateData
+public import LeapsInBounds.Proofs.B315.Charts
+import Mathlib.Tactic.Eval
+meta import LeapsInBounds.Proofs.B315.RateData
+meta import LeapsInBounds.Proofs.B315.Charts
+
+@[expose] public section
+
+namespace LeapsInBounds.Proofs.B315.Sample
+open Finset LeapsInBounds.Proofs.BookRamseyWeighted
+open LeapsInBounds.Proofs.BookRamseyMore.Flags
+set_option maxHeartbeats 0
+set_option maxRecDepth 100000
+set_option exponentiation.threshold 30000
+
+pair_rows 10 0 "
+LRRHwJhAt3F+2chcqID+OzeAcq4AIg/Fjig1gjEnvxaxfWH7O9BphsDEBOD+XCOAfQ7bK7jWM/ZeEzsDgdjHUhBdr0kLS3vel/cj
+6AX0AGNddEWGupbZIb7+6c77L31Ig5QHGhxfzT/HySzdi7F39Ndi5/xIwS6PHwS0FOTE5E2+nXR7NFYO+rBY03CrLns2bx7RqTjV
+vjF/rGwzqn1wF3VTr4Yv2PuXnf8+jCsbTYu51vPcsK7X5W0BXTbBb3FAsP7EKMreH1Sc6Q2O19ePHAeUtkF+hvMaOOz/fXdK9pHm
+YNV4KMgnMC/Mv8vjkBlH0vv+o+EGwanHHwpzJ+DLZV5i9nrvsxUKzQ3CCcnbDGcnbZ5IVOVetdc1YgjhAL8+nBT42U+Ml5kDa3WZ
+FYi/3fCsdcBIsJ6XWMn6N4F53j7TBOTepD+/cOb2P/oGEeSey4lOB38VJwgtRyw/17RzM5T1+9TTfuHdBst6yNsscv0RS2+0MoFc
+Zb4Mp3+Bc/bNGc/7H4UN+VunbJ6a8paArEnKCT+Wp+Sk9WvpOFK
+"
+
+pair_rows 10 1 "
+OO6fe8E4r4KV4CzM0TR0b1HZv9uvBcx6xJ8AdQ6CXOJNMaS7cQIPWeNHwIjp5wz19vnl4H6knLkD2C4l2ZTYqztvHnsMdX8s0FiS
+zDonWB+3ukD2Idr6+JvHfnc3aT4IIgjZjyhBeDrHExH42fv1LCn1vZD4M5RXYv1uufysU8wYLamgCsn5HN8Ac98wHu+tf6Bxm2n/
+uHwzmVYw1zZqzd4HzUv7qLnuOA8h7wNMW7G2HY229ybL2b0qJFaOrFYCbwVwXXTy4N0kstnP82SBc8YKBMQ8z2AOuxdEcv5BKL5V
++fBDwR5PkwFp/HHV4t5hlF/njW7BcE/VIcL/3TcX7V+lrBoZWs7HnoBMKbnFsmcK7KT23NW9g+V9HZAznO6AbQn7eDlzfPbvFXWY
+5d/dzA3WP3BO4bwLjRmEezcm5scg7snAhjCv/24yGithTU3MitiQVeOEYT59O4w2MS5S2hv3bHNfaCMtcpHsR8j5gCOVde871nWM
+h0sw3eAnEnCDXRf3cgkLhHV+Fe0/dHwwyN1wqv5JrzYSoXavanZdxscDGwOrVnwB1VZj+4s21+nyDg3HCc57JPMm9G17I+csI+ar
+a6k38ucEYT4gP4k24yfb8fcJ1iyG5Bcl7eIMjbd6PVOZeDctx/FNA8Y0noB8wbjCM6b86VK2zNKphV3DB+mePDm/Nv9ZFTI3Jcg/
+kB
+"
+
+triangle_rows 10
+
+end LeapsInBounds.Proofs.B315.Sample
