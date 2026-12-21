@@ -1,0 +1,21 @@
+constant: ramsey-3-20
+bound: lower
+value: 113
+kind: witness
+witness:
+  format: graph6
+  file: ramsey-3-20-lower-113.g6
+submitted_by: hamiltoneyeinc
+date: 2026-12-20
+notes: >-
+  Explicit 112-vertex triangle-free graph with independence number 19 proving R(3, 20) >= 113,
+  improving both the published DS1 Rev. 18 explicit lower bound (Exoo 2006, 111) by +2 and the
+  Burr-Erdos-Faudree-Schelp (1989) formula bound (112, from R(3, 19) >= 109) by +1. Witness 0_2
+  (3-20-112-1.g6, SHA-256: f6c0c502f0088113e79bf41ffda206f2a81b8b4399f307f05a5e7165a967bea4)
+  has 986 edges, degree histogram {17: 45, 18: 66, 19: 1}, |Aut(G)| = 1 (112 orbits), C4 unordered
+  pair sum 26,532, 0 triangles, and exact alpha(G) = 19 verified independently by C++20 Tomita MCS,
+  C99 Bron-Kerbosch with matching bound, and a standalone zero-dependency Python 3 verifier, plus
+  an exhaustive 6,216-pair single-edge mutant sweep. Two additional pairwise non-isomorphic
+  112-vertex witnesses (3-20-112-2.g6 with 986 edges and |Aut| = 3; 3-20-112-3.g6 with 988 edges
+  and |Aut| = 9) are included in the companion archive. Submitted by Christopher Hamilton
+  (ORCID 0009-0007-5367-8615). Archive DOI: 10.5281/zenodo.25467818.
