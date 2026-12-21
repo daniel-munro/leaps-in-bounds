@@ -9757,6 +9757,11 @@ covering-code-2-6-2-upper-4:
   checker: a1847958628006ef6f35b3735270ae99dc686863
   verified_by: daniel-munro
   date: '2026-12-16'
+covering-code-2-7-1-lower-16:
+  sha256: 5f86835daa44a6d546c7343cdac31e90d0f70c2d6b61c6cd6effb70f6fae8aec
+  checker: 9efbb353b459c57dcdd304568f48e0285b4930f3
+  verified_by: daniel-munro
+  date: '2026-12-20'
 covering-code-2-7-1-upper-16:
   sha256: fdbd29d2025440d84a261e23ae1a6179ffe21765596e8542afa5fed7e2174ecb
   checker: a1847958628006ef6f35b3735270ae99dc686863
@@ -21382,6 +21387,11 @@ ramsey-6-7-lower-115:
   checker: 87539d40b795e76fec6ade609f9ca099b926dac9
   verified_by: daniel-munro
   date: '2026-11-14'
+ramsey-6-7-lower-116:
+  sha256: bd7494399a9f05902bf5e8007ba652fe2cbb22a83b1e3467c021d84bd68814ae
+  checker: 9efbb353b459c57dcdd304568f48e0285b4930f3
+  verified_by: daniel-munro
+  date: '2026-12-20'
 ramsey-6-7-upper-407:
   sha256: 7ecc21b642aef3bcdd749359bf3979eac111ca018f239b9a7b8256a01948e251
   checker: 5af057d28c18484643637ed3cb84d61047407389
@@ -21417,6 +21427,11 @@ ramsey-6-8-lower-137:
   checker: b415826d303c2ae8d7ccc34b6fdaf8ea38ac8f4d
   verified_by: daniel-munro
   date: '2026-12-19'
+ramsey-6-8-lower-138:
+  sha256: 0cc79fde780fc759b9a6d99af092d277b503b838195524d5782cb7ae504cdfe7
+  checker: 9efbb353b459c57dcdd304568f48e0285b4930f3
+  verified_by: daniel-munro
+  date: '2026-12-20'
 ramsey-6-8-upper-700:
   sha256: 244c6a43c73c18ed6acf685111b948ec0cbf308d0e9e1ad5940aa64096c73001
   checker: 5af057d28c18484643637ed3cb84d61047407389
@@ -21612,6 +21627,11 @@ ramsey-8-11-lower-457:
   checker: 8aa9b1b4d5a8892de91c04189ba3679496b07a43
   verified_by: daniel-munro
   date: '2026-12-03'
+ramsey-8-11-lower-461:
+  sha256: ce42949680710ec87d03398429d414078b73f6a55910ec5049b42441953ef837
+  checker: 9efbb353b459c57dcdd304568f48e0285b4930f3
+  verified_by: daniel-munro
+  date: '2026-12-20'
 ramsey-8-11-upper-17231:
   sha256: 7850ac984a256dc703121b4b04ec03b5315be72ea8d9d307c01c8f1b96d6a16b
   checker: 5af057d28c18484643637ed3cb84d61047407389
