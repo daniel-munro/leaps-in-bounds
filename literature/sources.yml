@@ -1751,6 +1751,41 @@ yugeswardeenoo-2026-12-06:
   notes: "(10,4) 2699, (10,9) 35280175, (11,4) 3783, (11,5) 37711, (11,6) 194758, (11,7) 1211210, (12,5) 43740, (13,4) 7776, (15,3) 1899 and (16,4) 17172, as adjacency lists. Not yet in Comellas' table, last changed December 5, 2026."
   added_by: DreamingOfClouds
 
+yugeswardeenoo-2026-12-09:
+  string: "D. Yugeswardeenoo, Large graphs of given maximum degree and diameter (Degree-Diameter Problem): 5 constructions, 9 December 2026, Zenodo."
+  date: "2026-12-09"
+  doi: "https://doi.org/10.5281/zenodo.25015392"
+  notes: "(9,4) 1823, (11,3) 741, (12,3) 827, (13,3) 1000 and (15,6) 1428369, as adjacency lists. Checked here with a breadth-first search from every vertex, except (15,6), which wasn't downloaded."
+  added_by: daniel-munro
+
+yugeswardeenoo-2026-12-14:
+  string: "D. Yugeswardeenoo, Large graphs of given maximum degree and diameter (Degree-Diameter Problem): 20 constructions, 14 December 2026, Zenodo."
+  date: "2026-12-14"
+  doi: "https://doi.org/10.5281/zenodo.25199341"
+  notes: "Adjacency lists for (5,9) 61946, (5,10) 205262, (8,8) 803797, (8,9) 4609937, (8,10) 27126823, (9,7) 310640 and (13,3) 1011, and group and connection sets for (10,10) 272837061, (11,10) 702364838, (12,9) 182156667, (12,10) 1727968053, (13,9) 367752638, (13,10) 3808495106, (14,9) 734281443, (14,10) 8128721601, (15,8) 111883836, (15,9) 1331960854, (15,10) 16036108946, (16,8) 188305628 and (16,9) 2409000243. The groups are Z_n acting on an abelian group that isn't cyclic, so they don't fit the cayley-metacyclic witness format, and those of (11,10), (15,8), (15,9), (15,10) and (16,8) have two orbits of vertices. Checked here with separately written breadth-first searches, from every vertex or from one vertex in each orbit, except (8,9) and (8,10), which weren't downloaded."
+  added_by: daniel-munro
+
+de-messieres-2026-12-16:
+  string: "M. de Messieres, Fourteen 7-regular graphs of diameter 4 on 702 vertices (degree-diameter problem, degree 7, diameter 4), Zenodo, 16 December 2026."
+  date: "2026-12-16"
+  doi: "https://doi.org/10.5281/zenodo.25295675"
+  notes: "All 14 adjacency lists were checked here: 702 vertices, maximum degree 7, diameter at most 4."
+  added_by: daniel-munro
+
+yugeswardeenoo-2026-12-18:
+  string: "D. Yugeswardeenoo, Large graphs of given maximum degree and diameter (Degree-Diameter Problem): 11 constructions, 17 December 2026, Zenodo."
+  date: "2026-12-18"
+  doi: "https://doi.org/10.5281/zenodo.25387114"
+  notes: "(7,3) 180, (7,4) 718, (8,3) 256, (9,4) 1838, (10,4) 2708, (11,3) 744, (11,4) 3798, (11,5) 37735, (12,3) 831, (13,3) 1024 and (14,3) 1228, as adjacency lists. Dated December 17 by its author, posted December 18. All were checked here with a breadth-first search from every vertex."
+  added_by: daniel-munro
+
+yugeswardeenoo-2026-12-20:
+  string: "D. Yugeswardeenoo, Large graphs of given maximum degree and diameter (Degree-Diameter Problem): 7 constructions, 20 December 2026, Zenodo."
+  date: "2026-12-20"
+  doi: "https://doi.org/10.5281/zenodo.25454559"
+  notes: "(6,6) 8112, (8,6) 40642, (9,6) 77460, (10,6) 137239, (12,6) 364476, (16,4) 18432 and (16,5) 196608, as adjacency lists. All were checked here with a breadth-first search from every vertex."
+  added_by: daniel-munro
+
 # de Bruijn-Newman
 
 csordas-norfolk-varga-1987:
