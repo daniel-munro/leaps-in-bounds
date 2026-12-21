@@ -1,0 +1,23 @@
+constant: book-ramsey-6-12
+bound: upper
+value: 37
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.BookRamsey612
+  theorem: LeapsInBounds.Proofs.BookRamsey612.book_ramsey_6_12_upper
+submitted_by:
+  github: hamiltoneyeinc
+  name: Christopher Hamilton
+date: 2026-12-20
+notes: >-
+  Pure-kernel algebraic Lean 4 proof (zero SAT search, zero sorry, standard axioms
+  [propext, Classical.choice, Quot.sound]) establishing R(B_6, B_12) <= 37, tightening the
+  open interval [36, 38] (with laserbear's Dec 18, 2026 lower bound 36) to [36, 37] (gap 1).
+  Shifting red degrees on K_37 via x(i) = deg_R(i) - 17 yields x(i) <= 1; any degree-18 vertex
+  forces 18-regularity (ruled out), leaving deg_R in {16, 17}. Excluding 16-regularity reduces
+  the two-class system on X = {i : deg_R(i) = 16} to |X| in {1, 3, 5}, and each residual size
+  is refuted algebraically in dedicated modules (Singleton, Triple + Terminals, Five). Local
+  14-file source project verified under Lean 4.33.1 with leanchecker PASS; adapter wrapper to
+  upstream LeapsInBounds.Statements.BookRamsey.UpperBound 6 12 37 on Lean 4.36.0 is documented
+  in PR_BODY.md. Author: Christopher Hamilton (ORCID 0009-0007-5367-8615).
+  Archive DOI: 10.5281/zenodo.25467818.
