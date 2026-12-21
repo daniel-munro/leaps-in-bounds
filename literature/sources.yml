@@ -12060,6 +12060,13 @@ liu-2026-ramsey-records-5-13-239:
   notes: "Not peer reviewed. Self-archived explicit graph on 238 vertices (graphs/K5_K13_n238.g6, graph6) with no K_5 and no independent set of size 13, giving R(5,13) >= 239; the repository's page for it is records/K5_K13_n238.md. Method: Cayley graph on the dihedral group D119. Dated by the commit that first added the graph (the repository's own found date is 2026-12-02). The graph was not checked for this entry."
   added_by: daniel-munro
 
+beisel-2026-r5-13:
+  string: "C.J. Beisel, Explicit (5,13)-graphs on 240 vertices from cubic residues modulo 79, and a vertex-transitive non-Cayley witness for R(5,13) ≥ 241, note, Ramsey Graph Repository, December 3, 2026."
+  date: "2026-12-03"
+  url: "https://www.ramseygraphs.org/pdf/3/R5_13_note.pdf"
+  notes: "Not peer reviewed. Theorem 4 gives R(5,13) >= 241 from explicit 240-vertex graphs (Definition 1). Dated by the note itself. The witness of ramsey-5-13-lower-241 is one of these graphs with a triangle removed."
+  added_by: StartupBros
+
 liu-2026-ramsey-records-4-14-150:
   string: "J. A. Liu, ramsey_records: new lower bounds for small Ramsey numbers (GitHub repository), graphs/K4_K14_n149.g6, commit 04a1e49, 2026-12-04."
   date: "2026-12-04"
