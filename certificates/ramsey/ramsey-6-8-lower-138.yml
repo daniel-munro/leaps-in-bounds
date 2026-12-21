@@ -1,0 +1,22 @@
+constant: ramsey-6-8
+bound: lower
+value: 138
+kind: witness
+witness:
+  format: graph6
+  file: ramsey-6-8-lower-138.g6
+submitted_by:
+  github: hamiltoneyeinc
+  name: Christopher Hamilton
+date: 2026-12-19
+notes: >-
+  Explicit 137-vertex (6,8)-Ramsey graph (clique number 5, independence number 7) proving R(6,8) >= 138:
+  4,080 red edges (degrees 36..68), 5,236 blue edges (degrees 68..100), |Aut(G)| = 1, 62,055 red K_5,
+  0 red K_6, 305,240 blue K_7, 0 blue K_8, Goodman triangle sum 35,077 + 74,329 = 109,406 (SHA-256 of .g6:
+  e4524f73152a74856c2ff429d36c5e28be2cc6ea506e5c214ca32d4d9a3b0993). Found using an AI-assisted C++20
+  combinatorial search combining parallel tempering, stall-autopsy obstruction surgery, and core-melt
+  starting from a Paley(101)-complement seed, modifying 27 / 5,050 core edges (discovered independently
+  of Prof. Brendan D. McKay's 136-vertex sample pool). Machine-checked independently by C++20 and Python
+  verifiers with 30/30 single-edge negative controls, and passes scripts/certificates/graphs.py in 0.11s.
+  Author: Christopher Hamilton (ORCID 0009-0007-5367-8615), thanking Prof. Brendan D. McKay (ANU) for
+  helpful correspondence on Ramsey search methodology. Archive DOI: 10.5281/zenodo.25435254.

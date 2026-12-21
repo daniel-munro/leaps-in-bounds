@@ -1,0 +1,34 @@
+constant: degree-diameter-3-6
+bound: upper
+value: 184
+kind: lean
+lean:
+  url: https://github.com/calderaprime/leaps-in-bounds/blob/cee33564bfe5986b43dae632bf2fb52e1e819c80/formal/LeapsInBounds/Proofs/DegreeDiameterCubicMPV.lean
+  theorem: LeapsInBounds.Proofs.DegreeDiameterCubicMPV.upper_3_6
+attestation:
+  by: daniel-munro
+  checker: https://github.com/daniel-munro/leaps-in-bounds/blob/1e83f5e71666296e64e27e6d056de98c50cc5958/scripts/check_lean.lean
+  command: >-
+    git clone https://github.com/calderaprime/leaps-in-bounds && cd leaps-in-bounds && git checkout cee33564bfe5986b43dae632bf2fb52e1e819c80 &&
+    (cd formal && lake exe cache get) && python scripts/verify_certificates.py --dry-run degree-diameter-3-6-upper-184
+  notes: >-
+    Checked by the maintainer on 2026-12-20 from the pinned commit's proof modules and module-form twin
+    certificates, on top of main at 5ee42dd with this repository's own checkers (check_lean.lean unchanged
+    from the commit linked here): verify_certificates.py --dry-run passed 6 of 6 in 110 s.
+submitted_by: calderaprime
+date: 2026-12-20
+source: miller-pineda-2009
+notes: >-
+  Lean proof written by Claude (Claude Code), an AI agent, and checked by the Lean kernel. The theorem is the
+  registry's UpperBound 3 6 184 itself, so it matches the statement by identity. The core shows that no cubic graph
+  of diameter at most k >= 5 has M(3,k) - 4 = 3 * 2^k - 6 vertices, written with non-backtracking walks: every vertex
+  then has exactly four more walks of length at most k than ends, and two walks with a common end close a short
+  cycle. Cycles of length 2k - 1 are excluded by classifying how the short cycles through a vertex of such a cycle
+  can meet it, and the remaining graphs, of girth 2k, by counting the pairs of walks that the intersection of two
+  2k-cycles forces at their vertices. The result is Miller and Pineda-Villavicencio's
+  (2009); the proof follows their overall plan but not their arguments, and in place of their Lemma 3.3, Saturation
+  Lemma and Propositions 3.3, 4.1 and 4.2 it uses arguments of its own.
+  Moore graphs are excluded by counting closed non-backtracking walks and the action of a rotation on them, instead
+  of Damerell's theorem, and the defect-2 case is Jørgensen's theorem from the earlier certificates (on main). With
+  the parity of cubic graphs and the small order of graphs with a vertex of degree at most 2, this gives
+  M(3,k) - 6. The proof modules it imports total about 650 kB, over the 500 kB evidence limit, hence the attestation.

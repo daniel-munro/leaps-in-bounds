@@ -1,0 +1,22 @@
+constant: ramsey-6-7
+bound: lower
+value: 116
+kind: witness
+witness:
+  format: graph6
+  file: ramsey-6-7-lower-116.g6
+submitted_by:
+  github: hamiltoneyeinc
+  name: Christopher Hamilton
+date: 2026-12-19
+notes: >-
+  Explicit 115-vertex (6,7)-Ramsey graph (clique number 5, independence number 6) proving R(6,7) >= 116:
+  3,115 red edges (degrees 35..59), 3,440 blue edges (degrees 55..79), |Aut(G)| = 1, 48,789 red K_5,
+  0 red K_6, 79,779 blue K_6, 0 blue K_7, Goodman triangle sum 26,052 + 35,476 = 61,528 (SHA-256 of .g6:
+  7c01d02bc20ebdba2bd0d573e0f4663523fc77b921435cacfe1321dce9b9cd19). Found using an AI-assisted C++20
+  combinatorial search combining parallel tempering, stall-autopsy obstruction surgery, and neutral
+  single-edge add/delete diversification (inspired by Prof. Brendan D. McKay's note) from a 114-vertex
+  seed, modifying 2 / 5,050 core edges relative to the complement of Paley(101). Machine-checked
+  independently by C++20 and Python verifiers with 34/34 negative controls (30 single-edge flips plus
+  4 file-level mutations), and passes scripts/certificates/graphs.py in 0.03s. Author: Christopher
+  Hamilton (ORCID 0009-0007-5367-8615). Archive DOI: 10.5281/zenodo.25435254.
