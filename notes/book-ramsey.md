@@ -143,7 +143,3 @@ group. Together with the degree cap of three, this contradicts the union
 requirement for two leaves. The smaller degrees then drop out by counting
 their shared center. The restriction `n >= 2` matters because the five-cycle
 and its complement are both triangle-free.
-
-## Exact closure R(B_3, B_15) = 34 (literature entry)
-
-- **`R(B_3, B_15) = 34`** (`hamilton-2026-ramsey-top3`, DOI `10.5281/zenodo.25467818`, Hexagon `2612.05195`): closes `[34, 35]` (crediting `laserbear` Dec 18, 2026 for both the `33`-vertex `194`-edge lower-bound witness and the prior Lean 4 upper bound `35`) via a `17`-file pure-kernel Lean 4 reduction and global `6 P_2` rerooting kill combined with dual zero-shared-code `CaDiCaL` LRAT + `cake_lpr` refutation of all `2,836` roots (`13,152` verified proofs, zero open roots on both lanes).
