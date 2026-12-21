@@ -5,7 +5,9 @@ kind: witness
 witness:
   format: graph6
   file: ramsey-6-8-lower-137.g6
-submitted_by: hamiltoneyeinc
+submitted_by:
+  github: hamiltoneyeinc
+  name: Christopher Hamilton
 date: 2026-12-18
 notes: >-
   Explicit 136-vertex (6,8)-Ramsey graph (clique number 5, independence number 7) proving R(6,8) >= 137:
