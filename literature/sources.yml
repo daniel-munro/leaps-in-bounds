@@ -12108,3 +12108,20 @@ maharaj-2026:
   url: "https://arxiv.org/abs/2610.03760"
   notes: "Proves that Z_4-linear quaternary Preparata codes of length 2^m have Hamming covering radius 2 for odd m, so K_4(n, 2) <= 4^(n-m-1) for n >= 2^m; m = 3 is the octacode, giving K_4(8, 2) <= 256 (Corollary 10, improving 352). Table 2 lists a 48-word code showing K_4(6, 2) <= 48 (Proposition 12, improving 52). For n = 9 to 11 the corollary gives nothing better than earlier bounds."
   added_by: sc0ttbr0wn
+
+hamilton-2026-ramsey-top3:
+  string: "C. Hamilton, Three Machine-Checked Ramsey Results: R(B6, B12) <= 37, R(B3, B15) = 34 and R(3, 20) >= 113, Zenodo preprint and Hexagon 2612.05195 (2026)."
+  date: "2026-12-20"
+  doi: "https://doi.org/10.5281/zenodo.25467818"
+  notes: >-
+    Proves R(B3, B15) <= 34, closing the open interval [34, 35] (both endpoints from laserbear,
+    Dec 18, 2026: 33-vertex 194-edge tabu-search lower bound 34 and Lean 4 upper bound 35)
+    to exact R(B3, B15) = 34. Combines a 17-file pure-kernel Lean 4 (v4.33.1) formalization of
+    degree bounds, 9 outright root eliminations, exact pinned-matrix reductions (C6..C10,
+    TwoZeroP2, TwoZeroP2Refine), and a global degree-12 rerooting proof (Global6P2Kill) with
+    exhaustive dual zero-shared-code CaDiCaL LRAT + cake_lpr refutation across all 2,836
+    non-isomorphic roots (d0 in 12..19, recounted independently by nauty and bliss; 13,152
+    cake_lpr-verified proofs total: 6,949 on Lane 1 and 6,203 on Lane 2, with checked cover
+    proofs on all splits and 30/30 supplemental tautology receipts). Also proves R(B6, B12) <= 37
+    purely in Lean 4 and R(3, 20) >= 113 via three 112-vertex triangle-free witnesses.
+  added_by: hamiltoneyeinc
