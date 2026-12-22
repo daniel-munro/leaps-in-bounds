@@ -3227,6 +3227,13 @@ rowley-2019:
   notes: "Credited with S(8) >= 5286 in https://arxiv.org/abs/2112.03175, and with R_8(3) >= 5288 ([Row3]) in https://doi.org/10.37236/21 P. 10 (v1; also v2, v3) states R_8(3) >= 5288, R_9(3) >= 17696, R_10(3) >= 60322, R_11(3) >= 201698 and R_12(3) >= 631842, from a (3,3,3,3,3,3;377)-graph with a template, but no Schur numbers. https://arxiv.org/abs/2112.03175 (Table 1) credits it with S(10) >= 60320 and S(11) >= 201696, recorded here, and with S(12) >= 637856, which needs S(7) >= 1696 from https://arxiv.org/abs/2107.03560 and is credited to that paper here; S(12) >= 631840, matching R_12(3) >= 631842, isn't stated as a Schur bound and isn't recorded."
   added_by: daniel-munro
 
+rowley-2022:
+  string: "F. Rowley, Improved Lower Bounds for Multicolour Ramsey Numbers using SAT-Solvers, arXiv:2203.13476."
+  date: "2022-07-19"
+  url: "https://arxiv.org/abs/2203.13476"
+  notes: "Dated by v2, whose abstract gives R(3,7,7) >= 674; v1 (2022-03-25) doesn't state it."
+  added_by: karabou1
+
 rowley-2021:
   string: "F. Rowley, An Improved Lower Bound for S(7) and Some Interesting Templates, arXiv:2107.03560."
   date: "2021-07-08"
