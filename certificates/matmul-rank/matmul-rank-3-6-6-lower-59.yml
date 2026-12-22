@@ -1,0 +1,22 @@
+constant: matmul-rank-3-6-6
+bound: lower
+value: 59
+kind: lean
+lean:
+  url: https://github.com/Justus42/matmul-rank-n2m/blob/8b2ee0288343be4470f21c7d3177c7a513337194/lean/MatMulRank/ChallengePlusOne.lean
+  theorem: MatMulRank.stapleton_plus_one_all
+attestation:
+  by: Palomar
+  checker: https://github.com/PalomarRegistry/PalomarSubmission/blob/371b10270cd842146ac1d535cfa756092da526ff/.github/workflows/submission.yml
+  command: Palomar's submission workflow (Comparator, with the Lean kernel, con-ron and nanoda)
+  notes: Registered as https://palomar-registry.org/entry?id=PALOMAR-2026-12-19-000180&version=1
+submitted_by: daniel-munro
+date: 2026-12-22
+source: jeserigk-2026b
+notes: >-
+  Justus Jeserigk's Lean 4 proof, carried out by AI models he coordinated, that (n+p)m + n - 1 ≤
+  R_K(⟨n,p,m⟩) for 4 ≤ n ≤ m and p ≥ 3, over every field K. Here it gives 59 for ⟨6,3,6⟩ over ℂ,
+  whose rank is that of ⟨3,6,6⟩. That step, from a copy of the Challenge's definitions to LowerBound
+  3 6 6 59, is proved in LeapsInBounds.Proofs.MatMulRankJeserigk.lowerBound_ge_three. Jeserigk's
+  theorem itself is attested. The certificate and the transfer proof were written by an AI agent
+  (Claude Opus 5.6).

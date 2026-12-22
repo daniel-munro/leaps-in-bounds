@@ -7057,6 +7057,20 @@ xie-2026:
   notes: "Every convex universal cover has area at least 0.833 (Corollary 1), by a computer-assisted proof in Brass and Sharifi's framework of a disk, a triangle and a pentagon of diameter 1: 356,816 parameter domains with outward-rounded interval bounds. The certificate records and a Python replay verifier are at https://github.com/Sheldon-Anderson/lebesgue-universal-cover-new-lower-bound-certificate; the verifier checks the records' hashes, counts and pass fields, not the geometry. Not published in a journal (arXiv v4, 2026-07-08)."
   added_by: daniel-munro
 
+mishra-2026:
+  string: "U. Mishra, Curves of constant width and a lower bound for Lebesgue's universal covering problem, arXiv:2608.30538 (2026)."
+  date: "2026-08-31"
+  url: "https://arxiv.org/abs/2608.30538"
+  notes: "Theorem 1.1: every convex universal cover has area at least 0.8344, by a computer-assisted search over placements of a disk, a Reuleaux triangle and a Reuleaux pentagon. Not published in a journal."
+  added_by: daniel-munro
+
+tomar-2026-lebesgue:
+  string: "T.S. Tomar, A lower bound of 0.8366 for Lebesgue's universal covering problem, Zenodo (2026)."
+  date: "2026-10-21"
+  doi: "https://doi.org/10.5281/zenodo.23533588"
+  notes: "Every convex universal cover has area at least 0.8366, by a computer-assisted search over placements of a disk and Reuleaux polygons with 3, 5, 7 and 9 sides. Version 3, the first with 0.8366; version 1, the same day, has 0.836. Self-archived. A Lean proof whose certificate is checked by the kernel is at https://github.com/tejasvi/lebesgue-cover-bound."
+  added_by: daniel-munro
+
 guy-kelly-1968-rp33:
   string: "R.K. Guy and P.A. Kelly, The no-three-in-line problem, Research Paper 33, Department of Mathematics, University of Calgary (January 1968)."
   date: "1968-01"
@@ -9839,6 +9853,13 @@ jeserigk-2026:
   date: "2026-11-26"
   url: "https://palomar-registry.org/entry?id=PALOMAR-2026-11-26-000064&version=1"
   notes: "Proves R_K(⟨4,2,4⟩) = 26 over every field K in Lean 4 with Mathlib (github.com/Justus42/matmul-rank-n2m, commit 53e9608398bbeaaa7b9306d5b732f23ff6997171), checked by Palomar (Comparator, Lean kernel, nanoda and con-ron). Builds on J. Yang (arXiv:2609.14393, Theorem 2) and Y. Shitov (2026), confirming the Hopcroft-Kerr conjecture for ⟨2,4,4⟩. Carried out by AI models directed by Justus Jeserigk."
+
+stapleton-2026:
+  string: "M.D. Stapleton, Universal arbitrary-field matrix multiplication tensor rank lower bounds: R_K(⟨3,3,m⟩) ≥ 6m + 1 and R_K(⟨n,l,m⟩) ≥ (n+l)m + n - 2, Zenodo (2026)."
+  date: "2026-12-01"
+  doi: "https://doi.org/10.5281/zenodo.24732045"
+  notes: "Over arbitrary fields: R(⟨3,3,m⟩) ≥ 6m + 1 (Theorem A) and R(⟨n,l,m⟩) ≥ (n+l)m + n - 2 for n ≥ 4, l ≥ 3 and n - 1 ≤ (l-1)m (Theorem B), generalizing Yang's method. The bounds here are these formulas' values, for the best order of the format. Self-archived, with a Lean proof checked by its author. Each bound here is one less than one of jeserigk-2026b, which was checked by Palomar and rederives Stapleton's main inequality."
+  added_by: daniel-munro
 
 jeserigk-2026b:
   string: "J. Jeserigk, Lower bounds for the tensor rank of rectangular matrix multiplication over every field, exceeding the general bounds of Yang and Stapleton by one, and R(<4,2,5>) = 32 when 2 != 0, Palomar Registry PALOMAR-2026-12-19-000180 v1 (2026)."

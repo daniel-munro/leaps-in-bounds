@@ -399,14 +399,17 @@ moving-sofa:
 
 lebesgue-universal-cover:
   status: complete
-  reviewed: 2026-11-22
-  sources: [sprague-1936, brass-sharifi-2005, baez-bagdasaryan-gibbs-2015, gibbs-2018, xie-2026]
+  reviewed: 2026-12-22
+  sources: [sprague-1936, brass-sharifi-2005, baez-bagdasaryan-gibbs-2015, gibbs-2018, xie-2026, mishra-2026, tomar-2026-lebesgue]
   gaps:
   - "No copy of Pál 1920 was found; his cover and lower bound are taken from Sprague 1936 and Brass and Sharifi 2005."
   - "Sprague 1936 doesn't compute his cover's area. The 0.844137708436 used is from Baez, Bagdasaryan and Gibbs 2015; Hansen 1975 and 1992 give 0.844144... and 0.84414, and Meschkowski 1960, who first computed it according to Brass and Sharifi, wasn't read."
   - "Hansen 1975 (Geometriae Dedicata 4, 165-172) cut about 10^-19 from Sprague's cover, too little to record at the digits known; it isn't in the history."
   - "Gibbs, A new slant on Lebesgue's universal covering problem (arXiv:1401.8217, 2014), claims a proved upper bound of 0.844113 (0.8441121 at a slant angle of 0.54°, Section 8). It isn't recorded: Baez, Bagdasaryan and Gibbs 2015, with Gibbs as an author, claim only 0.8441153 a year later, and Gibbs 2018 describes the 2014 paper as a computational study."
   - "Duff 1980 (C. R. Math. Rep. Acad. Sci. Canada 2, 37-42) gives a smaller non-convex cover, of area 0.84413570 according to Gibbs 2014; the non-convex variant isn't tracked."
+  - "Terence Tao's table of this constant (teorth.github.io/optimizationproblems/constants/13b.html) was read on 2026-12-22. It lists several self-archived computer-assisted bounds that aren't recorded, since no independent check of them was found. Lower: 0.83645 (W. Kirschenman, 2026-11-27), 0.8367 (R. Pinho, 2026-12-01) and 0.8372 (R. Blanco Gómez, 2026-12-11, doi:10.5281/zenodo.25091216). Upper: 0.84409176 (R. Iqbal, 2026-12-12), 0.844086187687 (A. Gu, 2026-12-14), refinements of Gu's cover down to 0.844082245085 (NIGHTFALL, December 2026), and 0.844082344224 and 0.844081119339 (N. Tiruviluamala, 2026-12-17 and 2026-12-18), the last below Du's certified 0.84408135."
+  - "J. Hatchett's 0.83474 (doi:10.5281/zenodo.22135010, 2026-08-27), four days before mishra-2026, isn't recorded either. Tomar 2026 cites it as the previous bound, but Tomar's own Lean proof for the same three sets gives only 0.8347. If it's accepted, it replaces mishra-2026 in the history."
+  - "G. Du's first Lean proof of an upper bound, 0.844092812 (2026-12-13), isn't recorded: its later 0.84408135 is a certificate here."
 
 
 spherical-covering:
@@ -539,13 +542,14 @@ zarankiewicz:
 matmul-rank:
   status: complete
   reviewed: 2026-12-11
-  sources: [sedoglavic-fmm-catalog, fawzi-et-al-2022, kauers-moosbauer-2022, kauers-moosbauer-2023, moosbauer-poole-2025, kauers-wood-2025, novikov-et-al-2025-white-paper, shitov-2026, yang-2026c, jeserigk-2026, smirnov-2013, makarov-1987, blaser-2003]
+  sources: [sedoglavic-fmm-catalog, fawzi-et-al-2022, kauers-moosbauer-2022, kauers-moosbauer-2023, moosbauer-poole-2025, kauers-wood-2025, novikov-et-al-2025-white-paper, shitov-2026, yang-2026c, jeserigk-2026, stapleton-2026, jeserigk-2026b, smirnov-2013, makarov-1987, blaser-2003]
   gaps:
   - "Not obtained: Alekseyev 1985 (⟨2,2,3⟩ = 11, credited through Smirnov 2013); Fischer 1974 (5×5 ≤ 110) and Schachtel 1978 (5×5 ≤ 103), credited through Makarov 1987; Probert and Fischer 1980; Alekseev and Smirnov 2013 (⟨2,2,4⟩ = 14); Alekseev 2015 (R(⟨2,2,m⟩) ≥ 3m + 2); Burichenko 2024 (⟨2,3,3⟩ = 15); Bläser's 2001 bound 2.5n^2 - 3n."
   - "Winograd 1971 proves 7 for 2×2 for algorithms with rational constants; later sources credit it with the bilinear complexity 7. Laderman 1976 and Sýkora 1977 mention a 3×3 algorithm with 24 multiplications by Hopcroft and Kerr, not recorded since its first appearance wasn't found. Smirnov 2013 lists 29 for ⟨3,3,4⟩ without calling it new, and its original wasn't found. ⟨3,6,6⟩ ≤ 80 is implied by Smirnov's 6×6 construction rather than stated, and ⟨4,6,6⟩ ≤ 105 (Strassen's ⟨2,2,2⟩ times Hopcroft and Kerr's ⟨2,3,3⟩) is credited to Sedoglavic's catalog, the only source read that states it."
   - "Intermediate upper bounds with no source found: ⟨4,4,5⟩ 64 and ⟨4,5,5⟩ 80 (AlphaTensor's previous best); ⟨3,4,6⟩ 56, ⟨3,5,6⟩ 70, ⟨4,4,6⟩ 75, ⟨4,5,6⟩ 93, ⟨5,5,6⟩ 116 and ⟨5,6,6⟩ 137 (products of smaller schemes); 6×6 ≤ 161 (Strassen's times Laderman's)."
   - "Schemes valid only in characteristic 2 are left out: AlphaTensor's 47 for 4×4 and 96 for 5×5; Kauers and Moosbauer's 95 for 5×5 and 60 for ⟨4,4,5⟩; Arai et al.'s 94 for 5×5; Kauers and Wood's 89 for ⟨4,5,6⟩. So are 2026 lower bounds over 𝔽₂ only (3×3 ≥ 20 and ≥ 21), and Hopcroft and Kerr's proofs of optimality, which assume entries mod 2."
   - "Many values come from general formulas, as their sources' notes say: Hopcroft and Kerr's ⌈(3pn + max(n,p))/2⌉, Strassen's m^3 7^k, Gastinel's n^3 - n + 1, Brockett and Dobkin's and Bläser's lower bounds, and Yang's. AlphaEvolve's 4×5×6 = 90 came five days after Kauers and Wood's. The lower bounds for ⟨2,n,m⟩ from 2026 come from arXiv preprints whose proofs were found with AI models (Yang; Tsyganov et al., verified in Lean), not yet peer reviewed."
+  - "The review date is that of the last full search. On 2026-12-22 only recent lower bounds were looked at, for jeserigk-2026b. Not recorded: A. Ivanov's R(⟨3,3,3⟩) ≥ 21 over every field, proved in Lean and registered as PALOMAR-2026-10-13-000009, which could be certified; Peng and Wu's 26, 32 and 37 for ⟨3,3,4⟩, ⟨3,4,4⟩ and ⟨4,4,4⟩ over every field (9 December 2026, github.com/zxcipo753/all-field-matmul-lower-bounds), a self-archived proof with no independent check found; and a 41 for ⟨4,4,4⟩ over ℂ with Lean proofs (December 2026, github.com/Myles-Li/matmul-4x4-rank-41), a draft whose proofs weren't checked. Stapleton's Theorem A also gives 25 for ⟨3,3,4⟩, left out because no checked bound covers it."
 
 minimum-overlap:
   status: complete

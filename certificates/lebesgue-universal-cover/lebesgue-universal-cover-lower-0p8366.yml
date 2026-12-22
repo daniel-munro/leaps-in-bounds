@@ -1,0 +1,31 @@
+constant: lebesgue-universal-cover
+bound: lower
+value: '0.8366'
+kind: lean
+lean:
+  url: https://github.com/tejasvi/lebesgue-cover-bound/blob/10af98606c98ca9ffd0d9f402cae1e2efe74b792/formal/final/Root11K.lean
+  theorem: LebesgueCover.K11.main5K
+submitted_by: daniel-munro
+date: 2026-12-22
+source: tomar-2026-lebesgue
+notes: >-
+  Tejasvi S. Tomar's Lean 4 proof (Apache-2.0; Lean v4.35.0-rc3) that every convex universal cover,
+  with reflections allowed, has area at least 0.8366. It bounds below the area of the convex hull of
+  any placement of a disk and Reuleaux polygons with 3, 5, 7 and 9 sides, with a tree of 9,239,121
+  leaves checked in the kernel by decide +kernel (no native_decide). It is far too large to check
+  here: checking the leaves took about 82,700 hours of processor time, and its generated modules are
+  in a Zenodo record (doi:10.5281/zenodo.23717912), not the repository. His definitions
+  (formal/lean/LebesgueCover/Defs.lean) are copied into LeapsInBounds.Proofs.LebesgueCoverTomar,
+  whose theorem lower proves that his Main5Statement implies RadicalLowerBound [(4183, 1)] 5000
+  here. That transfer is checked here; Tomar's theorem is attested. The certificate and the transfer
+  were written by an AI agent (Claude Opus 5.6).
+attestation:
+  by: Tejasvi S. Tomar (the proof's author)
+  checker: https://github.com/tejasvi/lebesgue-cover-bound/blob/10af98606c98ca9ffd0d9f402cae1e2efe74b792/formal/tools/build_k11.py
+  evidence: https://github.com/tejasvi/lebesgue-cover-bound/blob/10af98606c98ca9ffd0d9f402cae1e2efe74b792/CHECKS.md
+  command: cd formal/lean && lake build LebFast LebesgueCover LebK && python3 ../tools/build_k11.py k11 --par N --check
+  notes: >-
+    Tomar's formal/README.md reports building all 406,888 generated modules on 21 machines in about
+    11 hours, and that #print axioms gives only propext, Classical.choice and Quot.sound for
+    LebesgueCover.K11.main5K. CHECKS.md lists the hashes of the archives it was built from. No check
+    by anyone else is known.
