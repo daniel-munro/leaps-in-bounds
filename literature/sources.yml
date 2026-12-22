@@ -12252,6 +12252,13 @@ deane-mayer-2026-c1563:
   notes: "The README excludes 30 blocks by classifying point links and checking SAT refutations. Independently confirmed by E. Dwares (Theorem 1, https://hexagonmath.org/2612.05693v1, supplement https://doi.org/10.5281/zenodo.25506934) using maximum pair multiplicity and direct enumeration. Section 1 credits this commit."
   added_by: edwares
 
+dwares-2026-c1484:
+  string: "E. Dwares, The covering number C(14,8,4), Hexagon preprint 2612.05802v1 (2026)."
+  date: "2026-12-22"
+  url: "https://hexagonmath.org/2612.05802v1"
+  notes: "Theorem 1 excludes 23 blocks by enumerating two point links and bounding the incidences needed to cover the remaining quadruples. This proves optimality of R. Belic’s 1997 construction. The manuscript is dated 21 December. The computational supplement was made public on 22 December UTC at https://doi.org/10.5281/zenodo.25510313."
+  added_by: edwares
+
 dwares-2026-c1563:
   string: "E. Dwares, An alternative computer-assisted proof of C(15,6,3) = 31 via maximum pair multiplicity, Hexagon preprint 2612.05693v1 (2026)."
   date: "2026-12-21"
