@@ -3972,6 +3972,11 @@ book-ramsey-10-16-lower-53:
   checker: b415826d303c2ae8d7ccc34b6fdaf8ea38ac8f4d
   verified_by: daniel-munro
   date: '2026-12-19'
+book-ramsey-10-16-upper-53:
+  sha256: 7270a0406e6a001a5732776704190d6ddca8a0e22906f56cca7c35072835fe4c
+  checker: e973ddb57cc6b38c8d3f8554ee4e62bd5e06aff7
+  verified_by: daniel-munro
+  date: '2026-12-21'
 book-ramsey-10-17-lower-51:
   sha256: 6bb8e10bab1bc4cb0e0c59582f01c1c5396f38a0c8c732e5d055a7ad48352fdd
   checker: 2dd40167218709f66eb5ec83d530f787a456d2ab
@@ -5047,6 +5052,11 @@ book-ramsey-8-14-lower-43:
   checker: b415826d303c2ae8d7ccc34b6fdaf8ea38ac8f4d
   verified_by: daniel-munro
   date: '2026-12-19'
+book-ramsey-8-14-upper-45:
+  sha256: 863f9d5b952bc80655a7865a3e3bb30d081bb7067a44fe62ed2f3a4ae83f25cb
+  checker: e973ddb57cc6b38c8d3f8554ee4e62bd5e06aff7
+  verified_by: daniel-munro
+  date: '2026-12-21'
 book-ramsey-8-15-lower-43:
   sha256: 73cf7d2f5c0f70ae59c60799719da84cef8960523868f0546e31f9a2b7aeadcd
   checker: 0215f4de1091402b6803a5aab0baa6f0bddaea4f
@@ -5617,6 +5627,11 @@ cage-12-11-lower-193261:
   checker: 0c795a5fe43ff18c5c0e79e8fa9f596ff5a4b746
   verified_by: daniel-munro
   date: '2026-11-08'
+cage-12-11-upper-354253:
+  sha256: 0fb34c7b5df1dbb6a493e0ab2c6971b9bfa621bbf31df3bf04bc5da066580f48
+  checker: e973ddb57cc6b38c8d3f8554ee4e62bd5e06aff7
+  verified_by: daniel-munro
+  date: '2026-12-21'
 cage-12-11-upper-354311:
   sha256: 47b3bcdcf5df5f626553dd4e72694e0e3e2bf9a2756a51babc27623b562b8d92
   checker: cc0a58b76992423afe55c7469162c0dbfded6e17
@@ -7042,6 +7057,11 @@ cage-4-14-lower-2189:
   checker: e4f7da30e3a295c6615a684d850d68cf7eb1b7ed
   verified_by: daniel-munro
   date: '2026-12-10'
+cage-4-14-upper-7680:
+  sha256: b1ef4d10b96dbba1497b018e57979da144f8ea4c44053e3a4fce8b0c76039845
+  checker: e973ddb57cc6b38c8d3f8554ee4e62bd5e06aff7
+  verified_by: daniel-munro
+  date: '2026-12-21'
 cage-4-14-upper-9744:
   sha256: c96f835139a9f9f710fabcab4f3f1ee1520574db78611350d4c397e2030b9d4d
   checker: d62ff64ca6812d0006c5a894c0d32b11ae14f313
@@ -7247,6 +7267,11 @@ cage-5-13-upper-113460:
   checker: 2b63028dbd182e386153e61ca61bdac29cc0c395
   verified_by: daniel-munro
   date: '2026-12-09'
+cage-5-13-upper-86620:
+  sha256: 23312930cbfb46d4f7b42dcaaa3d93dfd3149158fb87381f0fcc15332a55c564
+  checker: e973ddb57cc6b38c8d3f8554ee4e62bd5e06aff7
+  verified_by: daniel-munro
+  date: '2026-12-21'
 cage-5-14-lower-10922:
   sha256: 656b242a2da435a560aa1a0316d9984dfea461ae455ee6b38b9a580920d354d2
   checker: 0c795a5fe43ff18c5c0e79e8fa9f596ff5a4b746
@@ -7277,6 +7302,11 @@ cage-5-14-upper-300696:
   checker: 2b63028dbd182e386153e61ca61bdac29cc0c395
   verified_by: daniel-munro
   date: '2026-12-09'
+cage-5-14-upper-87120:
+  sha256: a2be7efb8789558e48942734a11577c2a47befe8671f8f10aad60f7cd9219323
+  checker: e973ddb57cc6b38c8d3f8554ee4e62bd5e06aff7
+  verified_by: daniel-munro
+  date: '2026-12-21'
 cage-5-15-lower-27306:
   sha256: ff33db5b1983f4f604a38e46e3fac685057e71bae933ce62f8583f49384baf0d
   checker: 0c795a5fe43ff18c5c0e79e8fa9f596ff5a4b746
@@ -7287,6 +7317,11 @@ cage-5-15-upper-2449872:
   checker: 3ea60e157559575245f71ab4b1d934e34af56c0e
   verified_by: daniel-munro
   date: '2026-12-18'
+cage-5-15-upper-326870:
+  sha256: 0948a44bff7c4b4bd88d7914566cb192c5553c720a59bb8d7b20f199dc446962
+  checker: e973ddb57cc6b38c8d3f8554ee4e62bd5e06aff7
+  verified_by: daniel-munro
+  date: '2026-12-21'
 cage-5-15-upper-327250:
   sha256: 38006cbbf78d329897d291da2006f05e7f1d2ee2a1099217ebb7fd8d575a25e1
   checker: d77444ca1411c670ca3bcadbf0b6264c2c17d3e9
@@ -7467,6 +7502,11 @@ cage-6-13-upper-1092624:
   checker: 3ea60e157559575245f71ab4b1d934e34af56c0e
   verified_by: daniel-munro
   date: '2026-12-18'
+cage-6-13-upper-471900:
+  sha256: 75191fc8445e36a196bcb736373a92cf8b4e5b9c150e9fb2c6b3af5b22e5ea1d
+  checker: e973ddb57cc6b38c8d3f8554ee4e62bd5e06aff7
+  verified_by: daniel-munro
+  date: '2026-12-21'
 cage-6-13-upper-474540:
   sha256: 43fbb41350a04b744512534f568bfd8ca49a3c33ef80759347b5102a17efcfa0
   checker: f9d110b359e9b608f481bd19a50a2c1313085fa2
@@ -7637,6 +7677,11 @@ cage-7-10-lower-3114:
   checker: e4f7da30e3a295c6615a684d850d68cf7eb1b7ed
   verified_by: daniel-munro
   date: '2026-12-10'
+cage-7-10-upper-10080:
+  sha256: 89f511e37c3f3840082356543b7f4e99166d641a12163841a23348b566b0196e
+  checker: e973ddb57cc6b38c8d3f8554ee4e62bd5e06aff7
+  verified_by: daniel-munro
+  date: '2026-12-21'
 cage-7-10-upper-18648:
   sha256: 615515b0f5f89b3e4b5b1de6cef8a05771d8bac91cbf808a5d66202a0395585f
   checker: b415826d303c2ae8d7ccc34b6fdaf8ea38ac8f4d
@@ -7682,6 +7727,11 @@ cage-7-13-lower-65318:
   checker: 0c795a5fe43ff18c5c0e79e8fa9f596ff5a4b746
   verified_by: daniel-munro
   date: '2026-11-08'
+cage-7-13-upper-5414976:
+  sha256: ed80d118f4c0f131906dbdfb3dd850bb5f94071e7c330a74304a8a3caeb955cd
+  checker: e973ddb57cc6b38c8d3f8554ee4e62bd5e06aff7
+  verified_by: daniel-munro
+  date: '2026-12-21'
 cage-7-13-upper-5419008:
   sha256: 854995471658dce6a97dfc8ac08a443df2c1731087ca27117b8a4133bb3647b9
   checker: d77444ca1411c670ca3bcadbf0b6264c2c17d3e9
@@ -13467,6 +13517,11 @@ degree-diameter-15-9-lower-1315459174:
   checker: d3f9dd3a5c2816ac98d72df534b1b9c1b3d09c9b
   verified_by: daniel-munro
   date: '2026-12-03'
+degree-diameter-15-9-lower-1333237986:
+  sha256: 55fdc7bd26e25eb128e8eedf9f6c1a2d1b8fded41061a2070eef82b4d221c69e
+  checker: e973ddb57cc6b38c8d3f8554ee4e62bd5e06aff7
+  verified_by: daniel-munro
+  date: '2026-12-21'
 degree-diameter-15-9-lower-4000:
   sha256: 049b12ed3775a42b171c68103457deaf1bdb36dbab6b8f7a74098e0739036a9d
   checker: 5af057d28c18484643637ed3cb84d61047407389
@@ -13677,6 +13732,11 @@ degree-diameter-17-4-lower-19121:
   checker: 1d7757617ce41046326b1ef2a069461f49b75d7f
   verified_by: daniel-munro
   date: '2026-12-01'
+degree-diameter-17-4-lower-19210:
+  sha256: 45e7ce5632e352f188b9df13daf400d468b4b9e7af85a629ece4b72ea36afe27
+  checker: e973ddb57cc6b38c8d3f8554ee4e62bd5e06aff7
+  verified_by: daniel-munro
+  date: '2026-12-21'
 degree-diameter-17-4-lower-4000:
   sha256: fb9f934ecddec76245f82ee57ecb4da9398a5adc2b70ec1ce54ecd4a210a2f96
   checker: 5af057d28c18484643637ed3cb84d61047407389
@@ -13837,6 +13897,11 @@ degree-diameter-18-4-lower-23956:
   checker: 1d7757617ce41046326b1ef2a069461f49b75d7f
   verified_by: daniel-munro
   date: '2026-12-01'
+degree-diameter-18-4-lower-24200:
+  sha256: 4d237482de7c32e5e6d5b56671c393130e0fbe91a43c16e22aec4f07027576d4
+  checker: e973ddb57cc6b38c8d3f8554ee4e62bd5e06aff7
+  verified_by: daniel-munro
+  date: '2026-12-21'
 degree-diameter-18-4-lower-4000:
   sha256: 0a80e609daeecf9f9e38ae3bda25f28e175d2887137926389587cb8babb563ad
   checker: 5af057d28c18484643637ed3cb84d61047407389
@@ -13987,6 +14052,11 @@ degree-diameter-19-4-lower-25050:
   checker: 1d7757617ce41046326b1ef2a069461f49b75d7f
   verified_by: daniel-munro
   date: '2026-12-01'
+degree-diameter-19-4-lower-28682:
+  sha256: 8f3125d47b7ff9bcd2d6da98c0d59df948ea42bd9b93ff3a6223b219d4382083
+  checker: e973ddb57cc6b38c8d3f8554ee4e62bd5e06aff7
+  verified_by: daniel-munro
+  date: '2026-12-21'
 degree-diameter-19-4-lower-4000:
   sha256: 6467e47a18b331c178146fdd09fef2e104d72509e31fdb5a4682e4053586cefd
   checker: 5af057d28c18484643637ed3cb84d61047407389
@@ -15902,6 +15972,16 @@ equiangular-lines-9-upper-28:
   checker: a8a638b18130472f0e31456f5784b331197356f2
   verified_by: daniel-munro
   date: '2026-12-06'
+finite-unions-2-3-lower-14:
+  sha256: 55856b8c06c46f83ee4389c94597680107b53281aec927c75b92607bce7c5f93
+  checker: e973ddb57cc6b38c8d3f8554ee4e62bd5e06aff7
+  verified_by: daniel-munro
+  date: '2026-12-21'
+finite-unions-2-4-lower-45:
+  sha256: 336f3f6a2ea59c481eb924cd8203bfc7526d561752a9d477bd1a289eebb0a7e4
+  checker: e973ddb57cc6b38c8d3f8554ee4e62bd5e06aff7
+  verified_by: daniel-munro
+  date: '2026-12-21'
 golomb-ruler-1-lower-0:
   sha256: 4c9421d8ec71d4577c0832815dab51f16491af6aef1730b60327b887b91eac68
   checker: 5af057d28c18484643637ed3cb84d61047407389
