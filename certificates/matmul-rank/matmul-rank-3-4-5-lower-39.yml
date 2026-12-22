@@ -6,11 +6,12 @@ lean:
   url: https://github.com/pjrpjr/mm345-rank-ge-39/blob/45519d7ab1f9d993bb331efa06367ccdd97fb68e/MM345Cert/Challenge.lean
   theorem: MatMulRank.rank_three_four_five_ge_39
 attestation:
-  by: Palomar submission workflow (preflight on GitHub Actions, pending registry intake)
+  by: pjrpjr
   checker: https://github.com/PalomarRegistry/PalomarSubmission/blob/d066dabad07f4926a9cc6e51c0a69424d3305af0/.github/workflows/submission.yml
   evidence: https://github.com/pjrpjr/mm345-rank-ge-39/blob/45519d7ab1f9d993bb331efa06367ccdd97fb68e/.github/workflows/palomar-preflight.yml
   command: PalomarSubmission submission.yml@d066dabad07f4926a9cc6e51c0a69424d3305af0 (mode=full, palomar-standard-v1; Comparator with Lean 4.36.0 kernel, con-ron v4.37.0-rc2, and nanoda_bin)
   notes: >-
+    A run of Palomar's submission workflow in the author's repository, not a Palomar registration.
     Passed with status=pass, stage=complete, 0 warnings, 0 errors on GitHub Actions run
     https://github.com/pjrpjr/mm345-rank-ge-39/actions/runs/50949421781
     (checked_at 2026-12-22T02:06:52Z, mechanical-report.json sha256
@@ -28,7 +29,8 @@ notes: >-
   sorry/axiom/native_decide outside MM345Cert/Challenge.lean). MM345Cert/Challenge.lean (86
   lines) imports only Mathlib; AsStated.lean and StatementCheck.lean prove
   LeapsInBounds.MatMulRank.LowerBound 3 4 5 39 over C directly (matching the reference statement
-  byte-for-byte by Iff.rfl). Uses unmodified Apache-2.0 YangBounds.C425.n425_rank_ge_final
+  byte-for-byte by Iff.rfl). That the Challenge's theorem implies the statement here is also proved in this
+  repository, in LeapsInBounds.Proofs.MatMulRank345Preflight.lowerBound_of_challenge. Uses unmodified Apache-2.0 YangBounds.C425.n425_rank_ge_final
   (32 <= R_K(<4,2,5>)) vendored from Justus42/matmul-rank-n2m at commit
   16e2a5a5cad8e26c9f3200e93440660c2e119ca3 (PALOMAR-2026-12-19-000180; see
   THIRD_PARTY_NOTICES.md). Prior-art disclosure: unverified prose-only exploratory drafts in
