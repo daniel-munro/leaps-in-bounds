@@ -12209,3 +12209,10 @@ hamilton-2026-ramsey-top3:
     proofs on all splits and 30/30 supplemental tautology receipts). Also proves R(B6, B12) <= 37
     purely in Lean 4 and R(3, 20) >= 113 via three 112-vertex triangle-free witnesses.
   added_by: hamiltoneyeinc
+
+barak-2026:
+  string: "M. Barak, Two exact Zarankiewicz numbers: z(13,14;4,4) = 122 and z(14,14;4,4) = 129, Zenodo (2026)."
+  date: "2026-12-19"
+  doi: "https://doi.org/10.5281/zenodo.25423323"
+  added_by: moshe48372
+  notes: "Independently confirmed by Robert Foster by a different exhaustive-search method: https://github.com/capnrob97/zarankiewicz-14x14/tree/2c72b28be4df579899f87761ebc2192569f3e96d"
