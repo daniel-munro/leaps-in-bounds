@@ -1,0 +1,23 @@
+constant: book-ramsey-4-14
+bound: upper
+value: 36
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.BookRamseyRow4.Upper14
+  theorem: LeapsInBounds.Proofs.BookRamseyRow4.book_ramsey_4_14_upper
+submitted_by:
+  github: iFrav
+  name: Ruslan Varfolomeev
+date: 2026-12-22
+notes: >-
+  Found and formalised with AI agents (Claude Opus 5.5 and Claude Fable 5.2 in Claude Code) and
+  ChatGPT (GPT-6.2), directed by Ruslan Varfolomeev. The local argument at a vertex of maximum
+  degree is due to ChatGPT (GPT-6.2). Let u be a vertex of maximum red degree k in a colouring of
+  K_36 with no red B_4 and no blue B_14. A screen of integer inequalities leaves only k = 14. A
+  weighted count of the vertices of the red graph H on N(u), by local degree and degree loss,
+  bounds the total degree loss over H by 5. This rules out triangles, 4-cycles and 5-cycles in H,
+  and gives two adjacent cubic vertices of degree 14. Their double tree is all of H, and H is
+  cubic of girth 6 on 14 vertices: the Heawood graph. Each vertex outside N(u) and u has at most 7
+  red neighbours in H. A kernel check over all 2^14 subsets of the Heawood graph bounds the pairs
+  of neighbours on the same side of such a set, and the mask count from the two-page slack then
+  gives total loss at least 7. Improves the bound 37.

@@ -1,0 +1,23 @@
+constant: book-ramsey-4-12
+bound: upper
+value: 32
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.BookRamseyRow4.Upper12
+  theorem: LeapsInBounds.Proofs.BookRamseyRow4.book_ramsey_4_12_upper
+submitted_by:
+  github: iFrav
+  name: Ruslan Varfolomeev
+date: 2026-12-22
+notes: >-
+  Found and formalised with AI agents (Claude Opus 5.5 and Claude Fable 5.2 in Claude Code) and
+  ChatGPT (GPT-6.2), directed by Ruslan Varfolomeev. The local argument at a vertex of maximum
+  degree is due to ChatGPT (GPT-6.2). Let u be a vertex of maximum red degree k in a colouring of
+  K_32 with no red B_4 and no blue B_12. A screen of integer inequalities (the degree sums of red
+  triangles and of red K_4, the pages of red edges and a rooted row at u) leaves only k = 13. Then
+  the red graph H on N(u) has maximum degree 3, and a weighted count of the vertices of H by local
+  degree and degree loss has total cost at most 54, so the total degree loss is at most 9. This
+  excludes a K_4 in H (a red K_5 with u) and triangles in H, shows that the cubic vertices of degree
+  13 have cubic pages and lie on no 4- or 5-cycle of H, and leaves at most one exceptional vertex.
+  The double tree at a page of such a cubic vertex then needs 14 distinct vertices in H, which has
+  13. All inequalities and case analyses are checked in the kernel. Improves the bound 33.
