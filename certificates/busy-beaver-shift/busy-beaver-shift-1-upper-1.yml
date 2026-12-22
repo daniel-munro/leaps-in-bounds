@@ -1,0 +1,19 @@
+constant: busy-beaver-shift-1
+bound: upper
+value: 1
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.BusyBeaverShift1Upper
+  theorem: LeapsInBounds.Proofs.BusyBeaverShift1Upper.upper
+submitted_by: weiwenlan
+date: 2026-12-22
+notes: >-
+  Lean proof of the trivial bound BB(1) <= 1 (Ludewig, Schult and Wankmuller
+  1983 list it; it isn't a new result). A one-state machine started on a blank
+  tape first reads a blank. If that transition halts, it halts at step 1.
+  Otherwise it stays in its only state and moves one cell in a fixed direction,
+  and every cell from the head onward in that direction is still blank (proved
+  by induction on the number of steps), so it reads a blank and repeats the
+  same transition forever. The proof was written and checked by GitHub Copilot
+  CLI (Claude Opus 5.5), an AI agent, for weiwenlan, who submits
+  it.
