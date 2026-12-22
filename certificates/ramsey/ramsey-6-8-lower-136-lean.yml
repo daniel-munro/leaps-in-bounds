@@ -21,4 +21,6 @@ notes: >-
   blue Tomita peels from 774,145 to 358,308) using the zero-certificate pure-kernel Tomita
   color-class branch-and-bound checker checkAuto3 over 3x45-bit unboxed block-aligned masks (M3)
   with depth-6 binary adjacency lookup trees across 5 shards (Red, B0..B3; Lean 4.36.0, zero
-  sorry, zero native_decide).
+  sorry, zero native_decide). GitHub user sharpbound posted a different 135-vertex graph proving
+  the same bound before we found ours, on 2026-12-17 at 15:39 UTC
+  (https://github.com/beatarxiv/beatarxiv/pull/119).

@@ -21,4 +21,7 @@ notes: >-
   locked barrier-dissolving local surgery, and non-resetting diffusive parallel tempering over
   a Hamming-separated basin pool; on {0, ..., 133} it differs from Cremer's witness on 558 of
   8,911 edges (6.26%) touching 129 of 134 vertices. Also certified by the companion pure-kernel
-  Lean 4 proof ramsey-6-8-lower-136-lean.
+  Lean 4 proof ramsey-6-8-lower-136-lean. GitHub user sharpbound posted a different 135-vertex
+  graph proving the same bound before we found ours, on 2026-12-17 at 15:39 UTC
+  (https://github.com/beatarxiv/beatarxiv/pull/119). It is the first proof of R(6, 8) >= 136
+  that we know of.
