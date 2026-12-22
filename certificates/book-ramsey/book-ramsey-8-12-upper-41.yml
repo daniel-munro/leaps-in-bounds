@@ -10,9 +10,13 @@ submitted_by:
   name: Ruslan Varfolomeev
 date: 2026-12-22
 notes: >-
-  This is the case s = 12 of laserbear's theorem gapFour (#589): R(B_(s-4), B_s) <= 4s - 7 for every
-  s at least 5 other than 70, by a degree and page-deficit identity followed by a parity
-  obstruction. Together with the lower-bound witness by 9vhwud-max (book-ramsey-8-12-lower-41), it
-  gives R(B_8, B_12) = 41. Improves Rousseau and Sheehan (1978), 42. These values were found by AI
-  agents, directed by Ruslan Varfolomeev: Claude Opus 5.5 and Claude Fable 5.2 in Claude Code, and
-  ChatGPT (GPT-6.2 and GPT-6.3 Astra).
+  Applying laserbear's theorem gapFour (#589) at s = 12 gives R(B_8, B_12) <= 41.
+  The theorem gives R(B_(s-4), B_s) <= 4s - 7 for s >= 5 and s != 70.
+  Its proof uses a degree and page-deficit identity, a parity argument and a trace calculation.
+  The witness book-ramsey-8-12-lower-41 by 9vhwud-max (#574) gives the matching lower bound,
+  so R(B_8, B_12) = 41. The previous upper bound in the literature table was 42
+  (Rousseau and Sheehan, 1978). As noted in #574, the upper bound also follows from #203.
+  This is one of two missing upper-bound entries identified in the repository.
+  The missing entries were found and the certificates prepared by AI agents, directed by Ruslan
+  Varfolomeev: Claude Opus 5.5 and Claude Fable 5.2 in Claude Code, and ChatGPT (GPT-6.2 and GPT-6.3
+  Astra).
