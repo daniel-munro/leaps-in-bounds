@@ -8,6 +8,12 @@ The repository's coverings (la-jolla-covering-repository: covers.json in Zenodo 
 
 `formal/LeapsInBounds/Proofs/CoveringDesignSchonheim.lean` proves C(v,k,t) >= schonheim v k t for every v, k and t, with schonheim the iterated bound ceil(v/k ceil((v-1)/(k-1) ...)). The induction is on t, over a ground set `S : Finset α` in any type rather than `Fin v`, so that the blocks through a point x, with x erased, are again a covering design of `S.erase x` with no change of type. Each constant then needs only `lowerBound_of_le_schonheim (by decide)`, which evaluates the bound in the kernel; all of them build in about two seconds.
 
+## Unique supports in a minimum-degree link
+
+When the degree bound is tight, two other points can have identical supports in a link only if their degrees allow it. For (17,9,4) with 27 blocks, at least twelve points have degree fourteen. Each meets every other point seven times. If two columns in the link of a minimum coincide and one represents another minimum, seven blocks contain all three points. Every other block contains at most one of them. Their degrees then require at least 21 more blocks.
+
+This reduces the problem to excluding links with eleven unique supports. It suffices to force a pair of multiplicity five and rule it out. In [the projection](../formal/LeapsInBounds/Proofs/C1794/Project.lean), only the five common rows and two private rows per endpoint matter. A pair with disjoint common supports needs a shared private row on each side. Grouping points by their private rows forces an overlap of four on one side. Complementary supports on the remaining four common rows then give two balanced bipartite graphs, forcing a cross-intersection of six where only five is allowed. This avoids enumerating common row profiles.
+
 ## Pitfalls
 
 - The repository's log enters its starting values as 'JCD article' (Gordon, Kuperberg and Patashnik 1995), dated 1996. Those are the paper's tables, which credit earlier constructions in turn.

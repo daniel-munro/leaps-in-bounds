@@ -1,0 +1,19 @@
+constant: covering-design-17-9-4
+bound: lower
+value: 28
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.C1794
+  theorem: C1794.lower28
+submitted_by: edwares
+date: 2026-12-22
+source: dwares-2026-c1794
+notes: >-
+  Theorem 1 of Dwares gives eleven points with unique supports in the
+  link of a minimum-degree point of any hypothetical 27-block covering.
+  The Lean proof excludes such a link directly. A second-moment count
+  forces a pair occurring five times or two identical columns. Counting
+  intersections rules out the fivefold pair. The remaining cases for
+  identical columns reduce to finite tests on seven rows, checked by
+  the Lean kernel. OpenAI ChatGPT and Codex developed this argument and
+  wrote the formalization.

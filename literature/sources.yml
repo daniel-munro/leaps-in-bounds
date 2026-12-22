@@ -12209,3 +12209,38 @@ hamilton-2026-ramsey-top3:
     proofs on all splits and 30/30 supplemental tautology receipts). Also proves R(B6, B12) <= 37
     purely in Lean 4 and R(3, 20) >= 113 via three 112-vertex triangle-free witnesses.
   added_by: hamiltoneyeinc
+
+ljcr-1997-06-11:
+  string: "La Jolla Covering Repository, covering design added 1997-06-11: C(17,9,4) <= 29."
+  date: "1997-06-11"
+  url: "https://doi.org/10.5281/zenodo.24119701"
+  notes: "The improvement log in coverdata.json records an induced covering from C(18,10,5). No submitter is named."
+  added_by: edwares
+
+belic-1997-06-12:
+  string: "R. Belic, covering design submitted to the La Jolla Covering Repository (1997-06-12): C(17,9,4) <= 28."
+  date: "1997-06-12"
+  url: "https://doi.org/10.5281/zenodo.24119701"
+  notes: "Rade Belic is credited in the improvement log in coverdata.json. The blocks are reproduced in Section 3 of Dwares, Hexagon 2612.05816v1."
+  added_by: edwares
+
+deane-mayer-2026-c1563:
+  string: "Z. Deane-Mayer, C(15,6,3) = 31, GitHub, commit 1b45580 (2026)."
+  date: "2026-11-03"
+  url: "https://github.com/zachmayer/covering-15-6-3/tree/1b45580a8dc3b4d2afa1baac8ba2142571f9f4fb"
+  notes: "The README excludes 30 blocks by classifying point links and checking SAT refutations. Independently confirmed by E. Dwares (Theorem 1, https://hexagonmath.org/2612.05693v1, supplement https://doi.org/10.5281/zenodo.25506934) using maximum pair multiplicity and direct enumeration. Section 1 credits this commit."
+  added_by: edwares
+
+dwares-2026-c1563:
+  string: "E. Dwares, An alternative computer-assisted proof of C(15,6,3) = 31 via maximum pair multiplicity, Hexagon preprint 2612.05693v1 (2026)."
+  date: "2026-12-21"
+  url: "https://hexagonmath.org/2612.05693v1"
+  notes: "Theorem 1 gives an alternative proof of the result reported by Z. Deane-Mayer on 3 November 2026. It uses maximum pair multiplicity and a global least-pattern reduction. Computational supplement: https://doi.org/10.5281/zenodo.25506934."
+  added_by: edwares
+
+dwares-2026-c1794:
+  string: "E. Dwares, The covering number C(17,9,4) is 28, Hexagon preprint 2612.05816v1 (2026)."
+  date: "2026-12-22"
+  url: "https://hexagonmath.org/2612.05816v1"
+  notes: "Theorem 1 excludes 27 blocks using the link of a minimum-degree point. Section 3 reproduces Rade Belic’s 1997 covering. The computational supplement is at https://doi.org/10.5281/zenodo.25512514."
+  added_by: edwares
