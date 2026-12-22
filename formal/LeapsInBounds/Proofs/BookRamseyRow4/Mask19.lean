@@ -111,7 +111,7 @@ theorem no_one_page {x y : Fin 45} (hxy : A x y = 1) (c1 : common A x y = 1) : F
         rw [hK, insert_erase yN, insert_erase xN]
       rw [e, sum_insert (by simp [memK, xy]), sum_insert (by simp [memK]), hux, huy,
         sum_congr rfl (fun m hm => by rw [hKu m hm])]
-      ring
+      simp only [one_mul]; ring
     · intro m _ hm
       have : A u m = 0 := by
         rcases h.binary u m with e | e
