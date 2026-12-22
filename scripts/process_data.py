@@ -24,7 +24,7 @@ import re
 import string
 import yaml
 import csv
-from typing import Any, Callable, Mapping
+from typing import Any, Callable, Mapping, Sequence
 from certificates import (
     FAMILIES,
     GITHUB_USERNAME,
@@ -61,7 +61,7 @@ def load_updates(
     
     # Get all .csv files in updates directory
     updates_dir = pathlib.Path(updates_dir)
-    csv_files = list(updates_dir.glob("*.csv"))
+    csv_files = sorted(updates_dir.glob("*.csv"))
     
     for csv_file in csv_files:
         with open(csv_file, "r", newline='') as file:
@@ -119,6 +119,24 @@ def short_name(name_template: str, params: Mapping[str, Any]) -> str:
     if match := re.search(r"\$[^$]*\$$", name_template):
         return match.group().format(**params)
     return "$" + ", ".join(f"{p} = {v}" for p, v in params.items()) + "$"
+
+
+def order_families(
+    families: Mapping[str, dict[str, Any]],
+    categories: Sequence[Mapping[str, Any]],
+) -> dict[str, dict[str, Any]]:
+    """Put families in the order of categories.yml, which every list of
+    families and constants on the site and in the data follows, and give each
+    its category."""
+    ordered = {}
+    for category in categories:
+        for family_id in category["families"]:
+            if family_id not in families or family_id in ordered:
+                raise ValueError(f"Family {family_id} in categories.yml is unknown or listed twice")
+            ordered[family_id] = families[family_id] | {"category": f"{category['msc']} {category['name']}"}
+    if missing := [f for f in families if f not in ordered]:
+        raise ValueError(f"Families without a category in categories.yml: {', '.join(missing)}")
+    return ordered
 
 
 def get_constants(families: Mapping[str, Mapping[str, Any]]) -> dict[str, dict[str, Any]]:
@@ -610,7 +628,7 @@ def list_certificates(constants: Mapping[str, Mapping[str, Any]]) -> list[dict[s
                 "source": cert.get("source"),
                 "path": cert["path"],
             })
-    rows.sort(key=lambda row: row["id"])
+    # Those with the same date stay in the order of the constants
     rows.sort(key=lambda row: row["date"], reverse=True)
     return rows
 
@@ -764,7 +782,7 @@ def list_discoveries(constants: Mapping[str, Mapping[str, Any]], latest: int = 5
                     "evidence": {"tier": event["evidence"]["tier"], "kind": event["evidence"]["kind"]},
                     "current": i == len(events) - 1,
                 })
-    rows.sort(key=lambda row: (row["constant"], row["bound"]))
+    # Those with the same date stay in the order of the constants
     rows.sort(key=lambda row: row["date"] or "", reverse=True)
     certificate = [row for row in rows if row["discovery_kind"] == "certificate"]
     improved = [row for row in certificate if not row["current"]]
@@ -900,6 +918,8 @@ def write_families(families: dict[str, dict[str, Any]], filename: str) -> None:
 def main() -> None:
     with open("constants/families.yml", "r") as file:
         families = yaml.load(file, Loader=yaml.CSafeLoader)
+    with open("constants/categories.yml", "r") as file:
+        families = order_families(families, yaml.load(file, Loader=yaml.CSafeLoader))
 
     with open("_data/sources.yml", "r") as file:
         sources = yaml.load(file, Loader=yaml.CSafeLoader)
@@ -915,6 +935,9 @@ def main() -> None:
     if out_of_range:
         print(f"Leaving out {len(out_of_range)} literature bounds for constants outside their family's range")
     updates = [u for u in updates if in_range(u["constant"])]
+    # List those with the same date in the order of the families
+    family_order = {family_id: i for i, family_id in enumerate(families)}
+    updates.sort(key=lambda u: (u["date"] is not None, u["date"], family_order[constants[u["constant"]]["family"]]))
     assign_updates_and_values(constants, updates)
 
     # Cache images and update constants with image metadata
@@ -962,13 +985,6 @@ def main() -> None:
 
     # Save constants for download
     write_constants(constants, "_data/constants.yml")
-
-    # Add category to each family
-    with open("constants/categories.yml", "r") as file:
-        categories = yaml.load(file, Loader=yaml.CSafeLoader)
-    for category in categories:
-        for family_id in category["families"]:
-            families[family_id]["category"] = f"{category['msc']} {category['name']}"
 
     # Add statistics to each family, and whether it accepts certificates
     for family_id, family in families.items():

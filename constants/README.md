@@ -9,7 +9,7 @@ This guide is for people and AI agents adding to it, by pull request: extending 
 | File | What it holds |
 | --- | --- |
 | `families.yml` | Each family of constants: its description, parameters, and how its table is drawn. |
-| `categories.yml` | Which MSC2020 category each family is listed under. Every family must be in one. |
+| `categories.yml` | Which MSC2020 category each family is listed under, and the order of families everywhere on the site and in the data. Every family must be in one. |
 | `constants.yml` | Optional metadata for individual constants, such as an image. |
 | `redirects.yml` | Former IDs of renamed constants, so that links to their old pages keep working. |
 
@@ -56,7 +56,7 @@ If you're not sure a family fits, start a [GitHub Discussion](https://github.com
    - `representative_image`: optional, the ID of a constant whose image represents the family.
    - `added_by`: optional, the GitHub username to credit for adding the family (see [Credit](../literature/README.md#credit)).
 
-2. The family in `categories.yml`, under its MSC2020 category, adding the category if needed.
+2. The family in `categories.yml`, under its MSC2020 category, adding the category if needed. Put it next to the families it's most closely related to, not at the end: a category starts with its best-known families, and variants follow the family they vary.
 
 3. Its bounds in [`literature/bounds/<family>.csv`](../literature/README.md), and their sources in `literature/sources.yml`.
 

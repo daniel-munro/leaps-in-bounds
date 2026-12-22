@@ -200,38 +200,73 @@ Families whose witnesses are graphs accept them in [graph6 or sparse6](https://u
 
 ## Families
 
-### Ramsey numbers: `ramsey-{r}-{s}`
+In the order of [`constants/categories.yml`](../constants/categories.yml).
 
-Formal statements are in [`formal/LeapsInBounds/Statements/Ramsey.lean`](../formal/LeapsInBounds/Statements/Ramsey.lean):
+### Busy beaver functions: `busy-beaver-shift-{n}` and `busy-beaver-ones-{n}`
 
-- `LowerBound r s n` means `R(r,s) >= n`: some graph on `n - 1` vertices has no clique of size `r` and no independent set of size `s`.
-- `UpperBound r s n` means `R(r,s) <= n`: every graph on `n` vertices has a clique of size `r` or an independent set of size `s`.
+Formal statements are in [`formal/LeapsInBounds/Statements/BusyBeaver.lean`](../formal/LeapsInBounds/Statements/BusyBeaver.lean). An `n`-state, 2-symbol Turing machine starts on a blank tape, infinite in both directions, and in each state, for each symbol read, writes a symbol, moves left or right, and goes to a state or halts. The halting transition also writes and moves, and counts as a step.
 
-The same file proves that a lower bound never exceeds an upper bound, as a sanity check on the definitions.
+- `ShiftLowerBound n N` means `BB(n) >= N`: some `n`-state machine halts after at least `N` steps.
+- `ShiftUpperBound n N` means `BB(n) <= N`: every `n`-state machine that halts does so within `N` steps.
+- `OnesLowerBound n N` and `OnesUpperBound n N` are the same for `Σ(n)`, the number of 1s on the tape when the machine halts.
 
-Witnesses can certify lower bounds only. A witness for `R(r,s) >= n` is a graph on `n - 1` vertices with no `r`-clique and no independent set of size `s`.
+Witnesses can certify lower bounds only. A witness uses `format: turing-machine`: the machine in the [standard text format](https://wiki.bbchallenge.org/wiki/Standard_TM_Text_Format), such as `1RB1LB_1LA1RZ` for `BB(2) >= 6` and `Σ(2) >= 4`. For each state `A`, `B`, … in turn, separated by `_`, it gives the transitions on reading 0 and 1, each as the symbol to write, the direction (`L` or `R`) and the next state. A next state after the first `n` letters, conventionally `Z` or `H`, halts, and an undefined transition `---` halts as `1RZ` does. The machine starts in state `A`. The checker simulates it, for at most 10⁹ steps, so it can check the 5-state champion (47,176,870 steps) and some older 6- and 7-state machines, but not the current 6- and 7-state champions, which run for far too long to simulate: those need a proof of the machine's behavior, in Lean here or [attested](#attestations).
 
-### Book Ramsey numbers: `book-ramsey-{m}-{n}`
+### Stamp folding and map folding: `stamp-folding-{n}` and `map-folding-{m}-{n}`
 
-Constants are listed with `m <= n`. Formal statements are in [`formal/LeapsInBounds/Statements/BookRamsey.lean`](../formal/LeapsInBounds/Statements/BookRamsey.lean), where `HasBook G m` means the graph `G` contains the book `B_m`: an edge whose ends have at least `m` common neighbors.
+Formal statements are in [`formal/LeapsInBounds/Statements/Folding.lean`](../formal/LeapsInBounds/Statements/Folding.lean). A folding of an `m × n` map, with its cells labeled, is counted by its final stack: the order of the cells from the bottom up. The creases between rows `i` and `i + 1` all end up on one edge of the stack, and those for the next `i` on the opposite edge, and the same for columns. Each crease joins the levels of its two cells, and a stack is a folding exactly when no two creases on the same edge cross: their intervals of levels are nested or disjoint. A strip of `n` stamps is the `1 × n` map.
 
-- `LowerBound m n N` means `R(B_m,B_n) >= N`: some graph `G` on `N - 1` vertices has no `B_m`, and its complement has no `B_n`.
-- `UpperBound m n N` means `R(B_m,B_n) <= N`: every graph on `N` vertices contains `B_m`, or its complement contains `B_n`.
+- `LowerBound m n N` means there are at least `N` foldings of the `m × n` map.
+- `UpperBound m n N` means there are at most `N`.
+- `StampLowerBound n N` and `StampUpperBound n N` are the same for the strip of `n` stamps.
 
-The same file proves that a lower bound never exceeds an upper bound, as a sanity check on the definitions.
+Witnesses can certify lower bounds only. A witness uses `format: stacks`: at least `N` distinct stacks, separated by whitespace, each a folding written as its cells from the bottom up, with the cells numbered from `0` row by row: one character each in base 36, or, for maps of more than 36 cells, two base-36 characters each (such as `000102...18` for 45 cells) or decimal numbers separated by commas (such as `0,1,2,...,44`). For example, `'012 021 102 120 201 210'` for the 6 foldings of 3 stamps. Stacks can repeat; the checker counts the distinct ones by an 8-byte hash of each, so two sharing a hash would only be undercounted. Since the witness lists the foldings, the [size limit](#size-limit) allows counts up to a few hundred thousand in a file: with the stacks sorted, xz compresses them to under a byte each. Larger counts can be given by a [generator](#generators), whose output the checker reads as a stream, so it can print any amount, as long as checking it takes about an hour at most. Checking takes about 2 µs per stack of 15 stamps, on each core, and about 35 µs per stack of a 7 × 18 map written with commas (15 µs with two characters per cell).
 
-Witnesses can certify lower bounds only. A witness for `R(B_m,B_n) >= N` is a graph on `N - 1` vertices, the edges of the first color, in which every edge's ends have fewer than `m` common neighbors, and every non-edge's ends have fewer than `n` common non-neighbors.
+### Minimal superpermutations: `minimal-superpermutation-{n}`
 
-### Van der Waerden numbers: `van-der-waerden-{r}-{k}`
+Formal statements are in [`formal/LeapsInBounds/Statements/Superpermutation.lean`](../formal/LeapsInBounds/Statements/Superpermutation.lean):
 
-Formal statements are in [`formal/LeapsInBounds/Statements/VanDerWaerden.lean`](../formal/LeapsInBounds/Statements/VanDerWaerden.lean):
+- `LowerBound n m` means `L(n) >= m`: every string containing all permutations of `n` symbols has length at least `m`.
+- `UpperBound n m` means `L(n) <= m`: some such string has length at most `m`.
 
-- `LowerBound r k n` means `W(r,k) >= n`: some `r`-coloring of `n - 1` consecutive integers has no monochromatic arithmetic progression of length `k`.
-- `UpperBound r k n` means `W(r,k) <= n`: every `r`-coloring of `n` consecutive integers has one.
+Witnesses can certify upper bounds only. A witness for `L(n) <= m` uses `format: string`: a string of at most `m` symbols from `1` to `n` that contains every permutation of those symbols as a contiguous substring. Symbols past `9` are letters, `a` for 10 and so on (so `n <= 35`). Whitespace and case are ignored.
 
-Witnesses can certify lower bounds only. A witness for `W(r,k) >= n` uses `format: coloring`: a string of `n - 1` colors from `0` to `r - 1`, the colors of consecutive integers, with no monochromatic arithmetic progression of length `k`. See [Colorings](#colorings).
+### Covering designs: `covering-design-{v}-{k}-{t}`
 
-Checking every progression takes about `r n^2 / (2(k - 1))` steps, which limits a coloring to a few million integers. A coloring built from a short block and a base sequence, as in product constructions such as Rabung's or Kim's, can instead be checked by its structure modulo `q`, given as `modulus: q` in the witness. Column `u` is the sequence of colors of `u, u + q, u + 2q, ...`. The checker requires that for each color `c`, the residues `u` whose column uses `c` contain no `k`-term progression in `Z_q` with nonzero difference, which rules out monochromatic progressions whose difference isn't a multiple of `q`. Those whose difference is a multiple of `q` lie in one column, so it then checks the columns of at least `k` integers progression by progression, but only once for each column up to renaming its colors, and not at all for a column that is, up to renaming, the start of a longer one. If the coloring doesn't have this structure, the certificate fails rather than falling back to checking every progression. For example, Kim's product of a block of size `111` and a base sequence of length `103474`, `W(3,10) >= 11485615`, takes about a second this way. The coloring is read as a stream, keeping only the colors each column uses and the distinct columns up to renaming, so a [generator](#generators) can print a coloring of any size this way.
+Formal statements are in [`formal/LeapsInBounds/Statements/CoveringDesign.lean`](../formal/LeapsInBounds/Statements/CoveringDesign.lean). A `(v, k, t)` covering design is a set of `k`-element subsets, called blocks, of `{0, ..., v - 1}` such that every `t`-element subset lies in at least one block.
+
+- `LowerBound v k t m` means `C(v, k, t) >= m`: every such design has at least `m` blocks.
+- `UpperBound v k t m` means `C(v, k, t) <= m`: some such design has at most `m` blocks.
+
+Witnesses can certify upper bounds only. A witness for `C(v, k, t) <= m` uses `format: blocks`: exactly `m` distinct blocks, one per line, each `k` distinct points from `1` to `v` separated by spaces, as in the La Jolla Covering Repository. The checker enumerates the `t`-subsets of each block and checks that they include all `binomial(v, t)` of them, for `v <= 62`. For example, the Fano plane, `C(7, 3, 2) <= 7`:
+
+```
+1 2 3
+1 4 5
+1 6 7
+2 4 6
+2 5 7
+3 4 7
+3 5 6
+```
+
+### Hadamard maximal determinant: `hadamard-maxdet-{n}`
+
+Formal statements are in [`formal/LeapsInBounds/Statements/HadamardMaxdet.lean`](../formal/LeapsInBounds/Statements/HadamardMaxdet.lean):
+
+- `LowerBound n d` means `D(n) >= d`: some `n × n` matrix with entries `±1` has determinant at least `d` in absolute value.
+- `UpperBound n d` means `D(n) <= d`: every `n × n` matrix with entries `±1` has determinant at most `d` in absolute value.
+
+Witnesses can certify lower bounds only. A witness for `D(n) >= d` uses `format: matrix`: `n` rows of `n` characters, `+` for `1` and `-` for `-1`, separated by whitespace. The checker computes the determinant exactly. Since `D(n)` is divisible by `2^(n-1)`, values are often written as `d × 2^(n-1)`, but a certificate's value must be the integer itself. Orrick and Solomon's [maximal determinant database](https://web.archive.org/web/2019/http://www.indiana.edu/~maxdet/) (archived) has a record matrix for most orders below 120, some given as circulant blocks.
+
+### Optimal Golomb rulers: `golomb-ruler-{n}`
+
+Formal statements are in [`formal/LeapsInBounds/Statements/Golomb.lean`](../formal/LeapsInBounds/Statements/Golomb.lean):
+
+- `LowerBound n L` means `G(n) >= L`: every Golomb ruler with `n` marks has two marks at least `L` apart.
+- `UpperBound n L` means `G(n) <= L`: some Golomb ruler with `n` marks has its marks in `0, …, L`.
+
+Witnesses can certify upper bounds only. A witness for `G(n) <= L` uses `format: marks`: `n` distinct integers from `0` to `L`, separated by whitespace or commas, whose pairwise differences are all distinct. For example, `'0 1 4 9 11'` for `G(5) <= 11`.
 
 ### Cages: `cage-{k}-{g}`
 
@@ -299,99 +334,68 @@ It has order `M N` when `r^M = 1 (mod N)`, which is what makes the product assoc
 
 It then searches from the identity alone, which settles the diameter: a Cayley graph is vertex-transitive, since left multiplication by a group element is an automorphism, so every vertex has the same eccentricity. The edges are never built and the search holds one byte of state per element, so it needs about the vertex count in bytes plus a working set of under 300 MB. `MAX_CAYLEY_VERTICES` in `scripts/certificates/graphs.py` refuses more than four billion vertices, which caps any witness in this format at about 4 GB and a few minutes: the largest here, 3,792,687,274 vertices, takes 4.1 GB and four minutes, and 266,149,831 vertices takes 0.54 GB and 12 seconds.
 
-### Minimal superpermutations: `minimal-superpermutation-{n}`
+### Snake-in-the-box and coil-in-the-box: `snake-in-the-box-{n}` and `coil-in-the-box-{n}`
 
-Formal statements are in [`formal/LeapsInBounds/Statements/Superpermutation.lean`](../formal/LeapsInBounds/Statements/Superpermutation.lean):
+Formal statements are in [`formal/LeapsInBounds/Statements/SnakeInTheBox.lean`](../formal/LeapsInBounds/Statements/SnakeInTheBox.lean). The vertices of the hypercube `Q_n` are the binary vectors of length `n`, two of them adjacent if they differ in one coordinate. A snake is an induced path in `Q_n` (its vertices are adjacent only when consecutive), and a coil is an induced cycle. Lengths count edges.
 
-- `LowerBound n m` means `L(n) >= m`: every string containing all permutations of `n` symbols has length at least `m`.
-- `UpperBound n m` means `L(n) <= m`: some such string has length at most `m`.
+- `LowerBound n L` means some snake in `Q_n` has length at least `L`.
+- `UpperBound n L` means every snake in `Q_n` has length at most `L`.
+- `CoilLowerBound n L` and `CoilUpperBound n L` are the same for coils.
 
-Witnesses can certify upper bounds only. A witness for `L(n) <= m` uses `format: string`: a string of at most `m` symbols from `1` to `n` that contains every permutation of those symbols as a contiguous substring. Symbols past `9` are letters, `a` for 10 and so on (so `n <= 35`). Whitespace and case are ignored.
+Witnesses can certify lower bounds only. A witness for a snake or coil of length `L` uses `format: transitions`: its transition sequence, the `L` coordinates (from `0` to `n - 1`) that change along its edges in order, starting from the vertex `0`. Each coordinate is one character, in base 36 (`0` to `9`, then `a` to `z`, so `n <= 36`), and whitespace is ignored. A coil's transitions must lead back to `0`. For example, `'0120'` for a snake of length 4 in `Q_3` (`000`, `001`, `011`, `111`, `110`), or `'012012'` for a coil of length 6.
 
-### Kissing numbers: `kissing-number-{n}`
+### Zarankiewicz numbers: `zarankiewicz-{n}-{t}`
 
-Formal statements are in [`formal/LeapsInBounds/Statements/KissingNumber.lean`](../formal/LeapsInBounds/Statements/KissingNumber.lean):
+Formal statements are in [`formal/LeapsInBounds/Statements/Zarankiewicz.lean`](../formal/LeapsInBounds/Statements/Zarankiewicz.lean). `z(n; t)` is the largest number of 1s in an `n × n` matrix of 0s and 1s with no `t × t` submatrix of 1s, on any `t` rows and any `t` columns.
 
-- `LowerBound n k` means `τ(n) >= k`: some `k` unit vectors in `ℝⁿ` are at distance at least 1 from each other (so unit spheres centered at twice these vectors touch the unit sphere at the origin without overlapping).
-- `UpperBound n k` means `τ(n) <= k`: every such set of unit vectors has at most `k` vectors.
+- `LowerBound n t k` means `z(n; t) >= k`: some such matrix has at least `k` 1s.
+- `UpperBound n t k` means `z(n; t) <= k`: every such matrix has at most `k` 1s.
 
-Witnesses can certify lower bounds only. A witness for `τ(n) >= k` uses `format: vectors`: `k` integer vectors, one per line with whitespace-separated entries, all with the same squared norm `N`, spanning a space of dimension at most `n` (they can have more than `n` coordinates), with every inner product between two of them at most `N / 2`. Normalized, these are unit vectors at angles of at least 60°, which is the same condition.
-
-Large symmetric configurations can be given as a few seed vectors and a list of `symmetries`: signed permutations of the coordinates, each written as a list `s` of the numbers `±1` to `±m` in some order, mapping `x` to the vector whose `i`-th entry is `sign(s[i]) * x[|s[i]|]`. The configuration is then every image of the seeds under repeated symmetries, and must have exactly `k` vectors. The symmetries don't need to be symmetries of anything in particular: the checker only uses them to generate the vectors. For example, the 240 roots of `E_8` (scaled by 2):
-
-```yaml
-witness:
-  format: vectors
-  data: |
-    2 2 0 0 0 0 0 0
-    1 1 1 1 1 1 1 1
-  symmetries:
-  - [2, 1, 3, 4, 5, 6, 7, 8]     # swap the first two coordinates
-  - [2, 3, 4, 5, 6, 7, 8, 1]     # cycle the coordinates
-  - [-1, -2, 3, 4, 5, 6, 7, 8]   # negate the first two coordinates
-```
-
-### Packing unit squares in a square: `square-packing-in-square-{n}`
-
-Formal statements are in [`formal/LeapsInBounds/Statements/SquarePacking.lean`](../formal/LeapsInBounds/Statements/SquarePacking.lean). A unit square is the image of `[0, 1]²` under an isometry of the plane, and a packing of `n` of them in `[0, s]²` has pairwise disjoint interiors.
-
-- `SqrtLowerBound n m` means `s(n) >= √m`: no packing of `n` unit squares fits in a square of side less than `√m`.
-- `SqrtUpperBound n m` means `s(n) <= √m`: `n` unit squares can be packed in a square of side `√m`.
-
-Values can be integers `k` (proving the statement with `m = k²`) or square roots written `'\sqrt{m}'`, with `m` not a perfect square. Only Lean proofs are accepted so far.
-
-### Packing unit circles in an equilateral triangle: `circle-in-equilateral-{n}`
-
-Formal statements are in [`formal/LeapsInBounds/Statements/CircleInTriangle.lean`](../formal/LeapsInBounds/Statements/CircleInTriangle.lean). A packing of `n` unit circles in the equilateral triangle with vertices `(0, 0)`, `(s, 0)` and `(s / 2, s√3 / 2)` places `n` closed unit disks inside it with pairwise disjoint interiors.
-
-- `RadicalLowerBound n terms d` means `s(n) >= radical terms d`: no packing of `n` unit circles fits in an equilateral triangle of smaller side.
-- `RadicalUpperBound n terms d` means `s(n) <= radical terms d`: `n` unit circles can be packed in an equilateral triangle of that side.
-
-Values are sums of rational multiples of square roots, written in LaTeX as a sum of terms `a`, `a\sqrt{m}` or `\frac{a\sqrt{m}}{b}` (each with an optional sign, and `a` optional before a square root), such as `'4+2\sqrt{3}+\frac{4\sqrt{6}}{3}'`. In Lean, `radical terms d` (from [`Radical.lean`](../formal/LeapsInBounds/Statements/Radical.lean)) is the real number `(c₁ √m₁ + ⋯ + cₖ √mₖ) / d` for `terms = [(c₁, m₁), …, (cₖ, mₖ)]`. The checker rewrites the value with squarefree `mᵢ` in increasing order (`1` for the rational part), integer `cᵢ`, and `d` the least common denominator, so that value must be proved as `RadicalLowerBound n [(12, 1), (6, 3), (4, 6)] 3` or `RadicalUpperBound n [(12, 1), (6, 3), (4, 6)] 3`.
-
-Witnesses can certify upper bounds only. A witness for `s(n) <= v` uses `format: points`: the `n` centers in the triangle above with `s = v`, one per line as `x, y`, with coordinates in the same form as values. The checker decides exactly, without rounding, that each center is at distance at least 1 from each side of the triangle and at least 2 from the other centers, so circles can touch each other and the sides. For example, 4 circles in a triangle of side `4√3`:
+Witnesses can certify lower bounds only. A witness for `z(n; t) >= k` uses `format: matrix`: `n` rows of `n` digits `0` or `1`, separated by whitespace, with exactly `k` 1s, no `t` rows of which share `t` columns of 1s. For example, `z(3; 2) >= 6`:
 
 ```yaml
 witness:
-  format: points
+  format: matrix
   data: |
-    \sqrt{3}, 1
-    3\sqrt{3}, 1
-    2\sqrt{3}, 2
-    2\sqrt{3}, 4
+    110
+    101
+    011
 ```
 
-### Packing unit circles in a square: `circle-in-square-{n}`
+The checker chooses rows in increasing order, keeping the columns they share, and abandons a choice once fewer than `t` columns remain.
 
-Formal statements are in [`formal/LeapsInBounds/Statements/CircleInSquare.lean`](../formal/LeapsInBounds/Statements/CircleInSquare.lean). A packing of `n` unit circles in the square `[0, s]²` places `n` closed unit disks inside it with pairwise disjoint interiors.
+### Book Ramsey numbers: `book-ramsey-{m}-{n}`
 
-- `RadicalLowerBound n terms d` means `s(n) >= radical terms d`: no packing of `n` unit circles fits in a square of smaller side.
-- `RadicalUpperBound n terms d` means `s(n) <= radical terms d`: `n` unit circles can be packed in a square of that side.
+Constants are listed with `m <= n`. Formal statements are in [`formal/LeapsInBounds/Statements/BookRamsey.lean`](../formal/LeapsInBounds/Statements/BookRamsey.lean), where `HasBook G m` means the graph `G` contains the book `B_m`: an edge whose ends have at least `m` common neighbors.
 
-Values are written as for [circle packing in a triangle](#packing-unit-circles-in-an-equilateral-triangle-circle-in-equilateral-n), and can also be decimals, such as `'6.747443'` (quoted, so that it's read as text).
+- `LowerBound m n N` means `R(B_m,B_n) >= N`: some graph `G` on `N - 1` vertices has no `B_m`, and its complement has no `B_n`.
+- `UpperBound m n N` means `R(B_m,B_n) <= N`: every graph on `N` vertices contains `B_m`, or its complement contains `B_n`.
 
-Witnesses can certify upper bounds only. A witness for `s(n) <= v` uses `format: points`: the `n` centers, one per line as `x, y`, with coordinates in the same form as values. The checker decides exactly, without rounding, that each center lies in `[1, v - 1]²` and is at distance at least 2 from the other centers. Most optimal packings have sides that aren't sums of square roots; for these, a witness can round the centers to decimals and the side up, certifying a value just above the optimum.
+The same file proves that a lower bound never exceeds an upper bound, as a sanity check on the definitions.
 
-### Packing unit circles in a circle: `circle-in-circle-{n}`
+Witnesses can certify lower bounds only. A witness for `R(B_m,B_n) >= N` is a graph on `N - 1` vertices, the edges of the first color, in which every edge's ends have fewer than `m` common neighbors, and every non-edge's ends have fewer than `n` common non-neighbors.
 
-Formal statements are in [`formal/LeapsInBounds/Statements/CircleInCircle.lean`](../formal/LeapsInBounds/Statements/CircleInCircle.lean). A packing of `n` unit circles in a circle of radius `R` places `n` closed unit disks inside the closed disk of radius `R` centered at the origin, with pairwise disjoint interiors.
+### Ramsey numbers: `ramsey-{r}-{s}`
 
-- `RadicalLowerBound n terms d` means `R(n) >= radical terms d`: no packing of `n` unit circles fits in a circle of smaller radius.
-- `RadicalUpperBound n terms d` means `R(n) <= radical terms d`: `n` unit circles can be packed in a circle of that radius.
+Formal statements are in [`formal/LeapsInBounds/Statements/Ramsey.lean`](../formal/LeapsInBounds/Statements/Ramsey.lean):
 
-Values are written as for [circle packing in a square](#packing-unit-circles-in-a-square-circle-in-square-n), including decimals. Sources such as Packomania often give `r(n) = 1/R(n)`, the radius of `n` equal circles in a unit circle.
+- `LowerBound r s n` means `R(r,s) >= n`: some graph on `n - 1` vertices has no clique of size `r` and no independent set of size `s`.
+- `UpperBound r s n` means `R(r,s) <= n`: every graph on `n` vertices has a clique of size `r` or an independent set of size `s`.
 
-Witnesses can certify upper bounds only. A witness for `R(n) <= v` uses `format: points`: the `n` centers, one per line as `x, y`, with coordinates in the same form as values. The checker decides exactly, without rounding, that each center is at distance at most `v - 1` from the origin and at least 2 from the other centers. As for the square, a witness for a packing whose radius isn't a sum of square roots can round the centers to decimals and the radius up.
+The same file proves that a lower bound never exceeds an upper bound, as a sanity check on the definitions.
 
-### Schur numbers: `schur-{k}` and `weak-schur-{k}`
+Witnesses can certify lower bounds only. A witness for `R(r,s) >= n` is a graph on `n - 1` vertices with no `r`-clique and no independent set of size `s`.
 
-Formal statements are in [`formal/LeapsInBounds/Statements/Schur.lean`](../formal/LeapsInBounds/Statements/Schur.lean):
+### Three-color Ramsey numbers: `three-color-ramsey-{r}-{s}-{t}`
 
-- `LowerBound k n` means `S(k) >= n`: some `k`-coloring of `1, …, n` has no monochromatic solution to `x + y = z` (with `x = y` allowed).
-- `UpperBound k n` means `S(k) <= n`: every `k`-coloring of `1, …, n + 1` has one.
-- `WeakLowerBound k n` and `WeakUpperBound k n` are the same for the weak Schur number `WS(k)`, counting only solutions with `x ≠ y`.
+Formal statements are in [`formal/LeapsInBounds/Statements/ThreeColorRamsey.lean`](../formal/LeapsInBounds/Statements/ThreeColorRamsey.lean), where an edge coloring of `K_n` is a function `c : Fin n → Fin n → Fin 3`, with `c a b` the color of the edge between `a < b`:
 
-Witnesses can certify lower bounds only. A witness for `S(k) >= n` or `WS(k) >= n` uses `format: coloring`: a string of `n` colors from `0` to `k - 1`, the colors of `1, …, n`, with no monochromatic solution. See [Colorings](#colorings).
+- `LowerBound r s t n` means `R(r,s,t) >= n`: some coloring of the edges of `K_{n - 1}` with colors `0`, `1` and `2` has no `K_r` in color `0`, no `K_s` in color `1` and no `K_t` in color `2`.
+- `UpperBound r s t n` means `R(r,s,t) <= n`: every such coloring of the edges of `K_n` has one of them.
+
+Constants are listed with `r <= s <= t`, so a witness gives color `0` to the edges avoiding the smallest clique and color `2` to those avoiding the largest.
+
+Witnesses can certify lower bounds only. A witness for `R(r,s,t) >= n` uses `format: edge-coloring`: a string of `(n - 1)(n - 2) / 2` colors from `0` to `2`, those of the edges `(0, 1), (0, 2), …, (0, n - 2), (1, 2), …, (n - 3, n - 2)` of `K_{n - 1}` in that order, with no `K_r` in color `0`, no `K_s` in color `1` and no `K_t` in color `2`. The checker searches each color class for cliques as for [Ramsey numbers](#ramsey-numbers-ramsey-r-s), which is fastest when the coloring is circulant: when the edge between `u` and `v` has a color that depends only on `|u - v| mod (n - 1)`.
 
 ### Multicolor Ramsey numbers for triangles: `multicolor-ramsey-triangle-{k}`
 
@@ -404,6 +408,43 @@ Witnesses can certify lower bounds only. A witness for `R_k(3) >= n` is a colori
 
 - `format: edge-coloring`: a string of `(n - 1)(n - 2) / 2` colors, those of the edges `(0, 1), (0, 2), …, (0, n - 2), (1, 2), …, (n - 3, n - 2)` in that order, with no monochromatic triangle.
 - `format: coloring`: a string of `n - 2` colors, those of the differences `1, …, n - 2`, where the edge between `u` and `v` gets the color of `|u - v|`. A triangle `a < b < d` is monochromatic when `b - a`, `d - b` and their sum `d - a` have the same color, so this is a Schur coloring of `1, …, n - 2`, and a witness for `S(k) >= n - 2` is also one for `R_k(3) >= n`.
+
+### Ramsey multiplicity constants: `ramsey-multiplicity-{t}`
+
+Formal statements are in [`formal/LeapsInBounds/Statements/RamseyMultiplicity.lean`](../formal/LeapsInBounds/Statements/RamseyMultiplicity.lean), for values that are sums of rational multiples of square roots, as for [the minimum overlap problem](#erdős-minimum-overlap-problem-minimum-overlap):
+
+- `RadicalLowerBound t terms d` means `c_t >= a`, for `a = radical terms d`: for each `ε > 0`, every red/blue coloring of `K_n` with `n` large enough has at least `(a - ε) C(n, t)` monochromatic `K_t`.
+- `RadicalUpperBound t terms d` means `c_t <= a`: for each `ε > 0`, there are colorings of `K_n` with at most `(a + ε) C(n, t)` of them for arbitrarily large `n`.
+
+Witnesses can certify upper bounds only. A witness is a red/blue coloring of a finite complete graph, with loops, or more generally a step graphon: `n` parts of equal weight, with a red density `q(x, y)` between parts `x` and `y`, the diagonal included. Coloring each edge of `K_N`, with its vertices spread evenly over the parts, red with probability `q` gives an expected `c_t(q) C(N, t)` monochromatic `K_t` as `N → ∞`, where
+
+`c_t(q) = n^-t ∑ ∏ q(x_i, x_j) + ∏ (1 - q(x_i, x_j))`,
+
+summing over all maps `x` from `{1, …, t}` to the parts (not only injective ones), with products over the pairs `i < j`. The checker computes it exactly. Two formats are accepted:
+
+- `format: graph6`: a graph on `n` vertices in graph6, its edges red and its non-edges blue, with blue inside each part (the diagonal). The constructions of Parczyk, Pokutta, Spiegel and Szabó are of this kind.
+- `format: cayley`: a step graphon on an abelian group `Z_{m_1} × … × Z_{m_k}`, with `q(x, y)` depending only on `y - x`. The first line gives `m_1 … m_k`, separated by spaces, and each further line a group element, its coordinates separated by commas, followed by its red density (an integer, decimal or fraction `a/b` in `(0, 1]`, `1` if omitted). Unlisted elements have red density 0, an element and its inverse must have the same density, and the identity gives the diagonal. Text after `#` is ignored. For example, a red clique inside each part of a blow-up of the 5-cycle, with red between neighbors:
+
+  ```
+  5
+  0
+  1
+  4
+  ```
+
+  Checking takes time about `n^(t-2)` for `0/1` densities, and `n^(t-1)` otherwise; a few minutes for `t = 7` on `Z_2^10` with `0/1` densities, but much longer with fractional ones.
+
+Most records since 2026 are step graphons with thousands of parts that aren't Cayley, which are too slow to check here (see [`blocked.yml`](blocked.yml)). Lower bounds need Lean proofs.
+
+### Schur numbers: `schur-{k}` and `weak-schur-{k}`
+
+Formal statements are in [`formal/LeapsInBounds/Statements/Schur.lean`](../formal/LeapsInBounds/Statements/Schur.lean):
+
+- `LowerBound k n` means `S(k) >= n`: some `k`-coloring of `1, …, n` has no monochromatic solution to `x + y = z` (with `x = y` allowed).
+- `UpperBound k n` means `S(k) <= n`: every `k`-coloring of `1, …, n + 1` has one.
+- `WeakLowerBound k n` and `WeakUpperBound k n` are the same for the weak Schur number `WS(k)`, counting only solutions with `x ≠ y`.
+
+Witnesses can certify lower bounds only. A witness for `S(k) >= n` or `WS(k) >= n` uses `format: coloring`: a string of `n` colors from `0` to `k - 1`, the colors of `1, …, n`, with no monochromatic solution. See [Colorings](#colorings).
 
 ### Finite unions numbers: `finite-unions-{m}-{k}`
 
@@ -432,25 +473,342 @@ witness:
   data: '001011101111110'
 ```
 
-### Three-color Ramsey numbers: `three-color-ramsey-{r}-{s}-{t}`
+### Van der Waerden numbers: `van-der-waerden-{r}-{k}`
 
-Formal statements are in [`formal/LeapsInBounds/Statements/ThreeColorRamsey.lean`](../formal/LeapsInBounds/Statements/ThreeColorRamsey.lean), where an edge coloring of `K_n` is a function `c : Fin n → Fin n → Fin 3`, with `c a b` the color of the edge between `a < b`:
+Formal statements are in [`formal/LeapsInBounds/Statements/VanDerWaerden.lean`](../formal/LeapsInBounds/Statements/VanDerWaerden.lean):
 
-- `LowerBound r s t n` means `R(r,s,t) >= n`: some coloring of the edges of `K_{n - 1}` with colors `0`, `1` and `2` has no `K_r` in color `0`, no `K_s` in color `1` and no `K_t` in color `2`.
-- `UpperBound r s t n` means `R(r,s,t) <= n`: every such coloring of the edges of `K_n` has one of them.
+- `LowerBound r k n` means `W(r,k) >= n`: some `r`-coloring of `n - 1` consecutive integers has no monochromatic arithmetic progression of length `k`.
+- `UpperBound r k n` means `W(r,k) <= n`: every `r`-coloring of `n` consecutive integers has one.
 
-Constants are listed with `r <= s <= t`, so a witness gives color `0` to the edges avoiding the smallest clique and color `2` to those avoiding the largest.
+Witnesses can certify lower bounds only. A witness for `W(r,k) >= n` uses `format: coloring`: a string of `n - 1` colors from `0` to `r - 1`, the colors of consecutive integers, with no monochromatic arithmetic progression of length `k`. See [Colorings](#colorings).
 
-Witnesses can certify lower bounds only. A witness for `R(r,s,t) >= n` uses `format: edge-coloring`: a string of `(n - 1)(n - 2) / 2` colors from `0` to `2`, those of the edges `(0, 1), (0, 2), …, (0, n - 2), (1, 2), …, (n - 3, n - 2)` of `K_{n - 1}` in that order, with no `K_r` in color `0`, no `K_s` in color `1` and no `K_t` in color `2`. The checker searches each color class for cliques as for [Ramsey numbers](#ramsey-numbers-ramsey-r-s), which is fastest when the coloring is circulant: when the edge between `u` and `v` has a color that depends only on `|u - v| mod (n - 1)`.
+Checking every progression takes about `r n^2 / (2(k - 1))` steps, which limits a coloring to a few million integers. A coloring built from a short block and a base sequence, as in product constructions such as Rabung's or Kim's, can instead be checked by its structure modulo `q`, given as `modulus: q` in the witness. Column `u` is the sequence of colors of `u, u + q, u + 2q, ...`. The checker requires that for each color `c`, the residues `u` whose column uses `c` contain no `k`-term progression in `Z_q` with nonzero difference, which rules out monochromatic progressions whose difference isn't a multiple of `q`. Those whose difference is a multiple of `q` lie in one column, so it then checks the columns of at least `k` integers progression by progression, but only once for each column up to renaming its colors, and not at all for a column that is, up to renaming, the start of a longer one. If the coloring doesn't have this structure, the certificate fails rather than falling back to checking every progression. For example, Kim's product of a block of size `111` and a base sequence of length `103474`, `W(3,10) >= 11485615`, takes about a second this way. The coloring is read as a stream, keeping only the colors each column uses and the distinct columns up to renaming, so a [generator](#generators) can print a coloring of any size this way.
 
-### Optimal Golomb rulers: `golomb-ruler-{n}`
+### Erdős minimum overlap problem: `minimum-overlap`
 
-Formal statements are in [`formal/LeapsInBounds/Statements/Golomb.lean`](../formal/LeapsInBounds/Statements/Golomb.lean):
+Formal statements are in [`formal/LeapsInBounds/Statements/MinimumOverlap.lean`](../formal/LeapsInBounds/Statements/MinimumOverlap.lean), for the continuous form of the problem, whose infimum is `lim M(n)/n` (Swinnerton-Dyer, in Haugland 1996). A function `h` is admissible if it's measurable, with values in `[0, 1]`, zero outside `[0, 2]` and integral 1, and its overlap at a shift `s` is `∫ h(t) (1_{[0, 2]}(t + s) - h(t + s)) dt`:
 
-- `LowerBound n L` means `G(n) >= L`: every Golomb ruler with `n` marks has two marks at least `L` apart.
-- `UpperBound n L` means `G(n) <= L`: some Golomb ruler with `n` marks has its marks in `0, …, L`.
+- `RadicalLowerBound terms d` means `μ >= radical terms d`: every admissible `h` has an overlap at least that large at some shift.
+- `RadicalUpperBound terms d` means `μ <= radical terms d`: some admissible `h` has an overlap at most that large at every shift.
 
-Witnesses can certify upper bounds only. A witness for `G(n) <= L` uses `format: marks`: `n` distinct integers from `0` to `L`, separated by whitespace or commas, whose pairwise differences are all distinct. For example, `'0 1 4 9 11'` for `G(5) <= 11`.
+Values are written as for disk covering, such as `'0.380924'`.
+
+Witnesses can certify upper bounds only. A witness uses `format: steps`: the heights of a step function on `N` equal steps of `[0, 2]`, separated by whitespace or commas, each an integer, a decimal or a fraction `a/b` in `[0, 1]`, summing to exactly `N/2`, so that the integral is 1. Published step functions are often given in floating point, whose sum is off by a rounding error, which has to be added to one step. The overlap of two step functions on the same grid is linear between multiples of the step width, so the checker computes it exactly at each of them, `(2/N) ∑ h_i (1 - h_{i+j})`, with one product of large integers, and compares the largest with the bound. Lower bounds need a Lean proof.
+
+### The de Bruijn–Newman constant: `debruijn-newman`
+
+Formal statements are in [`formal/LeapsInBounds/Statements/DeBruijnNewman.lean`](../formal/LeapsInBounds/Statements/DeBruijnNewman.lean), in terms of the zeros of `H(t, z)`:
+
+- `RadicalLowerBound terms d` means `Λ >= radical terms d`: for every `t` below it, `H(t, ·)` has a zero that isn't real.
+- `RadicalUpperBound terms d` means `Λ <= radical terms d`: for every `t` at least it, every zero of `H(t, ·)` is real.
+
+Values are written as for disk covering, such as `'0.2'` or `-50`. Only Lean proofs are accepted, here or attested.
+
+### Narrow admissible tuples: `admissible-tuple-{k}`
+
+Formal statements are in [`formal/LeapsInBounds/Statements/AdmissibleTuple.lean`](../formal/LeapsInBounds/Statements/AdmissibleTuple.lean). A set of natural numbers is admissible if, for every prime `p`, some residue class modulo `p` contains none of them:
+
+- `LowerBound k L` means `H(k) >= L`: every admissible set of `k` natural numbers has two elements at least `L` apart.
+- `UpperBound k L` means `H(k) <= L`: some admissible set of `k` natural numbers lies in `0, …, L`.
+
+Witnesses can certify upper bounds only. A witness for `H(k) <= L` uses `format: tuple`: `k` distinct integers from `0` to `L`, separated by whitespace or commas, that miss a residue class modulo every prime `p <= k` (larger primes can't be covered by `k` integers). For example, `'0 2 6 8 12'` for `H(5) <= 12`. Andrew Sutherland's [database of narrow admissible tuples](https://math.mit.edu/~primegaps/) has the narrowest known tuple for every `k <= 5000`.
+
+### Autoconvolution and autocorrelation constants: `autoconvolution-supremum`, `barnard-steinerberger` and `signed-autoconvolution-supremum`
+
+Formal statements are in [`formal/LeapsInBounds/Statements/Autocorrelation.lean`](../formal/LeapsInBounds/Statements/Autocorrelation.lean), one namespace for each constant (`AutoconvolutionSupremum`, `BarnardSteinerberger` and `SignedAutoconvolutionSupremum`), with `RadicalLowerBound terms d` and `RadicalUpperBound terms d` as for [the minimum overlap problem](#erdős-minimum-overlap-problem-minimum-overlap). The functions are square-integrable with integral 1, which doesn't change the constants. With `(f * f)(t) = ∫ f(t - x) f(x) dx`:
+
+- `autoconvolution-supremum` (Tao's 1a): `f` is nonnegative and zero outside `[-1/4, 1/4]`. A lower bound `a` means every such `f` has `(f * f)(t) >= a` for some `t`, and an upper bound means some such `f` has `(f * f)(t) <= a` for all `t`.
+- `signed-autoconvolution-supremum` (Tao's 1d): the same with `f` of either sign and `|(f * f)(t)|`.
+- `barnard-steinerberger` (Tao's 1c): `f` is nonnegative, with no constraint on its support. A lower bound `a` means some such `f` has `∫ f(x) f(x + t) dx >= a` for every `t` in `[0, 1]`, and an upper bound means every such `f` has `∫ f(x) f(x + t) dx <= a` for some `t` in `[0, 1]`.
+
+Values are written as for disk covering, such as `'1.5029'`.
+
+Witnesses can certify the upper bounds of the two autoconvolution constants and the lower bound of the Barnard–Steinerberger constant. A witness gives the heights of a step function in one of three formats:
+
+- `format: steps`: separated by whitespace or commas, each an integer, a decimal or a fraction `a/b`.
+- `format: json`: a JSON list of numbers, at the path given by `key` if the list is inside an object (such as `key: values`, or keys separated by dots). Integers are read exactly, and other numbers as the binary64 numbers they denote, each as an exact rational, which is how most published step functions are scored.
+- `format: i64le`: signed 64-bit little-endian integers, with nothing else in the file.
+
+The heights' scale doesn't matter, since the checker divides by `(∫ f)^2`, so integer heights are fine. JSON and binary witnesses are mostly larger published ones, beyond the [size limit](#size-limit), [attested](#attestations) with the checker here on the file as published. For the autoconvolution constants, the `N` heights are on `N` equal steps of `[-1/4, 1/4]`, nonnegative for `autoconvolution-supremum` and of either sign, with a nonzero sum, for `signed-autoconvolution-supremum`. The autoconvolution of a step function is linear between multiples of the step width `1/(2N)`, so its largest value, or largest absolute value, is at one of them, where the ratio is `2N c_k / S^2`, with `c_k = ∑_{i+j=k} v_i v_j` and `S` the sum of the heights. For `barnard-steinerberger`, the witness also gives `cells_per_unit: K`, and the heights, nonnegative, are on the steps `[i/K, (i+1)/K)` for `i = 0, 1, …`, which can extend past 1. The autocorrelation is linear between multiples of `1/K`, so its least value on `[0, 1]` is at one of the shifts `j/K` with `0 <= j <= K`, where the ratio is `K A_j / S^2`, with `A_j = ∑_i v_i v_{i+j}`. The checker computes all the `c_k` or `A_j` exactly, with one product of large integers (three for heights of both signs). The other sides need Lean proofs.
+
+### The moving sofa constant: `moving-sofa`
+
+Formal statements are in [`formal/LeapsInBounds/Statements/MovingSofa.lean`](../formal/LeapsInBounds/Statements/MovingSofa.lean):
+
+- `RadicalLowerBound terms d` means the constant is at least `radical terms d`: some connected shape of at least that area moves around the corner of the hallway of width 1, by a continuous family of rotations and translations.
+- `RadicalUpperBound terms d` means it's at most `radical terms d`: every such shape has at most that area.
+
+Values are written as for disk covering, such as `'2.37'`. Only Lean proofs are accepted, here or attested.
+
+### Cap sets: `cap-set-{n}`
+
+Formal statements are in [`formal/LeapsInBounds/Statements/CapSet.lean`](../formal/LeapsInBounds/Statements/CapSet.lean). A cap set is a set of points in `F_3^n` with no three on a line. Three distinct points `x`, `y`, `z` are on a line exactly when `x + y + z = 0`.
+
+- `LowerBound n L` means `r(n) >= L`: some cap set in `F_3^n` has at least `L` points.
+- `UpperBound n L` means `r(n) <= L`: every cap set in `F_3^n` has at most `L` points.
+
+Witnesses can certify lower bounds only. A witness for `r(n) >= L` uses `format: points`: `L` distinct points, separated by whitespace, each written as its `n` coordinates, digits from `0` to `2` with nothing between them. For example, `'00 01 10 11'` for `r(2) >= 4`.
+
+### Sphere packing densities: `sphere-packing-{n}`
+
+Formal statements are in [`formal/LeapsInBounds/Statements/SpherePacking.lean`](../formal/LeapsInBounds/Statements/SpherePacking.lean). A packing is a set of centers of unit balls, any two at distance at least 2, and its density is the `limsup`, as `R → ∞`, of the fraction of the ball of radius `R` about the origin that the balls cover:
+
+- `RadicalLowerBound n terms d` means `Δₙ >= radical terms d`: some packing in `ℝⁿ` has at least that density.
+- `RadicalUpperBound n terms d` means `Δₙ <= radical terms d`: every packing in `ℝⁿ` has at most that density.
+
+Values are written as for disk covering, such as `'0.2536695079'` or `1`.
+
+Witnesses can certify lower bounds only, at a rational density. A witness for `Δₙ >= a` uses `format: periodic`: a periodic packing, the union of `N` translates `x₁ + Λ, …, x_N + Λ` of a lattice `Λ`. Its `data` (or `file`) gives the `n` rows of the Gram matrix of a basis of `Λ`, then, unless `N = 1`, a line `translates` and the `N` translation vectors in coordinates relative to that basis, one per line. Entries are rational (integers, decimals or fractions `a/b`), separated by whitespace. `min_norm` is a rational `m` such that every two centers are at squared distance at least `m`. The packing's density is then at least `N · vol(B) · (√m / 2)ⁿ / √det G`, where `vol(B)` is the volume of the unit ball. For example, the `E_8` root lattice:
+
+```yaml
+witness:
+  format: periodic
+  min_norm: 2
+  data: |
+    2 -1 1 -1 -1 1 1 -1
+    -1 2 0 0 1 -1 -1 0
+    1 0 2 0 -1 0 0 -1
+    -1 0 0 2 0 -1 -1 0
+    -1 1 -1 0 2 -1 0 0
+    1 -1 0 -1 -1 2 1 0
+    1 -1 0 -1 0 1 2 0
+    -1 0 -1 0 0 0 0 2
+```
+
+The checker finds every lattice vector `v` with `vᵀ G v < m`, and every `xᵢ - xⱼ + v` that short, by a Fincke–Pohst enumeration in floating point, widened by far more than its rounding error, and checks each candidate exactly. It bounds the density below with interval arithmetic. The density of an optimal packing involves `π`, so round it down, in the tenth significant figure, say. Henry Cohn's [table of sphere packing density bounds](https://cohn.mit.edu/sphere-packing/) links to its data at [MIT DSpace](https://dspace.mit.edu/handle/1721.1/153311), including `recordpackings.toml`, which gives record packings in this form, with integral Gram matrices.
+
+### Kissing numbers: `kissing-number-{n}`
+
+Formal statements are in [`formal/LeapsInBounds/Statements/KissingNumber.lean`](../formal/LeapsInBounds/Statements/KissingNumber.lean):
+
+- `LowerBound n k` means `τ(n) >= k`: some `k` unit vectors in `ℝⁿ` are at distance at least 1 from each other (so unit spheres centered at twice these vectors touch the unit sphere at the origin without overlapping).
+- `UpperBound n k` means `τ(n) <= k`: every such set of unit vectors has at most `k` vectors.
+
+Witnesses can certify lower bounds only. A witness for `τ(n) >= k` uses `format: vectors`: `k` integer vectors, one per line with whitespace-separated entries, all with the same squared norm `N`, spanning a space of dimension at most `n` (they can have more than `n` coordinates), with every inner product between two of them at most `N / 2`. Normalized, these are unit vectors at angles of at least 60°, which is the same condition.
+
+Large symmetric configurations can be given as a few seed vectors and a list of `symmetries`: signed permutations of the coordinates, each written as a list `s` of the numbers `±1` to `±m` in some order, mapping `x` to the vector whose `i`-th entry is `sign(s[i]) * x[|s[i]|]`. The configuration is then every image of the seeds under repeated symmetries, and must have exactly `k` vectors. The symmetries don't need to be symmetries of anything in particular: the checker only uses them to generate the vectors. For example, the 240 roots of `E_8` (scaled by 2):
+
+```yaml
+witness:
+  format: vectors
+  data: |
+    2 2 0 0 0 0 0 0
+    1 1 1 1 1 1 1 1
+  symmetries:
+  - [2, 1, 3, 4, 5, 6, 7, 8]     # swap the first two coordinates
+  - [2, 3, 4, 5, 6, 7, 8, 1]     # cycle the coordinates
+  - [-1, -2, 3, 4, 5, 6, 7, 8]   # negate the first two coordinates
+```
+
+### The Tammes problem: `tammes-{n}`
+
+Formal statements are in [`formal/LeapsInBounds/Statements/Tammes.lean`](../formal/LeapsInBounds/Statements/Tammes.lean), with angles in degrees:
+
+- `RadicalLowerBound n terms d` means `T(n) >= radical terms d`: some `n` points on the unit sphere are each at least that many degrees apart.
+- `RadicalUpperBound n terms d` means `T(n) <= radical terms d`: no `n` points on the unit sphere are each further apart.
+
+Values are written as for disk covering, such as `'57.13670307'` or `90`.
+
+Witnesses can certify lower bounds only, at a rational number of degrees. A witness for `T(n) >= a` uses `format: vectors`: `n` nonzero vectors in `ℝ³`, one per line as `x, y, z`, with rational coordinates written as integers, decimals or fractions `a/b`. They needn't have unit length: the points are the vectors scaled to it. The checker compares the cosine of the angle between each two vectors, exactly, with rational bounds on `cos(a°)` from interval arithmetic. That decides every pair unless the angle is exactly `a` and `cos(a°)` is irrational, which happens for an optimal configuration whose angle is the bound. So, except at `60`, `90`, `120` and `180` degrees, where `cos(a°)` is rational, round the angle down a little, in the eighth decimal place, say.
+
+### Covering a sphere with equal caps: `spherical-covering-{n}`
+
+Formal statements are in [`formal/LeapsInBounds/Statements/SphericalCovering.lean`](../formal/LeapsInBounds/Statements/SphericalCovering.lean), with angles in degrees:
+
+- `RadicalLowerBound n terms d` means `r(n) >= radical terms d`: no `n` caps of smaller angular radius cover the unit sphere.
+- `RadicalUpperBound n terms d` means `r(n) <= radical terms d`: some `n` caps of that angular radius cover it.
+
+Values are written as for disk covering, such as `'23.87875798'` or `90`.
+
+Witnesses can certify upper bounds only, at a rational number of degrees. A witness for `r(n) <= a` uses `format: vectors`: the `n` centers of the caps, one per line as `x, y, z`, with rational coordinates written as integers, decimals or fractions `a/b`, exactly on the unit sphere: `x² + y² + z² = 1`. Rational points are dense on the sphere, so any configuration can be moved onto it, for example by rounding each point's stereographic projection `(x/(1-z), y/(1-z))` to fractions and mapping it back with `(2X, 2Y, X² + Y² - 1)/(X² + Y² + 1)`. For `a < 90`, the checker finds the faces of the points' convex hull exactly and checks that each has the origin strictly on its inner side and a circumcircle of angular radius at most `a`, comparing with rational bounds on `cos(a°)` from interval arithmetic. That shows that every point of the sphere is within `a` degrees of a center. For `a >= 90`, it checks that the origin is in the convex hull. An optimal configuration has faces whose circumcircles have exactly its covering radius, so, except at `60` and `90` degrees, where `cos(a°)` is rational, round the angle up a little, in the eighth decimal place, say.
+
+### Equiangular lines: `equiangular-lines-{d}`
+
+Formal statements are in [`formal/LeapsInBounds/Statements/EquiangularLines.lean`](../formal/LeapsInBounds/Statements/EquiangularLines.lean):
+
+- `LowerBound d k` means `N(d) >= k`: some `k` unit vectors in `R^d` have inner products whose absolute values are all the same number `a < 1`, so they span `k` distinct lines with the same angle between every two.
+- `UpperBound d k` means `N(d) <= k`: every such set of unit vectors has at most `k` vectors.
+
+Witnesses can certify lower bounds only. A witness for `N(d) >= k` is a graph on `k` vertices, in [graph6 or sparse6](#graph-witnesses), and an integer `lambda` at least 2, such that `lambda I + S` is positive semidefinite of rank at most `d`, where `S` is the graph's Seidel matrix: 0 on the diagonal, -1 for adjacent vertices and +1 for nonadjacent ones. Then `I + S / lambda` is the Gram matrix of `k` unit vectors in `R^d` with inner products `±1/lambda`, spanning lines at angle `arccos(1/lambda)`. The checker computes the rank exactly, by fraction-free elimination. Switching a vertex (complementing its edges to the other vertices) negates its vector, so any graph in the switching class will do. For example, the 28 lines in `R^7` at angle `arccos(1/3)`:
+
+```yaml
+witness:
+  format: graph6
+  data: '[???@|]ZbkNO^?fftttlkmma{{E][}mlZZYsvVMFNMX|\YizZUW{{xc}mlSfrreO'
+  lambda: 3
+```
+
+### Packing unit circles in a circle: `circle-in-circle-{n}`
+
+Formal statements are in [`formal/LeapsInBounds/Statements/CircleInCircle.lean`](../formal/LeapsInBounds/Statements/CircleInCircle.lean). A packing of `n` unit circles in a circle of radius `R` places `n` closed unit disks inside the closed disk of radius `R` centered at the origin, with pairwise disjoint interiors.
+
+- `RadicalLowerBound n terms d` means `R(n) >= radical terms d`: no packing of `n` unit circles fits in a circle of smaller radius.
+- `RadicalUpperBound n terms d` means `R(n) <= radical terms d`: `n` unit circles can be packed in a circle of that radius.
+
+Values are written as for [circle packing in a square](#packing-unit-circles-in-a-square-circle-in-square-n), including decimals. Sources such as Packomania often give `r(n) = 1/R(n)`, the radius of `n` equal circles in a unit circle.
+
+Witnesses can certify upper bounds only. A witness for `R(n) <= v` uses `format: points`: the `n` centers, one per line as `x, y`, with coordinates in the same form as values. The checker decides exactly, without rounding, that each center is at distance at most `v - 1` from the origin and at least 2 from the other centers. As for the square, a witness for a packing whose radius isn't a sum of square roots can round the centers to decimals and the radius up.
+
+### Packing unit circles in a square: `circle-in-square-{n}`
+
+Formal statements are in [`formal/LeapsInBounds/Statements/CircleInSquare.lean`](../formal/LeapsInBounds/Statements/CircleInSquare.lean). A packing of `n` unit circles in the square `[0, s]²` places `n` closed unit disks inside it with pairwise disjoint interiors.
+
+- `RadicalLowerBound n terms d` means `s(n) >= radical terms d`: no packing of `n` unit circles fits in a square of smaller side.
+- `RadicalUpperBound n terms d` means `s(n) <= radical terms d`: `n` unit circles can be packed in a square of that side.
+
+Values are written as for [circle packing in a triangle](#packing-unit-circles-in-an-equilateral-triangle-circle-in-equilateral-n), and can also be decimals, such as `'6.747443'` (quoted, so that it's read as text).
+
+Witnesses can certify upper bounds only. A witness for `s(n) <= v` uses `format: points`: the `n` centers, one per line as `x, y`, with coordinates in the same form as values. The checker decides exactly, without rounding, that each center lies in `[1, v - 1]²` and is at distance at least 2 from the other centers. Most optimal packings have sides that aren't sums of square roots; for these, a witness can round the centers to decimals and the side up, certifying a value just above the optimum.
+
+### Packing unit circles in an equilateral triangle: `circle-in-equilateral-{n}`
+
+Formal statements are in [`formal/LeapsInBounds/Statements/CircleInTriangle.lean`](../formal/LeapsInBounds/Statements/CircleInTriangle.lean). A packing of `n` unit circles in the equilateral triangle with vertices `(0, 0)`, `(s, 0)` and `(s / 2, s√3 / 2)` places `n` closed unit disks inside it with pairwise disjoint interiors.
+
+- `RadicalLowerBound n terms d` means `s(n) >= radical terms d`: no packing of `n` unit circles fits in an equilateral triangle of smaller side.
+- `RadicalUpperBound n terms d` means `s(n) <= radical terms d`: `n` unit circles can be packed in an equilateral triangle of that side.
+
+Values are sums of rational multiples of square roots, written in LaTeX as a sum of terms `a`, `a\sqrt{m}` or `\frac{a\sqrt{m}}{b}` (each with an optional sign, and `a` optional before a square root), such as `'4+2\sqrt{3}+\frac{4\sqrt{6}}{3}'`. In Lean, `radical terms d` (from [`Radical.lean`](../formal/LeapsInBounds/Statements/Radical.lean)) is the real number `(c₁ √m₁ + ⋯ + cₖ √mₖ) / d` for `terms = [(c₁, m₁), …, (cₖ, mₖ)]`. The checker rewrites the value with squarefree `mᵢ` in increasing order (`1` for the rational part), integer `cᵢ`, and `d` the least common denominator, so that value must be proved as `RadicalLowerBound n [(12, 1), (6, 3), (4, 6)] 3` or `RadicalUpperBound n [(12, 1), (6, 3), (4, 6)] 3`.
+
+Witnesses can certify upper bounds only. A witness for `s(n) <= v` uses `format: points`: the `n` centers in the triangle above with `s = v`, one per line as `x, y`, with coordinates in the same form as values. The checker decides exactly, without rounding, that each center is at distance at least 1 from each side of the triangle and at least 2 from the other centers, so circles can touch each other and the sides. For example, 4 circles in a triangle of side `4√3`:
+
+```yaml
+witness:
+  format: points
+  data: |
+    \sqrt{3}, 1
+    3\sqrt{3}, 1
+    2\sqrt{3}, 2
+    2\sqrt{3}, 4
+```
+
+### Packing unit squares in a square: `square-packing-in-square-{n}`
+
+Formal statements are in [`formal/LeapsInBounds/Statements/SquarePacking.lean`](../formal/LeapsInBounds/Statements/SquarePacking.lean). A unit square is the image of `[0, 1]²` under an isometry of the plane, and a packing of `n` of them in `[0, s]²` has pairwise disjoint interiors.
+
+- `SqrtLowerBound n m` means `s(n) >= √m`: no packing of `n` unit squares fits in a square of side less than `√m`.
+- `SqrtUpperBound n m` means `s(n) <= √m`: `n` unit squares can be packed in a square of side `√m`.
+
+Values can be integers `k` (proving the statement with `m = k²`) or square roots written `'\sqrt{m}'`, with `m` not a perfect square. Only Lean proofs are accepted so far.
+
+### Covering a disk with disks: `disk-covering-{n}`
+
+Formal statements are in [`formal/LeapsInBounds/Statements/DiskCovering.lean`](../formal/LeapsInBounds/Statements/DiskCovering.lean):
+
+- `RadicalLowerBound n terms d` means `r(n) >= radical terms d`: no `n` closed disks of smaller radius cover the closed unit disk.
+- `RadicalUpperBound n terms d` means `r(n) <= radical terms d`: some `n` closed disks of that radius cover it.
+
+Values are written as for [circle packing](#packing-unit-circles-in-an-equilateral-triangle-circle-in-equilateral-n), and can also be decimals, such as `'0.6094'` (quoted, so that it's read as text).
+
+A witness for an upper bound gives the `n` centers, one per line as `x, y`. Two formats are supported.
+
+- `format: points` accepts rational centers and a positive radius with rational square. Exact subdivision of the bounding square works when the covering has room to spare. Round the radius up slightly when using this format for a tight configuration.
+- `format: voronoi` accepts exact coordinates and a positive radius in the same radical notation as the bound. It also checks tight coverings. The checker tests circumcenters of site triples in the unit disk, intersections of site bisectors with its boundary, and boundary points opposite each site. Squared distances and signs are compared exactly. There are at most a constant times `n⁴` arithmetic operations.
+
+### Lebesgue's universal covering problem: `lebesgue-universal-cover`
+
+Formal statements are in [`formal/LeapsInBounds/Statements/LebesgueCover.lean`](../formal/LeapsInBounds/Statements/LebesgueCover.lean):
+
+- `RadicalLowerBound terms d` means the constant is at least `radical terms d`: every convex set that contains a congruent copy (by an isometry of the plane, reflections included) of every set of diameter at most 1 has at least that area.
+- `RadicalUpperBound terms d` means it's at most `radical terms d`: some such convex set has at most that area.
+
+Values are written as for disk covering, such as `'0.8440935944'`. Only Lean proofs are accepted, here or attested.
+
+### Moser's worm problem: `moser-worm`
+
+Formal statements are in [`formal/LeapsInBounds/Statements/MoserWorm.lean`](../formal/LeapsInBounds/Statements/MoserWorm.lean):
+
+- `RadicalLowerBound terms d` means the constant is at least `radical terms d`: every convex set that contains a congruent copy (by an isometry of the plane, reflections included) of every curve of length at most 1 has at least that area.
+- `RadicalUpperBound terms d` means it's at most `radical terms d`: some such convex set has at most that area.
+
+Values are written as for disk covering, such as `'0.239'`. Only Lean proofs are accepted, here or attested.
+
+### The Heilbronn triangle problem: `heilbronn-square-{n}` and `heilbronn-triangle-{n}`
+
+Formal statements are in [`formal/LeapsInBounds/Statements/Heilbronn.lean`](../formal/LeapsInBounds/Statements/Heilbronn.lean):
+
+- `SquareRadicalLowerBound n terms d` means `H(n) >= radical terms d`: some `n` points in the unit square `[0, 1]²` have every three forming a triangle of at least that area. `SquareRadicalUpperBound n terms d` means no `n` points do better.
+- `TriangleRadicalLowerBound n terms d` and `TriangleRadicalUpperBound n terms d` are the same for `Δ(n)`, with points in the triangle with vertices `(0, 0)`, `(1, 0)` and `(0, 1)`, and areas as a fraction of its area `1/2`. Any triangle can be mapped to this one by an affine map, which scales all areas by the same factor.
+
+Values are written as for disk covering, such as `'0.02701991666'` or `'\frac{1}{27}'`.
+
+Witnesses can certify lower bounds only. A witness uses `format: points`: `n` points, one per line as `x, y`, in the square or triangle above, with coordinates written as for circle packing: decimals, fractions `\frac{a}{b}` or sums of rational multiples of square roots. With rational coordinates every area is rational, so the checker compares each of the `n choose 3` areas with the bound exactly. Optimal configurations usually have irrational coordinates, so a configuration with decimal coordinates attains a value slightly off the optimum: give the exact least area of the coordinates as written, rounded down, such as to ten significant digits.
+
+### No-three-in-line problem: `no-three-in-line-{n}`
+
+Formal statements are in [`formal/LeapsInBounds/Statements/NoThreeInLine.lean`](../formal/LeapsInBounds/Statements/NoThreeInLine.lean). The points of the `n × n` grid are the pairs `(x, y)` of integers from `0` to `n - 1`.
+
+- `LowerBound n L` means `D(n) >= L`: some `L` points of the grid have no three on a line.
+- `UpperBound n L` means `D(n) <= L`: any points of the grid with no three on a line number at most `L`.
+
+Witnesses can certify lower bounds only. A witness for `D(n) >= L` uses `format: points`: `L` distinct points, separated by whitespace, each written `x,y`. For example, `'0,0 0,1 1,0 1,1'` for `D(2) >= 4`.
+
+### Isosceles sets: `isosceles-set-{n}`
+
+Formal statements are in [`formal/LeapsInBounds/Statements/IsoscelesSet.lean`](../formal/LeapsInBounds/Statements/IsoscelesSet.lean). An isosceles set is a set of points any three of which form an isosceles triangle.
+
+- `LowerBound n L` means `i(n) >= L`: some isosceles set in `R^n` has at least `L` points.
+- `UpperBound n L` means `i(n) <= L`: every isosceles set in `R^n` has at most `L` points.
+
+Witnesses can certify lower bounds only. A witness for `i(n) >= L` uses `format: points`: `L` distinct points, one per line, with coordinates separated by commas. Each coordinate is a sum of rational multiples of square roots, written in LaTeX as a sum of terms `a`, `a\sqrt{m}` or `\frac{a\sqrt{m}}{b}`, such as `\frac{1}{2}+\frac{\sqrt{5}}{2}`. The points can have more than `n` coordinates, as long as they span an affine subspace of dimension at most `n`, which the checker computes exactly. This allows simple coordinates for many constructions, such as the points `e_i + e_j` of `R^(n+1)`, which lie in a hyperplane. For example, the three lines `0`, `1` and `2` for `i(1) >= 3`.
+
+### Erdős unit distance problem: `unit-distance-{n}`
+
+Formal statements are in [`formal/LeapsInBounds/Statements/UnitDistance.lean`](../formal/LeapsInBounds/Statements/UnitDistance.lean):
+
+- `LowerBound n k` means `u(n) >= k`: some `n` distinct points in the plane have at least `k` pairs at distance exactly 1.
+- `UpperBound n k` means `u(n) <= k`: every `n` distinct points in the plane have at most `k` such pairs.
+
+Witnesses can certify lower bounds only. A witness uses `format: points`: `n` distinct points, one per line as `x, y`, with coordinates written as sums of rational multiples of square roots, as for isosceles sets, such as `\frac{5}{6}, \frac{\sqrt{11}}{6}`. The checker counts the pairs whose squared distance is exactly 1. The densest known configurations for small `n` lie in the Moser lattice, whose points have coordinates in `Q(√3, √11)`. For example, `u(3) >= 3`:
+
+```
+0, 0
+1, 0
+\frac{1}{2}, \frac{\sqrt{3}}{2}
+```
+
+### Chromatic number of Euclidean space: `chromatic-number-space-{n}`
+
+Formal statements are in [`formal/LeapsInBounds/Statements/ChromaticNumberSpace.lean`](../formal/LeapsInBounds/Statements/ChromaticNumberSpace.lean). A coloring of `ℝⁿ` (`EuclideanSpace ℝ (Fin n)`) with `k` colors is any function to `Fin k`, with no assumption such as measurability, and it's proper if no two points at distance 1 have the same color.
+
+- `LowerBound n k` means `χ(ℝⁿ) >= k`: no coloring with `k - 1` colors is proper.
+- `UpperBound n k` means `χ(ℝⁿ) <= k`: some coloring with `k` colors is proper.
+
+The same file proves that a lower bound never exceeds an upper bound. Only Lean proofs are accepted so far, here or attested.
+
+### Rectilinear crossing number: `rectilinear-crossing-{n}`
+
+Formal statements are in [`formal/LeapsInBounds/Statements/RectilinearCrossing.lean`](../formal/LeapsInBounds/Statements/RectilinearCrossing.lean). A drawing of the complete graph `K_n` places its vertices at `n` points of the plane, no three on a line, and draws its edges as segments. Two edges cross if they share no vertex and their segments meet.
+
+- `LowerBound n c` means `cr(K_n) >= c`: every such drawing has at least `c` crossings.
+- `UpperBound n c` means `cr(K_n) <= c`: some such drawing has at most `c` crossings.
+
+Witnesses can certify upper bounds only. A witness for `cr(K_n) <= c` uses `format: points`: `n` distinct points with integer coordinates, no three on a line, written `x,y` and separated by whitespace. The checker counts the crossings exactly: two edges cross exactly when their four ends are in convex position, so it counts the 4-point subsets with no point inside the triangle of the other three. For example, a triangle with two points inside, for `cr(K_5) <= 1`:
+
+```yaml
+witness:
+  format: points
+  data: '0,0 6,0 3,6 2,2 4,3'
+```
+
+### Arrangements of lines: `affine-line-arrangements-{n}` and `affine-line-arrangements-general-position-{n}`
+
+Formal statements are in [`formal/LeapsInBounds/Statements/LineArrangement.lean`](../formal/LeapsInBounds/Statements/LineArrangement.lean). The combinatorial type of an arrangement of distinct lines in the plane is given by its covectors, the vectors of signs saying which side of each line a point is on, up to renumbering the lines and swapping their sides. This identifies mirror images.
+
+- `LowerBound n N` means there are at least `N` types of arrangements of `n` lines: some `N` arrangements are pairwise of different types.
+- `UpperBound n N` means there are at most `N`: among any `N + 1` arrangements, two have the same type.
+- `GeneralLowerBound n N` and `GeneralUpperBound n N` are the same for arrangements in general position, with no two lines parallel and no three through a point.
+
+OEIS A241600 counts arrangements up to rigid isotopy rather than combinatorial type. Isotopic arrangements have the same type, so a lower bound on the number of types is also a lower bound for A241600.
+
+Witnesses can certify lower bounds only. A witness for `LowerBound n N` or `GeneralLowerBound n N` uses `format: lines`: arrangements of at least `N` types, one per row, each as `3n` integers `a b c`, one triple for each line `a x + b y = c`. Arrangements of the same type can repeat, so a [generator](#generators) can print random samples without removing repeats itself. The checker computes a canonical form of each arrangement's type, and counts the distinct forms by an 8-byte hash of each: two types sharing a hash would only be undercounted. For an arrangement in general position, the form comes from the order in which the other lines cross each line, which is fast: about 0.1 ms per arrangement of 10 lines, on each core. For others, it comes from the arrangement's covectors, computed exactly (at the vertices, on each edge, and on either side of each edge), which is about 100 times slower. The checker reads a generator's output as a stream, so it can print any amount, as long as checking it takes about an hour at most. For example, the two arrangements of 2 lines, parallel and crossing:
+
+```yaml
+witness:
+  format: lines
+  data: |
+    1 0 0 1 0 1
+    1 0 0 0 1 0
+```
 
 ### Sorting networks: `sorting-network-size-{n}` and `sorting-network-depth-{n}`
 
@@ -483,250 +841,6 @@ Witnesses can certify upper bounds only. A witness for `R(⟨n,m,p⟩) <= r` use
 
 Schemes valid only in characteristic 2, such as many found by flip-graph searches before they are lifted to the integers, don't certify a bound here.
 
-### Snake-in-the-box and coil-in-the-box: `snake-in-the-box-{n}` and `coil-in-the-box-{n}`
-
-Formal statements are in [`formal/LeapsInBounds/Statements/SnakeInTheBox.lean`](../formal/LeapsInBounds/Statements/SnakeInTheBox.lean). The vertices of the hypercube `Q_n` are the binary vectors of length `n`, two of them adjacent if they differ in one coordinate. A snake is an induced path in `Q_n` (its vertices are adjacent only when consecutive), and a coil is an induced cycle. Lengths count edges.
-
-- `LowerBound n L` means some snake in `Q_n` has length at least `L`.
-- `UpperBound n L` means every snake in `Q_n` has length at most `L`.
-- `CoilLowerBound n L` and `CoilUpperBound n L` are the same for coils.
-
-Witnesses can certify lower bounds only. A witness for a snake or coil of length `L` uses `format: transitions`: its transition sequence, the `L` coordinates (from `0` to `n - 1`) that change along its edges in order, starting from the vertex `0`. Each coordinate is one character, in base 36 (`0` to `9`, then `a` to `z`, so `n <= 36`), and whitespace is ignored. A coil's transitions must lead back to `0`. For example, `'0120'` for a snake of length 4 in `Q_3` (`000`, `001`, `011`, `111`, `110`), or `'012012'` for a coil of length 6.
-
-### Cap sets: `cap-set-{n}`
-
-Formal statements are in [`formal/LeapsInBounds/Statements/CapSet.lean`](../formal/LeapsInBounds/Statements/CapSet.lean). A cap set is a set of points in `F_3^n` with no three on a line. Three distinct points `x`, `y`, `z` are on a line exactly when `x + y + z = 0`.
-
-- `LowerBound n L` means `r(n) >= L`: some cap set in `F_3^n` has at least `L` points.
-- `UpperBound n L` means `r(n) <= L`: every cap set in `F_3^n` has at most `L` points.
-
-Witnesses can certify lower bounds only. A witness for `r(n) >= L` uses `format: points`: `L` distinct points, separated by whitespace, each written as its `n` coordinates, digits from `0` to `2` with nothing between them. For example, `'00 01 10 11'` for `r(2) >= 4`.
-
-### No-three-in-line problem: `no-three-in-line-{n}`
-
-Formal statements are in [`formal/LeapsInBounds/Statements/NoThreeInLine.lean`](../formal/LeapsInBounds/Statements/NoThreeInLine.lean). The points of the `n × n` grid are the pairs `(x, y)` of integers from `0` to `n - 1`.
-
-- `LowerBound n L` means `D(n) >= L`: some `L` points of the grid have no three on a line.
-- `UpperBound n L` means `D(n) <= L`: any points of the grid with no three on a line number at most `L`.
-
-Witnesses can certify lower bounds only. A witness for `D(n) >= L` uses `format: points`: `L` distinct points, separated by whitespace, each written `x,y`. For example, `'0,0 0,1 1,0 1,1'` for `D(2) >= 4`.
-
-### Isosceles sets: `isosceles-set-{n}`
-
-Formal statements are in [`formal/LeapsInBounds/Statements/IsoscelesSet.lean`](../formal/LeapsInBounds/Statements/IsoscelesSet.lean). An isosceles set is a set of points any three of which form an isosceles triangle.
-
-- `LowerBound n L` means `i(n) >= L`: some isosceles set in `R^n` has at least `L` points.
-- `UpperBound n L` means `i(n) <= L`: every isosceles set in `R^n` has at most `L` points.
-
-Witnesses can certify lower bounds only. A witness for `i(n) >= L` uses `format: points`: `L` distinct points, one per line, with coordinates separated by commas. Each coordinate is a sum of rational multiples of square roots, written in LaTeX as a sum of terms `a`, `a\sqrt{m}` or `\frac{a\sqrt{m}}{b}`, such as `\frac{1}{2}+\frac{\sqrt{5}}{2}`. The points can have more than `n` coordinates, as long as they span an affine subspace of dimension at most `n`, which the checker computes exactly. This allows simple coordinates for many constructions, such as the points `e_i + e_j` of `R^(n+1)`, which lie in a hyperplane. For example, the three lines `0`, `1` and `2` for `i(1) >= 3`.
-
-### Arrangements of lines: `affine-line-arrangements-{n}` and `affine-line-arrangements-general-position-{n}`
-
-Formal statements are in [`formal/LeapsInBounds/Statements/LineArrangement.lean`](../formal/LeapsInBounds/Statements/LineArrangement.lean). The combinatorial type of an arrangement of distinct lines in the plane is given by its covectors, the vectors of signs saying which side of each line a point is on, up to renumbering the lines and swapping their sides. This identifies mirror images.
-
-- `LowerBound n N` means there are at least `N` types of arrangements of `n` lines: some `N` arrangements are pairwise of different types.
-- `UpperBound n N` means there are at most `N`: among any `N + 1` arrangements, two have the same type.
-- `GeneralLowerBound n N` and `GeneralUpperBound n N` are the same for arrangements in general position, with no two lines parallel and no three through a point.
-
-OEIS A241600 counts arrangements up to rigid isotopy rather than combinatorial type. Isotopic arrangements have the same type, so a lower bound on the number of types is also a lower bound for A241600.
-
-Witnesses can certify lower bounds only. A witness for `LowerBound n N` or `GeneralLowerBound n N` uses `format: lines`: arrangements of at least `N` types, one per row, each as `3n` integers `a b c`, one triple for each line `a x + b y = c`. Arrangements of the same type can repeat, so a [generator](#generators) can print random samples without removing repeats itself. The checker computes a canonical form of each arrangement's type, and counts the distinct forms by an 8-byte hash of each: two types sharing a hash would only be undercounted. For an arrangement in general position, the form comes from the order in which the other lines cross each line, which is fast: about 0.1 ms per arrangement of 10 lines, on each core. For others, it comes from the arrangement's covectors, computed exactly (at the vertices, on each edge, and on either side of each edge), which is about 100 times slower. The checker reads a generator's output as a stream, so it can print any amount, as long as checking it takes about an hour at most. For example, the two arrangements of 2 lines, parallel and crossing:
-
-```yaml
-witness:
-  format: lines
-  data: |
-    1 0 0 1 0 1
-    1 0 0 0 1 0
-```
-
-### Rectilinear crossing number: `rectilinear-crossing-{n}`
-
-Formal statements are in [`formal/LeapsInBounds/Statements/RectilinearCrossing.lean`](../formal/LeapsInBounds/Statements/RectilinearCrossing.lean). A drawing of the complete graph `K_n` places its vertices at `n` points of the plane, no three on a line, and draws its edges as segments. Two edges cross if they share no vertex and their segments meet.
-
-- `LowerBound n c` means `cr(K_n) >= c`: every such drawing has at least `c` crossings.
-- `UpperBound n c` means `cr(K_n) <= c`: some such drawing has at most `c` crossings.
-
-Witnesses can certify upper bounds only. A witness for `cr(K_n) <= c` uses `format: points`: `n` distinct points with integer coordinates, no three on a line, written `x,y` and separated by whitespace. The checker counts the crossings exactly: two edges cross exactly when their four ends are in convex position, so it counts the 4-point subsets with no point inside the triangle of the other three. For example, a triangle with two points inside, for `cr(K_5) <= 1`:
-
-```yaml
-witness:
-  format: points
-  data: '0,0 6,0 3,6 2,2 4,3'
-```
-
-### Chromatic number of Euclidean space: `chromatic-number-space-{n}`
-
-Formal statements are in [`formal/LeapsInBounds/Statements/ChromaticNumberSpace.lean`](../formal/LeapsInBounds/Statements/ChromaticNumberSpace.lean). A coloring of `ℝⁿ` (`EuclideanSpace ℝ (Fin n)`) with `k` colors is any function to `Fin k`, with no assumption such as measurability, and it's proper if no two points at distance 1 have the same color.
-
-- `LowerBound n k` means `χ(ℝⁿ) >= k`: no coloring with `k - 1` colors is proper.
-- `UpperBound n k` means `χ(ℝⁿ) <= k`: some coloring with `k` colors is proper.
-
-The same file proves that a lower bound never exceeds an upper bound. Only Lean proofs are accepted so far, here or attested.
-
-### Busy beaver functions: `busy-beaver-shift-{n}` and `busy-beaver-ones-{n}`
-
-Formal statements are in [`formal/LeapsInBounds/Statements/BusyBeaver.lean`](../formal/LeapsInBounds/Statements/BusyBeaver.lean). An `n`-state, 2-symbol Turing machine starts on a blank tape, infinite in both directions, and in each state, for each symbol read, writes a symbol, moves left or right, and goes to a state or halts. The halting transition also writes and moves, and counts as a step.
-
-- `ShiftLowerBound n N` means `BB(n) >= N`: some `n`-state machine halts after at least `N` steps.
-- `ShiftUpperBound n N` means `BB(n) <= N`: every `n`-state machine that halts does so within `N` steps.
-- `OnesLowerBound n N` and `OnesUpperBound n N` are the same for `Σ(n)`, the number of 1s on the tape when the machine halts.
-
-Witnesses can certify lower bounds only. A witness uses `format: turing-machine`: the machine in the [standard text format](https://wiki.bbchallenge.org/wiki/Standard_TM_Text_Format), such as `1RB1LB_1LA1RZ` for `BB(2) >= 6` and `Σ(2) >= 4`. For each state `A`, `B`, … in turn, separated by `_`, it gives the transitions on reading 0 and 1, each as the symbol to write, the direction (`L` or `R`) and the next state. A next state after the first `n` letters, conventionally `Z` or `H`, halts, and an undefined transition `---` halts as `1RZ` does. The machine starts in state `A`. The checker simulates it, for at most 10⁹ steps, so it can check the 5-state champion (47,176,870 steps) and some older 6- and 7-state machines, but not the current 6- and 7-state champions, which run for far too long to simulate: those need a proof of the machine's behavior, in Lean here or [attested](#attestations).
-
-### Stamp folding and map folding: `stamp-folding-{n}` and `map-folding-{m}-{n}`
-
-Formal statements are in [`formal/LeapsInBounds/Statements/Folding.lean`](../formal/LeapsInBounds/Statements/Folding.lean). A folding of an `m × n` map, with its cells labeled, is counted by its final stack: the order of the cells from the bottom up. The creases between rows `i` and `i + 1` all end up on one edge of the stack, and those for the next `i` on the opposite edge, and the same for columns. Each crease joins the levels of its two cells, and a stack is a folding exactly when no two creases on the same edge cross: their intervals of levels are nested or disjoint. A strip of `n` stamps is the `1 × n` map.
-
-- `LowerBound m n N` means there are at least `N` foldings of the `m × n` map.
-- `UpperBound m n N` means there are at most `N`.
-- `StampLowerBound n N` and `StampUpperBound n N` are the same for the strip of `n` stamps.
-
-Witnesses can certify lower bounds only. A witness uses `format: stacks`: at least `N` distinct stacks, separated by whitespace, each a folding written as its cells from the bottom up, with the cells numbered from `0` row by row: one character each in base 36, or, for maps of more than 36 cells, two base-36 characters each (such as `000102...18` for 45 cells) or decimal numbers separated by commas (such as `0,1,2,...,44`). For example, `'012 021 102 120 201 210'` for the 6 foldings of 3 stamps. Stacks can repeat; the checker counts the distinct ones by an 8-byte hash of each, so two sharing a hash would only be undercounted. Since the witness lists the foldings, the [size limit](#size-limit) allows counts up to a few hundred thousand in a file: with the stacks sorted, xz compresses them to under a byte each. Larger counts can be given by a [generator](#generators), whose output the checker reads as a stream, so it can print any amount, as long as checking it takes about an hour at most. Checking takes about 2 µs per stack of 15 stamps, on each core, and about 35 µs per stack of a 7 × 18 map written with commas (15 µs with two characters per cell).
-
-### Covering a disk with disks: `disk-covering-{n}`
-
-Formal statements are in [`formal/LeapsInBounds/Statements/DiskCovering.lean`](../formal/LeapsInBounds/Statements/DiskCovering.lean):
-
-- `RadicalLowerBound n terms d` means `r(n) >= radical terms d`: no `n` closed disks of smaller radius cover the closed unit disk.
-- `RadicalUpperBound n terms d` means `r(n) <= radical terms d`: some `n` closed disks of that radius cover it.
-
-Values are written as for [circle packing](#packing-unit-circles-in-an-equilateral-triangle-circle-in-equilateral-n), and can also be decimals, such as `'0.6094'` (quoted, so that it's read as text).
-
-A witness for an upper bound gives the `n` centers, one per line as `x, y`. Two formats are supported.
-
-- `format: points` accepts rational centers and a positive radius with rational square. Exact subdivision of the bounding square works when the covering has room to spare. Round the radius up slightly when using this format for a tight configuration.
-- `format: voronoi` accepts exact coordinates and a positive radius in the same radical notation as the bound. It also checks tight coverings. The checker tests circumcenters of site triples in the unit disk, intersections of site bisectors with its boundary, and boundary points opposite each site. Squared distances and signs are compared exactly. There are at most a constant times `n⁴` arithmetic operations.
-
-### The de Bruijn–Newman constant: `debruijn-newman`
-
-Formal statements are in [`formal/LeapsInBounds/Statements/DeBruijnNewman.lean`](../formal/LeapsInBounds/Statements/DeBruijnNewman.lean), in terms of the zeros of `H(t, z)`:
-
-- `RadicalLowerBound terms d` means `Λ >= radical terms d`: for every `t` below it, `H(t, ·)` has a zero that isn't real.
-- `RadicalUpperBound terms d` means `Λ <= radical terms d`: for every `t` at least it, every zero of `H(t, ·)` is real.
-
-Values are written as for disk covering, such as `'0.2'` or `-50`. Only Lean proofs are accepted, here or attested.
-
-### The Tammes problem: `tammes-{n}`
-
-Formal statements are in [`formal/LeapsInBounds/Statements/Tammes.lean`](../formal/LeapsInBounds/Statements/Tammes.lean), with angles in degrees:
-
-- `RadicalLowerBound n terms d` means `T(n) >= radical terms d`: some `n` points on the unit sphere are each at least that many degrees apart.
-- `RadicalUpperBound n terms d` means `T(n) <= radical terms d`: no `n` points on the unit sphere are each further apart.
-
-Values are written as for disk covering, such as `'57.13670307'` or `90`.
-
-Witnesses can certify lower bounds only, at a rational number of degrees. A witness for `T(n) >= a` uses `format: vectors`: `n` nonzero vectors in `ℝ³`, one per line as `x, y, z`, with rational coordinates written as integers, decimals or fractions `a/b`. They needn't have unit length: the points are the vectors scaled to it. The checker compares the cosine of the angle between each two vectors, exactly, with rational bounds on `cos(a°)` from interval arithmetic. That decides every pair unless the angle is exactly `a` and `cos(a°)` is irrational, which happens for an optimal configuration whose angle is the bound. So, except at `60`, `90`, `120` and `180` degrees, where `cos(a°)` is rational, round the angle down a little, in the eighth decimal place, say.
-
-### Covering a sphere with equal caps: `spherical-covering-{n}`
-
-Formal statements are in [`formal/LeapsInBounds/Statements/SphericalCovering.lean`](../formal/LeapsInBounds/Statements/SphericalCovering.lean), with angles in degrees:
-
-- `RadicalLowerBound n terms d` means `r(n) >= radical terms d`: no `n` caps of smaller angular radius cover the unit sphere.
-- `RadicalUpperBound n terms d` means `r(n) <= radical terms d`: some `n` caps of that angular radius cover it.
-
-Values are written as for disk covering, such as `'23.87875798'` or `90`.
-
-Witnesses can certify upper bounds only, at a rational number of degrees. A witness for `r(n) <= a` uses `format: vectors`: the `n` centers of the caps, one per line as `x, y, z`, with rational coordinates written as integers, decimals or fractions `a/b`, exactly on the unit sphere: `x² + y² + z² = 1`. Rational points are dense on the sphere, so any configuration can be moved onto it, for example by rounding each point's stereographic projection `(x/(1-z), y/(1-z))` to fractions and mapping it back with `(2X, 2Y, X² + Y² - 1)/(X² + Y² + 1)`. For `a < 90`, the checker finds the faces of the points' convex hull exactly and checks that each has the origin strictly on its inner side and a circumcircle of angular radius at most `a`, comparing with rational bounds on `cos(a°)` from interval arithmetic. That shows that every point of the sphere is within `a` degrees of a center. For `a >= 90`, it checks that the origin is in the convex hull. An optimal configuration has faces whose circumcircles have exactly its covering radius, so, except at `60` and `90` degrees, where `cos(a°)` is rational, round the angle up a little, in the eighth decimal place, say.
-
-### The Heilbronn triangle problem: `heilbronn-square-{n}` and `heilbronn-triangle-{n}`
-
-Formal statements are in [`formal/LeapsInBounds/Statements/Heilbronn.lean`](../formal/LeapsInBounds/Statements/Heilbronn.lean):
-
-- `SquareRadicalLowerBound n terms d` means `H(n) >= radical terms d`: some `n` points in the unit square `[0, 1]²` have every three forming a triangle of at least that area. `SquareRadicalUpperBound n terms d` means no `n` points do better.
-- `TriangleRadicalLowerBound n terms d` and `TriangleRadicalUpperBound n terms d` are the same for `Δ(n)`, with points in the triangle with vertices `(0, 0)`, `(1, 0)` and `(0, 1)`, and areas as a fraction of its area `1/2`. Any triangle can be mapped to this one by an affine map, which scales all areas by the same factor.
-
-Values are written as for disk covering, such as `'0.02701991666'` or `'\frac{1}{27}'`.
-
-Witnesses can certify lower bounds only. A witness uses `format: points`: `n` points, one per line as `x, y`, in the square or triangle above, with coordinates written as for circle packing: decimals, fractions `\frac{a}{b}` or sums of rational multiples of square roots. With rational coordinates every area is rational, so the checker compares each of the `n choose 3` areas with the bound exactly. Optimal configurations usually have irrational coordinates, so a configuration with decimal coordinates attains a value slightly off the optimum: give the exact least area of the coordinates as written, rounded down, such as to ten significant digits.
-
-### The moving sofa constant: `moving-sofa`
-
-Formal statements are in [`formal/LeapsInBounds/Statements/MovingSofa.lean`](../formal/LeapsInBounds/Statements/MovingSofa.lean):
-
-- `RadicalLowerBound terms d` means the constant is at least `radical terms d`: some connected shape of at least that area moves around the corner of the hallway of width 1, by a continuous family of rotations and translations.
-- `RadicalUpperBound terms d` means it's at most `radical terms d`: every such shape has at most that area.
-
-Values are written as for disk covering, such as `'2.37'`. Only Lean proofs are accepted, here or attested.
-
-### Lebesgue's universal covering problem: `lebesgue-universal-cover`
-
-Formal statements are in [`formal/LeapsInBounds/Statements/LebesgueCover.lean`](../formal/LeapsInBounds/Statements/LebesgueCover.lean):
-
-- `RadicalLowerBound terms d` means the constant is at least `radical terms d`: every convex set that contains a congruent copy (by an isometry of the plane, reflections included) of every set of diameter at most 1 has at least that area.
-- `RadicalUpperBound terms d` means it's at most `radical terms d`: some such convex set has at most that area.
-
-Values are written as for disk covering, such as `'0.8440935944'`. Only Lean proofs are accepted, here or attested.
-
-### Moser's worm problem: `moser-worm`
-
-Formal statements are in [`formal/LeapsInBounds/Statements/MoserWorm.lean`](../formal/LeapsInBounds/Statements/MoserWorm.lean):
-
-- `RadicalLowerBound terms d` means the constant is at least `radical terms d`: every convex set that contains a congruent copy (by an isometry of the plane, reflections included) of every curve of length at most 1 has at least that area.
-- `RadicalUpperBound terms d` means it's at most `radical terms d`: some such convex set has at most that area.
-
-Values are written as for disk covering, such as `'0.239'`. Only Lean proofs are accepted, here or attested.
-
-### Erdős minimum overlap problem: `minimum-overlap`
-
-Formal statements are in [`formal/LeapsInBounds/Statements/MinimumOverlap.lean`](../formal/LeapsInBounds/Statements/MinimumOverlap.lean), for the continuous form of the problem, whose infimum is `lim M(n)/n` (Swinnerton-Dyer, in Haugland 1996). A function `h` is admissible if it's measurable, with values in `[0, 1]`, zero outside `[0, 2]` and integral 1, and its overlap at a shift `s` is `∫ h(t) (1_{[0, 2]}(t + s) - h(t + s)) dt`:
-
-- `RadicalLowerBound terms d` means `μ >= radical terms d`: every admissible `h` has an overlap at least that large at some shift.
-- `RadicalUpperBound terms d` means `μ <= radical terms d`: some admissible `h` has an overlap at most that large at every shift.
-
-Values are written as for disk covering, such as `'0.380924'`.
-
-Witnesses can certify upper bounds only. A witness uses `format: steps`: the heights of a step function on `N` equal steps of `[0, 2]`, separated by whitespace or commas, each an integer, a decimal or a fraction `a/b` in `[0, 1]`, summing to exactly `N/2`, so that the integral is 1. Published step functions are often given in floating point, whose sum is off by a rounding error, which has to be added to one step. The overlap of two step functions on the same grid is linear between multiples of the step width, so the checker computes it exactly at each of them, `(2/N) ∑ h_i (1 - h_{i+j})`, with one product of large integers, and compares the largest with the bound. Lower bounds need a Lean proof.
-
-### Autoconvolution and autocorrelation constants: `autoconvolution-supremum`, `barnard-steinerberger` and `signed-autoconvolution-supremum`
-
-Formal statements are in [`formal/LeapsInBounds/Statements/Autocorrelation.lean`](../formal/LeapsInBounds/Statements/Autocorrelation.lean), one namespace for each constant (`AutoconvolutionSupremum`, `BarnardSteinerberger` and `SignedAutoconvolutionSupremum`), with `RadicalLowerBound terms d` and `RadicalUpperBound terms d` as for [the minimum overlap problem](#erdős-minimum-overlap-problem-minimum-overlap). The functions are square-integrable with integral 1, which doesn't change the constants. With `(f * f)(t) = ∫ f(t - x) f(x) dx`:
-
-- `autoconvolution-supremum` (Tao's 1a): `f` is nonnegative and zero outside `[-1/4, 1/4]`. A lower bound `a` means every such `f` has `(f * f)(t) >= a` for some `t`, and an upper bound means some such `f` has `(f * f)(t) <= a` for all `t`.
-- `signed-autoconvolution-supremum` (Tao's 1d): the same with `f` of either sign and `|(f * f)(t)|`.
-- `barnard-steinerberger` (Tao's 1c): `f` is nonnegative, with no constraint on its support. A lower bound `a` means some such `f` has `∫ f(x) f(x + t) dx >= a` for every `t` in `[0, 1]`, and an upper bound means every such `f` has `∫ f(x) f(x + t) dx <= a` for some `t` in `[0, 1]`.
-
-Values are written as for disk covering, such as `'1.5029'`.
-
-Witnesses can certify the upper bounds of the two autoconvolution constants and the lower bound of the Barnard–Steinerberger constant. A witness gives the heights of a step function in one of three formats:
-
-- `format: steps`: separated by whitespace or commas, each an integer, a decimal or a fraction `a/b`.
-- `format: json`: a JSON list of numbers, at the path given by `key` if the list is inside an object (such as `key: values`, or keys separated by dots). Integers are read exactly, and other numbers as the binary64 numbers they denote, each as an exact rational, which is how most published step functions are scored.
-- `format: i64le`: signed 64-bit little-endian integers, with nothing else in the file.
-
-The heights' scale doesn't matter, since the checker divides by `(∫ f)^2`, so integer heights are fine. JSON and binary witnesses are mostly larger published ones, beyond the [size limit](#size-limit), [attested](#attestations) with the checker here on the file as published. For the autoconvolution constants, the `N` heights are on `N` equal steps of `[-1/4, 1/4]`, nonnegative for `autoconvolution-supremum` and of either sign, with a nonzero sum, for `signed-autoconvolution-supremum`. The autoconvolution of a step function is linear between multiples of the step width `1/(2N)`, so its largest value, or largest absolute value, is at one of them, where the ratio is `2N c_k / S^2`, with `c_k = ∑_{i+j=k} v_i v_j` and `S` the sum of the heights. For `barnard-steinerberger`, the witness also gives `cells_per_unit: K`, and the heights, nonnegative, are on the steps `[i/K, (i+1)/K)` for `i = 0, 1, …`, which can extend past 1. The autocorrelation is linear between multiples of `1/K`, so its least value on `[0, 1]` is at one of the shifts `j/K` with `0 <= j <= K`, where the ratio is `K A_j / S^2`, with `A_j = ∑_i v_i v_{i+j}`. The checker computes all the `c_k` or `A_j` exactly, with one product of large integers (three for heights of both signs). The other sides need Lean proofs.
-
-### Equiangular lines: `equiangular-lines-{d}`
-
-Formal statements are in [`formal/LeapsInBounds/Statements/EquiangularLines.lean`](../formal/LeapsInBounds/Statements/EquiangularLines.lean):
-
-- `LowerBound d k` means `N(d) >= k`: some `k` unit vectors in `R^d` have inner products whose absolute values are all the same number `a < 1`, so they span `k` distinct lines with the same angle between every two.
-- `UpperBound d k` means `N(d) <= k`: every such set of unit vectors has at most `k` vectors.
-
-Witnesses can certify lower bounds only. A witness for `N(d) >= k` is a graph on `k` vertices, in [graph6 or sparse6](#graph-witnesses), and an integer `lambda` at least 2, such that `lambda I + S` is positive semidefinite of rank at most `d`, where `S` is the graph's Seidel matrix: 0 on the diagonal, -1 for adjacent vertices and +1 for nonadjacent ones. Then `I + S / lambda` is the Gram matrix of `k` unit vectors in `R^d` with inner products `±1/lambda`, spanning lines at angle `arccos(1/lambda)`. The checker computes the rank exactly, by fraction-free elimination. Switching a vertex (complementing its edges to the other vertices) negates its vector, so any graph in the switching class will do. For example, the 28 lines in `R^7` at angle `arccos(1/3)`:
-
-```yaml
-witness:
-  format: graph6
-  data: '[???@|]ZbkNO^?fftttlkmma{{E][}mlZZYsvVMFNMX|\YizZUW{{xc}mlSfrreO'
-  lambda: 3
-```
-
-### Erdős unit distance problem: `unit-distance-{n}`
-
-Formal statements are in [`formal/LeapsInBounds/Statements/UnitDistance.lean`](../formal/LeapsInBounds/Statements/UnitDistance.lean):
-
-- `LowerBound n k` means `u(n) >= k`: some `n` distinct points in the plane have at least `k` pairs at distance exactly 1.
-- `UpperBound n k` means `u(n) <= k`: every `n` distinct points in the plane have at most `k` such pairs.
-
-Witnesses can certify lower bounds only. A witness uses `format: points`: `n` distinct points, one per line as `x, y`, with coordinates written as sums of rational multiples of square roots, as for isosceles sets, such as `\frac{5}{6}, \frac{\sqrt{11}}{6}`. The checker counts the pairs whose squared distance is exactly 1. The densest known configurations for small `n` lie in the Moser lattice, whose points have coordinates in `Q(√3, √11)`. For example, `u(3) >= 3`:
-
-```
-0, 0
-1, 0
-\frac{1}{2}, \frac{\sqrt{3}}{2}
-```
-
 ### Binary codes: `binary-code-{n}-{d}`
 
 Formal statements are in [`formal/LeapsInBounds/Statements/BinaryCode.lean`](../formal/LeapsInBounds/Statements/BinaryCode.lean). A binary code of length `n` and minimum distance `d` is a set of words in `{0, 1}^n`, any two of them differing in at least `d` coordinates. Only even `d` is tracked, since `A(n, 2e - 1) = A(n + 1, 2e)`.
@@ -753,6 +867,21 @@ witness:
   - [-1, -2, -3, -4, -5, -6, -7, -8]   # add 11111111
 ```
 
+### Binary non-overlapping codes: `binary-nonoverlapping-code-{n}`
+
+Formal statements are in [`formal/LeapsInBounds/Statements/NonOverlappingCode.lean`](../formal/LeapsInBounds/Statements/NonOverlappingCode.lean). A binary non-overlapping (or cross-bifix-free) code of length `n` is a set of words in `{0, 1}^n` such that no nonempty proper prefix of a word is a suffix of a word, the same word or another.
+
+- `LowerBound n k` means `S(n) >= k`: some binary non-overlapping code of length `n` has at least `k` words.
+- `UpperBound n k` means `S(n) <= k`: every such code has at most `k` words.
+
+Witnesses can certify lower bounds only. A witness for `S(n) >= k` uses `format: codewords`: exactly `k` distinct words of `n` digits `0` or `1`, separated by whitespace, such that no nonempty proper prefix of a word is a suffix of a word. For example, `S(6) >= 3`:
+
+```
+001011 001101 001111
+```
+
+The witness is read as a stream, so a [generator](#generators) can print codes of any size, one word per line. For each length `l` from 1 to `n - 1`, the checker sorts the prefixes of length `l` and looks up every suffix of length `l` among them, which takes about 10 seconds for the 7.5 million words of a code of length 30.
+
 ### Covering codes: `covering-code-{q}-{n}-{R}`
 
 Formal statements are in [`formal/LeapsInBounds/Statements/CoveringCode.lean`](../formal/LeapsInBounds/Statements/CoveringCode.lean). A `q`-ary code of length `n` and covering radius `R` is a set of words in `{0, ..., q - 1}^n` such that every word of `{0, ..., q - 1}^n` differs from one of them in at most `R` coordinates.
@@ -776,133 +905,6 @@ witness:
   - '2210'
   - '1201'
 ```
-
-### Covering designs: `covering-design-{v}-{k}-{t}`
-
-Formal statements are in [`formal/LeapsInBounds/Statements/CoveringDesign.lean`](../formal/LeapsInBounds/Statements/CoveringDesign.lean). A `(v, k, t)` covering design is a set of `k`-element subsets, called blocks, of `{0, ..., v - 1}` such that every `t`-element subset lies in at least one block.
-
-- `LowerBound v k t m` means `C(v, k, t) >= m`: every such design has at least `m` blocks.
-- `UpperBound v k t m` means `C(v, k, t) <= m`: some such design has at most `m` blocks.
-
-Witnesses can certify upper bounds only. A witness for `C(v, k, t) <= m` uses `format: blocks`: exactly `m` distinct blocks, one per line, each `k` distinct points from `1` to `v` separated by spaces, as in the La Jolla Covering Repository. The checker enumerates the `t`-subsets of each block and checks that they include all `binomial(v, t)` of them, for `v <= 62`. For example, the Fano plane, `C(7, 3, 2) <= 7`:
-
-```
-1 2 3
-1 4 5
-1 6 7
-2 4 6
-2 5 7
-3 4 7
-3 5 6
-```
-
-### Binary non-overlapping codes: `binary-nonoverlapping-code-{n}`
-
-Formal statements are in [`formal/LeapsInBounds/Statements/NonOverlappingCode.lean`](../formal/LeapsInBounds/Statements/NonOverlappingCode.lean). A binary non-overlapping (or cross-bifix-free) code of length `n` is a set of words in `{0, 1}^n` such that no nonempty proper prefix of a word is a suffix of a word, the same word or another.
-
-- `LowerBound n k` means `S(n) >= k`: some binary non-overlapping code of length `n` has at least `k` words.
-- `UpperBound n k` means `S(n) <= k`: every such code has at most `k` words.
-
-Witnesses can certify lower bounds only. A witness for `S(n) >= k` uses `format: codewords`: exactly `k` distinct words of `n` digits `0` or `1`, separated by whitespace, such that no nonempty proper prefix of a word is a suffix of a word. For example, `S(6) >= 3`:
-
-```
-001011 001101 001111
-```
-
-The witness is read as a stream, so a [generator](#generators) can print codes of any size, one word per line. For each length `l` from 1 to `n - 1`, the checker sorts the prefixes of length `l` and looks up every suffix of length `l` among them, which takes about 10 seconds for the 7.5 million words of a code of length 30.
-
-### Zarankiewicz numbers: `zarankiewicz-{n}-{t}`
-
-Formal statements are in [`formal/LeapsInBounds/Statements/Zarankiewicz.lean`](../formal/LeapsInBounds/Statements/Zarankiewicz.lean). `z(n; t)` is the largest number of 1s in an `n × n` matrix of 0s and 1s with no `t × t` submatrix of 1s, on any `t` rows and any `t` columns.
-
-- `LowerBound n t k` means `z(n; t) >= k`: some such matrix has at least `k` 1s.
-- `UpperBound n t k` means `z(n; t) <= k`: every such matrix has at most `k` 1s.
-
-Witnesses can certify lower bounds only. A witness for `z(n; t) >= k` uses `format: matrix`: `n` rows of `n` digits `0` or `1`, separated by whitespace, with exactly `k` 1s, no `t` rows of which share `t` columns of 1s. For example, `z(3; 2) >= 6`:
-
-```yaml
-witness:
-  format: matrix
-  data: |
-    110
-    101
-    011
-```
-
-The checker chooses rows in increasing order, keeping the columns they share, and abandons a choice once fewer than `t` columns remain.
-
-### Sphere packing densities: `sphere-packing-{n}`
-
-Formal statements are in [`formal/LeapsInBounds/Statements/SpherePacking.lean`](../formal/LeapsInBounds/Statements/SpherePacking.lean). A packing is a set of centers of unit balls, any two at distance at least 2, and its density is the `limsup`, as `R → ∞`, of the fraction of the ball of radius `R` about the origin that the balls cover:
-
-- `RadicalLowerBound n terms d` means `Δₙ >= radical terms d`: some packing in `ℝⁿ` has at least that density.
-- `RadicalUpperBound n terms d` means `Δₙ <= radical terms d`: every packing in `ℝⁿ` has at most that density.
-
-Values are written as for disk covering, such as `'0.2536695079'` or `1`.
-
-Witnesses can certify lower bounds only, at a rational density. A witness for `Δₙ >= a` uses `format: periodic`: a periodic packing, the union of `N` translates `x₁ + Λ, …, x_N + Λ` of a lattice `Λ`. Its `data` (or `file`) gives the `n` rows of the Gram matrix of a basis of `Λ`, then, unless `N = 1`, a line `translates` and the `N` translation vectors in coordinates relative to that basis, one per line. Entries are rational (integers, decimals or fractions `a/b`), separated by whitespace. `min_norm` is a rational `m` such that every two centers are at squared distance at least `m`. The packing's density is then at least `N · vol(B) · (√m / 2)ⁿ / √det G`, where `vol(B)` is the volume of the unit ball. For example, the `E_8` root lattice:
-
-```yaml
-witness:
-  format: periodic
-  min_norm: 2
-  data: |
-    2 -1 1 -1 -1 1 1 -1
-    -1 2 0 0 1 -1 -1 0
-    1 0 2 0 -1 0 0 -1
-    -1 0 0 2 0 -1 -1 0
-    -1 1 -1 0 2 -1 0 0
-    1 -1 0 -1 -1 2 1 0
-    1 -1 0 -1 0 1 2 0
-    -1 0 -1 0 0 0 0 2
-```
-
-The checker finds every lattice vector `v` with `vᵀ G v < m`, and every `xᵢ - xⱼ + v` that short, by a Fincke–Pohst enumeration in floating point, widened by far more than its rounding error, and checks each candidate exactly. It bounds the density below with interval arithmetic. The density of an optimal packing involves `π`, so round it down, in the tenth significant figure, say. Henry Cohn's [table of sphere packing density bounds](https://cohn.mit.edu/sphere-packing/) links to its data at [MIT DSpace](https://dspace.mit.edu/handle/1721.1/153311), including `recordpackings.toml`, which gives record packings in this form, with integral Gram matrices.
-
-### Narrow admissible tuples: `admissible-tuple-{k}`
-
-Formal statements are in [`formal/LeapsInBounds/Statements/AdmissibleTuple.lean`](../formal/LeapsInBounds/Statements/AdmissibleTuple.lean). A set of natural numbers is admissible if, for every prime `p`, some residue class modulo `p` contains none of them:
-
-- `LowerBound k L` means `H(k) >= L`: every admissible set of `k` natural numbers has two elements at least `L` apart.
-- `UpperBound k L` means `H(k) <= L`: some admissible set of `k` natural numbers lies in `0, …, L`.
-
-Witnesses can certify upper bounds only. A witness for `H(k) <= L` uses `format: tuple`: `k` distinct integers from `0` to `L`, separated by whitespace or commas, that miss a residue class modulo every prime `p <= k` (larger primes can't be covered by `k` integers). For example, `'0 2 6 8 12'` for `H(5) <= 12`. Andrew Sutherland's [database of narrow admissible tuples](https://math.mit.edu/~primegaps/) has the narrowest known tuple for every `k <= 5000`.
-
-### Hadamard maximal determinant: `hadamard-maxdet-{n}`
-
-Formal statements are in [`formal/LeapsInBounds/Statements/HadamardMaxdet.lean`](../formal/LeapsInBounds/Statements/HadamardMaxdet.lean):
-
-- `LowerBound n d` means `D(n) >= d`: some `n × n` matrix with entries `±1` has determinant at least `d` in absolute value.
-- `UpperBound n d` means `D(n) <= d`: every `n × n` matrix with entries `±1` has determinant at most `d` in absolute value.
-
-Witnesses can certify lower bounds only. A witness for `D(n) >= d` uses `format: matrix`: `n` rows of `n` characters, `+` for `1` and `-` for `-1`, separated by whitespace. The checker computes the determinant exactly. Since `D(n)` is divisible by `2^(n-1)`, values are often written as `d × 2^(n-1)`, but a certificate's value must be the integer itself. Orrick and Solomon's [maximal determinant database](https://web.archive.org/web/2019/http://www.indiana.edu/~maxdet/) (archived) has a record matrix for most orders below 120, some given as circulant blocks.
-
-### Ramsey multiplicity constants: `ramsey-multiplicity-{t}`
-
-Formal statements are in [`formal/LeapsInBounds/Statements/RamseyMultiplicity.lean`](../formal/LeapsInBounds/Statements/RamseyMultiplicity.lean), for values that are sums of rational multiples of square roots, as for [the minimum overlap problem](#erdős-minimum-overlap-problem-minimum-overlap):
-
-- `RadicalLowerBound t terms d` means `c_t >= a`, for `a = radical terms d`: for each `ε > 0`, every red/blue coloring of `K_n` with `n` large enough has at least `(a - ε) C(n, t)` monochromatic `K_t`.
-- `RadicalUpperBound t terms d` means `c_t <= a`: for each `ε > 0`, there are colorings of `K_n` with at most `(a + ε) C(n, t)` of them for arbitrarily large `n`.
-
-Witnesses can certify upper bounds only. A witness is a red/blue coloring of a finite complete graph, with loops, or more generally a step graphon: `n` parts of equal weight, with a red density `q(x, y)` between parts `x` and `y`, the diagonal included. Coloring each edge of `K_N`, with its vertices spread evenly over the parts, red with probability `q` gives an expected `c_t(q) C(N, t)` monochromatic `K_t` as `N → ∞`, where
-
-`c_t(q) = n^-t ∑ ∏ q(x_i, x_j) + ∏ (1 - q(x_i, x_j))`,
-
-summing over all maps `x` from `{1, …, t}` to the parts (not only injective ones), with products over the pairs `i < j`. The checker computes it exactly. Two formats are accepted:
-
-- `format: graph6`: a graph on `n` vertices in graph6, its edges red and its non-edges blue, with blue inside each part (the diagonal). The constructions of Parczyk, Pokutta, Spiegel and Szabó are of this kind.
-- `format: cayley`: a step graphon on an abelian group `Z_{m_1} × … × Z_{m_k}`, with `q(x, y)` depending only on `y - x`. The first line gives `m_1 … m_k`, separated by spaces, and each further line a group element, its coordinates separated by commas, followed by its red density (an integer, decimal or fraction `a/b` in `(0, 1]`, `1` if omitted). Unlisted elements have red density 0, an element and its inverse must have the same density, and the identity gives the diagonal. Text after `#` is ignored. For example, a red clique inside each part of a blow-up of the 5-cycle, with red between neighbors:
-
-  ```
-  5
-  0
-  1
-  4
-  ```
-
-  Checking takes time about `n^(t-2)` for `0/1` densities, and `n^(t-1)` otherwise; a few minutes for `t = 7` on `Z_2^10` with `0/1` densities, but much longer with fractional ones.
-
-Most records since 2026 are step graphons with thousands of parts that aren't Cayley, which are too slow to check here (see [`blocked.yml`](blocked.yml)). Lower bounds need Lean proofs.
 
 ## Checking locally
 
