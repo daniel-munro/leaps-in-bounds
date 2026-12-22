@@ -6,16 +6,15 @@ public import LeapsInBounds.Proofs.BookRamseyRow4.Row4Cycles
 @[expose] public section
 
 /-!
-# `(4, 20)@47`, `k = 17`: the 16 good vertices (X62 §6)
+# `(4, 20)@47`, `k = 17`: the 16 good vertices
 
 The word `I` leaves a set `C` of 16 good local vertices, closed under local adjacency, so `C` is cubic. For a page
 `w ∉ N[u]` let `t = |M_w ∩ C|`, and let `e`, `f` be twice the numbers of edges of `C` inside `M_w` and inside its
 complement. Counting the edges at the vertices of `C` gives `6t − 48 = e − f`; the same-membership rule gives
-`e ≤ t` and `f ≤ 16 − t`; C1 gives `t ≤ 8`; and `e`, `f` are even. Together `e ≤ 6t − 40`. Over the 29 pages
+`e ≤ t` and `f ≤ 16 − t`; the blue pair cap gives `t ≤ 8`; and `e`, `f` are even. Together `e ≤ 6t − 40`. Over the 29 pages
 `Σ t = 16 · 13 = 208`, while every edge of `C` has exactly two exterior pages, so `Σ e = 2 · 48 = 96`; but
 `Σ (6t − 40) = 6 · 208 − 40 · 29 = 88 < 96`.
 
-This counting replaces the double-tree argument of Di's answer (DI-51-4N §6; textbook page X62) for this case.
 -/
 
 namespace LeapsInBounds.Proofs.BookRamseyRow4
@@ -125,7 +124,7 @@ theorem page16 (C : Finset (Fin 47)) (hC : C.card = 16) (hgood : ∀ x ∈ C, Go
         · rw [wi] at c; norm_num at c
         · rw [wj] at c; norm_num at c
     · rw [e1]; simp
-  -- C1: at most 8 vertices of `H` in a mask
+  -- the blue pair cap: at most 8 vertices of `H` in a mask
   have Ht : t ≤ 8 := by
     have hb := h.blue_cap u w (Ne.symm hwu) huw
     rw [blue_common_on_pair h u w (Ne.symm hwu), huw] at hb
@@ -164,7 +163,7 @@ theorem page16 (C : Finset (Fin 47)) (hC : C.card = 16) (hgood : ∀ x ∈ C, Go
   obtain ⟨r, hr⟩ := Ef
   omega
 
-/-- **The 16 good vertices are impossible** (X62 §6). -/
+/-- **The 16 good vertices are impossible**. -/
 theorem comp16_false (C : Finset (Fin 47)) (hC : C.card = 16) (hG : GoodComp A u C) : False := by
   obtain ⟨hgood, hcl⟩ := hG
   have s : ∀ {a b : Fin 47}, A a b = 1 → A b a = 1 := fun hab => by rw [h.symm]; exact hab

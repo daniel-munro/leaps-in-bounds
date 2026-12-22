@@ -5,10 +5,10 @@ public import LeapsInBounds.Proofs.BookRamseyRow4.Two13
 @[expose] public section
 
 /-!
-# `(4,13)@34`: the constraints (9)
+# `(4,13)@34`: the constraints on `(j, P)`
 
 `j = J2/2` zero-page edges and `P` rows of red deficit 1 satisfy `j ≤ 8`, `P ≥ 15` for `j ≤ 5` and `P ≥ 18` for
-`j ≥ 6`: by (8) for `j ≤ 2`; otherwise the zero-page endpoints lie in one ten-set (`one_set`) or in two
+`j ≥ 6`: by the marked-edge count for `j ≤ 2`; otherwise the zero-page endpoints lie in one ten-set (`one_set`) or in two
 (`two_set`), never in three (`no_three`), and a ten-set holds 2, 4, 6 or 10 of them (`card_E_even`, `not_eight`).
 -/
 
@@ -39,7 +39,7 @@ theorem E_W_cases {a b : Fin 34} (hab : A a b = 1) (cab : common A a b = 0) :
   obtain ⟨k, hk⟩ := ev
   omega
 
-/-- (9). -/
+/-- The constraints on `(j, P)`. -/
 theorem nine : J2 A / 2 ≤ 8 ∧ (J2 A / 2 ≤ 5 → 15 ≤ Pc A) ∧ (6 ≤ J2 A / 2 → 18 ≤ Pc A) := by
   have e8 := eight h
   have p3 := P_dvd h

@@ -11,13 +11,13 @@ set_option linter.unusedSectionVars false
 
 A red edge is *marked* if it has two pages (`D = 1`). In the 13-regular colouring:
 
-* `comm_AD`: `AD = DA` (C1 makes `D` a polynomial in `A` and `J`);
+* `comm_AD`: `AD = DA` (the common-neighbour formula makes `D` a polynomial in `A` and `J`);
 * `spokes_tight`: the four spokes of a marked edge are tight;
 * `page_r1`: a page of a marked edge has red deficit 1;
 * `cap_full`: a page `w` supports at most `10 - z_w` ordered marked pairs, `z_w` the number of its neighbours that are
   zero-page endpoints (the marked edges inside `N(w)` form a matching that avoids `w`'s marked neighbour, its two
   pages and the zero-page endpoints);
-* `eight`: the count (8), `102 - 2P - 6j ≤ 5P`.
+* `eight`: the marked-edge count, `102 - 2P - 6j ≤ 5P`.
 -/
 
 namespace LeapsInBounds.Proofs.BookRamseyRow4.C13
@@ -391,7 +391,7 @@ theorem M2_eq : ∑ x, ∑ y, mkI A x y = 102 - 2 * (Pc A : ℤ) - 3 * (J2 A : �
   rw [sum_congr rfl (fun x _ => row x), sum_sub_distrib, sumR h, ← mul_sum, ← sum_filter, sum_const]
   simp [J2, isZPv]
 
-/-- **(8)**: `2 (102 - 2P - 3 J2) ≤ 10 P`. -/
+/-- **The marked-edge count**: `2 (102 - 2P - 3 J2) ≤ 10 P`. -/
 theorem eight : 2 * (102 - 2 * (Pc A : ℤ) - 3 * (J2 A : ℤ)) ≤ 10 * (Pc A : ℤ) := by
   rw [← M2_eq h]
   have e : 2 * ∑ x, ∑ y, mkI A x y = ∑ w, pcS A univ w := by

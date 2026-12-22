@@ -8,31 +8,30 @@ public import LeapsInBounds.Proofs.BookRamseyRow4.Row4CycleEq
 @[expose] public section
 
 /-!
-# The local graph at a root of degree 17, cell `(4, 20)@47` (X62)
+# The local graph at a root of degree 17, cell `(4, 20)@47`
 
 Let `u` have maximum red degree 17 in a colouring of `K_47` with no red `B_4` and no blue `B_20`. This file proves the
 local rules at `u` that the word search uses (`Bridge20`): the budget, no local triangle, 4-cycle or 5-cycle, the
-local 6-cycles are good, (4′), (10), C11 and the handshake.
+local 6-cycles are good, the two-page bound, the walk rule, the triangle identity and the handshake.
 
-The argument is due to ChatGPT (GPT-6.2) (openmathlab DI-51-4N answer §6; textbook pages E132, E133, X62).
 -/
 
 namespace LeapsInBounds.Proofs.BookRamseyRow4
 
 open LeapsInBounds.Proofs.BookRamseyWeighted
 
-/-! ## The local graph at a maximum-degree root (X62, notation of E132 and E133)
+/-! ## The local graph at a maximum-degree root
 
 `H` is the red neighbourhood of `u`, `q_x = common A u x` the local degree and `loss x = deg A u - deg A x` the loss.
 A local vertex is *good* if it is cubic in `H` and has the maximum degree. At `(4, 20)@47` with `k = 17`: `b = 26`,
-`s = 29`, and the rooted row with `t = 7` (E132 (3)) gives the costs `(3 - q)(7 - q)` (21, 12, 5, 0 for
+`s = 29`, and the rooted row with `t = 7` gives the costs `(3 - q)(7 - q)` (21, 12, 5, 0 for
 `q = 0..3`), the slopes `2(9 - q)` per unit of loss, and the budget 77. -/
 
 /-- A local vertex is good: cubic in `H` and of the maximum degree. -/
 def Good {N : ℕ} (A : Fin N → Fin N → ℤ) (u x : Fin N) : Prop :=
   A u x = 1 ∧ common A u x = 3 ∧ deg A x = deg A u
 
-/-- The cost of a local vertex of local degree `q` and loss `a` at `t = 7` (E132 (3), cell `(4, 20)@47`). -/
+/-- The cost of a local vertex of local degree `q` and loss `a` at `t = 7` (cell `(4, 20)@47`). -/
 def cost7 (q a : ℤ) : ℤ := (3 - q) * (7 - q) + 2 * (9 - q) * a
 
 /-- `C` is a set of good local vertices, closed under local adjacency. -/
@@ -45,11 +44,11 @@ def Comp15 {N : ℕ} (A : Fin N → Fin N → ℤ) (u : Fin N) (C : Finset (Fin 
   v0 ∈ C ∧ A u v0 = 1 ∧ (∀ x ∈ C, x ≠ v0 → Good A u x) ∧
     (∀ x ∈ C, x ≠ v0 → ∀ y, A u y = 1 → A x y = 1 → y ∈ C) ∧ ∑ y ∈ C, A v0 y = 2 ∧ deg A v0 < deg A u
 
-/-- A walk `L, x, v` in `H` that does not return to `L` (X62 (10)). -/
+/-- A walk `L, x, v` in `H` that does not return to `L` (the walk rule). -/
 def w2t {N : ℕ} (A : Fin N → Fin N → ℤ) (u L v x : Fin N) : ℤ :=
   A u x * A L x * A x v * A u v * (if v = L then 0 else 1)
 
-/-- A non-backtracking walk `L, x, y, v` in `H` (`y ≠ L`, `v ≠ x`) (X62 (10)). -/
+/-- A non-backtracking walk `L, x, y, v` in `H` (`y ≠ L`, `v ≠ x`) (the walk rule). -/
 def w3t {N : ℕ} (A : Fin N → Fin N → ℤ) (u L v x y : Fin N) : ℤ :=
   A u x * A L x * A u y * A x y * (if y = L then 0 else 1) * A y v * A u v * (if v = x then 0 else 1)
 
@@ -82,7 +81,7 @@ variable {A : Fin 47 → Fin 47 → ℤ} (h : Avoiding 3 (20 - 1) A) (u : Fin 47
 include h hmax hk
 
 omit hmax in
-/-- **The budget** (E132 (3), `t = 7`): the local costs sum to at most 77. -/
+/-- **The budget** (the rooted row at `t = 7`): the local costs sum to at most 77. -/
 theorem cost_budget : ∑ x, A u x * cost7 (common A u x) (deg A u - deg A x) ≤ 77 := by
   have hc := cost_row 20 h u 7 (by rw [hk]; norm_num)
   have hW : W 20 ((47 : ℕ) : ℤ) (deg A u) 7 3 (deg A u) = 77 := by rw [hk]; unfold W; norm_num
@@ -105,7 +104,7 @@ theorem loss_sum_le : ∑ x, A u x * (deg A u - deg A x) ≤ 6 := by
     rw [Finset.mul_sum]; exact le_trans (Finset.sum_le_sum (fun x _ => pt x)) hb
   omega
 
-/-- **No local triangle** (E125: a local triangle needs total loss at least `4·17 - 61 = 7`). -/
+/-- **No local triangle** (a local triangle needs total loss at least `4·17 - 61 = 7`). -/
 theorem no_local_triangle (x y z : Fin 47) : trg A u x y z = 0 := by
   rcases trg01 h u x y z with e | e
   · exact e
@@ -137,7 +136,7 @@ theorem chord_zero {x y z : Fin 47} (hx : A u x = 1) (hy : A u y = 1) (hz : A u 
     rw [hx, hy, hz, hxy, e, hyz] at ht
     norm_num at ht
 
-/-- **No local 4-cycle** (E133 (6): `B_4 = -10`). -/
+/-- **No local 4-cycle** (the cycle row: `B_4 = -10`). -/
 theorem no_local_c4 (x y z w : Fin 47) (hx : A u x = 1) (hy : A u y = 1) (hz : A u z = 1) (hw : A u w = 1)
     (hxy : A x y = 1) (hyz : A y z = 1) (hzw : A z w = 1) (hwx : A w x = 1) (hxz : x ≠ z) (hyw : y ≠ w) :
     False := by
@@ -149,7 +148,7 @@ theorem no_local_c4 (x y z w : Fin 47) (hx : A u x = 1) (hy : A u y = 1) (hz : A
   push_cast at hB
   linarith
 
-/-- **No local 5-cycle** (E133 (6): `B_5 = -6`). -/
+/-- **No local 5-cycle** (the cycle row: `B_5 = -6`). -/
 theorem no_local_c5 (x y z w v : Fin 47) (hx : A u x = 1) (hy : A u y = 1) (hz : A u z = 1) (hw : A u w = 1)
     (hv : A u v = 1) (hxy : A x y = 1) (hyz : A y z = 1) (hzw : A z w = 1) (hwv : A w v = 1) (hvx : A v x = 1)
     (hxz : x ≠ z) (hxw : x ≠ w) (hyw : y ≠ w) (hyv : y ≠ v) (hzv : z ≠ v) : False := by
@@ -177,7 +176,7 @@ theorem chord3_zero {p0 p1 p2 p3 : Fin 47} (h0 : A u p0 = 1) (h1 : A u p1 = 1) (
     have e30 : A p3 p0 = 1 := by rw [h.symm]; exact e
     exact no_local_c4 h u hmax hk p0 p1 p2 p3 h0 h1 h2 h3 e01 e12 e23 e30 d02 d13
 
-/-- **Every local 6-cycle consists of good vertices** (E133 (6) at `t = 2`: `B_6 = 2D - 204`, so the degree sum on
+/-- **Every local 6-cycle consists of good vertices** (the cycle row at `t = 2`: `B_6 = 2D - 204`, so the degree sum on
 the cycle is `6 · 17`, and the equality case makes every vertex cubic). -/
 theorem c6_good {p0 p1 p2 p3 p4 p5 : Fin 47} (hu0 : A u p0 = 1) (hu1 : A u p1 = 1) (hu2 : A u p2 = 1)
     (hu3 : A u p3 = 1) (hu4 : A u p4 = 1) (hu5 : A u p5 = 1) (e01 : A p0 p1 = 1) (e12 : A p1 p2 = 1)
@@ -215,7 +214,7 @@ theorem c6_good {p0 p1 p2 p3 p4 p5 : Fin 47} (hu0 : A u p0 = 1) (hu1 : A u p1 = 
   refine ⟨⟨hu0, q0, by linarith⟩, ⟨hu1, q1, by linarith⟩, ⟨hu2, q2, by linarith⟩, ⟨hu3, q3, by linarith⟩,
     ⟨hu4, q4, by linarith⟩, ⟨hu5, q5, by linarith⟩⟩
 
-/-- **A mask meets a local 6-cycle in at most three vertices** (E133 item 3 at `t = 2`, X62 §1). -/
+/-- **A mask meets a local 6-cycle in at most three vertices** (the cycle row at `t = 2`). -/
 theorem c6_mask {p0 p1 p2 p3 p4 p5 : Fin 47} (hu0 : A u p0 = 1) (hu1 : A u p1 = 1) (hu2 : A u p2 = 1)
     (hu3 : A u p3 = 1) (hu4 : A u p4 = 1) (hu5 : A u p5 = 1) (e01 : A p0 p1 = 1) (e12 : A p1 p2 = 1)
     (e23 : A p2 p3 = 1) (e34 : A p3 p4 = 1) (e45 : A p4 p5 = 1) (e50 : A p5 p0 = 1) (d02 : p0 ≠ p2) (d03 : p0 ≠ p3)
@@ -250,7 +249,7 @@ theorem c6_mask {p0 p1 p2 p3 p4 p5 : Fin 47} (hu0 : A u p0 = 1) (hu1 : A u p1 = 
   rcases hm w hwu huw with e | e <;> omega
 
 
-/-! ### The depth-three tree at a low cubic vertex `L` (X62 (10)) -/
+/-! ### The depth-three tree at a low cubic vertex `L` (the walk rule) -/
 
 omit hmax hk in
 theorem w2t_cases (L v x : Fin 47) : w2t A u L v x = 0 ∨
@@ -415,7 +414,7 @@ theorem inner_sum (L x : Fin 47) :
   simp only [Finset.mem_univ, ite_true]
   rfl
 
-/-- **Rule (10) at a low cubic local vertex `L`** (X62 §2): `2 Σ_{x ∼ L} r_x + 2 #F + #B ≥ 5 + #I`. The walks of
+/-- **The walk rule at a low cubic local vertex `L`**: `2 Σ_{x ∼ L} r_x + 2 #F + #B ≥ 5 + #I`. The walks of
 length at most 3 from `L` (`walk_le_one`) number `22 - 3 R_1 - R_2` and reach at most the `17 - #I` local vertices
 of positive local degree; and `R_1 + R_2 ≤ 2 #F + #B`. -/
 theorem rule10 {L : Fin 47} (hL : A u L = 1) (hq : common A u L = 3) (hdL : deg A L < 17) :
@@ -566,7 +565,7 @@ theorem rule10 {L : Fin 47} (hL : A u L = 1) (hq : common A u L = 3) (hdL : deg 
     exact Finset.sum_congr rfl (fun v _ => by ring)
   linarith
 
-/-! ### The rules of the word search on the colouring (X62 §2) -/
+/-! ### The rules of the word search on the colouring -/
 
 omit h hmax hk in
 /-- A symmetric double sum with zero diagonal is even. -/
@@ -647,7 +646,7 @@ theorem pages_blue {x y z : Fin 47} (htri : ∀ a b c : Fin 47, trg A u a b c = 
     rw [hx, hy, hz, hxy, hxz, e] at ht
     norm_num at ht
 
-/-- **(4′) at `u`**: a local vertex `x` with two distinct local neighbours `y, z` has loss at least
+/-- **The two-page bound at `u`**: a local vertex `x` with two distinct local neighbours `y, z` has loss at least
 `r_x + r_y + r_z`. -/
 theorem loss_ge {x y z : Fin 47} (hx : A u x = 1) (hy : A u y = 1) (hz : A u z = 1) (hxy : A x y = 1)
     (hxz : A x z = 1) (hne : y ≠ z) :
@@ -659,7 +658,7 @@ theorem loss_ge {x y z : Fin 47} (hx : A u x = 1) (hy : A u y = 1) (hz : A u z =
   push_cast at s a5
   linarith
 
-/-- **A good vertex has only cubic local neighbours** (E133 item 1: its edge to `u` is tight, so all spokes are). -/
+/-- **A good vertex has only cubic local neighbours** (its edge to `u` is tight, so all spokes are). -/
 theorem good_nbr {x y : Fin 47} (hg : Good A u x) (hy : A u y = 1) (hxy : A x y = 1) : common A u y = 3 := by
   obtain ⟨hx, hq, hd⟩ := hg
   have hyx : A y x = 1 := by rw [h.symm]; exact hxy
@@ -671,7 +670,7 @@ theorem good_nbr {x y : Fin 47} (hg : Good A u x) (hy : A u y = 1) (hxy : A x y 
   rw [common_eq_cX h]; exact c1
 
 omit hmax in
-/-- **Two `F` of degree 17 are not adjacent** (X62 §2, C11 on the triangle `u x y`, then (4′) at the maximum root
+/-- **Two `F` of degree 17 are not adjacent** (the triangle identity on the triangle `u x y`, then the two-page bound at the maximum root
 `x`). -/
 theorem ff_rule {x y : Fin 47} (hx : A u x = 1) (hy : A u y = 1) (hqx : common A u x = 1)
     (hqy : common A u y = 1) (hxy : A x y = 1) (hdx : deg A x = 17) (hdy : deg A y = 17) : False := by
@@ -700,13 +699,13 @@ theorem ff_rule {x y : Fin 47} (hx : A u x = 1) (hy : A u y = 1) (hqx : common A
   push_cast at s a5
   linarith
 
-/-- **The same-membership rule, inside** (E133 item 1): a good vertex in a mask has at most one local neighbour in it. -/
+/-- **The same-membership rule, inside**: a good vertex in a mask has at most one local neighbour in it. -/
 theorem same_in {x y z w : Fin 47} (hg : Good A u x) (hy : A u y = 1) (hz : A u z = 1) (hxy : A x y = 1)
     (hxz : A x z = 1) (hne : y ≠ z) (hwu : w ≠ u) (huw : A u w = 0) (hxw : A x w = 1) : A y w = 0 ∨ A z w = 0 :=
   tight_same_in h hg.1 hy hz hxy hxz (pages_blue h u (no_local_triangle h u hmax hk) hg.1 hy hz hxy hxz) hne
     (by rw [← common_eq_cX h]; exact hg.2.1) (by rw [hg.2.2, hk]; norm_num) hwu huw hxw
 
-/-- **The same-membership rule, outside** (E133 item 1): a good vertex outside a mask has at most one local
+/-- **The same-membership rule, outside**: a good vertex outside a mask has at most one local
 neighbour outside it. -/
 theorem same_out {x y z w : Fin 47} (hg : Good A u x) (hy : A u y = 1) (hz : A u z = 1) (hxy : A x y = 1)
     (hxz : A x z = 1) (hne : y ≠ z) (huw : A u w = 0) (hxw : A x w = 0) : A y w = 1 ∨ A z w = 1 :=

@@ -12,7 +12,7 @@ set_option linter.unusedSectionVars false
 
 Let `A` be a `k`-regular colouring of `K_N` with no red `B_4` and no blue `B_n` (`Avoiding 3 (n - 1) A`), and `D`
 its deficit matrix. With `μ = 2k - (N - 1 - n)` (the blue-pair cap), `a = μ - 3`, `Z = 2A + aI` and
-`v = a^2 + 4(k - μ)`, C1 gives `Z^2 = vI + 4μJ - 4D` (`Z_sq`); `D` has the constant row sum `h = β(k)`.
+`v = a^2 + 4(k - μ)`, the common-neighbour formula gives `Z^2 = vI + 4μJ - 4D` (`Z_sq`); `D` has the constant row sum `h = β(k)`.
 `regular_sign_sum` applies `sign_sum`: for constants `c1, c2, ε` with the polynomial hypothesis there is a natural
 number `p` with `|(2p - (N - 1)) √v - L| ≤ (N - 1) ε √v`, where `L = T0 + 4 c1 T1 / v + 16 c2 T2 / v^2` and
 
@@ -40,7 +40,7 @@ section
 variable {n k : ℤ} (h : Avoiding 3 (n - 1) A) (hreg : ∀ v, deg A v = k)
 include h hreg
 
-/-- C1 for a regular colouring. -/
+/-- The common-neighbour formula for a regular colouring. -/
 theorem common_formula (i l : Fin N) :
     common A i l = (if i = l then k else 0) + 3 * A i l +
       (2 * k - ((N : ℤ) - 1 - n)) * (1 - A i l - if i = l then 1 else 0) - deficit 3 (n - 1) A i l := by

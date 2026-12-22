@@ -5,7 +5,7 @@ public import LeapsInBounds.Proofs.BookRamseyRow4.Local20
 @[expose] public section
 
 /-!
-# `(4, 20)@47`, `k = 17`: the 15-vertex component (X62 §5)
+# `(4, 20)@47`, `k = 17`: the 15-vertex component
 
 The words `IFL` and `FBL` leave a set `C` of 15 local vertices: a vertex `v₀` with two neighbours in `C`, and 14 good
 vertices, closed under local adjacency. Label the depth-three tree at `v₀` breadth-first, `0` for `v₀` and the
@@ -14,7 +14,6 @@ parent of `i` equal to `⌊(i - 1)/2⌋`. The leaves `7..14` carry an 8-cycle of
 `1, 4, 10, 12, 8, 14, 6, 2` of the double tree of `7–11` the memberships in `M_w` alternate, and the sibling pairs
 `(1, 8)` and `(2, 12)` cannot both meet `M_w` (`core15`).
 
-The argument is due to ChatGPT (GPT-6.2) (openmathlab DI-51-4N answer §6; textbook page X62).
 -/
 
 namespace LeapsInBounds.Proofs.BookRamseyRow4
@@ -1028,7 +1027,7 @@ theorem inj15 (x0 x1 x2 x3 x4 x5 x6 x7 x8 x9 x10 x11 x12 x13 x14 : Fin 47)
   · exact (d13_14).symm
   · exact absurd rfl hij
 
-/-- **The mask argument at the edge `7–11`** (X62 §5), in the canonical labelling: the tree edges `⌊(i-1)/2⌋ – i`
+/-- **The mask argument at the edge `7–11`**, in the canonical labelling: the tree edges `⌊(i-1)/2⌋ – i`
 and the cross edges `7–11, 7–13, 9–11, 9–14, 8–12, 8–14, 10–12, 10–13`. -/
 theorem core15 (x0 x1 x2 x3 x4 x5 x6 x7 x8 x9 x10 x11 x12 x13 x14 w : Fin 47)
     (hd : ∀ i j : Fin 15, i ≠ j →

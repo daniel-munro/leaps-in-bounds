@@ -9,7 +9,7 @@ public import Mathlib.Tactic
 # The rounded sign sum at `(4,13)@34`: the final interval
 
 With `T0 = 73`, `T1 = 117 - 4P`, `45 ≤ T2 ≤ 45 + 36j + 14P`, `c1 = 0.525`, `c2 = 0.4`, `ε = 0.0038` and the
-constraints (9) on `(j, P)`, the value `L = T0 + 4 c1 T1 / 37 + 16 c2 T2 / 37^2` satisfies
+constraints on `(j, P)` (`nine`), the value `L = T0 + 4 c1 T1 / 37 + 16 c2 T2 / 37^2` satisfies
 `(11 + 33ε) √37 < L < (13 - 33ε) √37`. So `S = 2p - 33` with `|S √37 - L| ≤ 33 ε √37` lies in `(11, 13)`, and it is odd:
 impossible (`end13`).
 -/

@@ -6,14 +6,13 @@ public import LeapsInBounds.Proofs.BookRamseyRow4.Heawood
 @[expose] public section
 
 /-!
-# `(4, 20)@47`, `k = 17`: the 14 good vertices (X62 §4)
+# `(4, 20)@47`, `k = 17`: the 14 good vertices
 
 The words `III` and `IFF` leave a set `C` of 14 good local vertices, closed under local adjacency. The double tree of
-an edge of `C` is all of `C`, and its leaves carry the cross edges of the Heawood graph (E133 item 5). Every vertex
-is good, so `J(M_w) = 0` for every page `w` outside `N[u]`, and the Heawood mask bound (E133 (7), `heawood_masks`)
+an edge of `C` is all of `C`, and its leaves carry the cross edges of the Heawood graph. Every vertex
+is good, so `J(M_w) = 0` for every page `w` outside `N[u]`, and the Heawood mask bound (`heawood_masks`)
 gives `|M_w ∩ C| ≥ 7`. Summed over the 29 pages this is `≥ 203`, against `14 · 13 = 182`.
 
-The argument is due to ChatGPT (GPT-6.2) (openmathlab DI-51-4N answer §6; textbook page X62).
 -/
 
 namespace LeapsInBounds.Proofs.BookRamseyRow4
@@ -26,7 +25,7 @@ variable {A : Fin 47 → Fin 47 → ℤ} (h : Avoiding 3 (20 - 1) A) (u : Fin 47
   (hmax : ∀ v, deg A v ≤ deg A u) (hk : deg A u = 17)
 include h hmax hk
 
-/-- At a good vertex the pair terms of (5) vanish (the same-membership rule). -/
+/-- At a good vertex the pair terms of the mask count vanish (the same-membership rule). -/
 theorem pairT_zero {x y z w : Fin 47} (hg : Good A u x) (hy : A u y = 1) (hz : A u z = 1) (hxy : A x y = 1)
     (hxz : A x z = 1) (hne : y ≠ z) (hwu : w ≠ u) (huw : A u w = 0) : pairT A x y z w = 0 := by
   unfold pairT
@@ -34,7 +33,7 @@ theorem pairT_zero {x y z w : Fin 47} (hg : Good A u x) (hy : A u y = 1) (hz : A
   · rcases same_out h u hmax hk hg hy hz hxy hxz hne huw e with a | a <;> rw [e, a] <;> ring
   · rcases same_in h u hmax hk hg hy hz hxy hxz hne hwu huw e with a | a <;> rw [e, a] <;> ring
 
-/-- **Every mask has at least seven vertices on the Heawood graph** (X62 §4, E133 (7)): in the canonical labelling,
+/-- **Every mask has at least seven vertices on the Heawood graph**: in the canonical labelling,
 for every page `w` outside `N[u]`. -/
 theorem heawood14 (x y a1 a2 b1 b2 l11 l12 l21 l22 m11 m12 m21 m22 : Fin 47)
     (D : ∀ i j : Fin 14, i ≠ j → ![x, y, a1, a2, b1, b2, l11, l12, l21, l22, m11, m12, m21, m22] i ≠ ![x, y, a1, a2, b1, b2, l11, l12, l21, l22, m11, m12, m21, m22] j)
@@ -379,7 +378,7 @@ theorem pat14 (x y a1 a2 b1 b2 l11 l12 l21 l22 m11 m12 m21 m22 : Fin 47)
   · have := pat14a h u hmax hk x y a1 a2 b1 b2 l11 l12 l21 l22 m12 m11 m22 m21 u_x u_y u_a1 u_a2 u_b1 u_b2 u_l11 u_l12 u_l21 u_l22 u_m12 u_m11 u_m22 u_m21 e_x_y e_x_a1 e_x_a2 e_y_b1 e_y_b2 e_a1_l11 e_a1_l12 e_a2_l21 e_a2_l22 e_b1_m12 e_b1_m11 e_b2_m22 e_b2_m21 (D_permN D ![0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 11, 10, 13, 12] (Function.LeftInverse.injective (g := ![0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 11, 10, 13, 12]) (fun i => by fin_cases i <;> rfl)) (by intro i; fin_cases i <;> simp)) g_x g_y g_a1 g_a2 g_b1 g_b2 g_l11 g_l12 g_l21 g_l22 g_m12 g_m11 g_m22 g_m21 a b ⟨h_l12.1.symm, h_l12.2.symm⟩ ⟨h_l21.1.symm, h_l21.2.symm⟩ ⟨h_l22.1.symm, h_l22.2.symm⟩ w hwu huw
     linarith
 
-/-- **The 14 good vertices are impossible** (X62 §4). -/
+/-- **The 14 good vertices are impossible**. -/
 theorem comp14_false (C : Finset (Fin 47)) (hC : C.card = 14) (hG : GoodComp A u C) : False := by
   obtain ⟨hgood, hcl⟩ := hG
   have s : ∀ {a b : Fin 47}, A a b = 1 → A b a = 1 := fun hab => by rw [h.symm]; exact hab

@@ -3,31 +3,30 @@ module
 @[expose] public section
 
 /-!
-# The five words at `(4, 20)@47` (X62 §2)
+# The five words at `(4, 20)@47`
 
 At a root of maximum degree `k = 17`, a local vertex is *exceptional* if it is not good (local degree `q < 3`, or
 loss `a ≥ 1`). Each exceptional vertex is recorded by `(q, a)`; the graph on them is the local graph restricted to
 the exceptions, without edges between two cubic exceptions (an edge between two vertices `L` changes none of the
-rules below, since both have `r = 0`, as a good neighbour has). The rules of X62 §2 are:
+rules below, since both have `r = 0`, as a good neighbour has). The rules are:
 
-* the costs `(3 - q)(7 - q) + 2(9 - q)a` sum to at most 77 (E132 (3));
+* the costs `(3 - q)(7 - q) + 2(9 - q)a` sum to at most 77 (the rooted row at `t = 7`);
 * `Σ (3 - q)` is odd (the handshake in `H`, 17 vertices);
 * a vertex of local degree `q ≤ 2` has all its `q` neighbours exceptional (a good vertex has only cubic neighbours);
 * at `B` (`q = 2`) the loss is at least `1 + r_y + r_z` for its two neighbours, at `L` (`q = 3`, `a ≥ 1`) at least
-  the sum of the two largest neighbouring `r` (good neighbours have `r = 0`) (E132 (4′));
-* two `F` (`q = 1`) of loss 0 are not adjacent (C11);
-* at every `L`: `2 Σ_{x ∼ L} r_x + 2 #F + #B ≥ 5 + #I` (the depth-three tree at `L`, X62 (10)).
+  the sum of the two largest neighbouring `r` (good neighbours have `r = 0`) (the two-page bound);
+* two `F` (`q = 1`) of loss 0 are not adjacent (the triangle identity);
+* at every `L`: `2 Σ_{x ∼ L} r_x + 2 #F + #B ≥ 5 + #I` (the walk rule at `L`, from the depth-three tree).
 
 `words20_ok` checks, by one kernel evaluation over every sorted list of at most six exceptional vertices and every
 graph on them, that the configurations obeying these rules are exactly the words `I`, `III`, `IFF`, `IFL`, `FBL`.
 Six is the most: every exceptional vertex costs at least 12, and `7 · 12 > 77`.
 
-The argument is due to ChatGPT (GPT-6.2) (openmathlab DI-51-4N answer §6.1; textbook page X62).
 -/
 
 namespace LeapsInBounds.Proofs.BookRamseyRow4.Words20
 
-/-- The cost of an exceptional vertex of local degree `q` and loss `a` (E132 (3) at `t = 7`, cell `(4, 20)@47`). -/
+/-- The cost of an exceptional vertex of local degree `q` and loss `a` (the rooted row at `t = 7`, cell `(4, 20)@47`). -/
 def cost (q a : Nat) : Nat := (3 - q) * (7 - q) + 2 * (9 - q) * a
 
 /-- `r = 3 - q`. -/
@@ -85,7 +84,7 @@ def nbrsT (e : Nat) (T : List (List Nat)) (i : Nat) : List Nat := (List.range e)
 /-- The sum of the two largest entries of a list of at most three naturals (padded with zeros). -/
 def top2 (l : List Nat) : Nat := if l.length = 3 then l.sum - l.foldl min (l.headD 0) else l.sum
 
-/-- The rules of X62 §2. -/
+/-- The rules of the word search. -/
 def adm (vs : List (Nat × Nat)) (T : List (List Nat)) : Bool :=
   let q := fun i => (vs.getD i (0, 0)).1
   let a := fun i => (vs.getD i (0, 0)).2

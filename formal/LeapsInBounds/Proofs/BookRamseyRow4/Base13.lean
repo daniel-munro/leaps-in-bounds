@@ -17,7 +17,7 @@ Let `A` be a colouring of `K_34` with no red `B_4` and no blue `B_13`. By the sc
 (`retained13`), and the colouring is 13-regular (step 1). Then `h = 3`, `μ = 6`, `Z = 2A + 3I`, `v = 37`, and the
 rounded sign sum (`regular_sign_sum`, `hP13`) gives `|S √37 - L| ≤ 33 ε √37` with `S = 2p - 33` odd. The traces are
 `T0 = 73`, `T1 = 117 - 4P` (`P` the number of rows with red deficit 1) and `45 ≤ T2 ≤ 45 + 36j + 14P` (`j` the number
-of zero-page edges); with (9) on `(j, P)` this is impossible (`end13`).
+of zero-page edges); with the constraints on `(j, P)` (`nine`) this is impossible (`end13`).
 -/
 
 namespace LeapsInBounds.Proofs.BookRamseyRow4.C13

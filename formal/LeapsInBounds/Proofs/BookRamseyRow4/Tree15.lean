@@ -6,12 +6,11 @@ public import LeapsInBounds.Proofs.BookRamseyRow4.Row4Tree
 @[expose] public section
 
 /-!
-# `(4, 20)@47`, `k = 17`: the 15-vertex component, the tree and its leaves (X62 §5)
+# `(4, 20)@47`, `k = 17`: the 15-vertex component, the tree and its leaves
 
 The depth-three tree at `v₀` is all of `C`; every leaf `7..10` has one cross neighbour among `11, 12` and one among
 `13, 14` (`leaves15`). Up to the symmetries of the tree the cross edges are the canonical ones of `core15`.
 
-The argument is due to ChatGPT (GPT-6.2) (openmathlab DI-51-4N answer §6; textbook page X62).
 -/
 
 namespace LeapsInBounds.Proofs.BookRamseyRow4
@@ -262,7 +261,7 @@ theorem D_perm {v v' : Fin 15 → Fin 47} (hD : ∀ i j, i ≠ j → v i ≠ v j
     (hσ : Function.Injective σ) (hv : ∀ i, v' i = v (σ i)) : ∀ i j, i ≠ j → v' i ≠ v' j :=
   fun i j hij => by rw [hv, hv]; exact hD _ _ (hσ.ne hij)
 
-/-- **An exterior page of a good edge** (X62 §3): a good vertex `x` and a local neighbour `y` have a common
+/-- **An exterior page of a good edge**: a good vertex `x` and a local neighbour `y` have a common
 neighbour outside `N[u]`. -/
 theorem ext_page {x y : Fin 47} (hx : Good A u x) (hy : A u y = 1) (hxy : A x y = 1) :
     ∃ w, w ≠ u ∧ A u w = 0 ∧ A x w = 1 ∧ A y w = 1 := by
@@ -358,7 +357,7 @@ theorem pat15 (x0 x1 x2 x3 x4 x5 x6 x7 x8 x9 x10 x11 x12 x13 x14 : Fin 47)
       g1 g2 g3 g4 g5 g6 g7 g8 g9 g10 g12 g11 g14 g13
       a b ⟨h8.1.symm, h8.2.symm⟩ ⟨h9.1.symm, h9.2.symm⟩ ⟨h10.1.symm, h10.2.symm⟩
 
-/-- **The 15-vertex component is impossible** (X62 §5). -/
+/-- **The 15-vertex component is impossible**. -/
 theorem comp15_false (C : Finset (Fin 47)) (v0 : Fin 47) (hC : C.card = 15) (hG : Comp15 A u C v0) : False := by
   obtain ⟨hv0, l0, hgood, hcl, hsum, hdv⟩ := hG
   have s : ∀ {a b : Fin 47}, A a b = 1 → A b a = 1 := fun hab => by rw [h.symm]; exact hab

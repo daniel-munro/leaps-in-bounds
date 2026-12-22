@@ -7,7 +7,7 @@ public import LeapsInBounds.Proofs.BookRamseyRow4.Nine13
 /-!
 # `R(B_4, B_13) ≤ 34`
 
-The assembly: the rounded sign sum (`regular_sign_sum`, `hP13`) with the traces of `Base13` and (9) of `Nine13`
+The assembly: the rounded sign sum (`regular_sign_sum`, `hP13`) with the traces of `Base13` and the constraints on `(j, P)` of `Nine13`
 contradicts `end13`.
 -/
 

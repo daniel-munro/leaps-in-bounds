@@ -6,7 +6,7 @@ public import LeapsInBounds.Proofs.BookRamseyRow4.Words20
 @[expose] public section
 
 /-!
-# From the colouring to the five words (X62 §2)
+# From the colouring to the five words
 
 At a root `u` of maximum degree 17, the exceptional local vertices (local and not good) are listed in the order of
 `Words20.vtypes` by their types `(q, a)`; each non-cubic one lists its exceptional neighbours. This is a
@@ -235,7 +235,7 @@ theorem exc_props {x : Fin 47} (hx : excB A u x = true) :
   have hc : cost7 (common A u x) (deg A u - deg A x) ≤ 77 := by
     have hs := Finset.single_le_sum (fun y _ => nc y) (Finset.mem_univ x)
     rw [hux, one_mul] at hs; linarith [cost_budget h u hk]
-  -- a vertex `B` has loss at least 1, by (4′) at its two local neighbours
+  -- a vertex `B` has loss at least 1, by the two-page bound at its two local neighbours
   have hB : common A u x = 2 → 1 ≤ deg A u - deg A x := by
     intro hq2
     have hpos : common A u x ≠ 0 := by omega
@@ -551,7 +551,7 @@ theorem ruleLen {i : ℕ} (hi : i < (xsL A u).length) :
   have := h.red_cap u _ hux
   omega
 
-/-- (4′) at `B`. -/
+/-- The two-page bound at `B`. -/
 theorem ruleB {i : ℕ} (hi : i < (xsL A u).length) (hq : (tau A u ((xsL A u).getD i 0)).1 = 2) (j l : ℕ)
     (hnb : Words20.nbrsT ((xsL A u).map (tau A u)).length (TL A u) i = [j, l]) :
     1 + Words20.rr (((xsL A u).map (tau A u)).getD j (0, 0)).1 +
@@ -569,7 +569,7 @@ theorem ruleB {i : ℕ} (hi : i < (xsL A u).length) (hq : (tau A u ((xsL A u).ge
   have := q_cast h u ((xsL A u).getD i 0); have := a_cast u hmax ((xsL A u).getD i 0)
   omega
 
-/-- At `L`: the loss is positive, at least the two largest neighbouring `r`, and (10) holds. -/
+/-- At `L`: the loss is positive, at least the two largest neighbouring `r`, and the walk rule holds. -/
 theorem ruleL {i : ℕ} (hi : i < (xsL A u).length) (hq : (tau A u ((xsL A u).getD i 0)).1 = 3) :
     1 ≤ (tau A u ((xsL A u).getD i 0)).2 ∧
       Words20.top2 ((Words20.nbrsT ((xsL A u).map (tau A u)).length (TL A u) i).map
@@ -592,7 +592,7 @@ theorem ruleL {i : ℕ} (hi : i < (xsL A u).length) (hq : (tau A u ((xsL A u).ge
       (Words20.nbrsT ((xsL A u).map (tau A u)).length (TL A u) i).map
       (fun j => Words20.rr (tau A u ((xsL A u).getD j 0)).1) :=
     List.map_congr_left fun j hj => by rw [vs_getD u (nb_mem h u hi hj).1]
-  -- (4′) at `L` with one or two neighbours from the list
+  -- the two-page bound at `L` with one or two neighbours from the list
   have pair : ∀ j ∈ Words20.nbrsT ((xsL A u).map (tau A u)).length (TL A u) i,
       ∀ l ∈ Words20.nbrsT ((xsL A u).map (tau A u)).length (TL A u) i, j ≠ l →
       Words20.rr (tau A u ((xsL A u).getD j 0)).1 + Words20.rr (tau A u ((xsL A u).getD l 0)).1 ≤
@@ -655,7 +655,7 @@ theorem ruleL {i : ℕ} (hi : i < (xsL A u).length) (hq : (tau A u ((xsL A u).ge
     rw [hmap]
     omega
 
-/-- C11 at two `F` of loss 0. -/
+/-- The triangle identity at two `F` of loss 0. -/
 theorem ruleFF {i : ℕ} (hi : i < (xsL A u).length) (hq : (tau A u ((xsL A u).getD i 0)).1 = 1)
     (ha : (tau A u ((xsL A u).getD i 0)).2 = 0) (j : ℕ)
     (hnb : Words20.nbrsT ((xsL A u).map (tau A u)).length (TL A u) i = [j]) :
@@ -812,7 +812,7 @@ theorem comp_L {a b c : Fin 47} (hxs : xsL A u = [a, b, c]) (ha : (tau A u a).1 
     by_contra hge
     exact hcg ⟨huc, by omega, by omega⟩
 
-/-- **The components** (X62 §2–3): the good vertices form a closed set of 14 or 16 vertices, or 14 with the vertex
+/-- **The components**: the good vertices form a closed set of 14 or 16 vertices, or 14 with the vertex
 `L` of two good neighbours. -/
 theorem components17 :
     (∃ C : Finset (Fin 47), C.card = 14 ∧ GoodComp A u C) ∨
