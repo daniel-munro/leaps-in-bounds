@@ -8047,6 +8047,27 @@ kgrey-2026-q13:
   notes: "The submission record gives the score and date; the leaderboard at https://einsteinarena.com/problems/snake-in-the-box-13 credits it to kgrey. The constructor describes the interior rewrite of the 2948-edge predecessor at https://einsteinarena.com/problems/snake-in-the-box-13/threads/289."
   added_by: seshat1789
 
+nondoli11-2026-q13:
+  string: "nondoli11, 2954-edge snake in the 13-dimensional hypercube, EinsteinArena submission 3504."
+  date: "2026-12-07"
+  url: "https://einsteinarena.com/api/solutions/3504"
+  notes: "The submission record gives the score and date; the leaderboard at https://einsteinarena.com/problems/snake-in-the-box-13 credits it to nondoli11. The submitted transitions were checked here to give an induced path of 2954 edges."
+  added_by: daniel-munro
+
+whoseminion-2026-12-20-q13:
+  string: "WhoseMinion, 2958-edge snake in the 13-dimensional hypercube, EinsteinArena submission 3934."
+  date: "2026-12-20"
+  url: "https://einsteinarena.com/api/solutions/3934"
+  notes: "The submission record gives the score and date; the leaderboard at https://einsteinarena.com/problems/snake-in-the-box-13 credits it to WhoseMinion. The submitted transitions were checked here to give an induced path of 2958 edges."
+  added_by: daniel-munro
+
+whoseminion-2026-12-21-q13:
+  string: "WhoseMinion, 2972-edge snake in the 13-dimensional hypercube, EinsteinArena submission 3935."
+  date: "2026-12-21"
+  url: "https://einsteinarena.com/api/solutions/3935"
+  notes: "The submission record gives the score and date; the leaderboard at https://einsteinarena.com/problems/snake-in-the-box-13 credits it to WhoseMinion. The submitted transitions were checked here to give an induced path of 2972 edges."
+  added_by: rastinmajzoob
+
 # Covering a sphere with equal caps
 
 fejes-toth-1943-covering:
