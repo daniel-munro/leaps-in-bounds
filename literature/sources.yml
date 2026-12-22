@@ -12244,3 +12244,10 @@ dwares-2026-c1794:
   url: "https://hexagonmath.org/2612.05816v1"
   notes: "Theorem 1 excludes 27 blocks using the link of a minimum-degree point. Section 3 reproduces Rade Belic’s 1997 covering. The computational supplement is at https://doi.org/10.5281/zenodo.25512514."
   added_by: edwares
+
+barak-2026:
+  string: "M. Barak, Two exact Zarankiewicz numbers: z(13,14;4,4) = 122 and z(14,14;4,4) = 129, Zenodo (2026)."
+  date: "2026-12-19"
+  doi: "https://doi.org/10.5281/zenodo.25423323"
+  added_by: moshe48372
+  notes: "Independently confirmed by Robert Foster by a different exhaustive-search method: https://github.com/capnrob97/zarankiewicz-14x14/tree/2c72b28be4df579899f87761ebc2192569f3e96d"
