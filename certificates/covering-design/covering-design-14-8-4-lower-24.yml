@@ -6,10 +6,11 @@ lean:
   url: https://github.com/edwares/covering-numbers-lean/blob/3672812269d3599c38a43ef4f5851eb035008a88/C1484/LeapsInBounds/Proofs/C1484.lean
   theorem: C1484.leaps_lower24
 attestation:
-  by: OpenAI Codex (author-side run for Eric Dwares)
+  by: Eric Dwares
   checker: https://github.com/edwares/covering-numbers-lean/blob/3672812269d3599c38a43ef4f5851eb035008a88/C1484/check_leaps.py
   command: cd C1484 && LEAPS=1 EXPORTS=0 bash verify.sh
   notes: >-
+    Verification performed by OpenAI Codex on behalf of Eric Dwares.
     Lean and Mathlib v4.36.0. The command builds the proof from source, runs
     the axiom and enumeration audits, and replays Exact and Solution over their
     imports. It checks the statement file byte for byte and runs the unmodified
