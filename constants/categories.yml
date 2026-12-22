@@ -1,44 +1,44 @@
 - msc: "03D"
   name: "Computability and recursion theory"
   families:
-    - busy-beaver-ones
     - busy-beaver-shift
+    - busy-beaver-ones
 
 - msc: "05A"
   name: "Enumerative combinatorics"
   families:
+    - stamp-folding
     - map-folding
     - minimal-superpermutation
-    - stamp-folding
 
 - msc: "05B"
   name: "Designs and configurations"
   families:
-    - golomb-ruler
-    - hadamard-maxdet
     - covering-design
+    - hadamard-maxdet
+    - golomb-ruler
 
 - msc: "05C"
   name: "Graph theory"
   families:
-    - book-ramsey
     - cage
-    - coil-in-the-box
     - degree-diameter
     - snake-in-the-box
+    - coil-in-the-box
     - zarankiewicz
+    - book-ramsey
 
 - msc: "05D"
   name: "Extremal combinatorics"
   families:
-    - finite-unions
-    - multicolor-ramsey-triangle
     - ramsey
+    - three-color-ramsey
+    - multicolor-ramsey-triangle
     - ramsey-multiplicity
     - schur
-    - three-color-ramsey
-    - van-der-waerden
     - weak-schur
+    - finite-unions
+    - van-der-waerden
 
 - msc: "11B"
   name: "Sequences and sets"
@@ -59,8 +59,8 @@
   name: "Harmonic analysis in one variable"
   families:
     - autoconvolution-supremum
-    - barnard-steinerberger
     - signed-autoconvolution-supremum
+    - barnard-steinerberger
 
 - msc: "49Q"
   name: "Manifolds and measure-geometric topics"
@@ -75,33 +75,33 @@
 - msc: "52C"
   name: "Discrete geometry"
   families:
-    - affine-line-arrangements
-    - affine-line-arrangements-general-position
-    - chromatic-number-space
-    - circle-in-circle
-    - circle-in-equilateral
-    - circle-in-square
-    - disk-covering
-    - equiangular-lines
-    - heilbronn-square
-    - heilbronn-triangle
-    - isosceles-set
+    - sphere-packing
     - kissing-number
+    - tammes
+    - spherical-covering
+    - equiangular-lines
+    - circle-in-circle
+    - circle-in-square
+    - circle-in-equilateral
+    - square-packing
+    - disk-covering
     - lebesgue-universal-cover
     - moser-worm
+    - heilbronn-square
+    - heilbronn-triangle
     - no-three-in-line
-    - rectilinear-crossing
-    - sphere-packing
-    - spherical-covering
-    - square-packing
-    - tammes
+    - isosceles-set
     - unit-distance
+    - chromatic-number-space
+    - rectilinear-crossing
+    - affine-line-arrangements
+    - affine-line-arrangements-general-position
 
 - msc: "68P"
   name: "Theory of data"
   families:
-    - sorting-network-depth
     - sorting-network-size
+    - sorting-network-depth
 
 - msc: "68Q"
   name: "Theory of computing"
@@ -112,5 +112,5 @@
   name: "Theory of error-correcting codes and error-detecting codes"
   families:
     - binary-code
-    - covering-code
     - binary-nonoverlapping-code
+    - covering-code

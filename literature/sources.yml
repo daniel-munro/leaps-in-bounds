@@ -1751,6 +1751,41 @@ yugeswardeenoo-2026-12-06:
   notes: "(10,4) 2699, (10,9) 35280175, (11,4) 3783, (11,5) 37711, (11,6) 194758, (11,7) 1211210, (12,5) 43740, (13,4) 7776, (15,3) 1899 and (16,4) 17172, as adjacency lists. Not yet in Comellas' table, last changed December 5, 2026."
   added_by: DreamingOfClouds
 
+yugeswardeenoo-2026-12-09:
+  string: "D. Yugeswardeenoo, Large graphs of given maximum degree and diameter (Degree-Diameter Problem): 5 constructions, 9 December 2026, Zenodo."
+  date: "2026-12-09"
+  doi: "https://doi.org/10.5281/zenodo.25015392"
+  notes: "(9,4) 1823, (11,3) 741, (12,3) 827, (13,3) 1000 and (15,6) 1428369, as adjacency lists. Checked here with a breadth-first search from every vertex, except (15,6), which wasn't downloaded."
+  added_by: daniel-munro
+
+yugeswardeenoo-2026-12-14:
+  string: "D. Yugeswardeenoo, Large graphs of given maximum degree and diameter (Degree-Diameter Problem): 20 constructions, 14 December 2026, Zenodo."
+  date: "2026-12-14"
+  doi: "https://doi.org/10.5281/zenodo.25199341"
+  notes: "Adjacency lists for (5,9) 61946, (5,10) 205262, (8,8) 803797, (8,9) 4609937, (8,10) 27126823, (9,7) 310640 and (13,3) 1011, and group and connection sets for (10,10) 272837061, (11,10) 702364838, (12,9) 182156667, (12,10) 1727968053, (13,9) 367752638, (13,10) 3808495106, (14,9) 734281443, (14,10) 8128721601, (15,8) 111883836, (15,9) 1331960854, (15,10) 16036108946, (16,8) 188305628 and (16,9) 2409000243. The groups are Z_n acting on an abelian group that isn't cyclic, so they don't fit the cayley-metacyclic witness format, and those of (11,10), (15,8), (15,9), (15,10) and (16,8) have two orbits of vertices. Checked here with separately written breadth-first searches, from every vertex or from one vertex in each orbit, except (8,9) and (8,10), which weren't downloaded."
+  added_by: daniel-munro
+
+de-messieres-2026-12-16:
+  string: "M. de Messieres, Fourteen 7-regular graphs of diameter 4 on 702 vertices (degree-diameter problem, degree 7, diameter 4), Zenodo, 16 December 2026."
+  date: "2026-12-16"
+  doi: "https://doi.org/10.5281/zenodo.25295675"
+  notes: "All 14 adjacency lists were checked here: 702 vertices, maximum degree 7, diameter at most 4."
+  added_by: daniel-munro
+
+yugeswardeenoo-2026-12-18:
+  string: "D. Yugeswardeenoo, Large graphs of given maximum degree and diameter (Degree-Diameter Problem): 11 constructions, 17 December 2026, Zenodo."
+  date: "2026-12-18"
+  doi: "https://doi.org/10.5281/zenodo.25387114"
+  notes: "(7,3) 180, (7,4) 718, (8,3) 256, (9,4) 1838, (10,4) 2708, (11,3) 744, (11,4) 3798, (11,5) 37735, (12,3) 831, (13,3) 1024 and (14,3) 1228, as adjacency lists. Dated December 17 by its author, posted December 18. All were checked here with a breadth-first search from every vertex."
+  added_by: daniel-munro
+
+yugeswardeenoo-2026-12-20:
+  string: "D. Yugeswardeenoo, Large graphs of given maximum degree and diameter (Degree-Diameter Problem): 7 constructions, 20 December 2026, Zenodo."
+  date: "2026-12-20"
+  doi: "https://doi.org/10.5281/zenodo.25454559"
+  notes: "(6,6) 8112, (8,6) 40642, (9,6) 77460, (10,6) 137239, (12,6) 364476, (16,4) 18432 and (16,5) 196608, as adjacency lists. All were checked here with a breadth-first search from every vertex."
+  added_by: daniel-munro
+
 # de Bruijn-Newman
 
 csordas-norfolk-varga-1987:
@@ -3121,6 +3156,13 @@ schur-1916:
   url: "https://gdz.sub.uni-goettingen.de/id/PPN37721857X_0025?tify=%7B%22pages%22:%5B121%5D%7D"
   notes: "The Hilfssatz (p. 114, proved on p. 116) shows that 1, ..., N can't be split into m rows with no row containing the difference of two of its numbers once N > m! e, so S(m) <= floor(m! e): 65, 326, 1957, 13700, 109601 and 986410 for m = 4 to 9 (evaluated here). P. 117 proves S(m+1) >= 3 S(m) + 1, so S(m) >= (3^m - 1)/2, and a footnote claims without proof that equality holds only for m <= 3, which would give S(3) = 13 and S(4) >= 41; neither is recorded from it. Heule (arXiv:1711.08076) and Ageron et al. date it 1917. The values (3^m - 1)/2 and floor(m! e) for m = 10 to 14 are also evaluated here."
   added_by: daniel-munro
+
+taylor-1981:
+  string: "A.D. Taylor, Bounds for the disjoint unions theorem, Journal of Combinatorial Theory, Series A 30 (1981) 339-344."
+  date: "1981-05"
+  doi: "https://doi.org/10.1016/0097-3165(81)90031-5"
+  notes: "Writes U(r, k) for FU_r(k). Theorem 3.1 (p. 342) bounds U(r, k), for r, k >= 2, by the tower k^(3^(k^(...^3))) of height 2k(r - 1), with k and 3 alternating. The values for r = 2 and k = 2 to 5 are evaluated here. The much smaller bound FU_2(k) <= R_k(3) - 1 isn't stated in the paper. Received 1980-06-25."
+  added_by: flound1129
 
 golomb-baumert-1965:
   string: "S.W. Golomb and L.D. Baumert, Backtrack Programming, Journal of the ACM 12 (1965) 516-524."
@@ -12024,6 +12066,13 @@ liu-2026-ramsey-records-5-13-239:
   url: "https://github.com/jamesal1/ramsey_records/blob/0edd74b5663c3839d3b354dda80b890976ecf077/graphs/K5_K13_n238.g6"
   notes: "Not peer reviewed. Self-archived explicit graph on 238 vertices (graphs/K5_K13_n238.g6, graph6) with no K_5 and no independent set of size 13, giving R(5,13) >= 239; the repository's page for it is records/K5_K13_n238.md. Method: Cayley graph on the dihedral group D119. Dated by the commit that first added the graph (the repository's own found date is 2026-12-02). The graph was not checked for this entry."
   added_by: daniel-munro
+
+beisel-2026-r5-13:
+  string: "C.J. Beisel, Explicit (5,13)-graphs on 240 vertices from cubic residues modulo 79, and a vertex-transitive non-Cayley witness for R(5,13) ≥ 241, note, Ramsey Graph Repository, December 3, 2026."
+  date: "2026-12-03"
+  url: "https://www.ramseygraphs.org/pdf/3/R5_13_note.pdf"
+  notes: "Not peer reviewed. Theorem 4 gives R(5,13) >= 241 from explicit 240-vertex graphs (Definition 1). Dated by the note itself. The witness of ramsey-5-13-lower-241 is one of these graphs with a triangle removed."
+  added_by: StartupBros
 
 liu-2026-ramsey-records-4-14-150:
   string: "J. A. Liu, ramsey_records: new lower bounds for small Ramsey numbers (GitHub repository), graphs/K4_K14_n149.g6, commit 04a1e49, 2026-12-04."

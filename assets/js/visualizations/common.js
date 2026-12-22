@@ -84,7 +84,8 @@ async function loadData() {
     list.push({ id, name: c.name, family: c.family, familyName: families[c.family]?.name ?? c.family, updates: ups, dated });
     for (const u of ups) u.constant = list[list.length - 1];
   }
-  // Families in order of first appearance among constants.
+  // Families in order of first appearance among constants, which is the order of
+  // constants/categories.yml.
   const familyOrder = [...new Set(list.map(c => c.family))];
   return { constants: list, familyOrder, families };
 }
