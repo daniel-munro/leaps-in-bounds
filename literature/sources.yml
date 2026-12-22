@@ -8068,6 +8068,13 @@ whoseminion-2026-12-21-q13:
   notes: "The submission record gives the score and date; the leaderboard at https://einsteinarena.com/problems/snake-in-the-box-13 credits it to WhoseMinion. The submitted transitions were checked here to give an induced path of 2972 edges."
   added_by: rastinmajzoob
 
+gustafson-2026-12-13:
+  string: "J. Gustafson, Snakes and coils in dimensions 12 to 15, Electric (electricmath.dev), research note (2026-12-13)."
+  date: "2026-12-13"
+  url: "https://www.electricmath.dev/research/discrete-mathematics/december-cube-paths/"
+  notes: "States a 1482-edge snake in the 12-cube, with a Lean proof and the coordinate flips linked from the page. Also states a 2932-edge coil in the 13-cube, and paths in dimensions 14 and 15, outside the range tracked here."
+  added_by: rastinmajzoob
+
 # Covering a sphere with equal caps
 
 fejes-toth-1943-covering:
