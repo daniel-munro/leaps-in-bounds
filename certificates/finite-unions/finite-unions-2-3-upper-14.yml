@@ -1,0 +1,29 @@
+constant: finite-unions-2-3
+bound: upper
+value: 14
+kind: lean
+lean:
+  url: https://github.com/mysticflounder/finite-unions-14/blob/42b2b877783662b44d74b4474d78fc060f59a8d0/lean/comparator/Challenge.lean
+  theorem: FiniteUnionsClaims.upperBound_two_three_fourteen
+attestation:
+  by: flound1129
+  checker: https://github.com/mysticflounder/finite-unions-14/blob/42b2b877783662b44d74b4474d78fc060f59a8d0/lean/comparator/config.json
+  evidence: https://github.com/mysticflounder/finite-unions-14/blob/42b2b877783662b44d74b4474d78fc060f59a8d0/lean/comparator/Solution.lean
+  command: lean/comparator/verify-comparator.sh (lake comparator of Lean v4.35.0-rc3, on Linux with bubblewrap)
+  notes: >-
+    Run by the proof's own authors on 2026-12-22, in an Ubuntu 24.04 ARM64 virtual machine. Comparator accepted
+    the statement, the axioms (propext, Classical.choice, Quot.sound) and the proof with Lean's kernel. Its log is
+    https://github.com/mysticflounder/finite-unions-14/blob/7a7c338522d516d8ba0cee48e6837f1ea52128d0/lean/comparator/logs/comparator-2026-12-22.log.
+    The independent kernels nanoda and con-ron also accepted the exported proof, outside Comparator.
+submitted_by: flound1129
+date: 2026-12-22
+notes: >-
+  The theorem is UpperBound 2 3 14 with the definitions of Statements/FiniteUnions.lean unfolded into Mathlib's, so
+  it matches the statement here by Iff.rfl (checked with a copy of that file under Lean v4.35.0-rc3). The proof
+  reduces the bound by symmetry to five cases, each refuted by a search tree that the Lean kernel checks. Its
+  certificate files are far over the size limit, hence the attestation. A separate SAT check, not used by the Lean
+  proof, splits the bound into 24 formulas by the number of singletons of each color; CaDiCaL refuted all 24, and
+  cake_lpr accepted the LRAT certificates. Improves the bound 3↑↑6 of Taylor (1981), and with the lower bound 14
+  gives FU_2(3) = 14. Described in https://doi.org/10.5281/zenodo.25371007.
+  Found with AI assistance, directed by Adam McKenna: the reduction and the SAT check were developed with Google Gemini
+  and OpenAI GPT models, and the Lean proof with Anthropic Claude models, which also prepared this certificate.
