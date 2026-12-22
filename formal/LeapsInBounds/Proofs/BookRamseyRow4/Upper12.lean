@@ -11,15 +11,12 @@ public import LeapsInBounds.Proofs.BookRamseyRow4.Row4Tree
 # `R(B_4, B_12) ≤ 32`
 
 In a colouring of `K_32` with no red `B_4` and no blue `B_12`, the Goodman budget and the maximum-degree screen leave
-a vertex `u` of maximum red degree `13` (`retained12`). That degree is excluded by the local lemmas at `u` (`no_k13`,
-textbook X57).
-
-The argument is due to ChatGPT (GPT-6.2) (openmathlab DI-51-4N answer; textbook pages E132, E133, X57).
+a vertex `u` of maximum red degree `13` (`retained12`). That degree is excluded by the local lemmas at `u` (`no_k13_12`).
 -/
 
 namespace LeapsInBounds.Proofs.BookRamseyRow4
 
-open Finset LeapsInBounds.Proofs.BookRamseyWeighted LeapsInBounds.Proofs.BookRamseyGen
+open Finset LeapsInBounds.Proofs.BookRamseyWeighted
 
 /-! ### The classes of vertices of `H` at `(4, 12)@32`, `k = 13` -/
 
@@ -30,7 +27,7 @@ def lc12 (A : Fin 32 → Fin 32 → ℤ) (u v : Fin 32) : ℤ := if cX A u v = 3
 /-- Local degree `j`. -/
 def iq12 (A : Fin 32 → Fin 32 → ℤ) (u : Fin 32) (j : ℤ) (v : Fin 32) : ℤ := if cX A u v = j then 1 else 0
 
-/-- The retained degree `k = 13` is impossible (textbook X57). -/
+/-- The retained degree `k = 13` is impossible. -/
 theorem no_k13_12 {A : Fin 32 → Fin 32 → ℤ} (h : Avoiding 3 (12 - 1) A) (u : Fin 32) (hmax : ∀ v, deg A v ≤ deg A u)
     (hk : deg A u = 13) : False := by
   classical
@@ -65,7 +62,7 @@ theorem no_k13_12 {A : Fin 32 → Fin 32 → ℤ} (h : Avoiding 3 (12 - 1) A) (u
     rw [← mul_sum] at this
     linarith
   have aN : ∀ v, 0 ≤ A u v * (13 - deg A v) := fun v => mul_nonneg (A_nonneg h u v) (by linarith [hd v])
-  -- step 1: no `K_4` in `H` (a red `K_5` with `u`, E10)
+  -- step 1: no `K_4` in `H` (a red `K_5` with `u`)
   have noK4 : ∀ w1 w2 w3 w4, A u w1 = 1 → A u w2 = 1 → A u w3 = 1 → A u w4 = 1 → A w1 w2 = 1 → A w1 w3 = 1 →
       A w1 w4 = 1 → A w2 w3 = 1 → A w2 w4 = 1 → A w3 w4 = 1 → False := by
     intro w1 w2 w3 w4 h1 h2 h3 h4 e12 e13 e14 e23 e24 e34
@@ -77,7 +74,7 @@ theorem no_k13_12 {A : Fin 32 → Fin 32 → ℤ} (h : Avoiding 3 (12 - 1) A) (u
       sum_insert (by simp [red_ne h e23, red_ne h e24]), sum_insert (by simp [red_ne h e34]), sum_singleton,
       h1, h2, h3, h4] at s
     linarith
-  -- step 2: a good vertex has independent pages, all cubic (E133 item 1)
+  -- step 2: a good vertex has independent pages, all cubic
   have tight : ∀ x, deg A x = 13 → deg A u + deg A x = 12 + 14 := fun x hx => by rw [hk, hx]; norm_num
   have goodInd : ∀ x, A u x = 1 → cX A u x = 3 → deg A x = 13 →
       ∀ p q, A u p = 1 → A u q = 1 → A x p = 1 → A x q = 1 → A p q = 0 := by
@@ -113,7 +110,7 @@ theorem no_k13_12 {A : Fin 32 → Fin 32 → ℤ} (h : Avoiding 3 (12 - 1) A) (u
     obtain ⟨c1, c2, -⟩ := tight_pair h hux u1 u2 x1 x2 (ind p1 p2 u1 u2 x1 x2) n12 hq ht
     obtain ⟨-, c3, -⟩ := tight_pair h hux u1 u3 x1 x3 (ind p1 p3 u1 u3 x1 x3) n13 hq ht
     rcases hall v uv xv with hv | hv | hv <;> rw [hv] <;> assumption
-  -- step 3: good vertices are pairwise nonadjacent (E133 items 3, 4: `B_4 = -4`, `B_5 = -2`)
+  -- step 3: good vertices are pairwise nonadjacent (`B_4 = -4`, `B_5 = -2`)
   have hn4 : ∀ D, cycB 12 ((32 : ℕ) : ℤ) (deg A u) 4 D 1 < 0 := by
     intro D; rw [hk]; unfold cycB; push_cast; linarith
   have hn5 : ∀ D, cycB 12 ((32 : ℕ) : ℤ) (deg A u) 5 D 2 < 0 := by
@@ -190,7 +187,7 @@ theorem no_k13_12 {A : Fin 32 → Fin 32 → ℤ} (h : Avoiding 3 (12 - 1) A) (u
     · simp only [gd12, lc12, iq12, c]; norm_num
     · simp only [gd12, lc12, iq12, c]; norm_num
     · simp only [gd12, lc12, iq12, c]; norm_num; split_ifs <;> omega
-  -- step 4: no triangle in `H` (E125)
+  -- step 4: no triangle in `H`
   have noTri : ∀ x y z, A u x = 1 → A u y = 1 → A u z = 1 → A x y = 1 → A x z = 1 → A y z = 1 → False := by
     intro x y z ux uy uz exy exz eyz
     have k4 := k4_sum h ux uy uz exy exz eyz
@@ -226,7 +223,7 @@ theorem no_k13_12 {A : Fin 32 → Fin 32 → ℤ} (h : Avoiding 3 (12 - 1) A) (u
     simp only [mul_add, sum_add_distrib] at p1
     rw [hdu] at p1
     linarith [lc1 x, lc1 y, lc1 z]
-  -- step 5: a vertex of local degree 2 has loss `≥ 1` (4′); the costs leave one exceptional vertex
+  -- step 5: a vertex of local degree 2 has loss `≥ 1` (the two-page bound); the costs leave one exceptional vertex
   have deg2low : ∀ x, A u x = 1 → cX A u x = 2 → deg A x ≤ 12 := by
     intro x ux qx
     obtain ⟨y, z, uy, xy, uz, xz, yz⟩ := pages2 h qx
@@ -330,7 +327,7 @@ theorem no_k13_12 {A : Fin 32 → Fin 32 → ℤ} (h : Avoiding 3 (12 - 1) A) (u
     have s := sum_le_sum_of_subset_of_nonneg sub (fun w _ _ => pt1 w)
     rw [sum_insert (by simp [ve]), sum_singleton, one v uv qv, one e0 ue qe] at s
     omega
-  -- the final tree at a page of `g` that is not adjacent to `e0` (girth `≥ 6`, E133 item 4)
+  -- the final tree at a page of `g` that is not adjacent to `e0` (girth `≥ 6`)
   have triF : ∀ x, A u x = 1 → ∀ p q, A u p = 1 → A u q = 1 → A x p = 1 → A x q = 1 → A p q = 0 := by
     intro x ux p q up uq xp xq
     rcases h.binary p q with e | e

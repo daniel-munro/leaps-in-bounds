@@ -27,7 +27,7 @@ and the red-`K_4` bound (`Local`). Some piece exists, since `H` is not empty. So
 
 namespace LeapsInBounds.Proofs.BookRamseyRow4
 
-open Finset LeapsInBounds.Proofs.BookRamseyWeighted LeapsInBounds.Proofs.BookRamseyGen
+open Finset LeapsInBounds.Proofs.BookRamseyWeighted
 
 variable {N : ℕ} {A : Fin N → Fin N → ℤ}
 

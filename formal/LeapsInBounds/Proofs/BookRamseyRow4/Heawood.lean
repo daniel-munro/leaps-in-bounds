@@ -5,9 +5,9 @@ public import LeapsInBounds.Proofs.BookRamseyRow4.Row4Pages
 @[expose] public section
 
 /-!
-# The row `m = 4`: the Heawood mask bound (textbook E133 item 6, (7))
+# The row `m = 4`: the Heawood mask bound
 
-Label the Heawood graph by the double tree of an edge `xy` (textbook E133 item 4): `x, y`, the other neighbours
+Label the Heawood graph by the double tree of an edge `xy`: `x, y`, the other neighbours
 `a₁, a₂` of `x` and `b₁, b₂` of `y`, the leaves `l₁₁, l₁₂` of `a₁`, `l₂₁, l₂₂` of `a₂`, `m₁₁, m₁₂` of `b₁`,
 `m₂₁, m₂₂` of `b₂`, and the cross edges `l₁₁m₁₁, l₁₁m₂₁, l₁₂m₁₂, l₁₂m₂₂, l₂₁m₁₁, l₂₁m₂₂, l₂₂m₁₂, l₂₂m₂₁` (the canonical
 labelling). For a set `M` of `t ≤ 7` of its vertices, let `J(M) = ∑_v C(m_v, 2)`, where `m_v` counts the neighbours
@@ -19,7 +19,7 @@ masks by eight kernel evaluations (`hwRange_ok0` … `hwRange_ok7`).
 
 namespace LeapsInBounds.Proofs.BookRamseyRow4
 
-open Finset LeapsInBounds.Proofs.BookRamseyWeighted LeapsInBounds.Proofs.BookRamseyGen
+open Finset LeapsInBounds.Proofs.BookRamseyWeighted
 
 variable {N : ℕ} {A : Fin N → Fin N → ℤ} {b : ℤ}
 
@@ -111,7 +111,7 @@ theorem hw_vertex (a p q r : ℕ) (ha : a = 0 ∨ a = 1) (hp : p = 0 ∨ p = 1) 
   rcases ha with rfl | rfl <;> rcases hp with rfl | rfl <;> rcases hq with rfl | rfl <;> rcases hr with rfl | rfl <;>
     simp [hwS, hwSame]
 
-/-- The Heawood mask bound (textbook E133 (7)) for the canonical labelling `x, y, a1, a2, b1, b2, l11, l12, l21, l22, m11, m12, m21, m22`: for every
+/-- The Heawood mask bound for the canonical labelling `x, y, a1, a2, b1, b2, l11, l12, l21, l22, m11, m12, m21, m22`: for every
 vertex `w` whose mask `M_w` meets these vertices in at most `7`, `3 (7 - t) ≤ 2 J(M_w)`. -/
 theorem heawood_masks (h : Avoiding 3 b A) (x y a1 a2 b1 b2 l11 l12 l21 l22 m11 m12 m21 m22 w : Fin N)
     (ht : A x w + A y w + A a1 w + A a2 w + A b1 w + A b2 w + A l11 w + A l12 w + A l21 w + A l22 w + A m11 w + A m12 w + A m21 w + A m22 w ≤ 7) :

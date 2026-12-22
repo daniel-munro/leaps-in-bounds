@@ -1,7 +1,7 @@
 module
 
 public import LeapsInBounds.Proofs.BookRamseyWeighted
-public import LeapsInBounds.Proofs.BookRamseyGen.CutRows
+public import LeapsInBounds.Proofs.BookRamseyRow4.Cut
 public import LeapsInBounds.Proofs.BookRamseyRow4.Score
 
 @[expose] public section
@@ -23,7 +23,7 @@ of `W` (textbook E132 item 2).
 
 namespace LeapsInBounds.Proofs.BookRamseyRow4
 
-open Finset LeapsInBounds.Proofs.BookRamseyWeighted LeapsInBounds.Proofs.BookRamseyGen
+open Finset LeapsInBounds.Proofs.BookRamseyWeighted
 
 variable {N : ℕ} {A : Fin N → Fin N → ℤ} {r b : ℤ}
 

@@ -7,12 +7,12 @@ public import LeapsInBounds.Proofs.BookRamseyRow4.Row4Pages
 /-!
 # The row `m = 4`: Cycles
 
-The cycle rows (6) for `r = 4, 5` (textbook E133 item 3) and the girth consequences `no_c4`, `no_c5`. Notation: a root `u` of maximum degree `k`, `H` the red graph on `N(u)`, `q_x = c_ux`, `a_x = k - d_x`.
+The cycle rows for `r = 4, 5` and the girth consequences `no_c4`, `no_c5`. Notation: a root `u` of maximum degree `k`, `H` the red graph on `N(u)`, `q_x = c_ux`, `a_x = k - d_x`.
 -/
 
 namespace LeapsInBounds.Proofs.BookRamseyRow4
 
-open Finset LeapsInBounds.Proofs.BookRamseyWeighted LeapsInBounds.Proofs.BookRamseyGen
+open Finset LeapsInBounds.Proofs.BookRamseyWeighted
 
 variable {N : ℕ} {A : Fin N → Fin N → ℤ} {b : ℤ} {n : ℤ}
 
@@ -64,7 +64,7 @@ theorem ycnt_eq (h : Avoiding 3 b A) (u x y : Fin N) :
   rw [sum_congr rfl (fun w _ => pt w), sum_sub_distrib, sum_sub_distrib, sum_ite_eq']
   simp [cX, eS]
 
-/-- `B_r` of textbook E133 (6), with `D` the degree sum on the cycle: `2r + 2(r - 3)D - r(r - 3)(b + 1) - 2tD + 8tr +
+/-- `B_r`, with `D` the degree sum on the cycle: `2r + 2(r - 3)D - r(r - 3)(b + 1) - 2tD + 8tr +
 t(t + 1)s`, `b = N - 1 - n`, `s = N - 1 - k`. -/
 def cycB (n N k r D t : ℤ) : ℤ :=
   2 * r + 2 * (r - 3) * D - r * (r - 3) * ((N - 1 - n) + 1) - 2 * t * D + 8 * t * r + t * (t + 1) * (N - 1 - k)
@@ -73,7 +73,7 @@ def cycB (n N k r D t : ℤ) : ℤ :=
 theorem cycB_D (n N k r D t : ℤ) : cycB n N k r D t = cycB n N k r (r * k) t - 2 * (r - 3 - t) * (r * k - D) := by
   unfold cycB; ring
 
-/-- The cycle row at `r = 4` (textbook E133 (6)) as an exact identity: `B_4` is the sum of its slack terms.
+/-- The cycle row at `r = 4` as an exact identity: `B_4` is the sum of its slack terms.
 `p0, p1, p2, p3` are vertices of `N(u)`; the identity needs nothing else. -/
 theorem cycle4_id (h : Avoiding 3 (n - 1) A) {u p0 p1 p2 p3 : Fin N} (hu0 : A u p0 = 1) (hu1 : A u p1 = 1) (hu2 : A u p2 = 1) (hu3 : A u p3 = 1) (t : ℤ) :
     cycB n N (deg A u) 4 (deg A p0 + deg A p1 + deg A p2 + deg A p3) t =
@@ -99,7 +99,7 @@ theorem cycle4_id (h : Avoiding 3 (n - 1) A) {u p0 p1 p2 p3 : Fin N} (hu0 : A u 
   unfold cycB
   ring
 
-/-- The cycle row at `r = 4` (textbook E133 (6)): for an induced `4`-cycle `p0, p1, p2, p3` of the red graph on
+/-- The cycle row at `r = 4`: for an induced `4`-cycle `p0, p1, p2, p3` of the red graph on
 `N(u)` and `t ≥ 0`, `B_4 ≥ 0`. -/
 theorem cycle4_row (h : Avoiding 3 (n - 1) A) {u p0 p1 p2 p3 : Fin N} (hu0 : A u p0 = 1) (hu1 : A u p1 = 1) (hu2 : A u p2 = 1) (hu3 : A u p3 = 1) (e01 : A p0 p1 = 1) (e12 : A p1 p2 = 1) (e23 : A p2 p3 = 1) (e30 : A p3 p0 = 1) (n02 : A p0 p2 = 0) (n13 : A p1 p3 = 0) (d02 : p0 ≠ p2) (d13 : p1 ≠ p3) {t : ℤ} (ht0 : 0 ≤ t) :
     0 ≤ cycB n N (deg A u) 4 (deg A p0 + deg A p1 + deg A p2 + deg A p3) t := by
@@ -141,7 +141,7 @@ theorem cycle4_row (h : Avoiding 3 (n - 1) A) {u p0 p1 p2 p3 : Fin N} (hu0 : A u
   have id := cycle4_id h hu0 hu1 hu2 hu3 t
   rw [id]; linarith
 
-/-- The cycle row at `r = 5` (textbook E133 (6)) as an exact identity: `B_5` is the sum of its slack terms.
+/-- The cycle row at `r = 5` as an exact identity: `B_5` is the sum of its slack terms.
 `p0, p1, p2, p3, p4` are vertices of `N(u)`; the identity needs nothing else. -/
 theorem cycle5_id (h : Avoiding 3 (n - 1) A) {u p0 p1 p2 p3 p4 : Fin N} (hu0 : A u p0 = 1) (hu1 : A u p1 = 1) (hu2 : A u p2 = 1) (hu3 : A u p3 = 1) (hu4 : A u p4 = 1) (t : ℤ) :
     cycB n N (deg A u) 5 (deg A p0 + deg A p1 + deg A p2 + deg A p3 + deg A p4) t =
@@ -169,7 +169,7 @@ theorem cycle5_id (h : Avoiding 3 (n - 1) A) {u p0 p1 p2 p3 p4 : Fin N} (hu0 : A
   unfold cycB
   ring
 
-/-- The cycle row at `r = 5` (textbook E133 (6)): for an induced `5`-cycle `p0, p1, p2, p3, p4` of the red graph on
+/-- The cycle row at `r = 5`: for an induced `5`-cycle `p0, p1, p2, p3, p4` of the red graph on
 `N(u)` and `t ≥ 0`, `B_5 ≥ 0`. -/
 theorem cycle5_row (h : Avoiding 3 (n - 1) A) {u p0 p1 p2 p3 p4 : Fin N} (hu0 : A u p0 = 1) (hu1 : A u p1 = 1) (hu2 : A u p2 = 1) (hu3 : A u p3 = 1) (hu4 : A u p4 = 1) (e01 : A p0 p1 = 1) (e12 : A p1 p2 = 1) (e23 : A p2 p3 = 1) (e34 : A p3 p4 = 1) (e40 : A p4 p0 = 1) (n02 : A p0 p2 = 0) (n03 : A p0 p3 = 0) (n13 : A p1 p3 = 0) (n14 : A p1 p4 = 0) (n24 : A p2 p4 = 0) (d02 : p0 ≠ p2) (d03 : p0 ≠ p3) (d13 : p1 ≠ p3) (d14 : p1 ≠ p4) (d24 : p2 ≠ p4) {t : ℤ} (ht0 : 0 ≤ t) :
     0 ≤ cycB n N (deg A u) 5 (deg A p0 + deg A p1 + deg A p2 + deg A p3 + deg A p4) t := by

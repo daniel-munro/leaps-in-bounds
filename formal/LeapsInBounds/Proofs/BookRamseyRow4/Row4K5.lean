@@ -7,12 +7,12 @@ public import LeapsInBounds.Proofs.BookRamseyRow4.Screen
 /-!
 # The row `m = 4`: K5
 
-A red `K_5` has degree sum at most `N + 15` (textbook E10 with page cap 3). Notation: a root `u` of maximum degree `k`, `H` the red graph on `N(u)`, `q_x = c_ux`, `a_x = k - d_x`.
+A red `K_5` has degree sum at most `N + 15` (with page cap 3). Notation: a root `u` of maximum degree `k`, `H` the red graph on `N(u)`, `q_x = c_ux`, `a_x = k - d_x`.
 -/
 
 namespace LeapsInBounds.Proofs.BookRamseyRow4
 
-open Finset LeapsInBounds.Proofs.BookRamseyWeighted LeapsInBounds.Proofs.BookRamseyGen
+open Finset LeapsInBounds.Proofs.BookRamseyWeighted
 
 variable {N : ℕ} {A : Fin N → Fin N → ℤ} {b : ℤ} {n : ℤ}
 
@@ -22,7 +22,7 @@ def k5g (A : Fin N → Fin N → ℤ) (a c d e g w : Fin N) : ℤ :=
     A c w * A g w + A d w * A e w + A d w * A g w + A e w * A g w) -
     (A a w + A c w + A d w + A e w + A g w)
 
-/-- E10 with page cap 3: a red `K_5` has degree sum at most `N + 15`. -/
+/-- A red `K_5` has degree sum at most `N + 15`. -/
 theorem k5_sum (h : Avoiding 3 b A) {a c d e g : Fin N} (hac : A a c = 1) (had : A a d = 1) (hae : A a e = 1)
     (hag : A a g = 1) (hcd : A c d = 1) (hce : A c e = 1) (hcg : A c g = 1) (hde : A d e = 1) (hdg : A d g = 1)
     (heg : A e g = 1) :

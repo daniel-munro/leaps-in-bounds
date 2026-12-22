@@ -11,15 +11,12 @@ public import LeapsInBounds.Proofs.BookRamseyRow4.Row4Tree
 # `R(B_4, B_14) ≤ 36`
 
 In a colouring of `K_36` with no red `B_4` and no blue `B_14`, the Goodman budget and the maximum-degree screen leave
-a vertex `u` of maximum red degree `14` (`retained14`). That degree is excluded by the local lemmas at `u` (`no_k14`,
-textbook X59).
-
-The argument is due to ChatGPT (GPT-6.2) (openmathlab DI-51-4N answer; textbook pages E132, E133, X59).
+a vertex `u` of maximum red degree `14` (`retained14`). That degree is excluded by the local lemmas at `u` (`no_k14_14`).
 -/
 
 namespace LeapsInBounds.Proofs.BookRamseyRow4
 
-open Finset LeapsInBounds.Proofs.BookRamseyWeighted LeapsInBounds.Proofs.BookRamseyGen
+open Finset LeapsInBounds.Proofs.BookRamseyWeighted
 
 /-- Good at `(4, 14)@36`, `k = 14`: cubic in `H` and of degree `14`. -/
 def gd14 (A : Fin 36 → Fin 36 → ℤ) (u v : Fin 36) : ℤ := if cX A u v = 3 ∧ deg A v = 14 then 1 else 0
@@ -28,7 +25,7 @@ def gd14 (A : Fin 36 → Fin 36 → ℤ) (u v : Fin 36) : ℤ := if cX A u v = 3
 def cost14 (A : Fin 36 → Fin 36 → ℤ) (u v : Fin 36) : ℤ :=
   A u v * ((3 - cX A u v) * (6 - cX A u v) + 2 * (7 - cX A u v) * (14 - deg A v))
 
-/-- The mask count (5) at `(4, 14)@36`, `k = 14`, with the pages of `v` pairwise blue by the absence of triangles. -/
+/-- The mask count at `(4, 14)@36`, `k = 14`, with the pages of `v` pairwise blue by the absence of triangles. -/
 theorem mc14 {A : Fin 36 → Fin 36 → ℤ} (h : Avoiding 3 (14 - 1) A) {u v p q r : Fin 36} (hk : deg A u = 14)
     (triF : ∀ x, A u x = 1 → ∀ p q, A u p = 1 → A u q = 1 → A x p = 1 → A x q = 1 → A p q = 0)
     (hv : A u v = 1) (hp : A u p = 1) (hq : A u q = 1) (hr : A u r = 1) (ep : A v p = 1) (eq : A v q = 1)
@@ -43,10 +40,10 @@ theorem mc14 {A : Fin 36 → Fin 36 → ℤ} (h : Avoiding 3 (14 - 1) A) {u v p 
   rw [sum_congr rfl (fun w _ => e w)] at m
   linarith
 
-/-- X59 step 6 for a canonically labelled `H` (the Heawood graph, textbook E133 items 5–6): the masks of the
-vertices outside `N[u]` have at most `7` vertices (C1), the mask count (5) gives `∑_w J(M_w) ≤ 3X`, and (7) gives
-`∑_w J(M_w) ≥ (3/2)(7 + X)`; so `X ≥ 7`, against `X ≤ 5`. -/
-theorem x59_final {A : Fin 36 → Fin 36 → ℤ} (h : Avoiding 3 (14 - 1) A) (u : Fin 36) (hk : deg A u = 14)
+/-- The last step, for a canonically labelled `H` (the Heawood graph): the masks of the
+vertices outside `N[u]` have at most `7` vertices (the blue-pair bound), the mask count gives
+`∑_w J(M_w) ≤ 3X`, and the Heawood mask bound gives `∑_w J(M_w) ≥ (3/2)(7 + X)`; so `X ≥ 7`, against `X ≤ 5`. -/
+theorem k14_final {A : Fin 36 → Fin 36 → ℤ} (h : Avoiding 3 (14 - 1) A) (u : Fin 36) (hk : deg A u = 14)
     (hd : ∀ x, deg A x ≤ 14) (hX : 8 * ∑ x, A u x * (14 - deg A x) ≤ 42)
     (triF : ∀ x, A u x = 1 → ∀ p q, A u p = 1 → A u q = 1 → A x p = 1 → A x q = 1 → A p q = 0)
     (hcub : ∀ v, A u v = 1 → cX A u v = 3) {x y a1 a2 b1 b2 l11 l12 l21 l22 m11 m12 m21 m22 : Fin 36}
@@ -153,10 +150,10 @@ theorem x59_final {A : Fin 36 → Fin 36 → ℤ} (h : Avoiding 3 (14 - 1) A) (u
   linarith
 
 
-/-- X59 step 5c: by the C4 exclusions every leaf has one cross neighbour in each opposite sibling pair; after
+/-- The cross edges: by the C4 exclusions every leaf has one cross neighbour in each opposite sibling pair; after
 sibling swaps (`wlog`) `l₁₁m₁₁, l₁₁m₂₁, l₂₁m₁₁` are edges, the rest of the pattern follows, and it is the
-canonical one (`x59_final`). -/
-theorem x59_cross {A : Fin 36 → Fin 36 → ℤ} (h : Avoiding 3 (14 - 1) A) (u : Fin 36) (hk : deg A u = 14)
+canonical one (`k14_final`). -/
+theorem k14_cross {A : Fin 36 → Fin 36 → ℤ} (h : Avoiding 3 (14 - 1) A) (u : Fin 36) (hk : deg A u = 14)
     (hd : ∀ x, deg A x ≤ 14) (hX : 8 * ∑ x, A u x * (14 - deg A x) ≤ 42)
     (triF : ∀ x, A u x = 1 → ∀ p q, A u p = 1 → A u q = 1 → A x p = 1 → A x q = 1 → A p q = 0)
     (hn4 : ∀ D, cycB 14 ((36 : ℕ) : ℤ) (deg A u) 4 D 1 < 0)
@@ -216,10 +213,10 @@ theorem x59_cross {A : Fin 36 → Fin 36 → ℤ} (h : Avoiding 3 (14 - 1) A) (u
   have f_l21_m22 : A l21 m22 = 1 := by linarith only [R_l21, k3, f_l21_m12, f_l21_m21]
   have f_l22_m21 : A l22 m21 = 1 := by linarith only [R_m21, k2, f_l12_m21, f_l21_m21]
   have f_l22_m22 : A l22 m22 = 0 := by linarith only [R_l22, f_l22_m11, f_l22_m12, f_l22_m21]
-  exact x59_final h u hk hd hX triF hcub ux uy hua1 hua2 hub1 hub2 hul11 hul12 hul21 hul22 hum11 hum12 hum21 hum22
+  exact k14_final h u hk hd hX triF hcub ux uy hua1 hua2 hub1 hub2 hul11 hul12 hul21 hul22 hum11 hum12 hum21 hum22
     hxy hxa1 hxa2 hyb1 hyb2 ha1l11 ha1l12 ha2l21 ha2l22 hb1m11 hb1m12 hb2m21 hb2m22 k1 k2 f_l12_m12 f_l12_m22 k3 f_l21_m22 f_l22_m12 f_l22_m21 hnd hall
 
-/-- The retained degree `k = 14` is impossible (textbook X59). -/
+/-- The retained degree `k = 14` is impossible. -/
 theorem no_k14_14 {A : Fin 36 → Fin 36 → ℤ} (h : Avoiding 3 (14 - 1) A) (u : Fin 36) (hmax : ∀ v, deg A v ≤ deg A u)
     (hk : deg A u = 14) : False := by
   classical
@@ -253,7 +250,7 @@ theorem no_k14_14 {A : Fin 36 → Fin 36 → ℤ} (h : Avoiding 3 (14 - 1) A) (u
     rw [← mul_sum] at this
     linarith
   have aN : ∀ v, 0 ≤ A u v * (14 - deg A v) := fun v => mul_nonneg (A_nonneg h u v) (by linarith [hd v])
-  -- step 1: no triangle in `H` (E125: a triangle needs loss `≥ 6`)
+  -- step 1: no triangle in `H` (a triangle needs loss `≥ 6`)
   have noTri : ∀ x y z, A u x = 1 → A u y = 1 → A u z = 1 → A x y = 1 → A x z = 1 → A y z = 1 → False := by
     intro x y z ux uy uz exy exz eyz
     have k4 := k4_sum h ux uy uz exy exz eyz
@@ -273,7 +270,7 @@ theorem no_k14_14 {A : Fin 36 → Fin 36 → ℤ} (h : Avoiding 3 (14 - 1) A) (u
     intro D; rw [hk]; unfold cycB; push_cast; linarith
   have hn5 : ∀ D, cycB 14 ((36 : ℕ) : ℤ) (deg A u) 5 D 2 < 0 := by
     intro D; rw [hk]; unfold cycB; push_cast; linarith
-  -- good vertices are tight (`n + 14 = 2k`): their pages are cubic (E133 item 1)
+  -- good vertices are tight (`n + 14 = 2k`): their pages are cubic
   have goodCub : ∀ x, A u x = 1 → cX A u x = 3 → deg A x = 14 → ∀ v, A u v = 1 → A x v = 1 → cX A u v = 3 := by
     intro x hux hq hdx v uv xv
     obtain ⟨p1, p2, p3, u1, x1, u2, x2, u3, x3, n12, n13, n23, hall⟩ := pages3 h hq
@@ -282,7 +279,7 @@ theorem no_k14_14 {A : Fin 36 → Fin 36 → ℤ} (h : Avoiding 3 (14 - 1) A) (u
     obtain ⟨c1, c2, -⟩ := tight_pair h hux u1 u2 x1 x2 (ind p1 p2 u1 u2 x1 x2) n12 hq ht
     obtain ⟨-, c3, -⟩ := tight_pair h hux u1 u3 x1 x3 (ind p1 p3 u1 u3 x1 x3) n13 hq ht
     rcases hall v uv xv with hv | hv | hv <;> rw [hv] <;> assumption
-  -- step 3: a vertex of local degree 2 has loss `≥ 1` (4′); every vertex that is not good costs `≥ 8`
+  -- step 3: a vertex of local degree 2 has loss `≥ 1` (the two-page bound); every vertex that is not good costs `≥ 8`
   have deg2low : ∀ x, A u x = 1 → cX A u x = 2 → deg A x ≤ 13 := by
     intro x ux qx
     obtain ⟨y, z, uy, xy, uz, xz, yz⟩ := pages2 h qx
@@ -311,7 +308,7 @@ theorem no_k14_14 {A : Fin 36 → Fin 36 → ℤ} (h : Avoiding 3 (14 - 1) A) (u
     simp only [← mul_sum, sum_sub_distrib] at this
     rw [hdu] at this
     linarith
-  -- every vertex costs `≥ 0`; a non-cubic leaf and its parent cost `≥ 22` (4′)
+  -- every vertex costs `≥ 0`; a non-cubic leaf and its parent cost `≥ 22` (the two-page bound)
   have cnn : ∀ v, 0 ≤ cost14 A u v := by
     intro v; unfold cost14
     rcases hu01 v with e | e
@@ -645,7 +642,7 @@ theorem no_k14_14 {A : Fin 36 → Fin 36 → ℤ} (h : Avoiding 3 (14 - 1) A) (u
   have C_m12 : cX A u m12 = 3 := le_antisymm (hq3 m12 hum12) (by linarith [C_l11, C_l12, C_l21, C_l22, hq3 l11 hul11, hq3 l12 hul12, hq3 l21 hul21, hq3 l22 hul22, hq3 m11 hum11, hq3 m12 hum12, hq3 m21 hum21, hq3 m22 hum22])
   have C_m21 : cX A u m21 = 3 := le_antisymm (hq3 m21 hum21) (by linarith [C_l11, C_l12, C_l21, C_l22, hq3 l11 hul11, hq3 l12 hul12, hq3 l21 hul21, hq3 l22 hul22, hq3 m11 hum11, hq3 m12 hum12, hq3 m21 hum21, hq3 m22 hum22])
   have C_m22 : cX A u m22 = 3 := le_antisymm (hq3 m22 hum22) (by linarith [C_l11, C_l12, C_l21, C_l22, hq3 l11 hul11, hq3 l12 hul12, hq3 l21 hul21, hq3 l22 hul22, hq3 m11 hum11, hq3 m12 hum12, hq3 m21 hum21, hq3 m22 hum22])
-  -- step 5c: the cross patterns (`x59_cross`)
+  -- step 5c: the cross patterns (`k14_cross`)
   have R_l11 : A l11 m11 + A l11 m12 + A l11 m21 + A l11 m22 = 2 := by rw [C_l11] at F_l11; linarith only [F_l11]
   have R_l12 : A l12 m11 + A l12 m12 + A l12 m21 + A l12 m22 = 2 := by rw [C_l12] at F_l12; linarith only [F_l12]
   have R_l21 : A l21 m11 + A l21 m12 + A l21 m21 + A l21 m22 = 2 := by rw [C_l21] at F_l21; linarith only [F_l21]
@@ -677,7 +674,7 @@ theorem no_k14_14 {A : Fin 36 → Fin 36 → ℤ} (h : Avoiding 3 (14 - 1) A) (u
     · exact C_m12
     · exact C_m21
     · exact C_m22
-  exact x59_cross h u hk hd hX triF hn4 hcub ux uy hua1 hua2 hub1 hub2 hul11 hul12 hul21 hul22 hum11 hum12 hum21 hum22
+  exact k14_cross h u hk hd hX triF hn4 hcub ux uy hua1 hua2 hub1 hub2 hul11 hul12 hul21 hul22 hum11 hum12 hum21 hum22
     hxy hxa1 hxa2 hyb1 hyb2 ha1l11 ha1l12 ha2l21 ha2l22 hb1m11 hb1m12 hb2m21 hb2m22 hnd hall
     Z_l11_b1 Z_l11_b2 Z_l11_l12 Z_l11_l21 Z_l11_l22 Z_l21_b1 Z_l22_b1 Z_m11_a1 Z_m11_m12 Z_m11_m21 Z_m11_m22 Z_m12_a1 Z_m12_m21 Z_m12_m22 Z_m21_a1 Z_m21_m22 Z_m22_a1
     R_l11 R_l12 R_l21 R_l22 R_m11 R_m12 R_m21 R_m22

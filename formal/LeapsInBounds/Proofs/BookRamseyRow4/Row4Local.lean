@@ -9,6 +9,5 @@ public import LeapsInBounds.Proofs.BookRamseyRow4.Row4Tree
 /-!
 # The row `m = 4`: all local lemmas at a root of maximum degree
 
-Collects `Row4Cost`, `Row4K5`, `Row4Pages`, `Row4Tight`, `Row4Cycles`, `Row4CycleEq`, `Row4Tree` (textbook E132,
-E133). A certificate should import only the modules it uses.
+Collects `Row4Cost`, `Row4K5`, `Row4Pages`, `Row4Tight`, `Row4Cycles`, `Row4CycleEq`, `Row4Tree`. A certificate should import only the modules it uses.
 -/

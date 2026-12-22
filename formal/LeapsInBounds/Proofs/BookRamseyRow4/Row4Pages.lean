@@ -7,12 +7,12 @@ public import LeapsInBounds.Proofs.BookRamseyRow4.Screen
 /-!
 # The row `m = 4`: Pages
 
-The two-page slack identity (textbook E132 (4)), tight cubic vertices (E133 item 1), the mask count (E133 item 2, (5)), the pages of an edge of `H` and the handshake in `H`. Notation: a root `u` of maximum degree `k`, `H` the red graph on `N(u)`, `q_x = c_ux`, `a_x = k - d_x`.
+The two-page slack identity, tight cubic vertices, the mask count, the pages of an edge of `H` and the handshake in `H`. Notation: a root `u` of maximum degree `k`, `H` the red graph on `N(u)`, `q_x = c_ux`, `a_x = k - d_x`.
 -/
 
 namespace LeapsInBounds.Proofs.BookRamseyRow4
 
-open Finset LeapsInBounds.Proofs.BookRamseyWeighted LeapsInBounds.Proofs.BookRamseyGen
+open Finset LeapsInBounds.Proofs.BookRamseyWeighted
 
 variable {N : ℕ} {A : Fin N → Fin N → ℤ} {b : ℤ} {n : ℤ}
 
@@ -27,7 +27,7 @@ def rhoS (A : Fin N → Fin N → ℤ) (u x y z : Fin N) : ℤ :=
 def sigS (A : Fin N → Fin N → ℤ) (u x y z : Fin N) : ℤ :=
   ∑ w, (1 - A u w) * (1 - A x w) * (1 - A y w) * (1 - A z w)
 
-/-- The two-page slack identity (textbook E132 (4)), as an identity of sums: with `b = N - 1 - n`,
+/-- The two-page slack identity, as an identity of sums: with `b = N - 1 - n`,
 `d_u + d_x + D_uy + D_uz + D_xy + D_xz + D_yz + e_y + e_z + ρ + σ = n + 11 + c_ux`, where `D = 3 - c` on the four
 spokes and `D_yz = d_y + d_z - b - c_yz`. -/
 theorem two_page_eq (A : Fin N → Fin N → ℤ) (n : ℤ) (u x y z : Fin N) :
@@ -88,7 +88,7 @@ theorem rhoS_nonneg (h : Avoiding 3 b A) {u x y z : Fin N} (hux : A u x = 1) (hu
   unfold rhoS
   linarith
 
-/-- The slack terms of (4) for a red edge `ux` with two pages `y, z` that are blue to each other: all are `≥ 0`, and
+/-- The slack terms of for a red edge `ux` with two pages `y, z` that are blue to each other: all are `≥ 0`, and
 their sum is `n + 11 + c_ux - d_u - d_x`. -/
 theorem two_page_slack (h : Avoiding 3 (n - 1) A) {u x y z : Fin N} (hux : A u x = 1) (huy : A u y = 1)
     (huz : A u z = 1) (hxy : A x y = 1) (hxz : A x z = 1) (hyz : A y z = 0) (hne : y ≠ z) :
@@ -107,7 +107,7 @@ theorem two_page_slack (h : Avoiding 3 (n - 1) A) {u x y z : Fin N} (hux : A u x
   exact ⟨by linarith, by linarith, by linarith, by linarith, by linarith, eS_nonneg h u x y, eS_nonneg h u x z,
     rhoS_nonneg h hux huy huz hxy hxz, sigS_nonneg h u x y z, by linarith⟩
 
-/-- At a tight cubic edge (`c_ux = 3`, `d_u + d_x = n + 14`) every slack term of (4) vanishes for every pair of
+/-- At a tight cubic edge (`c_ux = 3`, `d_u + d_x = n + 14`) every slack term of vanishes for every pair of
 pages blue to each other. -/
 theorem tight_pair (h : Avoiding 3 (n - 1) A) {u x y z : Fin N} (hux : A u x = 1) (huy : A u y = 1)
     (huz : A u z = 1) (hxy : A x y = 1) (hxz : A x z = 1) (hyz : A y z = 0) (hne : y ≠ z)
@@ -119,7 +119,7 @@ theorem tight_pair (h : Avoiding 3 (n - 1) A) {u x y z : Fin N} (hux : A u x = 1
   rw [hq] at s
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> linarith
 
-/-- E133 item 1 (closure): at a tight cubic edge `ux`, if two pages `y, z` are adjacent, then every third page `w`
+/-- Closure: at a tight cubic edge `ux`, if two pages `y, z` are adjacent, then every third page `w`
 is adjacent to `y` (so the pages are pairwise nonadjacent or a triangle). -/
 theorem tight_pages_closed (h : Avoiding 3 (n - 1) A) {u x y z w : Fin N} (hux : A u x = 1) (huy : A u y = 1)
     (huz : A u z = 1) (huw : A u w = 1) (hxy : A x y = 1) (hxz : A x z = 1) (hxw : A x w = 1) (hyz : A y z = 1)
@@ -140,7 +140,7 @@ theorem tight_pages_closed (h : Avoiding 3 (n - 1) A) {u x y z w : Fin N} (hux :
 def pairT (A : Fin N → Fin N → ℤ) (x y z w : Fin N) : ℤ :=
   A x w * A y w * A z w + (1 - A x w) * (1 - A y w) * (1 - A z w)
 
-/-- One pair of (5): `∑_{w ∉ N[u]} [y, z same membership as x] ≤ ρ_yz + σ_yz`. -/
+/-- One pair of: `∑_{w ∉ N[u]} [y, z same membership as x] ≤ ρ_yz + σ_yz`. -/
 theorem pair_le (h : Avoiding 3 (n - 1) A) {u x y z : Fin N} (hux : A u x = 1) (huy : A u y = 1)
     (huz : A u z = 1) (hxy : A x y = 1) (hxz : A x z = 1) :
     ∑ w, (if w = u then 0 else (1 - A u w) * pairT A x y z w) ≤ rhoS A u x y z + sigS A u x y z := by
@@ -168,7 +168,7 @@ theorem pair_le (h : Avoiding 3 (n - 1) A) {u x y z : Fin N} (hux : A u x = 1) (
     ring
   linarith
 
-/-- The mask count (textbook E133 (5)): let `ux` be a red edge with `c_ux = 3`, whose three pages `p₁, p₂, p₃` are
+/-- The mask count: let `ux` be a red edge with `c_ux = 3`, whose three pages `p₁, p₂, p₃` are
 pairwise blue. Then `∑_{w ∉ N[u]} C(m_x(w), 2) ≤ 3 (n + 14 - d_u - d_x)`, where the left side is written as the sum
 of the three pair terms. -/
 theorem mask_count (h : Avoiding 3 (n - 1) A) {u x p₁ p₂ p₃ : Fin N} (hux : A u x = 1)

@@ -7,12 +7,12 @@ public import LeapsInBounds.Proofs.BookRamseyRow4.Row4Cycles
 /-!
 # The row `m = 4`: Tree
 
-The double tree of an edge of `H` (textbook E133 item 4); lists of distinct vertices of `H`; exact neighbourhoods; exclusion bounds. Notation: a root `u` of maximum degree `k`, `H` the red graph on `N(u)`, `q_x = c_ux`, `a_x = k - d_x`.
+The double tree of an edge of `H`; lists of distinct vertices of `H`; exact neighbourhoods; exclusion bounds. Notation: a root `u` of maximum degree `k`, `H` the red graph on `N(u)`, `q_x = c_ux`, `a_x = k - d_x`.
 -/
 
 namespace LeapsInBounds.Proofs.BookRamseyRow4
 
-open Finset LeapsInBounds.Proofs.BookRamseyWeighted LeapsInBounds.Proofs.BookRamseyGen
+open Finset LeapsInBounds.Proofs.BookRamseyWeighted
 
 variable {N : ℕ} {A : Fin N → Fin N → ℤ} {b : ℤ} {n : ℤ}
 
@@ -34,7 +34,7 @@ theorem nbrs3 (h : Avoiding 3 b A) {u x y : Fin N} (hq : cX A u x = 3) (huy : A 
   simp only [mem_erase, mem_filter, mem_univ, true_and] at m1 m2
   exact ⟨a1, a2, m1.2.1, m1.2.2, m2.2.1, m2.2.2, ne, fun e => m1.1 e.symm, fun e => m2.1 e.symm⟩
 
-/-- The double tree (textbook E133 item 4): let `xy` be an edge of `H`, the `H`-neighbourhoods of `x` and `y`
+/-- The double tree: let `xy` be an edge of `H`, the `H`-neighbourhoods of `x` and `y`
 independent, `x`, `y` and their `H`-neighbours cubic in `H`, and `H` without induced `4`- and `5`-cycles. Then the
 depth-two trees on the two sides of `xy` have `2 + 4 + 8 = 14` distinct vertices, all in `H`: the vertices
 `x, y`, the other neighbours `a₁, a₂` of `x` and `b₁, b₂` of `y`, and the leaves `l_ij` (of `a_i`) and `m_ij`

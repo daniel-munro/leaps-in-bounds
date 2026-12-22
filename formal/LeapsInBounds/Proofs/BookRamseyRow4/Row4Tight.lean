@@ -7,16 +7,16 @@ public import LeapsInBounds.Proofs.BookRamseyRow4.Row4Pages
 /-!
 # The row `m = 4`: Tight
 
-Tight cubic vertices: their pages lie on the same side (textbook E133 item 1). Notation: a root `u` of maximum degree `k`, `H` the red graph on `N(u)`, `q_x = c_ux`, `a_x = k - d_x`.
+Tight cubic vertices: their pages lie on the same side. Notation: a root `u` of maximum degree `k`, `H` the red graph on `N(u)`, `q_x = c_ux`, `a_x = k - d_x`.
 -/
 
 namespace LeapsInBounds.Proofs.BookRamseyRow4
 
-open Finset LeapsInBounds.Proofs.BookRamseyWeighted LeapsInBounds.Proofs.BookRamseyGen
+open Finset LeapsInBounds.Proofs.BookRamseyWeighted
 
 variable {N : ℕ} {A : Fin N → Fin N → ℤ} {b : ℤ} {n : ℤ}
 
-/-- E133 item 1 (same-membership rule): at a tight cubic edge `ux` with pages `y, z` blue to each other, a vertex
+/-- Same-membership rule: at a tight cubic edge `ux` with pages `y, z` blue to each other, a vertex
 `w ∉ N[u]` adjacent to `x` is not adjacent to both `y` and `z`. -/
 theorem tight_same_in (h : Avoiding 3 (n - 1) A) {u x y z w : Fin N} (hux : A u x = 1) (huy : A u y = 1)
     (huz : A u z = 1) (hxy : A x y = 1) (hxz : A x z = 1) (hyz : A y z = 0) (hne : y ≠ z)
@@ -32,7 +32,7 @@ theorem tight_same_in (h : Avoiding 3 (n - 1) A) {u x y z w : Fin N} (hux : A u 
   · exact Or.inr c
   rw [a, c] at this; norm_num at this
 
-/-- E133 item 1 (same-membership rule): at a tight cubic edge `ux` with pages `y, z` blue to each other, a vertex
+/-- Same-membership rule: at a tight cubic edge `ux` with pages `y, z` blue to each other, a vertex
 `w ∉ N[u]` not adjacent to `x` is adjacent to `y` or `z`. -/
 theorem tight_same_out (h : Avoiding 3 (n - 1) A) {u x y z w : Fin N} (hux : A u x = 1) (huy : A u y = 1)
     (huz : A u z = 1) (hxy : A x y = 1) (hxz : A x z = 1) (hyz : A y z = 0) (hne : y ≠ z)

@@ -7,16 +7,16 @@ public import LeapsInBounds.Proofs.BookRamseyRow4.Row4Cycles
 /-!
 # The row `m = 4`: CycleEq
 
-The equality cases of the cycle rows for `r = 4, 5` and the cycle row for `r = 6` (textbook E133 item 3). Notation: a root `u` of maximum degree `k`, `H` the red graph on `N(u)`, `q_x = c_ux`, `a_x = k - d_x`.
+The equality cases of the cycle rows for `r = 4, 5` and the cycle row for `r = 6`. Notation: a root `u` of maximum degree `k`, `H` the red graph on `N(u)`, `q_x = c_ux`, `a_x = k - d_x`.
 -/
 
 namespace LeapsInBounds.Proofs.BookRamseyRow4
 
-open Finset LeapsInBounds.Proofs.BookRamseyWeighted LeapsInBounds.Proofs.BookRamseyGen
+open Finset LeapsInBounds.Proofs.BookRamseyWeighted
 
 variable {N : ℕ} {A : Fin N → Fin N → ℤ} {b : ℤ} {n : ℤ}
 
-/-- The equality case of the cycle row at `r = 4` (textbook E133 item 3): if `B_4 = 0`, every pair of the cycle is
+/-- The equality case of the cycle row at `r = 4`: if `B_4 = 0`, every pair of the cycle is
 tight, every vertex outside `N[u]` sees `t` or `t + 1` vertices of the cycle, and (for `t > 0`) every vertex of the
 cycle has local degree `3`. -/
 theorem cycle4_eq (h : Avoiding 3 (n - 1) A) {u p0 p1 p2 p3 : Fin N} (hu0 : A u p0 = 1) (hu1 : A u p1 = 1) (hu2 : A u p2 = 1) (hu3 : A u p3 = 1) (e01 : A p0 p1 = 1) (e12 : A p1 p2 = 1) (e23 : A p2 p3 = 1) (e30 : A p3 p0 = 1) (n02 : A p0 p2 = 0) (n13 : A p1 p3 = 0) (d02 : p0 ≠ p2) (d13 : p1 ≠ p3) {t : ℤ} (ht0 : 0 ≤ t)
@@ -78,7 +78,7 @@ theorem cycle4_eq (h : Avoiding 3 (n - 1) A) {u p0 p1 p2 p3 : Fin N} (hu0 : A u 
     · left; linarith
     · right; linarith
 
-/-- The equality case of the cycle row at `r = 5` (textbook E133 item 3): if `B_5 = 0`, every pair of the cycle is
+/-- The equality case of the cycle row at `r = 5`: if `B_5 = 0`, every pair of the cycle is
 tight, every vertex outside `N[u]` sees `t` or `t + 1` vertices of the cycle, and (for `t > 0`) every vertex of the
 cycle has local degree `3`. -/
 theorem cycle5_eq (h : Avoiding 3 (n - 1) A) {u p0 p1 p2 p3 p4 : Fin N} (hu0 : A u p0 = 1) (hu1 : A u p1 = 1) (hu2 : A u p2 = 1) (hu3 : A u p3 = 1) (hu4 : A u p4 = 1) (e01 : A p0 p1 = 1) (e12 : A p1 p2 = 1) (e23 : A p2 p3 = 1) (e34 : A p3 p4 = 1) (e40 : A p4 p0 = 1) (n02 : A p0 p2 = 0) (n03 : A p0 p3 = 0) (n13 : A p1 p3 = 0) (n14 : A p1 p4 = 0) (n24 : A p2 p4 = 0) (d02 : p0 ≠ p2) (d03 : p0 ≠ p3) (d13 : p1 ≠ p3) (d14 : p1 ≠ p4) (d24 : p2 ≠ p4) {t : ℤ} (ht0 : 0 ≤ t)
@@ -153,7 +153,7 @@ theorem cycle5_eq (h : Avoiding 3 (n - 1) A) {u p0 p1 p2 p3 p4 : Fin N} (hu0 : A
     · left; linarith
     · right; linarith
 
-/-- The cycle row at `r = 6` (textbook E133 (6)) as an exact identity: `B_6` is the sum of its slack terms.
+/-- The cycle row at `r = 6` as an exact identity: `B_6` is the sum of its slack terms.
 `p0, p1, p2, p3, p4, p5` are vertices of `N(u)`; the identity needs nothing else. -/
 theorem cycle6_id (h : Avoiding 3 (n - 1) A) {u p0 p1 p2 p3 p4 p5 : Fin N} (hu0 : A u p0 = 1) (hu1 : A u p1 = 1) (hu2 : A u p2 = 1) (hu3 : A u p3 = 1) (hu4 : A u p4 = 1) (hu5 : A u p5 = 1) (t : ℤ) :
     cycB n N (deg A u) 6 (deg A p0 + deg A p1 + deg A p2 + deg A p3 + deg A p4 + deg A p5) t =
@@ -183,7 +183,7 @@ theorem cycle6_id (h : Avoiding 3 (n - 1) A) {u p0 p1 p2 p3 p4 p5 : Fin N} (hu0 
   unfold cycB
   ring
 
-/-- The cycle row at `r = 6` (textbook E133 (6)): for an induced `6`-cycle `p0, p1, p2, p3, p4, p5` of the red graph on
+/-- The cycle row at `r = 6`: for an induced `6`-cycle `p0, p1, p2, p3, p4, p5` of the red graph on
 `N(u)` and `t ≥ 0`, `B_6 ≥ 0`. -/
 theorem cycle6_row (h : Avoiding 3 (n - 1) A) {u p0 p1 p2 p3 p4 p5 : Fin N} (hu0 : A u p0 = 1) (hu1 : A u p1 = 1) (hu2 : A u p2 = 1) (hu3 : A u p3 = 1) (hu4 : A u p4 = 1) (hu5 : A u p5 = 1) (e01 : A p0 p1 = 1) (e12 : A p1 p2 = 1) (e23 : A p2 p3 = 1) (e34 : A p3 p4 = 1) (e45 : A p4 p5 = 1) (e50 : A p5 p0 = 1) (n02 : A p0 p2 = 0) (n03 : A p0 p3 = 0) (n04 : A p0 p4 = 0) (n13 : A p1 p3 = 0) (n14 : A p1 p4 = 0) (n15 : A p1 p5 = 0) (n24 : A p2 p4 = 0) (n25 : A p2 p5 = 0) (n35 : A p3 p5 = 0) (d02 : p0 ≠ p2) (d03 : p0 ≠ p3) (d04 : p0 ≠ p4) (d13 : p1 ≠ p3) (d14 : p1 ≠ p4) (d15 : p1 ≠ p5) (d24 : p2 ≠ p4) (d25 : p2 ≠ p5) (d35 : p3 ≠ p5) {t : ℤ} (ht0 : 0 ≤ t) :
     0 ≤ cycB n N (deg A u) 6 (deg A p0 + deg A p1 + deg A p2 + deg A p3 + deg A p4 + deg A p5) t := by
@@ -254,7 +254,7 @@ theorem cycle6_row (h : Avoiding 3 (n - 1) A) {u p0 p1 p2 p3 p4 p5 : Fin N} (hu0
   rw [id]; linarith
 
 set_option maxHeartbeats 1000000 in
-/-- The equality case of the cycle row at `r = 6` (textbook E133 item 3): if `B_6 = 0`, every pair of the cycle is
+/-- The equality case of the cycle row at `r = 6`: if `B_6 = 0`, every pair of the cycle is
 tight, every vertex outside `N[u]` sees `t` or `t + 1` vertices of the cycle, and (for `t > 0`) every vertex of the
 cycle has local degree `3`. -/
 theorem cycle6_eq (h : Avoiding 3 (n - 1) A) {u p0 p1 p2 p3 p4 p5 : Fin N} (hu0 : A u p0 = 1) (hu1 : A u p1 = 1) (hu2 : A u p2 = 1) (hu3 : A u p3 = 1) (hu4 : A u p4 = 1) (hu5 : A u p5 = 1) (e01 : A p0 p1 = 1) (e12 : A p1 p2 = 1) (e23 : A p2 p3 = 1) (e34 : A p3 p4 = 1) (e45 : A p4 p5 = 1) (e50 : A p5 p0 = 1) (n02 : A p0 p2 = 0) (n03 : A p0 p3 = 0) (n04 : A p0 p4 = 0) (n13 : A p1 p3 = 0) (n14 : A p1 p4 = 0) (n15 : A p1 p5 = 0) (n24 : A p2 p4 = 0) (n25 : A p2 p5 = 0) (n35 : A p3 p5 = 0) (d02 : p0 ≠ p2) (d03 : p0 ≠ p3) (d04 : p0 ≠ p4) (d13 : p1 ≠ p3) (d14 : p1 ≠ p4) (d15 : p1 ≠ p5) (d24 : p2 ≠ p4) (d25 : p2 ≠ p5) (d35 : p3 ≠ p5) {t : ℤ} (ht0 : 0 ≤ t)

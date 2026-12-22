@@ -1,7 +1,6 @@
 module
 
 public import LeapsInBounds.Proofs.BookRamseyRow4.RootedRow
-public import LeapsInBounds.Proofs.BookRamseyGen.PageRows
 
 @[expose] public section
 
@@ -19,7 +18,7 @@ For a colouring with no red `B_4` and no blue `B_n` (`Avoiding 3 (n - 1) A`):
 
 namespace LeapsInBounds.Proofs.BookRamseyRow4
 
-open Finset LeapsInBounds.Proofs.BookRamseyWeighted LeapsInBounds.Proofs.BookRamseyGen
+open Finset LeapsInBounds.Proofs.BookRamseyWeighted
 
 variable {N : ℕ} {A : Fin N → Fin N → ℤ} {r b : ℤ}
 
@@ -96,6 +95,28 @@ theorem two_page_bound (n : ℤ) (h : Avoiding 3 (n - 1) A) {o x y z : Fin N} (h
   have bl := cap_blue n h hne hyz
   have r1 := h.red_cap x y hxy
   have r2 := h.red_cap x z hxz
+  rw [common_eq_cX h] at bl r1 r2
+  rw [common_eq_cX h, common_eq_cX h, common_eq_cX h]
+  have s1 : cX A y o = cX A o y := cX_comm A y o
+  have s2 : cX A z o = cX A o z := cX_comm A z o
+  have s3 : cX A y x = cX A x y := cX_comm A y x
+  have s4 : cX A z x = cX A x z := cX_comm A z x
+  simp only [Fintype.card_fin] at tp
+  simp only [deg] at bl ⊢
+  simp only [dX] at tp
+  linarith
+
+/-- (4′) with the deficits: a red edge `ox` with two pages `y, z`, blue to each other, has
+`d_o + d_x + D_xy + D_xz + D_yz ≤ n + 5 + q_x + q_y + q_z` (textbook E132 (4′)). -/
+theorem two_page_D (n : ℤ) (h : Avoiding 3 (n - 1) A) {o x y z : Fin N} (hox : A o x = 1) (hoy : A o y = 1)
+    (hoz : A o z = 1) (hxy : A x y = 1) (hxz : A x z = 1) (hyz : A y z = 0) (hne : y ≠ z) :
+    deg A o + deg A x + deficit 3 (n - 1) A x y + deficit 3 (n - 1) A x z + deficit 3 (n - 1) A y z ≤
+      n + 5 + common A o x + common A o y + common A o z := by
+  have tp := two_page A h.symm h.binary h.loopless hox hoy hxy hoz hxz
+  rw [hyz] at tp
+  have bl := blue_pair_red_common 3 (n - 1) y z hne hyz
+  have r1 := red_common h x y hxy
+  have r2 := red_common h x z hxz
   rw [common_eq_cX h] at bl r1 r2
   rw [common_eq_cX h, common_eq_cX h, common_eq_cX h]
   have s1 : cX A y o = cX A o y := cX_comm A y o
