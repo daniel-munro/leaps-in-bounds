@@ -88,6 +88,27 @@ Yugeswardeenoo's (9,6) 77418, (10,6) 137234, (12,6) 364272 and (14,6) 825086 (ze
 - **The isomorphism from the generated H(q) to H'.** Colour refinement with vertices fixed one at a time doesn't work here: fixing a vertex only splits the others by distance, and the search branched without end. What works uses the fact that two vertices at distance at most 5 are joined by a unique shortest path, so a map known on both ends is known on the path. Map a 12-cycle through a line to one in H' and close under shortest paths; the cycle alone is closed. Add a neighbour of a vertex of the cycle (any image) and a neighbour of the vertex five steps along (each candidate image tried). For q = 8 and 9 the closure is the subhexagon over GF(2) or GF(3), 126 and 728 vertices, and one more vertex outside it, again with each candidate tried, gives everything; for q = 11 and 13 it gives everything at once. 2 to 5 tries, under a minute to 13 minutes.
 - **Checker time.** The diameter check of the four generators' outputs took 1, 3.5, 20 and 77 minutes, so (14,6) is over the hour allowed.
 
+## Replacing the inner layers of diameter-three graphs
+
+In some diameter-three graphs the outer vertices stay within distance three of each other when the core is removed. This permits a search on a much smaller graph.
+
+### Keeping the boundary
+
+For the 176-vertex graph of `yugeswardeenoo-2026-11-08`, half the diagonal of the fifth power of the adjacency matrix separates 128 outer vertices (17 or 22), 32 boundary vertices (16) and 16 inner vertices (32). Keep the 512 edges incident to the outer vertices. Each boundary vertex then has four outer neighbours and three free edges. Replace the 16 inner vertices by 24 and use simulated annealing on the 56 non-outer vertices, switching the endpoints of two edges at a time. Count pairs still farther apart than three. The resulting graph is in `degree-diameter-7-3-lower-184`.
+
+For a fast score, precompute the distances up to three in the fixed part. From a non-outer vertex to an outer vertex, try zero, one or two initial variable edges followed by fixed edges. Each outer vertex has only one non-outer neighbour, so these orders suffice. Between two non-outer vertices a shortest path of length at most three is wholly fixed or wholly variable. The sets of variable neighbours fit in 64-bit words.
+
+### Using affine planes inside Delorme's graph
+
+Start with vertices 73 through 584 of [Pelekhaty's numbering](https://web.mat.upc.edu/francesc.comellas/delta-d/desc_g/adjacencies/adjD3/n585d9k3_adjlist.txt) of the 585-vertex graph in `delorme85agraphs`. In the two witnesses below the new numbers are 0 through 511. Each of eight branches has eight blocks of eight consecutive vertices. Every two different blocks have one edge between them. Attach q parents to all eight vertices in each block, for degree limit 8+q. Parents in different blocks are now within three steps.
+
+Give each branch a parallel class on each of several affine planes of order q. A line vertex meets its q points and one parent in each of the branch's eight blocks. This fills its degree exactly. A point reaches every outer vertex in at most three steps via a line and a parent. Assignments of parents to lines can therefore be searched branch by branch or in pairs. A line can be duplicated if the points and parents have room.
+
+- For q=4, use two planes over GF(4). Pair six branches into three directions and double each line in the remaining two directions. Join each point to its twin in the other plane and translate within its plane by a fixed nonzero vector parallel to the last direction. For each pair of branches, enumerate the links among eight parents of corresponding blocks, allowing one extra edge at each outer vertex of degree seven. Vary the permutation of the four labels between planes. Six small patterns suffice. See `degree-diameter-12-3-lower-880`, with parents 512–767, points 768–799 and lines 800–879.
+- For q=5, use three planes with directions x, x, y, y, x+y, x+2y, x+3y and x+4y modulo five. Translate points from plane 0 to 1 by (1,3) and (2,1), from 1 to 2 by (1,3), (2,1) and (4,2), and from 2 to 0 by (1,1) and (2,3). All edges are undirected. Giving only planes 1 and 2 the extra translation leaves one free edge at every point of plane 0. Duplicate its x+y lines. Match corresponding parents in adjacent pairs of blocks of that branch and choose the four line labels by cyclic shifts. See `degree-diameter-13-3-lower-1032`, with parents 512–831, points 832–906, lines 907–1026 and additional lines 1027–1031.
+
+In both examples the only vertices with spare degree lie in the outer layer. Even the union of their radius-two balls misses some points. Adding one vertex with no changes to the old edges cannot work.
+
 ## False twins and the `hamming-lines` format
 
 Adding a false twin of a vertex (a new vertex joined to the same neighbors) keeps the diameter if it's at least 2, and raises by one the degree of each neighbor. So a graph of degree d and diameter k, with a set of S vertices whose neighborhoods are disjoint, gives N(d+1,k) >= n + S. Badaoui and Vaughan used this on Yugeswardeenoo's (16,5) graph on 159744 vertices, with S = 7936, for (17,5). The same trick may lift other records by one degree; it only needs a large set of vertices pairwise at distance at least 3 in the record graph.
