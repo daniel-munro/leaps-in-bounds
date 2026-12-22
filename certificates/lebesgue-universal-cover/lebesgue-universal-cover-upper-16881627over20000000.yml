@@ -1,0 +1,36 @@
+constant: lebesgue-universal-cover
+bound: upper
+value: '\frac{16881627}{20000000}'
+kind: lean
+lean:
+  url: https://github.com/math-optimization-problems/c13b-lebesgue-universal-cover-constant/blob/a2aa324bf986d3b2ca55a89d92ffbc58abf7dcf4/upper-bound-lean/Challenge.lean
+  theorem: C13b.c13b_lebesgue_universal_cover_ub
+attestation:
+  by: Palomar
+  checker: https://github.com/PalomarRegistry/PalomarSubmission/blob/371b10270cd842146ac1d535cfa756092da526ff/.github/workflows/submission.yml
+  command: Palomar's submission workflow (Comparator, with the Lean kernel, con-ron and nanoda)
+  notes: >-
+    Registered as https://palomar-registry.org/entry?id=PALOMAR-2026-12-19-000173&version=1
+    (status: registered, trust: high, warnings: [], run 50084425693).
+submitted_by:
+  github: dxspacescience
+  name: G. Du
+date: "2026-12-22"
+notes: >-
+  Lean 4.36.0 / Mathlib v4.36.0 formalization proving an explicit convex universal
+  cover of planar sets of diameter at most 1 (rotations, translations, and reflections
+  allowed) with area strictly less than 16881627/20000000 = 0.84408135, improving on
+  gibbs-2018 (0.8440935944). Adapts the regular-hexagon framework of Gu (2026) using
+  exact Pythagorean angle selection at delta = 2 arctan(13/250) and the hexagon support
+  constraint. Statement correspondence: Challenge.lean identifies the Euclidean plane
+  with ℂ (with its standard metric and 2D Lebesgue measure) rather than
+  EuclideanSpace ℝ (Fin 2), and proves both lebesgueUniversalCoverConst < ENNReal.ofReal
+  (16881627 / 20000000) and the existence of a convex universal cover K : Set ℂ with
+  volume K < ENNReal.ofReal (16881627 / 20000000). Under the standard linear isometry
+  ℂ ≃ₗᵢ[ℝ] EuclideanSpace ℝ (Fin 2) (which preserves convexity, distances, Euclidean
+  isometries, and 2D Lebesgue measure), this implies
+  LeapsInBounds.LebesgueCover.RadicalUpperBound [(16881627, 1)] 20000000. It is not
+  definitionally Iff.rfl against Statements/LebesgueCover.lean because the carrier
+  type differs (ℂ vs EuclideanSpace ℝ (Fin 2)). Verified in Palomar under standard
+  axioms only (propext, Classical.choice, Quot.sound; no sorry, no native_decide).
+  Prepared with AI assistance under G. Du's direction and review.
