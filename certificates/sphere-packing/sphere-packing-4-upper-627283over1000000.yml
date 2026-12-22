@@ -15,7 +15,7 @@ attestation:
 submitted_by:
   github: dxspacescience
   name: G. Du
-date: "2026-12-23"
+date: "2026-12-22"
 notes: >-
   Lean 4.36.0 / Mathlib v4.36.0 formalization proving Delta_4 <= 627283/1000000 = 0.627283
   for the optimal sphere packing density in R^4, improving on hashimoto-2026-sphere-packing
