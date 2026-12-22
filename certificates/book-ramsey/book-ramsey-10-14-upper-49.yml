@@ -13,5 +13,6 @@ notes: >-
   This is the case s = 14 of laserbear's theorem gapFour (#589): R(B_(s-4), B_s) <= 4s - 7 for every
   s at least 5 other than 70, by a degree and page-deficit identity followed by a parity
   obstruction. Together with the lower-bound witness by 9vhwud-max (book-ramsey-10-14-lower-49), it
-  gives R(B_10, B_14) = 49. Improves Rousseau and Sheehan (1978), 50. The certificate was prepared
-  by AI agents (Claude Opus 5.5 in Claude Code), directed by Ruslan Varfolomeev.
+  gives R(B_10, B_14) = 49. Improves Rousseau and Sheehan (1978), 50. These values were found by AI
+  agents, directed by Ruslan Varfolomeev: Claude Opus 5.5 and Claude Fable 5.2 in Claude Code, and
+  ChatGPT (GPT-6.2 and GPT-6.3 Astra).
