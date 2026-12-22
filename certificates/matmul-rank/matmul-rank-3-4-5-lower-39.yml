@@ -1,0 +1,38 @@
+constant: matmul-rank-3-4-5
+bound: lower
+value: 39
+kind: lean
+lean:
+  url: https://github.com/pjrpjr/mm345-rank-ge-39/blob/45519d7ab1f9d993bb331efa06367ccdd97fb68e/MM345Cert/Challenge.lean
+  theorem: MatMulRank.rank_three_four_five_ge_39
+attestation:
+  by: Palomar submission workflow (preflight on GitHub Actions, pending registry intake)
+  checker: https://github.com/PalomarRegistry/PalomarSubmission/blob/d066dabad07f4926a9cc6e51c0a69424d3305af0/.github/workflows/submission.yml
+  evidence: https://github.com/pjrpjr/mm345-rank-ge-39/blob/45519d7ab1f9d993bb331efa06367ccdd97fb68e/.github/workflows/palomar-preflight.yml
+  command: PalomarSubmission submission.yml@d066dabad07f4926a9cc6e51c0a69424d3305af0 (mode=full, palomar-standard-v1; Comparator with Lean 4.36.0 kernel, con-ron v4.37.0-rc2, and nanoda_bin)
+  notes: >-
+    Passed with status=pass, stage=complete, 0 warnings, 0 errors on GitHub Actions run
+    https://github.com/pjrpjr/mm345-rank-ge-39/actions/runs/50949421781
+    (checked_at 2026-12-22T02:06:52Z, mechanical-report.json sha256
+    d8e040925f010cc0fa930c6372c7f5f1ee9e0251ea7a8bd0befa25a4ca7c3f31).
+    Formal Palomar registry intake (submit.palomar-registry.org) will follow; this certificate
+    will be updated with the PALOMAR-YYYY-MM-DD-NNNNNN ID once registered.
+submitted_by: "pjrpjr"
+date: 2026-12-22
+notes: >-
+  First machine-checked Lean 4 proof and first verified bound of R_K(<3,4,5>) >= 39 over every
+  field K (no assumption on characteristic, finiteness, or algebraic closedness, including
+  char 2), raising the leaps-in-bounds lower bound for matmul-rank-3-4-5 from 34 (Blaeser 1999)
+  to 39 (+5) and surpassing PALOMAR-2026-12-19-000180 (bound 38). Built with Lean 4.36.0 and
+  Mathlib v4.36.0 using only standard axioms [propext, Classical.choice, Quot.sound] (zero
+  sorry/axiom/native_decide outside MM345Cert/Challenge.lean). MM345Cert/Challenge.lean (86
+  lines) imports only Mathlib; AsStated.lean and StatementCheck.lean prove
+  LeapsInBounds.MatMulRank.LowerBound 3 4 5 39 over C directly (matching the reference statement
+  byte-for-byte by Iff.rfl). Uses unmodified Apache-2.0 YangBounds.C425.n425_rank_ge_final
+  (32 <= R_K(<4,2,5>)) vendored from Justus42/matmul-rank-n2m at commit
+  16e2a5a5cad8e26c9f3200e93440660c2e119ca3 (PALOMAR-2026-12-19-000180; see
+  THIRD_PARTY_NOTICES.md). Prior-art disclosure: unverified prose-only exploratory drafts in
+  Justus42/matmul-rank-n2m/erkundung/ (Dec 17-18, 2026, n43m-n53m-alle-m and
+  plus-zwei-ohne-geometrie) state 7m+4 (39 at m=5) without Lean code or registration. AI
+  disclosure: formalized with AI assistance (Antigravity / gemini-helium-xhigh) under direction
+  of Pan Jinrun (pjrpjr); no human mathematician has reviewed the proof.
