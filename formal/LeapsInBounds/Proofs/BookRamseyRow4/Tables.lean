@@ -8,11 +8,8 @@ public import LeapsInBounds.Proofs.BookRamseyRow4.Retained
 # The row `m = 4`: the retained maximum degrees
 
 For `n = 12, 13, 14, 19, 20` the Goodman budget and the maximum-degree screen (`retained`, one kernel evaluation
-each) leave a single maximum degree `k`: 13, 13, 14, 16, 17. The cells are then closed by the structure arguments of
-textbook X57, X58, X59, X61, X62. The cut parameters are those of E132 item 6, except `t = 12` at `(19, k = 20)`
-(E132 item 7); above `n + 6`, `t = k - 6`.
-
-The argument is due to ChatGPT (GPT-6.2) (openmathlab DI-51-4N answer).
+each) leave a single maximum degree `k`: 13, 13, 14, 16, 17. The cells are then closed by structure arguments. The cut
+parameter is `t = k - 6` above `n + 6`, and `t = 12` at `(19, k = 20)`.
 -/
 
 namespace LeapsInBounds.Proofs.BookRamseyRow4

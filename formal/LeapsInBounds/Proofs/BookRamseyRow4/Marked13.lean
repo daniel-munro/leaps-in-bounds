@@ -4,8 +4,10 @@ public import LeapsInBounds.Proofs.BookRamseyRow4.Base13
 
 @[expose] public section
 
+set_option linter.unusedSectionVars false
+
 /-!
-# `(4,13)@34`: marked edges and their pages (textbook X58 step 3)
+# `(4,13)@34`: marked edges and their pages
 
 A red edge is *marked* if it has two pages (`D = 1`). In the 13-regular colouring:
 
@@ -16,8 +18,6 @@ A red edge is *marked* if it has two pages (`D = 1`). In the 13-regular colourin
   zero-page endpoints (the marked edges inside `N(w)` form a matching that avoids `w`'s marked neighbour, its two
   pages and the zero-page endpoints);
 * `eight`: the count (8), `102 - 2P - 6j ≤ 5P`.
-
-The argument is due to ChatGPT (GPT-6.2) (openmathlab DI-51-4N answer §5a).
 -/
 
 namespace LeapsInBounds.Proofs.BookRamseyRow4.C13
@@ -69,7 +69,7 @@ theorem D_formula (x y : Fin 34) :
   by_cases c : x = y
   · subst c
     have d0 := deficit_diag h (r := 3) (b := 13 - 1) x
-    simp only [eq_self_iff_true, if_true, h.loopless, d0] at this ⊢; linarith
+    simp only [ite_true, h.loopless, d0] at this ⊢; linarith
   · rw [ite_eq_right c] at this ⊢; rw [ite_eq_right c] at this; linarith
 
 /-- `AD = DA`. -/

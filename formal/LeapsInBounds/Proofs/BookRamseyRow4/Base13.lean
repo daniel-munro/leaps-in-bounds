@@ -2,22 +2,22 @@ module
 
 public import LeapsInBounds.Proofs.BookRamseyRow4.Tables
 public import LeapsInBounds.Proofs.BookRamseyRow4.RegularSign
-public import LeapsInBounds.Proofs.BookRamseyRow4.SignPoly
+public import LeapsInBounds.Proofs.BookRamseyRow4.Poly13
 public import LeapsInBounds.Proofs.BookRamseyRow4.RedDeficit
 public import LeapsInBounds.Proofs.BookRamseyRow4.End13
 
 @[expose] public section
 
+set_option linter.unusedSectionVars false
+
 /-!
-# `R(B_4, B_13) ≤ 34` (textbook X58): regularity, red deficits and the traces
+# `R(B_4, B_13) ≤ 34`: regularity, red deficits and the traces
 
 Let `A` be a colouring of `K_34` with no red `B_4` and no blue `B_13`. By the screen the maximum degree is 13
 (`retained13`), and the colouring is 13-regular (step 1). Then `h = 3`, `μ = 6`, `Z = 2A + 3I`, `v = 37`, and the
 rounded sign sum (`regular_sign_sum`, `hP13`) gives `|S √37 - L| ≤ 33 ε √37` with `S = 2p - 33` odd. The traces are
 `T0 = 73`, `T1 = 117 - 4P` (`P` the number of rows with red deficit 1) and `45 ≤ T2 ≤ 45 + 36j + 14P` (`j` the number
 of zero-page edges); with (9) on `(j, P)` this is impossible (`end13`).
-
-The argument is due to ChatGPT (GPT-6.2) (openmathlab DI-51-4N answer §5, §5a, §5c).
 -/
 
 namespace LeapsInBounds.Proofs.BookRamseyRow4.C13
@@ -37,7 +37,7 @@ section
 variable (h : Avoiding 3 (13 - 1) A)
 include h
 
-/-- Step 1: the colouring is 13-regular (textbook X58 step 1). -/
+/-- Step 1: the colouring is 13-regular. -/
 theorem reg13 : ∀ v, deg A v = 13 := by
   obtain ⟨u, hu, hu13⟩ := retained13 h
   have hmax : ∀ v, deg A v ≤ 13 := fun v => hu13 ▸ hu v
@@ -46,7 +46,7 @@ theorem reg13 : ∀ v, deg A v = 13 := by
   have a0 : ∀ v, 0 ≤ a v := fun v => by simp only [ha]; linarith [hmax v]
   set A1 := ∑ v, a v
   set L : Fin 34 → ℤ := fun v => ∑ x, A v x * a x
-  -- E132 (1): the loss rows
+  -- the loss rows
   have F : ∀ v, rowDeficit 3 (13 - 1) A v = 3 - 4 * a v - a v ^ 2 - A1 + 2 * L v := by
     intro v
     have e := deficit_row_sum 3 (13 - 1) A v
@@ -103,7 +103,7 @@ theorem reg13 : ∀ v, deg A v = 13 := by
     have e : ∑ x, (if x = v then 0 else a x) = A1 - a v := by
       have : ∀ x, (if x = v then 0 else a x) = a x - if x = v then a x else 0 := by
         intro x; split_ifs <;> ring
-      rw [sum_congr rfl (fun x _ => this x), sum_sub_distrib, sum_ite_eq', if_pos (mem_univ v)]
+      rw [sum_congr rfl (fun x _ => this x), sum_sub_distrib, sum_ite_eq', ite_eq_left (mem_univ v)]
     linarith
   -- every loss is 0 or 1
   have a1 : ∀ v, a v ≤ 1 := by
@@ -111,7 +111,7 @@ theorem reg13 : ∀ v, deg A v = 13 := by
     have := F v; have := s0 v; have := Lle v; have := a0 v
     nlinarith
   have L0 : ∀ v, 0 ≤ L v := fun v => sum_nonneg (fun x _ => mul_nonneg (A_nonneg h v x) (a0 x))
-  -- E132 (3) at t = 5: a vertex of degree 13 has at most one low neighbour
+  -- a vertex of degree 13 has at most one low neighbour
   have one_low : ∀ o, deg A o = 13 → L o ≤ 1 := by
     intro o ho
     have rr := rooted_row 13 h o 5
@@ -177,7 +177,7 @@ theorem reg13 : ∀ v, deg A v = 13 := by
           rw [this, hd, l3 v e, e]; ring
       rw [sum_congr rfl (fun v _ => this v), ← sum_mul]; simp only [A1] at c4; rw [c4]; norm_num
     have rhs : ∑ v, a v * ∑ x, A v x * (1 - a x) = ∑ x, (1 - a x) * L x := by
-      simp only [L, mul_sum, sum_mul]
+      simp only [L, mul_sum]
       rw [sum_comm]
       apply sum_congr rfl; intro x _; apply sum_congr rfl; intro v _
       rw [h.symm v x]; ring
@@ -252,13 +252,13 @@ theorem zp_row (v : Fin 34) : ∑ x, zp A v x = if ∃ x, A v x = 1 ∧ common A
   have nn : ∀ x, 0 ≤ zp A v x := fun x => by unfold zp; split_ifs <;> norm_num
   split_ifs with ex
   · obtain ⟨x, hx⟩ := ex
-    have : zp A v x = 1 := by unfold zp; rw [if_pos hx]
+    have : zp A v x = 1 := by unfold zp; rw [ite_eq_left hx]
     have := single_le_sum (fun y (_ : y ∈ univ) => nn y) (mem_univ x)
     omega
   · push Not at ex
     apply sum_eq_zero; intro x _
     unfold zp
-    rw [if_neg]
+    rw [ite_eq_right]
     intro c; exact ex x c.1 c.2
 
 theorem J2_even : Even (J2 A) := by
@@ -277,9 +277,9 @@ theorem J2_even : Even (J2 A) := by
       have split : ∀ v x, zp A v x = (if v < x then zp A v x else 0) + (if x < v then zp A v x else 0) := by
         intro v x
         rcases lt_trichotomy v x with c | c | c
-        · rw [if_pos c, if_neg (not_lt.mpr c.le)]; ring
+        · rw [ite_eq_left c, ite_eq_right (not_lt.mpr c.le)]; ring
         · subst c; rw [dg]; simp
-        · rw [if_neg (not_lt.mpr c.le), if_pos c]; ring
+        · rw [ite_eq_right (not_lt.mpr c.le), ite_eq_left c]; ring
       rw [sum_congr rfl (fun v _ => sum_congr rfl (fun x _ => split v x))]
       simp only [sum_add_distrib, sw]
       ring
@@ -293,7 +293,7 @@ theorem PJ_le : Pc A + J2 A ≤ 34 := by
     rw [disjoint_filter]
     intro v _ h1 ⟨x, hx⟩
     have le := zp_le h v
-    have : zp A v x = 1 := by unfold zp; rw [if_pos hx]
+    have : zp A v x = 1 := by unfold zp; rw [ite_eq_left hx]
     have nn : ∀ y, 0 ≤ zp A v y := fun y => by unfold zp; split_ifs <;> norm_num
     have := single_le_sum (fun y (_ : y ∈ univ) => nn y) (mem_univ x)
     omega
@@ -330,7 +330,7 @@ theorem trace1 : (Zm 3 A * Dm 13 A ^ 1).trace = 204 - 4 * (Pc A : ℝ) := by
       intro x
       by_cases e : v = x
       · subst e; rw [deficit_diag h]; simp [h.loopless]
-      · rw [if_neg e, deficit_symm h hreg x v]; ring
+      · rw [ite_eq_right e, deficit_symm h hreg x v]; ring
     rw [sum_congr rfl (fun x _ => pt x), ← mul_sum]
     unfold redDef; push_cast; rfl
   rw [e]
@@ -367,7 +367,7 @@ theorem Qf_le (i : Fin 34) : Qf A i ≤ 9 - Sq A i := by
     have : ∀ l, deficit 3 (13 - 1) A i j * (if j = l then (0 : ℤ) else 1) * deficit 3 (13 - 1) A i l =
         deficit 3 (13 - 1) A i j * deficit 3 (13 - 1) A i l - if j = l then deficit 3 (13 - 1) A i j * deficit 3 (13 - 1) A i l else 0 := by
       intro l; split_ifs <;> ring
-    rw [sum_congr rfl (fun l _ => this l), sum_sub_distrib, sum_ite_eq, if_pos (mem_univ j)]
+    rw [sum_congr rfl (fun l _ => this l), sum_sub_distrib, sum_ite_eq, ite_eq_left (mem_univ j)]
     ring
   rw [e]
   apply sum_le_sum; intro j _; apply sum_le_sum; intro l _
@@ -376,7 +376,7 @@ theorem Qf_le (i : Fin 34) : Qf A i ≤ 9 - Sq A i := by
   have : A j l ≤ if j = l then 0 else 1 := by
     split_ifs with e
     · subst e; rw [h.loopless]
-    · rcases h.binary j l with e' | e' <;> rw [e'] <;> norm_num
+    · rcases h.binary j l with e' | e' <;> rw [e'] ; norm_num
   have := mul_le_mul_of_nonneg_left this d1
   nlinarith
 
@@ -413,7 +413,7 @@ theorem Sq_le5 (i : Fin 34) (h2 : ∀ j, deficit 3 (13 - 1) A i j ≤ 2) : Sq A 
 
 /-- Marked neighbours (red, deficit 1) of a vertex are blue to each other. -/
 theorem marked_blue {i x y : Fin 34} (hx : A i x = 1) (dx : deficit 3 (13 - 1) A i x = 1) (hy : A i y = 1) (dy : deficit 3 (13 - 1) A i y = 1)
-    (hne : x ≠ y) : A x y = 0 := by
+    (_hne : x ≠ y) : A x y = 0 := by
   have hreg := reg13 h
   rcases h.binary x y with e | e
   · exact e
@@ -486,7 +486,7 @@ theorem row_bound (i : Fin 34) :
       have b := blue_le j
       rw [r3] at b
       rcases h.binary i j with e | e
-      · rw [e] at b; simp only [zero_mul, one_mul, sub_zero, sub_self] at b; omega
+      · rw [e] at b; simp only [one_mul, sub_zero, sub_self] at b; omega
       · rcases red_D h e with d | d | d
         · omega
         · omega
@@ -513,7 +513,7 @@ theorem row_bound (i : Fin 34) :
         have b := blue_le y
         rw [r3] at b
         rcases h.binary i y with e | e
-        · rw [e] at b; simp only [zero_mul, one_mul, sub_zero, sub_self] at b; omega
+        · rw [e] at b; simp only [one_mul, sub_zero, sub_self] at b; omega
         · exact e
       rw [marked_blue h (red_of j e1) e1 (red_of l e2) e2 jl]; ring
     rw [sq, q0]; norm_num
@@ -540,7 +540,7 @@ theorem trace2 : 306 ≤ (Zm 3 A * Dm 13 A ^ 2).trace ∧
         split_ifs with c
         · subst c; push_cast; ring
         · ring
-      rw [sum_congr rfl (fun l _ => this l), sum_add_distrib, sum_ite_eq, if_pos (mem_univ j), ← mul_sum,
+      rw [sum_congr rfl (fun l _ => this l), sum_add_distrib, sum_ite_eq, ite_eq_left (mem_univ j), ← mul_sum,
         mul_add, mul_sum, mul_sum]
       congr 1
       · rw [mul_sum]; apply sum_congr rfl; intro l _; ring

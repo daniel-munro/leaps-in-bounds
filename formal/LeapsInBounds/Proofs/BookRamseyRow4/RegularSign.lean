@@ -5,8 +5,10 @@ public import LeapsInBounds.Proofs.BookRamseyRow4.SignSum
 
 @[expose] public section
 
+set_option linter.unusedSectionVars false
+
 /-!
-# The sign sum of a regular colouring (textbook E134 items 2 and 3)
+# The sign sum of a regular colouring
 
 Let `A` be a `k`-regular colouring of `K_N` with no red `B_4` and no blue `B_n` (`Avoiding 3 (n - 1) A`), and `D`
 its deficit matrix. With `μ = 2k - (N - 1 - n)` (the blue-pair cap), `a = μ - 3`, `Z = 2A + aI` and
@@ -17,8 +19,6 @@ number `p` with `|(2p - (N - 1)) √v - L| ≤ (N - 1) ε √v`, where `L = T0 +
 * `T0 = aN - 2k - a`,
 * `T1 = 2 ∑ A_ij D_ji + a tr D - (2k + a) h`,
 * `T2 = 2 ∑ D_ij A_jl D_li + a ∑ D_ij D_ji - (2k + a) h^2`.
-
-The argument is due to ChatGPT (GPT-6.2) (openmathlab DI-51-4N answer §5c).
 -/
 
 namespace LeapsInBounds.Proofs.BookRamseyRow4.Sign
@@ -102,7 +102,7 @@ theorem Z_sq :
   · subst e
     simp only [ite_true, h.loopless]
     rw [hμ]; push_cast; ring
-  · simp only [ite_eq_right e, hs]
+  · simp only [ite_eq_right e]
     rw [hμ]; push_cast; ring
 
 end

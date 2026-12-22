@@ -5,7 +5,7 @@ public import LeapsInBounds.Proofs.BookRamseyRow4.Two13
 @[expose] public section
 
 /-!
-# `(4,13)@34`: the constraints (9) (textbook X58 step 5)
+# `(4,13)@34`: the constraints (9)
 
 `j = J2/2` zero-page edges and `P` rows of red deficit 1 satisfy `j ≤ 8`, `P ≥ 15` for `j ≤ 5` and `P ≥ 18` for
 `j ≥ 6`: by (8) for `j ≤ 2`; otherwise the zero-page endpoints lie in one ten-set (`one_set`) or in two

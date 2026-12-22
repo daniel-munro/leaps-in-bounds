@@ -5,10 +5,10 @@ public import LeapsInBounds.Proofs.BookRamseyRow4.Nine13
 @[expose] public section
 
 /-!
-# `R(B_4, B_13) ≤ 34` (textbook X58)
+# `R(B_4, B_13) ≤ 34`
 
 The assembly: the rounded sign sum (`regular_sign_sum`, `hP13`) with the traces of `Base13` and (9) of `Nine13`
-contradicts `end13`. The argument is due to ChatGPT (GPT-6.2) (openmathlab DI-51-4N answer §5, §5a, §5c).
+contradicts `end13`.
 -/
 
 namespace LeapsInBounds.Proofs.BookRamseyRow4.C13
@@ -19,7 +19,7 @@ variable {A : Fin 34 → Fin 34 → ℤ}
 
 theorem no_avoiding13 (h : Avoiding 3 (13 - 1) A) : False := by
   have hreg := reg13 h
-  have ea : (2 * (13 : ℤ) - (((34 : ℕ) : ℤ) - 1 - 13) - 3 : ℤ) = 3 := by first | norm_num | (push_cast; norm_num)
+  have ea : (2 * (13 : ℤ) - (((34 : ℕ) : ℤ) - 1 - 13) - 3 : ℤ) = 3 := by norm_num
   have ev : (((2 * (13 : ℤ) - (((34 : ℕ) : ℤ) - 1 - 13) - 3) ^ 2 +
       4 * (13 - (2 * 13 - (((34 : ℕ) : ℤ) - 1 - 13))) : ℤ) : ℝ) = 37 := by push_cast; norm_num
   have eb : ((beta 34 3 (13 - 1) 13 : ℤ) : ℝ) = 3 := by norm_num [beta]
@@ -40,7 +40,7 @@ theorem no_avoiding13 (h : Avoiding 3 (13 - 1) A) : False := by
       have : (J2 A : ℝ) = 2 * ((J2 A / 2 : ℕ) : ℝ) := by exact_mod_cast hj
       rw [this] at t2hi; linarith)
     (P_dvd h) (by have := PJ_le h; omega) n1 n2 n3
-  convert hp using 2 <;> push_cast <;> ring
+  convert hp using 2; push_cast; ring
 
 end LeapsInBounds.Proofs.BookRamseyRow4.C13
 

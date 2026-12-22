@@ -10,7 +10,7 @@ public import LeapsInBounds.Proofs.BookRamseyRow4.RegularSign
 
 For a `k`-regular colouring, the red deficit `r_v = ∑_{x ∼ v} D_vx` of a vertex is `3k - 2 e(N(v))` (`red_def_eq`),
 so `r_v ≡ 3k (mod 2)`, and `r_v ≤ s_v` (`red_def_le`). The ordered red triangles number `∑_v (3k - r_v)`, a multiple
-of 6 (`six_dvd_tri`). These are the counts of textbook X58 step 2 and X61 step 5.
+of 6 (`six_dvd_tri`).
 -/
 
 namespace LeapsInBounds.Proofs.BookRamseyRow4
@@ -70,9 +70,9 @@ theorem triAt_even (h : Avoiding r b A) (v : Fin N) : Even (triAt A v) := by
         (if x < z then A v x * A v z * A x z else 0) + (if z < x then A v x * A v z * A x z else 0) := by
       intro x z
       rcases lt_trichotomy x z with c | c | c
-      · rw [if_pos c, if_neg (not_lt.mpr c.le)]; ring
+      · rw [ite_eq_left c, ite_eq_right (not_lt.mpr c.le)]; ring
       · subst c; rw [h.loopless]; simp
-      · rw [if_neg (not_lt.mpr c.le), if_pos c]; ring
+      · rw [ite_eq_right (not_lt.mpr c.le), ite_eq_left c]; ring
     rw [sum_congr rfl (fun x _ => sum_congr rfl (fun z _ => split x z))]
     simp only [sum_add_distrib, sw]
     ring

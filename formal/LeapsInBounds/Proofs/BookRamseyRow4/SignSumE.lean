@@ -1,13 +1,11 @@
 module
 
 public import LeapsInBounds.Proofs.BookRamseyRow4.SignSum
-public import Mathlib.FieldTheory.Minpoly.Field
-public import Mathlib.FieldTheory.KummerPolynomial
 
 @[expose] public section
 
 /-!
-# The rounded sign sum with a cancelling subspace (textbook E134 item 3)
+# The rounded sign sum with a cancelling subspace
 
 The setting of `sign_sum`, with `Z - (z0/N) J` rational and `θ = v + 4h` a rational non-square. Let `w_1, …, w_j`
 be vectors with zero sum, `D w_s = -h w_s` and `w_s ⬝ w_t = 2 [s = t]` (at `(4,19)@45`: `e_a - e_b` for the pairs
@@ -17,116 +15,13 @@ The eigenvalues `λ` with `λ^2 = θ` are `±√θ`; they have the same multipli
 polynomial has the same multiplicity at `√θ` and `-√θ`, since `X^2 - θ` is the minimal polynomial of `√θ`), and the
 error `sign(λ) √v - λ P(λ^2)` is odd in `λ`, so these eigenvalues contribute no error. There are at least `j` of them:
 each `w_s` lies in their span, and Bessel's inequality bounds the diagonal of the projector `Σ w_s w_sᵀ / 2`.
-The argument is due to ChatGPT (GPT-6.2) (openmathlab DI-51-4N answer §5c).
 -/
 
 namespace LeapsInBounds.Proofs.BookRamseyRow4.Sign
 
-open Matrix Finset Polynomial
-
-/-- `X^2 - θ` is the minimal polynomial over `ℚ` of a real square root of a non-square `θ`. -/
-theorem minpoly_sqrt (θ : ℚ) (hθ : ¬ IsSquare θ) (r : ℝ) (hr : r ^ 2 = θ) :
-    minpoly ℚ r = X ^ 2 - C θ := by
-  have irr : Irreducible (X ^ 2 - C θ : ℚ[X]) :=
-    irreducible_X_pow_sub_C_of_prime Nat.prime_two (fun x hx => hθ ⟨x, by rw [← hx]; ring⟩)
-  have mon : (X ^ 2 - C θ : ℚ[X]).Monic := by
-    apply Polynomial.monic_X_pow_sub_C; norm_num
-  have root : aeval r (X ^ 2 - C θ : ℚ[X]) = 0 := by simp [hr]
-  exact (minpoly.eq_of_irreducible_of_monic irr root mon).symm
-
-theorem map_factor (θ : ℚ) (r : ℝ) (hr : r ^ 2 = θ) :
-    (X ^ 2 - C θ : ℚ[X]).map (algebraMap ℚ ℝ) = (X - C r) * (X - C (-r)) := by
-  simp only [Polynomial.map_sub, Polynomial.map_pow, Polynomial.map_X, Polynomial.map_C]
-  have : (algebraMap ℚ ℝ) θ = r ^ 2 := by rw [hr]; simp
-  rw [this, C_neg, C_pow]
-  ring
-
-theorem dvd_pow_of_le (q : ℚ[X]) (hq : q ≠ 0) (θ : ℚ) (hθ : ¬ IsSquare θ) (r : ℝ) (hr : r ^ 2 = θ) :
-    ∀ i, i ≤ rootMultiplicity r (q.map (algebraMap ℚ ℝ)) → (X ^ 2 - C θ) ^ i ∣ q := by
-  have r0 : r ≠ 0 := by
-    rintro rfl
-    apply hθ; refine ⟨0, ?_⟩
-    have : ((θ : ℚ) : ℝ) = 0 := by rw [← hr]; ring
-    simpa using this
-  intro i
-  induction i with
-  | zero => intro _; simp
-  | succ i ih =>
-    intro hi
-    obtain ⟨s, hs⟩ := ih (by omega)
-    have hmap : q.map (algebraMap ℚ ℝ) = ((X - C r) ^ i * (X - C (-r)) ^ i) * s.map (algebraMap ℚ ℝ) := by
-      rw [hs, Polynomial.map_mul, Polynomial.map_pow, map_factor θ r hr, mul_pow]
-    have ne : ((X - C r) ^ i * (X - C (-r)) ^ i) * s.map (algebraMap ℚ ℝ) ≠ 0 := by
-      rw [← hmap]; exact (Polynomial.map_ne_zero_iff (algebraMap ℚ ℝ).injective).mpr hq
-    have ne1 : (X - C r) ^ i * (X - C (-r)) ^ i ≠ 0 := left_ne_zero_of_mul ne
-    rw [hmap, rootMultiplicity_mul ne, rootMultiplicity_mul ne1, rootMultiplicity_X_sub_C_pow] at hi
-    have z : rootMultiplicity r ((X - C (-r)) ^ i) = 0 := by
-      apply rootMultiplicity_eq_zero
-      simp only [IsRoot, eval_pow, eval_sub, eval_X, eval_C, sub_neg_eq_add]
-      apply pow_ne_zero
-      intro h2; apply r0; linarith
-    rw [z] at hi
-    have root : (s.map (algebraMap ℚ ℝ)).IsRoot r := by
-      by_contra hn
-      rw [rootMultiplicity_eq_zero hn] at hi
-      omega
-    have ae : aeval r s = 0 := by rw [aeval_def, ← eval_map]; exact root
-    have dv := minpoly.dvd ℚ r ae
-    rw [minpoly_sqrt θ hθ r hr] at dv
-    obtain ⟨u, hu⟩ := dv
-    exact ⟨u, by rw [hs, hu, pow_succ]; ring⟩
-
-/-- A rational polynomial has the same multiplicity at `√θ` and `-√θ`. -/
-theorem rootMult_neg (q : ℚ[X]) (θ : ℚ) (hθ : ¬ IsSquare θ) (r : ℝ) (hr : r ^ 2 = θ) :
-    rootMultiplicity r (q.map (algebraMap ℚ ℝ)) = rootMultiplicity (-r) (q.map (algebraMap ℚ ℝ)) := by
-  by_cases hq : q = 0
-  · subst hq; simp
-  have qm : q.map (algebraMap ℚ ℝ) ≠ 0 := (Polynomial.map_ne_zero_iff (algebraMap ℚ ℝ).injective).mpr hq
-  have one_dir : ∀ s : ℝ, s ^ 2 = θ →
-      rootMultiplicity s (q.map (algebraMap ℚ ℝ)) ≤ rootMultiplicity (-s) (q.map (algebraMap ℚ ℝ)) := by
-    intro s hs
-    obtain ⟨u, hu⟩ := dvd_pow_of_le q hq θ hθ s hs _ le_rfl
-    set m := rootMultiplicity s (q.map (algebraMap ℚ ℝ))
-    rw [le_rootMultiplicity_iff qm]
-    refine ⟨(X - C s) ^ m * u.map (algebraMap ℚ ℝ), ?_⟩
-    rw [hu, Polynomial.map_mul, Polynomial.map_pow, map_factor θ s hs, mul_pow]
-    ring
-  exact le_antisymm (one_dir r hr) (by have := one_dir (-r) (by rw [neg_sq]; exact hr); rwa [neg_neg] at this)
+open Matrix Finset Polynomial LeapsInBounds.Proofs.BookRamseyGen.NonSquareTrace
 
 variable {N : ℕ}
-
-/-- Parseval through eigen-data: `w ⬝ w = Σ_l (φ_l ⬝ w)^2`. -/
-theorem parseval {M : Matrix (Fin N) (Fin N) ℝ} (E : EigData M) (w : Fin N → ℝ) :
-    w ⬝ᵥ w = ∑ l, (E.φ l ⬝ᵥ w) ^ 2 := by
-  have : ∀ l, (E.φ l ⬝ᵥ w) ^ 2 = ∑ i, ∑ i', w i * w i' * (E.φ l i * E.φ l i') := by
-    intro l
-    simp only [dotProduct, pow_two, sum_mul, mul_sum]
-    exact sum_congr rfl (fun i _ => sum_congr rfl (fun i' _ => by ring))
-  simp only [this]
-  rw [sum_comm]
-  simp only [dotProduct]
-  apply sum_congr rfl; intro i _
-  rw [sum_comm]
-  simp only [← mul_sum, E.comp i, mul_ite, mul_one, mul_zero, sum_ite_eq, mem_univ, ite_true]
-
-/-- Bessel: for vectors with `w_s ⬝ w_t = 2 [s = t]` and a unit vector `x`, `Σ_s (x ⬝ w_s)^2 ≤ 2`. -/
-theorem bessel {jj : ℕ} (w : Fin jj → Fin N → ℝ) (hwo : ∀ s t, w s ⬝ᵥ w t = if s = t then 2 else 0)
-    (x : Fin N → ℝ) (hx : x ⬝ᵥ x = 1) : ∑ s, (x ⬝ᵥ w s) ^ 2 ≤ 2 := by
-  set y : Fin N → ℝ := ∑ s, ((x ⬝ᵥ w s) / 2) • w s
-  have xy : x ⬝ᵥ y = ∑ s, (x ⬝ᵥ w s) ^ 2 / 2 := by
-    simp only [y, dotProduct_sum, dotProduct_smul, smul_eq_mul]
-    exact sum_congr rfl (fun s _ => by ring)
-  have yy : y ⬝ᵥ y = ∑ s, (x ⬝ᵥ w s) ^ 2 / 2 := by
-    simp only [y, dotProduct_sum, sum_dotProduct, dotProduct_smul, smul_dotProduct, smul_eq_mul, hwo]
-    apply sum_congr rfl; intro s _
-    simp only [mul_ite, mul_zero, sum_ite_eq', mem_univ, ite_true]
-    ring
-  have nn : 0 ≤ (x - y) ⬝ᵥ (x - y) := by
-    simp only [dotProduct]; exact sum_nonneg (fun i _ => mul_self_nonneg _)
-  rw [sub_dotProduct, dotProduct_sub, dotProduct_sub, hx, xy, dotProduct_comm y x, xy, yy] at nn
-  have : ∑ s, (x ⬝ᵥ w s) ^ 2 / 2 = (∑ s, (x ⬝ᵥ w s) ^ 2) / 2 := by rw [sum_div]
-  linarith
-
 section
 
 variable {Z D : Matrix (Fin N) (Fin N) ℝ} {z0 h v m : ℝ}

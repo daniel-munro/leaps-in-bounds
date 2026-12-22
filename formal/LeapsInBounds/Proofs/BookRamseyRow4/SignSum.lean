@@ -1,12 +1,11 @@
 module
 
-public import Mathlib.Analysis.Matrix.Spectrum
-public import Mathlib.Tactic
+public import LeapsInBounds.Proofs.BookRamseyGen.NonSquareTrace
 
 @[expose] public section
 
 /-!
-# The rounded sign sum (textbook E134 items 2 and 3, with `E = 0`)
+# The rounded sign sum
 
 Let `Z, D` be real symmetric `N × N` matrices, `D ≥ 0` entrywise with row sums `h`, `Z 1 = z0 1`, and
 `Z^2 = v I + m J - 4 D` with `4 h < v`. Put `T_k = tr(Z D^k) - z0 h^k` (the trace on `1⊥`). For reals `c1, c2, ε`
@@ -18,92 +17,13 @@ eigenvalues of `Z` on `1⊥`) with
 
 The proof diagonalises `Z - (z0/N) J` (Mathlib's orthonormal eigenbasis of a Hermitian matrix): its kernel is the
 line of `1`, and on every other eigenvector `φ` with eigenvalue `λ`, `D φ = ((v - λ^2)/4) φ` with `|v - λ^2| ≤ 4h`.
-The argument is due to ChatGPT (GPT-6.2) (openmathlab DI-51-4N answer §5c).
 -/
 
 namespace LeapsInBounds.Proofs.BookRamseyRow4.Sign
 
-open Matrix Finset
+open Matrix Finset LeapsInBounds.Proofs.BookRamseyGen.NonSquareTrace
 
 variable {N : ℕ}
-
-/-- Orthonormal eigen-data of a real symmetric matrix `M`: columns `φ j`, eigenvalues `lam j`. -/
-structure EigData (M : Matrix (Fin N) (Fin N) ℝ) where
-  φ : Fin N → Fin N → ℝ
-  lam : Fin N → ℝ
-  eig : ∀ j, M *ᵥ φ j = lam j • φ j
-  orth : ∀ j l, φ j ⬝ᵥ φ l = if j = l then 1 else 0
-  comp : ∀ i i', ∑ j, φ j i * φ j i' = if i = i' then 1 else 0
-
-theorem eigData_exists (M : Matrix (Fin N) (Fin N) ℝ) (hM : M.IsSymm) : Nonempty (EigData M) := by
-  have hH : M.IsHermitian := by
-    unfold Matrix.IsHermitian; rw [Matrix.conjTranspose_eq_transpose_of_trivial]; exact hM.eq
-  let U : Matrix (Fin N) (Fin N) ℝ := hH.eigenvectorUnitary
-  have h1 : star U * U = 1 := Unitary.coe_star_mul_self _
-  have h2 : U * star U = 1 := Unitary.coe_mul_star_self _
-  refine ⟨⟨fun j => ⇑(hH.eigenvectorBasis j), hH.eigenvalues, fun j => hH.mulVec_eigenvectorBasis j, ?_, ?_⟩⟩
-  · intro j l
-    have := congrFun (congrFun h1 j) l
-    simp only [Matrix.mul_apply, Matrix.star_apply, star_trivial, Matrix.one_apply] at this
-    simp only [dotProduct]
-    rw [← this]
-    rfl
-  · intro i i'
-    have := congrFun (congrFun h2 i) i'
-    simp only [Matrix.mul_apply, Matrix.star_apply, star_trivial, Matrix.one_apply] at this
-    rw [← this]
-    rfl
-
-/-- The eigen-data of `eigData_exists`, with the multiplicities: `#{j : λ_j = r}` is the multiplicity of `r` as a
-root of the characteristic polynomial. -/
-theorem eigData_mult (M : Matrix (Fin N) (Fin N) ℝ) (hM : M.IsSymm) :
-    ∃ E : EigData M, ∀ r, ((univ.filter (fun j => E.lam j = r)).card : ℕ) = M.charpoly.rootMultiplicity r := by
-  have hH : M.IsHermitian := by
-    unfold Matrix.IsHermitian; rw [Matrix.conjTranspose_eq_transpose_of_trivial]; exact hM.eq
-  let U : Matrix (Fin N) (Fin N) ℝ := hH.eigenvectorUnitary
-  have h1 : star U * U = 1 := Unitary.coe_star_mul_self _
-  have h2 : U * star U = 1 := Unitary.coe_mul_star_self _
-  refine ⟨⟨fun j => ⇑(hH.eigenvectorBasis j), hH.eigenvalues, fun j => hH.mulVec_eigenvectorBasis j, ?_, ?_⟩, ?_⟩
-  · intro j l
-    have := congrFun (congrFun h1 j) l
-    simp only [Matrix.mul_apply, Matrix.star_apply, star_trivial, Matrix.one_apply] at this
-    simp only [dotProduct]
-    rw [← this]
-    rfl
-  · intro i i'
-    have := congrFun (congrFun h2 i) i'
-    simp only [Matrix.mul_apply, Matrix.star_apply, star_trivial, Matrix.one_apply] at this
-    rw [← this]
-    rfl
-  · intro r
-    classical
-    rw [← Polynomial.count_roots, hH.roots_charpoly_eq_eigenvalues, Multiset.count_map]
-    simp only [Function.comp_apply, RCLike.ofReal_real_eq_id, id_eq]
-    rw [Finset.card_def, Finset.filter_val]
-    congr 1
-    exact Multiset.filter_congr (fun j _ => eq_comm)
-
-/-- Trace through eigen-data: if `B φ_j = q_j φ_j` for all `j`, then `tr B = Σ q_j`. -/
-theorem trace_eq {M : Matrix (Fin N) (Fin N) ℝ} (E : EigData M) (B : Matrix (Fin N) (Fin N) ℝ) (q : Fin N → ℝ)
-    (hB : ∀ j, B *ᵥ E.φ j = q j • E.φ j) : B.trace = ∑ j, q j := by
-  have key : ∀ i, B i i = ∑ j, E.φ j i * (B *ᵥ E.φ j) i := by
-    intro i
-    have : ∀ j, (B *ᵥ E.φ j) i = ∑ i', B i i' * E.φ j i' := fun j => rfl
-    simp only [this, mul_sum]
-    rw [sum_comm]
-    have : ∀ i', ∑ j, E.φ j i * (B i i' * E.φ j i') = B i i' * (if i = i' then 1 else 0) := by
-      intro i'; rw [← E.comp i i', mul_sum]; exact sum_congr rfl (fun j _ => by ring)
-    simp only [this, mul_ite, mul_one, mul_zero, sum_ite_eq, mem_univ, ite_true]
-  unfold Matrix.trace Matrix.diag
-  simp only [key, hB, Pi.smul_apply, smul_eq_mul]
-  rw [sum_comm]
-  apply sum_congr rfl; intro j _
-  have := E.orth j j
-  simp only [ite_true, dotProduct] at this
-  calc ∑ i, E.φ j i * (q j * E.φ j i) = q j * ∑ i, E.φ j i * E.φ j i := by rw [mul_sum]; exact sum_congr rfl (fun i _ => by ring)
-    _ = q j := by rw [this, mul_one]
-
-
 section Setting
 
 variable (Z D : Matrix (Fin N) (Fin N) ℝ) (z0 h v m : ℝ)
@@ -366,7 +286,7 @@ theorem eig_err (v c1 c2 ε l : ℝ) (hv : 0 < v) (hl : l ≠ 0)
       nlinarith
     rw [abs_le]; constructor <;> nlinarith
 
-/-- **The rounded sign sum** (E134 items 2, 3 with `E = 0`). `T_k = tr(Z D^k) - z0 h^k`. -/
+/-- **The rounded sign sum**. `T_k = tr(Z D^k) - z0 h^k`. -/
 theorem sign_sum (hN : 0 < N) (hZs : Z.IsSymm) (hDs : D.IsSymm) (hD0 : ∀ i j, 0 ≤ D i j)
     (hZ1 : Z *ᵥ one' = z0 • one') (hD1 : D *ᵥ one' = h • one')
     (hZZ : ∀ x, Z *ᵥ (Z *ᵥ x) = v • x + (m * ∑ i, x i) • one' - (4 : ℝ) • (D *ᵥ x)) (hv : 4 * h < v)

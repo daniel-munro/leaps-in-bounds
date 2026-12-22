@@ -11,15 +11,13 @@ Let `u` have maximum red degree `k` in a colouring of `K_38` with no red `B_4` a
 (`global_deficit_sum`) gives `k ≥ 15`: the budget `f(d)` of a degree `d ≤ 14` is negative. For every
 `15 ≤ k ≤ 37` the maximum-degree screen `screenOK 15 38 k t` holds with the listed `t`, then `t = k - 6`
 (`table15_ok`, one kernel evaluation), so `no_avoiding` closes the cell.
-
-The argument is due to ChatGPT (GPT-6.2) (openmathlab DI-51-4N answer; textbook pages E132, X60).
 -/
 
 namespace LeapsInBounds.Proofs.BookRamseyRow4
 
 open LeapsInBounds.Proofs.BookRamseyWeighted
 
-/-- The budget below 15 and the screen for every `15 ≤ k ≤ 37` (E132 items 6, 7; X60). -/
+/-- The budget below 15 and the screen for every `15 ≤ k ≤ 37`. -/
 theorem table15_ok : rowTable 15 38 15 15 [6, 8, 10, 11, 13, 14, 15] = true := by decide
 
 theorem book_ramsey_4_15_upper : LeapsInBounds.BookRamsey.UpperBound 4 15 38 :=

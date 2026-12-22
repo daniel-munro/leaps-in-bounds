@@ -9,9 +9,9 @@ public import LeapsInBounds.Proofs.BookRamseyRow4.RootedRow
 
 For a colouring with no red `B_4` and no blue `B_n` (`Avoiding 3 (n - 1) A`):
 * `cap_blue`: a blue pair `xy` has red codegree at most `d_x + d_y - (N - 1 - n)`;
-* `tri_sum` (C11): `d_x + d_y + d_z - c_xy - c_yz - c_xz ≤ N` for any three vertices;
-* `k4_sum` (E125 with page cap 3): a red `K_4` has degree sum at most `N + 14`;
-* `two_page_bound` (X16 §1.1 (2), from `PageRows.two_page`): for a red edge `ox` with two pages `y, z` that are blue
+* `tri_sum`: `d_x + d_y + d_z - c_xy - c_yz - c_xz ≤ N` for any three vertices;
+* `k4_sum`: a red `K_4` has degree sum at most `N + 14`;
+* `two_page_bound`: for a red edge `ox` with two pages `y, z` that are blue
   to each other, `d_o + d_x ≤ n + 5 + c_ox + c_oy + c_oz`;
 * `lp3`, `lp3max`, `lp2`: the greedy bounds for the linear programs of the triangle and edge scores.
 -/
@@ -30,7 +30,7 @@ theorem cap_blue (n : ℤ) (h : Avoiding 3 (n - 1) A) {x y : Fin N} (hne : x ≠
   simp only [hne, ite_false] at this
   linarith
 
-/-- C11: inclusion–exclusion on three red neighbourhoods. -/
+/-- Inclusion–exclusion on three red neighbourhoods. -/
 theorem tri_sum (h : Avoiding r b A) (x y z : Fin N) :
     deg A x + deg A y + deg A z - common A x y - common A y z - common A x z ≤ (N : ℤ) := by
   have pt : ∀ w, A x w + A y w + A z w - A x w * A y w - A y w * A z w - A x w * A z w ≤ 1 := by
@@ -49,7 +49,7 @@ def k4g (A : Fin N → Fin N → ℤ) (a c d e w : Fin N) : ℤ :=
   1 + (A a w * A c w + A a w * A d w + A a w * A e w + A c w * A d w + A c w * A e w + A d w * A e w) -
     (A a w + A c w + A d w + A e w)
 
-/-- E125 with page cap 3: a red `K_4` has degree sum at most `N + 14`. -/
+/-- With page cap 3, a red `K_4` has degree sum at most `N + 14`. -/
 theorem k4_sum (h : Avoiding 3 b A) {a c d e : Fin N} (hac : A a c = 1) (had : A a d = 1) (hae : A a e = 1)
     (hcd : A c d = 1) (hce : A c e = 1) (hde : A d e = 1) :
     deg A a + deg A c + deg A d + deg A e ≤ (N : ℤ) + 14 := by
@@ -86,7 +86,7 @@ theorem k4_sum (h : Avoiding 3 b A) {a c d e : Fin N} (hac : A a c = 1) (had : A
   rw [common_eq_cX h] at c1 c2 c3 c4 c5 c6
   linarith
 
-/-- (4′): a red edge `ox` with two pages `y, z`, blue to each other. -/
+/-- The two-page bound: a red edge `ox` with two pages `y, z`, blue to each other. -/
 theorem two_page_bound (n : ℤ) (h : Avoiding 3 (n - 1) A) {o x y z : Fin N} (hox : A o x = 1) (hoy : A o y = 1)
     (hoz : A o z = 1) (hxy : A x y = 1) (hxz : A x z = 1) (hyz : A y z = 0) (hne : y ≠ z) :
     deg A o + deg A x ≤ n + 5 + common A o x + common A o y + common A o z := by
@@ -106,8 +106,8 @@ theorem two_page_bound (n : ℤ) (h : Avoiding 3 (n - 1) A) {o x y z : Fin N} (h
   simp only [dX] at tp
   linarith
 
-/-- (4′) with the deficits: a red edge `ox` with two pages `y, z`, blue to each other, has
-`d_o + d_x + D_xy + D_xz + D_yz ≤ n + 5 + q_x + q_y + q_z` (textbook E132 (4′)). -/
+/-- The two-page bound with the deficits: a red edge `ox` with two pages `y, z`, blue to each other, has
+`d_o + d_x + D_xy + D_xz + D_yz ≤ n + 5 + q_x + q_y + q_z`. -/
 theorem two_page_D (n : ℤ) (h : Avoiding 3 (n - 1) A) {o x y z : Fin N} (hox : A o x = 1) (hoy : A o y = 1)
     (hoz : A o z = 1) (hxy : A x y = 1) (hxz : A x z = 1) (hyz : A y z = 0) (hne : y ≠ z) :
     deg A o + deg A x + deficit 3 (n - 1) A x y + deficit 3 (n - 1) A x z + deficit 3 (n - 1) A y z ≤

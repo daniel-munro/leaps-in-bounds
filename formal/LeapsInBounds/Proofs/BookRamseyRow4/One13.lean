@@ -5,7 +5,7 @@ public import LeapsInBounds.Proofs.BookRamseyRow4.Ten13
 @[expose] public section
 
 /-!
-# `(4,13)@34`: one ten-set (textbook X58 step 5)
+# `(4,13)@34`: one ten-set
 
 If all zero-page endpoints lie in one ten-set `W` (with `2j` of them), the pages inside `W` support at most 10 ordered
 marked pairs each and the pages outside at most `10 - j` (`out_bound`), an even number (`pcS_even`). So
@@ -46,7 +46,7 @@ theorem pcS_even (S : Finset (Fin 34)) (w : Fin 34) : Even (pcS A S w) := by
 
 /-- Pages outside a ten-set holding all endpoints. -/
 theorem out_bound {a b w : Fin 34} (hab : A a b = 1) (cab : common A a b = 0)
-    (hall : ∀ e, isZPv A e → e ∈ Ws A a b) (hw : w ∉ Ws A a b) (hr : redDef 13 A w = 1) :
+    (_hall : ∀ e, isZPv A e → e ∈ Ws A a b) (hw : w ∉ Ws A a b) (hr : redDef 13 A w = 1) :
     2 * pcS A univ w + ((Eset A ∩ Ws A a b).card : ℤ) ≤ 20 := by
   have cf := cap_full h hr
   have ho := half_out h hab cab hw
@@ -82,7 +82,7 @@ theorem W_P {a b : Fin 34} (hab : A a b = 1) (cab : common A a b = 0) :
 
 /-- **One ten-set.** -/
 theorem one_set {a b : Fin 34} (hab : A a b = 1) (cab : common A a b = 0)
-    (hall : ∀ e, isZPv A e → e ∈ Ws A a b) (c : ℤ) (hc0 : 0 ≤ c)
+    (hall : ∀ e, isZPv A e → e ∈ Ws A a b) (c : ℤ) (_hc0 : 0 ≤ c)
     (hc : ∀ w, w ∉ Ws A a b → redDef 13 A w = 1 → pcS A univ w ≤ c) :
     2 * (102 - 2 * (Pc A : ℤ) - 3 * (J2 A : ℤ)) ≤ 10 * (10 - (J2 A : ℤ)) + c * ((Pc A : ℤ) - (10 - (J2 A : ℤ))) := by
   set W := Ws A a b

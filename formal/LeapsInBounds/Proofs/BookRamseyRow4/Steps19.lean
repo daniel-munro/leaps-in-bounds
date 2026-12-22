@@ -5,7 +5,7 @@ public import LeapsInBounds.Proofs.BookRamseyRow4.Mask19
 @[expose] public section
 
 /-!
-# `(4,19)@45`: every red edge is tight (textbook X61 steps 2–5)
+# `(4,19)@45`: every red edge is tight
 
 The local graphs have girth six (`Loc19`), there is no two-page edge (`no_two_page`, the double tree) and no one-page
 edge (`no_one_page`, the Heawood six-sets). So every red edge has `D ∈ {0, 3}`, and `r_v = 3 · #(zero-page edges at

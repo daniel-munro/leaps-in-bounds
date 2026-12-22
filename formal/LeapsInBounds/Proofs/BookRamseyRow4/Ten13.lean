@@ -4,8 +4,10 @@ public import LeapsInBounds.Proofs.BookRamseyRow4.ZP13
 
 @[expose] public section
 
+set_option linter.unusedSectionVars false
+
 /-!
-# `(4,13)@34`: zero-page endpoints inside a ten-set (textbook X58 step 4, the end)
+# `(4,13)@34`: zero-page endpoints inside a ten-set
 
 `partner e` is the zero-page partner of a zero-page endpoint `e`; it is an involution (`partner_partner`). In a
 ten-set `W`: the zero-page endpoints come in pairs (`E ∩ W` has even size), a vertex outside `W` is adjacent to half of
@@ -31,7 +33,7 @@ variable (h : Avoiding 3 (13 - 1) A)
 include h
 
 theorem partner_spec {e : Fin 34} (hz : isZPv A e) : A e (partner A e) = 1 ∧ common A e (partner A e) = 0 := by
-  unfold partner; rw [dif_pos hz]; exact hz.choose_spec
+  unfold partner; rw [dite_eq_left hz]; exact hz.choose_spec
 
 theorem partner_unique {e x : Fin 34} (hx : A e x = 1) (cx : common A e x = 0) : x = partner A e := by
   have hz : isZPv A e := ⟨x, hx, cx⟩
@@ -68,13 +70,13 @@ theorem sum_partner {a b : Fin 34} (hab : A a b = 1) (cab : common A a b = 0) (f
   apply sum_nbij' (partner A) (partner A)
   · intro e he
     obtain ⟨z, w⟩ := memE e he
-    simp only [Eset, mem_inter, mem_filter, mem_univ, true_and, coe_inter, coe_filter, Set.mem_inter_iff,
-      Set.mem_setOf_eq, mem_coe]
+    simp only [Eset, mem_inter, mem_filter, mem_univ, true_and
+      ]
     exact ⟨partner_zp h z, partner_mem h hab cab z w⟩
   · intro e he
     obtain ⟨z, w⟩ := memE e he
-    simp only [Eset, mem_inter, mem_filter, mem_univ, true_and, coe_inter, coe_filter, Set.mem_inter_iff,
-      Set.mem_setOf_eq, mem_coe]
+    simp only [Eset, mem_inter, mem_filter, mem_univ, true_and
+      ]
     exact ⟨partner_zp h z, partner_mem h hab cab z w⟩
   · intro e he; exact partner_partner h (memE e he).1
   · intro e he; exact partner_partner h (memE e he).1

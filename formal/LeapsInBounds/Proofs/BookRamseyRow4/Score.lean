@@ -21,13 +21,11 @@ the row, so the screen excludes the maximum degree `k` (`Screen.screen_false`).
 
 All numbers are integers: the edge shares `(6 / q) W` have `q ∈ {1, 2, 3}`. The checks are plain `Bool`
 computations, evaluated by `decide` in the kernel.
-
-The screen is the argument of ChatGPT (GPT-6.2) in the openmathlab DI-51-4N answer, textbook page E132.
 -/
 
 namespace LeapsInBounds.Proofs.BookRamseyRow4
 
-/-- The rooted row coefficient `W_t(q, d)` at a root of degree `k` (textbook E132 item 2). -/
+/-- The rooted row coefficient `W_t(q, d)` at a root of degree `k`. -/
 def W (n N k t q d : ℤ) : ℤ :=
   k * (2 * (k - 4 - t) * d - ((N - 1 - n) + 1) * (k - 4) + 8 * t - (3 - q) * (1 - q + (N - 1 - n) - 2 * d + 2 * t)) +
     (N - 1 - k) * t * (t + 1)
@@ -69,7 +67,7 @@ def screenOK (n N k t : ℤ) : Bool :=
   [(1, 1), (1, 2), (1, 3), (2, 2), (2, 3), (3, 3)].all (fun p => decide (edgeScore n N k t p.1 p.2 < 0)) &&
   triTypes.all (fun p1 => triTypes.all (fun p2 => triTypes.all (fun p3 => decide (triScore n N k t p1 p2 p3 < 0))))
 
-/-- The Goodman budget of a vertex of red degree `d` in the cell `(4, n, N)` (textbook C3). -/
+/-- The Goodman budget of a vertex of red degree `d` in the cell `(4, n, N)`. -/
 def f (n N d : ℤ) : ℤ := 3 * d + (N - 1 - d) * (d - (N - 1 - n)) + N * d - 2 * d ^ 2
 
 end LeapsInBounds.Proofs.BookRamseyRow4

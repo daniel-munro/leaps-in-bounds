@@ -4,18 +4,19 @@ public import LeapsInBounds.Proofs.BookRamseyRow4.Local
 
 @[expose] public section
 
-/-!
-# The page rules of a regular colouring with `2k = n + 13` (textbook E134 item 1)
+set_option linter.unusedSectionVars false
 
-Let `A` be `k`-regular with `2k = n + 13` and `N + 14 < 4k` (no red `K_4`, by E125). For every red edge `ox`:
+/-!
+# The page rules of a regular colouring with `2k = n + 13`
+
+Let `A` be `k`-regular with `2k = n + 13` and `N + 14 < 4k` (so there is no red `K_4`). For every red edge `ox`:
 
 * `pages_blue`: two pages of `ox` are blue to each other;
 * `two_pages` (`c_ox = 2`): the four spokes are tight and the two pages are blue with `D = 0`;
 * `three_pages` (`c_ox = 3`): for any two pages `y, z`, `D_oy + D_oz + D_xy + D_xz + D_yz ≤ 1`;
 * `one_page` (`c_ox = 1`): the two other edges of the triangle on the page have exactly one page.
 
-Each is (4′) (`two_page_D`) at the root `o`, with all degrees `k`. The argument is due to ChatGPT (GPT-6.2)
-(openmathlab DI-51-4N answer §5).
+Each is the two-page bound `two_page_D` at the root `o`, with all degrees `k`.
 -/
 
 namespace LeapsInBounds.Proofs.BookRamseyRow4
@@ -44,7 +45,7 @@ theorem mem_pages {o x z : Fin N} : z ∈ pages A o x ↔ A o z = 1 ∧ A x z = 
   simp [pages]
 
 /-- A second page. -/
-theorem other_page {o x y : Fin N} (hy : y ∈ pages A o x) (h2 : 2 ≤ common A o x) :
+theorem other_page {o x y : Fin N} (_hy : y ∈ pages A o x) (h2 : 2 ≤ common A o x) :
     ∃ z ∈ pages A o x, z ≠ y := by
   have : 1 < (pages A o x).card := by have := card_pages h o x; omega
   exact exists_mem_ne this y
@@ -76,7 +77,7 @@ theorem pages_blue {o x y z : Fin N} (hox : A o x = 1) (hy : y ∈ pages A o x) 
     rw [hreg, hreg, hreg, hreg] at this
     linarith
 
-/-- (4′) at a regular colouring with `2k = n + 13`. -/
+/-- The two-page bound at a regular colouring with `2k = n + 13`. -/
 theorem page_slack {o x y z : Fin N} (hox : A o x = 1) (hy : y ∈ pages A o x) (hz : z ∈ pages A o x)
     (hne : y ≠ z) :
     deficit 3 (n - 1) A o y + deficit 3 (n - 1) A o z + deficit 3 (n - 1) A x y + deficit 3 (n - 1) A x z +

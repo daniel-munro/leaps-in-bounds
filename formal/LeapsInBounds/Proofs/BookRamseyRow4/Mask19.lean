@@ -5,7 +5,7 @@ public import LeapsInBounds.Proofs.BookRamseyRow4.One19
 @[expose] public section
 
 /-!
-# `(4,19)@45`: no red edge with one page (textbook X61 step 4, the count)
+# `(4,19)@45`: no red edge with one page
 
 See `One19` for the structure: the triangle `u, x, y` of one-page edges, the closed cubic `K = N(u) ∖ {x, y}` of
 fourteen vertices, masks of exactly six vertices of `K`, and `84` ordered mask–edge incidences against at most `56`.

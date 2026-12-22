@@ -6,7 +6,7 @@ public import LeapsInBounds.Proofs.BookRamseyWeighted
 # The rooted cut identity and the two-page inequality (copies of `BookRamseyGen.CutRows.cut_ident` and
 `BookRamseyGen.PageRows.two_page`, without the histogram machinery)
 
-Due to ChatGPT (GPT-6.2); formalised in `BookRamseyGen`.
+As in `BookRamseyGen.CutRows` and `BookRamseyGen.PageRows`.
 -/
 
 @[expose] public section

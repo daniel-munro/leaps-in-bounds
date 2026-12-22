@@ -5,9 +5,9 @@ public import LeapsInBounds.Proofs.BookRamseyRow4.Two19
 @[expose] public section
 
 /-!
-# `(4,19)@45`: no red edge with one page (textbook X61 step 4)
+# `(4,19)@45`: no red edge with one page
 
-A one-page edge gives a triangle `u, x, y` of one-page edges (E134 item 1). In `H = G[N(u)]` the edge `xy` is isolated,
+A one-page edge gives a triangle `u, x, y` of one-page edges. In `H = G[N(u)]` the edge `xy` is isolated,
 so by the budget the other fourteen vertices `K` are cubic with neighbours in `K` (girth six: the Heawood graph). The
 exterior neighbourhoods of `x` and `y` partition `Y`, so every mask `M_w` contains `x` or `y` and sees at most six
 vertices of `K`; the count `14 · 12 = 28 · 6` makes it exactly six (`masks`). Every edge of `K` lies on a 6-cycle
@@ -63,7 +63,7 @@ theorem inner_K {u a : Fin 45} {K : Finset (Fin 45)} (hKu : ∀ v ∈ K, A u v =
       · exact absurd (hcl a ha m e e') hm
 
 set_option maxHeartbeats 4000000 in
-/-- A mask with six vertices of the tree spans at most one edge of it (the Heawood six-set bound, textbook E133 item 6). -/
+/-- A mask with six vertices of the tree spans at most one edge of it. -/
 theorem mask_le {u w : Fin 45} {K : Finset (Fin 45)} (D : DT A u) (hT : D.T = K)
     (hKu : ∀ v ∈ K, A u v = 1) (hcub : ∀ v ∈ K, common A u v = 3) (hcl : ∀ v ∈ K, ∀ m, A u m = 1 → A v m = 1 → m ∈ K)
     (hw : Yi A u w = 1) (hz : ∑ v ∈ K, A w v = 6) (hwx : A w D.x = 1) (hwy : A w D.y = 1) :

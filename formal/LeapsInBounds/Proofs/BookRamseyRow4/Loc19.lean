@@ -7,7 +7,7 @@ public import LeapsInBounds.Proofs.BookRamseyRow4.RedDeficit
 @[expose] public section
 
 /-!
-# `(4,19)@45`: the local graphs (textbook E133 item 3 at the cell, X61 step 2)
+# `(4,19)@45`: the local graphs
 
 For a vertex `u` let `H = G[N(u)]` and `Y = V ∖ N[u]` (`Yi` is its indicator). For any family `p` of vertices of `H`
 and any integer `t`, counting the ordered pairs of the family with a common neighbour in `Y` gives the identity
@@ -40,7 +40,7 @@ theorem Dsym19 (x y : Fin 45) : deficit 3 (19 - 1) A x y = deficit 3 (19 - 1) A 
 
 theorem sy {x y : Fin 45} (hxy : A x y = 1) : A y x = 1 := by rw [h.symm]; exact hxy
 
-theorem Ann (x y : Fin 45) : 0 ≤ A x y := by rcases h.binary x y with e | e <;> rw [e] <;> norm_num
+theorem Ann (x y : Fin 45) : 0 ≤ A x y := by rcases h.binary x y with e | e <;> rw [e] ; norm_num
 
 theorem Yi_nn (u w : Fin 45) : 0 ≤ Yi A u w := by
   unfold Yi

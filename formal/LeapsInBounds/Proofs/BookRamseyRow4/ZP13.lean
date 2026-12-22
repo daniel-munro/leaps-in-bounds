@@ -4,8 +4,10 @@ public import LeapsInBounds.Proofs.BookRamseyRow4.Marked13
 
 @[expose] public section
 
+set_option linter.unusedSectionVars false
+
 /-!
-# `(4,13)@34`: zero-page pairs and their ten-sets (textbook X58 step 4)
+# `(4,13)@34`: zero-page pairs and their ten-sets
 
 Let `ab` be a zero-page edge (`c_ab = 0`, `D_ab = 3`). With `AD = DA`:
 
@@ -13,8 +15,6 @@ Let `ab` be a zero-page edge (`c_ab = 0`, `D_ab = 3`). With `AD = DA`:
 * `Z_nbr`: each has one neighbour in `Z` (six in `N(a)`, six in `N(b)`, by tightness);
 * `W = Z ∪ {a, b}` is closed under `D` (`W_D`), each vertex of `W` has one neighbour in `W` (`W_nbr`), and each vertex
   outside `W` has five (`out_five`), one of them in `{a, b}` (`out_ab`).
-
-The argument is due to ChatGPT (GPT-6.2) (openmathlab DI-51-4N answer §5a).
 -/
 
 namespace LeapsInBounds.Proofs.BookRamseyRow4.C13
@@ -93,7 +93,7 @@ theorem Z_D {x y : Fin 34} (hx : x ∈ Zs A a b) (hy : y ∉ Zs A a b) : deficit
   have s2 := sum_Nb h hab cab x
   rw [hx'.2] at s1; rw [hx'.1] at s2
   have p := partition h hab cab y
-  rw [if_neg hy] at p
+  rw [ite_eq_right hy] at p
   have nn : ∀ z, 0 ≤ deficit 3 (13 - 1) A x z := Dnn h x
   rcases h.binary y a with e | e
   · have yb : A y b = 1 := by omega
@@ -189,7 +189,7 @@ theorem W_nbr {x : Fin 34} (hx : x ∈ Ws A a b) : (Nb A x ∩ Ws A a b).card = 
 theorem out_ab {x : Fin 34} (hx : x ∉ Ws A a b) : A x a + A x b = 1 := by
   rw [mem_W h hab cab] at hx; push Not at hx
   have p := partition h hab cab x
-  rw [if_neg hx.2.2] at p; linarith
+  rw [ite_eq_right hx.2.2] at p; linarith
 
 /-- A vertex outside `W` has five neighbours in `W`. -/
 theorem out_five {x : Fin 34} (hx : x ∉ Ws A a b) : (Nb A x ∩ Ws A a b).card = 5 := by

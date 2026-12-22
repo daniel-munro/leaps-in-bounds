@@ -15,10 +15,10 @@ For a colouring with no red `B_4` and no blue `B_n` and any root `o` of degree `
 
 where `c_ox` is the codegree of `o` and `x`, so for `x ∈ N(o)` it is the degree of `x` in the red graph on `N(o)`.
 
-This is the rooted cut identity `cut_ident` at `o` (textbook G2 (R)): the deficit inside `N(o)` is a sum over the
+This is the rooted cut identity `cut_ident` at `o`: the deficit inside `N(o)` is a sum over the
 other vertices. A vertex `w` outside `N[o]` contributes `-c (c - 1)` with `c = c_ow`, and `c (c - 1) ≥ 2 t c - t (t + 1)`
 for integers. Summing `c_ow` over `w` gives the degrees of the vertices of `N(o)`. Multiplying by `k` gives the form
-of `W` (textbook E132 item 2).
+of `W`.
 -/
 
 namespace LeapsInBounds.Proofs.BookRamseyRow4
@@ -92,7 +92,7 @@ theorem cut_bound (n : ℤ) (h : Avoiding 3 (n - 1) A) (o : Fin N) (t : ℤ) :
   have := sum_le_sum (fun v (_ : v ∈ univ) => term v)
   linarith
 
-/-- The rooted row (textbook E132 (2)). -/
+/-- The rooted row. -/
 theorem rooted_row (n : ℤ) (h : Avoiding 3 (n - 1) A) (o : Fin N) (t : ℤ) :
     0 ≤ ∑ x, A o x * W n N (deg A o) t (common A o x) (deg A x) := by
   have cb := cut_bound n h o t

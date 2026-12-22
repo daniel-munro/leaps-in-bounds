@@ -3,16 +3,16 @@ module
 public import LeapsInBounds.Proofs.BookRamseyRow4.Tables
 public import LeapsInBounds.Proofs.BookRamseyRow4.SignSumE
 public import LeapsInBounds.Proofs.BookRamseyRow4.RegularSign
-public import LeapsInBounds.Proofs.BookRamseyRow4.SignPoly
+public import LeapsInBounds.Proofs.BookRamseyRow4.Poly19
 public import LeapsInBounds.Proofs.BookRamseyRow4.RedDeficit
 public import LeapsInBounds.Proofs.BookRamseyRow4.End19
 
 @[expose] public section
 
 /-!
-# `R(B_4, B_19) ≤ 45` (textbook X61): regularity
+# `R(B_4, B_19) ≤ 45`: regularity
 
-By the screen the maximum degree is 16 (`retained19`). E132 (1) gives `21 A1 + 3 A2 ≤ 180`, so `A1 ≤ 6` (it is even),
+By the screen the maximum degree is 16 (`retained19`). The loss rows give `21 A1 + 3 A2 ≤ 180`, so `A1 ≤ 6` (it is even),
 and a loss `a ≥ 1` needs `4 - 10a - a^2 + A1 ≥ 0`, that is `A1 ≥ 7`. So the colouring is 16-regular (`reg19`).
 -/
 
@@ -27,7 +27,7 @@ section
 variable (h : Avoiding 3 (19 - 1) A)
 include h
 
-/-- Step 1: the colouring is 16-regular (textbook X61 step 1). -/
+/-- Step 1: the colouring is 16-regular. -/
 theorem reg19 : ∀ v, deg A v = 16 := by
   obtain ⟨u, hu, hu16⟩ := retained19 h
   have hmax : ∀ v, deg A v ≤ 16 := fun v => hu16 ▸ hu v
@@ -36,7 +36,7 @@ theorem reg19 : ∀ v, deg A v = 16 := by
   have a0 : ∀ v, 0 ≤ a v := fun v => by simp only [ha]; linarith [hmax v]
   set A1 := ∑ v, a v
   set L : Fin 45 → ℤ := fun v => ∑ x, A v x * a x
-  -- E132 (1): the loss rows
+  -- the loss rows
   have F : ∀ v, rowDeficit 3 (19 - 1) A v = 4 - 8 * a v - a v ^ 2 - A1 + 2 * L v := by
     intro v
     have e := deficit_row_sum 3 (19 - 1) A v
@@ -93,7 +93,7 @@ theorem reg19 : ∀ v, deg A v = 16 := by
     have e : ∑ x, (if x = v then 0 else a x) = A1 - a v := by
       have : ∀ x, (if x = v then 0 else a x) = a x - if x = v then a x else 0 := by
         intro x; split_ifs <;> ring
-      rw [sum_congr rfl (fun x _ => this x), sum_sub_distrib, sum_ite_eq', if_pos (mem_univ v)]
+      rw [sum_congr rfl (fun x _ => this x), sum_sub_distrib, sum_ite_eq', ite_eq_left (mem_univ v)]
     linarith
   have A1le6 : A1 ≤ 6 := by obtain ⟨c, hc⟩ := A1ev; omega
   -- no losses

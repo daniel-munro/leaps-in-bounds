@@ -20,9 +20,9 @@ Summed over `x`, and symmetrised (edges over both orientations, triangles over a
 
   `36 ∑ W = 6 ∑_x [isolate] 6 W_x + 3 ∑_{(x,y)} [edge, τ = 0] (ν_x W_x + ν_y W_y) + ∑_{(x,y,z)} [triangle] S_xyz`.
 
-Each piece is at most its score, which is negative (`screenOK`); the pieces are bounded with the two-page bound, C11
+Each piece is at most its score, which is negative (`screenOK`); the pieces are bounded with the two-page bound, `tri_sum`
 and the red-`K_4` bound (`Local`). Some piece exists, since `H` is not empty. So `36 ∑ W < 0`, against the rooted row
-(`rooted_row`). This is textbook E132 item 5; the argument is due to ChatGPT (GPT-6.2) (openmathlab DI-51-4N).
+(`rooted_row`).
 -/
 
 namespace LeapsInBounds.Proofs.BookRamseyRow4
@@ -346,7 +346,7 @@ theorem tri_type {n : ℤ} (h : Avoiding 3 (n - 1) A) (o : Fin N) {x y z : Fin N
     unfold tau; linarith
   exact type_mem _ _ _ q2 q3 t1 (tau_le h o exy) t2 (tau_le h o exz)
 
-/-- The maximum-degree screen (textbook E132 item 5). -/
+/-- The maximum-degree screen. -/
 theorem screen_false (n : ℤ) (h : Avoiding 3 (n - 1) A) (u : Fin N) (hmax : ∀ v, deg A v ≤ deg A u) (t : ℤ)
     (hok : screenOK n N (deg A u) t = true) : False := by
   unfold screenOK at hok

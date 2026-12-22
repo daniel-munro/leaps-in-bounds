@@ -5,7 +5,7 @@ public import LeapsInBounds.Proofs.BookRamseyRow4.End13
 @[expose] public section
 
 /-!
-# The rounded sign sum at `(4,19)@45`: the final interval (textbook X61 step 6)
+# The rounded sign sum at `(4,19)@45`: the final interval
 
 With `T0 = 144`, `T1 = -144`, `-576 ≤ T2 ≤ 2304 - 12 (45 - 2j)`, `c1 = 0.524`, `c2 = 0.397`, `ε = 0.003` and
 `0 ≤ j ≤ 22`: `(18 + (44 - j) ε) √52 < L < (20 - (44 - j) ε) √52`. So `S = 2p - 44` with

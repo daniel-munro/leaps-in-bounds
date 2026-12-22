@@ -13,8 +13,6 @@ degree `k`. The Goodman budget (`global_deficit_sum`) gives `k ≥ kmin` when th
 for `k = kf, kf + 1, …`, then `t = k - 6`) excludes every `k` from `kf` to `N - 1`. Both facts are one kernel
 evaluation, `rowTable n N kmin kf ts`. Then `kmin ≤ k < kf` (`retained`); for `kmin = kf` there is no colouring
 (`no_avoiding`).
-
-The argument is due to ChatGPT (GPT-6.2) (openmathlab DI-51-4N answer; textbook E132 items 6 and 7).
 -/
 
 namespace LeapsInBounds.Proofs.BookRamseyRow4

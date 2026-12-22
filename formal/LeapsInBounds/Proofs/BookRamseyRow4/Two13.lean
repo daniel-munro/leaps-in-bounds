@@ -4,8 +4,10 @@ public import LeapsInBounds.Proofs.BookRamseyRow4.One13
 
 @[expose] public section
 
+set_option linter.unusedSectionVars false
+
 /-!
-# `(4,13)@34`: two ten-sets (textbook X58 step 5)
+# `(4,13)@34`: two ten-sets
 
 Let `W1, W2` be disjoint ten-sets holding all zero-page endpoints, and `R` the other 14 vertices. Then `R` induces a
 cubic graph closed under `D` without zero-page endpoints. With `p_R` rows of red deficit 1 in `R`, the marked edges
@@ -216,7 +218,7 @@ theorem R_pages : ∑ w ∈ Rs A a b c d, pcS A (Rs A a b c d) w ≤
     rw [sum_congr rfl this, sum_sub_distrib, ← mul_sum, ← sum_filter, sum_const, sum_const, card_R h hab cab hcd ccd dj]
     simp
   have st : ∑ w ∈ R, ∑ x ∈ R, τ w x = 2 * ((R.filter (fun x => redDef 13 A x = 1)).card : ℤ) := by
-    rw [sum_congr rfl tight_row, sum_sub_distrib, sr, sum_const, card_R h hab cab hcd ccd dj]; simp <;> ring
+    rw [sum_congr rfl tight_row, sum_sub_distrib, sr, sum_const, card_R h hab cab hcd ccd dj]; simp
   have sp := sum_le_sum (fun w (hw : w ∈ R) => sum_le_sum (fun x (_ : x ∈ R) => pair w x))
   rw [st] at sp
   simp only [sum_add_distrib] at sp

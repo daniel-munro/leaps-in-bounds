@@ -5,9 +5,9 @@ public import LeapsInBounds.Proofs.BookRamseyRow4.DT19
 @[expose] public section
 
 /-!
-# `(4,19)@45`: no red edge with two pages (textbook X61 step 3)
+# `(4,19)@45`: no red edge with two pages
 
-Let `xy` have two pages and `u` be one of them. By the page rules (E134 item 1) the spokes are tight, so `x, y` are
+Let `xy` have two pages and `u` be one of them. By the page rules the spokes are tight, so `x, y` are
 cubic in `H = G[N(u)]`, and `D_xy = 1` uses up the slack on the tight spokes, so their four other neighbours are cubic
 too (`mkDT` builds the double tree). Its eight leaves have no neighbours in the tree but their parents: same-side edges
 close short cycles, and a cross edge would put the non-tight edge `xy` on a 6-cycle (`DT.cyc_*`, `c6`). So the leaves

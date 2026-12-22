@@ -4,16 +4,16 @@ public import LeapsInBounds.Proofs.BookRamseyRow4.Steps19
 
 @[expose] public section
 
+set_option linter.unusedSectionVars false
+
 /-!
-# `R(B_4, B_19) ≤ 45` (textbook X61 step 6 and the assembly)
+# `R(B_4, B_19) ≤ 45`
 
 The colouring is 16-regular (`reg19`) and every red edge is tight (`red_tight19`). Then `h = 4`, `μ = 7`,
 `Z = 2A + 4I`, `v = 52`, `T0 = 144`, `T1 = -144` and `-576 ≤ T2 ≤ 2304 - 12 (45 - 2j)`, where `j` is the number of
 pairs with `D = 4`. Each such pair `a, b` gives `e_a - e_b` with `D (e_a - e_b) = -4 (e_a - e_b)`, so `Z^2 = 68` on
 it, and `68` is not a square: the rounded sign sum with cancellation (`sign_sum_E`) has error `(44 - j) ε`, and
 `end19` closes the cell.
-
-The argument is due to ChatGPT (GPT-6.2) (openmathlab DI-51-4N answer §5, §5b, §5c).
 -/
 
 namespace LeapsInBounds.Proofs.BookRamseyRow4.C19
@@ -76,7 +76,7 @@ theorem Q19_le (i : Fin 45) : Qf19 A i ≤ 16 - Sq19 A i := by
   have : A j l ≤ if j = l then 0 else 1 := by
     split_ifs with e
     · subst e; rw [h.loopless]
-    · rcases h.binary j l with e' | e' <;> rw [e'] <;> norm_num
+    · rcases h.binary j l with e' | e' <;> rw [e'] ; norm_num
   have := mul_le_mul_of_nonneg_left this d1
   nlinarith
 
@@ -142,7 +142,7 @@ theorem row4e {i b : Fin 45} (hb : deficit 3 (19 - 1) A i b = 4) (y : Fin 45) :
 
 theorem p4_spec {i : Fin 45} (hi : i ∈ S4 A) : deficit 3 (19 - 1) A i (p4 A i) = 4 := by
   have hz : ∃ b, deficit 3 (19 - 1) A i b = 4 := by simpa [S4] using hi
-  unfold p4; rw [dif_pos hz]; exact hz.choose_spec
+  unfold p4; rw [dite_eq_left hz]; exact hz.choose_spec
 
 theorem p4_mem {i : Fin 45} (hi : i ∈ S4 A) : p4 A i ∈ S4 A := by
   simp only [S4, mem_filter, mem_univ, true_and]
@@ -184,12 +184,12 @@ theorem card_S4 : (S4 A).card = 2 * (T4 A).card := by
     exact absurd (lt_trans h1.2 h2.2) (lt_irrefl _)
   have eq : ((S4 A).filter (fun i => p4 A i < i)).card = (T4 A).card := by
     apply card_nbij' (p4 A) (p4 A)
-    · intro i hi; simp only [T4, mem_filter, coe_filter, Set.mem_setOf_eq] at hi ⊢
+    · intro i hi; simp only [T4, coe_filter, Set.mem_ofPred_eq] at hi ⊢
       exact ⟨p4_mem h hi.1, by rw [p4_p4 h hi.1]; exact hi.2⟩
-    · intro i hi; simp only [T4, mem_filter, coe_filter, Set.mem_setOf_eq] at hi ⊢
+    · intro i hi; simp only [T4, coe_filter, Set.mem_ofPred_eq] at hi ⊢
       exact ⟨p4_mem h hi.1, by rw [p4_p4 h hi.1]; exact hi.2⟩
-    · intro i hi; simp only [mem_filter, coe_filter, Set.mem_setOf_eq] at hi; exact p4_p4 h hi.1
-    · intro i hi; simp only [T4, mem_filter, coe_filter, Set.mem_setOf_eq] at hi; exact p4_p4 h hi.1
+    · intro i hi; simp only [coe_filter, Set.mem_ofPred_eq] at hi; exact p4_p4 h hi.1
+    · intro i hi; simp only [T4, coe_filter, Set.mem_ofPred_eq] at hi; exact p4_p4 h hi.1
   rw [split, card_union_of_disjoint dj, eq]; ring
 
 /-- The cancelling vectors `e_a - e_b`. -/
@@ -332,7 +332,7 @@ theorem no_avoiding19 (h : Avoiding 3 (19 - 1) A) : False := by
   have ev : (((2 * (16 : ℤ) - (((45 : ℕ) : ℤ) - 1 - 19) - 3) ^ 2 +
       4 * (16 - (2 * 16 - (((45 : ℕ) : ℤ) - 1 - 19))) : ℤ) : ℝ) = 52 := by push_cast; norm_num
   have em : ((4 * (2 * (16 : ℤ) - (((45 : ℕ) : ℤ) - 1 - 19)) : ℤ) : ℝ) = 28 := by push_cast; norm_num
-  have ea : (2 * (16 : ℤ) - (((45 : ℕ) : ℤ) - 1 - 19) - 3 : ℤ) = 4 := by first | norm_num | (push_cast; norm_num)
+  have ea : (2 * (16 : ℤ) - (((45 : ℕ) : ℤ) - 1 - 19) - 3 : ℤ) = 4 := by norm_num
   rw [ev, em, ea] at zs
   have hZs : (Zm 4 A).IsSymm := by
     ext i j; simp only [Zm, Matrix.transpose_apply, Matrix.of_apply]; rw [h.symm j i]
@@ -385,7 +385,7 @@ theorem no_avoiding19 (h : Avoiding 3 (19 - 1) A) : False := by
     (by
       have : ((S4 A).card : ℝ) = 2 * ((T4 A).card : ℝ) := by exact_mod_cast cs
       rw [this] at t2hi; linarith) jj
-  convert hp using 2 <;> push_cast <;> ring
+  convert hp using 2; push_cast; ring
 
 end LeapsInBounds.Proofs.BookRamseyRow4.C19
 
