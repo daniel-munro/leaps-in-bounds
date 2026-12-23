@@ -60,11 +60,13 @@ jobs:
             gh api "repos/$REPO/commits/$head/statuses?per_page=100" --paginate --jq \
               '.[] | select(.context == "contribution/received" and .creator.login == "github-actions[bot]") | .created_at' | sort
           }
-          if [ -z "$(times)" ]; then
-            gh api "repos/$REPO/statuses/$head" -f state=success -f context=contribution/received \
-              -f description="Received" > /dev/null
-          fi
           received=$(times | head -n 1)
+          if [ -z "$received" ]; then
+            # Take the time from the reply: the new status may not be listed yet
+            received=$(gh api "repos/$REPO/statuses/$head" -f state=success -f context=contribution/received \
+              -f description="Received" --jq .created_at)
+          fi
+          [ -n "$received" ]
           # The maintainer's approval counts only for the version it was given to
           approved=$(gh api "repos/$REPO/issues/$NUMBER/events?per_page=100" --paginate --jq \
             '.[] | select((.event == "labeled" or .event == "unlabeled") and .label.name == "approved")
@@ -134,6 +136,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     permissions:
+      actions: write
       statuses: write
     steps:
       - name: Note the result
@@ -151,3 +154,13 @@ jobs:
           fi
           gh api "repos/$REPO/statuses/$HEAD" -f state="$state" -f context=contribution/checked \
             -f description="$description" -f target_url="$RUN_URL" > /dev/null
+
+      # handle-prs.yml runs after this workflow, but not when this was started
+      # by handle-prs.yml itself, since a workflow's own token doesn't trigger
+      # others except by starting them
+      - name: Have it handled
+        if: github.event_name == 'workflow_dispatch'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: gh workflow run handle-prs.yml --repo "$REPO"
