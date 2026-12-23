@@ -30608,6 +30608,12 @@ zarankiewicz-18-4-lower-195:
   checker: 38855f6f15ad5cc22a03ef0e9faee6c41d4fb325
   verified_by: daniel-munro
   date: '2026-12-10'
+zarankiewicz-18-4-lower-196:
+  sha256: cb535881ad7466d926804a755c8212f12dde862f67aef2bef7bf4505bf64116a
+  checker: 2062fbce00eeeaeaed98fdefa3c347a104c789ea
+  verified_by: github-actions[bot]
+  date: '2026-12-23'
+  run: https://github.com/daniel-munro/leaps-in-bounds/actions/runs/51455031956
 zarankiewicz-18-4-upper-205:
   sha256: 722f570c5841b5254bdb37ded967ffeb24c4c962b0e3226dead9889ce6182ece
   checker: 13e820139d93d02f18ff08fd0be08c8920656aff
