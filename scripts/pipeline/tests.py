@@ -9,8 +9,10 @@ import pathlib
 import subprocess
 import tempfile
 import unittest
+from unittest import mock
 
-from .decide import Conversation, decide
+from . import act
+from .decide import MAX_ASKS, Conversation, Decision, decide
 from .github import git, merge_commit
 from .queue import PullRequest, waits_for
 from .review import shorten_diff
@@ -70,6 +72,27 @@ class Decide(unittest.TestCase):
         self.assertEqual(self.action(checks(), verdict("ask"), **reply), "review")
         self.assertEqual(self.action(checks(), verdict("ask"), asks=3, **reply), "hold")
         self.assertEqual(self.action(checks(), verdict("ask"), **{**reply, "reviewed": NOW}), "ask")
+
+
+class Act(unittest.TestCase):
+    def test_asks_once_when_merging(self):
+        """Something that stops a merge is asked about once, not on every run."""
+        def outcome(**conversation):
+            state = mock.Mock(checks={"kinds": ["witness"]})
+            state.pr = PullRequest(number=1, author="a", head="h", title="t", created=NOW, labels=[])
+            state.conversation.return_value = Conversation(**conversation)
+            actor = act.Actor({"witness"}, dry_run=False)
+            with mock.patch.object(actor, "merge", return_value=Decision("ask", "It conflicts")), \
+                    mock.patch.object(actor, "comment") as comment, mock.patch.object(actor, "label"), \
+                    mock.patch.object(act, "now", return_value=NOW):
+                actor.act(state, Decision("merge"))
+            return [call.args[1] for call in comment.call_args_list]
+
+        hour = datetime.timedelta(hours=1)
+        self.assertEqual(outcome(), ["ask"])
+        self.assertEqual(outcome(asked=NOW - hour, asks=1), [])
+        self.assertEqual(outcome(asked=NOW - 2 * hour, asks=1, replied=NOW - hour), ["ask"])
+        self.assertEqual(outcome(asked=NOW - 2 * hour, asks=MAX_ASKS, replied=NOW - hour), ["hold"])
 
 
 class Queue(unittest.TestCase):

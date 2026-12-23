@@ -83,6 +83,8 @@ def ask(text: str, conversation: Conversation, now: datetime.datetime) -> Decisi
     they don't answer."""
     latest = conversation.asked
     if latest is None or (conversation.replied is not None and conversation.replied > latest):
+        if conversation.asks >= MAX_ASKS:
+            return Decision("hold", "The conversation has gone on for a while without settling.")
         return Decision("ask", text)
     if now - latest > PATIENCE:
         return Decision("close", "We haven't heard back about this in two weeks, so we're closing it for now. You're "

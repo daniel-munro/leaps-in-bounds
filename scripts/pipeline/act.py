@@ -32,7 +32,7 @@ from verify_certificates import CHECKER_PATHS
 
 from . import queue
 from .check import clean_environment, structure_errors, to_verify
-from .decide import Conversation, Decision, decide
+from .decide import Conversation, Decision, ask, decide
 from .github import (
     BOT, MAINTAINER, REPO, api, api_list, conflict_message, gh, git, merge_commit, run_url, set_status, statuses,
 )
@@ -271,6 +271,9 @@ class Actor:
         done = self.handles(state)
         if done and decision.action == "merge":
             decision = self.merge(state, decision)
+            # The same thing can stop it on every run, so only ask once
+            if decision.action == "ask":
+                decision = ask(decision.text, state.conversation(), now())
         if done and decision.action == "ask":
             self.comment(state, "ask", decision.text)
             self.label(state, ASKED_LABEL)
