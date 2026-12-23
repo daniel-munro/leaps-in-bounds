@@ -6,7 +6,7 @@ lean:
   url: https://github.com/edwares/covering-numbers-lean/blob/3672812269d3599c38a43ef4f5851eb035008a88/C1484/LeapsInBounds/Proofs/C1484.lean
   theorem: C1484.leaps_lower24
 attestation:
-  by: Eric Dwares
+  by: edwares
   checker: https://github.com/edwares/covering-numbers-lean/blob/3672812269d3599c38a43ef4f5851eb035008a88/C1484/check_leaps.py
   command: cd C1484 && LEAPS=1 EXPORTS=0 bash verify.sh
   notes: >-
