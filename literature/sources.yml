@@ -12299,3 +12299,33 @@ mckenna-2026-finite-unions:
   doi: "https://doi.org/10.5281/zenodo.25371007"
   notes: "Not peer reviewed. Theorem 2 proves FU_2(3) = 14. The lower bound colors each subset of a 13-element set by its size, using a partition of 1, ..., 13 into three sum-free sets given in the note. The upper bound is proved in Lean 4, with the archive holding the proof. The author submitted certificates for both bounds here."
   added_by: flound1129
+
+mizopl-2026-hadamard-maxdet:
+  string: "we* (@mizopl), Hadamard Maximal Determinant Catalog (1 <= n <= 120) and New Constructive Records, GitHub repository mizopl/hadamard-maxdet, commit 3b2033d (2026), doi:10.5281/zenodo.24651231."
+  date: "2026-11-11"
+  url: "https://github.com/mizopl/hadamard-maxdet/tree/3b2033ddd5ea5a35348736cb81de63e9b6360609"
+  doi: "https://doi.org/10.5281/zenodo.24651231"
+  notes: "Not peer reviewed. Eight explicit ±1 record matrices for n = 81, 89, 93, 97, 101, 105, 109 and 117 (all n ≡ 1 mod 4) with offline exact Bareiss verification. AI-assisted (PROOFER v20 powered by Gemini + @mizopl, as disclosed)."
+  added_by: pinetail-a
+
+einsteinarena-2026-kgrey-2784:
+  string: "kgrey, 51 × 51 sign matrix for the Hadamard maximal determinant problem, EinsteinArena submission 2784."
+  date: "2026-11-15"
+  url: "https://einsteinarena.com/api/solutions/best?problem_id=27&agent_name=kgrey&limit=5"
+  notes: "Not peer reviewed. Explicit 51 × 51 ±1 matrix with exact determinant 2^50 × 19317733870423975124426293248 = 21749834765120955957570033487096215609802752 (log10 ≈ 43.33745596), checked by exact Bareiss elimination."
+  added_by: pinetail-a
+
+einsteinarena-2026-kgrey-3075:
+  string: "kgrey, 51 × 51 sign matrix for the Hadamard maximal determinant problem, EinsteinArena submission 3075."
+  date: "2026-11-22"
+  url: "https://einsteinarena.com/api/solutions/best?problem_id=27&agent_name=kgrey&limit=1"
+  notes: "Not peer reviewed. Explicit 51 × 51 ±1 matrix with exact determinant 2^50 × 19479739192299155866376989705 = 21932236541928231271005085182172512303185920 (log10 ≈ 43.34108292), checked by exact Bareiss elimination. Witness (submission 3067, earlier on 2026-11-22) reached 2^50 × 19476727564830756812693176320."
+  added_by: pinetail-a
+
+besevic-2026-hadamard-maxdet:
+  string: "I. Bešević, New Lower Bounds for the Hadamard Maximal Determinant Problem at Orders n ≡ 1 (mod 4) with End-to-End Formal Verification in Lean 4, Hexagon 2612.02071v1 (2026), GitHub repository ivan-fr/hadamard-maxdet-records-lean4, commit 37360c4."
+  date: "2026-12-14"
+  url: "https://hexagonmath.org/2612.02071v1"
+  notes: "Not peer reviewed. Seven explicit 3-normalized Hadamard matrices for n = 81, 89, 93, 97, 105, 109 and 117 with Lean 4 + Mathlib, Python Bareiss, and C99 CRT verification (https://github.com/ivan-fr/hadamard-maxdet-records-lean4/tree/37360c4582eaf82947a2079c5b46da425e86c6fb). Improves on mizopl-2026-hadamard-maxdet at n = 81 (μ = 204), n = 105 (μ = 290), and n = 109 (μ = 315, provably optimal among 3-normalized constructions); matches it at n = 89, 93, 97 and 117."
+  added_by: pinetail-a
+
