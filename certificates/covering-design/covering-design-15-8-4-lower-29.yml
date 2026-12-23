@@ -1,0 +1,14 @@
+constant: covering-design-15-8-4
+bound: lower
+value: 29
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.CoveringDesignSeven
+  theorem: LeapsInBounds.Proofs.CoveringDesignSeven.lower_15_8_4
+submitted_by: edwares
+date: 2026-12-23
+notes: >-
+  This certifies the known lower bound of 29. The seven-row link argument
+  proves C(14,7,3) ≥ 15 by comparing repeated columns with strict
+  containments. Point deletion (PR #621) gives C(15,8,4) ≥ ⌈15 × 15 / 8⌉ = 29.
+  OpenAI ChatGPT and Codex developed and formalized the argument.
