@@ -1,14 +1,18 @@
 name: Handle pull requests
 
-# Reviews contributors' pull requests that passed verify-pr.yml, with Claude,
-# and merges them, asks for changes, or leaves them for the maintainer. See
-# .github/PIPELINE.md, including for how to turn it off.
+# Has new versions of contributors' pull requests checked by verify-pr.yml,
+# reviews those that passed, with Claude, and merges them, asks for changes, or
+# leaves them for the maintainer. See .github/PIPELINE.md, including for how to
+# turn it off.
 #
 # The three jobs are separate so that the one with Claude, which reads
 # untrusted text, can't change anything on GitHub.
+#
+# It runs after the site has been built for a pull request, which happens for
+# every push to one, and is started by verify-pr.yml after each check.
 on:
   workflow_run:
-    workflows: [Verify pull request, Site]
+    workflows: [Site]
     types: [completed]
   schedule:
     - cron: "17 * * * *"
@@ -30,7 +34,7 @@ concurrency:
 jobs:
   plan:
     # The Site workflow also runs for main and for the pipeline's own branches
-    if: github.event_name != 'workflow_run' || startsWith(github.event.workflow_run.event, 'pull_request') || github.event.workflow_run.name != 'Site'
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.event == 'pull_request'
     runs-on: ubuntu-latest
     timeout-minutes: 30
     permissions:

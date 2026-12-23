@@ -11,7 +11,7 @@ import tempfile
 import unittest
 from unittest import mock
 
-from . import act
+from . import act, queue
 from .decide import MAX_ASKS, Conversation, Decision, decide
 from .github import git, merge_commit
 from .queue import PullRequest, waits_for
@@ -96,6 +96,23 @@ class Act(unittest.TestCase):
 
 
 class Queue(unittest.TestCase):
+    def test_received(self):
+        """The earliest record of a version counts, whichever kind it is."""
+        def received(builds, noted):
+            queue.received_at.cache_clear()
+            runs = {"workflow_runs": [{"created_at": t} for t in builds]}
+            marks = [{"context": c, "created_at": t} for c, t in noted]
+            with mock.patch.object(queue, "api", return_value=runs), \
+                    mock.patch.object(queue, "statuses", return_value=marks):
+                result = queue.received_at("sha")
+            queue.received_at.cache_clear()
+            return result and result.strftime("%H:%M")
+
+        noted = [("contribution/received", "2026-12-01T10:30:00Z"), ("contribution/checked", "2026-12-01T08:00:00Z")]
+        self.assertEqual(received(["2026-12-01T10:05:00Z", "2026-12-01T10:00:00Z"], noted), "10:00")
+        self.assertEqual(received([], noted), "10:30")
+        self.assertIsNone(received([], []))
+
     def test_order(self):
         bound = ("ramsey-4-6", "lower")
         first = PullRequest(9, "ann", "a", "", NOW, pushed={bound: NOW - DAY})

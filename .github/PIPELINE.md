@@ -4,7 +4,7 @@ Contributors' pull requests are checked, reviewed and merged automatically where
 
 ## For contributors
 
-1. **Checks.** When you open a pull request or push to it, programs check what it changes, then verify its evidence with the checkers on `main`. This can take from minutes to hours.
+1. **Checks.** Once the site's `build` check has run on your pull request, or within about an hour, programs check what it changes, then verify its evidence with the checkers on `main`. This can take from minutes to hours.
 2. **Review.** Claude reads the change and any sources it cites, and decides whether to merge it, ask you for something, or leave it to the maintainer.
 3. **Merging.** If all is well, it's merged. The site shows a certificate once its verification is recorded, usually within the hour.
 
@@ -32,13 +32,15 @@ Contributors' pull requests are checked, reviewed and merged automatically where
 
 | Workflow | What it does | What it can change |
 | --- | --- | --- |
-| [`verify-pr.yml`](workflows/verify-pr.yml) | Notes when a version was pushed, applies the [rules](../scripts/pipeline/rules.py), and verifies the evidence | Commit statuses |
+| [`verify-pr.yml`](workflows/verify-pr.yml) | Finds when a version was pushed, applies the [rules](../scripts/pipeline/rules.py), and verifies the evidence | Commit statuses |
 | [`handle-prs.yml`](workflows/handle-prs.yml), `plan` | Finds what's ready to review | Nothing |
 | `handle-prs.yml`, `review` | Runs Claude with the [reviewer's instructions](../scripts/pipeline/review.md) | Nothing: it has no GitHub token |
 | `handle-prs.yml`, `act` | [Decides](../scripts/pipeline/decide.py) what to do and [does it](../scripts/pipeline/act.py), then records verifications in `verified.yml` | Everything on this repository, except its rules and settings |
 | [`weekly-summary.yml`](workflows/weekly-summary.yml) | Posts a summary for the maintainer | Issues |
 
-`handle-prs.yml` runs after each check, and hourly.
+`handle-prs.yml` starts `verify-pr.yml` for each new version of a pull request. It runs whenever the `Site` workflow finishes on a pull request, after each check, and hourly. The hourly run picks up what the others miss: a version with no build because it conflicts with `main`, a build waiting for approval, a label, or a reply. To avoid the wait, run it from the Actions tab.
+
+Neither uses the `pull_request_target` trigger, which GitHub blocks by default on public repositories.
 
 ### Why it's safe to run on strangers' pull requests
 

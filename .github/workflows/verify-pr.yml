@@ -1,17 +1,13 @@
 name: Verify pull request
 
-# Checks a contributor's pull request when it's opened or pushed to: first the
-# rules on what it may change, then its evidence, with the checkers from main.
-# See .github/PIPELINE.md.
+# Checks one version of a contributor's pull request: first the rules on what
+# it may change, then its evidence, with the checkers from main. Started by
+# handle-prs.yml for each new version. See .github/PIPELINE.md.
 #
-# This runs from main (pull_request_target), so a pull request can't change
-# what it does, and it can't be held up waiting for approval to run. The job
+# This runs from main, so a pull request can't change what it does. The job
 # that handles the pull request's files has no secrets and a read-only token,
 # reads the files as data, and runs submitted code only in a sandbox.
 on:
-  pull_request_target:
-    types: [opened, synchronize, reopened, ready_for_review, labeled]
-    branches: [main]
   workflow_dispatch:
     inputs:
       number:
@@ -21,20 +17,18 @@ on:
 permissions: {}
 
 concurrency:
-  group: verify-pr-${{ github.event.pull_request.number || inputs.number }}-${{ github.event.action == 'labeled' && github.event.label.name != 'approved' && github.run_id || 'check' }}
+  group: verify-pr-${{ inputs.number }}
   cancel-in-progress: true
 
 jobs:
-  # Straight away, note when this version was pushed, which decides who gets
-  # the credit when two pull requests improve the same bound
+  # Find when this version was pushed, which decides who gets the credit when
+  # two pull requests improve the same bound (see received_at in
+  # scripts/pipeline/queue.py)
   receive:
-    if: >-
-      github.event_name == 'workflow_dispatch' ||
-      (github.event.pull_request.user.login != 'daniel-munro' && github.event.pull_request.user.type != 'Bot' &&
-       (github.event.action != 'labeled' || github.event.label.name == 'approved'))
     runs-on: ubuntu-latest
     timeout-minutes: 5
     permissions:
+      actions: read
       pull-requests: read
       issues: read
       statuses: write
@@ -45,27 +39,26 @@ jobs:
       approved: ${{ steps.receive.outputs.approved }}
       draft: ${{ steps.receive.outputs.draft }}
     steps:
-      - name: Note when it was received
+      - name: Find when it was received
         id: receive
         env:
           GH_TOKEN: ${{ github.token }}
           REPO: ${{ github.repository }}
-          NUMBER: ${{ github.event.pull_request.number || inputs.number }}
+          NUMBER: ${{ inputs.number }}
           RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
         run: |
           case "$NUMBER" in *[!0-9]* | '') echo "Not a number"; exit 1 ;; esac
           gh api "repos/$REPO/pulls/$NUMBER" > pr.json
           head=$(jq -r .head.sha pr.json)
-          times() {
-            gh api "repos/$REPO/commits/$head/statuses?per_page=100" --paginate --jq \
-              '.[] | select(.context == "contribution/received" and .creator.login == "github-actions[bot]") | .created_at' | sort
-          }
-          received=$(times | head -n 1)
-          if [ -z "$received" ]; then
+          noted=$(gh api "repos/$REPO/commits/$head/statuses?per_page=100" --paginate --jq \
+            '.[] | select(.context == "contribution/received" and .creator.login == "github-actions[bot]") | .created_at')
+          if [ -z "$noted" ]; then
             # Take the time from the reply: the new status may not be listed yet
-            received=$(gh api "repos/$REPO/statuses/$head" -f state=success -f context=contribution/received \
+            noted=$(gh api "repos/$REPO/statuses/$head" -f state=success -f context=contribution/received \
               -f description="Received" --jq .created_at)
           fi
+          builds=$(gh api "repos/$REPO/actions/runs?head_sha=$head&event=pull_request&per_page=100" --jq '.workflow_runs[].created_at')
+          received=$(printf '%s\n' "$noted" "$builds" | grep . | sort | head -n 1)
           [ -n "$received" ]
           # The maintainer's approval counts only for the version it was given to
           approved=$(gh api "repos/$REPO/issues/$NUMBER/events?per_page=100" --paginate --jq \
@@ -115,7 +108,7 @@ jobs:
       - name: Check it
         env:
           PYTHONPATH: scripts
-          NUMBER: ${{ github.event.pull_request.number || inputs.number }}
+          NUMBER: ${{ inputs.number }}
           HEAD: ${{ needs.receive.outputs.head }}
           AUTHOR: ${{ needs.receive.outputs.author }}
           RECEIVED: ${{ needs.receive.outputs.received }}
@@ -127,7 +120,7 @@ jobs:
 
       - uses: actions/upload-artifact@v7
         with:
-          name: contribution-${{ github.event.pull_request.number || inputs.number }}
+          name: contribution-${{ inputs.number }}
           path: checks.json
 
   report:
@@ -155,11 +148,9 @@ jobs:
           gh api "repos/$REPO/statuses/$HEAD" -f state="$state" -f context=contribution/checked \
             -f description="$description" -f target_url="$RUN_URL" > /dev/null
 
-      # handle-prs.yml runs after this workflow, but not when this was started
-      # by handle-prs.yml itself, since a workflow's own token doesn't trigger
-      # others except by starting them
+      # Started here rather than by a workflow_run trigger, which doesn't fire
+      # for a workflow that another one started
       - name: Have it handled
-        if: github.event_name == 'workflow_dispatch'
         env:
           GH_TOKEN: ${{ github.token }}
           REPO: ${{ github.repository }}

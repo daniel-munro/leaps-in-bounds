@@ -5,18 +5,22 @@ several open pull requests have certificates for the same bound, they're
 merged in the order those were pushed. Pull requests that don't compete can be
 merged in any order.
 
-When a commit was pushed is known from the `contribution/received` status that
-verify-pr.yml gives it straight away. The dates in the commit itself are up to
-the contributor, so they don't count.
+When a commit was pushed is known from when GitHub created the site's build for
+it, which happens within seconds, even if the build has to wait for approval to
+run. There's none if the pull request conflicts with main, and then it's when
+verify-pr.yml first saw the commit and gave it the `contribution/received`
+status. The dates in the commit itself are up to the contributor, so they don't
+count.
 """
 
 import datetime
+import functools
 from dataclasses import dataclass, field
 from typing import Any, Iterable
 
 import yaml
 
-from .github import git, statuses
+from .github import api, git, statuses
 
 RECEIVED = "contribution/received"
 
@@ -40,9 +44,12 @@ class PullRequest:
     pushed: dict[Bound, datetime.datetime] = field(default_factory=dict)
 
 
+@functools.cache
 def received_at(sha: str) -> datetime.datetime | None:
-    times = [parse_time(s["created_at"]) for s in statuses(sha) if s["context"] == RECEIVED]
-    return min(times, default=None)
+    # A run keeps its creation time when it's run again
+    builds = api(f"actions/runs?head_sha={sha}&event=pull_request&per_page=100")["workflow_runs"]
+    noted = [s for s in statuses(sha) if s["context"] == RECEIVED]
+    return min((parse_time(item["created_at"]) for item in builds + noted), default=None)
 
 
 def blobs(commit: str, paths: Iterable[str]) -> list[str]:
