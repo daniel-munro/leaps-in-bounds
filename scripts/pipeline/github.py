@@ -41,20 +41,22 @@ def conflict_message(files: list[str]) -> str:
             "stay the same.")
 
 
-def gh(*args: str, stdin: str | None = None) -> str:
-    result = subprocess.run(["gh", *args], input=stdin, capture_output=True, text=True)
+def gh(*args: str, stdin: str | None = None, token: str | None = None) -> str:
+    env = {**os.environ, "GH_TOKEN": token} if token else None
+    result = subprocess.run(["gh", *args], input=stdin, capture_output=True, text=True, env=env)
     if result.returncode != 0:
         raise RuntimeError(f"gh {' '.join(args[:4])} failed: {result.stderr.strip()}")
     return result.stdout
 
 
-def api(path: str, method: str = "GET", **fields: Any) -> Any:
-    """Call the REST API on this repository. Fields are sent as JSON."""
+def api(path: str, method: str = "GET", token: str | None = None, **fields: Any) -> Any:
+    """Call the REST API on this repository, with the workflow's own token
+    unless another is given. Fields are sent as JSON."""
     args = ["api", f"repos/{REPO}/{path}", "--method", method]
     if fields:
-        out = gh(*args, "--input", "-", stdin=json.dumps(fields))
+        out = gh(*args, "--input", "-", stdin=json.dumps(fields), token=token)
     else:
-        out = gh(*args)
+        out = gh(*args, token=token)
     return json.loads(out) if out.strip() else None
 
 

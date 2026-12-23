@@ -95,6 +95,49 @@ class Act(unittest.TestCase):
         self.assertEqual(outcome(asked=NOW - 2 * hour, asks=MAX_ASKS, replied=NOW - hour), ["hold"])
 
 
+    def test_merge_not_allowed(self):
+        """If GitHub refuses a merge for want of permission, it's left to the
+        maintainer, but other failures aren't hidden."""
+        def merge(error):
+            state = mock.Mock(checks={"kinds": ["witness"], "checker": "c"})
+            state.pr = PullRequest(number=1, author="a", head="h", title="t", created=NOW, labels=[])
+            actor = act.Actor({"witness"}, dry_run=False)
+            with mock.patch.object(actor, "build_status", return_value="success"), \
+                    mock.patch.object(actor, "check_merged", return_value=None), \
+                    mock.patch.object(act, "git", return_value=""), \
+                    mock.patch.object(act, "merge_commit", return_value=[]), \
+                    mock.patch.object(act, "api", side_effect=RuntimeError(error)):
+                return actor.merge(state, Decision("merge")).action
+
+        self.assertEqual(merge("gh: Resource not accessible by integration (HTTP 403)"), "hold")
+        with self.assertRaises(RuntimeError):
+            merge("gh: Head branch was modified (HTTP 409)")
+
+    def test_unfinished_record_first(self):
+        """A pull request that records verifications is finished before
+        another is opened, and stops that if it can't be."""
+        def data(ref, repo=act.REPO):
+            return {"number": 5, "head": {"ref": ref, "sha": "s", "repo": {"full_name": repo}}}
+
+        listed = [data("verified/1"), data("verified/2", "someone/fork"), data("other")]
+        with mock.patch.object(act, "api_list", return_value=listed):
+            self.assertEqual(act.open_records(), listed[:1])
+        with mock.patch.object(act, "open_records", return_value=listed[:1]), \
+                mock.patch.object(act, "build_conclusion", return_value="failure"), \
+                mock.patch.object(act, "git") as git_, mock.patch.object(act, "gh") as gh:
+            with self.assertRaises(RuntimeError):
+                act.record_verifications(pathlib.Path("."), "token")
+            git_.assert_not_called()
+            gh.assert_not_called()
+
+    def test_needs_token(self):
+        with mock.patch.dict(os.environ, {"AUTOMERGE": "witness"}), mock.patch.object(act, "open_pull_requests") as opened:
+            os.environ.pop("RECORD_TOKEN", None)
+            with self.assertRaises(SystemExit):
+                act.run(pathlib.Path("."), dry_run=False)
+            opened.assert_not_called()
+
+
 class Queue(unittest.TestCase):
     def test_received(self):
         """The earliest record of a version counts, whichever kind it is."""

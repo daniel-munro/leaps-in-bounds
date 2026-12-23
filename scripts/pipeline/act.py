@@ -53,6 +53,10 @@ LABELS = {
 # Most to start or review in one run, to spread the work out
 MAX_CHECKS = 10
 MAX_REVIEWS = 10
+# Branches of the pull requests that record verifications
+RECORD_BRANCH = "verified/"
+# How long to wait for one to build
+BUILD_MINUTES = 20
 # A check that has been running longer than this must have been lost
 CHECK_HOURS = 7
 
@@ -317,8 +321,16 @@ class Actor:
                 os.chdir(here)
                 for tree in (base, merged):
                     git("worktree", "remove", "--force", str(tree), check=False)
-        api(f"pulls/{state.pr.number}/merge", "PUT", sha=state.pr.head, merge_method="squash",
-            commit_title=f"{state.pr.title} (#{state.pr.number})")
+        try:
+            api(f"pulls/{state.pr.number}/merge", "PUT", sha=state.pr.head, merge_method="squash",
+                commit_title=f"{state.pr.title} (#{state.pr.number})")
+        except RuntimeError as e:
+            if "Resource not accessible by integration" not in str(e):
+                raise
+            # Seen for branches made before a change to the workflows on main
+            return Decision("hold", "It's ready to merge, but GitHub doesn't let the pipeline do it, probably because "
+                                    "the branch is older than a change to the workflows. Please merge it yourself. Its "
+                                    "verification will still be recorded automatically.")
         self.merged += 1
         # Its own comment only if there's something to say: GitHub already
         # tells the contributor that it was merged
@@ -357,11 +369,9 @@ class Actor:
         """How the required `build` check went. If it's waiting for approval
         to run, as for a first-time contributor, approve it. That's safe: the
         rules have passed, so the pull request doesn't change what runs."""
-        runs = api(f"commits/{state.pr.head}/check-runs?check_name=build&filter=latest")["check_runs"]
-        runs = [r for r in runs if r["app"]["slug"] == "github-actions"]
-        if runs:
-            latest = max(runs, key=lambda r: r["id"])
-            return latest["conclusion"] or "running"
+        build = build_conclusion(state.pr.head)
+        if build:
+            return build
         waiting = api(f"actions/runs?head_sha={state.pr.head}&status=action_required")["workflow_runs"]
         for run in waiting:
             api(f"actions/runs/{run['id']}/approve", "POST")
@@ -381,10 +391,14 @@ def record_verdicts(folder: pathlib.Path, states: list[State]) -> None:
             state.statuses = statuses(state.pr.head)
 
 
-def record_verifications(artifacts: pathlib.Path) -> bool:
+def record_verifications(artifacts: pathlib.Path, token: str) -> bool:
     """Add recently merged certificates that passed their check to the
     manifest, in a pull request of its own. Finds them from what's on main, so
-    that it makes up for a run that was cut off."""
+    that it makes up for a run that was cut off. Finishes one that's already
+    open first, rather than opening another for the same certificates."""
+    finished = open_records()
+    for data in finished:
+        merge_record(data)
     git("fetch", "--quiet", "origin", "main")
     git("switch", "--quiet", "--detach", "origin/main")
     manifest = load_manifest()
@@ -393,7 +407,7 @@ def record_verifications(artifacts: pathlib.Path) -> bool:
         if certificate_status(cert, manifest) in ("pending", "stale")
     }
     if not pending:
-        return False
+        return bool(finished)
     recent = json.loads(gh("pr", "list", "--repo", REPO, "--state", "merged", "--base", "main", "--limit", "60",
                            "--json", "number,headRefOid"))
     added, numbers = 0, []
@@ -414,45 +428,60 @@ def record_verifications(artifacts: pathlib.Path) -> bool:
     if pending:
         print(f"::warning::{len(pending)} certificates on main await verification: {sorted(pending)[:20]}")
     if not added:
-        return False
+        return bool(finished)
     write_manifest(manifest)
-    branch = f"verified/{os.environ.get('GITHUB_RUN_ID', int(time.time()))}"
+    branch = f"{RECORD_BRANCH}{os.environ.get('GITHUB_RUN_ID', int(time.time()))}"
     git("switch", "--quiet", "-c", branch)
     git("-c", f"user.name={BOT}", "-c", "user.email=41898282+github-actions[bot]@users.noreply.github.com",
         "commit", "--quiet", "-am", f"Record the verification of {added} certificates")
     subprocess.run(["gh", "auth", "setup-git"], check=True)
     git("push", "--quiet", "origin", branch)
-    title = f"Record the verification of {added} certificate{'s' if added != 1 else ''}"
-    body = "The certificates from " + ", ".join(f"#{n}" for n in numbers) + " passed their checks."
-    url = gh("pr", "create", "--repo", REPO, "--base", "main", "--head", branch, "--title", title, "--body", body).strip()
-    # A pull request opened by a workflow doesn't start others, so start the
-    # required check
-    run_site(branch, wait=True)
-    gh("pr", "merge", url, "--repo", REPO, "--squash", "--delete-branch")
+    # GitHub holds the builds of a pull request opened with the workflow's own
+    # token until someone approves them, so open it with another
+    data = api("pulls", "POST", token=token, base="main", head=branch,
+               title=f"Record the verification of {added} certificate{'s' if added != 1 else ''}",
+               body="The certificates from " + ", ".join(f"#{n}" for n in numbers) + " passed their checks.")
+    merge_record(data)
     return True
 
 
-def run_site(ref: str, wait: bool = False) -> None:
-    """Start the Site workflow, which builds the site, and publishes it if ref
-    is main. A push by a workflow doesn't start it."""
-    gh("workflow", "run", "site.yml", "--repo", REPO, "--ref", ref)
-    if not wait:
-        return
-    deadline = time.monotonic() + 20 * 60
-    while time.monotonic() < deadline:
+def open_records() -> list[dict[str, Any]]:
+    """The open pull requests that record verifications, oldest first."""
+    return [
+        data for data in api_list("pulls?state=open&base=main&sort=created&direction=asc")
+        if data["head"]["ref"].startswith(RECORD_BRANCH) and data["head"]["repo"]
+        and data["head"]["repo"]["full_name"] == REPO
+    ]
+
+
+def merge_record(data: dict[str, Any]) -> None:
+    """Merge a pull request that records verifications, once it builds."""
+    number, sha = data["number"], data["head"]["sha"]
+    deadline = time.monotonic() + BUILD_MINUTES * 60
+    while (build := build_conclusion(sha)) in (None, "running"):
+        if time.monotonic() > deadline:
+            raise RuntimeError(f"#{number}, which records verifications, is still waiting for its build check. It may "
+                               "need approval to run. No other is opened until it's merged or closed.")
         time.sleep(15)
-        runs = json.loads(gh("run", "list", "--repo", REPO, "--workflow", "site.yml", "--branch", ref,
-                             "--event", "workflow_dispatch",
-                             "--json", "status,conclusion"))
-        if runs and runs[0]["status"] == "completed":
-            if runs[0]["conclusion"] != "success":
-                raise RuntimeError(f"the site doesn't build on {ref}")
-            return
-    raise RuntimeError(f"the build of {ref} took too long")
+    if build != "success":
+        raise RuntimeError(f"the build check of #{number}, which records verifications, ended with {build}")
+    gh("pr", "merge", str(number), "--repo", REPO, "--squash", "--delete-branch", "--match-head-commit", sha)
+
+
+def build_conclusion(sha: str) -> str | None:
+    """How the required `build` check of a commit went: its conclusion,
+    "running", or None if it hasn't started."""
+    runs = api(f"commits/{sha}/check-runs?check_name=build&filter=latest")["check_runs"]
+    runs = [r for r in runs if r["app"]["slug"] == "github-actions"]
+    return max(runs, key=lambda r: r["id"])["conclusion"] or "running" if runs else None
 
 
 def run(verdicts: pathlib.Path, dry_run: bool) -> None:
     actor = Actor(allowed_kinds(), dry_run)
+    # Not left where anything else that's run could read it
+    token = os.environ.pop("RECORD_TOKEN", "")
+    if actor.allowed and not dry_run and not token:
+        sys.exit("AUTOMERGE is set, but not the secret RECORD_TOKEN: see .github/PIPELINE.md")
     failed = False
     with tempfile.TemporaryDirectory() as tmp:
         artifacts = pathlib.Path(tmp).resolve()
@@ -470,9 +499,11 @@ def run(verdicts: pathlib.Path, dry_run: bool) -> None:
                 print(f"::error::#{state.pr.number}: {e}")
                 actor.report(state, Decision("error", str(e)), True)
         if actor.allowed and not dry_run:
-            recorded = record_verifications(artifacts)
+            recorded = record_verifications(artifacts, token)
             if actor.merged or recorded:
-                run_site("main")
+                # A merge by a workflow doesn't start this, so start it to
+                # publish the site
+                gh("workflow", "run", "site.yml", "--repo", REPO, "--ref", "main")
     summary = os.environ.get("GITHUB_STEP_SUMMARY")
     if summary:
         mode = f"handling {', '.join(sorted(actor.allowed))}" if actor.allowed else "test mode, so nothing was done"

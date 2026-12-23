@@ -34,7 +34,11 @@ concurrency:
 jobs:
   plan:
     # The Site workflow also runs for main and for the pipeline's own branches
-    if: github.event_name != 'workflow_run' || github.event.workflow_run.event == 'pull_request'
+    if: >-
+      github.event_name != 'workflow_run' ||
+      (github.event.workflow_run.event == 'pull_request' &&
+       !(startsWith(github.event.workflow_run.head_branch, 'verified/') &&
+         github.event.workflow_run.head_repository.full_name == github.repository))
     runs-on: ubuntu-latest
     timeout-minutes: 30
     permissions:
@@ -134,6 +138,7 @@ jobs:
       - name: Handle the pull requests
         env:
           GH_TOKEN: ${{ github.token }}
+          RECORD_TOKEN: ${{ secrets.RECORD_TOKEN }}
           AUTOMERGE: ${{ vars.AUTOMERGE }}
           DRY_RUN: ${{ inputs.dry_run && '--dry-run' || '' }}
           PYTHONPATH: scripts
