@@ -1,0 +1,17 @@
+constant: three-color-ramsey-4-6-8
+bound: lower
+value: 834
+kind: witness
+witness:
+  format: edge-coloring
+  file: three-color-ramsey-4-6-8-lower-834.txt.xz
+submitted_by:
+  github: karabou1
+  name: Adam Karabatakis
+date: 2026-12-23
+notes: >-
+  The construction starts with eight copies of the Paley coloring modulo 101 using the
+  pattern in C. J. Beisel, Which n-copy constructions are possible? (2026), appendix. A
+  search over layer masks found five compatible groups of five extra vertices. In order,
+  their color-2 masks are 95, 207, 189, 118 and 252. Edges within each group have color 1.
+  The resulting 833-vertex coloring was found by OpenAI Codex for Adam Karabatakis.
