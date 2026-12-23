@@ -1,0 +1,24 @@
+constant: busy-beaver-ones-2
+bound: upper
+value: 4
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.BusyBeaverOnes2Upper
+  theorem: LeapsInBounds.Proofs.BusyBeaverOnes2Upper.upper
+submitted_by: weiwenlan
+date: 2026-12-23
+source: rado-1962
+notes: >-
+  Lean proof of the classical bound Sigma(2) <= 4 (Rado 1962, p. 884; it isn't
+  a new result). It reuses ldy985's two-state table certificate (Left to Solve
+  PR 134) as formalized in BusyBeaver2Table and BusyBeaver2Upper, importing
+  both unchanged. By BusyBeaver2Upper.upper, a two-state machine that halts
+  does so within 6 steps. A second kernel check (decide +kernel) runs each of
+  the same 13^4 tables for up to 6 steps and counts the 1s within 12 cells of
+  the head in every halted configuration, finding at most 4. The simulation
+  matches the two-sided tapes at every offset, as in BusyBeaver2Upper (its
+  lemmas are private, so they are repeated), and after j steps the head and
+  every 1 are within j cells of the origin, so at a halt every 1 is within 12
+  cells of the head. The proof was written and checked by GitHub Copilot CLI
+  (Claude Opus 5.5), an AI agent, for weiwenlan, who submits it.
+  https://github.com/GuillaumeBAUD-coder/open-math-agents/pull/134
