@@ -1,0 +1,26 @@
+constant: three-color-ramsey-4-7-9
+bound: lower
+value: 1663
+kind: witness
+witness:
+  format: edge-coloring
+  file: three-color-ramsey-4-7-9-lower-1663.txt.xz
+submitted_by:
+  github: karabou1
+  name: Adam Karabatakis
+date: 2026-12-24
+notes: >-
+  Explicit three-coloring of K_1662. Used the eight-copy pattern in C. J. Beisel, Which n-copy
+  constructions are possible? (2026), on the signed Paley double on 204 vertices. Searched layer
+  masks for five compatible groups of additional vertices. The red masks are 95, 207, 189, 118 and
+  252. Each group has one green clique of size 6. Construction and search by OpenAI Codex for Adam
+  Karabatakis.
+attestation:
+  by: OpenAI Codex (local run for Adam Karabatakis)
+  checker: https://github.com/karabou1/leaps-in-bounds/blob/e48dabefce4caf825f6237dc56fc9fb67626451c/ramsey/check.py
+  evidence: https://github.com/karabou1/leaps-in-bounds/blob/e48dabefce4caf825f6237dc56fc9fb67626451c/ramsey/witnesses/three-color-ramsey-4-7-9-lower-1663.txt.xz
+  command: python -B ramsey/check.py 4-7-9
+  notes: >-
+    The general check reached a local 730-second cutoff.
+    The construction-specific checker verifies the clique exclusions and compares
+    the full edge sequence with this witness. Run from the evidence repository root.

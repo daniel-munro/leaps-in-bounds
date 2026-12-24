@@ -1,0 +1,27 @@
+constant: three-color-ramsey-9-10-10
+bound: lower
+value: 31617
+kind: witness
+witness:
+  format: edge-coloring
+  file: three-color-ramsey-9-10-10-lower-31617.txt.xz
+submitted_by:
+  github: karabou1
+  name: Adam Karabatakis
+date: 2026-12-24
+notes: >-
+  Explicit three-coloring of K_31616. Adapted the coloring of PR #683 by replacing the 101-element
+  field with the 281-element field, retaining the seven layers and seven extra vertices to get
+  1974 vertices. Applied two four-copy steps and added 32 vertices using cyclic shifts of a
+  four-by-four layer pattern. Construction and search by OpenAI Codex for Adam Karabatakis. The
+  original coloring in PR #683 was found with Claude Opus 5.6 (Anthropic). See also the related
+  1967-vertex construction by C. Kremer (doi:10.5281/zenodo.25099774).
+attestation:
+  by: OpenAI Codex (local run for Adam Karabatakis)
+  checker: https://github.com/karabou1/leaps-in-bounds/blob/e48dabefce4caf825f6237dc56fc9fb67626451c/ramsey/check.py
+  evidence: https://github.com/karabou1/leaps-in-bounds/blob/e48dabefce4caf825f6237dc56fc9fb67626451c/ramsey/witnesses/three-color-ramsey-9-10-10-lower-31617.txt.xz
+  command: python -B ramsey/check.py 9-10-10
+  notes: >-
+    The expanded file exceeds the 200,000,000-byte reader limit.
+    The construction-specific checker verifies the clique exclusions and compares
+    the full edge sequence with this witness. Run from the evidence repository root.

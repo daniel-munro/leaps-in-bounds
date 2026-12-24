@@ -1,0 +1,25 @@
+constant: three-color-ramsey-5-7-9
+bound: lower
+value: 3297
+kind: witness
+witness:
+  format: edge-coloring
+  file: three-color-ramsey-5-7-9-lower-3297.txt.xz
+submitted_by:
+  github: karabou1
+  name: Adam Karabatakis
+date: 2026-12-24
+notes: >-
+  Explicit three-coloring of K_3296. Built an 824-vertex coloring by taking four copies of the
+  signed Paley double on 204 vertices and adding eight vertices with incidences determined by
+  signs and layers. Used a four-copy step to enlarge the triangle-free color and increase one
+  other clique limit. Construction and search by OpenAI Codex for Adam Karabatakis.
+attestation:
+  by: OpenAI Codex (local run for Adam Karabatakis)
+  checker: https://github.com/karabou1/leaps-in-bounds/blob/e48dabefce4caf825f6237dc56fc9fb67626451c/ramsey/check.py
+  evidence: https://github.com/karabou1/leaps-in-bounds/blob/e48dabefce4caf825f6237dc56fc9fb67626451c/ramsey/witnesses/three-color-ramsey-5-7-9-lower-3297.txt.xz
+  command: python -B ramsey/check.py 5-7-9
+  notes: >-
+    The general check reached a local 110-second cutoff.
+    The construction-specific checker verifies the clique exclusions and compares
+    the full edge sequence with this witness. Run from the evidence repository root.
