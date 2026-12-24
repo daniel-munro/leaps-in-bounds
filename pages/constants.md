@@ -2,6 +2,7 @@
 layout: default
 title: Constants
 permalink: /constants/
+description: "Current lower and upper bounds on mathematical constants, such as Ramsey numbers, kissing numbers and cages, by family."
 sidebar: family_nav.html
 ---
 

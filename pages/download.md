@@ -2,6 +2,7 @@
 layout: default
 title: Download
 permalink: /download/
+description: "Download the data on bounds, their history, sources and certificates as YAML, JSON, CSV or TSV."
 ---
 
 # Download

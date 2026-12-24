@@ -2,6 +2,7 @@
 layout: default
 title: About
 permalink: /about/
+description: "How Leaps in Bounds tracks bounds on mathematical constants, what its certificates are, and related projects."
 ---
 
 # About

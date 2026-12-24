@@ -1,6 +1,7 @@
 ---
 layout: default
 permalink: /
+description: "The lower and upper bounds on mathematical constants, such as Ramsey numbers, kissing numbers and cages, and how they have improved over time."
 ---
 
 <div class="hero text-center pt-3 pb-5">

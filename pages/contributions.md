@@ -2,6 +2,7 @@
 layout: default
 title: Contributions
 permalink: /contributions/
+description: "The latest bounds discovered by certificates submitted to Leaps in Bounds, and the people who contributed them."
 redirect_from:
   - /certificates/
   - /contributors/

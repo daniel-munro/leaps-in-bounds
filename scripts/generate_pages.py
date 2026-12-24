@@ -18,7 +18,7 @@ def html_for_value(value: Mapping[str, Any] | None) -> str:
 SUPERSCRIPTS = str.maketrans("0123456789", "⁰¹²³⁴⁵⁶⁷⁸⁹")
 SUBSCRIPTS = str.maketrans("0123456789", "₀₁₂₃₄₅₆₇₈₉")
 SYMBOLS = {r"\mathbb{R}": "ℝ", r"\mathbb{F}": "𝔽", r"\overline{\mathrm{cr}}": "cr", r"\Sigma": "Σ",
-           r"\chi": "χ", r"\Lambda": "Λ", r"\times": "×"}
+           r"\chi": "χ", r"\Lambda": "Λ", r"\Delta": "Δ", r"\times": "×", r"\langle ": "⟨", r" \rangle": "⟩"}
 
 def plain_text(latex: str) -> str:
     """A name with LaTeX in it as plain text, for page titles: R_{3}(3) as
@@ -30,6 +30,46 @@ def plain_text(latex: str) -> str:
     text = re.sub(r"_\{(\d+)\}", lambda m: m.group(1).translate(SUBSCRIPTS), text)
     text = re.sub(r"\s+", " ", text.replace("{", "").replace("}", ""))
     return text.strip()
+
+# Symbols in constants' descriptions and values, beyond those in names
+DESCRIPTION_SYMBOLS = {r"\mathbb{C}": "ℂ", r"\approx": "≈", r"\cdot": "·", r"\pi": "π", r"\pm": "±", r"\neq": "≠",
+                       r"\geq": "≥", r"\ge": "≥", r"\leq": "≤", r"\infty": "∞", r"\ldots": "…",
+                       r"\uparrow": "↑", r"\lambda": "λ", r"\mu": "μ", r"\sin": "sin",
+                       r"\lt": "<", r"\gt": ">", r"\to": "→", r"\le": "≤", r"\in": "∈", r"\{": "❴", r"\}": "❵"}
+
+def plain_description(latex: str) -> str | None:
+    """A description or value with LaTeX in it as plain text, or None if it
+    has LaTeX that this can't convert."""
+    text = latex
+    for macro, symbol in DESCRIPTION_SYMBOLS.items():
+        # Don't match the start of a longer macro, such as \int for \in
+        text = re.sub(re.escape(macro) + r"(?![a-zA-Z])", symbol, text)
+    text = re.sub(r"\\binom\{(\w+)\}\{(\w+)\}", r"C(\1,\2)", text)
+    text = re.sub(r"\\sqrt\{(\w+)\}", r"√\1", text)
+    text = re.sub(r"([_^])(\d)", r"\1{\2}", text)
+    text = text.replace("_n", "ₙ").replace("_k", "ₖ")
+    # Longer exponents in parentheses, innermost first: 2^{3^{2}} as 2^(3²)
+    text = re.sub(r"\^\{(\d+)\}", lambda m: m.group(1).translate(SUPERSCRIPTS), text)
+    while (nested := re.sub(r"\^\{([^{}]*)\}", r"^(\1)", text)) != text:
+        text = nested
+    text = plain_text(text).replace("❴", "{").replace("❵", "}")
+    text = text.replace("± ", "±")
+    return None if "\\" in text else text
+
+def preview_description(const: Mapping[str, Any]) -> str:
+    """A constant's description for search results and link previews: its
+    current bounds, then the first sentence of its description. Any of these
+    with LaTeX that can't be written as plain text is left out."""
+    parts = []
+    exact = const["exact_value"] is not None
+    for label, key in [("Value", "exact_value")] if exact else [("Lower bound", "lower_bound"), ("Upper bound", "upper_bound")]:
+        value = const[key]
+        text = "unknown" if value is None else plain_description(value.get("alt_display") or value["latex"])
+        if text:
+            parts.append(f"{label}: {text}.")
+    first_sentence = re.split(r"(?<=\.)\s+(?=[A-Z$])", const["description"].strip())[0]
+    parts.append(plain_description(first_sentence))
+    return " ".join(part for part in parts if part)
 
 def last_event(const: Mapping[str, Any], side: str) -> Mapping[str, Any] | None:
     """The latest bound on one side of a constant's history, if any."""
@@ -314,6 +354,7 @@ for id, constant in constants.items():
         file.write("layout: constant\n")
         file.write(f"title: {constant['name']}\n")
         file.write(f"plain_title: {json.dumps(plain_text(constant['name']), ensure_ascii=False)}\n")
+        file.write(f"description: {json.dumps(preview_description(constant), ensure_ascii=False)}\n")
         file.write(f"permalink: /constants/{id}/\n")
         file.write(f"id: {id}\n")
         if id in former_ids:
@@ -476,6 +517,7 @@ def generate_contributor_page(contributor: Mapping[str, Any], items: Mapping[str
         sections.append(("families", "Families", len(items["families"]), "\n".join(html)))
 
     out = ["---", "layout: default", f"title: {json.dumps(contributor['contributor'], ensure_ascii=False)}",
+           "description: " + json.dumps(f"What {contributor['contributor']} has contributed to Leaps in Bounds.", ensure_ascii=False),
            f"permalink: /contributors/{contributor['slug']}/", "sidebar: section_nav.html", "sections:"]
     for section_id, title, _, _ in sections:
         out.extend([f"  - id: {section_id}", f"    title: {title}"])
