@@ -1,0 +1,17 @@
+constant: covering-code-5-5-2
+bound: lower
+value: 25
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.K552Lower25
+  theorem: LeapsInBounds.Proofs.K552Lower25.lower_5_2
+submitted_by: dkrotov
+date: 2026-12-24
+notes: >-
+  Developed with OpenAI Codex. A covering with at most 24 centers has
+  a coordinate layer containing at most four centers. Write s for their
+  number. Explicit isometries reduce these layers to a list of
+  representatives. For each one we exhibit (24-s)d+1 points missed by
+  its centers such that every radius-one ball in the layer contains at
+  most d of the points. Each outside center covers only a radius-one
+  ball in the layer.
