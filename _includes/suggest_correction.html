@@ -1,0 +1,18 @@
+{% comment %}
+Links to report a mistake on the current constant's page: a prefilled GitHub
+issue form (.github/ISSUE_TEMPLATE/correction.yml) and, if contact_email is
+set in _config.yml, a prefilled email.
+{% endcomment %}
+{% assign subject = "Correction: " | append: page.plain_title | url_encode %}
+{% assign page_url = page.url | absolute_url %}
+{% assign constant_field = page.plain_title | append: " (" | append: page_url | append: ")" | url_encode %}
+<p class="small">
+  Is a bound missing or wrong?
+  <a href="{{ site.repository }}/issues/new?template=correction.yml&amp;title={{ subject }}&amp;constant={{ constant_field }}">Suggest a correction</a>
+  on GitHub{% if site.contact_email %},
+  or <a href="mailto:{{ site.contact_email }}?subject={{ subject | replace: "+", "%20" }}&amp;body={{ page_url | append: "
+
+What's wrong or missing, and a reference if you have one:
+
+" | url_encode | replace: "+", "%20" | replace: "%0A", "%0D%0A" }}">by email</a>{% endif %}.
+</p>

@@ -14,7 +14,7 @@ Each bound in a constant's history has a discovery, the first record of it, and 
 
 <span class="badge text-bg-warning">Note</span> The histories of constants shown here are not necessarily complete. This applies to current best bounds or exact values, as well as updates prior to the current best ones. Further contributions to this repository will fill in missing updates.
 
-Contributions may be reviewed and merged [automatically, with the help of AI](https://github.com/daniel-munro/leaps-in-bounds/blob/main/.github/PIPELINE.md), and entries can be corrected or removed later. If something looks wrong, please [open an issue](https://github.com/daniel-munro/leaps-in-bounds/issues).
+Contributions may be reviewed and merged [automatically, with the help of AI](https://github.com/daniel-munro/leaps-in-bounds/blob/main/.github/PIPELINE.md), and entries can be corrected or removed later. If a bound is missing or wrong, use the "Suggest a correction" link on the constant's page. For anything else, please [open an issue](https://github.com/daniel-munro/leaps-in-bounds/issues).
 
 ## Certificates
 

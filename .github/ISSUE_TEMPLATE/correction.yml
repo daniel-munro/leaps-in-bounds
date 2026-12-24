@@ -1,0 +1,28 @@
+# Constant pages link here with the title and the `constant` field filled in:
+# see _includes/suggest_correction.html, which uses this file's name and field IDs.
+name: Suggest a correction
+description: Report a missing or wrong bound, reference or date
+title: "Correction: "
+labels: [correction]
+body:
+  - type: input
+    id: constant
+    attributes:
+      label: Constant
+      description: Its name, or a link to its page on leapsinbounds.org
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: What's wrong or missing?
+      description: For a missing bound, give its value and whether it's a lower or upper bound.
+    validations:
+      required: true
+  - type: textarea
+    id: reference
+    attributes:
+      label: Reference
+      description: If you have one, a DOI, arXiv number, link or citation for the correct information, and where in it to look
+    validations:
+      required: false
