@@ -287,7 +287,7 @@ class Actor:
         elif done and decision.action == "close":
             self.comment(state, "close", f"Thanks for this. {decision.text}")
             api(f"pulls/{state.pr.number}", "PATCH", state="closed")
-        elif done and decision.action in ("review", "wait", "merge") and ASKED_LABEL in state.pr.labels:
+        elif done and decision.action in ("review", "wait") and ASKED_LABEL in state.pr.labels:
             self.label(state, None)
         self.report(state, decision, done)
 

@@ -38,5 +38,5 @@ If the conversation shows that you or someone else asked for something before, c
 
 - `decision`: `merge`, `ask` or `hold`.
 - `summary`: one sentence for the maintainer's log on what the pull request adds and why you decided this.
-- `comment`: for `ask`, what the contributor should do, in a few friendly, plain sentences, addressed to them. For `merge`, leave it empty unless there's something they need to know. For `hold`, leave it empty.
+- `comment`: for `ask`, what the contributor should do, in a few friendly, plain sentences, addressed to them. For `merge`, leave it empty unless there's something they need to know. It's posted after the words "Thanks, merged.", so go straight to the point, without thanking them or saying that it's fine to merge. For `hold`, leave it empty.
 - `maintainer_note`: for `hold`, what has to be decided, and what you'd suggest, in a few sentences. Otherwise empty.

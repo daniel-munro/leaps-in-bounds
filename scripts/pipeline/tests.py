@@ -97,6 +97,19 @@ class Act(unittest.TestCase):
         self.assertEqual(outcome(asked=NOW - 2 * hour, asks=MAX_ASKS, replied=NOW - hour), ["hold"])
 
 
+    def test_label_removed_once(self):
+        """GitHub gives an error for removing a label that's already gone."""
+        state = mock.Mock(checks={"kinds": ["witness"], "checker": "c"})
+        state.pr = PullRequest(number=1, author="a", head="h", title="t", created=NOW, labels=[act.ASKED_LABEL])
+        actor = act.Actor({"witness"}, dry_run=False)
+        with mock.patch.object(actor, "build_status", return_value="success"), \
+                mock.patch.object(actor, "check_merged", return_value=None), \
+                mock.patch.object(act, "git", return_value=""), \
+                mock.patch.object(act, "merge_commit", return_value=[]), \
+                mock.patch.object(act, "api") as api:
+            actor.act(state, Decision("merge"))
+        self.assertEqual([call.args[1] for call in api.call_args_list], ["PUT", "DELETE"])
+
     def test_merge_not_allowed(self):
         """If GitHub refuses a merge for want of permission, it's left to the
         maintainer, but other failures aren't hidden."""
