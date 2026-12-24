@@ -4,12 +4,19 @@ layout: default
 
 {% assign constant = site.data.constants[page.id] %}
 {% assign family = site.data.families[constant.family] %}
+{% comment %} A family of one constant has no page of its own, so this one serves {% endcomment %}
+{% assign only_constant = false %}{% if family.page == page.url %}{% assign only_constant = true %}{% endif %}
 
 {% if family %}
 <nav aria-label="breadcrumb">
   <ol class="breadcrumb small mb-2">
+    {% if only_constant %}
+    <li class="breadcrumb-item"><a href="{{ site.baseurl }}/constants/#{{ constant.family }}">Constants</a></li>
+    <li class="breadcrumb-item active" aria-current="page">{{ family.name }}</li>
+    {% else %}
     <li class="breadcrumb-item"><a href="{{ site.baseurl }}/constants/">Constants</a></li>
-    <li class="breadcrumb-item"><a href="{{ site.baseurl }}/constants/#{{ constant.family }}">{{ family.name }}</a></li>
+    <li class="breadcrumb-item"><a href="{{ site.baseurl }}{{ family.page }}">{{ family.name }}</a></li>
+    {% endif %}
   </ol>
 </nav>
 {% endif %}
@@ -28,6 +35,10 @@ layout: default
 {% endif %}
 
 <p>{{ constant.description }}</p>
+{% if only_constant %}
+{% if family.background %}<p>{{ family.background }}</p>{% endif %}
+{% include family_external_links.html family=family %}
+{% endif %}
 
 {% assign lower_events = constant.history | where: "type", "lower_bound" %}
 {% assign upper_events = constant.history | where: "type", "upper_bound" %}
@@ -177,4 +188,9 @@ layout: default
     </li>
   {% endfor %}
 </ul>
+{% endif %}
+
+{% if only_constant %}
+<h2 class="mt-4">Contributing</h2>
+{% include family_resources.html family=family family_id=constant.family %}
 {% endif %}

@@ -62,7 +62,7 @@ These {{ found_here.size }} current bounds were first recorded by a certificate 
 {% for family_id in category.families %}
 {% assign rows = found_here | where: "family", family_id %}
 {% if rows.size > 0 %}
-<h3 class="h6 mt-3 mb-1"><a href="{{ site.baseurl }}/constants/#{{ family_id }}">{{ site.data.families[family_id].name }}</a> <span class="text-muted fw-normal">({{ rows.size }})</span></h3>
+<h3 class="h6 mt-3 mb-1"><a href="{{ site.baseurl }}{{ site.data.families[family_id].page }}">{{ site.data.families[family_id].name }}</a> <span class="text-muted fw-normal">({{ rows.size }})</span></h3>
 <ul class="first-recorded list-unstyled small">
   {% for row in rows %}
     {% if row.bound == "lower" %}{% assign relation = "\ge" %}{% else %}{% assign relation = "\le" %}{% endif %}
@@ -140,7 +140,7 @@ Certificates submitted here, grouped by who submitted them and when. All {{ site
           <td>
             {{ batch.size }} certificates, in
             {% if family_ids.size > 4 %}{% assign shown = 3 %}{% else %}{% assign shown = 4 %}{% endif %}
-            {% for family_id in family_ids limit: shown %}<a href="{{ site.baseurl }}/constants/#{{ family_id }}">{{ site.data.families[family_id].name }}</a>{% unless forloop.last %}; {% endunless %}{% endfor %}{% if family_ids.size > shown %}; and {{ family_ids.size | minus: shown }} more families{% endif %}
+            {% for family_id in family_ids limit: shown %}<a href="{{ site.baseurl }}{{ site.data.families[family_id].page }}">{{ site.data.families[family_id].name }}</a>{% unless forloop.last %}; {% endunless %}{% endfor %}{% if family_ids.size > shown %}; and {{ family_ids.size | minus: shown }} more families{% endif %}
           </td>
           <td>
             {% assign n_new = batch.items | where: "role", "discovery" | size %}

@@ -1,5 +1,5 @@
-// Shared data loading for the visualizations page.
-// Loads the public export in /data and builds, per constant, its numeric
+// Shared data loading for the visualizations page and families' charts.
+// Loads the public export in /data, or one family's part of it, and builds, per constant, its numeric
 // history of bounds (discovered in the literature or by a certificate) in
 // order with the running lower/upper bounds after each.
 
@@ -57,10 +57,13 @@ function runningBounds(ups) {
   return ups;
 }
 
-async function loadData() {
-  const [updates, constants, families, sources] = await Promise.all(
-    ['history', 'constants', 'families', 'sources'].map(n => fetch(`${window.SITE_BASEURL || ""}/data/${n}.json`).then(r => r.json()))
-  );
+// All the data, or that of one family if its ID is given.
+async function loadData(family = null) {
+  const load = path => fetch(`${window.SITE_BASEURL || ""}/${path}.json`).then(r => r.json());
+  const { history: updates, constants, families, sources } = family
+    ? await load(`assets/generated/families/${family}`)
+    : Object.fromEntries(await Promise.all(
+      ['history', 'constants', 'families', 'sources'].map(async n => [n, await load(`data/${n}`)])));
   const sourceById = new Map(Object.entries(sources));
   const byConst = d3.group(updates, u => u.constant);
   const list = [];
@@ -81,7 +84,7 @@ async function loadData() {
       }
     }
     const dated = ups.filter(u => u.t != null);
-    list.push({ id, name: c.name, family: c.family, familyName: families[c.family]?.name ?? c.family, updates: ups, dated });
+    list.push({ id, name: c.name, label: c.label, family: c.family, familyName: families[c.family]?.name ?? c.family, updates: ups, dated });
     for (const u of ups) u.constant = list[list.length - 1];
   }
   // Families in order of first appearance among constants, which is the order of
@@ -107,7 +110,7 @@ const tooltip = (() => {
 })();
 
 const constantUrl = id => `${window.SITE_BASEURL || ""}/constants/${id}/`;
-const familyUrl = id => `${window.SITE_BASEURL || ""}/constants/#${id}`;
+const familyUrl = family => `${window.SITE_BASEURL || ""}${family.page}`;
 
 function boundSymbol(u) {
   return u.isLower ? '≥' : '≤';

@@ -1,0 +1,14 @@
+{% comment %}
+Links for contributing to a family (include.family, whose ID is
+include.family_id), or seeing what has been tried: its unverified bounds,
+certificate format, formal statement, search notes and literature review.
+{% endcomment %}
+{% assign family = include.family %}
+{% assign repo_files = site.repository | append: "/blob/main/" %}
+{% assign unverified = family.stats.current_bounds | minus: family.stats.verified_bounds %}
+<ul>
+  {% if family.notes %}<li><a href="{{ repo_files }}{{ family.notes }}">Search notes</a>: what people and AI agents have tried in searching for better bounds</li>{% endif %}
+  {% if family.certificate_format %}<li><a href="{{ repo_files }}{{ family.certificate_format }}">Certificate format</a>: how to submit a new bound, or evidence for a known one, and how it's checked{% if family.statement %}, with the <a href="{{ repo_files }}{{ family.statement }}">formal statement</a> in Lean{% endif %}</li>{% endif %}
+  {% if family.certifiable and unverified > 0 %}<li><a href="{{ site.baseurl }}/unverified/#{{ include.family_id }}">Unverified bounds</a>: {{ unverified }} current bound{% if unverified != 1 %}s{% endif %} without a verified certificate yet</li>{% endif %}
+  <li><a href="{{ repo_files }}literature/README.md">Adding bounds from the literature</a>{% if family.literature_review %}: this family's was last reviewed on {{ family.literature_review.reviewed }}, with any known gaps listed in the <a href="{{ repo_files }}literature/coverage.yml">coverage file</a>{% endif %}</li>
+</ul>

@@ -97,7 +97,7 @@ def week_entry(week: datetime.date, by_family: Mapping[str, list[dict[str, Any]]
     for family_id in sorted(by_family, key=family_order.index):
         # Improvements first, then the first bounds recorded for a constant
         rows = sorted(by_family[family_id], key=lambda row: row["previous"] is None)
-        link = f'{site["url"]}/constants/#{family_id}'
+        link = f'{site["url"]}{families[family_id]["page"]}'
         html.append(f'<h3><a href="{link}">{escape(plain_text(families[family_id]["name"]))}</a> ({len(rows):,})</h3>')
         html.append("<ul>")
         html.extend(bound_item(row, constants, sources, site) for row in rows[:SHOWN])

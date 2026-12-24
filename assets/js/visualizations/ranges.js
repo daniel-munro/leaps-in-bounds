@@ -165,7 +165,7 @@ function drawRanges(root, controls, data, opts = {}) {
       const g = enter.append('g').attr('class', 'viz-family');
       g.append('line').attr('stroke', '#adb5bd');
       g.append('path').attr('stroke', '#ced4da').attr('fill', 'none');
-      g.append('a').attr('href', familyUrl).append('text').attr('class', 'viz-tick').attr('text-anchor', 'end').attr('dy', '0.35em');
+      g.append('a').attr('href', g => familyUrl(data.families[g])).append('text').attr('class', 'viz-tick').attr('text-anchor', 'end').attr('dy', '0.35em');
       return g;
     });
     const top = margin.top + plotH + 4;

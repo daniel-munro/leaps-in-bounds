@@ -136,7 +136,8 @@ cage:
 
 debruijn-newman:
   name: "de Bruijn–Newman constant"
-  description: "The de Bruijn–Newman constant $\\Lambda$ is defined via the zeros of a certain function $H(\\lambda,z)$, where $\\lambda$ is a real parameter and $z$ is a complex variable. More precisely, $H(\\lambda, z):=\\int_{0}^{\\infty} e^{\\lambda u^{2}} \\Phi(u) \\cos (z u) \\, du$, where $\\Phi$ is the super-exponentially decaying function $\\Phi(u) = \\sum_{n=1}^{\\infty} (2\\pi^2n^4e^{9u}-3\\pi n^2 e^{5u} ) e^{-\\pi n^2 e^{4u}}$ and $\\Lambda$ is the unique real number with the property that $H(\\lambda, \\cdot)$ has only real zeros if and only if $\\lambda\\geq \\Lambda$. The Riemann hypothesis is equivalent to $\\Lambda \\le 0$."
+  description: "The de Bruijn–Newman constant $\\Lambda$ is defined via the zeros of a certain function $H(\\lambda,z)$, where $\\lambda$ is a real parameter and $z$ is a complex variable. More precisely, $H(\\lambda, z):=\\int_{0}^{\\infty} e^{\\lambda u^{2}} \\Phi(u) \\cos (z u) \\, du$, where $\\Phi$ is the super-exponentially decaying function $\\Phi(u) = \\sum_{n=1}^{\\infty} (2\\pi^2n^4e^{9u}-3\\pi n^2 e^{5u} ) e^{-\\pi n^2 e^{4u}}$ and $\\Lambda$ is the unique real number with the property that $H(\\lambda, \\cdot)$ has only real zeros if and only if $\\lambda\\geq \\Lambda$."
+  background: "The Riemann hypothesis is equivalent to $\\Lambda \\le 0$."
   external_ids:
     mathworld: deBruijn-NewmanConstant
     msc: 11M26
@@ -395,7 +396,8 @@ coil-in-the-box:
 
 cap-set:
   name: "Cap sets"
-  description: "A cap set is a set of points in the $n$-dimensional affine space $\\mathbb{F}_3^n$ with no three on a line, or equivalently no three distinct points $x, y, z$ with $x + y + z = 0$. In the card game SET, it's a collection of cards with no set among them. $r(n)$ is the size of the largest cap set in $\\mathbb{F}_3^n$."
+  description: "A cap set is a set of points in the $n$-dimensional affine space $\\mathbb{F}_3^n$ with no three on a line, or equivalently no three distinct points $x, y, z$ with $x + y + z = 0$. $r(n)$ is the size of the largest cap set in $\\mathbb{F}_3^n$."
+  background: "In the card game SET, a cap set is a collection of cards with no set among them."
   external_ids:
     msc: 51E22
     oeis: A090245
@@ -412,7 +414,8 @@ cap-set:
 
 no-three-in-line:
   name: "No-three-in-line problem"
-  description: "$D(n)$ is the largest number of points of the $n \\times n$ grid that can be chosen with no three on a line, in any direction. Since each row holds at most two of them, $D(n) \\le 2n$. It's conjectured that $D(n) < 2n$ for all large $n$."
+  description: "$D(n)$ is the largest number of points of the $n \\times n$ grid that can be chosen with no three on a line, in any direction."
+  background: "Since each row holds at most two of them, $D(n) \\le 2n$. It's conjectured that $D(n) < 2n$ for all large $n$."
   external_ids:
     mathworld: No-Three-in-a-LineProblem
     msc: 52C10
@@ -430,7 +433,8 @@ no-three-in-line:
 
 isosceles-set:
   name: "Isosceles sets"
-  description: "An isosceles set is a set of points in which every three points form an isosceles triangle. $i(n)$ is the size of the largest isosceles set in the $n$-dimensional Euclidean space $\\mathbb{R}^n$. Erdős asked for $i(3)$ in 1946."
+  description: "An isosceles set is a set of points in which every three points form an isosceles triangle. $i(n)$ is the size of the largest isosceles set in the $n$-dimensional Euclidean space $\\mathbb{R}^n$."
+  background: "Erdős asked for $i(3)$ in 1946."
   external_ids:
     msc: 52C10
     oeis: A175769
@@ -478,7 +482,8 @@ sorting-network-depth:
 
 matmul-rank:
   name: "Ranks of small matrix multiplication tensors"
-  description: "The rank $R(\\langle n,m,p \\rangle)$ of the matrix multiplication tensor $\\langle n,m,p \\rangle = \\sum_{i,j,k} a_{ij} \\otimes b_{jk} \\otimes c_{ki}$ over $\\mathbb{C}$ is the fewest multiplications in a bilinear algorithm that multiplies an $n \\times m$ matrix by an $m \\times p$ matrix: one that multiplies $r$ pairs of linear combinations of the entries of each matrix, and gets each entry of the product as a linear combination of those $r$ products. The classical algorithm uses $nmp$, and Strassen found in 1969 that $2 \\times 2$ matrices can be multiplied with 7, which gives faster algorithms for large matrices by recursion. The rank doesn't change when $n$, $m$ and $p$ are permuted, so only $n \\le m \\le p$ are listed."
+  description: "The rank $R(\\langle n,m,p \\rangle)$ of the matrix multiplication tensor $\\langle n,m,p \\rangle = \\sum_{i,j,k} a_{ij} \\otimes b_{jk} \\otimes c_{ki}$ over $\\mathbb{C}$ is the fewest multiplications in a bilinear algorithm that multiplies an $n \\times m$ matrix by an $m \\times p$ matrix: one that multiplies $r$ pairs of linear combinations of the entries of each matrix, and gets each entry of the product as a linear combination of those $r$ products. The rank doesn't change when $n$, $m$ and $p$ are permuted, so only $n \\le m \\le p$ are listed."
+  background: "The classical algorithm uses $nmp$, and Strassen found in 1969 that $2 \\times 2$ matrices can be multiplied with 7, which gives faster algorithms for large matrices by recursion."
   external_ids:
     msc: 68Q17
     wikipedia_en: Computational_complexity_of_matrix_multiplication
@@ -496,7 +501,8 @@ matmul-rank:
 
 rectilinear-crossing:
   name: "Rectilinear crossing number of the complete graph"
-  description: "The rectilinear crossing number $\\overline{\\mathrm{cr}}(K_n)$ is the fewest crossings in a drawing of the complete graph $K_n$ in the plane with straight edges and no three vertices on a line. Two edges cross exactly when their four ends are in convex position, so it is also the fewest convex quadrilaterals spanned by $n$ points in general position."
+  description: "The rectilinear crossing number $\\overline{\\mathrm{cr}}(K_n)$ is the fewest crossings in a drawing of the complete graph $K_n$ in the plane with straight edges and no three vertices on a line."
+  background: "Two edges cross exactly when their four ends are in convex position, so it is also the fewest convex quadrilaterals spanned by $n$ points in general position."
   external_ids:
     mathworld: RectilinearCrossingNumber
     msc: 52C10
@@ -513,7 +519,8 @@ rectilinear-crossing:
 
 multicolor-ramsey-triangle:
   name: "Multicolor Ramsey numbers for triangles"
-  description: "The multicolor Ramsey number $R_k(3) = R(3,3,\\ldots,3)$ is the smallest number $n$ such that any coloring of the edges of the complete graph $K_n$ with $k$ colors contains a monochromatic triangle. A coloring of $1, \\ldots, m$ with no monochromatic solution to $x + y = z$ colors the edges of $K_{m+1}$ with no monochromatic triangle, by coloring the edge $uv$ with the color of $\\lvert u - v \\rvert$, so $R_k(3) \\ge S(k) + 2$, where $S(k)$ is the Schur number."
+  description: "The multicolor Ramsey number $R_k(3) = R(3,3,\\ldots,3)$ is the smallest number $n$ such that any coloring of the edges of the complete graph $K_n$ with $k$ colors contains a monochromatic triangle."
+  background: "A coloring of $1, \\ldots, m$ with no monochromatic solution to $x + y = z$ colors the edges of $K_{m+1}$ with no monochromatic triangle, by coloring the edge $uv$ with the color of $\\lvert u - v \\rvert$, so $R_k(3) \\ge S(k) + 2$, where $S(k)$ is the Schur number."
   external_ids:
     msc: 05D10
     oeis: A003323
@@ -561,7 +568,8 @@ three-color-ramsey:
 
 book-ramsey:
   name: "Book Ramsey numbers"
-  description: "The book graph $B_n = K_2 + \\overline{K_n}$ consists of $n$ triangles sharing a common edge. The book Ramsey number $R(B_m, B_n)$ is the smallest number $N$ such that any two-coloring of the edges of the complete graph $K_N$ contains either a book $B_m$ in the first color or a book $B_n$ in the second color: an edge in the first color whose ends have $m$ common neighbors in that color, or an edge in the second color whose ends have $n$ common neighbors in that color. Since $B_1 = K_3$, $R(B_1, B_1) = R(3,3) = 6$."
+  description: "The book graph $B_n = K_2 + \\overline{K_n}$ consists of $n$ triangles sharing a common edge. The book Ramsey number $R(B_m, B_n)$ is the smallest number $N$ such that any two-coloring of the edges of the complete graph $K_N$ contains either a book $B_m$ in the first color or a book $B_n$ in the second color: an edge in the first color whose ends have $m$ common neighbors in that color, or an edge in the second color whose ends have $n$ common neighbors in that color."
+  background: "Since $B_1 = K_3$, $R(B_1, B_1) = R(3,3) = 6$."
   external_ids:
     msc: 05C55
     wikipedia_en: Book_(graph_theory)
@@ -588,7 +596,8 @@ book-ramsey:
 
 chromatic-number-space:
   name: "Chromatic number of Euclidean space"
-  description: "The chromatic number $\\chi(\\mathbb{R}^n)$ of $n$-dimensional Euclidean space is the fewest colors needed to color the points of $\\mathbb{R}^n$ so that no two points at distance exactly 1 have the same color. For the plane, finding it is the Hadwiger–Nelson problem. By the de Bruijn–Erdős theorem, it is the largest chromatic number of a finite unit-distance graph in $\\mathbb{R}^n$ (assuming the axiom of choice), so lower bounds come from such graphs that can't be colored with fewer colors, and upper bounds from colorings of the whole space, often by tiling it with cells of diameter just under 1."
+  description: "The chromatic number $\\chi(\\mathbb{R}^n)$ of $n$-dimensional Euclidean space is the fewest colors needed to color the points of $\\mathbb{R}^n$ so that no two points at distance exactly 1 have the same color."
+  background: "For the plane, finding it is the Hadwiger–Nelson problem. By the de Bruijn–Erdős theorem, it is the largest chromatic number of a finite unit-distance graph in $\\mathbb{R}^n$ (assuming the axiom of choice), so lower bounds come from such graphs that can't be colored with fewer colors, and upper bounds from colorings of the whole space, often by tiling it with cells of diameter just under 1."
   external_ids:
     mathworld: Hadwiger-NelsonProblem
     msc: 52C10
@@ -605,7 +614,8 @@ chromatic-number-space:
 
 moving-sofa:
   name: "Moving sofa constant"
-  description: "The moving sofa constant is the largest area of a connected shape in the plane that can be moved, by rotations and translations, around a right-angled corner in a hallway of unit width. Baek (2024) proved that it is the area of Gerver's sofa, $2.21953166\\ldots$, which has no known closed form."
+  description: "The moving sofa constant is the largest area of a connected shape in the plane that can be moved, by rotations and translations, around a right-angled corner in a hallway of unit width."
+  background: "Baek (2024) proved that it is the area of Gerver's sofa, $2.21953166\\ldots$, which has no known closed form."
   external_ids:
     mathworld: MovingSofaProblem
     msc: 49Q10
@@ -618,7 +628,8 @@ moving-sofa:
 
 lebesgue-universal-cover:
   name: "Lebesgue's universal covering problem"
-  description: "The Lebesgue universal covering constant is the smallest area of a convex set in the plane that contains a congruent copy (by rotations, translations and reflections) of every set of diameter $1$. Pál (1920) showed that a regular hexagon of width $1$ with two corners cut off is such a cover, of area $2 - 2/\\sqrt{3}$, and later covers remove more from it."
+  description: "The Lebesgue universal covering constant is the smallest area of a convex set in the plane that contains a congruent copy (by rotations, translations and reflections) of every set of diameter $1$."
+  background: "Pál (1920) showed that a regular hexagon of width $1$ with two corners cut off is such a cover, of area $2 - 2/\\sqrt{3}$, and later covers remove more from it."
   external_ids:
     msc: 52C15
     wikipedia_en: "Lebesgue's_universal_covering_problem"
@@ -629,7 +640,8 @@ lebesgue-universal-cover:
 
 moser-worm:
   name: "Moser's worm problem"
-  description: "The worm constant is the smallest area of a convex set in the plane that contains a congruent copy (by rotations, translations and reflections) of every curve of length $1$. A disk of radius $1/2$ is such a cover, of area $\\pi/4$, since every point of the curve is within $1/2$ of the midpoint of its endpoints, and later covers are sectors, triangles and quadrilaterals."
+  description: "The worm constant is the smallest area of a convex set in the plane that contains a congruent copy (by rotations, translations and reflections) of every curve of length $1$."
+  background: "A disk of radius $1/2$ is such a cover, of area $\\pi/4$, since every point of the curve is within $1/2$ of the midpoint of its endpoints, and later covers are sectors, triangles and quadrilaterals."
   external_ids:
     msc: 52C15
     wikipedia_en: "Moser's_worm_problem"
@@ -640,7 +652,8 @@ moser-worm:
 
 minimum-overlap:
   name: "Erdős minimum overlap problem"
-  description: "Split the integers $1$ to $2n$ into two sets $A$ and $B$ of $n$ elements each, and let $M_k$ be the number of pairs $a \\in A$, $b \\in B$ with $a - b = k$. $M(n)$ is the least possible value of $\\max_k M_k$, and the minimum overlap constant is $\\mu = \\lim_{n \\to \\infty} M(n)/n$. Equivalently, $\\mu$ is the infimum, over functions $h: [0, 2] \\to [0, 1]$ with $\\int h = 1$, of $\\max_s \\int h(t)\\,(1 - h(t + s))\\,dt$, with $1 - h$ taken as $0$ outside $[0, 2]$, and upper bounds come from step functions."
+  description: "Split the integers $1$ to $2n$ into two sets $A$ and $B$ of $n$ elements each, and let $M_k$ be the number of pairs $a \\in A$, $b \\in B$ with $a - b = k$. $M(n)$ is the least possible value of $\\max_k M_k$, and the minimum overlap constant is $\\mu = \\lim_{n \\to \\infty} M(n)/n$."
+  background: "Equivalently, $\\mu$ is the infimum, over functions $h: [0, 2] \\to [0, 1]$ with $\\int h = 1$, of $\\max_s \\int h(t)\\,(1 - h(t + s))\\,dt$, with $1 - h$ taken as $0$ outside $[0, 2]$, and upper bounds come from step functions."
   external_ids:
     msc: 11B75
   display_type: single
@@ -650,7 +663,8 @@ minimum-overlap:
 
 autoconvolution-supremum:
   name: "Supremum of autoconvolutions"
-  description: "The autoconvolution constant $C$ is the largest number such that every nonnegative function $f$ supported on $[-1/4, 1/4]$ has $\\max_t (f * f)(t) \\ge C \\left(\\int f\\right)^2$, where $(f * f)(t) = \\int f(t - x) f(x)\\,dx$. It is constant 1a in Tao's list of optimization constants. It is related to the largest size of Sidon sets, sets of integers whose pairwise sums are all different, and their generalizations (Cloninger and Steinerberger, 2017). Upper bounds come from step functions, whose autoconvolution is piecewise linear and can be computed exactly, and lower bounds from Fourier analysis, lately with computer-assisted proofs."
+  description: "The autoconvolution constant $C$ is the largest number such that every nonnegative function $f$ supported on $[-1/4, 1/4]$ has $\\max_t (f * f)(t) \\ge C \\left(\\int f\\right)^2$, where $(f * f)(t) = \\int f(t - x) f(x)\\,dx$."
+  background: "It is constant 1a in Tao's list of optimization constants. It is related to the largest size of Sidon sets, sets of integers whose pairwise sums are all different, and their generalizations (Cloninger and Steinerberger, 2017). Upper bounds come from step functions, whose autoconvolution is piecewise linear and can be computed exactly, and lower bounds from Fourier analysis, lately with computer-assisted proofs."
   display_type: single
   representative_image: autoconvolution-supremum
   parameters: []
@@ -658,7 +672,8 @@ autoconvolution-supremum:
 
 barnard-steinerberger:
   name: "Barnard–Steinerberger autocorrelation constant"
-  description: "The Barnard–Steinerberger constant $C$ is the smallest number such that every nonnegative integrable function $f$ on the real line has $\\min_{0 \\le t \\le 1} \\int f(x) f(x + t)\\,dx \\le C \\left(\\int f\\right)^2$: some shift by at most $1$ makes $f$ overlap little with itself. It is constant 1c in Tao's list of optimization constants, introduced by Barnard and Steinerberger (2020), and it is related to difference bases, sets of integers whose differences cover an interval. Here lower bounds come from explicit functions, such as step functions, whose autocorrelation can be computed exactly, and upper bounds from proofs."
+  description: "The Barnard–Steinerberger constant $C$ is the smallest number such that every nonnegative integrable function $f$ on the real line has $\\min_{0 \\le t \\le 1} \\int f(x) f(x + t)\\,dx \\le C \\left(\\int f\\right)^2$: some shift by at most $1$ makes $f$ overlap little with itself."
+  background: "It is constant 1c in Tao's list of optimization constants, introduced by Barnard and Steinerberger (2020), and it is related to difference bases, sets of integers whose differences cover an interval. Here lower bounds come from explicit functions, such as step functions, whose autocorrelation can be computed exactly, and upper bounds from proofs."
   display_type: single
   representative_image: barnard-steinerberger
   parameters: []
@@ -666,7 +681,8 @@ barnard-steinerberger:
 
 signed-autoconvolution-supremum:
   name: "Supremum of signed autoconvolutions"
-  description: "The signed autoconvolution constant $C$ is the largest number such that every real-valued function $f$ supported on $[-1/4, 1/4]$, not necessarily nonnegative, has $\\max_t \\lvert (f * f)(t) \\rvert \\ge C \\left(\\int f\\right)^2$, where $(f * f)(t) = \\int f(t - x) f(x)\\,dx$. It is constant 1d in Tao's list of optimization constants, the signed variant of the supremum of autoconvolutions (1a), and so at most that constant. The trivial lower bound is $1$, since $f * f$ is supported on an interval of length $1$ and has integral $\\left(\\int f\\right)^2$. Upper bounds come from step functions, whose autoconvolution is piecewise linear and can be computed exactly."
+  description: "The signed autoconvolution constant $C$ is the largest number such that every real-valued function $f$ supported on $[-1/4, 1/4]$, not necessarily nonnegative, has $\\max_t \\lvert (f * f)(t) \\rvert \\ge C \\left(\\int f\\right)^2$, where $(f * f)(t) = \\int f(t - x) f(x)\\,dx$."
+  background: "It is constant 1d in Tao's list of optimization constants, the signed variant of the supremum of autoconvolutions (1a), and so at most that constant. The trivial lower bound is $1$, since $f * f$ is supported on an interval of length $1$ and has integral $\\left(\\int f\\right)^2$. Upper bounds come from step functions, whose autoconvolution is piecewise linear and can be computed exactly."
   display_type: single
   representative_image: signed-autoconvolution-supremum
   parameters: []
@@ -689,7 +705,8 @@ tammes:
 
 spherical-covering:
   name: "Covering a sphere with equal caps"
-  description: "$r(n)$ is the smallest angular radius, in degrees, such that $n$ closed spherical caps of that radius can cover the sphere: equivalently, the smallest possible largest angle from a point of the sphere to the nearest of $n$ points on it. It's the covering counterpart of the Tammes problem."
+  description: "$r(n)$ is the smallest angular radius, in degrees, such that $n$ closed spherical caps of that radius can cover the sphere: equivalently, the smallest possible largest angle from a point of the sphere to the nearest of $n$ points on it."
+  background: "It's the covering counterpart of the Tammes problem."
   external_ids:
     msc: 52C17
   display_type: sequence
@@ -719,7 +736,8 @@ heilbronn-square:
 
 heilbronn-triangle:
   name: "Heilbronn triangle problem in a triangle"
-  description: "$\\Delta(n)$ is the largest possible area of the smallest triangle formed by three of $n$ points in a triangle of unit area. Every triangle is an affine image of every other, which scales all areas by the same factor, so the shape of the triangle doesn't matter."
+  description: "$\\Delta(n)$ is the largest possible area of the smallest triangle formed by three of $n$ points in a triangle of unit area."
+  background: "Every triangle is an affine image of every other, which scales all areas by the same factor, so the shape of the triangle doesn't matter."
   external_ids:
     msc: 52C10
     wikipedia_en: Heilbronn_triangle_problem
@@ -734,7 +752,8 @@ heilbronn-triangle:
 
 equiangular-lines:
   name: "Equiangular lines"
-  description: "$N(d)$ is the largest number of lines through the origin in $\\mathbb{R}^d$ such that every two of them meet at the same angle. Such lines are spanned by unit vectors whose inner products are all $\\pm\\alpha$ for some $\\alpha < 1$, and the signs form the Seidel matrix of a graph."
+  description: "$N(d)$ is the largest number of lines through the origin in $\\mathbb{R}^d$ such that every two of them meet at the same angle."
+  background: "Such lines are spanned by unit vectors whose inner products are all $\\pm\\alpha$ for some $\\alpha < 1$, and the signs form the Seidel matrix of a graph."
   external_ids:
     msc: 52C35
     oeis: A002853
@@ -750,7 +769,8 @@ equiangular-lines:
 
 unit-distance:
   name: "Erdős unit distance problem"
-  description: "$u(n)$ is the largest number of pairs of points at distance exactly 1 among $n$ points in the plane: the most edges of a unit distance graph on $n$ vertices. Erdős asked in 1946 how fast it grows. It's at most $O(n^{4/3})$ (Spencer, Szemerédi and Trotter), and in 2026 a team at OpenAI, and then Sawin with the explicit exponent $1.014$, showed that it's at least $n^{1+c}$ for infinitely many $n$, disproving Erdős's conjecture of $n^{1+o(1)}$. Exact values are known only for small $n$. For each $n \\le 30$, one of the densest known configurations lies in the Moser lattice: the integer combinations of the unit vectors $1$, $\\omega_1$, $\\omega_3$ and $\\omega_1 \\omega_3$, where $\\omega_1$ is at angle 60° and $\\omega_3$ at angle $\\arccos(5/6)$."
+  description: "$u(n)$ is the largest number of pairs of points at distance exactly 1 among $n$ points in the plane: the most edges of a unit distance graph on $n$ vertices."
+  background: "Erdős asked in 1946 how fast it grows. It's at most $O(n^{4/3})$ (Spencer, Szemerédi and Trotter), and in 2026 a team at OpenAI, and then Sawin with the explicit exponent $1.014$, showed that it's at least $n^{1+c}$ for infinitely many $n$, disproving Erdős's conjecture of $n^{1+o(1)}$. Exact values are known only for small $n$. For each $n \\le 30$, one of the densest known configurations lies in the Moser lattice: the integer combinations of the unit vectors $1$, $\\omega_1$, $\\omega_3$ and $\\omega_1 \\omega_3$, where $\\omega_1$ is at angle 60° and $\\omega_3$ at angle $\\arccos(5/6)$."
   external_ids:
     mathworld: ErdosUnitDistanceProblem
     msc: 52C10
@@ -767,7 +787,8 @@ unit-distance:
 
 binary-code:
   name: "Binary codes"
-  description: "$A(n,d)$ is the largest number of binary words of length $n$, any two of them at Hamming distance at least $d$: they differ in at least $d$ coordinates. Such a code corrects up to $\\lfloor (d-1)/2 \\rfloor$ errors. Adding a parity bit shows that $A(n,2e-1) = A(n+1,2e)$, so only even $d$ is tracked, and the values are trivial when $3d/2 > n$, which are left out. Lower bounds come from constructions, many found by computer, and upper bounds from linear and semidefinite programming. The table follows Brouwer's, which goes back to Best, Brouwer, MacWilliams, Odlyzko and Sloane (1978)."
+  description: "$A(n,d)$ is the largest number of binary words of length $n$, any two of them at Hamming distance at least $d$: they differ in at least $d$ coordinates. Adding a parity bit shows that $A(n,2e-1) = A(n+1,2e)$, so only even $d$ is tracked, and the values are trivial when $3d/2 > n$, which are left out."
+  background: "A code with minimum distance $d$ corrects up to $\\lfloor (d-1)/2 \\rfloor$ errors. Lower bounds come from constructions, many found by computer, and upper bounds from linear and semidefinite programming. The table follows Brouwer's, which goes back to Best, Brouwer, MacWilliams, Odlyzko and Sloane (1978)."
   external_ids:
     msc: 94B65
     wikipedia_en: Block_code
@@ -784,7 +805,8 @@ binary-code:
 
 covering-code:
   name: "Covering codes"
-  description: "$K_q(n,R)$ is the fewest words of length $n$ over an alphabet of $q$ symbols such that every word of length $n$ differs from one of them in at most $R$ coordinates: a $q$-ary code of covering radius $R$. The binary case $K_2(n,1)$ is the domination number of the hypercube, and the ternary case $K_3(n,1)$ is the football pool problem: the fewest bets on $n$ matches, each a win, draw or loss, that guarantee one bet with at most one wrong prediction. Upper bounds come from constructions, many found by computer, and lower bounds from counting arguments, semidefinite programming and exhaustive search. The table covers $q = 2$ to $5$ for $q^n \\le 3^{14}$, so lengths $n \\le 22$, $14$, $11$ and $9$, following Kéri's tables, and leaves out the trivial cells: $K_q(n,R) = 1$ when $R \\ge n$, and $K_q(n,R) = q$, from the $q$ constant words, when $n - \\lceil n/q \\rceil \\le R < n$."
+  description: "$K_q(n,R)$ is the fewest words of length $n$ over an alphabet of $q$ symbols such that every word of length $n$ differs from one of them in at most $R$ coordinates: a $q$-ary code of covering radius $R$. The table covers $q = 2$ to $5$ for $q^n \\le 3^{14}$, so lengths $n \\le 22$, $14$, $11$ and $9$, following Kéri's tables, and leaves out the trivial cells: $K_q(n,R) = 1$ when $R \\ge n$, and $K_q(n,R) = q$, from the $q$ constant words, when $n - \\lceil n/q \\rceil \\le R < n$."
+  background: "The binary case $K_2(n,1)$ is the domination number of the hypercube, and the ternary case $K_3(n,1)$ is the football pool problem: the fewest bets on $n$ matches, each a win, draw or loss, that guarantee one bet with at most one wrong prediction. Upper bounds come from constructions, many found by computer, and lower bounds from counting arguments, semidefinite programming and exhaustive search."
   external_ids:
     msc: 94B75
     wikipedia_en: Covering_code
@@ -802,7 +824,8 @@ covering-code:
 
 binary-nonoverlapping-code:
   name: "Binary non-overlapping codes"
-  description: "$S(n)$ is the most binary words of length $n$ such that no nonempty proper prefix of a word is a suffix of a word, the same word or another: a non-overlapping, or cross-bifix-free, code. No codeword can then appear in a sequence of codewords except in its own place, which makes such codes useful for frame synchronization. Lower bounds come from constructions, and upper bounds from exhaustive search and from general bounds valid for every length."
+  description: "$S(n)$ is the most binary words of length $n$ such that no nonempty proper prefix of a word is a suffix of a word, the same word or another: a non-overlapping, or cross-bifix-free, code."
+  background: "No codeword can then appear in a sequence of codewords except in its own place, which makes such codes useful for frame synchronization. Lower bounds come from constructions, and upper bounds from exhaustive search and from general bounds valid for every length."
   external_ids:
     msc: 94B50
   display_type: sequence
@@ -816,7 +839,8 @@ binary-nonoverlapping-code:
 
 zarankiewicz:
   name: "Zarankiewicz numbers"
-  description: "The Zarankiewicz number $z(n;t)$ is the largest number of $1$s in an $n \\times n$ matrix of $0$s and $1$s with no $t \\times t$ submatrix of $1$s, on any $t$ rows and any $t$ columns. Equivalently, it is the most edges in a bipartite graph with two parts of $n$ vertices and no complete bipartite subgraph $K_{t,t}$. Zarankiewicz asked for $z(n;3)$ for $n \\le 6$ in 1951. Lower bounds come from constructions, such as the incidence matrices of projective planes, which give $z(q^2+q+1;2) = (q+1)(q^2+q+1)$ for prime powers $q$, and upper bounds from counting, by Kővári, Sós and Turán and by Reiman, and from exhaustive search."
+  description: "The Zarankiewicz number $z(n;t)$ is the largest number of $1$s in an $n \\times n$ matrix of $0$s and $1$s with no $t \\times t$ submatrix of $1$s, on any $t$ rows and any $t$ columns. Equivalently, it is the most edges in a bipartite graph with two parts of $n$ vertices and no complete bipartite subgraph $K_{t,t}$."
+  background: "Zarankiewicz asked for $z(n;3)$ for $n \\le 6$ in 1951. Lower bounds come from constructions, such as the incidence matrices of projective planes, which give $z(q^2+q+1;2) = (q+1)(q^2+q+1)$ for prime powers $q$, and upper bounds from counting, by Kővári, Sós and Turán and by Reiman, and from exhaustive search."
   external_ids:
     mathworld: ZarankiewiczNumber
     msc: 05C35
@@ -835,7 +859,8 @@ zarankiewicz:
 
 sphere-packing:
   name: "Sphere packing densities"
-  description: "The sphere packing density $\\Delta_n$ of $\\mathbb{R}^n$ is the supremum over all packings of congruent Euclidean balls with pairwise disjoint interiors of the fraction of $\\mathbb{R}^n$ covered by the balls. Exact values are known only for $n = 1, 2, 3, 8,$ and $24$: $\\Delta_1 = 1$, $\\Delta_2 = \\pi / \\sqrt{12}$ (Thue and Fejes Tóth), $\\Delta_3 = \\pi / \\sqrt{18}$ (Hales), $\\Delta_8 = \\pi^4 / 384$ (Viazovska), and $\\Delta_{24} = \\pi^{12} / 12!$ (Cohn, Kumar, Miller, Radchenko, and Viazovska). Lower bounds come from lattice and periodic nonlattice constructions, and upper bounds from simplex packing bounds, linear programming, semidefinite programming, and Voronoi cell decomposition. The table tracks dimensions $1 \\le n \\le 24$, following Henry Cohn's table of sphere packing density bounds."
+  description: "The sphere packing density $\\Delta_n$ of $\\mathbb{R}^n$ is the supremum over all packings of congruent Euclidean balls with pairwise disjoint interiors of the fraction of $\\mathbb{R}^n$ covered by the balls. The table tracks dimensions $1 \\le n \\le 24$, following Henry Cohn's table of sphere packing density bounds."
+  background: "Exact values are known only for $n = 1, 2, 3, 8,$ and $24$: $\\Delta_1 = 1$, $\\Delta_2 = \\pi / \\sqrt{12}$ (Thue and Fejes Tóth), $\\Delta_3 = \\pi / \\sqrt{18}$ (Hales), $\\Delta_8 = \\pi^4 / 384$ (Viazovska), and $\\Delta_{24} = \\pi^{12} / 12!$ (Cohn, Kumar, Miller, Radchenko, and Viazovska). Lower bounds come from lattice and periodic nonlattice constructions, and upper bounds from simplex packing bounds, linear programming, semidefinite programming, and Voronoi cell decomposition."
   external_ids:
     mathworld: SpherePacking
     msc: 52C17
@@ -851,7 +876,8 @@ sphere-packing:
 
 admissible-tuple:
   name: "Narrow admissible tuples"
-  description: "A set of integers is admissible if, for every prime $p$, it misses at least one residue class modulo $p$. Only primes $p \\le k$ matter for a set of $k$ integers. $H(k)$ is the smallest diameter, the difference between the largest and smallest elements, of an admissible set of $k$ integers. The prime $k$-tuples conjecture says that every admissible set occurs infinitely often as a pattern of primes $n + h_1, \\ldots, n + h_k$, so $H(k)$ would be the narrowest window that holds $k$ primes infinitely often. Zhang, Maynard and the Polymath8 project proved that some admissible $k$-tuple contains at least two primes infinitely often for each $k$ above an explicit threshold, so that $\\liminf (p_{n+1} - p_n) \\le H(k)$, giving $246 = H(50)$ as the current bound on gaps between primes that occur infinitely often. Upper bounds come from constructions, by sieving and local optimization, and lower bounds from exhaustive search, for $k \\le 342$, and from sieve inequalities. Of the solved cases, only $k = 50$ and $k = 105$ are listed, which Polymath8b and Maynard used to bound prime gaps by 246 and 600."
+  description: "A set of integers is admissible if, for every prime $p$, it misses at least one residue class modulo $p$. Only primes $p \\le k$ matter for a set of $k$ integers. $H(k)$ is the smallest diameter, the difference between the largest and smallest elements, of an admissible set of $k$ integers. Of the solved cases, only $k = 50$ and $k = 105$ are listed, which Polymath8b and Maynard used to bound prime gaps by 246 and 600."
+  background: "The prime $k$-tuples conjecture says that every admissible set occurs infinitely often as a pattern of primes $n + h_1, \\ldots, n + h_k$, so $H(k)$ would be the narrowest window that holds $k$ primes infinitely often. Zhang, Maynard and the Polymath8 project proved that some admissible $k$-tuple contains at least two primes infinitely often for each $k$ above an explicit threshold, so that $\\liminf (p_{n+1} - p_n) \\le H(k)$, giving $246 = H(50)$ as the current bound on gaps between primes that occur infinitely often. Upper bounds come from constructions, by sieving and local optimization, and lower bounds from exhaustive search, for $k \\le 342$, and from sieve inequalities."
   external_ids:
     mathworld: PrimeConstellation
     msc: 11N05
@@ -867,7 +893,8 @@ admissible-tuple:
 
 hadamard-maxdet:
   name: "Hadamard maximal determinant problem"
-  description: "The largest absolute determinant $D(n)$ of an $n \\times n$ matrix with entries $\\pm 1$. Hadamard (1893) proved $D(n) \\le n^{n/2}$, with equality exactly for Hadamard matrices, which are conjectured to exist for every $n$ divisible by $4$; this family covers the other orders. Barba (1933) gave a sharper bound for odd $n$, attained only when $2n - 1$ is a square, Ehlich and Wojtas (1964) one for $n \\equiv 2 \\pmod 4$, attained only when $2n - 2$ is a sum of two squares, and Ehlich (1964) one for $n \\equiv 3 \\pmod 4$, never attained. Lower bounds come from explicit matrices: block designs, circulant and bicirculant constructions, Hadamard matrices with an added row and column, and computer search. $D(n)$ is always divisible by $2^{n-1}$, and $D(n)/2^{n-1}$ is the largest determinant of an $(n-1) \\times (n-1)$ matrix with entries $0$ and $1$."
+  description: "The largest absolute determinant $D(n)$ of an $n \\times n$ matrix with entries $\\pm 1$. This family covers the orders $n$ not divisible by $4$."
+  background: "Hadamard (1893) proved $D(n) \\le n^{n/2}$, with equality exactly for Hadamard matrices, which are conjectured to exist for every $n$ divisible by $4$. Barba (1933) gave a sharper bound for odd $n$, attained only when $2n - 1$ is a square, Ehlich and Wojtas (1964) one for $n \\equiv 2 \\pmod 4$, attained only when $2n - 2$ is a sum of two squares, and Ehlich (1964) one for $n \\equiv 3 \\pmod 4$, never attained. Lower bounds come from explicit matrices: block designs, circulant and bicirculant constructions, Hadamard matrices with an added row and column, and computer search. $D(n)$ is always divisible by $2^{n-1}$, and $D(n)/2^{n-1}$ is the largest determinant of an $(n-1) \\times (n-1)$ matrix with entries $0$ and $1$."
   external_ids:
     mathworld: HadamardsMaximumDeterminantProblem
     msc: 05B20
@@ -884,7 +911,8 @@ hadamard-maxdet:
 
 ramsey-multiplicity:
   name: "Ramsey multiplicity constants"
-  description: "The Ramsey multiplicity constant $c_t$ is the limit, as $n \\to \\infty$, of the fewest monochromatic copies of $K_t$ in a red/blue coloring of the edges of $K_n$, as a fraction of $\\binom{n}{t}$. A random coloring gives $c_t \\le 2^{1 - \\binom{t}{2}}$, and Goodman's count of monochromatic triangles (1959) gives $c_3 = 1/4$. Erdős (1962) conjectured that $c_t = 2^{1 - \\binom{t}{2}}$ for every $t$, which Thomason (1989) disproved for every $t \\ge 4$. Upper bounds come from blow-ups of finite colorings, or more generally from step graphons, colorings in which each pair of parts has a red density, whose limiting density of monochromatic $K_t$ can be computed exactly. Lower bounds come from flag algebras, and for $t \\ge 6$ from flag algebras combined with averaging over the neighborhoods of a vertex."
+  description: "The Ramsey multiplicity constant $c_t$ is the limit, as $n \\to \\infty$, of the fewest monochromatic copies of $K_t$ in a red/blue coloring of the edges of $K_n$, as a fraction of $\\binom{n}{t}$."
+  background: "A random coloring gives $c_t \\le 2^{1 - \\binom{t}{2}}$, and Goodman's count of monochromatic triangles (1959) gives $c_3 = 1/4$. Erdős (1962) conjectured that $c_t = 2^{1 - \\binom{t}{2}}$ for every $t$, which Thomason (1989) disproved for every $t \\ge 4$. Upper bounds come from blow-ups of finite colorings, or more generally from step graphons, colorings in which each pair of parts has a red density, whose limiting density of monochromatic $K_t$ can be computed exactly. Lower bounds come from flag algebras, and for $t \\ge 6$ from flag algebras combined with averaging over the neighborhoods of a vertex."
   external_ids:
     msc: 05D10
   display_type: sequence
@@ -898,7 +926,8 @@ ramsey-multiplicity:
 
 covering-design:
   name: "Covering designs"
-  description: "$C(v,k,t)$ is the fewest $k$-element subsets, called blocks, of a $v$-element set such that every $t$-element subset lies in at least one block: a $(v,k,t)$ covering design. When every $t$-element subset lies in exactly one block, the blocks form a Steiner system and $C(v,k,t) = \\binom{v}{t} / \\binom{k}{t}$. Taking complements, $C(v,k,t)$ is also the Turán number $T(v, v-t, v-k)$: the fewest $(v-k)$-element subsets such that every $(v-t)$-element subset contains one. Schönheim (1964) proved $C(v,k,t) \\ge \\lceil \\frac{v}{k} C(v-1,k-1,t-1) \\rceil$, and Rödl (1985) proved that $C(v,k,t) \\binom{k}{t} / \\binom{v}{t} \\to 1$ as $v \\to \\infty$ for fixed $k$ and $t$, as Erdős and Hanani (1963) had conjectured. Upper bounds come from constructions, most found by computer and collected since 1995 in Gordon's La Jolla Covering Repository, and lower bounds from counting arguments, integer programming and exhaustive search. The table covers $v \\le 16$ and $k \\le 8$, with $2 \\le t < k < v$, since $C(v,k,1) = \\lceil v/k \\rceil$."
+  description: "$C(v,k,t)$ is the fewest $k$-element subsets, called blocks, of a $v$-element set such that every $t$-element subset lies in at least one block: a $(v,k,t)$ covering design. The table covers $v \\le 16$ and $k \\le 8$, with $2 \\le t < k < v$, since $C(v,k,1) = \\lceil v/k \\rceil$."
+  background: "When every $t$-element subset lies in exactly one block, the blocks form a Steiner system and $C(v,k,t) = \\binom{v}{t} / \\binom{k}{t}$. Taking complements, $C(v,k,t)$ is also the Turán number $T(v, v-t, v-k)$: the fewest $(v-k)$-element subsets such that every $(v-t)$-element subset contains one. Schönheim (1964) proved $C(v,k,t) \\ge \\lceil \\frac{v}{k} C(v-1,k-1,t-1) \\rceil$, and Rödl (1985) proved that $C(v,k,t) \\binom{k}{t} / \\binom{v}{t} \\to 1$ as $v \\to \\infty$ for fixed $k$ and $t$, as Erdős and Hanani (1963) had conjectured. Upper bounds come from constructions, most found by computer and collected since 1995 in Gordon's La Jolla Covering Repository, and lower bounds from counting arguments, integer programming and exhaustive search."
   external_ids:
     msc: 05B40
     mathworld: CoveringDesign

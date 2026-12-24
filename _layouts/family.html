@@ -1,0 +1,73 @@
+---
+layout: default
+---
+{% comment %}
+A family's page. Its content, the table of recent progress, is written by
+scripts/generate_pages.py.
+{% endcomment %}
+{% assign family_id = page.family %}
+{% assign family = site.data.families[family_id] %}
+{% assign s = family.stats %}
+
+<nav aria-label="breadcrumb">
+  <ol class="breadcrumb small mb-2">
+    <li class="breadcrumb-item"><a href="{{ site.baseurl }}/constants/#{{ family_id }}">Constants</a></li>
+    <li class="breadcrumb-item active" aria-current="page">{{ family.name }}</li>
+  </ol>
+</nav>
+
+<h1>{{ family.name }}</h1>
+
+{% include family_image.html family=family %}
+
+<p>{{ family.description }}</p>
+{% if family.background %}<p>{{ family.background }}</p>{% endif %}
+
+{% include family_external_links.html family=family %}
+
+<div class="family-summary">
+  <span><b>{{ s.total_constants }}</b> constants</span>
+  <span><b>{{ s.exact_values }}</b> known exactly</span>
+  <span>Last improved <b>{{ s.last_improvement | default: "&ndash;" }}</b></span>
+  <span class="family-summary-evidence">Bounds verified {% include evidence_bar.html family=family %}</span>
+</div>
+
+<p class="small mt-2 mb-0">
+  On this page:
+  <a href="#current-bounds">Current bounds</a> &middot;
+  {% if s.last_improvement %}<a href="#updates">Updates over time</a> &middot;{% endif %}
+  <a href="#recent-progress">Recent progress</a> &middot;
+  <a href="#contributing">Contributing</a>
+</p>
+
+<h2 id="current-bounds" class="h4 mt-4">Current bounds</h2>
+{% include bracket_legend.html %}
+{% include constant_tables/{{ family_id }}.html %}
+
+{% if s.last_improvement %}
+<h2 id="updates" class="h4 mt-5">Bound updates over time</h2>
+<p class="text-muted small">Each mark is an improvement to a bound, and each row a constant. Recent years are stretched. Hover for a constant's history, and click to open its page. See the <a href="{{ site.baseurl }}/visualizations/">visualizations</a> for all families.</p>
+{% include timeline_legend.html %}
+<div id="timeline"></div>
+{% endif %}
+
+<h2 id="recent-progress" class="h4 mt-5">Recent progress</h2>
+{{ content }}
+
+<h2 id="contributing" class="h4 mt-5">Contributing</h2>
+{% include family_resources.html family=family family_id=family_id %}
+{% include suggest_correction.html %}
+
+<script defer src="{{ site.baseurl }}/assets/js/constant_cards.js"></script>
+{% if s.last_improvement %}
+<script defer src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script>
+<script>window.SITE_BASEURL = "{{ site.baseurl }}";</script>
+<script defer src="{{ site.baseurl }}/assets/js/visualizations/common.js"></script>
+<script defer src="{{ site.baseurl }}/assets/js/visualizations/timeline.js"></script>
+<script>
+// The scripts are deferred, so wait for them before drawing.
+document.addEventListener('DOMContentLoaded', () => {
+  loadData({{ family_id | jsonify }}).then(data => drawTimeline(d3.select('#timeline'), data, { single: true }));
+});
+</script>
+{% endif %}

@@ -1,14 +1,19 @@
 // Timeline: one row per constant (grouped), one mark per dated bound update.
+// With opts.single, for a page about one family, the chart is shorter, its rows
+// are labeled with constants instead of families, and its axis starts at the
+// decade of the family's first update.
 
-function drawTimeline(root, data) {
+function drawTimeline(root, data, opts = {}) {
+  const single = !!opts.single;
   const constants = data.constants.filter(c => c.dated.length);
   const byFamily = d3.group(constants, c => c.family);
   const familyOrder = data.familyOrder.filter(g => byFamily.has(g));
 
   const width = root.node().clientWidth;
-  const margin = { top: 8, right: 16, bottom: 28, left: 210 };
-  const histH = 64, histGap = 14;
-  const rowH = 1.7, minBand = 18, bandGap = 7;
+  const margin = { top: 8, right: 16, bottom: 28, left: single ? 110 : 210 };
+  const histH = single ? 40 : 64, histGap = 14;
+  const rowH = single ? Math.max(1.7, Math.min(16, 340 / constants.length)) : 1.7;
+  const minBand = 18, bandGap = 7;
 
   // Family bands, each constant a row inside its band.
   let y0 = margin.top + histH + histGap;
@@ -25,7 +30,8 @@ function drawTimeline(root, data) {
   const points = constants.flatMap(c => c.dated);
   // The axis runs to the end of the latest year with an update. Earlier updates
   // than its start are drawn at its left edge.
-  const tMin = 1870, tMax = Math.floor(d3.max(points, u => u.t)) + 1;
+  const tMin = single ? Math.floor(d3.min(points, u => u.t) / 10) * 10 : 1870;
+  const tMax = Math.floor(d3.max(points, u => u.t)) + 1;
   const plotL = margin.left, plotR = width - margin.right;
 
   // Two time scales: linear, and log of years before now (stretches recent decades).
@@ -52,7 +58,8 @@ function drawTimeline(root, data) {
   }
 
   // Years along the top, which stay in view while scrolling down the chart.
-  const topAxis = root.append('div').attr('class', 'viz-axis-top')
+  // A single family's chart is short enough to do without them.
+  const topAxis = single ? null : root.append('div').attr('class', 'viz-axis-top')
     .append('svg').attr('width', width).attr('height', 22).attr('class', 'viz-svg');
 
   const svg = root.append('svg').attr('width', width).attr('height', height).attr('class', 'viz-svg');
@@ -62,7 +69,13 @@ function drawTimeline(root, data) {
   bandG.selectAll('rect').data(bands).join('rect')
     .attr('x', plotL).attr('width', plotR - plotL).attr('y', b => b.y - 2).attr('height', b => b.h + 4)
     .attr('fill', (b, i) => i % 2 ? '#f6f7f8' : '#fbfbfc');
-  bandG.selectAll('a').data(bands).join('a').attr('href', b => familyUrl(b.family))
+  if (single) {
+    // Every constant, or every few if there isn't room
+    const every = Math.ceil(13 / rowH);
+    bandG.selectAll('text').data(constants.filter((c, i) => i % every === 0)).join('text')
+      .attr('x', plotL - 8).attr('y', c => c.rowY).attr('dy', '0.35em')
+      .attr('text-anchor', 'end').attr('class', 'viz-tick').text(c => c.label);
+  } else bandG.selectAll('a').data(bands).join('a').attr('href', b => familyUrl(data.families[b.family]))
     .on('click', event => event.stopPropagation())
     .append('text')
     .attr('x', plotL - 8).attr('y', b => b.y + b.h / 2).attr('dy', '0.35em')
@@ -77,7 +90,7 @@ function drawTimeline(root, data) {
       .attr('y1', margin.top + histH).attr('y2', height - margin.bottom)
       .attr('stroke', '#e3e5e8').attr('stroke-width', 1)
       .transition().duration(600).attr('x1', d => x(d)).attr('x2', d => x(d));
-    for (const [g, labelY] of [[axisG, height - margin.bottom + 18], [topAxis, 15]]) {
+    for (const [g, labelY] of [[axisG, height - margin.bottom + 18], [topAxis, 15]].filter(([g]) => g)) {
       g.selectAll('text').data(ticks, d => d).join('text')
         .attr('y', labelY).attr('text-anchor', 'middle').attr('class', 'viz-tick')
         .text(d => d)
@@ -92,7 +105,7 @@ function drawTimeline(root, data) {
   const counts = d3.rollup(points, v => ({ lower: v.filter(u => u.isLower).length, upper: v.filter(u => !u.isLower).length }), u => Math.floor(u.t));
   const hist = years.map(y => ({ y, ...(counts.get(y) || { lower: 0, upper: 0 }) }));
   const [most, second] = hist.map(d => d.lower + d.upper).sort(d3.descending);
-  const cut = most > 2 * second;
+  const cut = second > 0 && most > 2 * second;
   const histTop = cut ? second * 1.4 : most, histRef = cut ? second : most;
   for (const d of hist) {
     d.total = d.lower + d.upper;

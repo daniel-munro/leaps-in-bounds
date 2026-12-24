@@ -306,7 +306,11 @@ h1 {
     font-size: 0.9em;
 }
 
-/* Visualizations page */
+/* Counts at the top of a family's page */
+.family-summary { display: flex; flex-wrap: wrap; align-items: center; gap: 0.25rem 1.75rem; }
+.family-summary-evidence { display: flex; align-items: center; gap: 0.6rem; }
+
+/* Visualizations page, and the chart on families' pages */
 .viz-svg { display: block; overflow: visible; }
 .viz-svg a { text-decoration: none; }
 .viz-svg a:hover text, .viz-svg a:focus text { fill: var(--bs-link-color); text-decoration: underline; }

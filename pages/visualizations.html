@@ -16,11 +16,7 @@ description: "Charts of how the bounds on mathematical constants have improved o
     <input type="radio" class="btn-check" name="tscale" id="tscale-linear" value="linear">
     <label class="btn btn-outline-secondary" for="tscale-linear">Linear time</label>
   </div>
-  <div class="viz-legend">
-    <span><svg width="12" height="12"><path transform="translate(6,7)" d="M0,-5L4.3,2.5L-4.3,2.5Z" fill="#2a78d6"/></svg>Lower bound</span>
-    <span><svg width="12" height="12"><path transform="translate(6,5) rotate(180)" d="M0,-5L4.3,2.5L-4.3,2.5Z" fill="#eb6834"/></svg>Upper bound</span>
-    <span><svg width="12" height="12"><path transform="translate(6,6)" d="M0,-6L3.6,0L0,6L-3.6,0Z" fill="#1a9e5c"/></svg>Bounds meet (exact)</span>
-  </div>
+  {% include timeline_legend.html %}
 </div>
 <div id="timeline"></div>
 
