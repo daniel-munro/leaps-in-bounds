@@ -39,7 +39,7 @@ This site provides browsing, visualizations, and access to the structured data f
   {% endfor %}
 </ul>
 
-See [all contributions]({{ site.baseurl }}/contributions/), including the latest discoveries and contributors.
+See [all contributions]({{ site.baseurl }}/contributions/), including the latest discoveries and contributors, or follow new bounds with the [RSS feed]({{ site.baseurl }}/feed.xml), a weekly summary.
 
 ## Contributing
 

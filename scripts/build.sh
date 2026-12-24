@@ -8,6 +8,7 @@ cp literature/sources.yml _data/
 cp constants/categories.yml _data/
 python scripts/process_data.py
 python scripts/generate_pages.py
+python scripts/generate_feed.py
 
 # Copy and convert data for download
 mkdir -p data
