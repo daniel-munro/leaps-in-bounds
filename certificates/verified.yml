@@ -20311,6 +20311,12 @@ heilbronn-triangle-25-lower-0p008155975853:
   checker: f151b8e99f1d23cf148ad6534f2b946508bdff6a
   verified_by: daniel-munro
   date: '2026-11-21'
+heilbronn-triangle-25-lower-0p008158764665:
+  sha256: fc35177946ed01a79973b1cc518bb58127b05b61574c6016dbeaf0ed6d2bb7f4
+  checker: b1e05da58eeb8977a6a230ce1005d1105ecfbcd2
+  verified_by: github-actions[bot]
+  date: '2026-12-24'
+  run: https://github.com/daniel-munro/leaps-in-bounds/actions/runs/51671399867
 heilbronn-triangle-25-upper-1over32:
   sha256: 07cea6e665a9f1f3a05db71f52f68851a2a532e26f40989b6aa428f8ba98db97
   checker: 2fe60a1555a743a9ce29095afda036d7e53d0e77
