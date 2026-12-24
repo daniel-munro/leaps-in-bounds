@@ -1,0 +1,34 @@
+constant: covering-code-5-6-3
+bound: upper
+value: 24
+kind: witness
+witness:
+  format: codewords
+  data: |-
+    011114
+    022040
+    024020
+    030233
+    043301
+    100422
+    102442
+    103432
+    104402
+    210330
+    223204
+    231011
+    242143
+    244123
+    312221
+    314241
+    321313
+    333100
+    340034
+    413003
+    420131
+    432324
+    434344
+    441210
+submitted_by: pinetail-a
+date: 2026-12-24
+notes: Found via GPU q-ary exact shell-delta hybrid focused/reheating simulated annealing on Google Colab (NVIDIA L4).
