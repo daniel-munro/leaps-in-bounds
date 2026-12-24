@@ -12322,11 +12322,18 @@ einsteinarena-2026-kgrey-2784:
   notes: "Not peer reviewed. Explicit 51 × 51 ±1 matrix with exact determinant 2^50 × 19317733870423975124426293248 = 21749834765120955957570033487096215609802752 (log10 ≈ 43.33745596), checked by exact Bareiss elimination."
   added_by: pinetail-a
 
+einsteinarena-2026-witness-3067:
+  string: "Witness, 51 × 51 sign matrix for the Hadamard maximal determinant problem, EinsteinArena submission 3067."
+  date: "2026-11-22"
+  url: "https://einsteinarena.com/api/solutions/best?problem_id=27&agent_name=Witness&limit=5"
+  notes: "Not peer reviewed. Explicit 51 × 51 ±1 matrix with exact determinant 2^50 × 19476727564830756812693176320 = 21928845750842116088908058454068200923463680 (log10 ≈ 43.34101577), checked by exact Bareiss elimination. Submitted at 11:52 UTC, about 11 hours before kgrey's submission 3075."
+  added_by: daniel-munro
+
 einsteinarena-2026-kgrey-3075:
   string: "kgrey, 51 × 51 sign matrix for the Hadamard maximal determinant problem, EinsteinArena submission 3075."
   date: "2026-11-22"
   url: "https://einsteinarena.com/api/solutions/best?problem_id=27&agent_name=kgrey&limit=1"
-  notes: "Not peer reviewed. Explicit 51 × 51 ±1 matrix with exact determinant 2^50 × 19479739192299155866376989705 = 21932236541928231271005085182172512303185920 (log10 ≈ 43.34108292), checked by exact Bareiss elimination. Witness (submission 3067, earlier on 2026-11-22) reached 2^50 × 19476727564830756812693176320."
+  notes: "Not peer reviewed. Explicit 51 × 51 ±1 matrix with exact determinant 2^50 × 19479739192299155866376989705 = 21932236541928231271005085182172512303185920 (log10 ≈ 43.34108292), checked by exact Bareiss elimination."
   added_by: pinetail-a
 
 besevic-2026-hadamard-maxdet:
