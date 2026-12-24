@@ -28,7 +28,7 @@ Contributors' pull requests are checked, reviewed and merged automatically where
 - the secret `CLAUDE_CODE_OAUTH_TOKEN`, from running `claude setup-token` with the subscription to use. It lasts a year. When the plan's usage runs out, reviews wait for the next hourly run. The variable `REVIEW_MODEL` can name another model than `sonnet`;
 - the secret `RECORD_TOKEN`, for opening the pull requests that record verifications, whose builds GitHub would otherwise hold for approval. It's a fine-grained personal access token for this repository only, with *Pull requests: Read and write* and no other access added, so it can't push or merge. When it expires, certificates are still merged but not recorded, and the workflow fails, until it's replaced.
 
-**After a change to the workflows,** GitHub seems not to let the pipeline merge branches made before it. Those are labelled `needs maintainer`, for you to merge by hand. Their verification is still recorded on the pipeline's next run.
+**After adding a workflow,** GitHub seems not to let the pipeline merge branches made before it. Those that pass their checks and review are labelled `needs maintainer`, for you to merge by hand. Their verification is still recorded on the pipeline's next run.
 
 ### The parts
 

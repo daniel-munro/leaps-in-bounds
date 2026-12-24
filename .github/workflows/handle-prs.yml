@@ -26,9 +26,15 @@ on:
 permissions: {}
 
 # One at a time. A run that's waiting is replaced by a newer one, which does
-# the same work.
+# the same work. So a run that will be skipped (by the same condition as in
+# plan, below) must not join them, or it would replace one with work to do.
 concurrency:
-  group: handle-prs
+  group: >-
+    ${{ (github.event_name != 'workflow_run' ||
+    (github.event.workflow_run.event == 'pull_request' &&
+    !(startsWith(github.event.workflow_run.head_branch, 'verified/') &&
+    github.event.workflow_run.head_repository.full_name == github.repository)))
+    && 'handle-prs' || format('handle-prs-skipped-{0}', github.run_id) }}
   cancel-in-progress: false
 
 jobs:

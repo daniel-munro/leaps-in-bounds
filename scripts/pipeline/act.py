@@ -327,10 +327,11 @@ class Actor:
         except RuntimeError as e:
             if "Resource not accessible by integration" not in str(e):
                 raise
-            # Seen for branches made before a change to the workflows on main
-            return Decision("hold", "It's ready to merge, but GitHub doesn't let the pipeline do it, probably because "
-                                    "the branch is older than a change to the workflows. Please merge it yourself. Its "
-                                    "verification will still be recorded automatically.")
+            # Seen for branches made before the pipeline's workflows were added
+            return Decision("hold", "It passed its checks and Claude's review, so it's ready to merge, but GitHub "
+                                    "doesn't let the pipeline do it, probably because the branch is older than some of "
+                                    "the workflows on `main`. Please merge it yourself. Its verification will still be "
+                                    "recorded automatically.")
         self.merged += 1
         # Its own comment only if there's something to say: GitHub already
         # tells the contributor that it was merged
