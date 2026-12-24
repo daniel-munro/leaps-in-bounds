@@ -27,6 +27,24 @@ Some certificates are <span class="badge bg-attested">Attested</span> instead: t
 
 See the [latest discoveries, contributors and recent certificates]({{ site.baseurl }}/contributions/), and download all certificates as [YAML]({{ site.baseurl }}/data/certificates.yml), [JSON]({{ site.baseurl }}/data/certificates.json), [CSV]({{ site.baseurl }}/data/certificates.csv) or [TSV]({{ site.baseurl }}/data/certificates.tsv).
 
+## Citing
+
+To cite Leaps in Bounds as a whole:
+
+> D. Munro and Leaps in Bounds contributors, Leaps in Bounds: progress on mathematical constants, {{ site.time | date: "%Y" }}. {{ site.url }} (data as of {{ site.time | date: "%Y-%m-%d" }}).
+
+```bibtex
+@misc{leapsinbounds,
+  author = {Munro, Daniel and {Leaps in Bounds contributors}},
+  title  = {Leaps in Bounds: progress on mathematical constants},
+  year   = {{ "{" }}{{ site.time | date: "%Y" }}},
+  url    = {https://leapsinbounds.org},
+  note   = {Data as of {{ site.time | date: "%Y-%m-%d" }}}
+}
+```
+
+The data changes often, so give the date you used it. For a particular bound, please also cite where it comes from: the paper, or the certificate and who submitted it, listed on the constant's page.
+
 ## Related Projects
 
 Other collections of open problems and records:

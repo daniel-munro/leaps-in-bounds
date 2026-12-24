@@ -1,0 +1,21 @@
+# Read by GitHub, for "Cite this repository". Zenodo uses .zenodo.json instead,
+# so keep the two consistent.
+cff-version: 1.2.0
+message: If you use Leaps in Bounds, please cite it as below. For a particular bound, please also cite the paper or certificate that it comes from.
+type: dataset
+title: "Leaps in Bounds: progress on mathematical constants"
+abstract: A collaborative dataset of the lower and upper bounds on mathematical constants, such as Ramsey numbers, kissing numbers and cages, and how they have improved over time, with the source of each bound and, for many, a certificate checked by a program.
+authors:
+  - family-names: Munro
+    given-names: Daniel
+    orcid: https://orcid.org/0000-0002-0724-218X
+  - name: Leaps in Bounds contributors
+url: https://leapsinbounds.org
+repository-code: https://github.com/daniel-munro/leaps-in-bounds
+license: MIT
+keywords:
+  - mathematical constants
+  - bounds
+  - combinatorics
+  - open problems
+  - formal verification

@@ -1,0 +1,14 @@
+{
+  "title": "Leaps in Bounds: progress on mathematical constants",
+  "upload_type": "dataset",
+  "description": "<p>A collaborative dataset of the lower and upper bounds on mathematical constants, such as Ramsey numbers, kissing numbers and cages, and how they have improved over time, with the source of each bound and, for many, a certificate checked by a program. Browse it at <a href=\"https://leapsinbounds.org\">leapsinbounds.org</a>.</p><p>This is a snapshot of the repository. The hand-edited data is in <code>constants/</code>, <code>literature/</code> and <code>certificates/</code>, and the README explains how to build the combined tables from it.</p>",
+  "creators": [
+    {"name": "Munro, Daniel", "orcid": "0000-0002-0724-218X"},
+    {"name": "Leaps in Bounds contributors"}
+  ],
+  "license": "MIT",
+  "keywords": ["mathematical constants", "bounds", "combinatorics", "open problems", "formal verification"],
+  "related_identifiers": [
+    {"identifier": "https://leapsinbounds.org", "relation": "isSupplementTo", "resource_type": "other"}
+  ]
+}

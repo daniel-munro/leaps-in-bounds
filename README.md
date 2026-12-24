@@ -103,6 +103,10 @@ Read https://github.com/daniel-munro/leaps-in-bounds/blob/main/certificates/READ
 Read https://github.com/daniel-munro/leaps-in-bounds/blob/main/literature/README.md and follow it to add missing bounds from the literature to Leaps in Bounds, for <family or topic>.
 ```
 
+## Citing
+
+See [how to cite Leaps in Bounds](https://leapsinbounds.org/about/#citing), or use "Cite this repository" on GitHub, which reads [`CITATION.cff`](CITATION.cff). [`.zenodo.json`](.zenodo.json) has the same details for Zenodo. For a particular bound, please also cite the paper or certificate it comes from.
+
 ## Related Projects
 
 Other collections of open problems and records:

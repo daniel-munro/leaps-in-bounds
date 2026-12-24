@@ -9,6 +9,8 @@ description: "Download the data on bounds, their history, sources and certificat
 
 The data on bounds and value updates is available for download in several formats. In some cases, the YAML and JSON files contain more information than the tabular files, such as a description and list of updates for each constant. These are included for convenience, but can also be derived by cross-referencing the information across tabular files.
 
+If you use the data, see [how to cite it]({{ site.baseurl }}/about/#citing).
+
 <table class="table table-bordered">
   <thead>
     <tr>
