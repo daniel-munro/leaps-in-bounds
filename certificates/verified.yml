@@ -19014,6 +19014,11 @@ hadamard-maxdet-107-lower-2p06110737e108:
   checker: d54b7175c581b5d780ae42c55d3852929b127d3d
   verified_by: daniel-munro
   date: '2026-12-14'
+hadamard-maxdet-109-lower-315x27pow53x2pow108:
+  sha256: 3fcabea887ee4bd18cf32d906ac7e9954e38f2a06b460f8fb27f0cd4d4468598
+  checker: a6d1b619fdc88bf82f3d0709ca141d62d62bac5d
+  verified_by: daniel-munro
+  date: '2026-12-23'
 hadamard-maxdet-109-lower-6p09278340e110:
   sha256: ef4971273225990480cac798ce8b0ea42209cb43a409120ef74d2a6dc424aa88
   checker: d54b7175c581b5d780ae42c55d3852929b127d3d
@@ -19239,6 +19244,11 @@ hadamard-maxdet-51-lower-2p00141330e43:
   checker: d54b7175c581b5d780ae42c55d3852929b127d3d
   verified_by: daniel-munro
   date: '2026-12-14'
+hadamard-maxdet-51-lower-2p19322365e43:
+  sha256: a4ac0d0ce9b88a3382d084adf723ae789bbaf7fc26cfa27bb40ad177a6b5bc41
+  checker: a6d1b619fdc88bf82f3d0709ca141d62d62bac5d
+  verified_by: daniel-munro
+  date: '2026-12-23'
 hadamard-maxdet-53-lower-105x13pow25x2pow52:
   sha256: 32b04151b8f1d47321426480a57ba93a072c9657ee54e07e3f883242ead6348b
   checker: d54b7175c581b5d780ae42c55d3852929b127d3d
@@ -19369,6 +19379,11 @@ hadamard-maxdet-81-lower-196x20pow39x2pow80:
   checker: d54b7175c581b5d780ae42c55d3852929b127d3d
   verified_by: daniel-munro
   date: '2026-12-14'
+hadamard-maxdet-81-lower-204x20pow39x2pow80:
+  sha256: c6de5a6f9166fa57e758daddfdfffdf0f3af7fd6583103f15799401ae36aba03
+  checker: a6d1b619fdc88bf82f3d0709ca141d62d62bac5d
+  verified_by: daniel-munro
+  date: '2026-12-23'
 hadamard-maxdet-82-lower-1620x20pow39x2pow81:
   sha256: 4e7992fe473edcfd86a10da3b8ef62552b53b8a7c42d2eeaa1173851f4975485
   checker: d54b7175c581b5d780ae42c55d3852929b127d3d
@@ -19439,6 +19454,11 @@ hadamard-maxdet-97-lower-256x24pow47x2pow96:
   checker: d54b7175c581b5d780ae42c55d3852929b127d3d
   verified_by: daniel-munro
   date: '2026-12-14'
+hadamard-maxdet-97-lower-264x24pow47x2pow96:
+  sha256: bc76b98e7a2f0b4536622e97301b321f3a97386471ff13c79ef137cb4b8345f3
+  checker: a6d1b619fdc88bf82f3d0709ca141d62d62bac5d
+  verified_by: daniel-munro
+  date: '2026-12-23'
 hadamard-maxdet-98-lower-2328x24pow47x2pow97:
   sha256: 5ae43b71b8839f0b2b0479eb360b593dcf81d87ad13720d761ba43006a42b62c
   checker: d54b7175c581b5d780ae42c55d3852929b127d3d
