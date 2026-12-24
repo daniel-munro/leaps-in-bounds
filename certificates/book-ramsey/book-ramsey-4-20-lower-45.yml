@@ -1,0 +1,13 @@
+constant: book-ramsey-4-20
+bound: lower
+value: 45
+kind: witness
+witness:
+  format: graph6
+  data: 'k????Ao?HWatAt`YwQjBTQ\?aPI_QPQhECARQgOPI@OqRBF@{?K_u?a??ixv?KOF[CoKWwOaiOw@IMo\?oBZqJHIB]PXHoTwD{e?JsIlI??IhmCodqFSF?X\_d@oFIKKgM?\sOPCQizG_AgEUyggbHCF\cCPCa?'
+submitted_by: pinetail-a
+date: 2026-12-24
+notes: >-
+  A graph on 44 vertices with 331 edges. The ends of every edge have at most 3
+  common neighbours, and the ends of every non-edge at most 19 common non-neighbours.
+  Found by two-stage GPU tabu search on NVIDIA L4: orbit tabu seeding (cycles(8,8,8,8,4,4,4)) followed by unconstrained bit-parallel all-edges ILS-tabu search.
