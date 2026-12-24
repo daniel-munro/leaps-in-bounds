@@ -8,7 +8,7 @@ description: "Charts of how the bounds on mathematical constants have improved o
 <h1>Visualizations</h1>
 
 <h2 class="h4 mt-4">Bound updates over time</h2>
-<p>Each mark is an improvement to a bound, discovered in the literature or by a certificate submitted here. Rows are constants, grouped by problem. Hover for a constant's history.</p>
+<p>Each mark is an improvement to a bound, discovered in the literature or by a certificate submitted here. Rows are constants, grouped by problem. Hover for a constant's history, and click to open its page. Updates before 1870 are drawn at the left edge.</p>
 <div class="viz-controls">
   <div class="btn-group btn-group-sm" role="group">
     <input type="radio" class="btn-check" name="tscale" id="tscale-log" value="log" checked>
@@ -25,7 +25,7 @@ description: "Charts of how the bounds on mathematical constants have improved o
 <div id="timeline"></div>
 
 <h2 class="h4 mt-5">Closing the gap</h2>
-<p>Each column is a constant, and its bar spans the values still possible. The bottom and top lines are its first lower and upper bounds, and the middle line is its true value. Each later improvement moves a bound one step toward the middle, so the spacing counts improvements, not their size, and the two sides can take different-sized steps. A bound equal to the true value sits on the middle line; for constants without a known true value, all lower bounds stay below it and all upper bounds above. A bar running off the edge has no bound on that side yet. Trivial bounds appear alongside a constant's first real bound (or its family's, if it has none), and a bound with no known date appears at the date of the survey or table that cites it.</p>
+<p>Each column is a constant, and its bar spans the values still possible. The bottom and top lines are its first lower and upper bounds, and the middle line is its true value. Each later improvement moves a bound one step toward the middle, so the spacing counts improvements, not their size, and the two sides can take different-sized steps. A bound equal to the true value sits on the middle line; for constants without a known true value, all lower bounds stay below it and all upper bounds above. A bar running off the edge has no bound on that side yet. Trivial bounds appear alongside a constant's first real bound (or its family's, if it has none), and a bound with no known date appears at the date of the survey or table that cites it. Bars are colored by how recently a bound improved, as of the date shown. Hover over a problem's name to highlight its constants.</p>
 <div class="viz-controls">
   <button id="ranges-play" class="btn btn-sm btn-dark" style="min-width:4.5rem">Play</button>
   <span id="ranges-date" class="viz-date"></span>
@@ -36,7 +36,7 @@ description: "Charts of how the bounds on mathematical constants have improved o
     <input type="radio" class="btn-check" name="pace" id="pace-year" value="year" checked>
     <label class="btn btn-outline-secondary" for="pace-year">A year per step</label>
     <input type="radio" class="btn-check" name="pace" id="pace-update" value="update">
-    <label class="btn btn-outline-secondary" for="pace-update">An update per step</label>
+    <label class="btn btn-outline-secondary" for="pace-update">20+ updates per step</label>
   </div>
   <div class="btn-group btn-group-sm" role="group">
     <input type="radio" class="btn-check" name="sort" id="sort-family" value="family" checked>
@@ -46,7 +46,13 @@ description: "Charts of how the bounds on mathematical constants have improved o
   </div>
   <label class="d-flex align-items-center gap-2">Speed <input id="ranges-speed" type="range" class="form-range" min="0.25" max="4" step="0.25" value="1" style="width:100px"></label>
     </div>
-<div class="viz-controls"><div id="ranges-stats" class="viz-stats"></div></div>
+<div class="viz-controls">
+  <div class="viz-legend">
+    <span>Last improved: just now<span class="viz-fade"></span>10+ years earlier</span>
+    <span><svg width="14" height="12"><rect y="4.5" width="14" height="3" fill="#1a9e5c"/></svg>Exact</span>
+  </div>
+  <div id="ranges-stats" class="viz-stats"></div>
+</div>
 <div id="ranges-ticker" class="viz-ticker"></div>
 <div id="ranges"></div>
 

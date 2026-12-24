@@ -5,7 +5,7 @@
 
 const LOWER = 'lower_bound';
 const UPPER = 'upper_bound';
-const COLORS = { lower: '#2a78d6', upper: '#eb6834', solved: '#1a9e5c', range: '#8794a1' };
+const COLORS = { lower: '#2a78d6', upper: '#eb6834', solved: '#1a9e5c', range: '#8794a1', recent: '#8a2fb8' };
 
 // Fractional year; year-only dates sit mid-year, month-only mid-month.
 function parseDate(s) {
@@ -105,6 +105,9 @@ const tooltip = (() => {
     hide() { el?.style('display', 'none'); },
   };
 })();
+
+const constantUrl = id => `${window.SITE_BASEURL || ""}/constants/${id}/`;
+const familyUrl = id => `${window.SITE_BASEURL || ""}/constants/#${id}`;
 
 function boundSymbol(u) {
   return u.isLower ? '≥' : '≤';
