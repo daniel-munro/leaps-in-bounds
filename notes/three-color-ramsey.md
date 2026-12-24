@@ -23,3 +23,20 @@ The table at ramseygraphs.org misses many known constructions. The Atlas in http
 
 - Subgroups containing -1 did much worse for (3,7,7) (orders 10 and 50 against 25). The only other odd order there is 5, which was too slow, so a base with an odd multiplier subgroup of order 9 to 21 might allow more vertices.
 - Let part of the base coloring change along with the new edges.
+
+## Additive labels on distances
+
+For an increasing pair of vertices at distance `d = M b + r`, use color 0 outside a chosen set of residues J. On J, use a two-color distance graph at index `b + h(r)`. Two finite tests make this work.
+
+- For color 0, enumerate ordered residue sequences beginning at 0. No forward difference can belong to J. The residue 0 belongs to J, so repetition is impossible. Residues may decrease as the actual vertex numbers increase.
+- When x, y and their sum modulo M belong to J, require `h(x) + h(y) = floor((x+y)/M) + h((x+y) mod M)`. The indices then add on any triangle avoiding color 0. A clique in either remaining color maps into the distance graph by measuring indices from its first vertex.
+
+For example, period 12 with residues `0,2,4,5,11` and offsets `0,1,2,2,1` has no allowed color-0 sequence of length 6. On 1192 consecutive vertices the selected indices are between 1 and 100. Color 1 uses the nonzero squares modulo 101 and color 2 the nonsquares. The first forbidden index, 101, would occur at distance 1192.
+
+## Adding vertices to copy constructions
+
+A useful search starts with an existing pattern for copying a graph. Each possible new vertex has a mask of adjacent layers for each color. For each monochromatic subset of new vertices, intersect its masks in that color and bound the size of a clique among old vertices in the intersection. When a color only occurs inside one group of the new vertices and has no edges from that group to old vertices, the group can be an entire clique in that color.
+
+For the eight-layer pattern in the appendix of [Beisel's note](https://www.ramseygraphs.org/pdf/7/beisel-2026-n-copy-constructions.pdf), take a Paley coloring modulo 101. The layer color is 0, the unchanged color is 1, and color 2 initially uses the square differences. For each of the masks `95,207,189,118,252` add five vertices, with edges of color 1 within each group. Bit j, starting at zero, chooses color 2 to layer j when set and color 0 otherwise. Between groups numbered from 0 to 4, use color 2 on pairs (0,4), (1,3), (2,3) and color 0 on the rest. This adds 25 vertices to the eight copies.
+
+A finer search can split a layer into the two signs of a signed Paley double. In either sign, the point at infinity has no nonsquare-color neighbors. A mask restricted to one sign can therefore have a smaller clique bound than a whole layer. In a four-layer cycle, choose a whole layer in the new color, its opposite in the raised color, and opposite sign choices in the unchanged color on the remaining two layers. Use the raised color on the remaining edges to old vertices. With all eight choices, color a pair of new vertices in the new color if their unchanged-color neighborhoods overlap, and in the unchanged color otherwise.

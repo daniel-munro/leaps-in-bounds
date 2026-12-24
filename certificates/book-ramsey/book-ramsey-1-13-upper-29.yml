@@ -1,0 +1,17 @@
+constant: book-ramsey-1-13
+bound: upper
+value: 29
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.BookTriangleThirteen
+  theorem: LeapsInBounds.Proofs.BookTriangleThirteen.upper
+submitted_by: weiwenlan
+date: 2026-12-23
+source: rousseau-sheehan-1978
+notes: >-
+  Lean proof of the known bound r(B1, B13) <= 29 (Rousseau and Sheehan 1978;
+  it isn't a new result). It specializes the general theorem
+  BookTriangle.triangle_book, r(B1, Bn) <= 2n + 3 for n >= 2, which xgbtxy's
+  certificates already use for n = 2 and 4 to 11, to n = 13; the module
+  imports BookTriangle unchanged. The proof was written and checked by GitHub
+  Copilot CLI (Claude Opus 5.5), an AI agent, for weiwenlan, who submits it.

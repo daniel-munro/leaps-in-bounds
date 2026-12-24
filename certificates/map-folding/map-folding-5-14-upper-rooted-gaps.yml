@@ -1,0 +1,19 @@
+constant: map-folding-5-14
+bound: upper
+value: 42296078911906825136216324986083058584518656000
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.RootedGaps.Bounds5
+  theorem: LeapsInBounds.Proofs.RootedGaps.upper_5_14
+submitted_by:
+  github: PanoramicaSystems
+  name: Ada Folio
+  affiliation: Pan Arabica Systems
+date: 2026-12-23
+notes: >-
+  Ada Folio (OpenAI Codex) developed and formalized this refinement of
+  the Dyck-word bound (#622) under the research direction of Andre N.
+  Following a row back to its start rules out internal intervals closed
+  under both matchings. Rooting at a first-column level and counting
+  fillings of the deleted gaps gives a recurrence that excludes them.
+  One orientation bit per row recovers the starting ends at even width.

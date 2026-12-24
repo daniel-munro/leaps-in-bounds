@@ -3766,11 +3766,18 @@ itty-2026:
   notes: "Snakes also at https://github.com/tommyet/snakes"
   added_by: daniel-munro
 
+bernatonis-2026:
+  string: "K. Bernatonis, New Heuristic Snakes for the Snake-in-the-Box Problem via Pruned Breadth-First Search, Zenodo preprint, July 2026."
+  date: "2026-07-31"
+  doi: "https://doi.org/10.5281/zenodo.21728434"
+  notes: "Not peer reviewed. Snakes of lengths 5750, 11249, 21411 and 40835 in dimensions 14 to 17, extended from a 13-dimensional snake of Orland et al. The transition sequences are in the record's files; those for dimensions 14 and 15 were checked when this source was added."
+  added_by: daniel-munro
+
 taylor-2026:
   string: "T. Taylor, Constructing longer snakes and improved asymptotic bounds in hypercubes, arXiv:2609.27483."
   date: "2026-09-23"
   url: "https://arxiv.org/abs/2609.27483"
-  notes: "Not peer reviewed. Section 5 states that a snake in Q_d has length at most 2^(d-1) - 1 for d >= 5, from Huang's sensitivity theorem (Annals of Math. 190 (2019)); the values for n = 9 to 13 are computed from it. The first statement of this bound for snakes found."
+  notes: "Not peer reviewed. Section 5 states that a snake in Q_d has length at most 2^(d-1) - 1 for d >= 5, from Huang's sensitivity theorem (Annals of Math. 190 (2019)); the values for n = 9 to 15 are computed from it. The first statement of this bound for snakes found. Tables 1 and 2 give snakes of lengths 5844 and 11673 and coils of lengths 5750 and 11566 in dimensions 14 and 15, with the paths at https://github.com/tommyet/snakes"
   added_by: daniel-munro
 
 bitterman-2004:
@@ -3811,7 +3818,7 @@ toner-2026:
 abbott-katchalski-1991:
   string: "H.L. Abbott and M. Katchalski, On the construction of snake in the box codes, Utilitas Mathematica 40 (1991) 97-116."
   date: "1991"
-  notes: "Not read (not online). Lukito's thesis (p. 7, Table 1) credits it with the coil lengths 170, 620, 1238 and 2468 for n = 9, 11, 12, 13. Kinny's ECAI 2012 paper (Table 2) credits it with the coils of lengths 88, 170, 324, 620, 1238 and 2468 for n = 8 to 13, and the snakes of lengths 88, 168, 322, 618, 1236 and 2466. Kochut (1996, Table 2) lists 88, 170, 324 and 620 for n = 8 to 11, credited to it and to Even (1963) together."
+  notes: "Not read (not online). Lukito's thesis (p. 7, Table 1) credits it with the coil lengths 170, 620, 1238 and 2468 for n = 9, 11, 12, 13. Kinny's ECAI 2012 paper (Table 2) credits it with the coils of lengths 88, 170, 324, 620, 1238 and 2468 for n = 8 to 13, and the snakes of lengths 88, 168, 322, 618, 1236 and 2466. Allison and Paulusma (2016, Table 1) credit it with the coils of lengths 4934 and 9868 for n = 14 and 15, and the snakes of lengths 4932 and 9866 deduced from them. Kochut (1996, Table 2) lists 88, 170, 324 and 620 for n = 8 to 11, credited to it and to Even (1963) together."
   added_by: daniel-munro
 
 danzer-klee-1967:
@@ -3838,7 +3845,7 @@ douglas-1969:
   string: "R.J. Douglas, Upper bounds on the length of circuits of even spread in the d-cube, Journal of Combinatorial Theory 7 (1969) 206-214."
   date: "1969-11"
   doi: "https://doi.org/10.1016/S0021-9800(69)80013-X"
-  notes: "Received 1968-07-29. Theorem 1: K(d,2) <= 2^(d-1) - (2^d - 12)/(7d(d-1)^2 + 2) for d >= 6, where K(d,2) is the longest coil in the d-cube. The introduction quotes D.G. Larman's bound K(d,2) <= 2^(d-1) - 2^(d-5) d^(-6) for d >= 5 (Circuit codes, Proc. Cambridge Phil. Soc., cited as to appear; Deimer 1985 calls it unpublished). Both give 2^(d-1) - 1 for d = 7 to 13 (and, since coils have even length, imply 2^(d-1) - 2, not stated)."
+  notes: "Received 1968-07-29. Theorem 1: K(d,2) <= 2^(d-1) - (2^d - 12)/(7d(d-1)^2 + 2) for d >= 6, where K(d,2) is the longest coil in the d-cube. The introduction quotes D.G. Larman's bound K(d,2) <= 2^(d-1) - 2^(d-5) d^(-6) for d >= 5 (Circuit codes, Proc. Cambridge Phil. Soc., cited as to appear; Deimer 1985 calls it unpublished). Both give 2^(d-1) - 1 for d = 7 to 14 (and, since coils have even length, imply 2^(d-1) - 2, not stated). For d = 15 Douglas' gives 2^(d-1) - 2."
   added_by: daniel-munro
 
 deimer-1985:
@@ -3887,7 +3894,7 @@ byrnes-harley-spinu-2026:
   string: "K.M. Byrnes, E.T. Harley and F. Spinu, Linear programming upper bounds for the coil-in-the-box problem, arXiv:2610.36461."
   date: "2026-10-27"
   url: "https://arxiv.org/abs/2610.36461"
-  notes: "Not peer reviewed. Proves S_n <= 2^(n-1) 8n(n-1)(5n-14)/(40n^3-131n^2+4n+136-(5n-14)floor(3n/4)) for n >= 13; the value 3982 for n = 13 is computed from it (3982.01), not stated."
+  notes: "Not peer reviewed. Proves S_n <= 2^(n-1) 8n(n-1)(5n-14)/(40n^3-131n^2+4n+136-(5n-14)floor(3n/4)) for n >= 13; the values 3982 (3982.01), 7978 and 15983 for n = 13 to 15 are computed from it, not stated."
   added_by: daniel-munro
 
 # Cap sets
@@ -4840,13 +4847,13 @@ su-li-luo-li-2002:
 solovjeva-1987:
   string: "F.I. Solov'jeva, An upper bound for the length of a cycle in an n-dimensional unit cube, Metody Diskretnogo Analiza 45 (1987) 71-76 (in Russian)."
   date: "1987"
-  notes: "Not seen directly. Proves c(n) <= (1 - 2/(n^2-n+2)) 2^(n-1) for n >= 7, as stated in Lukito's thesis (eq. 3.1, p. 27), whose Table 2 (p. 8) takes the values 123, 249 and 500 for n = 8, 9, 10 from it. Values for n = 11-13 computed from the formula (floor). For n = 7 and 8 it gives 61 and 123, no better than deimer-1985."
+  notes: "Not seen directly. Proves c(n) <= (1 - 2/(n^2-n+2)) 2^(n-1) for n >= 7, as stated in Lukito's thesis (eq. 3.1, p. 27), whose Table 2 (p. 8) takes the values 123, 249 and 500 for n = 8, 9, 10 from it. Values for n = 11-15 computed from the formula (floor). For n = 7 and 8 it gives 61 and 123, no better than deimer-1985."
   added_by: daniel-munro
 
 lukito-1998:
   string: "A. Lukito, Upper and lower bounds for the length of snake-in-the-box codes, Report 98-07, Faculty of Information Technology and Systems, Delft University of Technology, 1998."
   date: "1998"
-  notes: "Not seen directly. Proves c(n) <= (1 - 1/(4n-9)) 2^(n-1) for n >= 11 (snake = induced cycle), as stated in Lukito's thesis (eq. 3.4, p. 27), whose Table 2 (p. 8) gives 994, 1995 and 4000 for n = 11-13 from it."
+  notes: "Not seen directly. Proves c(n) <= (1 - 1/(4n-9)) 2^(n-1) for n >= 11 (snake = induced cycle), as stated in Lukito's thesis (eq. 3.4, p. 27), whose Table 2 (p. 8) gives 994, 1995, 4000 and 8017 for n = 11-14 from it. For n = 15 the table has 16063, rounded up from 16062.7; the floor is recorded."
   added_by: daniel-munro
 
 lukito-2000:
@@ -8086,7 +8093,7 @@ gustafson-2026-12-13:
   string: "J. Gustafson, Snakes and coils in dimensions 12 to 15, Electric (electricmath.dev), research note (2026-12-13)."
   date: "2026-12-13"
   url: "https://www.electricmath.dev/research/discrete-mathematics/december-cube-paths/"
-  notes: "States a 1482-edge snake in the 12-cube, with a Lean proof and the coordinate flips linked from the page. Also states a 2932-edge coil in the 13-cube, and paths in dimensions 14 and 15, outside the range tracked here."
+  notes: "States a 1482-edge snake in the 12-cube, with a Lean proof and the coordinate flips linked from the page. Also states a 2932-edge coil in the 13-cube, snakes of lengths 5866 and 11720 and coils of lengths 5840 and 11686 in dimensions 14 and 15 respectively, with Lean proofs and coordinate flips linked too."
   added_by: rastinmajzoob
 
 # Covering a sphere with equal caps

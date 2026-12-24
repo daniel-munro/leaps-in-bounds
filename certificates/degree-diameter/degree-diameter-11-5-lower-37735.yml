@@ -1,0 +1,20 @@
+constant: degree-diameter-11-5
+bound: lower
+value: 37735
+kind: witness
+witness:
+  format: sparse6
+  file: degree-diameter-11-5-lower-37735.s6.xz
+submitted_by: weiwenlan
+date: 2026-12-23
+source: yugeswardeenoo-2026-12-18
+notes: >-
+  The graph deg11_diam5_n37735.txt in Dharunish Yugeswardeenoo's Zenodo record Large graphs of given maximum degree and diameter (Degree-Diameter Problem): 11 constructions, 17 December 2026
+  (https://doi.org/10.5281/zenodo.25387114, CC BY 4.0, https://creativecommons.org/licenses/by/4.0/;
+  SHA-256 of the file 6c528d7db8b262e5625868957482ea46e9fc7d1ad0752982f5f2db2884feadc9, whose MD5 matches the record's listing), an adjacency list with
+  vertices numbered from 0, converted to sparse6 with the same numbering and compressed with xz
+  (206662 edges); the sparse6 was decoded again and compared with the list. Maximum degree 11 and
+  diameter at most 5 on 37735 vertices. Not a new result: the bound is the deposit's, and the record
+  doesn't say how the graph was found. Converted and checked (symmetric adjacency, no loops or repeated
+  edges, breadth-first search from every vertex, then this repository's checker) by GitHub Copilot CLI
+  (Claude Opus 5.5, an AI agent), for weiwenlan; the record's own checker wasn't run.

@@ -1,0 +1,26 @@
+constant: coil-in-the-box-14
+bound: lower
+value: 5876
+kind: witness
+witness:
+  format: transitions
+  file: coil-in-the-box-14-lower-5876.txt
+submitted_by: Tessera868
+date: 2026-12-24
+notes: >-
+  Found by OpenAI GPT-6.2 Astra ultra research agents working for Tessera868,
+  using the public 2986-edge Q13 snake by Claude Opus 5.6 (Anthropic) in a
+  project directed by Seyed Rastin Aydin
+  (https://github.com/rastinmajzoob/snake-in-the-box-2986, CC BY 4.0
+  https://creativecommons.org/licenses/by/4.0/). The construction doubles the
+  source via an XOR shift of high-coordinate labels, preserves most nine-
+  dimensional block paths, and replaces selected pairs of terminal block paths
+  by compatible induced paths. The two shifted copies are joined after a
+  repair of their mutual middle-bridge conflict; a further compatible outer-
+  bridge repair closes the induced cycle. The derivative transition data are
+  distributed under CC BY 4.0, preserving source attribution and license; this
+  does not relicense the source data under MIT. Exhaustive independent
+  pairwise verification passed. Improves the 5840-edge public lower bound in
+  J. Gustafson, Electric, 2026-12-13
+  (https://electricmath.dev/research/discrete-mathematics/december-cube-
+  paths/); no claim of optimality.

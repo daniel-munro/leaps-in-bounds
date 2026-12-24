@@ -1,0 +1,19 @@
+constant: covering-code-2-15-1
+bound: lower
+value: 2048
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.BinaryCoveringFifteen
+  theorem: LeapsInBounds.Proofs.BinaryCoveringFifteen.lower
+submitted_by: weiwenlan
+date: 2026-12-23
+source: hamming-1950
+notes: >-
+  Lean proof of the known bound K(15, 1) >= 2048 (the sphere-covering bound,
+  met by the Hamming code; it isn't a new result). It applies Ranbaixin's
+  general theorem BinaryCoveringRadiusOne.sphere_covering, 2^n <= |C| (n + 1)
+  for every radius-one binary covering C of length n, to n = 15, where the
+  balls have 16 words and 2^15 / 16 = 2048; the module imports
+  BinaryCoveringRadiusOne unchanged. With the existing upper bound this
+  settles K(15, 1) = 2048. The proof was written and checked by GitHub Copilot
+  CLI (Claude Opus 5.5), an AI agent, for weiwenlan, who submits it.

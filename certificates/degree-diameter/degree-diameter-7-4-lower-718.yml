@@ -1,0 +1,20 @@
+constant: degree-diameter-7-4
+bound: lower
+value: 718
+kind: witness
+witness:
+  format: sparse6
+  file: degree-diameter-7-4-lower-718.s6.xz
+submitted_by: weiwenlan
+date: 2026-12-22
+source: yugeswardeenoo-2026-12-18
+notes: >-
+  The graph deg7_diam4_n718.txt in Dharunish Yugeswardeenoo's Zenodo record Large graphs of given maximum degree and diameter (Degree-Diameter Problem): 11 constructions, 17 December 2026
+  (https://doi.org/10.5281/zenodo.25387114, CC BY 4.0, https://creativecommons.org/licenses/by/4.0/;
+  SHA-256 of the file 35f98e27a73c8409887791f0653a6e097f46c2ffc2a647da81fef56d10aa0163, whose MD5 matches the record's listing), an adjacency list with
+  vertices numbered from 0, converted to sparse6 with the same numbering and compressed with xz
+  (2512 edges); the sparse6 was decoded again and compared with the list. Maximum degree 7 and
+  diameter at most 4 on 718 vertices. Not a new result: the bound is the deposit's, and the record
+  doesn't say how the graph was found. Converted and checked (symmetric adjacency, no loops or repeated
+  edges, breadth-first search from every vertex, then this repository's checker) by GitHub Copilot CLI
+  (Claude Opus 5.5, an AI agent), for weiwenlan; the record's own checker wasn't run.

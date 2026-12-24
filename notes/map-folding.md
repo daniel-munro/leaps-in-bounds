@@ -65,6 +65,27 @@ With $a=m\lfloor n/2\rfloor$, $b=m\lfloor(n-1)/2\rfloor$, Catalan numbers $C_i$ 
 $$F(m,n)\le \binom{mn}{m} S_m \binom{mn-m}{m} C_a C_b.$$
 The empty matching at width two contributes $C_0=1$. The two words can still describe paths of the wrong lengths or leave disconnected cycles. See `MapFoldingCatalan.lean`.
 
+### Removing closed intervals from the two matchings
+
+Keep both matchings on the original levels. In a $1\times3$ identity stack the two compressed words both read `UD`, but one arc joins levels 0 and 1 and the other joins 1 and 2. Identifying their compressed indices would discard this folding.
+
+Write $P,Q$ for the first and last column sets and $A,B$ for the even and odd matchings. A nonempty interval disjoint from $P\cup Q$ and closed under both partners is impossible in a stack. Following a row backwards from any level in it would reach $P$. Also, for $n\ge3$ no edge of $A$ can join two boundary levels. Keep the original width parity and this edge test fixed when changing the number of levels.
+
+At length $r$ let $T_r$ count the labelled codes satisfying the edge test, before excluding closed intervals. For $r\ge2m$ of the same parity as $mn$, the count for $n\ge3$ is
+
+- **Odd width.** Choose $Q$ first. It is omitted by $A$. Choose the $m$ levels of $P$ on distinct edges of $A$, one end per edge. With $a=(r-m)/2$ this gives $T_r=\binom rm C_a^2\binom am2^m$.
+- **Even width.** Choose $2m$ levels on distinct edges of $A$, then split them equally into $P,Q$. Both sets are omitted by $B$. With $a=r/2$ this gives $T_r=C_a C_{a-m}\binom a{2m}2^{2m}\binom{2m}m$.
+
+Root by turning a marked level of $P$ to zero. Retaining the cut index gives $mT_r/r$ rooted codes even when a code is periodic. No internal interval wraps across the root. Delete every level in a closed internal interval. Each surviving level has one gap after it, **including the last**. A closed interval containing a survivor would restrict to one in the reduced code, and any such interval in the reduced code would lift over the intervening gaps. Thus insertion recovers exactly the deleted levels. Each gap of length $2i$ has two independent perfect noncrossing matchings, giving $C_i^2$ fillings.
+
+With $D(z)=\sum_{i\ge0}C_i^2 z^i$, the number $K_r$ of reduced rooted codes therefore satisfies
+
+$$K_r=\frac{mT_r}{r}-\sum_{j=1}^{\lfloor(r-2m)/2\rfloor} K_{r-2j}[z^j]D(z)^{r-2j}.$$
+
+Undoing the root gives $U=mn K_{mn}/m$ labelled codes with no closed internal interval under any cut. The stamp order gives $F(m,n)\le S_m U$. At even width, all $\binom{2m}m$ balanced splits preserve the code tests. For partners realized by a stack, the endpoints of each row are paired by the row path. One bit per path specifies its start. Recolouring and retaining these bits gives $F(m,n)\binom{2m}m\le S_m U\,2^m$. Codes with wrong path lengths or cycles that do not form intervals can still contribute to the overcount.
+
+See [the gap bijection](../formal/LeapsInBounds/Proofs/RootedGaps/Equivalence.lean), [the coefficient formula](../formal/LeapsInBounds/Proofs/RootedGaps/Exact.lean) and [the stack argument](../formal/LeapsInBounds/Proofs/RootedGaps/Bridge.lean).
+
 ## Trivial upper bound
 
 (mn)! in Lean (`MapFoldingFactorial.lean`, using `StampFoldingSmall.count_le`). The factorial is checked by `rfl` with `maxRecDepth` raised, about a second for 126!.

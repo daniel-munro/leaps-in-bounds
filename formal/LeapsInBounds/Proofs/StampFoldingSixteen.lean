@@ -1,0 +1,156 @@
+module
+
+public import LeapsInBounds.Statements.Folding
+import LeapsInBounds.Proofs.StampFoldingSixteen.Part1
+import LeapsInBounds.Proofs.StampFoldingSixteen.Part2
+import LeapsInBounds.Proofs.StampFoldingSixteen.Part3
+import LeapsInBounds.Proofs.StampFoldingSixteen.Part4
+
+namespace LeapsInBounds.Proofs.StampFoldingSixteen
+
+open Folding MapFoldingEnumeration MapFoldingPacked MapFoldingIntervals
+
+set_option maxRecDepth 20000 in
+/-- The reflection lemma supplies one subtotal in each of the 252 pairs. -/
+private theorem normalized_count : countGaps table 1 0 16 = 1053874 := by
+  have split := countGaps_split (table.take 8) (table.drop 8) 1 0 16
+  rw [List.take_append_drop] at split
+  have frontier_eq : frontier (table.take 8) 1 0 16 = prefixes := by decide +kernel
+  have length_eq : (table.take 8).length = 8 := by decide +kernel
+  rw [split, frontier_eq, length_eq]
+  change (prefixes.map completions).sum = 1053874
+  simp only [prefixes, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil,
+    subtotal_4886718336, subtotal_8913250176, subtotal_17485358976, subtotal_26075223936,
+    subtotal_34665158256, subtotal_9416566656, subtotal_13443098496, subtotal_18541143936,
+    subtotal_22567675776, subtotal_27667940736, subtotal_31694472576, subtotal_9463752576,
+    subtotal_13490284416, subtotal_5421492096, subtotal_13993600896, subtotal_18020132736,
+    subtotal_26609997696, subtotal_35199932016, subtotal_10034038656, subtotal_18623903616,
+    subtotal_22650435456, subtotal_5991778176, subtotal_23153751936, subtotal_27180283776,
+    subtotal_35770218096, subtotal_10604463456, subtotal_19194328416, subtotal_27784262736,
+    subtotal_31810794576, subtotal_6562202976, subtotal_32314111056, subtotal_36340642896,
+    subtotal_9467684736, subtotal_13494216576, subtotal_22066325376, subtotal_13997533056,
+    subtotal_18024064896, subtotal_4920141696, subtotal_8946673536, subtotal_26108647296,
+    subtotal_34698581616, subtotal_14044718976, subtotal_18071250816, subtotal_10002458496,
+    subtotal_18574567296, subtotal_22601099136, subtotal_27701364096, subtotal_31727895936,
+    subtotal_9503327616, subtotal_13529859456, subtotal_18630124416, subtotal_22656656256,
+    subtotal_31228765056, subtotal_23159972736, subtotal_27186504576, subtotal_4955784576,
+    subtotal_8982316416, subtotal_17572181376, subtotal_34734224496, subtotal_23207158656,
+    subtotal_27233690496, subtotal_19164898176, subtotal_27737006976, subtotal_31763538816,
+    subtotal_9467991936, subtotal_13494523776, subtotal_22066632576, subtotal_13997840256,
+    subtotal_18024372096, subtotal_5960443776, subtotal_23122417536, subtotal_27148949376,
+    subtotal_35738883696, subtotal_14045026176, subtotal_18071558016, subtotal_10002765696,
+    subtotal_18574874496, subtotal_22601406336, subtotal_4888807296, subtotal_8915339136,
+    subtotal_26077312896, subtotal_34667247216, subtotal_9418655616, subtotal_13445187456,
+    subtotal_22035052416, subtotal_27670029696, subtotal_31696561536, subtotal_5459093376,
+    subtotal_14048958336, subtotal_18075490176, subtotal_26647598976, subtotal_35237533296,
+    subtotal_18578806656, subtotal_22605338496, subtotal_9501415296, subtotal_13527947136,
+    subtotal_18625992576, subtotal_22652524416, subtotal_5993867136, subtotal_14583732096,
+    subtotal_23155840896, subtotal_27182372736, subtotal_35772307056, subtotal_19196417376,
+    subtotal_27786351696, subtotal_31812883536, subtotal_6564291936, subtotal_15154156896,
+    subtotal_32316200016, subtotal_36342731856, subtotal_9470219616, subtotal_13496751456,
+    subtotal_30658794576, subtotal_14000067936, subtotal_18026599776, subtotal_26616534096,
+    subtotal_10040644416, subtotal_18630578736, subtotal_22657110576, subtotal_31229219376,
+    subtotal_23160427056, subtotal_27186958896, subtotal_6533096256, subtotal_32285004336,
+    subtotal_36311536176, subtotal_23207612976, subtotal_27234144816, subtotal_10575418176,
+    subtotal_19165352496, subtotal_27737461296, subtotal_31763993136, subtotal_4891034976,
+    subtotal_8917566816, subtotal_34669474896, subtotal_9420883296, subtotal_13447415136,
+    subtotal_30627214416, subtotal_18547680096, subtotal_22574211936, subtotal_6031745856,
+    subtotal_23211545136, subtotal_27238076976, subtotal_35810185776, subtotal_27741393456,
+    subtotal_31767925296, subtotal_10074067776, subtotal_18664002096, subtotal_22690533936,
+    subtotal_27788579376, subtotal_31815111216, subtotal_6566519616, subtotal_23746318896,
+    subtotal_32318427696, subtotal_36344959536, subtotal_9468014976, subtotal_13494546816,
+    subtotal_22066655616, subtotal_30656520576, subtotal_13997863296, subtotal_18024395136,
+    subtotal_23122440576, subtotal_27148972416, subtotal_14045049216, subtotal_18071581056,
+    subtotal_10002788736, subtotal_18574897536, subtotal_22601429376, subtotal_31191294336,
+    subtotal_4953826176, subtotal_8980358016, subtotal_34732266096, subtotal_14615335296,
+    subtotal_23205200256, subtotal_27231732096, subtotal_10573074816, subtotal_27735048576,
+    subtotal_31761580416, subtotal_14048981376, subtotal_18075513216, subtotal_26647622016,
+    subtotal_18578829696, subtotal_22605361536, subtotal_9501438336, subtotal_13527970176,
+    subtotal_30689943936, subtotal_18626015616, subtotal_22652547456, subtotal_14583755136,
+    subtotal_23155863936, subtotal_27182395776, subtotal_4886848896, subtotal_8913380736,
+    subtotal_17485489536, subtotal_34665288816, subtotal_9416697216, subtotal_13443229056,
+    subtotal_19078206336, subtotal_27668071296, subtotal_31694603136, subtotal_9463883136,
+    subtotal_13490414976, subtotal_5421622656, subtotal_13993731456, subtotal_18020263296,
+    subtotal_35200062576, subtotal_23120528256, subtotal_27147060096, subtotal_10604594016,
+    subtotal_27784393296, subtotal_31810925136, subtotal_6562333536, subtotal_32314241616,
+    subtotal_36340773456, subtotal_4922491776, subtotal_8949023616, subtotal_34700931696,
+    subtotal_14049288576, subtotal_18075820416, subtotal_26647929216, subtotal_18579136896,
+    subtotal_22605668736, subtotal_10541740416, subtotal_27703714176, subtotal_31730246016,
+    subtotal_18626322816, subtotal_22652854656, subtotal_14584062336, subtotal_23156171136,
+    subtotal_27182702976, subtotal_9470103936, subtotal_13496635776, subtotal_30658609536,
+    subtotal_13999952256, subtotal_18026484096, subtotal_26616349056, subtotal_10040390016,
+    subtotal_18630254976, subtotal_22656786816, subtotal_31228895616, subtotal_23160103296,
+    subtotal_27186635136, subtotal_4955915136, subtotal_8982446976, subtotal_34734355056,
+    subtotal_14082711936, subtotal_18109243776, subtotal_23207289216, subtotal_27233821056,
+    subtotal_10575163776, subtotal_19165028736, subtotal_27737137536, subtotal_31763669376,
+    subtotal_9468016656, subtotal_13494548496, subtotal_22066657296, subtotal_30656522256,
+    subtotal_13997864976, subtotal_18024396816, subtotal_23122442256, subtotal_27148974096,
+    subtotal_6497330976, subtotal_32249239056, subtotal_36275770896, subtotal_14045050896,
+    subtotal_18071582736, subtotal_10002790416, subtotal_18574899216, subtotal_22601431056,
+    subtotal_31191296016, subtotal_14615336976, subtotal_23205201936, subtotal_27231733776,
+    subtotal_10573076496, subtotal_27735050256, subtotal_31761582096, subtotal_14048983056,
+    subtotal_18075514896, subtotal_26647623696, subtotal_18578831376, subtotal_22605363216,
+    subtotal_9501440016, subtotal_13527971856, subtotal_30689945616, subtotal_18626017296,
+    subtotal_22652549136, subtotal_14583756816, subtotal_23155865616, subtotal_27182397456,
+    subtotal_6530754336, subtotal_32282662416, subtotal_36309194256, subtotal_4890912576,
+    subtotal_8917444416, subtotal_34669352496, subtotal_9420760896, subtotal_13447292736,
+    subtotal_30627092016, subtotal_14084625936, subtotal_18111157776, subtotal_6031623456,
+    subtotal_23211422736, subtotal_27237954576, subtotal_35810063376, subtotal_27741271056,
+    subtotal_31767802896, subtotal_9537082896, subtotal_13563614736, subtotal_22153479696,
+    subtotal_27788456976, subtotal_31814988816, subtotal_6566397216, subtotal_23746196496,
+    subtotal_32318305296, subtotal_36344837136, subtotal_14049290256, subtotal_18075822096,
+    subtotal_26647930896, subtotal_18579138576, subtotal_22605670416, subtotal_10541742096,
+    subtotal_27703715856, subtotal_31730247696, subtotal_18626324496, subtotal_22652856336,
+    subtotal_14584064016, subtotal_23156172816, subtotal_27182704656, subtotal_9470105616,
+    subtotal_13496637456, subtotal_30658611216, subtotal_13999953936, subtotal_18026485776,
+    subtotal_26616350736, subtotal_6499419936, subtotal_32251328016, subtotal_36277859856,
+    subtotal_10040391696, subtotal_18630256656, subtotal_22656788496, subtotal_31228897296,
+    subtotal_23160104976, subtotal_27186636816, subtotal_14082713616, subtotal_18109245456,
+    subtotal_23207290896, subtotal_27233822736, subtotal_10575165456, subtotal_19165030416,
+    subtotal_27737139216, subtotal_31763671056, subtotal_4886726496, subtotal_8913258336,
+    subtotal_17485367136, subtotal_34665166416, subtotal_9416574816, subtotal_13443106656,
+    subtotal_18541152096, subtotal_22567683936, subtotal_31157618256, subtotal_9463760736,
+    subtotal_13490292576, subtotal_5421500256, subtotal_13993609056, subtotal_18020140896,
+    subtotal_35199940176, subtotal_18657474096, subtotal_22684005936, subtotal_10604471616,
+    subtotal_27784270896, subtotal_31810802736, subtotal_6562211136, subtotal_32314119216,
+    subtotal_36340651056, subtotal_9467692896, subtotal_13494224736, subtotal_22066333536,
+    subtotal_30656267856, subtotal_13997541216, subtotal_18024073056, subtotal_4920149856,
+    subtotal_8946681696, subtotal_34698589776, subtotal_14044727136, subtotal_18071258976,
+    subtotal_10002466656, subtotal_18574575456, subtotal_22601107296, subtotal_31191041616,
+    subtotal_14615151936, subtotal_23205086256, subtotal_27231618096, subtotal_10572891456,
+    subtotal_27734934576, subtotal_31761466416, subtotal_4888954176, subtotal_8915486016,
+    subtotal_26077529136, subtotal_34667394096, subtotal_9418802496, subtotal_13445334336,
+    subtotal_22035268656, subtotal_5459378976, subtotal_14049313296, subtotal_18075845136,
+    subtotal_26647953936, subtotal_35237818896, subtotal_18579161616, subtotal_22605693456,
+    subtotal_27703738896, subtotal_31730270736, subtotal_18626347536, subtotal_22652879376,
+    subtotal_5994152736, subtotal_14584087056, subtotal_23156195856, subtotal_27182727696,
+    subtotal_35772592656, subtotal_9535124496, subtotal_13561656336, subtotal_19196633616,
+    subtotal_27786498576, subtotal_31813030416, subtotal_6564438816, subtotal_15154373136,
+    subtotal_32316346896, subtotal_36342878736, subtotal_18630279696, subtotal_22656811536,
+    subtotal_31228920336, subtotal_23160128016, subtotal_27186659856, subtotal_5492802336,
+    subtotal_14082736656, subtotal_18109268496, subtotal_35271242256, subtotal_23207313936,
+    subtotal_27233845776, subtotal_19165053456, subtotal_27737162256, subtotal_31763694096,
+    subtotal_9468147216, subtotal_13494679056, subtotal_22066787856, subtotal_13997995536,
+    subtotal_18024527376, subtotal_6497461536, subtotal_23659504656, subtotal_32249369616,
+    subtotal_36275901456, subtotal_14045181456, subtotal_18071713296, subtotal_10002920976,
+    subtotal_18575029776, subtotal_22601561616, subtotal_27701826576, subtotal_31728358416,
+    subtotal_9503790096, subtotal_13530321936, subtotal_18630586896, subtotal_22657118736,
+    subtotal_31229227536, subtotal_23160435216, subtotal_27186967056, subtotal_6533104416,
+    subtotal_15123038736, subtotal_32285012496, subtotal_36311544336, subtotal_23207621136,
+    subtotal_27234152976, subtotal_19165360656, subtotal_27737469456, subtotal_31764001296,
+    subtotal_4891043136, subtotal_8917574976, subtotal_34669483056, subtotal_9420891456,
+    subtotal_13447423296, subtotal_22037357616, subtotal_30627222576, subtotal_5461467936,
+    subtotal_14051402256, subtotal_18077934096, subtotal_35239907856, subtotal_18581250576,
+    subtotal_22607782416, subtotal_31197647376, subtotal_6031754016, subtotal_14621688336,
+    subtotal_23211553296, subtotal_27238085136, subtotal_35810193936, subtotal_27741401616,
+    subtotal_31767933456, subtotal_9537213456, subtotal_13563745296, subtotal_18664010256,
+    subtotal_22690542096, subtotal_27788587536, subtotal_31815119376, subtotal_6566527776,
+    subtotal_15156462096, subtotal_23746327056, subtotal_32318435856, subtotal_36344967696]
+  decide
+
+/-- The 1,053,874 normalized piles give sixteen times that many linear stack orders. -/
+public theorem upper_sixteen : StampUpperBound 16 16861984 := by
+  exact Nat.le_of_eq (count_from_table 1 16 (by decide) (by decide) table
+    1053874 16861984 rfl normalized_count (by decide))
+
+end LeapsInBounds.Proofs.StampFoldingSixteen
