@@ -105,7 +105,7 @@ Read https://github.com/daniel-munro/leaps-in-bounds/blob/main/literature/README
 
 ## Citing
 
-See [how to cite Leaps in Bounds](https://leapsinbounds.org/about/#citing), or use "Cite this repository" on GitHub, which reads [`CITATION.cff`](CITATION.cff). [`.zenodo.json`](.zenodo.json) has the same details for Zenodo. For a particular bound, please also cite the paper or certificate it comes from.
+See [how to cite Leaps in Bounds](https://leapsinbounds.org/about/#citing), or use "Cite this repository" on GitHub, which reads [`CITATION.cff`](CITATION.cff). [`.zenodo.json`](.zenodo.json) has the same details for [Zenodo](https://doi.org/10.5281/zenodo.25587743), which archives each [release](https://github.com/daniel-munro/leaps-in-bounds/releases) with its own DOI. [`release.yml`](.github/workflows/release.yml) publishes one each month. For a particular bound, please also cite the paper or certificate it comes from.
 
 ## Related Projects
 

@@ -31,19 +31,22 @@ See the [latest discoveries, contributors and recent certificates]({{ site.baseu
 
 To cite Leaps in Bounds as a whole:
 
-> D. Munro and Leaps in Bounds contributors, Leaps in Bounds: progress on mathematical constants, {{ site.time | date: "%Y" }}. {{ site.url }} (data as of {{ site.time | date: "%Y-%m-%d" }}).
+> D. Munro and Leaps in Bounds contributors, Leaps in Bounds: progress on mathematical constants, {{ site.time | date: "%Y" }}. [doi:10.5281/zenodo.25587743](https://doi.org/10.5281/zenodo.25587743) (data as of {{ site.time | date: "%Y-%m-%d" }}).
 
 ```bibtex
 @misc{leapsinbounds,
   author = {Munro, Daniel and {Leaps in Bounds contributors}},
   title  = {Leaps in Bounds: progress on mathematical constants},
   year   = {{ "{" }}{{ site.time | date: "%Y" }}},
+  doi    = {10.5281/zenodo.25587743},
   url    = {https://leapsinbounds.org},
   note   = {Data as of {{ site.time | date: "%Y-%m-%d" }}}
 }
 ```
 
-The data changes often, so give the date you used it. For a particular bound, please also cite where it comes from: the paper, or the certificate and who submitted it, listed on the constant's page.
+This DOI is for all versions, and leads to the latest. The data changes often, so give the date you used it, or cite a fixed version: a snapshot is [released](https://github.com/daniel-munro/leaps-in-bounds/releases) each month, and has its own DOI [on Zenodo](https://doi.org/10.5281/zenodo.25587743).
+
+For a particular bound, please also cite where it comes from: the paper, or the certificate and who submitted it, listed on the constant's page.
 
 ## Related Projects
 
