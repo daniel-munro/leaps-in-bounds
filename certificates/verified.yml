@@ -28254,6 +28254,12 @@ snake-in-the-box-15-lower-11784:
   checker: 9734f0e74c5d371007739b2e257f48adb8a2d46b
   verified_by: daniel-munro
   date: '2026-12-23'
+snake-in-the-box-15-lower-11794:
+  sha256: 00b74c852eca807b14ff6084b35a9f09b18a150f4ad9c2e1a0728b584466914b
+  checker: d027ea710d9c06ac441355f38777e628e040fe40
+  verified_by: github-actions[bot]
+  date: '2026-12-25'
+  run: https://github.com/daniel-munro/leaps-in-bounds/actions/runs/51721754541
 snake-in-the-box-15-upper-16383:
   sha256: a3ee7da94fd2c29df982bfed2c656f6e8793b0fdf1f21d03b96becc8e9c2127b
   checker: b1e05da58eeb8977a6a230ce1005d1105ecfbcd2
