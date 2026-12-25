@@ -10604,6 +10604,12 @@ coil-in-the-box-15-lower-11742:
   checker: 9734f0e74c5d371007739b2e257f48adb8a2d46b
   verified_by: daniel-munro
   date: '2026-12-23'
+coil-in-the-box-15-lower-11752:
+  sha256: 4c0405e6488c38fba8ce6ca09e5de6c00761ebd7945e3a30de489ce213f7dbb3
+  checker: 21cbe90a6db0514fa6c0339c4dec1d7937512c87
+  verified_by: github-actions[bot]
+  date: '2026-12-25'
+  run: https://github.com/daniel-munro/leaps-in-bounds/actions/runs/51727113930
 coil-in-the-box-15-upper-15983:
   sha256: 40cfe8b357047850a5b568238d1c950c1d0d8cc25a5e2a7a36c7fcf732e598b2
   checker: 3edcd12a37300415820cc3867d3b261acbad6d40
