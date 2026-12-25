@@ -19511,6 +19511,12 @@ hadamard-maxdet-73-lower-178x18pow35x2pow72:
   checker: 0fd307473eedf2124bba711c71e999085b496928
   verified_by: daniel-munro
   date: '2026-12-15'
+hadamard-maxdet-73-lower-182x18pow35x2pow72:
+  sha256: 94705ec985b299a3a7e3a8363a48810eb13227b14158ce3a6cf8fe1750d3411d
+  checker: 9d7791a3a4c828bdd2a5a70db605adfaf7ec25b0
+  verified_by: github-actions[bot]
+  date: '2026-12-25'
+  run: https://github.com/daniel-munro/leaps-in-bounds/actions/runs/51690864939
 hadamard-maxdet-74-lower-1314x18pow35x2pow73:
   sha256: a6b98140005771fae27b49fe4bcab4c0ec11e97ae14b07d3d30c141c0254e0eb
   checker: d54b7175c581b5d780ae42c55d3852929b127d3d
