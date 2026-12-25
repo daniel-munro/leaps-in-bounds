@@ -1,0 +1,33 @@
+constant: coil-in-the-box-9
+bound: upper
+value: 242
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.CoilEdgeLP
+  theorem: LeapsInBounds.Proofs.CoilEdgeLP.coil_9_upper
+submitted_by: weiwenlan
+date: 2026-12-25
+notes: >-
+  New bound, from a linear program over the shell sizes and the edges between
+  shells. Besides the shell sizes y_m it records, for each edge between two
+  vertices x, y outside the coil, the shells of x and y and the number phi of
+  squares through the edge with all four corners outside the coil. The facts
+  used are pointwise: two local counting identities (F1 squares, squares with
+  two outside neighbours, phi), the bounds n-1-s(x)-s(y) <= phi <=
+  n-1-max(s(x),s(y)), the only outside neighbour of a vertex of Y_{n-1} lies in
+  an even shell below n-1, every vertex of Y_{n-2} has an F1 square, and if it
+  has exactly one then the fourth corner of the square through its two outside
+  neighbours is not on the coil. They are combined by discharging: each vertex
+  outside the coil gets an integer charge from a weight table, the edge terms
+  are antisymmetric and cancel in the sum, and a check decided by the Lean
+  kernel (decide +kernel) shows that every charge is nonnegative on every local
+  configuration the facts allow. Summing gives |S| <= 30464/125 (about 243.71),
+  hence c(9) <= 242 since a coil has even length; the floating-point LP optimum
+  is about 242.53. The star cut is not needed here. It improves the best bound
+  we found, 246, from Hashimoto 2026 (Section 4, Table 2). The shell LP and the
+  facts about Y_{n-1} and Y_{n-2} are from Hashimoto 2026 and Byrnes, Harley and
+  Spinu 2026; the star cut is due to Zemor and Hashimoto. The Lean framework
+  (HypercubeShell, HypercubeF1Cuts, HypercubeStarCut) is by pinetail-a; lemmas
+  that are private in HypercubeF1Cuts are restated in HypercubeEdgeShell with
+  pinetail-a's proofs. Found and proved by GitHub Copilot CLI (Claude Opus 5.5),
+  an AI agent, for weiwenlan, who submits it.
