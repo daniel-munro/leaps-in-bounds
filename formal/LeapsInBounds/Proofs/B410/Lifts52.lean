@@ -1,0 +1,46 @@
+import LeapsInBounds.Proofs.B410.Lifts
+
+namespace LeapsInBounds.Proofs.B410.Balance
+
+def liftRows52 : List (Lifted 5) := [
+  ⟨[
+    (88, ["/?_RYf,)XAaJ?-*E'9=H9[ZFoUh&re(67d92l=7DPRWpNE*T","31-Pd=cY/chWGt'#F<v]j,G)=b>g;aUu(FxgbF-4'^D_RE,U",
+      "5FQ?RNm>h67374V4l3#dZEe9X,NRP'MwVS]g0acO[mJ]8ha:","xS[E5U1xxa@oQ)>fmD()/Qb#uhG0`8nLHI<-lqu]=^>X+^Y>",
+      "TsEE<N@I-.QwVHJ?%qj-JeqY18X(^'80&%*7/[e+TN17cuvg","DHBcc;(xKV:Wm0IF0,?TQw.rBqs72HAK+[`/u38$`^SeJ:<q",
+      "qtJdMpBDFDw=+<>*l];DrL['m792NAtWxwk+*YZ&D]`POQ)A","E.kOJ5jeo$&,X^o[3NVwQAEM8Aqxo?>02Yw<s,mSH4Bf=ME8",
+      "WZgDT]tlAAvV<?8Qu]%s5(aOOWp*LBf'Am:ZPuAf:#,7@B+Y","pFL3gbCvBn,tQv;@bEb0FP>*TW`Q1jL(RldAk9Do/)S9'^TY",
+      "OTV5wqI<D7in%C(#?3qT4F'Sga.>u#t/vpHje92p8f.8*l5F","r5bmYH.QR,aIs7j*=Z>'a=>lmCLxZoH+A`i>9K8Mtq1,YqU:",
+      "nC7<$x8@=k0p)Wo%mg0HfEXnU8HM(?[I+&[daY^@9>q3RuQ&",")dX`hw7K0&FTIwo03vrBR7qgDhA2[Rf9/<YYUb8SLe]uT:dB","'qnjx$X4"]),
+    (70, ["_o7@cV_cu&;pYF-6VhKC4F8'eWE%rm;6q.%pN0d=I],'o1DS","QUZ4<4lx$EUkedqgw3@tgSiQ92Wj9q`M&Zxmmx8XEt8xZ*of",
+      "Zd82w0JurmpeUY5o%Xx4k(^NR#e)P#D0V(>UDWsF$lZS18AW",":/fV>7kiqi]9h;85#Ku88ZuRxIjM$&r6h=L[QcTbAH`0$>&W",
+      "C<CLMS3eZ0hYx7r4@:)g-(BcBhhx9P1lgJQx>kd9L9r^6l7&","I``.6P7vro3G*Gu'VnS0360b`2&Ca9u?TcBj:9:@Q0v[UXRF",
+      "LE%G@+e-M:/JQx.mc5X5Z7GjkSO)I:3Ka_Y#;>*duF-HGQHv","NApvBoF[,+JhY@eA]#/P+=i<9PoNH9R9Mc;2bB8Ulw*sJt<A",
+      "2_J]Xr,sR#IxcP%%?pQAD*A+8[NO5)wB(vHXY.g%um#*6-t;","g^Fk+/sMP+%Qd/#%dg7.I(Gl>ILVKsq4>nWt+tS3O$:Vn/CU",
+      "pkC0r-4l&'oHc<pvq,@T`4o.20*D^i1I/>B#VvsXr=j^MZ)]","/vu#`F/LQ+C(4Ik8@uL@GoX5l'w)%=wf8#f/`>nVnLGdN@sh",
+      "u^K8]bgf[*4(xW8bPkw/ieR5Yer[rv8;:UjC3w82je]@w:MD","(s4*p@*6g2tDUgir(w+>-SGx@nEU*"]),
+    (85, [">`ZnA9(Sqp?F_wB'l^:<Q.*XDEDWNVG]W,W<fwfB%ncIo_*i","A=FU<ZbNK_-IHC3a+X<?iD03O>'n[Js]Tc;[2P6YWG=o;Ohr",
+      ",F1mCvjD#*17+.)3uRSCix,]6bAjg'u.F87P<N[MvmX'Tgb;","_t=L$UrvNNpn4=]tiPbrmP%,wFaC>1+R0FjkR;,'m=XAk1o+",
+      ">qUOSOSu@c3II.*Ll3inAaxgb-N*6il'1/-[r]-I[RXfuD+5","Sg?3Z,1Cahg7oBl_](3aUi9jZe'aWJiko/K(S_=xv7C68PtP",
+      "&/-kQU/Fd*('=RDWnmnnTLYWeT>s03/L5w]$->e2JJ1R5h3o","@1%L>gRu+Q4EYVc9Qi"])],
+    by decide +kernel⟩,
+  ⟨[
+    (121, ["&6ec?)MED,Yd7tdcf9f3x*$^A(=X*rmnX`&UEmo6rQo[>t/a","U[5B)9gA)v8,qAI<A`'ALk1NI&S:%PbIbdt3)QEO)9WQBZ59",
+      ">EZ[B+EddB&^(1)ig5Lgve'`iklG9[-$6R)hW%4bH(l4Ac($","BnlA@RsFtn?E=uG+G+*1j>7CRHSo@x]w-H+2dG^*EV4BgH_i",
+      "dO*Q%qq)2lN5BTj?q`R;3uK#(kwZo;1hQ@@SBCb-eOTYk3n2","fY5hhexJt[J#Pkxjcef>+0f-)v8102awvM5ZF0+hKxFh`O])",
+      "W7l0R;XTr,V]MrBMFo()E>&eQADNOGCeTkbc65A;P6b<Ru-2","FF=cUnHIhmsQJ`iCHI80L]f$BaWBK;InP_=s`N/wQqC(NomJ",
+      "%CBm]-p<f4b0aA=_c:(82<.:;t#'rELHvpq/i8Wk[S[IRm%k","ddF$N=ZC@w[fLR[wVae?GTPPlGs.pEE1.x0q@C5xU:oqOQgj",
+      "ZYpc$dGd+PT[?a0*s(&QjNvr69:Gg_t/](6fwP`N+3k2,:><","Sn3Jpp6IXWN)mc>*.vW[1Nwd.YB&XPuIbZj"]),
+    (123, ["'3um%cP/9qVu(.iPA;jSxcg4LD:5gTj.YqwDZ.J-ln@TOv4a","7IVuN*#<2w8n;Tr+w`8gtR.trdfBlTf5s?GcB$q*2wsRU-Gn",
+      "#nWu9K;d[R-WI?(kC)%E&#nu;gM&8fNCt:sQ/;*H%st9]Q[/","I]Bj)Fg7+?HvrZQM)tEn)*CLQ6F//[Hb?Hd22lx@hnr&Fi*/",
+      "wnXRvDx`eWIi4ev(GvTS3Ihl/#aqHCCN*ru$9_C'&`,,9eEV",":/tqgLvDSNoK-`gYi5'ua%bGw:_NBdC?*jH*(lYvO:k$;u6$",
+      "a3I8AB:x9:+3_diG7B_X9e8WB_5KacZI>?]`A:(`pe`iuKrr","_e3q]A[Ja_-[M<.6S[1V5#e;n=$APJQ*tRIkhB2704qEr>k8",
+      "fRJOK[x]YxIw$2+G@F.jD'OH12J`BK_c(qFwiG5?8=M$WRbq","h[ej.@&KcRu9ciC6/wfh_Th4f+Xp@gM:dTTIx6G;@NmLRp0W",
+      "C-fB8l[Qr8F]mPJ6kBc`&Drg$e#wE'HrqXKq,I;eZJZZf/H.","YN;86pGp$i)nOOwH^c:x(v?)*?AusKS%;jTmC>j_U14:`QBs",
+      "R?p6MPSo53c7?jDq04j6isXP-pgBMujDqJqbnf1]k_HE.::M","Fg,NmPh?M]f(`H]+*jo%Y"]),
+    (73, [".lDJi+Otv[M<@fh5(3D6YP6'T?ms1h[i?h=:4[o12u61L*B@","aI49ttQRs(co0M[)Z>cmK?Mq7H^7Op7ruKa-A1rR@4DCF(av",
+      ">jd$.tPu1b*a3X05]uoQ$6*6X8v<sZ@Ac]ia+h/%0Ur[Pm>3","sSSJJgR;2Jixf5w3hK*dZ;0=Q+w(IVM71e%SZSM4^>^lub2b",
+      "M8ABnm*XKBlcKUUFlt`:_EE:^uW`Rg=0twI'g(Mw/-V]=pA/","17Ew59YZ;IwDO#WK0[-vh*2eS;/axm6=HelFA#j3g:)F`&WI",
+      "H60kV_i5i9e,?RKD-TRXC&8GG$_BUA'Yq([o?aBk*[lVtWL3",".[Q3>'d-aA4#I3ro^E>xx(SnQ.ah2J*G?J>_<hbS:_G0=?uX",
+      "Y,h?S3jWYNmBx:KJenjxRc7:m4qgNQBJ28F`;TrF'WN?k=g,","II6FP5V7,[@=/ddk(E$)8=pAjj"]),
+    (32, ["$9a7fn?Q@4HpSG;a_ci<K@VU(Cqms]j-LJ%b`9X"])],
+    by decide +kernel⟩]
