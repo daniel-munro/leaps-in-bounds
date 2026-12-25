@@ -1,0 +1,10 @@
+constant: coil-in-the-box-12
+bound: lower
+value: 1484
+kind: witness
+witness:
+  format: transitions
+  file: coil-in-the-box-12-lower-1484.txt
+submitted_by: pinetail-a
+date: 2026-12-25
+notes: "Derived from the public coil-in-the-box-12 lower bound in leaps-in-bounds (preserving CC BY 4.0 attribution to Seyed Rastin Aydin / Claude Opus 5.6 and Tessera868 where applicable), improved via L4 GPU from-scratch Q9 topology restart and deep simulated annealing."
