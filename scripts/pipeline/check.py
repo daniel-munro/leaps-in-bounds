@@ -25,7 +25,7 @@ from certificates import CertificateError, certificate_status, check_lean, evide
 from verify_certificates import run_witness
 
 from .github import conflict_message, git, merge_commit
-from .rules import Facts, check_rules, shorten
+from .rules import Facts, check_rules, shorten, shorten_output
 
 SCRIPTS = pathlib.Path(__file__).resolve().parent.parent
 
@@ -108,7 +108,7 @@ def check(
         # Out of time, without a tool or stopped by the sandbox isn't the
         # contributor's to fix
         ours = any(text in error.lower() for text in ("needs a sandbox", "took more than", "read-only file system"))
-        facts.add("hold" if ours else "ask", f"`{cert_id}` didn't pass its check:\n\n```\n{shorten(error)}\n```")
+        facts.add("hold" if ours else "ask", f"`{cert_id}` didn't pass its check:\n\n```\n{shorten_output(error)}\n```")
     return facts, verified, warnings
 
 

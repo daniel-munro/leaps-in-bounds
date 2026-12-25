@@ -18,7 +18,7 @@ from .decide import MAX_ASKS, Conversation, Decision, decide
 from .github import git, merge_commit
 from .queue import PullRequest, waits_for
 from .review import shorten_diff
-from .rules import Facts, check_rules
+from .rules import Facts, check_rules, shorten_output
 
 UTC = datetime.timezone.utc
 NOW = datetime.datetime(2026, 12, 23, 12, tzinfo=UTC)
@@ -299,6 +299,26 @@ class Verify(unittest.TestCase):
             (proofs / "B.lean").write_text("import Archive.Sensitivity\nimport LeapsInBounds.Proofs.Archive.C\n")
             with mock.patch.object(lean, "FORMAL_DIR", pathlib.Path(tmp)):
                 self.assertEqual(lean.uncached_imports(), ["Archive.Sensitivity", "Counterexamples.Phillips"])
+
+    def test_shorten_output(self):
+        def built(n, *messages):
+            return "\n".join([f"⚠ [{n}/200] Built LeapsInBounds.Proofs.M{n} (1.8s)", *messages, ""])
+
+        noise = [
+            f"warning: LeapsInBounds/Proofs/M.lean: imports `Mathlib.M{i}` from package `mathlib`, which is designed "
+            "for use with the module system; consider adding `module` to the start of this file" for i in range(6)
+        ]
+        failure = "✖ [150/200] Building Mathlib.X (14ms)\nerror: read-only file system (error code: 30)\n"
+        summary = "Some required targets logged failures:\n- Mathlib.X\nerror: build failed\n"
+        other = built(100, "warning: A.lean:1:0: unused variable `x`")
+        output = (
+            "lake build failed:\n" + "".join(built(n, *noise) for n in range(50)) + other + failure
+            + "".join(built(n, *noise) for n in range(151, 199)) + summary
+        )
+        self.assertEqual(shorten_output(output), "lake build failed:\n" + other + failure + summary)
+        shown = shorten_output("first\n" + "x" * 50_000 + "\nlast")
+        self.assertLess(len(shown), 3100)
+        self.assertTrue(shown.startswith("first\n") and shown.endswith("\nlast"))
 
     def test_whose_failure(self):
         for error, action in [

@@ -118,6 +118,22 @@ def shorten(text: str, limit: int = 1500) -> str:
     return text if len(text) <= limit else text[:limit] + " …"
 
 
+# Lake's warnings that a file doesn't use the module system, one for each of
+# its imports from Mathlib
+MODULE_WARNING = re.compile(r"^warning: .*designed for use with the module system.*\n?", re.MULTILINE)
+# The heading of a module that built with warnings, if no message is left under it
+EMPTY_HEADING = re.compile(
+    r"^⚠ \[\d+/\d+\] .*(?:\n(?=\S \[\d+/\d+\] |Some required targets |error: build failed)|\n?\Z)", re.MULTILINE
+)
+
+
+def shorten_output(text: str, start: int = 1000, end: int = 2000) -> str:
+    """Cut a checker's output short, keeping its end too, where the error often
+    is, and leaving out warnings that would crowd it out."""
+    text = EMPTY_HEADING.sub("", MODULE_WARNING.sub("", text))
+    return text if len(text) <= start + end else f"{text[:start]}\n[…]\n{text[-end:]}"
+
+
 def check_paths(facts: Facts, changed: list[Change], base: pathlib.Path, merged: pathlib.Path) -> None:
     kinds = set()
     other, families, scripts = [], [], []
