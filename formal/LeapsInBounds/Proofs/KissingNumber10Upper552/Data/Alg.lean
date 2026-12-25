@@ -1,12 +1,5 @@
 
-import Mathlib.Basic.Real.Basic
-import Mathlib.Algebra.BigOperators.Fin
-import Mathlib.Data.Rat.Cast.Order
-import Mathlib.Tactic.Ring
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.NormNum
-import Mathlib.Tactic.Push
+import LeapsInBounds.Proofs.KissingNumber10Upper552.Imports
 
 /-!
 # Dense polynomial arithmetic with a verified evaluation map

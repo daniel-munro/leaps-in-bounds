@@ -1,4 +1,9 @@
-import Mathlib
+import LeapsInBounds.Proofs.KissingNumber10Upper552.Imports
+set_option linter.deprecated false
+set_option linter.unusedVariables false
+set_option linter.unusedSimpArgs false
+set_option linter.unusedTactic false
+set_option linter.unreachableTactic false
 namespace LeapsInBounds.Proofs.KissingNumber10Upper552.Cover
 open Finset
 def packF (V : ℕ) (f : ℕ → ℕ) (N : ℕ) : ℕ := ∑ φ ∈ range N, f φ * 2 ^ (φ * V)

@@ -1,5 +1,10 @@
 import LeapsInBounds.Proofs.KissingNumber10Upper552.Cover.RootDefs
 import LeapsInBounds.Proofs.KissingNumber10Upper552.Cover.Cube
+set_option linter.deprecated false
+set_option linter.unusedVariables false
+set_option linter.unusedSimpArgs false
+set_option linter.unusedTactic false
+set_option linter.unreachableTactic false
 namespace LeapsInBounds.Proofs.KissingNumber10Upper552.Cover
 open Finset
 theorem sumZ_eq (f : ℕ → ℤ) (n : ℕ) : sumZ f n = ∑ i ∈ range n, f i := by
@@ -24,7 +29,7 @@ theorem Wt_mul (m i j : ℕ) (hj : j ≤ m) :
     rw [h2]
     have h3 : m.choose j * j.factorial * (m - j).factorial = m.factorial := Nat.choose_mul_factorial_mul_factorial hj
     rw [← h3]; push_cast; ring
-  · push_neg at h; rw [Nat.choose_eq_zero_of_lt h]; simp
+  · push Not at h; rw [Nat.choose_eq_zero_of_lt h]; simp
 theorem mono_W (m j : ℕ) (hj : j ≤ m) (s : ℝ) :
     s ^ j = ∑ i ∈ range (m + 1), ((Wt m i j : ℝ) / m.factorial) * bb m i s := by
   have hc : (0 : ℝ) < m.choose j := by exact_mod_cast Nat.choose_pos hj

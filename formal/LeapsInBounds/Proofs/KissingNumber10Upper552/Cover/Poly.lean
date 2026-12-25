@@ -1,4 +1,4 @@
-import Mathlib
+import LeapsInBounds.Proofs.KissingNumber10Upper552.Imports
 namespace LeapsInBounds.Proofs.KissingNumber10Upper552.Cover
 abbrev IPoly1 := List Int
 abbrev IPoly2 := List IPoly1

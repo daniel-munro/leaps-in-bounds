@@ -1,4 +1,4 @@
-import Mathlib
+import LeapsInBounds.Proofs.KissingNumber10Upper552.Imports
 namespace LeapsInBounds.Proofs.KissingNumber10Upper552.Cover
 open Finset
 noncomputable def bb (m i : ℕ) (s : ℝ) : ℝ := (m.choose i : ℝ) * s ^ i * (1 - s) ^ (m - i)

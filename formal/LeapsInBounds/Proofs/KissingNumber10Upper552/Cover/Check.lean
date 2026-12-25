@@ -1,4 +1,9 @@
 import LeapsInBounds.Proofs.KissingNumber10Upper552.Cover.Root
+set_option linter.deprecated false
+set_option linter.unusedVariables false
+set_option linter.unusedSimpArgs false
+set_option linter.unusedTactic false
+set_option linter.unreachableTactic false
 namespace LeapsInBounds.Proofs.KissingNumber10Upper552.Cover
 open Finset
 structure Par where
@@ -121,7 +126,7 @@ theorem inBox1_split (c l : ℕ) (p : ℝ) (h : InBox1 c l p) :
       · exact Or.inr ⟨hp, by rw [hc]⟩
     · rw [e2]; exact hm
   · right
-    push_neg at hm
+    push Not at hm
     refine ⟨hm, Or.inl (by rw [e3]; exact hm), by rw [e4]; exact h2⟩
 theorem inBox_split (P : Par) (a : ℕ) (ha : a < 3) (s : St) (x y z : ℝ) (h : InBox s x y z) :
     InBox (chL P a s) x y z ∨ InBox (chR P a s) x y z := by
@@ -171,26 +176,26 @@ theorem skip_sound (s : St) (h : skipOK s = true) (x y z : ℝ) (hb : InBox s x 
     rwa [le_div_iff₀ (by positivity)] at h
   rcases h with ((((h | h) | h) | h) | h) | h
   · have hc : 0 < s.c0 := by
-      by_contra hc; push_neg at hc; have : s.c0 = 0 := by omega
+      by_contra hc; push Not at hc; have : s.c0 = 0 := by omega
       rw [this] at h; have : 0 < 2 ^ s.l0 := Nat.two_pow_pos _; omega
     have a1 := lowc _ _ _ hx1 hc
     have a2 : (3 : ℝ) * 2 ^ s.l0 ≤ 4 * s.c0 := by exact_mod_cast h
     nlinarith
   · have hc : 0 < s.c1 := by
-      by_contra hc; push_neg at hc; have : s.c1 = 0 := by omega
+      by_contra hc; push Not at hc; have : s.c1 = 0 := by omega
       rw [this] at h; have : 0 < 2 ^ s.l1 := Nat.two_pow_pos _; omega
     have a1 := lowc _ _ _ hy1 hc
     have a2 : (3 : ℝ) * 2 ^ s.l1 ≤ 4 * s.c1 := by exact_mod_cast h
     nlinarith
   · have hc : 0 < s.c2 := by
-      by_contra hc; push_neg at hc; have : s.c2 = 0 := by omega
+      by_contra hc; push Not at hc; have : s.c2 = 0 := by omega
       rw [this] at h; have : 0 < 2 ^ s.l2 := Nat.two_pow_pos _; omega
     have a1 := lowc _ _ _ hz1 hc
     have a2 : (3 : ℝ) * 2 ^ s.l2 ≤ 4 * s.c2 := by exact_mod_cast h
     nlinarith
   ·
     have hc : 0 < s.c0 := by
-      by_contra hc; push_neg at hc; have : s.c0 = 0 := by omega
+      by_contra hc; push Not at hc; have : s.c0 = 0 := by omega
       rw [this] at h; have : 0 < 2 ^ s.l0 := Nat.two_pow_pos _; simp at h <;> omega
     have a1 := lowc _ _ _ hx1 hc
     have a2 := upc _ _ _ hy2
@@ -200,7 +205,7 @@ theorem skip_sound (s : St) (h : skipOK s = true) (x y z : ℝ) (hb : InBox s x 
     have b3 : x * (2 ^ s.l0 * 2 ^ s.l1) ≤ y * (2 ^ s.l0 * 2 ^ s.l1) := mul_le_mul_of_nonneg_right dxy (by positivity)
     nlinarith
   · have hc : 0 < s.c1 := by
-      by_contra hc; push_neg at hc; have : s.c1 = 0 := by omega
+      by_contra hc; push Not at hc; have : s.c1 = 0 := by omega
       rw [this] at h; have : 0 < 2 ^ s.l1 := Nat.two_pow_pos _; simp at h <;> omega
     have a1 := lowc _ _ _ hy1 hc
     have a2 := upc _ _ _ hz2
@@ -210,7 +215,7 @@ theorem skip_sound (s : St) (h : skipOK s = true) (x y z : ℝ) (hb : InBox s x 
     have b3 : y * (2 ^ s.l1 * 2 ^ s.l2) ≤ z * (2 ^ s.l1 * 2 ^ s.l2) := mul_le_mul_of_nonneg_right dyz (by positivity)
     nlinarith
   · have hc : 0 < s.c0 := by
-      by_contra hc; push_neg at hc; have : s.c0 = 0 := by omega
+      by_contra hc; push Not at hc; have : s.c0 = 0 := by omega
       rw [this] at h; have : 0 < 2 ^ s.l0 := Nat.two_pow_pos _; simp at h <;> omega
     have a1 := lowc _ _ _ hx1 hc
     have a2 := upc _ _ _ hz2

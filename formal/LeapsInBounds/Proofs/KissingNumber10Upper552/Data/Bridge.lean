@@ -226,7 +226,7 @@ theorem a10_nonneg : ∀ l, l ≤ 2 * 21 → 0 ≤ a10 l := by
   exact_mod_cast this
 
 theorem D10_nonneg : ∀ k, k ≤ 21 → ∀ c : Fin 22, 0 ≤ D10 k c :=
-  fun k _ c => div_nonneg (Nat.cast_nonneg _) (Nat.cast_nonneg _)
+  fun _ _ _ => div_nonneg (Nat.cast_nonneg _) (Nat.cast_nonneg _)
 
 theorem b_facts : 0 ≤ b00 ∧ 0 ≤ b11 ∧ b01 ^ 2 ≤ b00 * b11 := by
   have h := of_decide_eq_true b_check

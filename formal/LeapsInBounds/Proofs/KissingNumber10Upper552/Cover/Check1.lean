@@ -1,4 +1,9 @@
 import LeapsInBounds.Proofs.KissingNumber10Upper552.Cover.Check
+set_option linter.deprecated false
+set_option linter.unusedVariables false
+set_option linter.unusedSimpArgs false
+set_option linter.unusedTactic false
+set_option linter.unreachableTactic false
 namespace LeapsInBounds.Proofs.KissingNumber10Upper552.Cover
 open Finset
 structure St1 where
@@ -27,7 +32,7 @@ theorem chk1_sound (P : Par) (hP : P.ok = true) (q : IPoly1) : ∀ (T : Tr1) (s 
     simp only [decide_eq_true_eq] at h
     obtain ⟨h1, _⟩ := hb
     have hc : 0 < s.c := by
-      by_contra hc; push_neg at hc; have : s.c = 0 := by omega
+      by_contra hc; push Not at hc; have : s.c = 0 := by omega
       rw [this] at h; have : 0 < 2 ^ s.l := Nat.two_pow_pos _; omega
     have p0 : (0 : ℝ) < 2 ^ s.l := by positivity
     have a1 : (s.c : ℝ) < x * 2 ^ s.l := by

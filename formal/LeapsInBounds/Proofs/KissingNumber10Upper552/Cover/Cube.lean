@@ -1,5 +1,10 @@
 import LeapsInBounds.Proofs.KissingNumber10Upper552.Cover.Split
 import LeapsInBounds.Proofs.KissingNumber10Upper552.Cover.Bern
+set_option linter.deprecated false
+set_option linter.unusedVariables false
+set_option linter.unusedSimpArgs false
+set_option linter.unusedTactic false
+set_option linter.unreachableTactic false
 namespace LeapsInBounds.Proofs.KissingNumber10Upper552.Cover
 open Finset
 structure Lay where
