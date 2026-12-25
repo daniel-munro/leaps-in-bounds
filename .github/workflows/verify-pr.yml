@@ -115,7 +115,8 @@ jobs:
           APPROVED: ${{ needs.receive.outputs.approved }}
         run: |
           git fetch --quiet origin "pull/$NUMBER/head"
-          python -m pipeline.check --head "$HEAD" --author "$AUTHOR" --received "$RECEIVED" \
+          # One at a time: checking a large graph can take half of the runner's memory
+          python -m pipeline.check --head "$HEAD" --author "$AUTHOR" --received "$RECEIVED" --jobs 1 \
             ${APPROVED:+--approved} --worktree "$RUNNER_TEMP/merged" --output checks.json
 
       - uses: actions/upload-artifact@v7
