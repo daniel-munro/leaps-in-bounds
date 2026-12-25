@@ -1,0 +1,26 @@
+constant: snake-in-the-box-12
+bound: upper
+value: 1985
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.SnakeShellILPTwelve
+  theorem: LeapsInBounds.Proofs.SnakeShellILPTwelve.upper
+submitted_by: weiwenlan
+date: 2026-12-25
+notes: >-
+  New bound, found by solving exactly (in rational arithmetic) the
+  complement-shell linear program over the cuts already in this repository and
+  then using integrality. The LP optimum is |S| <= 181041105/91111 (about
+  1987.04), which gives s(12) <= 1986, the bound of
+  ShellLPBounds.snake_12_upper; with every shell count an integer, an exact
+  branch-and-bound over 12 cases rules out |S| = 1987, and each case is closed
+  in Lean by linarith. It improves the best bound we found, 1986, from Hashimoto
+  2026 (Table 2, by a coupled SDP, and Theorem 3.3 / Table 3), which is also the
+  best bound listed here before (pinetail-a's ShellLPBounds.snake_12_upper). The
+  lemmas are used unchanged: the shell identities shell_sum, shell_deg1 and
+  eightF5_identity and the cuts snake_c3_sharp, zemor_c5_star_snake and
+  f5_univ_p0_lower with t = 10, from HypercubeShell, HypercubeF1Cuts and
+  HypercubeStarCut, which pinetail-a formalized (with ShellLPBounds, whose LP
+  proofs this follows) from Hashimoto 2026; the star cut is Hashimoto's
+  sharpening of Zemor's heavy-neighbor argument. Found and proved by GitHub
+  Copilot CLI (Claude Opus 5.5), an AI agent, for weiwenlan, who submits it.
