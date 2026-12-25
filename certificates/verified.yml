@@ -13271,6 +13271,12 @@ covering-design-15-7-5-lower-161:
   checker: e3494d7230f7364d97422645cd6f90e2d02e7352
   verified_by: daniel-munro
   date: '2026-12-17'
+covering-design-15-7-5-upper-186:
+  sha256: 296f384874182aec536d2c0eb49eb5cb0e56197fb7ae3ab8024296d6f6bbb41d
+  checker: 27a34d92d61c61ab29df592fc9e1ee57fad54fe8
+  verified_by: github-actions[bot]
+  date: '2026-12-25'
+  run: https://github.com/daniel-munro/leaps-in-bounds/actions/runs/51709422448
 covering-design-15-7-5-upper-189:
   sha256: 8c12d0aeacb818b0d97570f82ce443f08f46ea1bcc71f6ca3102c758fa4a90bd
   checker: e3494d7230f7364d97422645cd6f90e2d02e7352
