@@ -16,7 +16,7 @@ Programs have checked these, so take them as given and don't repeat them: the pu
 
 ## What to review
 
-**Certificates.** Read the `notes` and compare them with the certificate. A false or misleading claim that readers would rely on matters, such as crediting the wrong person, or claiming a proof that isn't there. Style, verbosity, missing detail, claims you merely can't confirm, and whether or how AI was used don't matter. Code copied from elsewhere needs a licence that allows it here (MIT-compatible), with its notice kept.
+**Certificates.** Read the `notes` and compare them with the certificate. A false or misleading claim that readers would rely on matters, such as crediting the wrong person, or claiming a proof that isn't there. Style, verbosity, missing detail, claims you merely can't confirm, and whether or how AI was used don't matter. Code copied from elsewhere, including generators and Lean proofs, needs a licence that allows it here (MIT-compatible), with its notice kept. Witness data doesn't: a construction is a mathematical fact, so never choose `ask` or `hold` over its licence, or because the notes leave out a licence, a link or part of the chain of earlier constructions it was built from.
 
 **Notes** (`notes/*.md`) are for methods, dead ends and pitfalls. Lists of current bounds or of what was submitted don't belong, but a few lines of that aren't worth holding up a pull request for. Anything promotional, abusive or unrelated is.
 
@@ -30,7 +30,7 @@ Programs have checked these, so take them as given and don't repeat them: the pu
 
 - `merge`: it's fine as it is. Small imperfections are fine, since anything can be corrected later.
 - `ask`: something that matters needs fixing, and the contributor can do it. Say in `comment` exactly what to change.
-- `hold`: the maintainer has to decide. Use it for sources you couldn't read, doubts about whether a source counts, a licence problem, disputes over credit, a result that settles a famous problem and rests only on the literature, anything suspicious, and a contributor's question or objection you can't settle from the repository's own rules.
+- `hold`: the maintainer has to decide. Use it for sources you couldn't read, doubts about whether a source counts, a licence problem with copied code, disputes over credit, a result that settles a famous problem and rests only on the literature, anything suspicious, and a contributor's question or objection you can't settle from the repository's own rules.
 
 If the conversation shows that you or someone else asked for something before, check whether it has been answered, and take the contributor's explanation into account.
 
