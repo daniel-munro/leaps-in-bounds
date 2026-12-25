@@ -10605,6 +10605,12 @@ coil-in-the-box-14-lower-5876:
   checker: 9734f0e74c5d371007739b2e257f48adb8a2d46b
   verified_by: daniel-munro
   date: '2026-12-23'
+coil-in-the-box-14-upper-7966:
+  sha256: 9550892bfcf086f7f00c68c52cb1fc198f5ef782ba25fd7aa473d131dc0f87a6
+  checker: 13413748f0c370c622776eaca9eeb4c303edf672
+  verified_by: github-actions[bot]
+  date: '2026-12-25'
+  run: https://github.com/daniel-munro/leaps-in-bounds/actions/runs/51783833550
 coil-in-the-box-14-upper-7978:
   sha256: 5b08d797ae6b80e505b3d2546727d7b6fb85c98f694af8f3c7a4172fcbc69e2b
   checker: 3edcd12a37300415820cc3867d3b261acbad6d40
@@ -10622,6 +10628,12 @@ coil-in-the-box-15-lower-11752:
   verified_by: github-actions[bot]
   date: '2026-12-25'
   run: https://github.com/daniel-munro/leaps-in-bounds/actions/runs/51727113930
+coil-in-the-box-15-upper-15962:
+  sha256: d36531062dcf2e5e5c2c3128ef5ec0f2cfd0590d7b92836298821a655cf5e7fa
+  checker: 13413748f0c370c622776eaca9eeb4c303edf672
+  verified_by: github-actions[bot]
+  date: '2026-12-25'
+  run: https://github.com/daniel-munro/leaps-in-bounds/actions/runs/51783833550
 coil-in-the-box-15-upper-15983:
   sha256: 40cfe8b357047850a5b568238d1c950c1d0d8cc25a5e2a7a36c7fcf732e598b2
   checker: 3edcd12a37300415820cc3867d3b261acbad6d40
