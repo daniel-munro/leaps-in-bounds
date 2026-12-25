@@ -114,11 +114,15 @@ def build_proofs(modules: list[str]) -> str | None:
 
     Modules that Mathlib's cache lacks are also built first, since they're
     compiled into Mathlib's directory, which the sandbox can't write to. They
-    are Mathlib's own code, not the submission's."""
+    are Mathlib's own code, not the submission's. So is Mathlib itself, even
+    though it's cached: if any of its `.hash` files are missing, Lake writes
+    them when it first uses the module."""
     statements = sorted(
         f"LeapsInBounds.Statements.{path.stem}" for path in (FORMAL_DIR / "LeapsInBounds/Statements").glob("*.lean")
     )
-    result = subprocess.run(["lake", "build", *statements, *uncached_imports()], cwd=FORMAL_DIR, capture_output=True, text=True)
+    result = subprocess.run(
+        ["lake", "build", "Mathlib", *statements, *uncached_imports()], cwd=FORMAL_DIR, capture_output=True, text=True
+    )
     if result.returncode != 0:
         return result.stdout + result.stderr
     formal = FORMAL_DIR.resolve()
