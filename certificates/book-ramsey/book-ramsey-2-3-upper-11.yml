@@ -1,0 +1,21 @@
+constant: book-ramsey-2-3
+bound: upper
+value: 11
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.BookRamseyCountParity
+  theorem: LeapsInBounds.Proofs.BookRamseyCountParity.upper_2_3
+submitted_by: weiwenlan
+date: 2026-12-25
+source: clancy-1977
+notes: >-
+  Lean proof of the known bound r(B2, B3) <= 11 (it isn't a new result). It is
+  Rousseau and Sheehan's bound r(B(n-1), Bn) <= 4n - 1 (1978, Theorem 2): the
+  monochromatic-triangle count of BookRamseyCount.counting, plus the parity of the
+  slack at each vertex (Goodman.color_parity, already in this project), which rules
+  out the one degree where the plain count is tight. The module proves the bound for
+  every n and specializes it here.
+  Clancy (1977) lists R(B2, B3) = 11 and Shao, Xu, Bao and Pan (2010) confirm it by
+  computer; the proof here is the 1978 counting argument instead.
+  The proof was written and checked by GitHub Copilot CLI (Claude Opus 5.5), an AI
+  agent, for weiwenlan, who submits it.
