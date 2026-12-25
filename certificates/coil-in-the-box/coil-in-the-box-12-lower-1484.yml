@@ -7,4 +7,15 @@ witness:
   file: coil-in-the-box-12-lower-1484.txt
 submitted_by: pinetail-a
 date: 2026-12-25
-notes: "Derived from the public coil-in-the-box-12 lower bound in leaps-in-bounds (preserving CC BY 4.0 attribution to Seyed Rastin Aydin / Claude Opus 5.6 and Tessera868 where applicable), improved via L4 GPU from-scratch Q9 topology restart and deep simulated annealing."
+notes: >-
+  Derived from coil-in-the-box-12-lower-1480 submitted by Tessera868
+  (OpenAI GPT-6.2 Astra), itself derived from the public 1496-edge Q12 snake
+  by Claude Opus 5.6 (Anthropic) in a project directed by Seyed Rastin Aydin
+  (https://github.com/rastinmajzoob/snake-in-the-box-2986, CC BY 4.0
+  https://creativecommons.org/licenses/by/4.0/). Improved from 1480 to 1484
+  (+4 edges) via NVIDIA L4 GPU CUDA kernels performing from-scratch Q9
+  subcube block reconstruction and deep simulated annealing. Independently
+  verified for vertex distinctness, closing edge, and absence of chords. The
+  derivative transition data are distributed under CC BY 4.0, preserving
+  source attribution and license; this does not relicense the source data
+  under MIT.
