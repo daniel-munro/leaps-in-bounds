@@ -1,0 +1,20 @@
+constant: book-ramsey-7-17
+bound: upper
+value: 49
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.BookRamsey717.Bound
+  theorem: LeapsInBounds.Proofs.BookRamsey717.upper
+submitted_by: calderaprime
+date: 2026-12-26
+notes: >-
+  Split by the largest and smallest red degree. Degrees that are too small or too large give a book by
+  counting. The other cases have certificates, nonnegative combinations of page caps, degree caps,
+  squares and integer products over two-coloured graphs on five vertices rooted at an extreme vertex,
+  or on five or six vertices coloured by two degree classes of exact size. The one remaining case, a
+  single vertex of red degree 20 among vertices of degree 21, is proved by comparing a trace of the
+  adjacency matrix with the eigenvalues that 2-regular waste graphs allow. All tables and orderings
+  the six-vertex walk uses are worked out while compiling and checked by the kernel.
+  With the verified lower bound this gives R(B_7, B_17) = 49. The certificates came from linear and semidefinite
+  programs, rounded to exact integers. A team of Claude AI agents (Claude Opus 5.6 in Claude Code) found,
+  formalised and checked the proof.
