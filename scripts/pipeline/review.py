@@ -1,14 +1,16 @@
 """Have Claude review pull requests that passed their checks.
 
 Usage, from a checkout of the main branch:
-    PYTHONPATH=scripts python -m pipeline.review --todo TODO.json --output DIR
+    PYTHONPATH=scripts python -m pipeline.review --todo TODO.json --sources DIR --output DIR
 
 TODO.json, written by `act.py plan`, lists the pull requests to review, with
-what the checks found. Writes a verdict for each to DIR/<number>.json.
+what the checks found. The sources they cite, from any site, have been
+downloaded by sources.py. Writes a verdict for each to <number>.json in the
+output directory.
 
 This runs in a job with no GitHub token. Claude can read the repository and
-fetch pages from the sites below, and can't run anything or change anything:
-its verdict is only a recommendation, which act.py acts on if the checks
+the downloaded sources, and fetch pages from the sites below. It can't run
+anything or change anything: its verdict is only a recommendation, which act.py acts on if the checks
 passed for the same commit.
 """
 
@@ -16,6 +18,7 @@ import argparse
 import json
 import os
 import pathlib
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -28,8 +31,10 @@ MAX_TURNS = 60
 MINUTES = 20
 PROMPT = pathlib.Path(__file__).with_name("review.md")
 
-# Where papers and records are published. Limited to these so that text in a
-# pull request can't get anything sent to a site of its author's.
+# Where Claude can look further than the sources a pull request cites, which
+# sources.py has downloaded from whatever site they're on. Limited to these so
+# that text in a pull request, or in a source, can't get Claude to send anything
+# to a site of its author's.
 SITES = [
     "arxiv.org", "export.arxiv.org", "doi.org", "api.crossref.org", "zenodo.org", "github.com",
     "raw.githubusercontent.com", "oeis.org", "combinatorics.org", "www.combinatorics.org", "ajc.maths.uq.edu.au",
@@ -106,7 +111,7 @@ def ask_claude(folder: pathlib.Path) -> dict[str, Any]:
     return verdict
 
 
-def review(item: dict[str, Any]) -> dict[str, Any]:
+def review(item: dict[str, Any], sources: pathlib.Path) -> dict[str, Any]:
     head = item["checks"]["head"]
     git("fetch", "--quiet", "origin", f"pull/{item['number']}/head")
     with tempfile.TemporaryDirectory() as tmp:
@@ -119,6 +124,8 @@ def review(item: dict[str, Any]) -> dict[str, Any]:
         (inputs / "pull_request.json").write_text(json.dumps(item["pull_request"], indent=1))
         (inputs / "checks.json").write_text(json.dumps(item["checks"], indent=1))
         (inputs / "changes.diff").write_text(shorten_diff(git("diff", "--no-renames", main, "HEAD", cwd=folder)))
+        if (sources / str(item["number"])).is_dir():
+            shutil.copytree(sources / str(item["number"]), inputs / "sources")
         try:
             verdict = ask_claude(folder)
         finally:
@@ -129,13 +136,14 @@ def review(item: dict[str, Any]) -> dict[str, Any]:
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--todo", type=pathlib.Path, required=True)
+    parser.add_argument("--sources", type=pathlib.Path, required=True, help="what sources.py downloaded")
     parser.add_argument("--output", type=pathlib.Path, required=True)
     args = parser.parse_args()
     args.output.mkdir(parents=True, exist_ok=True)
     for item in json.loads(args.todo.read_text()):
         print(f"Reviewing {item['number']}", flush=True)
         try:
-            verdict = review(item)
+            verdict = review(item, args.sources)
         except OutOfUsage as e:
             # The rest are reviewed in a later run
             print(f"::warning::Claude is unavailable, perhaps out of usage: {e}")

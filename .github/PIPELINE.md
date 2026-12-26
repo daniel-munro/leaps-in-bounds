@@ -36,6 +36,7 @@ Contributors' pull requests are checked, reviewed and merged automatically where
 | --- | --- | --- |
 | [`verify-pr.yml`](workflows/verify-pr.yml) | Finds when a version was pushed, applies the [rules](../scripts/pipeline/rules.py), and verifies the evidence | Commit statuses |
 | [`handle-prs.yml`](workflows/handle-prs.yml), `plan` | Finds what's ready to review | Nothing |
+| `handle-prs.yml`, `sources` | [Downloads](../scripts/pipeline/sources.py) the sources that pull requests cite, from any site, as text | Nothing: it has no secrets and a read-only token |
 | `handle-prs.yml`, `review` | Runs Claude with the [reviewer's instructions](../scripts/pipeline/review.md) | Nothing: it has no GitHub token |
 | `handle-prs.yml`, `act` | [Decides](../scripts/pipeline/decide.py) what to do and [does it](../scripts/pipeline/act.py), then records verifications in `verified.yml` | Everything on this repository, except its rules and settings |
 | [`weekly-summary.yml`](workflows/weekly-summary.yml) | Posts a summary for the maintainer | Issues |
@@ -48,5 +49,5 @@ Neither uses the `pull_request_target` trigger, which GitHub blocks by default o
 
 - **Nothing from a pull request decides how it's handled.** The workflows and scripts are always those on `main`, and a pull request that changes them is left to the maintainer.
 - **Submitted code runs only in a sandbox** ([`sandbox.py`](../scripts/certificates/sandbox.py)), with no network and nowhere to write but its own directories, in a job with no secrets and a read-only token. After Lean proofs are compiled, the compiled statements they were checked against are put back from a copy made before.
-- **Claude can't act.** It can read the repository and fetch pages from a fixed list of sites, and it returns a verdict. A certificate is merged only if its evidence passed, whatever the verdict says, and the evidence is compared again with what was checked just before merging. The part that does rest on Claude's judgement is text: literature bounds, notes and descriptions.
+- **Claude can't act.** It can read the repository and the sources that the pull request cites, and it returns a verdict. Those sources can be on any site, but a separate job with no secrets downloads them first, only as text or pictures. Claude itself can open pages only on a [fixed list of sites](../scripts/pipeline/review.py), so that nothing it reads can get it to send something to a stranger's site. A certificate is merged only if its evidence passed, whatever the verdict says, and the evidence is compared again with what was checked just before merging. The part that does rest on Claude's judgement is text: literature bounds, notes and descriptions.
 - **The branch rules apply** to the workflows like anyone else: the `build` check has to pass, and `main` can't be force-pushed.

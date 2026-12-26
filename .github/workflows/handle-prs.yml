@@ -5,8 +5,9 @@ name: Handle pull requests
 # leaves them for the maintainer. See .github/PIPELINE.md, including for how to
 # turn it off.
 #
-# The three jobs are separate so that the one with Claude, which reads
-# untrusted text, can't change anything on GitHub.
+# The jobs are separate so that the one with Claude, which reads untrusted
+# text, can't change anything on GitHub, and the one that downloads the sources
+# that pull requests cite, from any site, has no secrets.
 #
 # It runs after the site has been built for a pull request, which happens for
 # every push to one, and is started by verify-pr.yml after each check.
@@ -77,9 +78,45 @@ jobs:
           path: todo.json
           retention-days: 7
 
-  review:
+  sources:
     needs: plan
     if: needs.plan.outputs.count != '0'
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    # The review can go on without them
+    continue-on-error: true
+    # It opens links that contributors chose, so don't give it any secrets
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - run: sudo apt-get update && sudo apt-get install -y poppler-utils
+      - uses: actions/download-artifact@v8
+        with:
+          name: todo
+      - name: Download the sources
+        env:
+          PYTHONPATH: scripts
+        run: python -m pipeline.sources --todo todo.json --output sources
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: sources
+          path: sources
+          if-no-files-found: ignore
+          retention-days: 1
+
+  review:
+    needs: [plan, sources]
+    if: always() && needs.plan.result == 'success' && needs.plan.outputs.count != '0'
     runs-on: ubuntu-latest
     timeout-minutes: 240
     # Even a failed review shouldn't stop the others from being handled
@@ -100,12 +137,17 @@ jobs:
       - uses: actions/download-artifact@v8
         with:
           name: todo
+      - uses: actions/download-artifact@v8
+        continue-on-error: true
+        with:
+          name: sources
+          path: sources
       - name: Review
         env:
           CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
           REVIEW_MODEL: ${{ vars.REVIEW_MODEL }}
           PYTHONPATH: scripts
-        run: python -m pipeline.review --todo todo.json --output verdicts
+        run: python -m pipeline.review --todo todo.json --sources sources --output verdicts
       - uses: actions/upload-artifact@v7
         if: always()
         with:

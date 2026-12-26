@@ -19,6 +19,7 @@ from .github import git, merge_commit
 from .queue import PullRequest, waits_for
 from .review import shorten_diff
 from .rules import Facts, check_rules, shorten_output
+from .sources import Page, Unreadable, added_lines, check_public, cited_links, fetch_all, links_in
 
 UTC = datetime.timezone.utc
 NOW = datetime.datetime(2026, 12, 23, 12, tzinfo=UTC)
@@ -341,6 +342,55 @@ class Review(unittest.TestCase):
         shown = shorten_diff(diff)
         self.assertLess(len(shown), 3000)
         self.assertIn("+short", shown)
+
+
+class Sources(unittest.TestCase):
+    def test_links(self):
+        text = ("See [a](https://a.org/x_(y).pdf#page=9), (https://b.org/c). <https://d.org/e>; https://b.org/c, "
+                "[https://f.org/g](https://f.org/h)")
+        self.assertEqual(links_in(text), ["https://a.org/x_(y).pdf", "https://b.org/c", "https://d.org/e",
+                                          "https://b.org/c", "https://f.org/g", "https://f.org/h"])
+
+    def test_cited(self):
+        """The sources of added bounds come first, including ones that are here
+        already, and links that are only in removed lines are left out."""
+        diff = ("diff --git a/notes/a.md b/notes/a.md\n--- a/notes/a.md\n+++ b/notes/a.md\n@@ -1 +1 @@\n"
+                "-https://old.org\n+https://note.org\n"
+                "diff --git a/literature/bounds/a.csv b/literature/bounds/a.csv\n--- a/literature/bounds/a.csv\n"
+                "+++ b/literature/bounds/a.csv\n@@ -1,0 +2 @@\n+ramsey-3-3,6,,first,survey\n")
+        sources = {"first": {"url": "https://first.org", "notes": "Also https://copy.org."},
+                   "survey": {"doi": "https://doi.org/10.1/x"}, "other": {"url": "https://other.org"}}
+        request = {"description": "https://said.org", "comments": [{"text": "https://note.org"}]}
+        links = cited_links(added_lines(diff), sources, request)
+        self.assertEqual(set(links[:3]), {"https://first.org", "https://copy.org", "https://doi.org/10.1/x"})
+        self.assertEqual(links[3:], ["https://note.org", "https://said.org"])
+
+    def test_private_addresses(self):
+        for url in ("http://127.0.0.1/", "http://169.254.169.254/latest", "http://[::1]/", "http://10.0.0.1:80/",
+                    "file:///etc/passwd", "ftp://1.1.1.1/"):
+            with self.assertRaises(Unreadable):
+                check_public(url)
+        check_public("https://1.1.1.1/")
+
+    def test_page(self):
+        page = Page('<head><meta name="citation_pdf_url" content="/p.pdf"><style>x</style></head>'
+                    "<p>R(3,3) &ge; <b>6</b></p><script>hidden()</script><p>End")
+        self.assertEqual(page.text(), "R(3,3) ≥ 6\nEnd")
+        self.assertEqual(page.paper, "/p.pdf")
+
+    def test_unreadable(self):
+        """One source that can't be read doesn't stop the others."""
+        def download(url):
+            if "bad" in url:
+                raise Unreadable("the site bad.org answered with status 403")
+            return url, "text/plain", b"R(3,3) >= 6"
+
+        with tempfile.TemporaryDirectory() as tmp, mock.patch("pipeline.sources.download", download):
+            folder = pathlib.Path(tmp) / "1"
+            bad, good = fetch_all(["https://bad.org/", "https://good.org/"], folder)
+            self.assertIn("403", bad["error"])
+            self.assertEqual((folder / good["files"][0]).read_text(), "R(3,3) >= 6")
+            self.assertTrue((folder / "index.json").is_file())
 
 
 if __name__ == "__main__":
