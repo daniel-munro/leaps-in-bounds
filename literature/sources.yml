@@ -12675,3 +12675,23 @@ codish-et-al-2015-r433:
   url: "https://arxiv.org/abs/1510.08266"
   notes: "The abstract gives the exact value 30. The introduction on page 1 attributes the lower bound 30 and the upper bounds 32 and 31 to references [7], [11] and [12]."
   added_by: MinfengZhu
+
+hamilton-2026-book-ramsey-b410:
+  string: "C. Hamilton, Exact Determination of the Book Ramsey Number R(B4, B10) = 28, Zenodo preprint and Hexagon 2612.05623 (2026)."
+  date: "2026-12-21"
+  doi: "https://doi.org/10.5281/zenodo.25504251"
+  notes: >-
+    Not peer reviewed. Proves R(B4, B10) <= 28, closing the open interval [28, 29]
+    (27-vertex 135-edge lower-bound witness by yowayani517, Nov 30, 2026; Lean 4 upper bound
+    29 by Ruslan Varfolomeev, Dec 8, 2026) to exact R(B4, B10) = 28. Exhausts all 171,653
+    canonical Delta(H) <= 3 maximum-degree root neighborhoods (11 <= Delta(G) <= 13) in four
+    machine-checked stages: pure-kernel Lean 4.33.1 rerooting (B410Cube62Reroot.lean, zero
+    sorry, leanchecker exit 0, standard axioms only) eliminating all 120 r=11, e=16 shapes;
+    Lean 4.33.1-verified W17 subset-convexity filter (B410W17Sound.lean) discharging 160,745
+    shapes; exact integer Farkas dual certificates discharging 10,739 shapes; and dual
+    zero-shared-code CaDiCaL LRAT + cake_lpr refutations (Sinz sequential counters and
+    Totalizer cardinality trees) across all 49 remaining required cubes (41 at r=11, e=15 and
+    8 at r=12; 61 closed dual receipts total including 12 redundant e=16 cubes), backed by
+    positive SAT controls, corrupted-proof negative controls, and cold CNF/LRAT SHA-256
+    regeneration on 6 sampled cubes. Archive: https://github.com/hamiltoneyeinc/book-ramsey-b410.
+  added_by: hamiltoneyeinc
