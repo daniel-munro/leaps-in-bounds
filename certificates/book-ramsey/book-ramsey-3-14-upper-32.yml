@@ -1,0 +1,26 @@
+constant: book-ramsey-3-14
+bound: upper
+value: 32
+kind: lean
+lean:
+  url: "https://github.com/hamiltoneyeinc/book-ramsey-3-14-lean/blob/f74086a976da0a6483af876b1c7fcd275a0614f1/LeapsInBounds/Proofs/B314/FullP.lean"
+  theorem: LeapsInBounds.Proofs.B314.Search.upper32_mathlib
+attestation:
+  by: hamiltoneyeinc
+  checker: https://github.com/hamiltoneyeinc/book-ramsey-3-14-lean/blob/f74086a976da0a6483af876b1c7fcd275a0614f1/scripts/Parallel.lean
+  evidence: "https://github.com/hamiltoneyeinc/book-ramsey-3-14-lean/blob/f74086a976da0a6483af876b1c7fcd275a0614f1/replays/book-ramsey-3-14.json"
+  command: lake exe cache get && lake build && python3 -B replays/check_parallel.py
+  notes: >-
+    Run from the pinned proof checkout on Lean 4.36.0. scripts/Parallel.lean adapts daniel-munro/leaps-in-bounds scripts/check_lean.lean at d2293e74fccc55799e9317ca1029a3782ab8bc92 to replay independent leaf modules in parallel and verify every kernel-checked declaration against the reimported closure before replaying conclusions, keeping statement and axiom checks unchanged (matching the serial checker scripts/check_lean.lean in the same commit). The two upper-bound theorems and the statement match passed at 32; the same three theorems gave type errors at 31. See replays/author-result.json at the evidence commit for the checker output and the replay time of 27949.9 seconds.
+submitted_by:
+  github: hamiltoneyeinc
+  name: Christopher Hamilton
+date: "2026-12-26"
+source: hamilton-2026-book-ramsey
+notes: >-
+  Search.upper32_mathlib states the upper bound using Mathlib predicates
+  on SimpleGraph (Fin 32). StatementMatch.lean proves the equivalence to
+  UpperBound 3 14 32 by Iff.rfl. The existing order-31 coloring by laserbear
+  gives the matching lower bound. The companion preprint is available at
+  https://doi.org/10.5281/zenodo.25669197.
+  Found and formalised with AI agents under the direction of the submitter, who ran the verification checks.

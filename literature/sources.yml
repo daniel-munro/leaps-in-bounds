@@ -12695,3 +12695,9 @@ hamilton-2026-book-ramsey-b410:
     positive SAT controls, corrupted-proof negative controls, and cold CNF/LRAT SHA-256
     regeneration on 6 sampled cubes. Archive: https://github.com/hamiltoneyeinc/book-ramsey-b410.
   added_by: hamiltoneyeinc
+
+hamilton-2026-book-ramsey:
+  string: "C. Hamilton, Exact Book Ramsey Numbers R(B_4, B_10) = 28 and R(B_3, B_14) = 32 via Flag Algebras, Structural Reduction, and Lean 4 Verification, Zenodo."
+  date: "2026-12-26"
+  doi: "https://doi.org/10.5281/zenodo.25669197"
+  added_by: hamiltoneyeinc
