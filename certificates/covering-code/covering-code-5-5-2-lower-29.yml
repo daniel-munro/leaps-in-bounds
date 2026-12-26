@@ -1,0 +1,39 @@
+constant: covering-code-5-5-2
+bound: lower
+value: 29
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.K552Lower29
+  theorem: LeapsInBounds.Proofs.K552Lower29.lower_5_2
+submitted_by: dkrotov
+date: 2026-12-25
+notes: >-
+notes: >-
+  Suppose a radius-two covering of H(5,5) has at most 28 codewords.
+  Among all layers obtained by fixing one coordinate, choose one
+  containing the fewest codewords, say s. Then s is at most five.
+  An empty layer is impossible since 28 balls of radius one in H(4,5)
+  cover at most 476 of its 625 points.
+
+  Delete the fixed coordinate from the s codewords and repeat rows
+  as necessary to obtain a five-row matrix with s distinct rows.
+  Up to permutations of rows and columns and independent permutations
+  of symbols in each column, there are 4359 such matrices.
+
+  Assign nonnegative integer weights to points still uncovered by
+  the chosen codewords and to layer deficits in the other four
+  coordinates, where each symbol must occur at least s times.
+  For each projection onto these four coordinates, the four points
+  outside the chosen layer receive equal weights. Consequently, the
+  contribution of an outside center depends only on its projection.
+
+  For 4350 matrices the total weighted demand exceeds what the
+  remaining centers can supply. In each of the other nine cases,
+  the proof selects an uncovered point in the chosen layer.
+  An outside center covering this point has one of 17 possible
+  projections, namely the points of a ball of radius one in H(4,5).
+  A separate weight certificate excludes each of these possibilities.
+
+  Lean reconstructs the weights from compact iteration data and
+  checks the completeness of the enumeration and all 4503 weight
+  certificates by kernel reduction. Developed with OpenAI Codex.

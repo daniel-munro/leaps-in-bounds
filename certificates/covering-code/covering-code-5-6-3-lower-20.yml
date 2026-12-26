@@ -1,0 +1,43 @@
+constant: covering-code-5-6-3
+bound: lower
+value: 20
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.K563
+  theorem: LeapsInBounds.Proofs.K563.lower_6_3
+submitted_by: dkrotov
+date: 2026-12-26
+notes: >-
+  Consider a radius-three covering of size 20. Choose two coordinates
+  and a pair of symbols that no codeword realizes in those coordinates.
+  Restricting the covering to the face defined by this pair gives a
+  mixed covering of H(4,5). Codewords matching one of the two symbols
+  give balls of radius two (large balls). The other codewords give
+  balls of radius one (small balls). Projected centers may coincide.
+
+  The proof rules out a covering by six large and fourteen small balls.
+  Since small balls can be enlarged, the two disjoint code layers must
+  contain at least seven words in total. Counting layer incidences gives
+  at least three occurrences of each symbol in each column. Under this
+  condition the proof also excludes seven large and thirteen small balls.
+  The same count with eight in place of seven forces every layer to
+  contain exactly four words.
+
+  Both exclusions use the 4359 types of five large centers up to
+  isometry. Integer weights on uncovered points and, when needed, on
+  layers certify that the remaining balls cannot meet the total demand.
+  All types are excluded directly in the first case. In the second,
+  choose five large centers maximizing the sum of pairwise distances,
+  so replacing any one of them cannot increase the sum. The weight
+  test settles 4283 types directly. For the other 76 the proof branches
+  on the two remaining large centers and, when necessary, on small
+  balls covering an uncovered point.
+
+  A smaller covering could be enlarged to size 19. Any twentieth word
+  would then give a balanced covering, yet the column counts determine
+  that word uniquely.
+
+  Lean checks one enumeration for both exclusions. The elaborators
+  reconstruct trial weights from iteration counts. The kernel verifies
+  the inequalities and the completeness of the branches independently
+  of how the weights were found. Developed with OpenAI Codex.
