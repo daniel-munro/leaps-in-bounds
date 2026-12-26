@@ -26409,6 +26409,12 @@ rectilinear-crossing-100-lower-1459912:
   checker: 38855f6f15ad5cc22a03ef0e9faee6c41d4fb325
   verified_by: daniel-munro
   date: '2026-12-10'
+rectilinear-crossing-100-upper-1463259:
+  sha256: 0e8fcb2ee9b449a899e534008c16113e0d3c72a3d94866f2c14d321cbc1ef2f3
+  checker: d0c6c90f6782000d65e1e920d2f60e1dea9a952d
+  verified_by: github-actions[bot]
+  date: '2026-12-26'
+  run: https://github.com/daniel-munro/leaps-in-bounds/actions/runs/51984762590
 rectilinear-crossing-100-upper-1463272:
   sha256: 2a12ab3dc9969d7fc30f0901a10ae34c346f0a219432fbd6638e59a3bf6191e6
   checker: 58821ae7014100da7381f68bba5b6c20bedbed47
@@ -27679,6 +27685,12 @@ rectilinear-crossing-72-lower-379998:
   checker: 38855f6f15ad5cc22a03ef0e9faee6c41d4fb325
   verified_by: daniel-munro
   date: '2026-12-10'
+rectilinear-crossing-72-upper-380894:
+  sha256: 43ac5fdf94d7506558790f54fc2f4544062f0bb51561a3c10127eb58ec76dd70
+  checker: d0c6c90f6782000d65e1e920d2f60e1dea9a952d
+  verified_by: github-actions[bot]
+  date: '2026-12-26'
+  run: https://github.com/daniel-munro/leaps-in-bounds/actions/runs/51984762590
 rectilinear-crossing-72-upper-380895:
   sha256: 4e74229b24500fba389974f678f2058a0f54fddc03a0f4d32b2022390bdbc775
   checker: 4593f235f12620165ed0368e768eb62a0dd06fee
@@ -27857,6 +27869,12 @@ rectilinear-crossing-78-lower-528021:
   checker: 38855f6f15ad5cc22a03ef0e9faee6c41d4fb325
   verified_by: daniel-munro
   date: '2026-12-10'
+rectilinear-crossing-78-upper-529241:
+  sha256: ec3d3ad8d20745c558ae79b2640af0dc763a5ddc7044bb0f1584d3cf0e65f742
+  checker: d0c6c90f6782000d65e1e920d2f60e1dea9a952d
+  verified_by: github-actions[bot]
+  date: '2026-12-26'
+  run: https://github.com/daniel-munro/leaps-in-bounds/actions/runs/51984762590
 rectilinear-crossing-78-upper-529242:
   sha256: ff2fdfa8ce80788d0533b74efde03f631a099f865f4b680886aeb8b23195ef97
   checker: 4593f235f12620165ed0368e768eb62a0dd06fee
@@ -28133,6 +28151,12 @@ rectilinear-crossing-85-lower-751331:
   checker: 38855f6f15ad5cc22a03ef0e9faee6c41d4fb325
   verified_by: daniel-munro
   date: '2026-12-10'
+rectilinear-crossing-85-upper-752939:
+  sha256: c1da1c645e815e18e952eee98eae332e61584cb4fda8416178c103f023a60d2d
+  checker: d0c6c90f6782000d65e1e920d2f60e1dea9a952d
+  verified_by: github-actions[bot]
+  date: '2026-12-26'
+  run: https://github.com/daniel-munro/leaps-in-bounds/actions/runs/51984762590
 rectilinear-crossing-85-upper-752945:
   sha256: c18d2b511f06fe66836ec8c1633ffa88f07c716f72803c8762ec6c63c1cd633b
   checker: 01079cfee2b1534944a7d2dd94fd3a15666f8ce4
@@ -28833,6 +28857,12 @@ rectilinear-crossing-99-lower-1401336:
   checker: 38855f6f15ad5cc22a03ef0e9faee6c41d4fb325
   verified_by: daniel-munro
   date: '2026-12-10'
+rectilinear-crossing-99-upper-1404342:
+  sha256: b652aa4711d370ef26a470b5028cdec17e91218be6c723312f9ebf342e8da1b9
+  checker: d0c6c90f6782000d65e1e920d2f60e1dea9a952d
+  verified_by: github-actions[bot]
+  date: '2026-12-26'
+  run: https://github.com/daniel-munro/leaps-in-bounds/actions/runs/51984762590
 rectilinear-crossing-99-upper-1404346:
   sha256: 36fe4bed535c2c2cefeb9e1f1cc61805762a8194221e3ae6be2f2317fe3148b8
   checker: 49dadd539709d249fa17737464d15ecc9ce6c728
