@@ -6820,6 +6820,12 @@ cage-14-10-lower-61892:
   verified_by: github-actions[bot]
   date: '2026-12-23'
   run: https://github.com/daniel-munro/leaps-in-bounds/actions/runs/51414311711
+cage-14-10-upper-795018:
+  sha256: e5633f507adbf863eda038be62e0c0b21bfed67e1e417d4376e22940c9cadb2a
+  checker: 9794f5e0bc66939168b578bb53c0fd22c70dc751
+  verified_by: github-actions[bot]
+  date: '2026-12-26'
+  run: https://github.com/daniel-munro/leaps-in-bounds/actions/runs/51892552718
 cage-14-10-upper-801258:
   sha256: 7d9a5742fd058c3cd3e430e10ce3cd26e2af6a99568180d6c0d292d212a1068c
   checker: 68c3ea6c221ee39a04dac6e7bee9ba51a9332ff7
@@ -31876,6 +31882,12 @@ tammes-9-upper-72p31979:
   checker: 94aff7e49b5d943988867940899aa2dd007dbf70
   verified_by: daniel-munro
   date: '2026-12-10'
+three-color-ramsey-3-3-4-lower-30:
+  sha256: 74f5bcbe07072b0bd9ad58f8b3f55f71188ac124e3480be082e0c093c712ab6b
+  checker: 19f8b8b4b7453ff9326124716335ec0d7de4fb56
+  verified_by: github-actions[bot]
+  date: '2026-12-26'
+  run: https://github.com/daniel-munro/leaps-in-bounds/actions/runs/51891656731
 three-color-ramsey-3-7-7-lower-715:
   sha256: 5a9875dc1310e506bd516b95f47fe1499485e60e9b25ce3d4be634a52a304c56
   checker: 94e7b93432916dc2839d1046f47f276072a58742
