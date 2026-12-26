@@ -1,0 +1,9 @@
+module
+public import LeapsInBounds.Proofs.BookRamsey717.SixData
+@[expose] public section
+namespace LeapsInBounds.Proofs.BookRamsey717
+open LeapsInBounds.Proofs.BookRamseyClasses LeapsInBounds.Proofs.BookRamseyRooted
+set_option maxRecDepth 100000
+set_option maxHeartbeats 0
+def sixS : List ℕ := [8465895132124655742660618605770752,8465895132127705500896745926411136,8465895132136828987493754321567744,8465895132126402804062872422411072,8465895132134677194844366095952896,8465895132129440214108336402157920,8465895132131509287893963938248960]
+end LeapsInBounds.Proofs.BookRamsey717
