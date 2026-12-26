@@ -1,0 +1,17 @@
+constant: book-ramsey-5-20
+bound: upper
+value: 50
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.BookRamsey520.Upper
+  theorem: LeapsInBounds.Proofs.BookRamsey520.book_ramsey_5_20_upper
+submitted_by: laserbear
+date: 2026-12-25
+notes: >-
+  OpenAI Codex, directed by laserbear, found and formalized this argument. It adapts
+  the rooted cut and spectral sign estimate in BookRamseyRow4 to page cap four.
+  A counterexample on 50 vertices would be 19-regular. Commutation of the
+  deficit and adjacency matrices forces 14-vertex blocks around red pairs with
+  four unused pages. For red pairs with one unused page, an integer norm identity
+  bounds the number of such blocks' endpoints. The resulting moment bounds
+  force the sign sum of 49 nontrivial eigenvalues strictly between 25 and 27.

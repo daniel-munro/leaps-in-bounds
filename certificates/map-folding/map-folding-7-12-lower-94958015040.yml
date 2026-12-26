@@ -1,0 +1,18 @@
+constant: map-folding-7-12
+bound: lower
+value: 94958015040
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.MapFoldingBandOverlapMediumExamples
+  theorem: LeapsInBounds.Proofs.BoundaryBand.TwoEnds.OverlapMediumExamples.example_7_12
+submitted_by: Tessera868
+date: 2026-12-24
+notes: >-
+  AI-assisted (ChatGPT Dot, GPT-6.2 Astra ultra). Both reflected and
+  unreflected boundary-band injections are counted with a Lean-checked
+  upper bound on their intersection. The overlapping case uses a rooted
+  row order, two rooted side strips and a central strip with both
+  neighboring auxiliary cells at extreme ranks. The disjoint case
+  includes adjacent end packets via a canonical packet-entry cut.
+  Reuses previous exact 3 × 5 and smaller input counts, not a new
+  complete enumeration or an exact folding count.

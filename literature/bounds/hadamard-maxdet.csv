@@ -159,6 +159,9 @@ hadamard-maxdet-51,,\sqrt{101} \cdot 50^{25},barba-1933,orrick-maxdet
 hadamard-maxdet-51,,322560 \cdot \sqrt{53} \cdot 48^{22},ehlich-1964b,
 hadamard-maxdet-51,19411357284056059263451801549851446388719616,,rokicki-2005,orrick-maxdet
 hadamard-maxdet-51,20014133020330450207361534092252282880000000,,butbaia-2026a,
+hadamard-maxdet-51,21749834765120955957570033487096215609802752,,einsteinarena-2026-kgrey-2784,
+hadamard-maxdet-51,21928845750842116088908058454068200923463680,,einsteinarena-2026-witness-3067,
+hadamard-maxdet-51,21932236541928231271005085182172512303185920,,einsteinarena-2026-kgrey-3075,
 hadamard-maxdet-53,,53^{\frac{53}{2}},hadamard-1893,orrick-maxdet
 hadamard-maxdet-53,,\sqrt{105} \cdot 52^{26},barba-1933,orrick-maxdet
 hadamard-maxdet-53,,129 \cdot 13^{25} \cdot 2^{52},brent-orrick-osborn-zimmermann-2011,
@@ -247,6 +250,8 @@ hadamard-maxdet-79,5076285989712570896609904303846215240463537276274113603780976
 hadamard-maxdet-81,,81^{\frac{81}{2}},hadamard-1893,orrick-maxdet
 hadamard-maxdet-81,,\sqrt{161} \cdot 80^{40},barba-1933,orrick-maxdet
 hadamard-maxdet-81,196 \cdot 20^{39} \cdot 2^{80},,farmakis-kounias-1987,
+hadamard-maxdet-81,200 \cdot 20^{39} \cdot 2^{80},,mizopl-2026-hadamard-maxdet,
+hadamard-maxdet-81,204 \cdot 20^{39} \cdot 2^{80},,besevic-2026-hadamard-maxdet,
 hadamard-maxdet-82,,82^{41},hadamard-1893,orrick-maxdet
 hadamard-maxdet-82,,162 \cdot 80^{40},ehlich-1964a,
 hadamard-maxdet-82,162 \cdot 80^{40},,cohn-1989,orrick-maxdet
@@ -271,6 +276,7 @@ hadamard-maxdet-87,1303760429540869207566939544397193649049925727672253989237425
 hadamard-maxdet-89,,89^{\frac{89}{2}},hadamard-1893,orrick-maxdet
 hadamard-maxdet-89,,\sqrt{177} \cdot 88^{44},barba-1933,orrick-maxdet
 hadamard-maxdet-89,220 \cdot 22^{43} \cdot 2^{88},,farmakis-kounias-1987,
+hadamard-maxdet-89,226 \cdot 22^{43} \cdot 2^{88},,mizopl-2026-hadamard-maxdet,
 hadamard-maxdet-90,,90^{45},hadamard-1893,orrick-maxdet
 hadamard-maxdet-90,,178 \cdot 88^{44},ehlich-1964a,
 hadamard-maxdet-90,178 \cdot 88^{44},,cohn-1989,orrick-maxdet
@@ -284,6 +290,7 @@ hadamard-maxdet-93,,\sqrt{185} \cdot 92^{46},barba-1933,orrick-maxdet
 hadamard-maxdet-93,230 \cdot 23^{45} \cdot 2^{92},,farmakis-kounias-1987,
 hadamard-maxdet-93,231 \cdot 23^{45} \cdot 2^{92},,orrick-solomon-dowdeswell-smith-2003,
 hadamard-maxdet-93,239 \cdot 23^{45} \cdot 2^{92},,orrick-solomon-2003,
+hadamard-maxdet-93,243 \cdot 23^{45} \cdot 2^{92},,mizopl-2026-hadamard-maxdet,
 hadamard-maxdet-94,,94^{47},hadamard-1893,orrick-maxdet
 hadamard-maxdet-94,,186 \cdot 92^{46},ehlich-1964a,
 hadamard-maxdet-94,389323558522700061855587815203208004247597604564081967157514827590677068747490875098844364800,,rokicki-2005,orrick-maxdet
@@ -296,6 +303,7 @@ hadamard-maxdet-97,,97^{\frac{97}{2}},hadamard-1893,orrick-maxdet
 hadamard-maxdet-97,,\sqrt{193} \cdot 96^{48},barba-1933,orrick-maxdet
 hadamard-maxdet-97,254 \cdot 24^{47} \cdot 2^{96},,farmakis-kounias-1987,
 hadamard-maxdet-97,256 \cdot 24^{47} \cdot 2^{96},,orrick-solomon-2003,
+hadamard-maxdet-97,264 \cdot 24^{47} \cdot 2^{96},,mizopl-2026-hadamard-maxdet,
 hadamard-maxdet-98,,98^{49},hadamard-1893,orrick-maxdet
 hadamard-maxdet-98,,194 \cdot 96^{48},ehlich-1964a,
 hadamard-maxdet-98,194 \cdot 96^{48},,cohn-1989,orrick-maxdet
@@ -308,6 +316,7 @@ hadamard-maxdet-101,,101^{\frac{101}{2}},hadamard-1893,orrick-maxdet
 hadamard-maxdet-101,,\sqrt{201} \cdot 100^{50},barba-1933,orrick-maxdet
 hadamard-maxdet-101,275 \cdot 25^{49} \cdot 2^{100},,farmakis-kounias-1987,
 hadamard-maxdet-101,7110 \cdot 25^{48} \cdot 2^{100},,orrick-solomon-2005b,orrick-maxdet
+hadamard-maxdet-101,7626 \cdot 25^{48} \cdot 2^{100},,mizopl-2026-hadamard-maxdet,
 hadamard-maxdet-102,,102^{51},hadamard-1893,orrick-maxdet
 hadamard-maxdet-102,,202 \cdot 100^{50},ehlich-1964a,
 hadamard-maxdet-102,202 \cdot 100^{50},,cohn-1992,orrick-maxdet
@@ -319,6 +328,8 @@ hadamard-maxdet-103,252662026750312146796875989377678939980439468009623813206253
 hadamard-maxdet-105,,105^{\frac{105}{2}},hadamard-1893,orrick-maxdet
 hadamard-maxdet-105,,\sqrt{209} \cdot 104^{52},barba-1933,orrick-maxdet
 hadamard-maxdet-105,7803530274869855841621339358778160088398752928775643810317154889567373828629799155737707628661728870400000,,rokicki-2005,
+hadamard-maxdet-105,7413 \cdot 26^{50} \cdot 2^{104},,mizopl-2026-hadamard-maxdet,
+hadamard-maxdet-105,290 \cdot 26^{51} \cdot 2^{104},,besevic-2026-hadamard-maxdet,
 hadamard-maxdet-106,,106^{53},hadamard-1893,orrick-maxdet
 hadamard-maxdet-106,,210 \cdot 104^{52},ehlich-1964a,
 hadamard-maxdet-106,155496851731639459869010976619383442694133845466162007980051824153640015563983744635472324744996039197458432,,rokicki-2005,orrick-maxdet
@@ -331,6 +342,8 @@ hadamard-maxdet-107,206110737029201799377546304918928565000966062116475774991249
 hadamard-maxdet-109,,109^{\frac{109}{2}},hadamard-1893,orrick-maxdet
 hadamard-maxdet-109,,\sqrt{217} \cdot 108^{54},barba-1933,orrick-maxdet
 hadamard-maxdet-109,609278340869108361491353053488187584962719951281044298558967422964087921831701151393340140199747815290397786112,,rokicki-2005,
+hadamard-maxdet-109,309 \cdot 27^{53} \cdot 2^{108},,mizopl-2026-hadamard-maxdet,
+hadamard-maxdet-109,315 \cdot 27^{53} \cdot 2^{108},,besevic-2026-hadamard-maxdet,
 hadamard-maxdet-110,,110^{55},hadamard-1893,orrick-maxdet
 hadamard-maxdet-110,,218 \cdot 108^{54},ehlich-1964a,
 hadamard-maxdet-110,218 \cdot 108^{54},,fletcher-seberry-2001,orrick-maxdet
@@ -354,6 +367,7 @@ hadamard-maxdet-115,171569488062236736996931523628921525205711764947467051831893
 hadamard-maxdet-117,,117^{\frac{117}{2}},hadamard-1893,orrick-maxdet
 hadamard-maxdet-117,,\sqrt{233} \cdot 116^{58},barba-1933,orrick-maxdet
 hadamard-maxdet-117,6007694679891091791998560001966518166591214187042150862030789117668752156572447319285866232297563156677122281783836016640,,rokicki-2005,
+hadamard-maxdet-117,335 \cdot 29^{57} \cdot 2^{116},,mizopl-2026-hadamard-maxdet,
 hadamard-maxdet-118,,118^{59},hadamard-1893,orrick-maxdet
 hadamard-maxdet-118,,234 \cdot 116^{58},ehlich-1964a,
 hadamard-maxdet-118,234 \cdot 116^{58},,fletcher-koukouvinos-seberry-2004,orrick-maxdet

@@ -1,0 +1,15 @@
+constant: map-folding-6-9
+bound: lower
+value: 46189440
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.MapFoldingBandFallback
+  theorem: LeapsInBounds.Proofs.BoundaryBand.Fallback.lower_6_9
+submitted_by: Tessera868
+date: 2026-12-24
+notes: >-
+  AI-assisted (ChatGPT Dot, GPT-6.2 Astra ultra).
+  The arbitrary-width rooted boundary-band construction, normalized cyclic
+  cuts and cardinality injection are proved in Lean and composed in the
+  two coordinate directions. Reuses the prior exact 3 × 4 and stamp counts;
+  no new complete enumeration of these inputs or exact values is claimed.

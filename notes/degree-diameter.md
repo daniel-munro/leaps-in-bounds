@@ -148,6 +148,24 @@ Searches that found nothing, for diameter 4 and 5:
 - **Line lifts over F_q^4 and F_q^5.** The (12,4), (13,4), (14,4), (15,4), (16,4) and (20,4) records are line lifts over F_3^4 or F_5^4 with a single chart for all controller vertices ((12,4) and (20,4) were rebuilt edge for edge from a chart and controller permutations), and the (15,5), (16,5), (18,5) and (20,5) records are line lifts over F_q^5. Searches for larger controllers with the records' own charts found none: exhaustive in the families containing the records for (12,4) and (20,4); for the (18,5) chart over F_3^5, Cayley controllers of order 841 to 1008, metacyclic and others such as PSL(2,7) × Z_6, left at least 2 pairs of controller vertices uncovered. A new chart over F_4^4 worked at 64 controller vertices but stalled a few pair orbits short at 68 to 72.
 - **Deleting from larger records.** Every edge of the (20,4) record is the only path of length at most 4 for some pair, so no matching can be removed to lower the degree.
 
+## Route-chart lifts with larger controllers (diameters 4 and 5)
+
+A route-chart lift (Mizuno, `mizuno-2026-06`; Rajiv, `rajiv-2026-12-04`; Hashimoto, `hashimoto-2026-12`) replaces each vertex of a c-regular controller graph on N vertices by a copy of F_q^k, and each dart u → w, with an invertible matrix M and a direction v, joins (u, x) to (w, Mx + tv) for all t in F_q. This gives degree cq and order N q^k. The diameter is at most k if, for every pair of controller vertices, the walks of length at most k between them reach the whole fibre from every x. One non-backtracking k-walk whose k transported directions are independent is enough; so are the detours of a (k − 2)-walk, one step out and back, if together they fill the fibre.
+
+What raised the records:
+- **One chart per dart class.** The matrices and directions can differ from dart to dart; only invariance under a group acting freely on the controller is kept. That gives far more freedom than one chart for the whole graph, and one breadth-first search per orbit of the group still settles the diameter. The translations of the fibres are not automorphisms.
+- **Choosing the controller by a filter.** At c = 6, q = 3, k = 4 every two controller vertices need a reduced walk of length exactly 4, unless they are equal or joined by a reduced 2-walk. Controllers were annealed on the expected number of pairs that random charts leave uncovered, over Cayley graphs of metacyclic and Heisenberg groups and over voltage graphs with two base vertices, which at (18,4) reached a larger order than the Cayley graphs tried.
+- **Another field for a published controller.** Controllers can be recovered from published edge lists. Yugeswardeenoo's controllers with 72 vertices (k = 4) and 192 vertices (k = 5), which he lifted over F_4, also lift over F_5.
+- **A heat bath for the charts.** Change the matrix of one dart by a rank-one term M + x g^T with a random functional g. The determinant of every walk that uses the dart once is then affine in x, so the uncovered pairs can be counted for all q^k values of x at once and x drawn from that count. For the 192-vertex controller over F_5 this closed all 1,176 classes of pairs, where single random changes stopped at 48 open ones. With one class left at (17,5), rewriting the best chart for a subgroup of index 2, which doubles the free matrices, and annealing on closed it. Elsewhere, long runs followed by short restarts from the best state helped.
+- **An edge inside every fibre.** x → −x + w for q odd (Rajiv) costs one degree, and then a (k − 1)-walk can cover its pair, since the edge can be inserted at any of its k positions.
+- **Estimating first.** Compare the bits needed (the sum of −log2 of the probability that a random chart covers each pair) with the bits of freedom in the charts. In the diameter-4 cases where this was computed, everything that closed had a ratio below 1, but not everything below 1 closed.
+
+Dead ends:
+- (18,4), order 81N: no Cayley controller with N from 334 to 400 passed the filter in searches over (Z_a × Z_b) ⋊ Z_n and sampled other groups (time limits, not exhaustive). (19,4): the order-375 controller already uses about 97% of the freedom by the estimate above.
+- (17,4) as a lift needs q = 4 and a 4-regular controller with at least 76 vertices; the best ones found, with 76 and 80, leave one class of pairs uncovered. At q = 4 a controller vertex also needs a closed reduced 4-walk.
+- (20,4) from the 192-vertex controller of Yugeswardeenoo's (15,4) graph over F_4: all pairs of different vertices were covered, but 4 to 8 of the 85 points of PG(3,4) stayed uncovered between a vertex and itself.
+- (12,5) from a 192-vertex controller over F_3 stopped at 17 open classes. For k = 7 with c = 4, the best controllers left 5 pairs open at q = 5 and N = 880, and 12 at q = 4 and N = 930.
+
 ## Cutting and filling the hexagon compounds (diameter 6)
 
 The compounds of Gómez and Fiol join m copies of the incidence graph of the split Cayley hexagon H(q) by perfect matchings, for degree q + m and diameter 6. As for W(13) above, every point of H(q) is within distance 5 of every line, so some of the matchings that preserve type can be cut at sets of points and lines, and new vertices joined to one freed point and one freed line of every copy (Rajiv, `rajiv-2026-09c`). What allows much larger cut sets here:
@@ -192,7 +210,30 @@ What didn't help: with five copies at q = 13, a version with more orbits of cut 
 - **Counting instead of BFS layers.** From any vertex of a cubic graph there are 3·2^k - 2 non-backtracking walks of length at most k (`CubicWalks.card_nbwLE`). If every vertex is within distance k, the order is that number minus the excess Σ_w (number of walks ending at w - 1), so defect δ means every vertex has exactly δ excess walks. "x lies on one more short cycle" then reads "x has more than δ excess walks", and a vertex whose excess walks are all known is saturated: any new pair of walks with a common end contradicts it.
 - **Repeats are cycles.** With walks of length at most k - 1 unique, two different walks with a common end leave the start and reach the end in different directions and close a cycle of length 2k - 1 or 2k (`cycle_of_repeat`); `rebalance` turns two walks that meet, of total length at most 2k, into such a pair.
 - **What worked.** Writing each step of the paper as "this vertex is saturated by these named walks" and building the new walks by prepending, appending and reversing, with their positions recorded, rather than through cycle maps on `ZMod n`. Some published steps are only sketched; the proofs here follow the published outline but several cases were reworked.
-- **Defect 4.** A proof along the same lines that excludes defect 4 for k >= 5 (`miller-pineda-2009`) also exists, built on these modules, but with its imports it is about 0.7 MB of Lean, over the 500 kB evidence limit, so it isn't here.
+
+## Excluding defects up to d^2: counting eigenvalues in Lean
+
+The `DegreeDiameterWindow_*`, `DegreeDiameterWide_*` and `DegreeDiameterMany_*` modules prove upper bounds below the Moore bound M = M(d,k), k >= 4, by excluding every order M - e, one e at a time or a range at once. The general part is in the `RegularWindow*` modules; each pair (d,k) only adds data that Lean's kernel evaluates (`decide +kernel`). The method, including the integer eigenvalue counts and the linear-programming certificates, is Sitjar's for k = 3 (Zenodo 10.5281/zenodo.25207252, sections 8 and 9), whose bounds there are at least as strong.
+
+- **Windows.** A graph of order M - e is d-regular, and G(A) = J + B, where G is the sum of the non-backtracking walk polynomials F_0, ..., F_k, J is all ones and B >= 0 counts the extra walks, with row sums e. So every eigenvalue x other than d has |G(x)| <= e: k short disjoint intervals, one around each root of G, each with an integer number of eigenvalues.
+- **Traces, e <= 2d + 1.** Few short cycles fit, so tr F_i(A) and tr(F_i(A) B), i < k, are known or bounded, up to the numbers of vertices on cycles of lengths 2k - 2 and 2k - 3; the bounds are affine in these, so only their extreme values matter.
+- **Traces, e <= d² (k >= 5).** The girth is still at least 2k - 3. Fix x and let a(y) be the number of walks shorter than k from x to y, less one if there is any. Each vertex v has B(x,v) >= the sum of a over its neighbours, so d Σ a <= e, and summation by parts turns the row sums of F_i(A) B, i < k, into polynomials in the sums of a over the last two layers. No case analysis of cycles is needed (`RegularWindowMany*`).
+- **Certificates.** An integer combination of F_i G^j, j <= 3, that is at least w_s on window s bounds the weighted count Σ w_s n_s. Two of them, with weights w and -w, exclude the order if no integer lies between the bounds; or several leave a small box of integer points, and each point violates one (`RegularWindowCuts`). Rows F_i with i >= k may be used with coefficients <= 0. Entries (i, G^0) for k <= i <= 2k - 4 are redundant and make the linear program inaccurate: leave them out.
+- **Ranges.** The windows for e are also windows for smaller e, and the same polynomial is a certificate there with shifted coefficients. So positivity is checked once and only the bound for each e: one certificate of 2 kB covers e = 0 to 157 at (20,10), the Moore graph included. The weights (1,-1,1,...) and (1,0,1,0,...) reach furthest at large d.
+- **Finding them.** One linear program per weight vector, in the Hermite basis at the roots of G computed with 110 digits; in the monomial basis double precision loses about 2e-7 n. Round to the smallest denominator that passes an exact check.
+- **Controls.** The search doesn't exclude the known graphs of small defect, (4,2), (5,2) and (3,3).
+
+Where it stops:
+- **k = 4, most of k = 5, and (6,6).** There are integer counts that satisfy every inequality above, so no certificate of these kinds exists for the next e.
+- **k = 6, 7.** The intervals for Σ w_s n_s are just too wide; the bounds for larger defects gave nothing new there.
+- **Cubic graphs.** k = 6 needs that there is no 9-cycle, and k = 7 leaves one integer open. e > d² = 9 is out of reach: shorter cycles can occur.
+
+Defect 2 for d odd and k even is also excluded by Lemma 2.15 of `garbe-2014` whenever F_0 + ... + F_k takes neither value 2 nor -2 at an integer: a one-line check that succeeds for every odd d from 5 to 2001 and even k from 4 to 40 except (5,4), and its Theorem 1.3 covers k = 4.
+
+## Larger defects for d = 3: a shortest cycle, SAT, refutations as proof terms
+
+- **Pattern of a shortest cycle.** What lies within distance k of a vertex of a shortest cycle is a fixed pattern that maps onto the graph with few identifications, so "no graph of this order and girth" is a propositional formula in distances between its nodes, which nodes coincide, and unary counters. Case splits are distances between nodes near the cycle, up to its rotations and reflections.
+- **Refutations as Lean proofs, and what shortened them:** [general.md](general.md).
 
 ## Finding sources
 

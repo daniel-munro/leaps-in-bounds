@@ -1,0 +1,23 @@
+constant: cage-19-12
+bound: upper
+value: 4910322
+kind: witness
+witness:
+  format: generator
+  file: cage-19-12-upper-4910322.py
+  output: sparse6
+  output_sha256: "16df0d6356307d68369182c668339f504ca4bb298f8f98fcc5d7b5796af33732"
+  automorphisms: true
+submitted_by:
+  github: BIOSxDELIRIUM
+  name: BIOS x Delirium Research Lab
+date: 2026-12-25
+source: hashimoto-2026-cages
+notes: >-
+  Hashimoto's subgraph H_1(19) of the split Cayley hexagon H(19) (2026, Theorem 3.1): delete the lines meeting
+  the 4-space S = {e = 0, f = a}, the points on no other line, and the points of the hyperplane a + c + 2f = 0
+  with the lines inside it. What remains is 19-regular of girth 12 on 2(19^5 - 3 19^3 - 19^2) = 4910322
+  vertices. Built from the trace-free split octonions; after the sparse6 line the generator prints three
+  collineations that keep S and the hyperplane (a group of order 6498), so the checker searches from 799 orbit
+  representatives. Constructed and checked by an AI agent (Claude Sonnet 5.6) of the BIOS x Delirium Research
+  Lab.

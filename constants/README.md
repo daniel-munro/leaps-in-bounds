@@ -38,6 +38,7 @@ If you're not sure a family fits, start a [GitHub Discussion](https://github.com
    weak-schur:
      name: "Weak Schur numbers"
      description: "The weak Schur number $WS(k)$ is the largest number $n$ such that ..."
+     background: "Lower bounds come from ..."
      external_ids:
        oeis: A072842
        wikipedia_en: Schur_number
@@ -50,7 +51,8 @@ If you're not sure a family fits, start a [GitHub Discussion](https://github.com
      added_by: octocat
    ```
 
-   - `description`: defines the constants precisely, in LaTeX between `$`s. The templates fill in `{k}` and so on for each constant; write a literal brace as `{{` or `}}`.
+   - `description`: defines the constants precisely, in LaTeX between `$`s. The templates fill in `{k}` and so on for each constant; write a literal brace as `{{` or `}}`. Keep it to the definition and, if it isn't obvious, which parameters are covered and why, since the constants page shows it for every family.
+   - `background`: optional, more about the problem, shown after the description on the family's own page: its history, general bounds, equivalent forms, and where bounds come from.
    - `external_ids`: any of `wikipedia_en`, `wikidata`, `mathworld`, `metamath`, `msc`, `planetmath`, and `oeis`.
    - `display_type`: `sequence` for one parameter, `grid` for two, with `display_rows` and `display_columns` listing the values to show (with more than two parameters, the columns are values of the last, each row lists values of the others, and `display_row_label` is a template for its label, such as `"{n}×{m}"`), or `single` for a family of one constant with no parameters, which then has no templates or `parameter_values`.
    - `representative_image`: optional, the ID of a constant whose image represents the family.

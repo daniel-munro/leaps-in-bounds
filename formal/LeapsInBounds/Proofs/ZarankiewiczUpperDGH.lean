@@ -6,6 +6,7 @@ import Mathlib.Algebra.BigOperators.Fin
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
 import Mathlib.Data.Finset.Powerset
 import Mathlib.Data.Nat.Choose.Basic
+import Mathlib.Tactic.IntervalCases
 
 /-!
   # Upper Bounds for Zarankiewicz Numbers via DGH and Recursive Neighborhood-Load LPs (`ZarankiewiczUpperDGH`)
@@ -1854,6 +1855,1283 @@ public theorem upper_18_4_205 : UpperBound 18 4 205 := asym_table_cert 99 rfl
 public theorem upper_15_5_171 : UpperBound 15 5 171 := asym_table_cert 53 rfl
 public theorem upper_16_5_192 : UpperBound 16 5 192 := asym_table_cert 43 rfl
 public theorem upper_18_5_238 : UpperBound 18 5 238 := asym_table_cert 0 rfl
+
+
+
+/-! ### Minimum-degree strengthened neighborhood-load certificates
+
+This section adds exact rational affine certificates for the two new upper
+bounds, derived by recursively evaluating integer degree distribution lower
+costs and reducing them to simple support lines on the possible degrees.
+The existing Roman/recursive DGH results and trusted statements are unchanged.
+For a counterexample of total weight ≥ u+1, deletion of any row shows its
+weight is at least u+1 minus the cap for the remaining rectangle; similarly
+for columns. Thus the affine inequalities need only hold above these proven
+minimum degrees. The numerical proof uses this tighter constraint instead of
+assuming regularity. New work AI-assisted (ChatGPT Dot GPT-6.2 Astra ultra).
+-/
+private theorem degreeWeaken {m n s t a b : ℕ}
+    (h : UpperBoundAsym m n s t a) (hab : a ≤ b) : UpperBoundAsym m n s t b :=
+  fun M hf => (h M hf).trans hab
+
+private theorem degreeOld (idx : ℕ) {m n s t u : ℕ} {step : AsymStep}
+    (h : asymTable[idx]? = some { m := m, n := n, s := s, t := t, u := u, step := step }) :
+    UpperBoundAsym m n s t u := asymTable_valid _ (List.mem_of_getElem? h)
+
+private theorem degreeRowDeletionWeight {m n s t cap : ℕ}
+    (M : Fin m → Fin n → Bool) (hfree : ¬ HasAllOnesAsym s t M)
+    (hcap : UpperBoundAsym (m - 1) n s t cap) (r₀ : Fin m) :
+    onesRect M ≤ rowDeg M r₀ + cap := by
+  rcases m with _ | m'
+  · exact Fin.elim0 r₀
+  · let M' : Fin m' → Fin n → Bool := fun r c => M (r₀.succAbove r) c
+    have hfree' : ¬ HasAllOnesAsym s t M' := by
+      rintro ⟨rows, cols, hrc, hcc, hall⟩
+      refine hfree ⟨rows.image r₀.succAbove, cols, ?_, hcc, ?_⟩
+      · rw [Finset.card_image_of_injective _ (@Fin.succAbove_right_injective _ r₀)]
+        exact hrc
+      · intro r' hr' c hc
+        obtain ⟨r, hr, rfl⟩ := Finset.mem_image.mp hr'
+        exact hall r hr c hc
+    have hcap' : UpperBoundAsym m' n s t cap := by simpa using hcap
+    have hc := hcap' M' hfree'
+    have hpart : onesRect M = rowDeg M r₀ + onesRect M' := by
+      rw [← sum_rowDeg_eq_onesRect M, ← sum_rowDeg_eq_onesRect M']
+      exact Fin.sum_univ_succAbove (rowDeg M) r₀
+    omega
+
+private theorem degreeColDeletionWeight {m n s t cap : ℕ}
+    (M : Fin m → Fin n → Bool) (hfree : ¬ HasAllOnesAsym s t M)
+    (hcap : UpperBoundAsym m (n - 1) s t cap) (c : Fin n) :
+    onesRect M ≤ colDeg M c + cap := by
+  have hfreeT : ¬ HasAllOnesAsym t s (fun c r => M r c) := by
+    rintro ⟨cols, rows, hc, hr, hall⟩
+    exact hfree ⟨rows, cols, hr, hc, fun r hr' c hc' => hall c hc' r hr'⟩
+  have hb := degreeRowDeletionWeight (fun c r => M r c) hfreeT (upperBoundAsym_transpose hcap) c
+  simpa [onesRect_transpose, rowDeg, colDeg] using hb
+
+private theorem upperBoundAsym_neighRectRestricted {m n s t u : ℕ} (hs : 2 ≤ s) (ht : 2 ≤ t)
+    (Lr : ℕ → ℕ) (hLr : ∀ r : ℕ, r ≤ n → UpperBoundAsym (m - 1) r (s - 1) t (Lr r))
+    (Lc : ℕ → ℕ) (hLc : ∀ c : ℕ, c ≤ m → UpperBoundAsym (n - 1) c (t - 1) s (Lc c))
+    (loR loC : ℕ) (hloR : loR ≤ u + 1) (hloC : loC ≤ u + 1)
+    (hcapR : loR = 0 ∨ UpperBoundAsym (m - 1) n s t (u + 1 - loR))
+    (hcapC : loC = 0 ∨ UpperBoundAsym m (n - 1) s t (u + 1 - loC))
+    (lam_wr lam_wc lam_m lam_n mu_lr mu_lc mu_br mu_bc : ℤ)
+    (hlw : 0 ≤ lam_wr + lam_wc) (hmlr : 0 ≤ mu_lr) (hmlc : 0 ≤ mu_lc)
+    (hmbr : 0 ≤ mu_br) (hmbc : 0 ≤ mu_bc)
+    (hrow : ∀ r : ℕ, r ≤ n → loR ≤ r →
+      lam_wr * (r : ℤ) + lam_m ≤
+        mu_lc * ((r : ℤ) * ((r : ℤ) - 1)) - mu_lr * (Lr r : ℤ) + mu_br * (fastChoose r t : ℤ))
+    (hcol : ∀ c : ℕ, c ≤ m → loC ≤ c →
+      lam_wc * (c : ℤ) + lam_n ≤
+        mu_lr * ((c : ℤ) * ((c : ℤ) - 1)) - mu_lc * (Lc c : ℤ) + mu_bc * (fastChoose c s : ℤ))
+    (hrhs :
+      mu_br * (((s - 1 : ℕ) * fastChoose n t : ℕ) : ℤ) +
+        mu_bc * (((t - 1 : ℕ) * fastChoose m s : ℕ) : ℤ) <
+        (lam_wr + lam_wc) * ((u + 1 : ℕ) : ℤ) + lam_m * (m : ℤ) + lam_n * (n : ℤ)) :
+    UpperBoundAsym m n s t u := by
+  intro M hfree
+  by_contra hlt
+  have hU : ((u + 1 : ℕ) : ℤ) ≤ (onesRect M : ℤ) := by omega
+  have hUn : u + 1 ≤ onesRect M := by omega
+  have hminR (r : Fin m) : loR ≤ rowDeg M r := by
+    rcases hcapR with hz | hc
+    · omega
+    · have hb := degreeRowDeletionWeight M hfree hc r
+      omega
+  have hminC (c : Fin n) : loC ≤ colDeg M c := by
+    rcases hcapC with hz | hc
+    · omega
+    · have hb := degreeColDeletionWeight M hfree hc c
+      omega
+  have hloadC := sum_colDeg_mul_pred_le hs Lr hLr hfree
+  have hloadR := sum_rowDeg_mul_pred_le ht Lc hLc hfree
+  have hC : (∑ c : Fin n, (colDeg M c : ℤ) * ((colDeg M c : ℤ) - 1)) -
+      ∑ r : Fin m, (Lr (rowDeg M r) : ℤ) ≤ 0 := by
+    have hc' : (∑ c : Fin n, ((colDeg M c * (colDeg M c - 1) : ℕ) : ℤ)) ≤
+        ∑ r : Fin m, (Lr (rowDeg M r) : ℤ) := by
+      exact_mod_cast hloadC
+    simp only [nat_mul_pred_cast] at hc'
+    omega
+  have hR : (∑ r : Fin m, (rowDeg M r : ℤ) * ((rowDeg M r : ℤ) - 1)) -
+      ∑ c : Fin n, (Lc (colDeg M c) : ℤ) ≤ 0 := by
+    have hr' : (∑ r : Fin m, ((rowDeg M r * (rowDeg M r - 1) : ℕ) : ℤ)) ≤
+        ∑ c : Fin n, (Lc (colDeg M c) : ℤ) := by
+      exact_mod_cast hloadR
+    simp only [nat_mul_pred_cast] at hr'
+    omega
+  have hbaseR : (∑ r : Fin m, (fastChoose (rowDeg M r) t : ℤ)) ≤
+      (((s - 1 : ℕ) * fastChoose n t : ℕ) : ℤ) := by
+    have h := sum_choose_rowDeg_asym_le (by omega : 1 ≤ s) hfree
+    simp only [fastChoose_eq]
+    exact_mod_cast h
+  have hbaseC : (∑ c : Fin n, (fastChoose (colDeg M c) s : ℤ)) ≤
+      (((t - 1 : ℕ) * fastChoose m s : ℕ) : ℤ) := by
+    have h := sum_choose_colDeg_asym_le (by omega : 1 ≤ t) hfree
+    simp only [fastChoose_eq]
+    exact_mod_cast h
+  have hsumR :
+      lam_wr * (onesRect M : ℤ) + lam_m * (m : ℤ) ≤
+        mu_lc * (∑ r : Fin m, (rowDeg M r : ℤ) * ((rowDeg M r : ℤ) - 1)) -
+          mu_lr * (∑ r : Fin m, (Lr (rowDeg M r) : ℤ)) +
+          mu_br * (∑ r : Fin m, (fastChoose (rowDeg M r) t : ℤ)) := by
+    calc lam_wr * (onesRect M : ℤ) + lam_m * (m : ℤ)
+        = ∑ r : Fin m, (lam_wr * (rowDeg M r : ℤ) + lam_m) := by
+            have h1 : (onesRect M : ℤ) = ∑ r : Fin m, (rowDeg M r : ℤ) := by
+              rw [← sum_rowDeg_eq_onesRect M, Nat.cast_sum]
+            have h2 : (m : ℤ) = ∑ _r : Fin m, (1 : ℤ) := by simp
+            rw [h1, h2, Finset.mul_sum, Finset.mul_sum, ← Finset.sum_add_distrib]
+            refine Finset.sum_congr rfl fun r _ => by rw [Int.mul_one]
+      _ ≤ ∑ r : Fin m,
+            (mu_lc * ((rowDeg M r : ℤ) * ((rowDeg M r : ℤ) - 1)) -
+              mu_lr * (Lr (rowDeg M r) : ℤ) + mu_br * (fastChoose (rowDeg M r) t : ℤ)) :=
+            Finset.sum_le_sum fun r _ => hrow (rowDeg M r) (rowDeg_le M r) (hminR r)
+      _ = _ := by
+            rw [Finset.sum_add_distrib, Finset.sum_sub_distrib,
+              ← Finset.mul_sum, ← Finset.mul_sum, ← Finset.mul_sum]
+  have hsumC :
+      lam_wc * (onesRect M : ℤ) + lam_n * (n : ℤ) ≤
+        mu_lr * (∑ c : Fin n, (colDeg M c : ℤ) * ((colDeg M c : ℤ) - 1)) -
+          mu_lc * (∑ c : Fin n, (Lc (colDeg M c) : ℤ)) +
+          mu_bc * (∑ c : Fin n, (fastChoose (colDeg M c) s : ℤ)) := by
+    calc lam_wc * (onesRect M : ℤ) + lam_n * (n : ℤ)
+        = ∑ c : Fin n, (lam_wc * (colDeg M c : ℤ) + lam_n) := by
+            have h1 : (onesRect M : ℤ) = ∑ c : Fin n, (colDeg M c : ℤ) := by
+              rw [← sum_colDeg_eq_onesRect M, Nat.cast_sum]
+            have h2 : (n : ℤ) = ∑ _c : Fin n, (1 : ℤ) := by simp
+            rw [h1, h2, Finset.mul_sum, Finset.mul_sum, ← Finset.sum_add_distrib]
+            refine Finset.sum_congr rfl fun c _ => by rw [Int.mul_one]
+      _ ≤ ∑ c : Fin n,
+            (mu_lr * ((colDeg M c : ℤ) * ((colDeg M c : ℤ) - 1)) -
+              mu_lc * (Lc (colDeg M c) : ℤ) + mu_bc * (fastChoose (colDeg M c) s : ℤ)) :=
+            Finset.sum_le_sum fun c _ => hcol (colDeg M c) (colDeg_le M c) (hminC c)
+      _ = _ := by
+            rw [Finset.sum_add_distrib, Finset.sum_sub_distrib,
+              ← Finset.mul_sum, ← Finset.mul_sum, ← Finset.mul_sum]
+  have hmC :
+      mu_lr * ((∑ c : Fin n, (colDeg M c : ℤ) * ((colDeg M c : ℤ) - 1)) -
+        ∑ r : Fin m, (Lr (rowDeg M r) : ℤ)) ≤ 0 := by
+    simpa [Int.mul_zero] using Int.mul_le_mul_of_nonneg_left hC hmlr
+  have hmR :
+      mu_lc * ((∑ r : Fin m, (rowDeg M r : ℤ) * ((rowDeg M r : ℤ) - 1)) -
+        ∑ c : Fin n, (Lc (colDeg M c) : ℤ)) ≤ 0 := by
+    simpa [Int.mul_zero] using Int.mul_le_mul_of_nonneg_left hR hmlc
+  have hmBR := Int.mul_le_mul_of_nonneg_left hbaseR hmbr
+  have hmBC := Int.mul_le_mul_of_nonneg_left hbaseC hmbc
+  have hU_mul : (lam_wr + lam_wc) * ((u + 1 : ℕ) : ℤ) ≤ (lam_wr + lam_wc) * (onesRect M : ℤ) :=
+    Int.mul_le_mul_of_nonneg_left hU hlw
+  rw [Int.mul_sub] at hmC hmR
+  simp only [Int.add_mul] at hU_mul hrhs
+  omega
+
+
+set_option maxRecDepth 100000
+set_option maxHeartbeats 5000000
+private theorem dpCap_17_0_3_4_0 : UpperBoundAsym 17 0 3 4 0 := by
+  exact degreeWeaken (upperBoundAsym_trivial 17 0 3 4) (by decide)
+
+private theorem dpCap_17_1_3_4_17 : UpperBoundAsym 17 1 3 4 17 := by
+  exact degreeWeaken (upperBoundAsym_trivial 17 1 3 4) (by decide)
+
+private theorem dpCap_17_2_3_4_34 : UpperBoundAsym 17 2 3 4 34 := by
+  exact degreeWeaken (upperBoundAsym_trivial 17 2 3 4) (by decide)
+
+private theorem dpCap_17_3_3_4_51 : UpperBoundAsym 17 3 3 4 51 := by
+  exact degreeWeaken (upperBoundAsym_trivial 17 3 3 4) (by decide)
+
+private theorem dpCap_17_4_3_4_68 : UpperBoundAsym 17 4 3 4 68 := by
+  exact degreeWeaken (upperBoundAsym_trivial 17 4 3 4) (by decide)
+
+private theorem dpCap_17_5_3_4_85 : UpperBoundAsym 17 5 3 4 85 := by
+  exact degreeWeaken (upperBoundAsym_trivial 17 5 3 4) (by decide)
+
+private theorem dpCap_17_6_3_4_100 : UpperBoundAsym 17 6 3 4 100 := by
+  exact degreeWeaken (upperBoundAsym_romanBest 17 6 3 4) (by decide)
+
+private theorem dpCap_17_7_3_4_99 : UpperBoundAsym 17 7 3 4 99 := by
+  exact degreeWeaken (upperBoundAsym_romanBest 17 7 3 4) (by decide)
+
+private theorem dpCap_17_8_3_4_100 : UpperBoundAsym 17 8 3 4 100 := by
+  exact degreeWeaken (upperBoundAsym_romanBest 17 8 3 4) (by decide)
+
+private theorem dpCap_17_9_3_4_103 : UpperBoundAsym 17 9 3 4 103 := by
+  exact degreeWeaken (upperBoundAsym_romanBest 17 9 3 4) (by decide)
+
+private theorem dpCap_17_10_3_4_108 : UpperBoundAsym 17 10 3 4 108 := by
+  exact degreeWeaken (upperBoundAsym_transpose (degreeOld 103 (u := 108) rfl)) (by decide)
+
+private theorem dpCap_17_11_3_4_115 : UpperBoundAsym 17 11 3 4 115 := by
+  exact degreeWeaken (upperBoundAsym_transpose (degreeOld 102 (u := 115) rfl)) (by decide)
+
+private theorem dpCap_11_10_4_3_72 : UpperBoundAsym 11 10 4 3 72 := by
+  exact degreeWeaken (upperBoundAsym_transpose (degreeOld 32 (u := 72) rfl)) (by decide)
+
+private theorem dpCap_10_0_3_3_0 : UpperBoundAsym 10 0 3 3 0 := by
+  exact degreeWeaken (upperBoundAsym_trivial 10 0 3 3) (by decide)
+
+private theorem dpCap_10_1_3_3_10 : UpperBoundAsym 10 1 3 3 10 := by
+  exact degreeWeaken (upperBoundAsym_trivial 10 1 3 3) (by decide)
+
+private theorem dpCap_10_2_3_3_20 : UpperBoundAsym 10 2 3 3 20 := by
+  exact degreeWeaken (upperBoundAsym_trivial 10 2 3 3) (by decide)
+
+private theorem dpCap_10_3_3_3_30 : UpperBoundAsym 10 3 3 3 30 := by
+  exact degreeWeaken (upperBoundAsym_trivial 10 3 3 3) (by decide)
+
+private theorem dpCap_10_4_3_3_38 : UpperBoundAsym 10 4 3 3 38 := by
+  exact degreeWeaken (upperBoundAsym_romanBest 10 4 3 3) (by decide)
+
+private theorem dpCap_10_5_3_3_38 : UpperBoundAsym 10 5 3 3 38 := by
+  exact degreeWeaken (upperBoundAsym_romanBest 10 5 3 3) (by decide)
+
+private theorem dpCap_10_6_3_3_40 : UpperBoundAsym 10 6 3 3 40 := by
+  exact degreeWeaken (upperBoundAsym_romanBest 10 6 3 3) (by decide)
+
+private theorem dpCap_10_7_3_3_44 : UpperBoundAsym 10 7 3 3 44 := by
+  exact degreeWeaken (upperBoundAsym_transpose (degreeOld 133 (u := 44) rfl)) (by decide)
+
+private theorem dpCap_10_8_3_3_50 : UpperBoundAsym 10 8 3 3 50 := by
+  exact degreeWeaken (upperBoundAsym_transpose (degreeOld 132 (u := 50) rfl)) (by decide)
+
+private theorem dpCap_10_9_3_3_58 : UpperBoundAsym 10 9 3 3 58 := by
+  exact degreeWeaken (upperBoundAsym_transpose (degreeOld 202 (u := 54) rfl)) (by decide)
+
+private theorem dpCap_10_10_3_3_68 : UpperBoundAsym 10 10 3 3 68 := by
+  exact degreeWeaken (degreeOld 201 (u := 60) rfl) (by decide)
+
+private theorem dpCap_10_11_3_3_80 : UpperBoundAsym 10 11 3 3 80 := by
+  exact degreeWeaken (degreeOld 123 (u := 65) rfl) (by decide)
+
+private theorem dpCap_10_0_2_4_0 : UpperBoundAsym 10 0 2 4 0 := by
+  exact degreeWeaken (upperBoundAsym_trivial 10 0 2 4) (by decide)
+
+private theorem dpCap_10_1_2_4_10 : UpperBoundAsym 10 1 2 4 10 := by
+  exact degreeWeaken (upperBoundAsym_trivial 10 1 2 4) (by decide)
+
+private theorem dpCap_10_2_2_4_20 : UpperBoundAsym 10 2 2 4 20 := by
+  exact degreeWeaken (upperBoundAsym_trivial 10 2 2 4) (by decide)
+
+private theorem dpCap_10_3_2_4_30 : UpperBoundAsym 10 3 2 4 30 := by
+  exact degreeWeaken (upperBoundAsym_trivial 10 3 2 4) (by decide)
+
+private theorem dpCap_10_4_2_4_40 : UpperBoundAsym 10 4 2 4 40 := by
+  exact degreeWeaken (upperBoundAsym_trivial 10 4 2 4) (by decide)
+
+private theorem dpCap_10_5_2_4_50 : UpperBoundAsym 10 5 2 4 50 := by
+  exact degreeWeaken (upperBoundAsym_trivial 10 5 2 4) (by decide)
+
+private theorem dpCap_10_6_2_4_60 : UpperBoundAsym 10 6 2 4 60 := by
+  exact degreeWeaken (upperBoundAsym_trivial 10 6 2 4) (by decide)
+
+private theorem dpCap_9_7_2_4_39 : UpperBoundAsym 9 7 2 4 39 := by
+  exact degreeWeaken (upperBoundAsym_transpose (degreeOld 129 (u := 39) rfl)) (by decide)
+
+private theorem dpCap_10_7_2_4_43 : UpperBoundAsym 10 7 2 4 43 := by
+  exact degreeWeaken (upperBoundAsym_row_del (by decide) dpCap_9_7_2_4_39) (by decide)
+
+private theorem dpCap_9_8_2_4_44 : UpperBoundAsym 9 8 2 4 44 := by
+  exact degreeWeaken (upperBoundAsym_transpose (degreeOld 128 (u := 44) rfl)) (by decide)
+
+private theorem dpCap_10_8_2_4_48 : UpperBoundAsym 10 8 2 4 48 := by
+  exact degreeWeaken (upperBoundAsym_row_del (by decide) dpCap_9_8_2_4_44) (by decide)
+
+private theorem dpCap_10_9_2_4_55 : UpperBoundAsym 10 9 2 4 55 := by
+  exact degreeWeaken (upperBoundAsym_romanBest 10 9 2 4) (by decide)
+
+private theorem dpCap_10_10_2_4_64 : UpperBoundAsym 10 10 2 4 64 := by
+  exact degreeWeaken (upperBoundAsym_romanBest 10 10 2 4) (by decide)
+
+private theorem dpCap_10_11_2_4_75 : UpperBoundAsym 10 11 2 4 75 := by
+  exact degreeWeaken (upperBoundAsym_romanBest 10 11 2 4) (by decide)
+
+private theorem dpCap_11_11_4_3_78 : UpperBoundAsym 11 11 4 3 78 := by
+  let lr : ℕ → ℕ := fun d => ([0, 10, 20, 30, 38, 38, 40, 44, 50, 58, 68, 80] : List ℕ).getD d 0
+  let lc : ℕ → ℕ := fun d => ([0, 10, 20, 30, 40, 50, 60, 43, 48, 55, 64, 75] : List ℕ).getD d 0
+  have hr : ∀ g : ℕ, g ≤ 11 → UpperBoundAsym 10 g 3 3 (lr g) := by
+    intro g hg
+    interval_cases g
+    · exact dpCap_10_0_3_3_0
+    · exact dpCap_10_1_3_3_10
+    · exact dpCap_10_2_3_3_20
+    · exact dpCap_10_3_3_3_30
+    · exact dpCap_10_4_3_3_38
+    · exact dpCap_10_5_3_3_38
+    · exact dpCap_10_6_3_3_40
+    · exact dpCap_10_7_3_3_44
+    · exact dpCap_10_8_3_3_50
+    · exact dpCap_10_9_3_3_58
+    · exact dpCap_10_10_3_3_68
+    · exact dpCap_10_11_3_3_80
+  have hc : ∀ g : ℕ, g ≤ 11 → UpperBoundAsym 10 g 2 4 (lc g) := by
+    intro g hg
+    interval_cases g
+    · exact dpCap_10_0_2_4_0
+    · exact dpCap_10_1_2_4_10
+    · exact dpCap_10_2_2_4_20
+    · exact dpCap_10_3_2_4_30
+    · exact dpCap_10_4_2_4_40
+    · exact dpCap_10_5_2_4_50
+    · exact dpCap_10_6_2_4_60
+    · exact dpCap_10_7_2_4_43
+    · exact dpCap_10_8_2_4_48
+    · exact dpCap_10_9_2_4_55
+    · exact dpCap_10_10_2_4_64
+    · exact dpCap_10_11_2_4_75
+  have main : UpperBoundAsym 11 11 4 3 78 := by
+    apply upperBoundAsym_neighRectRestricted (by decide) (by decide) lr hr lc hc 0 7 (by decide) (by decide) (Or.inl rfl) (Or.inr dpCap_11_10_4_3_72) (8) (9) (-58) (-64) (1) (1) 0 0 (by decide) (by decide) (by decide) (by decide) (by decide)
+    · intro q hq hlo; interval_cases q <;> first | contradiction | decide
+    · intro q hq hlo; interval_cases q <;> first | contradiction | decide
+    · decide
+  exact degreeWeaken main (by decide)
+
+private theorem dpCap_10_4_3_3_40 : UpperBoundAsym 10 4 3 3 40 := by
+  exact degreeWeaken (upperBoundAsym_trivial 10 4 3 3) (by decide)
+
+private theorem dpCap_10_5_3_3_50 : UpperBoundAsym 10 5 3 3 50 := by
+  exact degreeWeaken (upperBoundAsym_trivial 10 5 3 3) (by decide)
+
+private theorem dpCap_10_6_3_3_60 : UpperBoundAsym 10 6 3 3 60 := by
+  exact degreeWeaken (upperBoundAsym_trivial 10 6 3 3) (by decide)
+
+private theorem dpCap_10_7_3_3_70 : UpperBoundAsym 10 7 3 3 70 := by
+  exact degreeWeaken (upperBoundAsym_trivial 10 7 3 3) (by decide)
+
+private theorem dpCap_10_8_3_3_80 : UpperBoundAsym 10 8 3 3 80 := by
+  exact degreeWeaken (upperBoundAsym_trivial 10 8 3 3) (by decide)
+
+private theorem dpCap_10_9_3_3_90 : UpperBoundAsym 10 9 3 3 90 := by
+  exact degreeWeaken (upperBoundAsym_trivial 10 9 3 3) (by decide)
+
+private theorem dpCap_10_10_3_3_100 : UpperBoundAsym 10 10 3 3 100 := by
+  exact degreeWeaken (upperBoundAsym_trivial 10 10 3 3) (by decide)
+
+private theorem dpCap_10_11_3_3_110 : UpperBoundAsym 10 11 3 3 110 := by
+  exact degreeWeaken (upperBoundAsym_trivial 10 11 3 3) (by decide)
+
+private theorem dpCap_10_12_3_3_120 : UpperBoundAsym 10 12 3 3 120 := by
+  exact degreeWeaken (upperBoundAsym_trivial 10 12 3 3) (by decide)
+
+private theorem dpCap_11_0_2_4_0 : UpperBoundAsym 11 0 2 4 0 := by
+  exact degreeWeaken (upperBoundAsym_trivial 11 0 2 4) (by decide)
+
+private theorem dpCap_11_1_2_4_11 : UpperBoundAsym 11 1 2 4 11 := by
+  exact degreeWeaken (upperBoundAsym_trivial 11 1 2 4) (by decide)
+
+private theorem dpCap_11_2_2_4_22 : UpperBoundAsym 11 2 2 4 22 := by
+  exact degreeWeaken (upperBoundAsym_trivial 11 2 2 4) (by decide)
+
+private theorem dpCap_11_3_2_4_33 : UpperBoundAsym 11 3 2 4 33 := by
+  exact degreeWeaken (upperBoundAsym_trivial 11 3 2 4) (by decide)
+
+private theorem dpCap_11_4_2_4_44 : UpperBoundAsym 11 4 2 4 44 := by
+  exact degreeWeaken (upperBoundAsym_trivial 11 4 2 4) (by decide)
+
+private theorem dpCap_11_5_2_4_55 : UpperBoundAsym 11 5 2 4 55 := by
+  exact degreeWeaken (upperBoundAsym_trivial 11 5 2 4) (by decide)
+
+private theorem dpCap_11_6_2_4_66 : UpperBoundAsym 11 6 2 4 66 := by
+  exact degreeWeaken (upperBoundAsym_trivial 11 6 2 4) (by decide)
+
+private theorem dpCap_11_7_2_4_47 : UpperBoundAsym 11 7 2 4 47 := by
+  exact degreeWeaken (upperBoundAsym_row_del (by decide) dpCap_10_7_2_4_43) (by decide)
+
+private theorem dpCap_11_8_2_4_52 : UpperBoundAsym 11 8 2 4 52 := by
+  exact degreeWeaken (upperBoundAsym_row_del (by decide) dpCap_10_8_2_4_48) (by decide)
+
+private theorem dpCap_7_9_2_4_37 : UpperBoundAsym 7 9 2 4 37 := by
+  exact degreeWeaken (degreeOld 20 (u := 37) rfl) (by decide)
+
+private theorem dpCap_8_9_2_4_42 : UpperBoundAsym 8 9 2 4 42 := by
+  exact degreeWeaken (upperBoundAsym_row_del (by decide) dpCap_7_9_2_4_37) (by decide)
+
+private theorem dpCap_9_9_2_4_47 : UpperBoundAsym 9 9 2 4 47 := by
+  exact degreeWeaken (upperBoundAsym_row_del (by decide) dpCap_8_9_2_4_42) (by decide)
+
+private theorem dpCap_10_9_2_4_52 : UpperBoundAsym 10 9 2 4 52 := by
+  exact degreeWeaken (upperBoundAsym_row_del (by decide) dpCap_9_9_2_4_47) (by decide)
+
+private theorem dpCap_11_9_2_4_57 : UpperBoundAsym 11 9 2 4 57 := by
+  exact degreeWeaken (upperBoundAsym_row_del (by decide) dpCap_10_9_2_4_52) (by decide)
+
+private theorem dpCap_11_10_2_4_62 : UpperBoundAsym 11 10 2 4 62 := by
+  exact degreeWeaken (upperBoundAsym_romanBest 11 10 2 4) (by decide)
+
+private theorem dpCap_11_11_2_4_67 : UpperBoundAsym 11 11 2 4 67 := by
+  exact degreeWeaken (upperBoundAsym_romanBest 11 11 2 4) (by decide)
+
+private theorem dpCap_11_12_4_3_84 : UpperBoundAsym 11 12 4 3 84 := by
+  let lr : ℕ → ℕ := fun d => ([0, 10, 20, 30, 40, 50, 60, 70, 80, 90, 100, 110, 120] : List ℕ).getD d 0
+  let lc : ℕ → ℕ := fun d => ([0, 11, 22, 33, 44, 55, 66, 47, 52, 57, 62, 67] : List ℕ).getD d 0
+  have hr : ∀ g : ℕ, g ≤ 12 → UpperBoundAsym 10 g 3 3 (lr g) := by
+    intro g hg
+    interval_cases g
+    · exact dpCap_10_0_3_3_0
+    · exact dpCap_10_1_3_3_10
+    · exact dpCap_10_2_3_3_20
+    · exact dpCap_10_3_3_3_30
+    · exact dpCap_10_4_3_3_40
+    · exact dpCap_10_5_3_3_50
+    · exact dpCap_10_6_3_3_60
+    · exact dpCap_10_7_3_3_70
+    · exact dpCap_10_8_3_3_80
+    · exact dpCap_10_9_3_3_90
+    · exact dpCap_10_10_3_3_100
+    · exact dpCap_10_11_3_3_110
+    · exact dpCap_10_12_3_3_120
+  have hc : ∀ g : ℕ, g ≤ 11 → UpperBoundAsym 11 g 2 4 (lc g) := by
+    intro g hg
+    interval_cases g
+    · exact dpCap_11_0_2_4_0
+    · exact dpCap_11_1_2_4_11
+    · exact dpCap_11_2_2_4_22
+    · exact dpCap_11_3_2_4_33
+    · exact dpCap_11_4_2_4_44
+    · exact dpCap_11_5_2_4_55
+    · exact dpCap_11_6_2_4_66
+    · exact dpCap_11_7_2_4_47
+    · exact dpCap_11_8_2_4_52
+    · exact dpCap_11_9_2_4_57
+    · exact dpCap_11_10_2_4_62
+    · exact dpCap_11_11_2_4_67
+  have main : UpperBoundAsym 11 12 4 3 84 := by
+    apply upperBoundAsym_neighRectRestricted (by decide) (by decide) lr hr lc hc 0 7 (by decide) (by decide) (Or.inl rfl) (Or.inr dpCap_11_11_4_3_78) (14) (-5) (-56) (-12) (0) (1) 0 0 (by decide) (by decide) (by decide) (by decide) (by decide)
+    · intro q hq hlo; interval_cases q <;> first | contradiction | decide
+    · intro q hq hlo; interval_cases q <;> first | contradiction | decide
+    · decide
+  exact degreeWeaken main (by decide)
+
+private theorem dpCap_10_13_3_3_130 : UpperBoundAsym 10 13 3 3 130 := by
+  exact degreeWeaken (upperBoundAsym_trivial 10 13 3 3) (by decide)
+
+private theorem dpCap_12_0_2_4_0 : UpperBoundAsym 12 0 2 4 0 := by
+  exact degreeWeaken (upperBoundAsym_trivial 12 0 2 4) (by decide)
+
+private theorem dpCap_12_1_2_4_12 : UpperBoundAsym 12 1 2 4 12 := by
+  exact degreeWeaken (upperBoundAsym_trivial 12 1 2 4) (by decide)
+
+private theorem dpCap_12_2_2_4_24 : UpperBoundAsym 12 2 2 4 24 := by
+  exact degreeWeaken (upperBoundAsym_trivial 12 2 2 4) (by decide)
+
+private theorem dpCap_12_3_2_4_36 : UpperBoundAsym 12 3 2 4 36 := by
+  exact degreeWeaken (upperBoundAsym_trivial 12 3 2 4) (by decide)
+
+private theorem dpCap_12_4_2_4_48 : UpperBoundAsym 12 4 2 4 48 := by
+  exact degreeWeaken (upperBoundAsym_trivial 12 4 2 4) (by decide)
+
+private theorem dpCap_12_5_2_4_60 : UpperBoundAsym 12 5 2 4 60 := by
+  exact degreeWeaken (upperBoundAsym_trivial 12 5 2 4) (by decide)
+
+private theorem dpCap_12_6_2_4_72 : UpperBoundAsym 12 6 2 4 72 := by
+  exact degreeWeaken (upperBoundAsym_trivial 12 6 2 4) (by decide)
+
+private theorem dpCap_12_7_2_4_51 : UpperBoundAsym 12 7 2 4 51 := by
+  exact degreeWeaken (upperBoundAsym_row_del (by decide) dpCap_11_7_2_4_47) (by decide)
+
+private theorem dpCap_12_8_2_4_56 : UpperBoundAsym 12 8 2 4 56 := by
+  exact degreeWeaken (upperBoundAsym_row_del (by decide) dpCap_11_8_2_4_52) (by decide)
+
+private theorem dpCap_8_9_4_2_44 : UpperBoundAsym 8 9 4 2 44 := by
+  exact degreeWeaken (degreeOld 128 (u := 44) rfl) (by decide)
+
+private theorem dpCap_8_10_4_2_48 : UpperBoundAsym 8 10 4 2 48 := by
+  exact degreeWeaken (upperBoundAsym_transpose (upperBoundAsym_row_del (by decide) (upperBoundAsym_transpose dpCap_8_9_4_2_44))) (by decide)
+
+private theorem dpCap_8_11_4_2_52 : UpperBoundAsym 8 11 4 2 52 := by
+  exact degreeWeaken (upperBoundAsym_transpose (upperBoundAsym_row_del (by decide) (upperBoundAsym_transpose dpCap_8_10_4_2_48))) (by decide)
+
+private theorem dpCap_8_12_4_2_56 : UpperBoundAsym 8 12 4 2 56 := by
+  exact degreeWeaken (upperBoundAsym_transpose (upperBoundAsym_row_del (by decide) (upperBoundAsym_transpose dpCap_8_11_4_2_52))) (by decide)
+
+private theorem dpCap_8_0_3_2_0 : UpperBoundAsym 8 0 3 2 0 := by
+  exact degreeWeaken (upperBoundAsym_trivial 8 0 3 2) (by decide)
+
+private theorem dpCap_8_1_3_2_8 : UpperBoundAsym 8 1 3 2 8 := by
+  exact degreeWeaken (upperBoundAsym_trivial 8 1 3 2) (by decide)
+
+private theorem dpCap_8_2_3_2_16 : UpperBoundAsym 8 2 3 2 16 := by
+  exact degreeWeaken (upperBoundAsym_trivial 8 2 3 2) (by decide)
+
+private theorem dpCap_8_3_3_2_24 : UpperBoundAsym 8 3 3 2 24 := by
+  exact degreeWeaken (upperBoundAsym_trivial 8 3 3 2) (by decide)
+
+private theorem dpCap_8_4_3_2_32 : UpperBoundAsym 8 4 3 2 32 := by
+  exact degreeWeaken (upperBoundAsym_trivial 8 4 3 2) (by decide)
+
+private theorem dpCap_8_5_3_2_40 : UpperBoundAsym 8 5 3 2 40 := by
+  exact degreeWeaken (upperBoundAsym_trivial 8 5 3 2) (by decide)
+
+private theorem dpCap_8_6_3_2_25 : UpperBoundAsym 8 6 3 2 25 := by
+  exact degreeWeaken (upperBoundAsym_transpose (degreeOld 111 (u := 25) rfl)) (by decide)
+
+private theorem dpCap_8_7_3_2_29 : UpperBoundAsym 8 7 3 2 29 := by
+  exact degreeWeaken (upperBoundAsym_transpose (degreeOld 110 (u := 29) rfl)) (by decide)
+
+private theorem dpCap_8_8_3_2_33 : UpperBoundAsym 8 8 3 2 33 := by
+  exact degreeWeaken (upperBoundAsym_transpose (degreeOld 109 (u := 33) rfl)) (by decide)
+
+private theorem dpCap_8_9_3_2_37 : UpperBoundAsym 8 9 3 2 37 := by
+  exact degreeWeaken (degreeOld 108 (u := 37) rfl) (by decide)
+
+private theorem dpCap_8_10_3_2_41 : UpperBoundAsym 8 10 3 2 41 := by
+  exact degreeWeaken (degreeOld 198 (u := 40) rfl) (by decide)
+
+private theorem dpCap_8_11_3_2_45 : UpperBoundAsym 8 11 3 2 45 := by
+  exact degreeWeaken (degreeOld 193 (u := 44) rfl) (by decide)
+
+private theorem dpCap_8_12_3_2_49 : UpperBoundAsym 8 12 3 2 49 := by
+  exact degreeWeaken (upperBoundAsym_romanBest 8 12 3 2) (by decide)
+
+private theorem dpCap_11_0_1_4_0 : UpperBoundAsym 11 0 1 4 0 := by
+  exact degreeWeaken (upperBoundAsym_trivial 11 0 1 4) (by decide)
+
+private theorem dpCap_11_1_1_4_11 : UpperBoundAsym 11 1 1 4 11 := by
+  exact degreeWeaken (upperBoundAsym_trivial 11 1 1 4) (by decide)
+
+private theorem dpCap_11_2_1_4_22 : UpperBoundAsym 11 2 1 4 22 := by
+  exact degreeWeaken (upperBoundAsym_trivial 11 2 1 4) (by decide)
+
+private theorem dpCap_11_3_1_4_33 : UpperBoundAsym 11 3 1 4 33 := by
+  exact degreeWeaken (upperBoundAsym_trivial 11 3 1 4) (by decide)
+
+private theorem dpCap_11_4_1_4_44 : UpperBoundAsym 11 4 1 4 44 := by
+  exact degreeWeaken (upperBoundAsym_trivial 11 4 1 4) (by decide)
+
+private theorem dpCap_11_5_1_4_55 : UpperBoundAsym 11 5 1 4 55 := by
+  exact degreeWeaken (upperBoundAsym_trivial 11 5 1 4) (by decide)
+
+private theorem dpCap_11_6_1_4_66 : UpperBoundAsym 11 6 1 4 66 := by
+  exact degreeWeaken (upperBoundAsym_trivial 11 6 1 4) (by decide)
+
+private theorem dpCap_11_7_1_4_77 : UpperBoundAsym 11 7 1 4 77 := by
+  exact degreeWeaken (upperBoundAsym_trivial 11 7 1 4) (by decide)
+
+private theorem dpCap_11_8_1_4_88 : UpperBoundAsym 11 8 1 4 88 := by
+  exact degreeWeaken (upperBoundAsym_trivial 11 8 1 4) (by decide)
+
+private theorem dpCap_11_9_1_4_99 : UpperBoundAsym 11 9 1 4 99 := by
+  exact degreeWeaken (upperBoundAsym_trivial 11 9 1 4) (by decide)
+
+private theorem dpCap_9_12_4_2_61 : UpperBoundAsym 9 12 4 2 61 := by
+  let lr : ℕ → ℕ := fun d => ([0, 8, 16, 24, 32, 40, 25, 29, 33, 37, 41, 45, 49] : List ℕ).getD d 0
+  let lc : ℕ → ℕ := fun d => ([0, 11, 22, 33, 44, 55, 66, 77, 88, 99] : List ℕ).getD d 0
+  have hr : ∀ g : ℕ, g ≤ 12 → UpperBoundAsym 8 g 3 2 (lr g) := by
+    intro g hg
+    interval_cases g
+    · exact dpCap_8_0_3_2_0
+    · exact dpCap_8_1_3_2_8
+    · exact dpCap_8_2_3_2_16
+    · exact dpCap_8_3_3_2_24
+    · exact dpCap_8_4_3_2_32
+    · exact dpCap_8_5_3_2_40
+    · exact dpCap_8_6_3_2_25
+    · exact dpCap_8_7_3_2_29
+    · exact dpCap_8_8_3_2_33
+    · exact dpCap_8_9_3_2_37
+    · exact dpCap_8_10_3_2_41
+    · exact dpCap_8_11_3_2_45
+    · exact dpCap_8_12_3_2_49
+  have hc : ∀ g : ℕ, g ≤ 9 → UpperBoundAsym 11 g 1 4 (lc g) := by
+    intro g hg
+    interval_cases g
+    · exact dpCap_11_0_1_4_0
+    · exact dpCap_11_1_1_4_11
+    · exact dpCap_11_2_1_4_22
+    · exact dpCap_11_3_1_4_33
+    · exact dpCap_11_4_1_4_44
+    · exact dpCap_11_5_1_4_55
+    · exact dpCap_11_6_1_4_66
+    · exact dpCap_11_7_1_4_77
+    · exact dpCap_11_8_1_4_88
+    · exact dpCap_11_9_1_4_99
+  have main : UpperBoundAsym 9 12 4 2 61 := by
+    apply upperBoundAsym_neighRectRestricted (by decide) (by decide) lr hr lc hc 6 0 (by decide) (by decide) (Or.inr dpCap_8_12_4_2_56) (Or.inl rfl) (-4) (10) (-1) (-30) (1) (0) 0 0 (by decide) (by decide) (by decide) (by decide) (by decide)
+    · intro q hq hlo; interval_cases q <;> first | contradiction | decide
+    · intro q hq hlo; interval_cases q <;> first | contradiction | decide
+    · decide
+  exact degreeWeaken main (by decide)
+
+private theorem dpCap_12_9_2_4_61 : UpperBoundAsym 12 9 2 4 61 := by
+  exact degreeWeaken (upperBoundAsym_transpose dpCap_9_12_4_2_61) (by decide)
+
+private theorem dpCap_9_10_2_4_51 : UpperBoundAsym 9 10 2 4 51 := by
+  exact degreeWeaken (upperBoundAsym_romanBest 9 10 2 4) (by decide)
+
+private theorem dpCap_10_10_2_4_56 : UpperBoundAsym 10 10 2 4 56 := by
+  exact degreeWeaken (upperBoundAsym_row_del (by decide) dpCap_9_10_2_4_51) (by decide)
+
+private theorem dpCap_11_10_2_4_61 : UpperBoundAsym 11 10 2 4 61 := by
+  exact degreeWeaken (upperBoundAsym_row_del (by decide) dpCap_10_10_2_4_56) (by decide)
+
+private theorem dpCap_12_10_2_4_66 : UpperBoundAsym 12 10 2 4 66 := by
+  exact degreeWeaken (upperBoundAsym_row_del (by decide) dpCap_11_10_2_4_61) (by decide)
+
+private theorem dpCap_12_11_2_4_71 : UpperBoundAsym 12 11 2 4 71 := by
+  exact degreeWeaken (upperBoundAsym_romanBest 12 11 2 4) (by decide)
+
+private theorem dpCap_11_13_4_3_90 : UpperBoundAsym 11 13 4 3 90 := by
+  let lr : ℕ → ℕ := fun d => ([0, 10, 20, 30, 40, 50, 60, 70, 80, 90, 100, 110, 120, 130] : List ℕ).getD d 0
+  let lc : ℕ → ℕ := fun d => ([0, 12, 24, 36, 48, 60, 72, 51, 56, 61, 66, 71] : List ℕ).getD d 0
+  have hr : ∀ g : ℕ, g ≤ 13 → UpperBoundAsym 10 g 3 3 (lr g) := by
+    intro g hg
+    interval_cases g
+    · exact dpCap_10_0_3_3_0
+    · exact dpCap_10_1_3_3_10
+    · exact dpCap_10_2_3_3_20
+    · exact dpCap_10_3_3_3_30
+    · exact dpCap_10_4_3_3_40
+    · exact dpCap_10_5_3_3_50
+    · exact dpCap_10_6_3_3_60
+    · exact dpCap_10_7_3_3_70
+    · exact dpCap_10_8_3_3_80
+    · exact dpCap_10_9_3_3_90
+    · exact dpCap_10_10_3_3_100
+    · exact dpCap_10_11_3_3_110
+    · exact dpCap_10_12_3_3_120
+    · exact dpCap_10_13_3_3_130
+  have hc : ∀ g : ℕ, g ≤ 11 → UpperBoundAsym 12 g 2 4 (lc g) := by
+    intro g hg
+    interval_cases g
+    · exact dpCap_12_0_2_4_0
+    · exact dpCap_12_1_2_4_12
+    · exact dpCap_12_2_2_4_24
+    · exact dpCap_12_3_2_4_36
+    · exact dpCap_12_4_2_4_48
+    · exact dpCap_12_5_2_4_60
+    · exact dpCap_12_6_2_4_72
+    · exact dpCap_12_7_2_4_51
+    · exact dpCap_12_8_2_4_56
+    · exact dpCap_12_9_2_4_61
+    · exact dpCap_12_10_2_4_66
+    · exact dpCap_12_11_2_4_71
+  have main : UpperBoundAsym 11 13 4 3 90 := by
+    apply upperBoundAsym_neighRectRestricted (by decide) (by decide) lr hr lc hc 0 7 (by decide) (by decide) (Or.inl rfl) (Or.inr dpCap_11_12_4_3_84) (16) (-5) (-72) (-16) (0) (1) 0 0 (by decide) (by decide) (by decide) (by decide) (by decide)
+    · intro q hq hlo; interval_cases q <;> first | contradiction | decide
+    · intro q hq hlo; interval_cases q <;> first | contradiction | decide
+    · decide
+  exact degreeWeaken main (by decide)
+
+private theorem dpCap_13_11_3_4_90 : UpperBoundAsym 13 11 3 4 90 := by
+  exact degreeWeaken (upperBoundAsym_transpose dpCap_11_13_4_3_90) (by decide)
+
+private theorem dpCap_14_11_3_4_96 : UpperBoundAsym 14 11 3 4 96 := by
+  exact degreeWeaken (upperBoundAsym_row_del (by decide) dpCap_13_11_3_4_90) (by decide)
+
+private theorem dpCap_15_11_3_4_102 : UpperBoundAsym 15 11 3 4 102 := by
+  exact degreeWeaken (upperBoundAsym_row_del (by decide) dpCap_14_11_3_4_96) (by decide)
+
+private theorem dpCap_16_11_3_4_108 : UpperBoundAsym 16 11 3 4 108 := by
+  exact degreeWeaken (upperBoundAsym_row_del (by decide) dpCap_15_11_3_4_102) (by decide)
+
+private theorem dpCap_16_12_3_4_117 : UpperBoundAsym 16 12 3 4 117 := by
+  exact degreeWeaken (upperBoundAsym_transpose (upperBoundAsym_row_del (by decide) (upperBoundAsym_transpose dpCap_16_11_3_4_108))) (by decide)
+
+private theorem dpCap_17_12_3_4_124 : UpperBoundAsym 17 12 3 4 124 := by
+  exact degreeWeaken (upperBoundAsym_row_del (by decide) dpCap_16_12_3_4_117) (by decide)
+
+private theorem dpCap_17_13_3_4_135 : UpperBoundAsym 17 13 3 4 135 := by
+  exact degreeWeaken (upperBoundAsym_transpose (degreeOld 100 (u := 133) rfl)) (by decide)
+
+private theorem dpCap_17_14_3_4_148 : UpperBoundAsym 17 14 3 4 148 := by
+  exact degreeWeaken (upperBoundAsym_romanBest 17 14 3 4) (by decide)
+
+private theorem dpCap_17_15_3_4_163 : UpperBoundAsym 17 15 3 4 163 := by
+  exact degreeWeaken (upperBoundAsym_romanBest 17 15 3 4) (by decide)
+
+private theorem dpCap_17_16_3_4_180 : UpperBoundAsym 17 16 3 4 180 := by
+  exact degreeWeaken (upperBoundAsym_romanBest 17 16 3 4) (by decide)
+
+private theorem dpCap_17_17_3_4_199 : UpperBoundAsym 17 17 3 4 199 := by
+  exact degreeWeaken (upperBoundAsym_romanBest 17 17 3 4) (by decide)
+
+private theorem dpCap_17_18_3_4_220 : UpperBoundAsym 17 18 3 4 220 := by
+  exact degreeWeaken (upperBoundAsym_romanBest 17 18 3 4) (by decide)
+
+private theorem dpCap_17_0_4_5_0 : UpperBoundAsym 17 0 4 5 0 := by
+  exact degreeWeaken (upperBoundAsym_trivial 17 0 4 5) (by decide)
+
+private theorem dpCap_17_1_4_5_17 : UpperBoundAsym 17 1 4 5 17 := by
+  exact degreeWeaken (upperBoundAsym_trivial 17 1 4 5) (by decide)
+
+private theorem dpCap_17_2_4_5_34 : UpperBoundAsym 17 2 4 5 34 := by
+  exact degreeWeaken (upperBoundAsym_trivial 17 2 4 5) (by decide)
+
+private theorem dpCap_17_3_4_5_51 : UpperBoundAsym 17 3 4 5 51 := by
+  exact degreeWeaken (upperBoundAsym_trivial 17 3 4 5) (by decide)
+
+private theorem dpCap_17_4_4_5_68 : UpperBoundAsym 17 4 4 5 68 := by
+  exact degreeWeaken (upperBoundAsym_trivial 17 4 4 5) (by decide)
+
+private theorem dpCap_17_5_4_5_85 : UpperBoundAsym 17 5 4 5 85 := by
+  exact degreeWeaken (upperBoundAsym_trivial 17 5 4 5) (by decide)
+
+private theorem dpCap_17_6_4_5_102 : UpperBoundAsym 17 6 4 5 102 := by
+  exact degreeWeaken (upperBoundAsym_trivial 17 6 4 5) (by decide)
+
+private theorem dpCap_17_7_4_5_119 : UpperBoundAsym 17 7 4 5 119 := by
+  exact degreeWeaken (upperBoundAsym_trivial 17 7 4 5) (by decide)
+
+private theorem dpCap_17_8_4_5_129 : UpperBoundAsym 17 8 4 5 129 := by
+  exact degreeWeaken (upperBoundAsym_romanBest 17 8 4 5) (by decide)
+
+private theorem dpCap_17_9_4_5_131 : UpperBoundAsym 17 9 4 5 131 := by
+  exact degreeWeaken (upperBoundAsym_romanBest 17 9 4 5) (by decide)
+
+private theorem dpCap_17_10_4_5_135 : UpperBoundAsym 17 10 4 5 135 := by
+  exact degreeWeaken (upperBoundAsym_romanBest 17 10 4 5) (by decide)
+
+private theorem dpCap_15_11_4_5_125 : UpperBoundAsym 15 11 4 5 125 := by
+  exact degreeWeaken (upperBoundAsym_transpose (degreeOld 47 (u := 123) rfl)) (by decide)
+
+private theorem dpCap_16_11_4_5_133 : UpperBoundAsym 16 11 4 5 133 := by
+  exact degreeWeaken (upperBoundAsym_row_del (by decide) dpCap_15_11_4_5_125) (by decide)
+
+private theorem dpCap_17_11_4_5_141 : UpperBoundAsym 17 11 4 5 141 := by
+  exact degreeWeaken (upperBoundAsym_row_del (by decide) dpCap_16_11_4_5_133) (by decide)
+
+private theorem dpCap_17_12_4_5_149 : UpperBoundAsym 17 12 4 5 149 := by
+  exact degreeWeaken (upperBoundAsym_transpose (degreeOld 42 (u := 148) rfl)) (by decide)
+
+private theorem dpCap_13_14_5_4_133 : UpperBoundAsym 13 14 5 4 133 := by
+  exact degreeWeaken (degreeOld 56 (u := 133) rfl) (by decide)
+
+private theorem dpCap_12_0_4_4_0 : UpperBoundAsym 12 0 4 4 0 := by
+  exact degreeWeaken (upperBoundAsym_trivial 12 0 4 4) (by decide)
+
+private theorem dpCap_12_1_4_4_12 : UpperBoundAsym 12 1 4 4 12 := by
+  exact degreeWeaken (upperBoundAsym_trivial 12 1 4 4) (by decide)
+
+private theorem dpCap_12_2_4_4_24 : UpperBoundAsym 12 2 4 4 24 := by
+  exact degreeWeaken (upperBoundAsym_trivial 12 2 4 4) (by decide)
+
+private theorem dpCap_12_3_4_4_36 : UpperBoundAsym 12 3 4 4 36 := by
+  exact degreeWeaken (upperBoundAsym_trivial 12 3 4 4) (by decide)
+
+private theorem dpCap_12_4_4_4_48 : UpperBoundAsym 12 4 4 4 48 := by
+  exact degreeWeaken (upperBoundAsym_trivial 12 4 4 4) (by decide)
+
+private theorem dpCap_12_5_4_4_60 : UpperBoundAsym 12 5 4 4 60 := by
+  exact degreeWeaken (upperBoundAsym_trivial 12 5 4 4) (by decide)
+
+private theorem dpCap_12_6_4_4_72 : UpperBoundAsym 12 6 4 4 72 := by
+  exact degreeWeaken (upperBoundAsym_trivial 12 6 4 4) (by decide)
+
+private theorem dpCap_12_7_4_4_77 : UpperBoundAsym 12 7 4 4 77 := by
+  exact degreeWeaken (upperBoundAsym_romanBest 12 7 4 4) (by decide)
+
+private theorem dpCap_12_8_4_4_78 : UpperBoundAsym 12 8 4 4 78 := by
+  exact degreeWeaken (upperBoundAsym_transpose (degreeOld 60 (u := 72) rfl)) (by decide)
+
+private theorem dpCap_12_9_4_4_81 : UpperBoundAsym 12 9 4 4 81 := by
+  exact degreeWeaken (upperBoundAsym_transpose (degreeOld 83 (u := 78) rfl)) (by decide)
+
+private theorem dpCap_12_10_4_4_86 : UpperBoundAsym 12 10 4 4 86 := by
+  exact degreeWeaken (upperBoundAsym_transpose (degreeOld 82 (u := 86) rfl)) (by decide)
+
+private theorem dpCap_10_0_3_4_0 : UpperBoundAsym 10 0 3 4 0 := by
+  exact degreeWeaken (upperBoundAsym_trivial 10 0 3 4) (by decide)
+
+private theorem dpCap_10_1_3_4_10 : UpperBoundAsym 10 1 3 4 10 := by
+  exact degreeWeaken (upperBoundAsym_trivial 10 1 3 4) (by decide)
+
+private theorem dpCap_10_2_3_4_20 : UpperBoundAsym 10 2 3 4 20 := by
+  exact degreeWeaken (upperBoundAsym_trivial 10 2 3 4) (by decide)
+
+private theorem dpCap_10_3_3_4_30 : UpperBoundAsym 10 3 3 4 30 := by
+  exact degreeWeaken (upperBoundAsym_trivial 10 3 3 4) (by decide)
+
+private theorem dpCap_10_4_3_4_40 : UpperBoundAsym 10 4 3 4 40 := by
+  exact degreeWeaken (upperBoundAsym_trivial 10 4 3 4) (by decide)
+
+private theorem dpCap_10_5_3_4_49 : UpperBoundAsym 10 5 3 4 49 := by
+  exact degreeWeaken (upperBoundAsym_romanBest 10 5 3 4) (by decide)
+
+private theorem dpCap_10_6_3_4_49 : UpperBoundAsym 10 6 3 4 49 := by
+  exact degreeWeaken (upperBoundAsym_romanBest 10 6 3 4) (by decide)
+
+private theorem dpCap_10_7_3_4_51 : UpperBoundAsym 10 7 3 4 51 := by
+  exact degreeWeaken (upperBoundAsym_transpose (degreeOld 92 (u := 51) rfl)) (by decide)
+
+private theorem dpCap_5_8_3_4_30 : UpperBoundAsym 5 8 3 4 30 := by
+  exact degreeWeaken (degreeOld 75 (u := 30) rfl) (by decide)
+
+private theorem dpCap_5_0_2_4_0 : UpperBoundAsym 5 0 2 4 0 := by
+  exact degreeWeaken (upperBoundAsym_trivial 5 0 2 4) (by decide)
+
+private theorem dpCap_5_1_2_4_5 : UpperBoundAsym 5 1 2 4 5 := by
+  exact degreeWeaken (upperBoundAsym_trivial 5 1 2 4) (by decide)
+
+private theorem dpCap_5_2_2_4_10 : UpperBoundAsym 5 2 2 4 10 := by
+  exact degreeWeaken (upperBoundAsym_trivial 5 2 2 4) (by decide)
+
+private theorem dpCap_5_3_2_4_15 : UpperBoundAsym 5 3 2 4 15 := by
+  exact degreeWeaken (upperBoundAsym_trivial 5 3 2 4) (by decide)
+
+private theorem dpCap_5_4_2_4_20 : UpperBoundAsym 5 4 2 4 20 := by
+  exact degreeWeaken (upperBoundAsym_trivial 5 4 2 4) (by decide)
+
+private theorem dpCap_5_5_2_4_25 : UpperBoundAsym 5 5 2 4 25 := by
+  exact degreeWeaken (upperBoundAsym_trivial 5 5 2 4) (by decide)
+
+private theorem dpCap_3_6_2_4_13 : UpperBoundAsym 3 6 2 4 13 := by
+  exact degreeWeaken (upperBoundAsym_romanBest 3 6 2 4) (by decide)
+
+private theorem dpCap_4_6_2_4_17 : UpperBoundAsym 4 6 2 4 17 := by
+  exact degreeWeaken (upperBoundAsym_row_del (by decide) dpCap_3_6_2_4_13) (by decide)
+
+private theorem dpCap_5_6_2_4_21 : UpperBoundAsym 5 6 2 4 21 := by
+  exact degreeWeaken (upperBoundAsym_row_del (by decide) dpCap_4_6_2_4_17) (by decide)
+
+private theorem dpCap_4_7_2_4_19 : UpperBoundAsym 4 7 2 4 19 := by
+  exact degreeWeaken (upperBoundAsym_romanBest 4 7 2 4) (by decide)
+
+private theorem dpCap_5_7_2_4_23 : UpperBoundAsym 5 7 2 4 23 := by
+  exact degreeWeaken (upperBoundAsym_row_del (by decide) dpCap_4_7_2_4_19) (by decide)
+
+private theorem dpCap_5_8_2_4_26 : UpperBoundAsym 5 8 2 4 26 := by
+  exact degreeWeaken (upperBoundAsym_romanBest 5 8 2 4) (by decide)
+
+private theorem dpCap_7_0_3_3_0 : UpperBoundAsym 7 0 3 3 0 := by
+  exact degreeWeaken (upperBoundAsym_trivial 7 0 3 3) (by decide)
+
+private theorem dpCap_7_1_3_3_7 : UpperBoundAsym 7 1 3 3 7 := by
+  exact degreeWeaken (upperBoundAsym_trivial 7 1 3 3) (by decide)
+
+private theorem dpCap_7_2_3_3_14 : UpperBoundAsym 7 2 3 3 14 := by
+  exact degreeWeaken (upperBoundAsym_trivial 7 2 3 3) (by decide)
+
+private theorem dpCap_7_3_3_3_21 : UpperBoundAsym 7 3 3 3 21 := by
+  exact degreeWeaken (upperBoundAsym_trivial 7 3 3 3) (by decide)
+
+private theorem dpCap_7_4_3_3_28 : UpperBoundAsym 7 4 3 3 28 := by
+  exact degreeWeaken (upperBoundAsym_trivial 7 4 3 3) (by decide)
+
+private theorem dpCap_7_5_3_3_35 : UpperBoundAsym 7 5 3 3 35 := by
+  exact degreeWeaken (upperBoundAsym_trivial 7 5 3 3) (by decide)
+
+private theorem dpCap_7_6_3_3_42 : UpperBoundAsym 7 6 3 3 42 := by
+  exact degreeWeaken (upperBoundAsym_trivial 7 6 3 3) (by decide)
+
+private theorem dpCap_6_8_3_4_35 : UpperBoundAsym 6 8 3 4 35 := by
+  let lr : ℕ → ℕ := fun d => ([0, 5, 10, 15, 20, 25, 21, 23, 26] : List ℕ).getD d 0
+  let lc : ℕ → ℕ := fun d => ([0, 7, 14, 21, 28, 35, 42] : List ℕ).getD d 0
+  have hr : ∀ g : ℕ, g ≤ 8 → UpperBoundAsym 5 g 2 4 (lr g) := by
+    intro g hg
+    interval_cases g
+    · exact dpCap_5_0_2_4_0
+    · exact dpCap_5_1_2_4_5
+    · exact dpCap_5_2_2_4_10
+    · exact dpCap_5_3_2_4_15
+    · exact dpCap_5_4_2_4_20
+    · exact dpCap_5_5_2_4_25
+    · exact dpCap_5_6_2_4_21
+    · exact dpCap_5_7_2_4_23
+    · exact dpCap_5_8_2_4_26
+  have hc : ∀ g : ℕ, g ≤ 6 → UpperBoundAsym 7 g 3 3 (lc g) := by
+    intro g hg
+    interval_cases g
+    · exact dpCap_7_0_3_3_0
+    · exact dpCap_7_1_3_3_7
+    · exact dpCap_7_2_3_3_14
+    · exact dpCap_7_3_3_3_21
+    · exact dpCap_7_4_3_3_28
+    · exact dpCap_7_5_3_3_35
+    · exact dpCap_7_6_3_3_42
+  have main : UpperBoundAsym 6 8 3 4 35 := by
+    apply upperBoundAsym_neighRectRestricted (by decide) (by decide) lr hr lc hc 6 0 (by decide) (by decide) (Or.inr dpCap_5_8_3_4_30) (Or.inl rfl) (-5) (16) (-12) (-40) (2) (0) 0 0 (by decide) (by decide) (by decide) (by decide) (by decide)
+    · intro q hq hlo; interval_cases q <;> first | contradiction | decide
+    · intro q hq hlo; interval_cases q <;> first | contradiction | decide
+    · decide
+  exact degreeWeaken main (by decide)
+
+private theorem dpCap_7_8_3_4_40 : UpperBoundAsym 7 8 3 4 40 := by
+  exact degreeWeaken (upperBoundAsym_row_del (by decide) dpCap_6_8_3_4_35) (by decide)
+
+private theorem dpCap_8_8_3_4_45 : UpperBoundAsym 8 8 3 4 45 := by
+  exact degreeWeaken (upperBoundAsym_row_del (by decide) dpCap_7_8_3_4_40) (by decide)
+
+private theorem dpCap_9_8_3_4_50 : UpperBoundAsym 9 8 3 4 50 := by
+  exact degreeWeaken (upperBoundAsym_row_del (by decide) dpCap_8_8_3_4_45) (by decide)
+
+private theorem dpCap_10_8_3_4_55 : UpperBoundAsym 10 8 3 4 55 := by
+  exact degreeWeaken (upperBoundAsym_row_del (by decide) dpCap_9_8_3_4_50) (by decide)
+
+private theorem dpCap_10_9_3_4_61 : UpperBoundAsym 10 9 3 4 61 := by
+  exact degreeWeaken (upperBoundAsym_transpose (upperBoundAsym_row_del (by decide) (upperBoundAsym_transpose dpCap_10_8_3_4_55))) (by decide)
+
+private theorem dpCap_10_10_3_4_69 : UpperBoundAsym 10 10 3 4 69 := by
+  exact degreeWeaken (degreeOld 136 (u := 66) rfl) (by decide)
+
+private theorem dpCap_10_11_3_4_79 : UpperBoundAsym 10 11 3 4 79 := by
+  exact degreeWeaken (degreeOld 32 (u := 72) rfl) (by decide)
+
+private theorem dpCap_11_11_4_4_86 : UpperBoundAsym 11 11 4 4 86 := by
+  let lr : ℕ → ℕ := fun d => ([0, 10, 20, 30, 40, 49, 49, 51, 55, 61, 69, 79] : List ℕ).getD d 0
+  let lc : ℕ → ℕ := fun d => ([0, 10, 20, 30, 40, 49, 49, 51, 55, 61, 69, 79] : List ℕ).getD d 0
+  have hr : ∀ g : ℕ, g ≤ 11 → UpperBoundAsym 10 g 3 4 (lr g) := by
+    intro g hg
+    interval_cases g
+    · exact dpCap_10_0_3_4_0
+    · exact dpCap_10_1_3_4_10
+    · exact dpCap_10_2_3_4_20
+    · exact dpCap_10_3_3_4_30
+    · exact dpCap_10_4_3_4_40
+    · exact dpCap_10_5_3_4_49
+    · exact dpCap_10_6_3_4_49
+    · exact dpCap_10_7_3_4_51
+    · exact dpCap_10_8_3_4_55
+    · exact dpCap_10_9_3_4_61
+    · exact dpCap_10_10_3_4_69
+    · exact dpCap_10_11_3_4_79
+  have hc : ∀ g : ℕ, g ≤ 11 → UpperBoundAsym 10 g 3 4 (lc g) := by
+    intro g hg
+    interval_cases g
+    · exact dpCap_10_0_3_4_0
+    · exact dpCap_10_1_3_4_10
+    · exact dpCap_10_2_3_4_20
+    · exact dpCap_10_3_3_4_30
+    · exact dpCap_10_4_3_4_40
+    · exact dpCap_10_5_3_4_49
+    · exact dpCap_10_6_3_4_49
+    · exact dpCap_10_7_3_4_51
+    · exact dpCap_10_8_3_4_55
+    · exact dpCap_10_9_3_4_61
+    · exact dpCap_10_10_3_4_69
+    · exact dpCap_10_11_3_4_79
+  have main : UpperBoundAsym 11 11 4 4 86 := by
+    apply upperBoundAsym_neighRectRestricted (by decide) (by decide) lr hr lc hc 0 0 (by decide) (by decide) (Or.inl rfl) (Or.inl rfl) (10) (10) (-79) (-79) (1) (1) 0 0 (by decide) (by decide) (by decide) (by decide) (by decide)
+    · intro q hq hlo; interval_cases q <;> first | contradiction | decide
+    · intro q hq hlo; interval_cases q <;> first | contradiction | decide
+    · decide
+  exact degreeWeaken main (by decide)
+
+private theorem dpCap_12_11_4_4_93 : UpperBoundAsym 12 11 4 4 93 := by
+  exact degreeWeaken (upperBoundAsym_row_del (by decide) dpCap_11_11_4_4_86) (by decide)
+
+private theorem dpCap_12_12_4_4_102 : UpperBoundAsym 12 12 4 4 102 := by
+  exact degreeWeaken (degreeOld 58 (u := 102) rfl) (by decide)
+
+private theorem dpCap_12_12_4_4_105 : UpperBoundAsym 12 12 4 4 105 := by
+  exact degreeWeaken (degreeOld 58 (u := 102) rfl) (by decide)
+
+private theorem dpCap_12_13_4_4_113 : UpperBoundAsym 12 13 4 4 113 := by
+  exact degreeWeaken (upperBoundAsym_transpose (upperBoundAsym_row_del (by decide) (upperBoundAsym_transpose dpCap_12_12_4_4_105))) (by decide)
+
+private theorem dpCap_12_14_4_4_126 : UpperBoundAsym 12 14 4 4 126 := by
+  exact degreeWeaken (upperBoundAsym_romanBest 12 14 4 4) (by decide)
+
+private theorem dpCap_12_15_4_4_141 : UpperBoundAsym 12 15 4 4 141 := by
+  exact degreeWeaken (upperBoundAsym_romanBest 12 15 4 4) (by decide)
+
+private theorem dpCap_14_0_3_5_0 : UpperBoundAsym 14 0 3 5 0 := by
+  exact degreeWeaken (upperBoundAsym_trivial 14 0 3 5) (by decide)
+
+private theorem dpCap_14_1_3_5_14 : UpperBoundAsym 14 1 3 5 14 := by
+  exact degreeWeaken (upperBoundAsym_trivial 14 1 3 5) (by decide)
+
+private theorem dpCap_14_2_3_5_28 : UpperBoundAsym 14 2 3 5 28 := by
+  exact degreeWeaken (upperBoundAsym_trivial 14 2 3 5) (by decide)
+
+private theorem dpCap_14_3_3_5_42 : UpperBoundAsym 14 3 3 5 42 := by
+  exact degreeWeaken (upperBoundAsym_trivial 14 3 3 5) (by decide)
+
+private theorem dpCap_14_4_3_5_56 : UpperBoundAsym 14 4 3 5 56 := by
+  exact degreeWeaken (upperBoundAsym_trivial 14 4 3 5) (by decide)
+
+private theorem dpCap_14_5_3_5_70 : UpperBoundAsym 14 5 3 5 70 := by
+  exact degreeWeaken (upperBoundAsym_trivial 14 5 3 5) (by decide)
+
+private theorem dpCap_14_6_3_5_84 : UpperBoundAsym 14 6 3 5 84 := by
+  exact degreeWeaken (upperBoundAsym_trivial 14 6 3 5) (by decide)
+
+private theorem dpCap_14_7_3_5_98 : UpperBoundAsym 14 7 3 5 98 := by
+  exact degreeWeaken (upperBoundAsym_trivial 14 7 3 5) (by decide)
+
+private theorem dpCap_14_8_3_5_112 : UpperBoundAsym 14 8 3 5 112 := by
+  exact degreeWeaken (upperBoundAsym_trivial 14 8 3 5) (by decide)
+
+private theorem dpCap_14_9_3_5_90 : UpperBoundAsym 14 9 3 5 90 := by
+  exact degreeWeaken (upperBoundAsym_transpose (degreeOld 49 (u := 90) rfl)) (by decide)
+
+private theorem dpCap_9_14_5_3_90 : UpperBoundAsym 9 14 5 3 90 := by
+  exact degreeWeaken (degreeOld 49 (u := 90) rfl) (by decide)
+
+private theorem dpCap_9_0_4_3_0 : UpperBoundAsym 9 0 4 3 0 := by
+  exact degreeWeaken (upperBoundAsym_trivial 9 0 4 3) (by decide)
+
+private theorem dpCap_9_1_4_3_9 : UpperBoundAsym 9 1 4 3 9 := by
+  exact degreeWeaken (upperBoundAsym_trivial 9 1 4 3) (by decide)
+
+private theorem dpCap_9_2_4_3_18 : UpperBoundAsym 9 2 4 3 18 := by
+  exact degreeWeaken (upperBoundAsym_trivial 9 2 4 3) (by decide)
+
+private theorem dpCap_9_3_4_3_27 : UpperBoundAsym 9 3 4 3 27 := by
+  exact degreeWeaken (upperBoundAsym_trivial 9 3 4 3) (by decide)
+
+private theorem dpCap_9_4_4_3_36 : UpperBoundAsym 9 4 4 3 36 := by
+  exact degreeWeaken (upperBoundAsym_trivial 9 4 4 3) (by decide)
+
+private theorem dpCap_9_5_4_3_45 : UpperBoundAsym 9 5 4 3 45 := by
+  exact degreeWeaken (upperBoundAsym_trivial 9 5 4 3) (by decide)
+
+private theorem dpCap_9_6_4_3_54 : UpperBoundAsym 9 6 4 3 54 := by
+  exact degreeWeaken (upperBoundAsym_trivial 9 6 4 3) (by decide)
+
+private theorem dpCap_9_7_4_3_63 : UpperBoundAsym 9 7 4 3 63 := by
+  exact degreeWeaken (upperBoundAsym_trivial 9 7 4 3) (by decide)
+
+private theorem dpCap_9_8_4_3_72 : UpperBoundAsym 9 8 4 3 72 := by
+  exact degreeWeaken (upperBoundAsym_trivial 9 8 4 3) (by decide)
+
+private theorem dpCap_9_9_4_3_81 : UpperBoundAsym 9 9 4 3 81 := by
+  exact degreeWeaken (upperBoundAsym_trivial 9 9 4 3) (by decide)
+
+private theorem dpCap_8_6_4_3_35 : UpperBoundAsym 8 6 4 3 35 := by
+  exact degreeWeaken (upperBoundAsym_transpose dpCap_6_8_3_4_35) (by decide)
+
+private theorem dpCap_8_7_4_3_40 : UpperBoundAsym 8 7 4 3 40 := by
+  exact degreeWeaken (upperBoundAsym_transpose (upperBoundAsym_row_del (by decide) (upperBoundAsym_transpose dpCap_8_6_4_3_35))) (by decide)
+
+private theorem dpCap_8_8_4_3_45 : UpperBoundAsym 8 8 4 3 45 := by
+  exact degreeWeaken (upperBoundAsym_transpose (upperBoundAsym_row_del (by decide) (upperBoundAsym_transpose dpCap_8_7_4_3_40))) (by decide)
+
+private theorem dpCap_8_9_4_3_50 : UpperBoundAsym 8 9 4 3 50 := by
+  exact degreeWeaken (upperBoundAsym_transpose (upperBoundAsym_row_del (by decide) (upperBoundAsym_transpose dpCap_8_8_4_3_45))) (by decide)
+
+private theorem dpCap_8_10_4_3_55 : UpperBoundAsym 8 10 4 3 55 := by
+  exact degreeWeaken (upperBoundAsym_transpose (upperBoundAsym_row_del (by decide) (upperBoundAsym_transpose dpCap_8_9_4_3_50))) (by decide)
+
+private theorem dpCap_9_10_4_3_61 : UpperBoundAsym 9 10 4 3 61 := by
+  exact degreeWeaken (upperBoundAsym_row_del (by decide) dpCap_8_10_4_3_55) (by decide)
+
+private theorem dpCap_9_11_4_3_67 : UpperBoundAsym 9 11 4 3 67 := by
+  exact degreeWeaken (upperBoundAsym_transpose (upperBoundAsym_row_del (by decide) (upperBoundAsym_transpose dpCap_9_10_4_3_61))) (by decide)
+
+private theorem dpCap_9_12_4_3_73 : UpperBoundAsym 9 12 4 3 73 := by
+  exact degreeWeaken (upperBoundAsym_transpose (upperBoundAsym_row_del (by decide) (upperBoundAsym_transpose dpCap_9_11_4_3_67))) (by decide)
+
+private theorem dpCap_9_13_4_3_79 : UpperBoundAsym 9 13 4 3 79 := by
+  exact degreeWeaken (upperBoundAsym_transpose (upperBoundAsym_row_del (by decide) (upperBoundAsym_transpose dpCap_9_12_4_3_73))) (by decide)
+
+private theorem dpCap_9_14_4_3_85 : UpperBoundAsym 9 14 4 3 85 := by
+  exact degreeWeaken (upperBoundAsym_transpose (upperBoundAsym_row_del (by decide) (upperBoundAsym_transpose dpCap_9_13_4_3_79))) (by decide)
+
+private theorem dpCap_13_0_2_5_0 : UpperBoundAsym 13 0 2 5 0 := by
+  exact degreeWeaken (upperBoundAsym_trivial 13 0 2 5) (by decide)
+
+private theorem dpCap_13_1_2_5_13 : UpperBoundAsym 13 1 2 5 13 := by
+  exact degreeWeaken (upperBoundAsym_trivial 13 1 2 5) (by decide)
+
+private theorem dpCap_13_2_2_5_26 : UpperBoundAsym 13 2 2 5 26 := by
+  exact degreeWeaken (upperBoundAsym_trivial 13 2 2 5) (by decide)
+
+private theorem dpCap_13_3_2_5_39 : UpperBoundAsym 13 3 2 5 39 := by
+  exact degreeWeaken (upperBoundAsym_trivial 13 3 2 5) (by decide)
+
+private theorem dpCap_13_4_2_5_52 : UpperBoundAsym 13 4 2 5 52 := by
+  exact degreeWeaken (upperBoundAsym_trivial 13 4 2 5) (by decide)
+
+private theorem dpCap_13_5_2_5_65 : UpperBoundAsym 13 5 2 5 65 := by
+  exact degreeWeaken (upperBoundAsym_trivial 13 5 2 5) (by decide)
+
+private theorem dpCap_13_6_2_5_78 : UpperBoundAsym 13 6 2 5 78 := by
+  exact degreeWeaken (upperBoundAsym_trivial 13 6 2 5) (by decide)
+
+private theorem dpCap_13_7_2_5_91 : UpperBoundAsym 13 7 2 5 91 := by
+  exact degreeWeaken (upperBoundAsym_trivial 13 7 2 5) (by decide)
+
+private theorem dpCap_13_8_2_5_104 : UpperBoundAsym 13 8 2 5 104 := by
+  exact degreeWeaken (upperBoundAsym_trivial 13 8 2 5) (by decide)
+
+private theorem dpCap_13_9_2_5_117 : UpperBoundAsym 13 9 2 5 117 := by
+  exact degreeWeaken (upperBoundAsym_trivial 13 9 2 5) (by decide)
+
+private theorem dpCap_13_10_2_5_130 : UpperBoundAsym 13 10 2 5 130 := by
+  exact degreeWeaken (upperBoundAsym_trivial 13 10 2 5) (by decide)
+
+private theorem dpCap_10_14_5_3_99 : UpperBoundAsym 10 14 5 3 99 := by
+  let lr : ℕ → ℕ := fun d => ([0, 9, 18, 27, 36, 45, 54, 63, 72, 81, 61, 67, 73, 79, 85] : List ℕ).getD d 0
+  let lc : ℕ → ℕ := fun d => ([0, 13, 26, 39, 52, 65, 78, 91, 104, 117, 130] : List ℕ).getD d 0
+  have hr : ∀ g : ℕ, g ≤ 14 → UpperBoundAsym 9 g 4 3 (lr g) := by
+    intro g hg
+    interval_cases g
+    · exact dpCap_9_0_4_3_0
+    · exact dpCap_9_1_4_3_9
+    · exact dpCap_9_2_4_3_18
+    · exact dpCap_9_3_4_3_27
+    · exact dpCap_9_4_4_3_36
+    · exact dpCap_9_5_4_3_45
+    · exact dpCap_9_6_4_3_54
+    · exact dpCap_9_7_4_3_63
+    · exact dpCap_9_8_4_3_72
+    · exact dpCap_9_9_4_3_81
+    · exact dpCap_9_10_4_3_61
+    · exact dpCap_9_11_4_3_67
+    · exact dpCap_9_12_4_3_73
+    · exact dpCap_9_13_4_3_79
+    · exact dpCap_9_14_4_3_85
+  have hc : ∀ g : ℕ, g ≤ 10 → UpperBoundAsym 13 g 2 5 (lc g) := by
+    intro g hg
+    interval_cases g
+    · exact dpCap_13_0_2_5_0
+    · exact dpCap_13_1_2_5_13
+    · exact dpCap_13_2_2_5_26
+    · exact dpCap_13_3_2_5_39
+    · exact dpCap_13_4_2_5_52
+    · exact dpCap_13_5_2_5_65
+    · exact dpCap_13_6_2_5_78
+    · exact dpCap_13_7_2_5_91
+    · exact dpCap_13_8_2_5_104
+    · exact dpCap_13_9_2_5_117
+    · exact dpCap_13_10_2_5_130
+  have main : UpperBoundAsym 10 14 5 3 99 := by
+    apply upperBoundAsym_neighRectRestricted (by decide) (by decide) lr hr lc hc 10 0 (by decide) (by decide) (Or.inr dpCap_9_14_5_3_90) (Or.inl rfl) (-6) (14) (-1) (-56) (1) (0) 0 0 (by decide) (by decide) (by decide) (by decide) (by decide)
+    · intro q hq hlo; interval_cases q <;> first | contradiction | decide
+    · intro q hq hlo; interval_cases q <;> first | contradiction | decide
+    · decide
+  exact degreeWeaken main (by decide)
+
+private theorem dpCap_14_10_3_5_99 : UpperBoundAsym 14 10 3 5 99 := by
+  exact degreeWeaken (upperBoundAsym_transpose dpCap_10_14_5_3_99) (by decide)
+
+private theorem dpCap_14_10_3_5_100 : UpperBoundAsym 14 10 3 5 100 := by
+  exact degreeWeaken (upperBoundAsym_transpose (degreeOld 48 (u := 100) rfl)) (by decide)
+
+private theorem dpCap_14_11_3_5_110 : UpperBoundAsym 14 11 3 5 110 := by
+  exact degreeWeaken (upperBoundAsym_transpose (upperBoundAsym_row_del (by decide) (upperBoundAsym_transpose dpCap_14_10_3_5_100))) (by decide)
+
+private theorem dpCap_14_12_3_5_123 : UpperBoundAsym 14 12 3 5 123 := by
+  exact degreeWeaken (upperBoundAsym_romanBest 14 12 3 5) (by decide)
+
+private theorem dpCap_14_13_3_5_138 : UpperBoundAsym 14 13 3 5 138 := by
+  exact degreeWeaken (upperBoundAsym_romanBest 14 13 3 5) (by decide)
+
+private theorem dpCap_13_15_5_4_141 : UpperBoundAsym 13 15 5 4 141 := by
+  let lr : ℕ → ℕ := fun d => ([0, 12, 24, 36, 48, 60, 72, 77, 78, 81, 86, 93, 102, 113, 126, 141] : List ℕ).getD d 0
+  let lc : ℕ → ℕ := fun d => ([0, 14, 28, 42, 56, 70, 84, 98, 112, 90, 99, 110, 123, 138] : List ℕ).getD d 0
+  have hr : ∀ g : ℕ, g ≤ 15 → UpperBoundAsym 12 g 4 4 (lr g) := by
+    intro g hg
+    interval_cases g
+    · exact dpCap_12_0_4_4_0
+    · exact dpCap_12_1_4_4_12
+    · exact dpCap_12_2_4_4_24
+    · exact dpCap_12_3_4_4_36
+    · exact dpCap_12_4_4_4_48
+    · exact dpCap_12_5_4_4_60
+    · exact dpCap_12_6_4_4_72
+    · exact dpCap_12_7_4_4_77
+    · exact dpCap_12_8_4_4_78
+    · exact dpCap_12_9_4_4_81
+    · exact dpCap_12_10_4_4_86
+    · exact dpCap_12_11_4_4_93
+    · exact dpCap_12_12_4_4_102
+    · exact dpCap_12_13_4_4_113
+    · exact dpCap_12_14_4_4_126
+    · exact dpCap_12_15_4_4_141
+  have hc : ∀ g : ℕ, g ≤ 13 → UpperBoundAsym 14 g 3 5 (lc g) := by
+    intro g hg
+    interval_cases g
+    · exact dpCap_14_0_3_5_0
+    · exact dpCap_14_1_3_5_14
+    · exact dpCap_14_2_3_5_28
+    · exact dpCap_14_3_3_5_42
+    · exact dpCap_14_4_3_5_56
+    · exact dpCap_14_5_3_5_70
+    · exact dpCap_14_6_3_5_84
+    · exact dpCap_14_7_3_5_98
+    · exact dpCap_14_8_3_5_112
+    · exact dpCap_14_9_3_5_90
+    · exact dpCap_14_10_3_5_99
+    · exact dpCap_14_11_3_5_110
+    · exact dpCap_14_12_3_5_123
+    · exact dpCap_14_13_3_5_138
+  have main : UpperBoundAsym 13 15 5 4 141 := by
+    apply upperBoundAsym_neighRectRestricted (by decide) (by decide) lr hr lc hc 0 9 (by decide) (by decide) (Or.inl rfl) (Or.inr dpCap_13_14_5_4_133) (13) (9) (-126) (-99) (1) (1) 0 0 (by decide) (by decide) (by decide) (by decide) (by decide)
+    · intro q hq hlo; interval_cases q <;> first | contradiction | decide
+    · intro q hq hlo; interval_cases q <;> first | contradiction | decide
+    · decide
+  exact degreeWeaken main (by decide)
+
+private theorem dpCap_15_13_4_5_141 : UpperBoundAsym 15 13 4 5 141 := by
+  exact degreeWeaken (upperBoundAsym_transpose dpCap_13_15_5_4_141) (by decide)
+
+private theorem dpCap_16_13_4_5_150 : UpperBoundAsym 16 13 4 5 150 := by
+  exact degreeWeaken (upperBoundAsym_row_del (by decide) dpCap_15_13_4_5_141) (by decide)
+
+private theorem dpCap_17_13_4_5_159 : UpperBoundAsym 17 13 4 5 159 := by
+  exact degreeWeaken (upperBoundAsym_row_del (by decide) dpCap_16_13_4_5_150) (by decide)
+
+private theorem dpCap_17_14_4_5_171 : UpperBoundAsym 17 14 4 5 171 := by
+  exact degreeWeaken (upperBoundAsym_transpose (degreeOld 12 (u := 171) rfl)) (by decide)
+
+private theorem dpCap_17_15_4_5_185 : UpperBoundAsym 17 15 4 5 185 := by
+  exact degreeWeaken (upperBoundAsym_transpose (degreeOld 1 (u := 181) rfl)) (by decide)
+
+private theorem dpCap_17_16_4_5_201 : UpperBoundAsym 17 16 4 5 201 := by
+  exact degreeWeaken (upperBoundAsym_romanBest 17 16 4 5) (by decide)
+
+private theorem dpCap_17_17_4_5_219 : UpperBoundAsym 17 17 4 5 219 := by
+  exact degreeWeaken (upperBoundAsym_romanBest 17 17 4 5) (by decide)
+
+private theorem dpCap_17_18_4_5_239 : UpperBoundAsym 17 18 4 5 239 := by
+  exact degreeWeaken (upperBoundAsym_romanBest 17 18 4 5) (by decide)
+
+public theorem upper_18_4_204 : UpperBound 18 4 204 := by
+  let L : ℕ → ℕ := fun d => ([0, 17, 34, 51, 68, 85, 100, 99, 100, 103, 108, 115, 124, 135, 148, 163, 180, 199, 220] : List ℕ).getD d 0
+  have hL : ∀ d : ℕ, d ≤ 18 → UpperBoundAsym 17 d 3 4 (L d) := by
+    intro d hd
+    interval_cases d
+    · exact dpCap_17_0_3_4_0
+    · exact dpCap_17_1_3_4_17
+    · exact dpCap_17_2_3_4_34
+    · exact dpCap_17_3_3_4_51
+    · exact dpCap_17_4_3_4_68
+    · exact dpCap_17_5_3_4_85
+    · exact dpCap_17_6_3_4_100
+    · exact dpCap_17_7_3_4_99
+    · exact dpCap_17_8_3_4_100
+    · exact dpCap_17_9_3_4_103
+    · exact dpCap_17_10_3_4_108
+    · exact dpCap_17_11_3_4_115
+    · exact dpCap_17_12_3_4_124
+    · exact dpCap_17_13_3_4_135
+    · exact dpCap_17_14_3_4_148
+    · exact dpCap_17_15_3_4_163
+    · exact dpCap_17_16_3_4_180
+    · exact dpCap_17_17_3_4_199
+    · exact dpCap_17_18_3_4_220
+  apply upperBound_of_asym
+  apply upperBoundAsym_neighSq (by decide) L hL 13 (-148) 1 0 (by decide) (by decide) (by decide)
+  · intro q hq; interval_cases q <;> decide
+  · decide
+
+public theorem upper_18_5_237 : UpperBound 18 5 237 := by
+  let L : ℕ → ℕ := fun d => ([0, 17, 34, 51, 68, 85, 102, 119, 129, 131, 135, 141, 149, 159, 171, 185, 201, 219, 239] : List ℕ).getD d 0
+  have hL : ∀ d : ℕ, d ≤ 18 → UpperBoundAsym 17 d 4 5 (L d) := by
+    intro d hd
+    interval_cases d
+    · exact dpCap_17_0_4_5_0
+    · exact dpCap_17_1_4_5_17
+    · exact dpCap_17_2_4_5_34
+    · exact dpCap_17_3_4_5_51
+    · exact dpCap_17_4_4_5_68
+    · exact dpCap_17_5_4_5_85
+    · exact dpCap_17_6_4_5_102
+    · exact dpCap_17_7_4_5_119
+    · exact dpCap_17_8_4_5_129
+    · exact dpCap_17_9_4_5_131
+    · exact dpCap_17_10_4_5_135
+    · exact dpCap_17_11_4_5_141
+    · exact dpCap_17_12_4_5_149
+    · exact dpCap_17_13_4_5_159
+    · exact dpCap_17_14_4_5_171
+    · exact dpCap_17_15_4_5_185
+    · exact dpCap_17_16_4_5_201
+    · exact dpCap_17_17_4_5_219
+    · exact dpCap_17_18_4_5_239
+  apply upperBound_of_asym
+  apply upperBoundAsym_neighSq (by decide) L hL 14 (-185) 1 0 (by decide) (by decide) (by decide)
+  · intro q hq; interval_cases q <;> decide
+  · decide
 
 
 end LeapsInBounds.Proofs.ZarankiewiczUpperDGH

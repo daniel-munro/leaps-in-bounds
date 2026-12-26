@@ -1,0 +1,21 @@
+constant: book-ramsey-3-4
+bound: upper
+value: 15
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.BookRamseyCountParity
+  theorem: LeapsInBounds.Proofs.BookRamseyCountParity.upper_3_4
+submitted_by: weiwenlan
+date: 2026-12-25
+source: shao-xu-bao-pan-2010
+notes: >-
+  Lean proof of the known bound r(B3, B4) <= 15 (it isn't a new result). It is
+  Rousseau and Sheehan's bound r(B(n-1), Bn) <= 4n - 1 (1978, Theorem 2): the
+  monochromatic-triangle count of BookRamseyCount.counting, plus the parity of the
+  slack at each vertex (Goodman.color_parity, already in this project), which rules
+  out the one degree where the plain count is tight. The module proves the bound for
+  every n and specializes it here.
+  Shao, Xu, Bao and Pan (2010) give R(B3, B4) = 15 by computer search; the proof here
+  is the 1978 counting argument instead.
+  The proof was written and checked by GitHub Copilot CLI (Claude Opus 5.5), an AI
+  agent, for weiwenlan, who submits it.

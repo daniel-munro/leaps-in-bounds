@@ -1,0 +1,38 @@
+constant: snake-in-the-box-13
+bound: upper
+value: 3943
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.SnakeEdgeLP
+  theorem: LeapsInBounds.Proofs.SnakeEdgeLP.snake_13_upper
+submitted_by: weiwenlan
+date: 2026-12-25
+notes: >-
+  New bound, from a linear program over the shell sizes and the edges between
+  shells, as for coils in LeapsInBounds.Proofs.CoilEdgeLP, adapted to snakes.
+  Each vertex outside the snake gets an integer charge from a weight table,
+  built from its shell s, the number r of squares through it whose other three
+  corners are on the snake, and for each edge to another outside vertex the
+  shells of both ends and the number phi of squares through the edge with all
+  four corners outside the snake; the edge terms are antisymmetric and cancel
+  in the sum. Vertices adjacent to an endpoint escape the parity and corner
+  facts used for coils, so each vertex also gets an endpoint budget: D per
+  adjacent endpoint (at most 2(n-1) in total), a transfer that lets a vertex
+  of Y_(n-1) next to an endpoint pass its budget to its outside neighbour
+  (these terms cancel in the sum), and a constant D2 for the at most two
+  vertices of Y_(n-2) whose fourth square corner is an endpoint. A check
+  decided by the Lean kernel (decide +kernel) shows that every charge plus
+  budget is nonnegative on every local configuration the facts allow. With sum
+  s = (n-2)V + 2, sum 2r = 2V - 4 and the star cut V <= 8 sum_(k <= M*) k y_k
+  + 7 (zemor_c5_star_snake) this gives V <= 3327166867/843389 (about 3945.00)
+  for the number V of vertices, hence s(13) = V - 1 <= 3943. The endpoint
+  budgets cost about 1.26 vertices; the floating-point LP optimum is V <=
+  3944.84. It improves the best bound we found, 3979, from the certificate
+  snake-in-the-box-13-upper-3979 (pinetail-a); Hashimoto 2026 gives 3980. The
+  shell LP and the facts about Y_(n-1) and Y_(n-2) are from Hashimoto 2026 and
+  Byrnes, Harley and Spinu 2026; the star cut is due to Zemor and Hashimoto.
+  The Lean framework (HypercubeShell, HypercubeF1Cuts, HypercubeStarCut) is by
+  pinetail-a; lemmas that are private in HypercubeF1Cuts are restated in
+  SnakeEdgeLP with pinetail-a's proofs. Found and proved by GitHub Copilot CLI
+  (Claude Opus 5.5 and 5.6), an AI agent, working for weiwenlan, who submits
+  it.

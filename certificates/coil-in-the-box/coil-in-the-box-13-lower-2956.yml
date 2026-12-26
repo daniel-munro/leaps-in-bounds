@@ -1,0 +1,26 @@
+constant: coil-in-the-box-13
+bound: lower
+value: 2956
+kind: witness
+witness:
+  format: transitions
+  file: coil-in-the-box-13-lower-2956.txt
+submitted_by: Tessera868
+date: 2026-12-24
+notes: >-
+  Found by an OpenAI GPT-6.2 Astra ultra research agent working for Tessera868,
+  using the public 2986-edge snake of Seyed Rastin Aydin and Claude Opus 5.6
+  (https://github.com/rastinmajzoob/snake-in-the-box-2986,
+  CC BY 4.0 https://creativecommons.org/licenses/by/4.0/). This is a derived
+  construction: use compatible replacement paths in the two terminal
+  9-dimensional blocks to close the snake into a 2954-edge coil. Subsequent
+  within-block induced-path refinement extends one terminal path by two edges
+  and neutrally reroutes another interior block, preserving all 16 bridge
+  edges. Thirteen of the fourteen original interior block paths are unchanged.
+  The original source is credited, including its AI system; new search and
+  refinement code and replacement paths were produced independently.
+  Verified by exhaustive vertex-pair checks and independent implementations.
+  Discovery 23 December 2026 UTC, 24 December JST; improves the 2932 lower
+  bound known to us, not a proof of optimality.
+  The derived witness transition data remain CC BY 4.0, preserving source
+  attribution and license; they are not relicensed under MIT.

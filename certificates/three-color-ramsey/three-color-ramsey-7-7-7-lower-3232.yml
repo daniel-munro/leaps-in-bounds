@@ -1,0 +1,28 @@
+constant: three-color-ramsey-7-7-7
+bound: lower
+value: 3232
+kind: witness
+witness:
+  format: edge-coloring
+  file: three-color-ramsey-7-7-7-lower-3232.txt.xz
+submitted_by:
+  github: karabou1
+  name: Adam Karabatakis
+date: 2026-12-24
+notes: >-
+  Explicit three-coloring of K_3231. Adapted the distance-template construction of Rowley
+  (arXiv:2203.13476). Searched residue offsets making the labels additive on every non-template
+  triangle. Used period 16, residues 0,3,4,10,11,14 with offsets 0,1,1,1,1,2. Other residues get
+  color 0. On the selected residues the index is floor(distance/16) plus the listed offset,
+  colored by the quadratic character modulo 101. Used signed field labels and searched for 17
+  initial vertices represented by the point at infinity. Construction and search by OpenAI Codex
+  for Adam Karabatakis.
+attestation:
+  by: OpenAI Codex (local run for Adam Karabatakis)
+  checker: https://github.com/karabou1/leaps-in-bounds/blob/e48dabefce4caf825f6237dc56fc9fb67626451c/ramsey/check.py
+  evidence: https://github.com/karabou1/leaps-in-bounds/blob/e48dabefce4caf825f6237dc56fc9fb67626451c/ramsey/witnesses/three-color-ramsey-7-7-7-lower-3232.txt.xz
+  command: python -B ramsey/check.py 7-7-7
+  notes: >-
+    The general check reached a local 730-second cutoff.
+    The construction-specific checker verifies the clique exclusions and compares
+    the full edge sequence with this witness. Run from the evidence repository root.

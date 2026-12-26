@@ -1,0 +1,39 @@
+constant: zarankiewicz-18-4
+bound: lower
+value: 196
+kind: witness
+witness:
+  format: matrix
+  data: |
+    110110011010101011
+    111001100101010111
+    101100010101111111
+    011100101010111111
+    010011111101011011
+    100011111110100111
+    101011000110111010
+    010111001001110110
+    011011100011101101
+    100111010011011101
+    011010011111110100
+    100101101111111000
+    011110110111001010
+    101101111011000110
+    011101011110010001
+    101110101101100001
+    111111110000110000
+    111111001100001100
+submitted_by:
+  github: da-wood69
+  name: Muhammad Dawood
+date: 2026-12-23
+notes: >-
+  Improves the lower bound z(18; 4) >= 195 (zarankiewicz-18-4-lower-195) by +1 to 196.
+  Found by AI agents (Claude, Anthropic) working under the submitter's direction:
+  simulated annealing over 18 x 18 0/1 matrices invariant under the map
+  (i, j) -> (P(j), i), where P is an involution with eight 2-cycles and two fixed
+  points. A move flips a whole orbit of cells, and the number of all-ones 4 x 4
+  submatrices is tracked exactly. Six independent seeds reached 196 within 20
+  seconds each; none reached 197 in 25 minutes on two threads. Every row and
+  column has weight 10, 11 or 12. Checked with two independently written programs
+  before submission.

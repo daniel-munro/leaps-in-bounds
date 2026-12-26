@@ -7,11 +7,11 @@ description: >-
 url: "https://leapsinbounds.org" # `jekyll serve` replaces this with the local address
 baseurl: ""
 repository: https://github.com/daniel-munro/leaps-in-bounds
+contact_email: daniel@leapsinbounds.org # a forwarding alias; remove this line to drop the email links
 
 # Build settings
 theme: minima
 plugins:
-  - jekyll-feed
   - jekyll-redirect-from
   - jekyll-sitemap
 
@@ -37,4 +37,5 @@ exclude:
   - README.md
   - AGENTS.md
   - LICENSE
+  - CITATION.cff
   - requirements.txt

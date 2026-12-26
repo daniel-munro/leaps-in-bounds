@@ -1,0 +1,26 @@
+constant: coil-in-the-box-15
+bound: upper
+value: 15962
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.CoilShellILPFifteen
+  theorem: LeapsInBounds.Proofs.CoilShellILPFifteen.upper
+submitted_by: weiwenlan
+date: 2026-12-25
+notes: >-
+  New bound, found by solving exactly (in rational arithmetic) the
+  complement-shell linear program over the cuts already in this repository and
+  then using integrality. The LP optimum is |S| <= 2078801920/130217 (about
+  15964.14), which only gives c(15) <= 15964; with every shell count an
+  integer and the coil length even, an exact branch-and-bound over 75 cases
+  rules out |S| = 15964, and each case is closed in Lean by linarith. It
+  improves the best bound we found, 15964, from Hashimoto 2026 (Theorem 3.2,
+  Table 3); the best bound listed here before was 15983 (Byrnes, Harley and
+  Spinu 2026). The lemmas are used unchanged: the shell identities shell_sum,
+  shell_deg1 and eightF5_identity and the cuts c3_coil_sharp,
+  zemor_c5_star_coil and f5_univ_p0_lower with t = 13, from HypercubeShell,
+  HypercubeF1Cuts and HypercubeStarCut, which pinetail-a formalized (with
+  ShellLPBounds, whose LP proofs this follows) from Hashimoto 2026; the star
+  cut is Hashimoto's sharpening of Zemor's heavy-neighbor argument. Found and
+  proved by GitHub Copilot CLI (Claude Opus 5.5), an AI agent, for weiwenlan,
+  who submits it.

@@ -1,0 +1,21 @@
+constant: covering-code-4-5-1
+bound: lower
+value: 64
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.QuaternaryCoveringFive
+  theorem: LeapsInBounds.Proofs.QuaternaryCoveringFive.lower
+submitted_by: weiwenlan
+date: 2026-12-23
+source: keri-quaternary-quinary-covering-table
+notes: >-
+  Lean proof of the known bound K4(5, 1) >= 64 (the sphere-covering bound,
+  met by the Hamming code of length 5 over GF(4); Keri's table keys it as a
+  Hamming code without naming a source, and it isn't a new result). It applies
+  the general theorem QaryCoveringRadiusOne.sphere_covering, q^n <= |C| (1 +
+  n (q - 1)) for every radius-one q-ary covering C of length n, added in this
+  pull request as a new module that generalizes BinaryCoveringRadiusOne and
+  the radius-one case of TernaryCoveringSphere, to q = 4 and n = 5, where the
+  balls have 16 words and 4^5 / 16 = 64. With the existing upper bound this
+  settles K4(5, 1) = 64. The proof was written and checked by GitHub Copilot
+  CLI (Claude Opus 5.5), an AI agent, for weiwenlan, who submits it.

@@ -1,0 +1,18 @@
+constant: zarankiewicz-18-5
+bound: upper
+value: 237
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.ZarankiewiczUpperDGH
+  theorem: LeapsInBounds.Proofs.ZarankiewiczUpperDGH.upper_18_5_237
+submitted_by: Tessera868
+date: 2026-12-24
+notes: >-
+  Improves the previously verified upper bound 238 to 237. Extends the
+  existing Roman / recursive asymmetric neighborhood-load proof by using
+  degree lower bounds from row and column deletion when testing affine
+  inequalities of smaller rectangular subproblems. In particular the kernel
+  verifies the strengthened rectangular bound z(17,13;4,5) <= 159. The
+  final load inequality uses d(d-1)-L(d) >= 14d-185, whose sum is positive
+  at 238 edges. The trusted Zarankiewicz statement and existing theorems
+  remain unchanged. Developed with ChatGPT Dot (GPT-6.2 Astra ultra).

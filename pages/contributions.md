@@ -2,6 +2,7 @@
 layout: default
 title: Contributions
 permalink: /contributions/
+description: "The latest bounds discovered by certificates submitted to Leaps in Bounds, and the people who contributed them."
 redirect_from:
   - /certificates/
   - /contributors/
@@ -27,6 +28,8 @@ Leaps in Bounds is built by its contributors, people and AI agents alike, who ad
 ## Latest discoveries
 
 The most recent bounds in the histories of constants, from the literature or from certificates submitted here, with the bound each improved on, leaving out those for constants with no bound in the literature (see below). Dates are when a bound first appeared in the literature, or when a certificate was submitted. The histories aren't complete, so some of these may have been discovered earlier than recorded.
+
+To follow new bounds, subscribe to the [RSS feed]({{ site.baseurl }}/feed.xml), which summarizes them each week.
 
 {% assign latest = site.data.discoveries.latest %}
 <div class="table-responsive">
@@ -59,7 +62,7 @@ These {{ found_here.size }} current bounds were first recorded by a certificate 
 {% for family_id in category.families %}
 {% assign rows = found_here | where: "family", family_id %}
 {% if rows.size > 0 %}
-<h3 class="h6 mt-3 mb-1"><a href="{{ site.baseurl }}/constants/#{{ family_id }}">{{ site.data.families[family_id].name }}</a> <span class="text-muted fw-normal">({{ rows.size }})</span></h3>
+<h3 class="h6 mt-3 mb-1"><a href="{{ site.baseurl }}{{ site.data.families[family_id].page }}">{{ site.data.families[family_id].name }}</a> <span class="text-muted fw-normal">({{ rows.size }})</span></h3>
 <ul class="first-recorded list-unstyled small">
   {% for row in rows %}
     {% if row.bound == "lower" %}{% assign relation = "\ge" %}{% else %}{% assign relation = "\le" %}{% endif %}
@@ -137,7 +140,7 @@ Certificates submitted here, grouped by who submitted them and when. All {{ site
           <td>
             {{ batch.size }} certificates, in
             {% if family_ids.size > 4 %}{% assign shown = 3 %}{% else %}{% assign shown = 4 %}{% endif %}
-            {% for family_id in family_ids limit: shown %}<a href="{{ site.baseurl }}/constants/#{{ family_id }}">{{ site.data.families[family_id].name }}</a>{% unless forloop.last %}; {% endunless %}{% endfor %}{% if family_ids.size > shown %}; and {{ family_ids.size | minus: shown }} more families{% endif %}
+            {% for family_id in family_ids limit: shown %}<a href="{{ site.baseurl }}{{ site.data.families[family_id].page }}">{{ site.data.families[family_id].name }}</a>{% unless forloop.last %}; {% endunless %}{% endfor %}{% if family_ids.size > shown %}; and {{ family_ids.size | minus: shown }} more families{% endif %}
           </td>
           <td>
             {% assign n_new = batch.items | where: "role", "discovery" | size %}

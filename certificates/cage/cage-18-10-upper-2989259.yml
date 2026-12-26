@@ -1,0 +1,26 @@
+constant: cage-18-10
+bound: upper
+value: 2989259
+kind: witness
+witness:
+  format: generator
+  file: cage-18-10-upper-2989259.py
+  output: sparse6
+  output_sha256: "8b8031ecd20c9b2137e22517f3158f2b324942c3ae8aa7f3b96746d90174ca66"
+  automorphisms: true
+submitted_by:
+  github: romiogemeda
+  name: Romio Gemeda
+date: 2026-12-26
+notes: >-
+  A 18-regular graph of girth 10 on 2989259 vertices, 23023 fewer than the previous record of 3012282.
+  Starts from the incidence graph of the split Cayley hexagon H(17) (3017196 vertices, girth 12), built from
+  null trace-zero split octonions, with a cyclic group Z_307 of collineations that acts freely. Deletes
+  91 whole orbits of vertices (27937 vertices, pairwise non-adjacent) and joins the 18 neighbours of
+  each deleted vertex in pairs, the same way along the orbit, so Z_307 stays a group of automorphisms. A pair of
+  neighbours a, b of x can be joined exactly when no 10-cycle passes a-x-b. A local search on the quotient
+  (9828 vertices) keeps an exact table of those 10-cycles, adds orbits while some perfect matching
+  avoids them, and otherwise swaps one orbit for another. Deleting vertices and re-pairing neighbours follows
+  the excisions of Exoo et al. (arXiv:2511.07247) and the earlier certificates for this constant; no earlier
+  certificate's graph was used. The search and generator were written and run by an AI agent (Claude Opus 5.6)
+  for Romio Gemeda. The output passed this repository's cage checker and a separate C program.

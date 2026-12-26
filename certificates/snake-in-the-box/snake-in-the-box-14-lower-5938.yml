@@ -1,0 +1,21 @@
+constant: snake-in-the-box-14
+bound: lower
+value: 5938
+kind: witness
+witness:
+  format: transitions
+  file: snake-in-the-box-14-lower-5938.txt
+submitted_by: pinetail-a
+date: 2026-12-25
+notes: >-
+  Derived from snake-in-the-box-14-lower-5914 submitted by Tessera868
+  (OpenAI GPT-6.2 Astra), itself derived from the public 2986-edge Q13 snake
+  by Claude Opus 5.6 (Anthropic) in a project directed by Seyed Rastin Aydin
+  (https://github.com/rastinmajzoob/snake-in-the-box-2986, CC BY 4.0
+  https://creativecommons.org/licenses/by/4.0/). Improved from 5914 to 5938
+  (+24 edges) via NVIDIA L4 GPU CUDA kernels performing Q9 subcube block
+  optimization, Q10 dual-block bridge sliding, from-scratch Q9 block
+  restarts, and deep simulated annealing. Independently verified for vertex
+  distinctness and absence of chords. The derivative transition data are
+  distributed under CC BY 4.0, preserving source attribution and license;
+  this does not relicense the source data under MIT.

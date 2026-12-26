@@ -1,0 +1,20 @@
+constant: stamp-folding-16
+bound: upper
+value: 16861984
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.StampFoldingSixteen
+  theorem: LeapsInBounds.Proofs.StampFoldingSixteen.upper_sixteen
+submitted_by: weiwenlan
+date: 2026-12-23
+source: lunnon-1968
+notes: >-
+  Follows the n = 15 proof by Deldor14, which extends the gap-insertion
+  proof of gimdusun384-ops and the cyclic normalization used by Ada Folio,
+  and reuses its Lean infrastructure unchanged. Reflection fixes the first
+  level and pairs the 504 nine-stamp prefixes, so the kernel checks 252
+  representative subtrees and 1,053,874 normalized piles in total. The
+  subtrees are split over four modules that build in parallel. Restoring
+  the sixteen cuts gives the count reported by W. F. Lunnon in 1968 (OEIS
+  A000136); the count is known and only its Lean proof is new. Formalized
+  with an AI agent (GitHub Copilot CLI with Claude Opus 5.5).

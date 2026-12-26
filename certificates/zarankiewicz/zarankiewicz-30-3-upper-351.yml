@@ -1,0 +1,10 @@
+constant: zarankiewicz-30-3
+bound: upper
+value: 351
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.ZarankiewiczProjection
+  theorem: LeapsInBounds.Proofs.ZarankiewiczProjection.upper_30_3_351
+submitted_by: Aze-Sh
+date: 2026-12-24
+notes: "Neighborhood projection packings and row/column double counting. The eleven-point enumeration is checked by the Lean kernel. Initial arguments found with Devin, formalized and refined with OpenAI Codex. Related methods in Davies, Gill and Horsley (arXiv:2411.18842), jasondavies/zarankiewicz-numbers and pinetail-a/zarankiewicz."

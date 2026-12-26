@@ -1,5 +1,6 @@
-"""Generate constant page templates, constant tables, the hover cards
-shown for constants in the tables, and contributors' pages."""
+"""Generate constant and family page templates, constant tables, the hover cards
+shown for constants in the tables, the data for families' charts, and
+contributors' pages."""
 
 import json
 import os
@@ -9,27 +10,28 @@ import yaml
 from html import escape
 from typing import Any, Mapping
 
+from plain_text import plain_description, plain_text
+
 def html_for_value(value: Mapping[str, Any] | None) -> str:
     """Generate HTML for a value (details like alt_display are in its card)."""
     if value is None:
         return '$?$'
     return f'${value["latex"]}$'
 
-SUPERSCRIPTS = str.maketrans("0123456789", "⁰¹²³⁴⁵⁶⁷⁸⁹")
-SUBSCRIPTS = str.maketrans("0123456789", "₀₁₂₃₄₅₆₇₈₉")
-SYMBOLS = {r"\mathbb{R}": "ℝ", r"\mathbb{F}": "𝔽", r"\overline{\mathrm{cr}}": "cr", r"\Sigma": "Σ",
-           r"\chi": "χ", r"\Lambda": "Λ", r"\times": "×"}
-
-def plain_text(latex: str) -> str:
-    """A name with LaTeX in it as plain text, for page titles: R_{3}(3) as
-    R₃(3), and \\mathbb{R}^{2} as ℝ²."""
-    text = latex.replace("$", "")
-    for macro, symbol in SYMBOLS.items():
-        text = text.replace(macro, symbol)
-    text = re.sub(r"\^\{(\d+)\}", lambda m: m.group(1).translate(SUPERSCRIPTS), text)
-    text = re.sub(r"_\{(\d+)\}", lambda m: m.group(1).translate(SUBSCRIPTS), text)
-    text = re.sub(r"\s+", " ", text.replace("{", "").replace("}", ""))
-    return text.strip()
+def preview_description(const: Mapping[str, Any]) -> str:
+    """A constant's description for search results and link previews: its
+    current bounds, then the first sentence of its description. Any of these
+    with LaTeX that can't be written as plain text is left out."""
+    parts = []
+    exact = const["exact_value"] is not None
+    for label, key in [("Value", "exact_value")] if exact else [("Lower bound", "lower_bound"), ("Upper bound", "upper_bound")]:
+        value = const[key]
+        text = "unknown" if value is None else plain_description(value.get("alt_display") or value["latex"])
+        if text:
+            parts.append(f"{label}: {text}.")
+    first_sentence = re.split(r"(?<=\.)\s+(?=[A-Z$])", const["description"].strip())[0]
+    parts.append(plain_description(first_sentence))
+    return " ".join(part for part in parts if part)
 
 def last_event(const: Mapping[str, Any], side: str) -> Mapping[str, Any] | None:
     """The latest bound on one side of a constant's history, if any."""
@@ -314,6 +316,7 @@ for id, constant in constants.items():
         file.write("layout: constant\n")
         file.write(f"title: {constant['name']}\n")
         file.write(f"plain_title: {json.dumps(plain_text(constant['name']), ensure_ascii=False)}\n")
+        file.write(f"description: {json.dumps(preview_description(constant), ensure_ascii=False)}\n")
         file.write(f"permalink: /constants/{id}/\n")
         file.write(f"id: {id}\n")
         if id in former_ids:
@@ -373,7 +376,7 @@ def family_lists(rows: list[Mapping[str, Any]], item, family_order, constant_ord
     rows, and a list of items."""
     html = []
     for family_id, family_rows in by_family(rows, family_order, constant_order):
-        html.append(f'<h3 class="h6 mt-3 mb-1"><a href="/constants/#{family_id}">{families[family_id]["name"]}</a> '
+        html.append(f'<h3 class="h6 mt-3 mb-1"><a href="{families[family_id]["page"]}">{families[family_id]["name"]}</a> '
                     f'<span class="text-muted fw-normal">({count(family_rows):,})</span></h3>')
         html.append('<ul class="first-recorded list-unstyled small">')
         html.extend(f'<li>{item(row)}</li>' for row in family_rows)
@@ -471,11 +474,12 @@ def generate_contributor_page(contributor: Mapping[str, Any], items: Mapping[str
 
     if items["families"]:
         html = ['<ul class="small">']
-        html.extend(f'<li><a href="/constants/#{f}">{families[f]["name"]}</a></li>' for f in items["families"])
+        html.extend(f'<li><a href="{families[f]["page"]}">{families[f]["name"]}</a></li>' for f in items["families"])
         html.append('</ul>')
         sections.append(("families", "Families", len(items["families"]), "\n".join(html)))
 
     out = ["---", "layout: default", f"title: {json.dumps(contributor['contributor'], ensure_ascii=False)}",
+           "description: " + json.dumps(f"What {contributor['contributor']} has contributed to Leaps in Bounds.", ensure_ascii=False),
            f"permalink: /contributors/{contributor['slug']}/", "sidebar: section_nav.html", "sections:"]
     for section_id, title, _, _ in sections:
         out.extend([f"  - id: {section_id}", f"    title: {title}"])
@@ -503,6 +507,120 @@ def generate_contributor_page(contributor: Mapping[str, Any], items: Mapping[str
     out.extend(["{% endraw %}", '<script defer src="/assets/js/family_nav.js"></script>', ""])
     return "\n".join(out)
 
+# Families' pages: the layout has most of the page, and the page itself the
+# family's recent progress. A family of one constant has none, since the
+# constant's page serves.
+
+SHOWN_GROUPS = 8  # The most rows of recent progress on a family's page
+SHOWN_BOUNDS = 6  # The most bounds listed in one row
+
+def family_description(family: Mapping[str, Any]) -> str:
+    """A family's description for search results and link previews: what the
+    page has, then the first sentence of its description, unless it has LaTeX
+    that can't be written as plain text."""
+    n = family["stats"]["total_constants"]
+    first_sentence = re.split(r"(?<=\.)\s+(?=[A-Z$])", family["description"].strip())[0]
+    parts = [f"Current lower and upper bounds on {n} constants, and how they have improved over time.",
+             plain_description(first_sentence)]
+    return " ".join(part for part in parts if part)
+
+def progress_groups(family_constants: Mapping[str, Mapping[str, Any]]) -> list[dict[str, Any]]:
+    """A family's dated bounds, newest first, with those discovered on one
+    date by one source or certificate contributor together, since they're
+    often found many at a time. Each group's bounds are by constant and side,
+    with the bound each improved on and whether it's the current one."""
+    groups: dict[tuple, dict[str, Any]] = {}
+    for constant_id, constant in family_constants.items():
+        for side in ("lower", "upper"):
+            events = [e for e in constant["history"] if e["type"] == f"{side}_bound"]
+            for i, event in enumerate(events):
+                if event["date"] is None:
+                    continue
+                discovery = event["discovery"]
+                by = discovery["submitted_by"] if discovery["kind"] == "certificate" else discovery["id"] or discovery["via"]
+                key = (str(event["date"]), discovery["kind"], by)
+                group = groups.setdefault(key, {"date": key[0], "discovery": discovery, "bounds": {}})
+                # Of several bounds for a constant in a group, keep the last, and what it all improved on
+                before = group["bounds"].get((constant_id, side))
+                previous = before["previous"] if before else events[i - 1]["value"] if i > 0 else None
+                group["bounds"][constant_id, side] = {
+                    "value": event["value"], "previous": previous, "current": i == len(events) - 1}
+    return sorted(groups.values(), key=lambda g: g["date"], reverse=True)
+
+def progress_items(bounds: Mapping[tuple[str, str], Mapping[str, Any]]) -> list[str]:
+    """List items for a group's bounds, starting with those that gave a
+    constant's exact value."""
+    solved, others = [], []
+    for (constant_id, side), bound in bounds.items():
+        constant, latex = constants[constant_id], bound["value"]["latex"]
+        exact = constant["exact_value"] is not None and bound["current"]
+        other = bounds.get((constant_id, "upper" if side == "lower" else "lower"))
+        if exact and other and other["current"]:
+            if side == "lower":  # Both bounds, listed once
+                solved.append(f'<span class="text-nowrap">{constant_link(constant_id)} $= {latex}$</span>')
+            continue
+        change = f'{bound["previous"]["latex"]} \\to {latex}' if bound["previous"] else latex
+        item = f'<span class="text-nowrap">{constant_link(constant_id)} ${relation(side, latex)}{change}$</span>'
+        # The later of the two bounds is the one that settled the value
+        other_date = str((last_event(constant, "upper" if side == "lower" else "lower") or {}).get("date") or "")
+        if exact and str(last_event(constant, side)["date"]) >= other_date:
+            solved.append(f'{item} <span class="text-muted">(exact)</span>')
+        else:
+            others.append(item)
+    return solved + others
+
+def progress_table(family_constants: Mapping[str, Mapping[str, Any]]) -> str:
+    """The table of a family's recent progress."""
+    groups = progress_groups(family_constants)
+    if not groups:
+        return '<p><em>No dated bounds recorded.</em></p>'
+    html = ['<div class="table-responsive">', '<table class="table table-sm small">',
+            '<thead><tr><th>Date</th><th class="w-50">Bounds</th><th>Discovery</th></tr></thead>', '<tbody>']
+    for group in groups[:SHOWN_GROUPS]:
+        items = progress_items(group["bounds"])
+        shown = "; ".join(items[:SHOWN_BOUNDS])
+        if len(items) > SHOWN_BOUNDS:
+            shown += f'; <span class="text-muted">and {len(items) - SHOWN_BOUNDS:,} more</span>'
+        discovery = group["discovery"]
+        if discovery["kind"] == "certificate":
+            slug = contributor_slugs[discovery.get("submitted_by_github") or discovery["submitted_by"]]
+            reference = f'Certificates by <a href="/contributors/{slug}/">{escape(discovery["submitted_by"])}</a>'
+            if len(group["bounds"]) == 1:
+                reference = reference.replace("Certificates", "Certificate", 1)
+        elif discovery["id"]:
+            reference = source_link(discovery["id"], sources)
+        elif discovery["via"]:
+            reference = f'via {source_link(discovery["via"], sources)}'
+        else:
+            reference = '<em>Reference unknown</em>'
+        html.append(f'<tr><td class="text-nowrap">{group["date"]}</td><td>{shown}</td><td>{reference}</td></tr>')
+    html.extend(['</tbody>', '</table>', '</div>'])
+    if len(groups) > SHOWN_GROUPS:
+        html.append('<p class="text-muted small">Each constant\'s page has its full history.</p>')
+    return "\n".join(html)
+
+def chart_data(family_id: str, family_constants: Mapping[str, Mapping[str, Any]]) -> dict[str, Any]:
+    """The part of the data in data/ that a family's chart needs, in the same
+    form (see loadData in assets/js/visualizations/common.js), since the whole
+    is too large to load for one family."""
+    history = []
+    for constant_id, constant in family_constants.items():
+        for event in constant["history"]:
+            discovery = event["discovery"]
+            history.append({
+                "constant": constant_id, "type": event["type"], "date": event["date"],
+                "value": {k: event["value"][k] for k in ("latex", "decimal_approx")},
+                "discovery_kind": discovery["kind"], "discovery": discovery["id"], "via": discovery["via"],
+            })
+    cited = {event[key] for event in history for key in ("discovery", "via")}
+    return {
+        "history": history,
+        "constants": {id: {"name": c["name"], "family": family_id, "label": plain_text(c["short_name"])}
+                      for id, c in family_constants.items()},
+        "families": {family_id: {k: families[family_id][k] for k in ("name", "page")}},
+        "sources": {id: {k: sources[id].get(k) for k in ("string", "date")} for id in sorted(cited - {None}) if id in sources},
+    }
+
 with open("_data/contributors.yml", "r") as file:
     contributors = yaml.load(file, Loader=yaml.CSafeLoader)
 with open("_data/contributor_items.yml", "r") as file:
@@ -516,6 +634,27 @@ with open("_data/categories.yml", "r") as file:
 with open("_config.yml", "r") as file:
     repository = yaml.load(file, Loader=yaml.CSafeLoader)["repository"]
 constant_order = {c: i for i, c in enumerate(constants)}
+
+contributor_slugs = {c["github"] or c["contributor"]: c["slug"] for c in contributors}
+
+for directory, pattern in [("pages/families", "*.html"), ("assets/generated/families", "*.json")]:
+    os.makedirs(directory, exist_ok=True)
+    for path in pathlib.Path(directory).glob(pattern):
+        path.unlink()
+for family_id, family in families.items():
+    if not family["parameters"]:
+        continue
+    family_constants = {id: c for id, c in constants.items() if c["family"] == family_id}
+    with open(f"pages/families/{family_id}.html", "w") as file:
+        file.write("\n".join([
+            "---", "layout: family",
+            f"title: {json.dumps(family['name'], ensure_ascii=False)}",
+            f"plain_title: {json.dumps(plain_text(family['name']), ensure_ascii=False)}",
+            f"description: {json.dumps(family_description(family), ensure_ascii=False)}",
+            f"permalink: {family['page']}", f"family: {family_id}",
+            "---", "{% raw %}", progress_table(family_constants), "{% endraw %}", ""]))
+    with open(f"assets/generated/families/{family_id}.json", "w") as file:
+        json.dump(chart_data(family_id, family_constants), file, ensure_ascii=False, separators=(",", ":"))
 
 os.makedirs("pages/contributors", exist_ok=True)
 for path in pathlib.Path("pages/contributors").glob("*.html"):

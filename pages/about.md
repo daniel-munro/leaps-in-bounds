@@ -2,6 +2,7 @@
 layout: default
 title: About
 permalink: /about/
+description: "How Leaps in Bounds tracks bounds on mathematical constants, what its certificates are, and related projects."
 ---
 
 # About
@@ -14,6 +15,8 @@ Each bound in a constant's history has a discovery, the first record of it, and 
 
 <span class="badge text-bg-warning">Note</span> The histories of constants shown here are not necessarily complete. This applies to current best bounds or exact values, as well as updates prior to the current best ones. Further contributions to this repository will fill in missing updates.
 
+Contributions may be reviewed and merged [automatically, with the help of AI](https://github.com/daniel-munro/leaps-in-bounds/blob/main/.github/PIPELINE.md), and entries can be corrected or removed later. If a bound is missing or wrong, use the "Suggest a correction" link on the constant's page. For anything else, please [open an issue](https://github.com/daniel-munro/leaps-in-bounds/issues).
+
 ## Certificates
 
 A [certificate]({{ site.repository }}/blob/main/certificates/README.md) is evidence for a bound that a program can check: an explicit construction checked by a program, or a formal proof in Lean. A verified certificate has been checked here. Anyone can submit one, and each is credited to the GitHub account that submitted it.
@@ -23,6 +26,27 @@ A certificate can be the discovery of a bound or its best evidence. It's the dis
 Some certificates are <span class="badge bg-attested">Attested</span> instead: their evidence is too slow to check here so far, or too large to keep here, such as a Lean proof built on its own large library, and someone else says they checked it with a checker they published. Anyone can run that checker on the evidence, but until it's checked here, an attested bound isn't verified.
 
 See the [latest discoveries, contributors and recent certificates]({{ site.baseurl }}/contributions/), and download all certificates as [YAML]({{ site.baseurl }}/data/certificates.yml), [JSON]({{ site.baseurl }}/data/certificates.json), [CSV]({{ site.baseurl }}/data/certificates.csv) or [TSV]({{ site.baseurl }}/data/certificates.tsv).
+
+## Citing
+
+To cite Leaps in Bounds as a whole:
+
+> D. Munro and Leaps in Bounds contributors, Leaps in Bounds: progress on mathematical constants, {{ site.time | date: "%Y" }}. [doi:10.5281/zenodo.25587743](https://doi.org/10.5281/zenodo.25587743) (data as of {{ site.time | date: "%Y-%m-%d" }}).
+
+```bibtex
+@misc{leapsinbounds,
+  author = {Munro, Daniel and {Leaps in Bounds contributors}},
+  title  = {Leaps in Bounds: progress on mathematical constants},
+  year   = {{ "{" }}{{ site.time | date: "%Y" }}},
+  doi    = {10.5281/zenodo.25587743},
+  url    = {https://leapsinbounds.org},
+  note   = {Data as of {{ site.time | date: "%Y-%m-%d" }}}
+}
+```
+
+This DOI is for all versions, and leads to the latest. The data changes often, so give the date you used it, or cite a fixed version: a snapshot is [released](https://github.com/daniel-munro/leaps-in-bounds/releases) each month, and has its own DOI [on Zenodo](https://doi.org/10.5281/zenodo.25587743).
+
+For a particular bound, please also cite where it comes from: the paper, or the certificate and who submitted it, listed on the constant's page.
 
 ## Related Projects
 

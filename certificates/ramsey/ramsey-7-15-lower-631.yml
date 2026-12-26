@@ -1,0 +1,22 @@
+constant: ramsey-7-15
+bound: lower
+value: 631
+kind: witness
+witness:
+  format: graph6
+  file: ramsey-7-15-lower-631.g6
+submitted_by:
+  github: StartupBros
+  name: Will Mitchell
+date: 2026-12-25
+notes: >-
+  A graph on 630 vertices with 92,503 edges, made with the five-copy lift of C. Hamilton
+  (doi:10.5281/zenodo.25579345, AntiHeptagonDeletion.lean). Take a graph G with no K_4 and no independent set
+  of size 12, with its vertices in some order, and five copies (i, x) of each vertex x, i in Z_5. Join (i, x) and
+  (j, x) when i - j = 2 or 3. For x before y, join (i, x) and (j, y) when xy is an edge of G, and otherwise when
+  j = i + 1. This has no independent set of size 15. Its 7-cliques come only from induced complements of a 7-cycle
+  in G that meet the order in one way, and deleting a vertex from each of them leaves no 7-clique. Here G is the
+  cubic residue graph on Z_127 (R. Hill and R. W. Irving, 1982). A computer search found an order in which deleting
+  5 of the 635 vertices is enough. First posted on 2026-12-25 as https://www.ramseygraphs.org/graph/7-15-630-1.
+  Improves our own 611 (ramsey-7-15-lower-611-lean) by 20. Checked by two complete searches of the graph, one of
+  them without using any symmetry. Found and checked by AI agents (Claude, Anthropic) directed by Will Mitchell.

@@ -1,0 +1,20 @@
+{% comment %}
+Bar of the evidence for a family's current bounds (include.family), with the
+number verified.
+{% endcomment %}
+{% assign family = include.family %}
+{% assign s = family.stats %}
+{% capture evidence_title %}{{ s.verified_bounds }} verified, {% if s.attested_bounds > 0 %}{{ s.attested_bounds }} attested, {% endif %}{{ s.source_bounds }} from the original source, {{ s.via_bounds }} from a survey or database only{% if s.unsourced_bounds > 0 %}, {{ s.unsourced_bounds }} unsourced{% endif %}, of {{ s.current_bounds }} bounds.{% unless family.certifiable %} This family doesn't accept certificates yet.{% endunless %}{% endcapture %}
+<div class="evidence-cell" data-bs-toggle="tooltip" data-bs-placement="top" title="{{ evidence_title | strip }}">
+  <div class="evidence-bar">
+    {% if s.current_bounds > 0 %}
+      {% assign levels = "verified,attested,source,via,unsourced" | split: "," %}
+      {% for level in levels %}
+        {% assign key = level | append: "_bounds" %}
+        {% assign n = s[key] %}
+        {% if n > 0 %}<span class="evidence-{{ level }}" style="width: {{ n | times: 100.0 | divided_by: s.current_bounds }}%"></span>{% endif %}
+      {% endfor %}
+    {% endif %}
+  </div>
+  <span class="evidence-count">{% if family.certifiable %}{{ s.verified_bounds }} / {{ s.current_bounds }}{% else %}<span class="text-muted">no certificates</span>{% endif %}</span>
+</div>

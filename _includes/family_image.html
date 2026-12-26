@@ -1,0 +1,16 @@
+{% comment %}
+The image that represents a family (include.family), if it has one.
+{% endcomment %}
+{% assign family = include.family %}
+{% if family.representative_image %}
+{% assign image_id = family.representative_image %}
+{% assign image = site.data.constants[image_id].image %}
+<div class="family-image">
+  <img src="{{ image.path }}" alt="{{ image.alt_text }}" data-bs-toggle="tooltip" data-bs-placement="top" title="{{ image.alt_text }}">
+  {% if image.credit %}
+  <div class="image-credit">
+    <span>{{ image.credit }}. {{ image.license }}.</span>
+  </div>
+  {% endif %}
+</div>
+{% endif %}

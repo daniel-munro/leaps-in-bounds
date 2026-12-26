@@ -1,0 +1,16 @@
+constant: book-ramsey-7-17
+bound: lower
+value: 49
+kind: witness
+witness:
+  format: graph6
+  data: 'o?_tC`o@J?IOY_UQ?xc?pFa?LUAAdAOgq@yGgHT@WAcQS?X?~vBK?~|WsjtNFbYQ[oF}_z[BwegTJ{i{f`gwF^@|?YXNJ?YvdopDH|BqaczVAdoQnZcokWUBzoab?\RNgORJX{XI`iCfjy@CenSiQGckp|Sop?Uyxf?iqC}FHJQBPFIfQlG_a~qiSWQaG'
+submitted_by: laserbear
+date: 2026-12-25
+notes: >-
+  On 48 vertices the graph has 480 edges and the maximum book sizes are 6 in the graph
+  and 16 in its complement. OpenAI Codex, directed by laserbear, searched for graphs
+  invariant under simultaneous left multiplication on two copies of SmallGroup(24,3)
+  in GAP (SL(2,3)). Cross-layer connection sets were enumerated up to translation and
+  group automorphisms. The search filtered within-layer choices by common-neighbor
+  counts before testing all remaining cross-layer constraints.

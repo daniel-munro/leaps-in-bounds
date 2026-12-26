@@ -1,0 +1,26 @@
+constant: snake-in-the-box-14
+bound: upper
+value: 7968
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.SnakeShellLPFourteen
+  theorem: LeapsInBounds.Proofs.SnakeShellLPFourteen.upper
+submitted_by: weiwenlan
+date: 2026-12-25
+source: hashimoto-2026-snake-coil
+notes: >-
+  Lean proof of s(14) <= 7968, which isn't a new result: it follows from
+  Hashimoto 2026, Theorem 3.3, with the F_1-defect 12n - 12 of its Theorem
+  2.8(iii), which the theorem allows (its Table 3 lists 7969). It is the exact
+  optimum of the complement-shell linear program over the cuts in this
+  repository, |S| <= 5550369337/696415 (about 7969.92), found in rational
+  arithmetic; integrality doesn't improve it. The proof is one LP certificate,
+  checked in Lean by linarith. The best bound listed here before was 8191 (the
+  Huang-type bound 2^(n-1) - 1, as in Taylor 2026). The lemmas are used
+  unchanged: the shell identities shell_sum, shell_deg1 and eightF5_identity
+  and the cuts snake_c3_sharp, zemor_c5_star_snake and f5_univ_p0_lower with t
+  = 12, from HypercubeShell, HypercubeF1Cuts and HypercubeStarCut, which
+  pinetail-a formalized (with ShellLPBounds, whose LP proofs this follows)
+  from Hashimoto 2026; the star cut is Hashimoto's sharpening of Zemor's
+  heavy-neighbor argument. Proved by GitHub Copilot CLI (Claude Opus 5.5), an
+  AI agent, for weiwenlan, who submits it.

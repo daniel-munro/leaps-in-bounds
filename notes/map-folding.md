@@ -65,6 +65,27 @@ With $a=m\lfloor n/2\rfloor$, $b=m\lfloor(n-1)/2\rfloor$, Catalan numbers $C_i$ 
 $$F(m,n)\le \binom{mn}{m} S_m \binom{mn-m}{m} C_a C_b.$$
 The empty matching at width two contributes $C_0=1$. The two words can still describe paths of the wrong lengths or leave disconnected cycles. See `MapFoldingCatalan.lean`.
 
+### Removing closed intervals from the two matchings
+
+Keep both matchings on the original levels. In a $1\times3$ identity stack the two compressed words both read `UD`, but one arc joins levels 0 and 1 and the other joins 1 and 2. Identifying their compressed indices would discard this folding.
+
+Write $P,Q$ for the first and last column sets and $A,B$ for the even and odd matchings. A nonempty interval disjoint from $P\cup Q$ and closed under both partners is impossible in a stack. Following a row backwards from any level in it would reach $P$. Also, for $n\ge3$ no edge of $A$ can join two boundary levels. Keep the original width parity and this edge test fixed when changing the number of levels.
+
+At length $r$ let $T_r$ count the labelled codes satisfying the edge test, before excluding closed intervals. For $r\ge2m$ of the same parity as $mn$, the count for $n\ge3$ is
+
+- **Odd width.** Choose $Q$ first. It is omitted by $A$. Choose the $m$ levels of $P$ on distinct edges of $A$, one end per edge. With $a=(r-m)/2$ this gives $T_r=\binom rm C_a^2\binom am2^m$.
+- **Even width.** Choose $2m$ levels on distinct edges of $A$, then split them equally into $P,Q$. Both sets are omitted by $B$. With $a=r/2$ this gives $T_r=C_a C_{a-m}\binom a{2m}2^{2m}\binom{2m}m$.
+
+Root by turning a marked level of $P$ to zero. Retaining the cut index gives $mT_r/r$ rooted codes even when a code is periodic. No internal interval wraps across the root. Delete every level in a closed internal interval. Each surviving level has one gap after it, **including the last**. A closed interval containing a survivor would restrict to one in the reduced code, and any such interval in the reduced code would lift over the intervening gaps. Thus insertion recovers exactly the deleted levels. Each gap of length $2i$ has two independent perfect noncrossing matchings, giving $C_i^2$ fillings.
+
+With $D(z)=\sum_{i\ge0}C_i^2 z^i$, the number $K_r$ of reduced rooted codes therefore satisfies
+
+$$K_r=\frac{mT_r}{r}-\sum_{j=1}^{\lfloor(r-2m)/2\rfloor} K_{r-2j}[z^j]D(z)^{r-2j}.$$
+
+Undoing the root gives $U=mn K_{mn}/m$ labelled codes with no closed internal interval under any cut. The stamp order gives $F(m,n)\le S_m U$. At even width, all $\binom{2m}m$ balanced splits preserve the code tests. For partners realized by a stack, the endpoints of each row are paired by the row path. One bit per path specifies its start. Recolouring and retaining these bits gives $F(m,n)\binom{2m}m\le S_m U\,2^m$. Codes with wrong path lengths or cycles that do not form intervals can still contribute to the overcount.
+
+See [the gap bijection](../formal/LeapsInBounds/Proofs/RootedGaps/Equivalence.lean), [the coefficient formula](../formal/LeapsInBounds/Proofs/RootedGaps/Exact.lean) and [the stack argument](../formal/LeapsInBounds/Proofs/RootedGaps/Bridge.lean).
+
 ## Trivial upper bound
 
 (mn)! in Lean (`MapFoldingFactorial.lean`, using `StampFoldingSmall.count_le`). The factorial is checked by `rfl` with `maxRecDepth` raised, about a second for 126!.
@@ -75,6 +96,23 @@ For foldings `s` of the strip of `n` and `t` of the strip of `m` (levels `s(j)`,
 
 - Plain witnesses list the first products in lexicographic order, as many as fit in about 430 kB with xz (80000 to 120000). The checker accepts cells as comma-separated decimals for maps of more than 36 cells.
 - Generators print many more. The generator lists the foldings of the shorter strip, loops over those of the longer strip as a depth-first search finds them, and writes each row once per strip folding, so that each product is a join of the rows in the order of the other strip folding; it takes seconds. With the streaming checker, maps of more than 36 cells are written with two base-36 characters per cell, and the number printed is set by checking time, about 5 minutes each: all 2 s(m) s(n) products where that fits (3 × 15: 62,432,280; 4 × 9, 4 × 11 to 4 × 14; 5 × 9 to 5 × 13; 6 × 8 to 6 × 12; 7 × 8 to 7 × 11), and otherwise as many as fit, half of each kind, from 133 million for 3 × 16 down to 51 million for 7 × 18. Checking runs at about 170,000 stacks a second for 7 × 18 (126 cells) on an 8-core laptop, faster for smaller maps. Verified two at a time, they took 9 s to 15 minutes each (most 4 to 10 minutes). The earlier generators of this kind were limited to 200 MB of output (500,000 to 1,590,000 products).
+
+## Extending boundary cells with rooted strips
+
+Write F(a,b) for the number of stacks, S(t) for a strip of t stamps and E(k) = S(k+2)/(k+2). For a,b at least 2, m at least a and n at least b, a construction gives
+
+    F(m,n) >= m n F(a,b) E(m-a) E(n-b) / (a b).
+
+Root each stack at the top left cell. A circular shift preserves interleaving of the endpoints of every pair of creases. Since the cells have distinct labels, each circular order has exactly as many linear representatives as cells.
+
+To add k columns, take a strip on cells 0 through k+1, root it at 0 and remove the dummy cell 0. There are E(k) possible remaining orders. In each row replace its last cell by a contiguous block in that order, reversed on alternate rows. Label 1 denotes the old last cell and 2 through k+1 the new cells in increasing column order.
+
+- Old endpoints retain their relative order. Inside each block the strip condition rules out horizontal crossings. The only old horizontal crease entering the block ends at label 1. Its outside endpoint plays the role of the dummy cell, so the same strip condition applies. Translating the column indices shifts both parities together. Separate blocks cannot interleave.
+- Each old vertical crease in the last column becomes a family of edges between two oppositely ordered blocks. They nest. Other vertical creases on that side have no endpoint inside either block and retain their former crossing relation with this family.
+
+Deleting the new columns recovers the seed, and the first row's last block recovers the strip order. Thus the construction is injective. Transpose to add the rows and undo these steps in reverse order to decode. Finally count all m n shifts. When testing multiple seed sizes, take the best result separately for each target, since outputs from different seeds may coincide.
+
+For a small regression test, enumerate rooted seeds and rooted strips by permutations and test every output for interleaving and duplication. The numbers of distinct rooted outputs for (seed rows, seed columns, added rows, added columns) were 8 for (2,2,1,1), 80 for (2,2,2,3), 200 for (2,3,1,3), 2432 for (3,3,2,2), 320 for (2,4,2,1) and 132 for (2,2,0,5). A Lean version would need the injection and certified counts for the seed and strips.
 
 ## Pitfalls
 

@@ -1,0 +1,76 @@
+constant: covering-code-5-8-4
+bound: upper
+value: 63
+kind: witness
+witness:
+  format: codewords
+  data: |-
+    31213042
+    42242110
+    14040010
+    01144210
+    21001144
+    00200344
+    10334124
+    34302244
+    33130143
+    31203033
+    04423111
+    43434032
+    20122000
+    03012442
+    20122011
+    41320410
+    03032424
+    02331043
+    33100122
+    24204422
+    31233024
+    01144201
+    14040001
+    11412334
+    22400233
+    40013234
+    22410242
+    34312223
+    21031132
+    43404044
+    23343301
+    02311034
+    30441401
+    12113423
+    12103444
+    44131324
+    42242101
+    21011123
+    40003222
+    10314142
+    43414023
+    11402322
+    00230332
+    44111342
+    00210323
+    13221211
+    44101333
+    32024311
+    03002433
+    33110134
+    13221200
+    32024300
+    34332232
+    24214434
+    40033243
+    02301022
+    22430224
+    10304133
+    24234443
+    04423100
+    12133432
+    11432343
+    23343310
+submitted_by:
+  github: borkchop
+  name: Dan Borkhus
+  affiliation: Independent
+date: 2026-12-25
+notes: Found with AI-assisted search (Codex) by relaxing Latin-square suffix structure on explicit boundary seeds with focused local search and truncated-Yates rebuilds; independently checked by ball marking, exact BFS, and all-pairs distance audit.

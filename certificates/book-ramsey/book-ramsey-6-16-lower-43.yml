@@ -1,0 +1,15 @@
+constant: book-ramsey-6-16
+bound: lower
+value: 43
+kind: witness
+witness:
+  format: graph6
+  data: 'iCCIPcgSNO?j_hpWSqBgCg\@KeLsCHhBHgOwTsA`KWqOgUcsICFbEOb?VSIeCJFCWQo[OOVQg_qXGCWVAoBfZHLkcfBe[MPHlcevYQVhHWbgyMb_W{Xbpc[`NqCwBawmJaCJZOll@?Zu@nW?_'
+submitted_by: laserbear
+date: 2026-12-25
+notes: >-
+  On 42 vertices the graph has 341 edges and the maximum book sizes are 5 in the graph
+  and 15 in its complement. OpenAI Codex, directed by laserbear, ran a GPU tabu search
+  on edge orbits of SmallGroup(80,49) ((C2 x C2 x C2 x C2) : C5) from GAP, with vertex
+  orbits of sizes 16, 16, 10. The search penalized excess common neighbors in either
+  color.

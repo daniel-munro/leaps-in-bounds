@@ -673,6 +673,17 @@ def evidence_level(event: Mapping[str, Any]) -> str:
     return "via" if discovery["via"] else "unsourced"
 
 
+def certificate_format(family_id: str, readme: str) -> str | None:
+    """The link, within the repository, to a family's section of
+    certificates/README.md, whose heading gives its ID, or None if it has none."""
+    for heading in re.findall(r"^### (.+)$", readme, re.MULTILINE):
+        if re.search(rf"`{re.escape(family_id)}[-`]", heading):
+            # As GitHub makes headings' anchors
+            anchor = re.sub(r"[^\w\- ]", "", heading.lower()).replace(" ", "-")
+            return f"certificates/README.md#{anchor}"
+    return None
+
+
 def calculate_family_stats(
     family_id: str,
     constants: Mapping[str, Mapping[str, Any]],
@@ -986,13 +997,23 @@ def main() -> None:
     # Save constants for download
     write_constants(constants, "_data/constants.yml")
 
-    # Add statistics to each family, and whether it accepts certificates
+    # Add statistics to each family, whether it accepts certificates, and where
+    # to find its page and its files in the repository
+    readme = pathlib.Path("certificates/README.md").read_text()
     for family_id, family in families.items():
+        # A family of one constant has no page of its own: the constant's serves
+        family["page"] = f"/{'families' if family.get('parameters') else 'constants'}/{family_id}/"
         family["certifiable"] = family_id in FAMILIES
         family["stats"] = calculate_family_stats(family_id, constants)
         review = coverage.get(family_id)
         family["literature_review"] = (
             {"status": review["status"], "reviewed": review["reviewed"]} if review else None
+        )
+        notes = pathlib.Path("notes") / f"{family_id}.md"
+        family["notes"] = str(notes) if notes.exists() else None
+        family["certificate_format"] = certificate_format(family_id, readme) if family["certifiable"] else None
+        family["statement"] = (
+            "formal/" + FAMILIES[family_id].lean_module.replace(".", "/") + ".lean" if family["certifiable"] else None
         )
 
     write_families(families, "_data/families.yml")

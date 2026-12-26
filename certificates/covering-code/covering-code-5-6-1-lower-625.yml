@@ -1,0 +1,21 @@
+constant: covering-code-5-6-1
+bound: lower
+value: 625
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.QuinaryCoveringSix
+  theorem: LeapsInBounds.Proofs.QuinaryCoveringSix.lower
+submitted_by: weiwenlan
+date: 2026-12-23
+source: golay-1949
+notes: >-
+  Lean proof of the known bound K5(6, 1) >= 625 (the sphere-covering bound,
+  met by the Hamming code of length 6 over GF(5), which Keri's table keys as
+  a Hamming code; it isn't a new result). It applies the general theorem
+  QaryCoveringRadiusOne.sphere_covering, q^n <= |C| (1 + n (q - 1)) for every
+  radius-one q-ary covering C of length n, added in this pull request as a new
+  module that generalizes BinaryCoveringRadiusOne and the radius-one case of
+  TernaryCoveringSphere, to q = 5 and n = 6, where the balls have 25 words and
+  5^6 / 25 = 625. With the existing upper bound this settles K5(6, 1) = 625.
+  The proof was written and checked by GitHub Copilot CLI (Claude Opus 5.5),
+  an AI agent, for weiwenlan, who submits it.

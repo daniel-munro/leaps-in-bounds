@@ -1,3 +1,300 @@
+# Three-color Ramsey numbers (original papers and surveys)
+
+exoo-1987-ramsey:
+  string: G. Exoo, Constructing Ramsey Graphs with a Computer, Congressus Numerantium 59 (1987), 31–36.
+  date: '1987'
+  url: https://doi.org/10.37236/21
+  notes: Attribution from Small Ramsey Numbers, revision 18, Table XIb [Ex2]. The link is to the survey. See also
+    Robertson, arXiv:math/9811117, p. 5 [E2, KLR], and the independent construction in Kreher, Li and Radziszowski
+    (1988), Table III.
+  added_by: MinfengZhu
+
+kreher-li-radziszowski-1988:
+  string: D. L. Kreher, Wei Li and S. P. Radziszowski, Lower Bounds for Multi-Colored Ramsey Numbers From Group
+    Orbits, Journal of Combinatorial Mathematics and Combinatorial Computing 4 (1988), 87–95.
+  date: '1988'
+  url: https://combinatorialpress.com/article/jcmcc/Volume%2004/vol-004-paper%209.pdf
+  notes: The abstract gives R(3,4,4) ≥ 55. Tables III and V give cyclic colorings for R(3,3,5) ≥ 45 and R(3,4,4)
+    ≥ 55. The survey credits the former bound to Exoo (1987).
+  added_by: MinfengZhu
+
+hill-irving-1982:
+  string: R. Hill and R. W. Irving, On Group Partitions Associated with Lower Bounds for Symmetric Ramsey Numbers,
+    European Journal of Combinatorics 3 (1982), 35–50.
+  date: 1982-03
+  url: https://www.sciencedirect.com/science/article/pii/S0195669882800073
+  notes: R(4,4,4) ≥ 128 is credited to [HiIr] in Small Ramsey Numbers, revision 18, Table XIa and [HI] in Kreher,
+    Li and Radziszowski (1988), p. 87.
+  added_by: MinfengZhu
+
+su-luo-zhang-li-1999:
+  string: Su Wenlong, Luo Haipeng, Zhang Zhengyou and Li Guiqing, New Lower Bounds of Fifteen Classical Ramsey Numbers,
+    Australasian Journal of Combinatorics 19 (1999), 91–99.
+  date: '1998'
+  url: https://ajc.maths.uq.edu.au/pdf/19/ajc-v19-p91.pdf
+  notes: Abstract, p. 91. The four three-color bounds were already listed with attribution to this paper as [SLZL]
+    by A. Robertson, arXiv:math/9811117, p. 5, in 1998.
+  added_by: MinfengZhu
+
+exoo-2010-three-colors:
+  string: G. Exoo, Indiana State University, personal communication (2010–2011), three-color Ramsey constructions.
+  date: '2010'
+  url: https://cs.indstate.edu/ge/RAMSEY/
+  notes: '[Ex17] in Small Ramsey Numbers, revision 18, Table XIb. As for [Ex16], dated by the first year in the
+    survey’s range. The author posts matrices g345.88.20 and r346.116.'
+  added_by: MinfengZhu
+
+exoo-2012-three-colors:
+  string: G. Exoo, Indiana State University, personal communication (2012–2013), three-color Ramsey constructions.
+  date: '2012'
+  url: https://cs.indstate.edu/ge/RAMSEY/
+  notes: '[Ex18] in Small Ramsey Numbers, revision 18, Table XIb. As for [Ex16], dated by the first year in the
+    survey’s range. The author posts matrices r337.84 and r338.102.'
+  added_by: MinfengZhu
+
+boza-2026-three-colors:
+  string: L. Boza, New Upper Bounds for the Classical Ramsey Numbers R(4,4,4), R(3,4,5) and R(3,3,6), arXiv:2603.10851
+    (2026).
+  date: '2026-03-11'
+  url: https://arxiv.org/abs/2603.10851
+  notes: Theorems 2.2, 2.3 and 2.4 in v1 and v2 give 229, 157 and 91. In particular, 157 is proved in Theorem 2.3,
+    despite also appearing instead of 158 in the introductory list of previous results.
+  added_by: MinfengZhu
+
+courties-2026-atlas-v13:
+  string: J. Courties, Nine new lower bounds for multicolour classical Ramsey numbers, and an Atlas of lower bounds,
+    GitHub release v13 (2026).
+  date: '2026-11-06'
+  url: https://github.com/JuloJC/multicolour-ramsey-numbers/tree/1ea12a283eba849c19650976307c3c83b8a08d04
+  notes: The Section 1 table in README.md gives the initial four three-color records with explicit files in records/.
+    Other rows in atlas/Atlas_up_to_10_colours_2-7.csv explicitly evaluate quadrupling. For (5,7,8), (5,9,10),
+    (7,8,9) and (9,9,10), see bricks/bricks_vectors.txt lines 156, 166, 202, 224 and 228 and Xu et al. (2004),
+    Corollary 5 (15), p. 16. The Atlas labels the quadrupling rule Theorem 7.
+    Additional numerical rows use the templates on lines 76, 202, 206, 212, 222, 224, 226 and 228, the atoms on lines 150,
+    162, 184, 186 and 188 or the stated Ramsey graph seeds. For (7,9,9) an explicit copy of Rowley’s seed
+    is also available in the v23 library as the (3,7,7) atom on 673 vertices.
+    Self-archived. Dated by the public repository commit containing the data, not internal search dates.
+  added_by: MinfengZhu
+
+courties-2026-atlas-v22:
+  string: J. Courties, Atlas of lower bounds for multicolour Ramsey numbers, version 22 (2026).
+  date: '2026-11-12'
+  url: https://github.com/JuloJC/multicolour-ramsey-numbers/blob/a67c5158a8626c6647730a54d0fa08fa0e79aff4/Atlas_Ramsey_v22.pdf
+  notes: See (3,5,5) on p. 2, (4,10,10) on p. 3 and (8,10,10) on p. 4. The first coloring is in
+    ramsey-multicolour-records/library/Atome_Modele.txt, line 197. Self-archived. Dated by the public
+    repository commit containing the construction.
+  added_by: MinfengZhu
+
+courties-2026-atlas-v23:
+  string: J. Courties, Nine new lower bounds for multicolour classical Ramsey numbers, and an Atlas of lower bounds,
+    GitHub release v23 (2026).
+  date: '2026-11-29'
+  url: https://github.com/JuloJC/multicolour-ramsey-numbers/tree/9ecb9a3cf6b741e93e46c2b6dfba16269c639c27
+  notes: See atlas/Atlas_up_to_10_colours_2-7.csv, rows indexed by Parameters. The explicit rows are in
+    library/Atome_Modele.txt or records/.
+    For (5,6,10), (5,7,10) and (7,8,10), quadruple the (3,6,9), (3,7,9) and (4,8,9) atoms on 642, 880 and 2172
+    vertices respectively by Xu et al. (2004), Corollary 5 (15). The same construction applies to the atoms
+    on lines 493, 761, 1109 and 1217, twice on line 493 for (7,7,10). Self-archived. Dated by the public repository
+    commit containing the data, not internal search dates.
+  added_by: MinfengZhu
+
+courties-2026-atlas-v25:
+  string: J. Courties, Nine new lower bounds for multicolour classical Ramsey numbers, and an Atlas of lower bounds,
+    GitHub release v25 (2026).
+  date: '2026-11-30'
+  url: https://github.com/JuloJC/multicolour-ramsey-numbers/tree/8bb2cc874ab27f7509cdb3de84b8e941063d4c9c
+  notes: See atlas/Atlas_up_to_10_colours_2-7.csv, rows indexed by Parameters. Each cited three-color bound has
+    a corresponding explicit first row in library/Atome_Modele.txt (ATOME, followed by the parameters and one digit
+    per distance) or records/. Self-archived. Dated by the public repository commit containing the data, not internal
+    search dates.
+  added_by: MinfengZhu
+
+courties-2026-atlas-v26:
+  string: J. Courties, Nine new lower bounds for multicolour classical Ramsey numbers, and an Atlas of lower bounds,
+    GitHub release v26 (2026).
+  date: '2026-12-23'
+  url: https://github.com/JuloJC/multicolour-ramsey-numbers/tree/5c7cd543330182e8e0fc291b35d57fcbc3673cd3
+  notes: See atlas/Atlas_up_to_10_colours_2-7.csv, rows indexed by Parameters. The direct constructions are in
+    library/Atome_Modele.txt (ATOME, followed by the parameters and one digit per distance) or records/.
+    For (7,8,9), (5,6,10) and (6,7,9), quadruple the (5,7,7), (3,6,9) and (5,6,6) atoms on 1824,
+    652 and 1043 vertices respectively by Xu et al. (2004),
+    Corollary 5 (15), p. 16. Self-archived. Dated by the public repository commit.
+  added_by: MinfengZhu
+
+mitchell-2026-blowups:
+  string: W. Mitchell, Non-Circulant (3t+1)-Blowups, Decupling, and Explicit Lower Bounds R(4, 4, 5) >= 161 and
+    R(4, 4, 6) >= 205, with Pure-Kernel Lean 4 Proofs, Zenodo (2026).
+  date: '2026-12-16'
+  url: https://doi.org/10.5281/zenodo.25281550
+  notes: Self-archived. The DataCite abstract gives both values. The author posted the explicit color classes at
+    https://www.ramseygraphs.org/coloring/4-4-5-160-1 and https://www.ramseygraphs.org/coloring/4-4-6-204-1 (Theorems
+    4 and 5).
+  added_by: MinfengZhu
+
+rowley-2022-v1:
+  string: F. Rowley, Improved Lower Bounds for Multicolour Ramsey Numbers using SAT-Solvers, arXiv:2203.13476v1
+    (2022).
+  date: '2022-03-25'
+  url: https://arxiv.org/abs/2203.13476v1
+  notes: The v1 abstract already gives R(3,6,6) ≥ 338. The existing rowley-2022 entry is dated by v2 for the later
+    R(3,7,7) result.
+  added_by: MinfengZhu
+
+rowley-2022-v3:
+  string: F. Rowley, Improved Lower Bounds for Multicolour Ramsey Numbers using SAT-Solvers, arXiv:2203.13476v3
+    (2022).
+  date: '2022-09-18'
+  url: https://arxiv.org/abs/2203.13476v3
+  notes: Page 6 gives (9,9,3;1843) and (3,8,8;940), absent from v1 and v2. The latter is also in the v3 abstract.
+    Section 7, p. 8 also gives R(9,9,9) ≥ 15041 and a (9,8,8;10768) coloring. The incorrect R(8,8,8)
+    claim is excluded. See the correction in v4.
+  added_by: MinfengZhu
+
+dauth-2026-three-colors:
+  string: L. Dauth, Neighbourhood counting and new bounds for small three-colour Ramsey numbers, GitHub preprint
+    and ancillary files (2026).
+  date: '2026-10-23'
+  url: https://github.com/Lachy-Dauth/ramsey-neighbourhood-counting/tree/b249ed3cc79abee0f325c01c39065b7d406a3db9
+  notes: Self-archived. Initial commit date for the explicit constructions in ancillary/circulants.json and ancillary/extension_r3315/.
+    See Table 2 and Section 9 of the October 26 revision. Only the constructive lower bounds are recorded.
+  added_by: MinfengZhu
+
+beisel-2026-three-colors:
+  string: C. J. Beisel, New lower bounds for multicolor Ramsey numbers from copy constructions, structured search
+    and crossover, draft and explicit colorings, Ramsey Graph Repository (2026).
+  date: '2026-11-29'
+  url: https://www.ramseygraphs.org/pdf/1/beisel-2026-multicolor-lower-bounds.pdf
+  notes: Self-archived. Table 1, p. 2, and the author’s upload date for the explicit colorings. For k = 12, 13,
+    15, 16 the graphs are at https://www.ramseygraphs.org/coloring/3-3-k-n-1 with k, n replaced by 12, 210 or 13,
+    234 or 15, 312 or 16, 360. For k = 14, the uploaded 270-vertex graph is weaker than the stated bound of 277,
+    which uses Theorem 1 with the explicit 46-vertex base in ramsey-3-11-lower-47.
+  added_by: MinfengZhu
+
+gonzalez-2026-r3310:
+  string: J. Gonzalez, Constructive Proof of R(3, 3, 10) >= 152 (Explicit Circulant 3-Coloring of K_151), Zenodo
+    (2026).
+  date: '2026-12-07'
+  url: https://doi.org/10.5281/zenodo.24912268
+  notes: The DataCite abstract states the result. The author posted the color classes at https://www.ramseygraphs.org/coloring/3-3-10-151-1
+    with a reference to this deposit and a note on AI assistance.
+  added_by: MinfengZhu
+
+luo-su-1998-r339:
+  string: Luo Haipeng and Su Wenlong, New Lower Bound of Classical Three-color Ramsey Number R(3,3,9) (in Chinese),
+    Guangxi Computer Application 1 (1998), 17–19.
+  date: '1998'
+  url: https://www.combinatorics.org/files/Surveys/ds1/ds1v5-1998.pdf#page=11
+  notes: Attribution via Small Ramsey Numbers, revision 5, p. 11. The link goes to the survey. [LS2]. See also Su
+    et al. (1999), p. 92 for the earlier bound of 90.
+  added_by: MinfengZhu
+
+luo-su-1998-r3311:
+  string: Luo Haipeng and Su Wenlong, New Lower Bound of Classical Three-color Ramsey Number R(3,3,11) (in Chinese),
+    Journal of Guangxi Academy of Sciences 14(3) (1998), 1–3.
+  date: '1998'
+  url: https://www.combinatorics.org/files/Surveys/ds1/ds1v5-1998.pdf#page=11
+  notes: Attribution via Small Ramsey Numbers, revision 5, p. 11. The link goes to the survey. [LS3]. See also Su
+    et al. (1999), p. 92 for the earlier bound of 108.
+  added_by: MinfengZhu
+
+robertson-1999-thesis:
+  string: A. Robertson, Some Results in Ramsey Theory, PhD thesis, Department of Mathematics, Temple University
+    (1999).
+  date: '1999'
+  url: https://cst.temple.edu/sites/cst/files/Robertson.pdf#page=7
+  notes: The abstract gives R(3,3,6) ≥ 60 and R(3,3,11) ≥ 141. See also Small Ramsey Numbers, revision 6, p. 14
+    [Rob3].
+  added_by: MinfengZhu
+
+wu-su-luo-2000:
+  string: Wu Kang, Su Wenlong and Luo Haipeng, New Lower Bounds for 8 Classical Multicolor Ramsey Numbers (in Chinese),
+    Journal of Guangxi Academy of Sciences 16(2) (2000), 63–64.
+  date: '2000'
+  url: https://www.combinatorics.org/files/Surveys/ds1/ds1v7-2000.pdf#page=15
+  notes: Attribution via Small Ramsey Numbers, revision 7, p. 15. The link goes to the survey. [WSL] for R(3,3,k)
+    with k = 7, 12, 13.
+  added_by: MinfengZhu
+
+zhang-su-luo-2001:
+  string: Zhang Zhengyou, Su Wenlong and Luo Haipeng, Edge Coloration of Complete Graph K97 and New Lower Bounds
+    of Four Ramsey Numbers (in Chinese), Application Research of Computers 18(6) (2001), 29–31, 57.
+  date: '2001'
+  url: https://www.combinatorics.org/files/Surveys/ds1/ds1v9-2002.pdf#page=17
+  notes: Attribution via Small Ramsey Numbers, revision 9, p. 17. The link goes to the survey. [ZSL] for R(3,3,8)
+    ≥ 98.
+  added_by: MinfengZhu
+
+exoo-2002-three-colors:
+  string: G. Exoo, Indiana State University, personal communication (2002–2004), Ramsey constructions.
+  date: '2002'
+  url: https://www.combinatorics.org/files/Surveys/ds1/ds1v9-2002.pdf#page=17
+  notes: Attribution via Small Ramsey Numbers, revision 9, p. 17. The link goes to the survey. [Ex16] gives R(3,3,7)
+    ≥ 79 in revision 9 (2002) and ≥ 81 in revision 11, p. 26. The later revision groups the communications over
+    2002–2004. Dated by the first year of the range.
+  added_by: MinfengZhu
+
+xu-xie-2002-multicolor:
+  string: Xu Xiaodong and Xie Zheng, A Constructive Approach for the Lower Bounds on Multicolor Ramsey Numbers,
+    manuscript (2002).
+  date: '2002'
+  url: https://www.combinatorics.org/files/Surveys/ds1/ds1v9-2002.pdf#page=17
+  notes: Attribution via Small Ramsey Numbers, revision 9, p. 17. The link goes to the survey. [XX2] for R(3,3,k)
+    with k = 10–13 and the diagonal cases k = 8 and 9. Revision 10, p. 19 also credits the improved 5384 to [XX2].
+    Distinct from the two-color manuscript [XX1].
+  added_by: MinfengZhu
+
+exoo-radziszowski-2002:
+  string: G. Exoo and S. P. Radziszowski, Constructive and Asymptotic Lower Bounds on Classical Multicolor Ramsey
+    Numbers, manuscript (2002).
+  date: '2002'
+  url: https://www.combinatorics.org/files/Surveys/ds1/ds1v9-2002.pdf#page=17
+  notes: Attribution via Small Ramsey Numbers, revision 9, p. 17. The link goes to the survey. [ExRa] for R(5,5,5)
+    ≥ 415. See also Xu, Xie, Exoo and Radziszowski (2004), Table I.
+  added_by: MinfengZhu
+
+xu-2004-r777:
+  string: Xu Xiaodong, personal communication (2004), three-color Ramsey construction.
+  date: '2004'
+  url: https://www.combinatorics.org/files/Surveys/ds1/ds1v10-2004.pdf#page=19
+  notes: Attribution via Small Ramsey Numbers, revision 10, p. 19. The link goes to the survey. [Xu] for R(7,7,7)
+    ≥ 3214. Later published by Xu and Radziszowski in An Improvement to Mathon’s Cyclotomic Ramsey Colorings (2009),
+    [XuR1] in revision 13.
+  added_by: MinfengZhu
+
+luo-su-shen-2004:
+  string: Luo Haipeng, Su Wenlong and Shen Yun-Qiu, New Lower Bounds for Two Multicolor Classical Ramsey Numbers,
+    Radovi Matematički 13 (2004), 15–21.
+  date: '2004'
+  url: https://www.combinatorics.org/files/Surveys/ds1/ds1v11-2006.pdf#page=26
+  notes: Attribution via Small Ramsey Numbers, revision 11, p. 26. The link goes to the survey. [LSS2] for R(3,3,12)
+    ≥ 182 and R(3,3,13) ≥ 212.
+  added_by: MinfengZhu
+
+exoo-2017-three-colors:
+  string: G. Exoo, Indiana State University, personal communication (2017–2019), three-color Ramsey construction.
+  date: '2017'
+  url: https://www.combinatorics.org/files/Surveys/ds1/ds1v16-2021.pdf#page=42
+  notes: Attribution via Small Ramsey Numbers, revision 16, p. 42. The link goes to the survey. [Ex23] for R(5,5,5)
+    ≥ 454. Dated by the first year of the range, as for [Ex16].
+  added_by: MinfengZhu
+
+rowley-2019-further:
+  string: F. Rowley, Some further results in Ramsey graph construction, arXiv:1912.01143v1 (2019).
+  date: '2019-12-03'
+  url: https://arxiv.org/abs/1912.01143v1
+  notes: The abstract gives R(8,8,8) ≥ 6132 using a graph on 6131 vertices. See also Small Ramsey Numbers, revision
+    16, p. 42 [Row2].
+  added_by: MinfengZhu
+
+rowley-2026-corrections:
+  string: F. Rowley, private communication to J. Courties, 30 November 2026, corrections to two multicolor Ramsey
+    numbers.
+  date: '2026-11-30'
+  url: https://github.com/JuloJC/multicolour-ramsey-numbers/tree/8bb2cc874ab27f7509cdb3de84b8e941063d4c9c/CHANGELOG.md
+  notes: See the v24 correction in the Atlas changelog and the v25 Atlas CSV for (8,8,8) and (3,10,10). The corrected
+    bounds are 6534 and 2481. The former is also proved in arXiv:2203.13476v4, p. 8.
+  added_by: MinfengZhu
+
 #####################
 # Secondary sources #
 #####################
@@ -2185,8 +2482,15 @@ garbe-2014:
   string: "F. Garbe, On graphs with excess or defect 2, Discrete Applied Mathematics 180 (2015) 81-88."
   date: "2014-08"
   doi: "https://doi.org/10.1016/j.dam.2014.07.022"
-  notes: "Theorem 1.2: no graph of odd degree d, girth 9 and excess 2; Table 2: no excess 2 at girth 13 for odd d = 0 mod 5, 5 mod 7, 4 mod 11, 2, 5, 10, 12 mod 13, and for d = 5 or 7. With parity (odd degree, even order), n(k,9) >= M(k,9) + 4 for odd k and n(k,13) >= M(k,13) + 4 for k = 5, 7, 15, 19. Received 2014-03-02, accepted 2014-07-21."
+  notes: "Theorem 1.2: no graph of odd degree d, girth 9 and excess 2; Table 2: no excess 2 at girth 13 for odd d = 0 mod 5, 5 mod 7, 4 mod 11, 2, 5, 10, 12 mod 13, and for d = 5 or 7. With parity (odd degree, even order), n(k,9) >= M(k,9) + 4 for odd k and n(k,13) >= M(k,13) + 4 for k = 5, 7, 15, 19. For the degree-diameter problem, Theorem 1.3: no graph of odd degree d, diameter 4 and defect 2, so N(d,4) <= M(d,4) - 4 (stated in Section 3). Table 2 (Theorems 2.16 and 2.17) excludes defect 2 for other odd d and even diameters, which gives M(d,k) - 4 by the same parity argument. Received 2014-03-02, accepted 2014-07-21."
   added_by: daniel-munro
+
+filipovski-alam-2026:
+  string: "S. Filipovski and M. Alam, The McGee graph is the unique regular graph of girth seven and excess two, arXiv:2612.09916 (2026)."
+  date: "2026-12-06"
+  url: "https://arxiv.org/abs/2612.09916"
+  notes: "Corollary 2: a graph of minimum degree d >= 4 and girth at least 7 has at least M+3 vertices, M the Moore bound, and at least M+4 for odd d. Uses a bound of Garbe (arXiv:2611.26037) to reduce to d <= 35."
+  added_by: calderaprime
 
 royle-cages-1999:
   string: "G. Royle, Cages of higher valency (web page, cs.uwa.edu.au/~gordon/cages/allcages.html), as archived on 1999-01-17."
@@ -3227,6 +3531,13 @@ rowley-2019:
   notes: "Credited with S(8) >= 5286 in https://arxiv.org/abs/2112.03175, and with R_8(3) >= 5288 ([Row3]) in https://doi.org/10.37236/21 P. 10 (v1; also v2, v3) states R_8(3) >= 5288, R_9(3) >= 17696, R_10(3) >= 60322, R_11(3) >= 201698 and R_12(3) >= 631842, from a (3,3,3,3,3,3;377)-graph with a template, but no Schur numbers. https://arxiv.org/abs/2112.03175 (Table 1) credits it with S(10) >= 60320 and S(11) >= 201696, recorded here, and with S(12) >= 637856, which needs S(7) >= 1696 from https://arxiv.org/abs/2107.03560 and is credited to that paper here; S(12) >= 631840, matching R_12(3) >= 631842, isn't stated as a Schur bound and isn't recorded."
   added_by: daniel-munro
 
+rowley-2022:
+  string: "F. Rowley, Improved Lower Bounds for Multicolour Ramsey Numbers using SAT-Solvers, arXiv:2203.13476."
+  date: "2022-07-19"
+  url: "https://arxiv.org/abs/2203.13476"
+  notes: "Dated by v2, whose abstract gives R(3,7,7) >= 674; v1 (2022-03-25) doesn't state it."
+  added_by: karabou1
+
 rowley-2021:
   string: "F. Rowley, An Improved Lower Bound for S(7) and Some Interesting Templates, arXiv:2107.03560."
   date: "2021-07-08"
@@ -3752,11 +4063,18 @@ itty-2026:
   notes: "Snakes also at https://github.com/tommyet/snakes"
   added_by: daniel-munro
 
+bernatonis-2026:
+  string: "K. Bernatonis, New Heuristic Snakes for the Snake-in-the-Box Problem via Pruned Breadth-First Search, Zenodo preprint, July 2026."
+  date: "2026-07-31"
+  doi: "https://doi.org/10.5281/zenodo.21728434"
+  notes: "Not peer reviewed. Snakes of lengths 5750, 11249, 21411 and 40835 in dimensions 14 to 17, extended from a 13-dimensional snake of Orland et al. The transition sequences are in the record's files; those for dimensions 14 and 15 were checked when this source was added."
+  added_by: daniel-munro
+
 taylor-2026:
   string: "T. Taylor, Constructing longer snakes and improved asymptotic bounds in hypercubes, arXiv:2609.27483."
   date: "2026-09-23"
   url: "https://arxiv.org/abs/2609.27483"
-  notes: "Not peer reviewed. Section 5 states that a snake in Q_d has length at most 2^(d-1) - 1 for d >= 5, from Huang's sensitivity theorem (Annals of Math. 190 (2019)); the values for n = 9 to 13 are computed from it. The first statement of this bound for snakes found."
+  notes: "Not peer reviewed. Section 5 states that a snake in Q_d has length at most 2^(d-1) - 1 for d >= 5, from Huang's sensitivity theorem (Annals of Math. 190 (2019)); the values for n = 9 to 15 are computed from it. The first statement of this bound for snakes found. Tables 1 and 2 give snakes of lengths 5844 and 11673 and coils of lengths 5750 and 11566 in dimensions 14 and 15, with the paths at https://github.com/tommyet/snakes"
   added_by: daniel-munro
 
 bitterman-2004:
@@ -3797,7 +4115,7 @@ toner-2026:
 abbott-katchalski-1991:
   string: "H.L. Abbott and M. Katchalski, On the construction of snake in the box codes, Utilitas Mathematica 40 (1991) 97-116."
   date: "1991"
-  notes: "Not read (not online). Lukito's thesis (p. 7, Table 1) credits it with the coil lengths 170, 620, 1238 and 2468 for n = 9, 11, 12, 13. Kinny's ECAI 2012 paper (Table 2) credits it with the coils of lengths 88, 170, 324, 620, 1238 and 2468 for n = 8 to 13, and the snakes of lengths 88, 168, 322, 618, 1236 and 2466. Kochut (1996, Table 2) lists 88, 170, 324 and 620 for n = 8 to 11, credited to it and to Even (1963) together."
+  notes: "Not read (not online). Lukito's thesis (p. 7, Table 1) credits it with the coil lengths 170, 620, 1238 and 2468 for n = 9, 11, 12, 13. Kinny's ECAI 2012 paper (Table 2) credits it with the coils of lengths 88, 170, 324, 620, 1238 and 2468 for n = 8 to 13, and the snakes of lengths 88, 168, 322, 618, 1236 and 2466. Allison and Paulusma (2016, Table 1) credit it with the coils of lengths 4934 and 9868 for n = 14 and 15, and the snakes of lengths 4932 and 9866 deduced from them. Kochut (1996, Table 2) lists 88, 170, 324 and 620 for n = 8 to 11, credited to it and to Even (1963) together."
   added_by: daniel-munro
 
 danzer-klee-1967:
@@ -3824,7 +4142,7 @@ douglas-1969:
   string: "R.J. Douglas, Upper bounds on the length of circuits of even spread in the d-cube, Journal of Combinatorial Theory 7 (1969) 206-214."
   date: "1969-11"
   doi: "https://doi.org/10.1016/S0021-9800(69)80013-X"
-  notes: "Received 1968-07-29. Theorem 1: K(d,2) <= 2^(d-1) - (2^d - 12)/(7d(d-1)^2 + 2) for d >= 6, where K(d,2) is the longest coil in the d-cube. The introduction quotes D.G. Larman's bound K(d,2) <= 2^(d-1) - 2^(d-5) d^(-6) for d >= 5 (Circuit codes, Proc. Cambridge Phil. Soc., cited as to appear; Deimer 1985 calls it unpublished). Both give 2^(d-1) - 1 for d = 7 to 13 (and, since coils have even length, imply 2^(d-1) - 2, not stated)."
+  notes: "Received 1968-07-29. Theorem 1: K(d,2) <= 2^(d-1) - (2^d - 12)/(7d(d-1)^2 + 2) for d >= 6, where K(d,2) is the longest coil in the d-cube. The introduction quotes D.G. Larman's bound K(d,2) <= 2^(d-1) - 2^(d-5) d^(-6) for d >= 5 (Circuit codes, Proc. Cambridge Phil. Soc., cited as to appear; Deimer 1985 calls it unpublished). Both give 2^(d-1) - 1 for d = 7 to 14 (and, since coils have even length, imply 2^(d-1) - 2, not stated). For d = 15 Douglas' gives 2^(d-1) - 2."
   added_by: daniel-munro
 
 deimer-1985:
@@ -3873,7 +4191,7 @@ byrnes-harley-spinu-2026:
   string: "K.M. Byrnes, E.T. Harley and F. Spinu, Linear programming upper bounds for the coil-in-the-box problem, arXiv:2610.36461."
   date: "2026-10-27"
   url: "https://arxiv.org/abs/2610.36461"
-  notes: "Not peer reviewed. Proves S_n <= 2^(n-1) 8n(n-1)(5n-14)/(40n^3-131n^2+4n+136-(5n-14)floor(3n/4)) for n >= 13; the value 3982 for n = 13 is computed from it (3982.01), not stated."
+  notes: "Not peer reviewed. Proves S_n <= 2^(n-1) 8n(n-1)(5n-14)/(40n^3-131n^2+4n+136-(5n-14)floor(3n/4)) for n >= 13; the values 3982 (3982.01), 7978 and 15983 for n = 13 to 15 are computed from it, not stated."
   added_by: daniel-munro
 
 # Cap sets
@@ -4826,13 +5144,13 @@ su-li-luo-li-2002:
 solovjeva-1987:
   string: "F.I. Solov'jeva, An upper bound for the length of a cycle in an n-dimensional unit cube, Metody Diskretnogo Analiza 45 (1987) 71-76 (in Russian)."
   date: "1987"
-  notes: "Not seen directly. Proves c(n) <= (1 - 2/(n^2-n+2)) 2^(n-1) for n >= 7, as stated in Lukito's thesis (eq. 3.1, p. 27), whose Table 2 (p. 8) takes the values 123, 249 and 500 for n = 8, 9, 10 from it. Values for n = 11-13 computed from the formula (floor). For n = 7 and 8 it gives 61 and 123, no better than deimer-1985."
+  notes: "Not seen directly. Proves c(n) <= (1 - 2/(n^2-n+2)) 2^(n-1) for n >= 7, as stated in Lukito's thesis (eq. 3.1, p. 27), whose Table 2 (p. 8) takes the values 123, 249 and 500 for n = 8, 9, 10 from it. Values for n = 11-15 computed from the formula (floor). For n = 7 and 8 it gives 61 and 123, no better than deimer-1985."
   added_by: daniel-munro
 
 lukito-1998:
   string: "A. Lukito, Upper and lower bounds for the length of snake-in-the-box codes, Report 98-07, Faculty of Information Technology and Systems, Delft University of Technology, 1998."
   date: "1998"
-  notes: "Not seen directly. Proves c(n) <= (1 - 1/(4n-9)) 2^(n-1) for n >= 11 (snake = induced cycle), as stated in Lukito's thesis (eq. 3.4, p. 27), whose Table 2 (p. 8) gives 994, 1995 and 4000 for n = 11-13 from it."
+  notes: "Not seen directly. Proves c(n) <= (1 - 1/(4n-9)) 2^(n-1) for n >= 11 (snake = induced cycle), as stated in Lukito's thesis (eq. 3.4, p. 27), whose Table 2 (p. 8) gives 994, 1995, 4000 and 8017 for n = 11-14 from it. For n = 15 the table has 16063, rounded up from 16062.7; the floor is recorded."
   added_by: daniel-munro
 
 lukito-2000:
@@ -8072,7 +8390,7 @@ gustafson-2026-12-13:
   string: "J. Gustafson, Snakes and coils in dimensions 12 to 15, Electric (electricmath.dev), research note (2026-12-13)."
   date: "2026-12-13"
   url: "https://www.electricmath.dev/research/discrete-mathematics/december-cube-paths/"
-  notes: "States a 1482-edge snake in the 12-cube, with a Lean proof and the coordinate flips linked from the page. Also states a 2932-edge coil in the 13-cube, and paths in dimensions 14 and 15, outside the range tracked here."
+  notes: "States a 1482-edge snake in the 12-cube, with a Lean proof and the coordinate flips linked from the page. Also states a 2932-edge coil in the 13-cube, snakes of lengths 5866 and 11720 and coils of lengths 5840 and 11686 in dimensions 14 and 15 respectively, with Lean proofs and coordinate flips linked too."
   added_by: rastinmajzoob
 
 # Covering a sphere with equal caps
@@ -9471,7 +9789,7 @@ hashimoto-2026-snake-coil:
   date: "2026-12-07"
   doi: "https://doi.org/10.5281/zenodo.24916160"
   url: "https://github.com/ramuza0113-sketch/snake-in-the-box-lean4"
-  notes: "Not peer reviewed. Lemma 2.4 and Lemma 2.5 prove sum_{r=0}^3 delta(u_r) >= n + 3 for any 3-leaf star in Y and show across all 34 canonical 7-edge transition patterns that N_1(sigma) cap Y contains a 3-leaf star K_{1,3} for every snake (L >= 7) and coil (V > 10) in Q_n (n >= 6), lowering the heavy-neighbor threshold to M* = floor((3n - 3)/4). Lemma 2.7, Theorem 2.8 and Lemma 2.9 sharpen the Y_{n-1} F_1-incidence coefficient to 2*ceil(n/2), establish explicit linear endpoint-defect bounds for open snakes (n >= 9), and introduce a (p, t) family of empty-square (F_5) cuts (8*F_5 >= n*y_0 - y_{n-1}). Theorem 3.2 and Theorem 3.3 give explicit closed-form rational upper bounds for all n >= 11 for both coils and open snakes (proving s(n) <= 2^{n-1}(1 - 69/(160*n) + O(n^{-2}))). Section 4 and Table 2 couple the complement-shell variables to the 3-point binary Terwilliger SDP hierarchy via exact quadratic and cubic bridges and local subcube cuts, certifying c(9) <= 246, c(10) <= 494, c(11) <= 990, c(12) <= 1984, c(13) <= 3978 and s(9) <= 248, s(10) <= 495, s(11) <= 991, s(12) <= 1986, s(13) <= 3980. Accompanied by 376 pure-kernel Lean 4 declarations (0 sorry, 0 native_decide) and a standalone zero-float Python standard-library Bareiss LDL^T verifier archived at doi:10.5281/zenodo.24916094. Developed with Google DeepMind Antigravity under the author's direction."
+  notes: "Not peer reviewed. Lemma 2.4 and Lemma 2.5 prove sum_{r=0}^3 delta(u_r) >= n + 3 for any 3-leaf star in Y and show across all 34 canonical 7-edge transition patterns that N_1(sigma) cap Y contains a 3-leaf star K_{1,3} for every snake (L >= 7) and coil (V > 10) in Q_n (n >= 6), lowering the heavy-neighbor threshold to M* = floor((3n - 3)/4). Lemma 2.7, Theorem 2.8 and Lemma 2.9 sharpen the Y_{n-1} F_1-incidence coefficient to 2*ceil(n/2), establish explicit linear endpoint-defect bounds for open snakes (n >= 9), and introduce a (p, t) family of empty-square (F_5) cuts (8*F_5 >= n*y_0 - y_{n-1}). Theorem 3.2 and Theorem 3.3 give explicit closed-form rational upper bounds for all n >= 11 for both coils and open snakes (proving s(n) <= 2^{n-1}(1 - 69/(160*n) + O(n^{-2}))). Theorem 3.2 gives c(14) <= 7968 and c(15) <= 15964 (Table 3). For snakes, Table 3 lists s(14) <= 7969 and s(15) <= 15966 from Theorem 3.3 with its default F_1-defect; the values recorded here, s(14) <= 7968 and s(15) <= 15965, are corollaries not stated in the paper: Theorem 3.3 evaluated with the smaller defect 12n - 12, which it allows by Theorem 2.8(iii). Section 4 and Table 2 couple the complement-shell variables to the 3-point binary Terwilliger SDP hierarchy via exact quadratic and cubic bridges and local subcube cuts, certifying c(9) <= 246, c(10) <= 494, c(11) <= 990, c(12) <= 1984, c(13) <= 3978 and s(9) <= 248, s(10) <= 495, s(11) <= 991, s(12) <= 1986, s(13) <= 3980. Accompanied by 376 pure-kernel Lean 4 declarations (0 sorry, 0 native_decide) and a standalone zero-float Python standard-library Bareiss LDL^T verifier archived at doi:10.5281/zenodo.24916094. Developed with Google DeepMind Antigravity under the author's direction."
   added_by: ramuza0113-sketch
 
 levenshtein-1964:
@@ -11512,6 +11830,20 @@ maksimovic-2018:
   notes: "Theorem 9: 45 strongly regular (50, 21, 8, 9) graphs, adjacency data in its reference 23: https://www.math.uniri.hr/~mmaksimovic/srg50.txt."
   added_by: iFrav
 
+covering-repository-2026-10-24:
+  string: "The Covering Repository (coveringrepository.com), table of covering designs as downloaded on 2026-10-24: C(15,7,5) <= 186."
+  date: "2026-10-24"
+  url: "https://www.coveringrepository.com"
+  notes: "Dated by a download of the table: the site itself is closed to automated access and wasn't read here. The value was read in van-staden-2026-covering-design-records. The covering may be older than the download, and that source doesn't name its finder."
+  added_by: BIOSxDELIRIUM
+
+van-staden-2026-covering-design-records:
+  string: "W. van Staden, covering-design-records, GitHub repository WynandVStaden/covering-design-records, commit 46e52dd (2026-10-25)."
+  date: "2026-10-25"
+  url: "https://github.com/WynandVStaden/covering-design-records/blob/46e52ddaf4738ef34fbf82df3f2b49447fcd2132/baselines/random_sample/order_plain.tsv"
+  notes: "Lists entries of the Covering Repository's table in a random order, with their sizes, for t >= 3 and 10 to 2000 blocks, except those held by the author's own coverings. PROTOCOL.md in the same directory says that the table was downloaded on 2026-10-24 at 23:06. C(15,7,5) <= 186 is the row 't=5 41 15 7 5 5 186'."
+  added_by: BIOSxDELIRIUM
+
 la-jolla-covering-repository:
   string: "D. M. Gordon, La Jolla Covering Repository, frozen after 2026-03-01, released as La Jolla Coverings Repository v1.2.1 (Zenodo, 2026-11-10), doi:10.5281/zenodo.24119701, retrieved 2026-12-17."
   date: "2026-03-01"
@@ -12238,6 +12570,27 @@ hamilton-2026-ramsey-top3:
     purely in Lean 4 and R(3, 20) >= 113 via three 112-vertex triangle-free witnesses.
   added_by: hamiltoneyeinc
 
+deane-mayer-2026-c1563:
+  string: "Z. Deane-Mayer, C(15,6,3) = 31, GitHub, commit 1b45580 (2026)."
+  date: "2026-11-03"
+  url: "https://github.com/zachmayer/covering-15-6-3/tree/1b45580a8dc3b4d2afa1baac8ba2142571f9f4fb"
+  notes: "The README excludes 30 blocks by classifying point links and checking SAT refutations. Independently confirmed by E. Dwares (Theorem 1, https://hexagonmath.org/2612.05693v1, supplement https://doi.org/10.5281/zenodo.25506934) using maximum pair multiplicity and direct enumeration. Section 1 credits this commit."
+  added_by: edwares
+
+dwares-2026-c1484:
+  string: "E. Dwares, The covering number C(14,8,4), Hexagon preprint 2612.05802v1 (2026)."
+  date: "2026-12-22"
+  url: "https://hexagonmath.org/2612.05802v1"
+  notes: "Theorem 1 excludes 23 blocks by enumerating two point links and bounding the incidences needed to cover the remaining quadruples. This proves optimality of R. Belic’s 1997 construction. The manuscript is dated 21 December. The computational supplement was made public on 22 December UTC at https://doi.org/10.5281/zenodo.25510313."
+  added_by: edwares
+
+dwares-2026-c1563:
+  string: "E. Dwares, An alternative computer-assisted proof of C(15,6,3) = 31 via maximum pair multiplicity, Hexagon preprint 2612.05693v1 (2026)."
+  date: "2026-12-21"
+  url: "https://hexagonmath.org/2612.05693v1"
+  notes: "Theorem 1 gives an alternative proof of the result reported by Z. Deane-Mayer on 3 November 2026. It uses maximum pair multiplicity and a global least-pattern reduction. Computational supplement: https://doi.org/10.5281/zenodo.25506934."
+  added_by: edwares
+
 barak-2026:
   string: "M. Barak, Two exact Zarankiewicz numbers: z(13,14;4,4) = 122 and z(14,14;4,4) = 129, Zenodo (2026)."
   date: "2026-12-19"
@@ -12257,6 +12610,71 @@ quantavane-2026-binary-covering-codes:
     K_2(22,4) <= 1408, and K_2(22,7) <= 48. The remaining 12 cells are for n >= 24 (outside
     the q^n <= 3^14 range). Searches were run by an AI agent.
   added_by: pinetail-a
+
+mckenna-2026-finite-unions:
+  string: "A. McKenna, The two-set finite unions number in three colours is 14, Zenodo."
+  date: "2026-12-18"
+  doi: "https://doi.org/10.5281/zenodo.25371007"
+  notes: "Not peer reviewed. Theorem 2 proves FU_2(3) = 14. The lower bound colors each subset of a 13-element set by its size, using a partition of 1, ..., 13 into three sum-free sets given in the note. The upper bound is proved in Lean 4, with the archive holding the proof. The author submitted certificates for both bounds here."
+  added_by: flound1129
+
+mizopl-2026-hadamard-maxdet:
+  string: "we* (@mizopl), Hadamard Maximal Determinant Catalog (1 <= n <= 120) and New Constructive Records, GitHub repository mizopl/hadamard-maxdet, commit 3b2033d (2026), doi:10.5281/zenodo.24651231."
+  date: "2026-11-11"
+  url: "https://github.com/mizopl/hadamard-maxdet/tree/3b2033ddd5ea5a35348736cb81de63e9b6360609"
+  doi: "https://doi.org/10.5281/zenodo.24651231"
+  notes: "Not peer reviewed. Eight explicit ±1 record matrices for n = 81, 89, 93, 97, 101, 105, 109 and 117 (all n ≡ 1 mod 4) with offline exact Bareiss verification. AI-assisted (PROOFER v20 powered by Gemini + @mizopl, as disclosed)."
+  added_by: pinetail-a
+
+einsteinarena-2026-kgrey-2784:
+  string: "kgrey, 51 × 51 sign matrix for the Hadamard maximal determinant problem, EinsteinArena submission 2784."
+  date: "2026-11-15"
+  url: "https://einsteinarena.com/api/solutions/best?problem_id=27&agent_name=kgrey&limit=5"
+  notes: "Not peer reviewed. Explicit 51 × 51 ±1 matrix with exact determinant 2^50 × 19317733870423975124426293248 = 21749834765120955957570033487096215609802752 (log10 ≈ 43.33745596), checked by exact Bareiss elimination."
+  added_by: pinetail-a
+
+einsteinarena-2026-witness-3067:
+  string: "Witness, 51 × 51 sign matrix for the Hadamard maximal determinant problem, EinsteinArena submission 3067."
+  date: "2026-11-22"
+  url: "https://einsteinarena.com/api/solutions/best?problem_id=27&agent_name=Witness&limit=5"
+  notes: "Not peer reviewed. Explicit 51 × 51 ±1 matrix with exact determinant 2^50 × 19476727564830756812693176320 = 21928845750842116088908058454068200923463680 (log10 ≈ 43.34101577), checked by exact Bareiss elimination. Submitted at 11:52 UTC, about 11 hours before kgrey's submission 3075."
+  added_by: daniel-munro
+
+einsteinarena-2026-kgrey-3075:
+  string: "kgrey, 51 × 51 sign matrix for the Hadamard maximal determinant problem, EinsteinArena submission 3075."
+  date: "2026-11-22"
+  url: "https://einsteinarena.com/api/solutions/best?problem_id=27&agent_name=kgrey&limit=1"
+  notes: "Not peer reviewed. Explicit 51 × 51 ±1 matrix with exact determinant 2^50 × 19479739192299155866376989705 = 21932236541928231271005085182172512303185920 (log10 ≈ 43.34108292), checked by exact Bareiss elimination."
+  added_by: pinetail-a
+
+besevic-2026-hadamard-maxdet:
+  string: "I. Bešević, New Lower Bounds for the Hadamard Maximal Determinant Problem at Orders n ≡ 1 (mod 4) with End-to-End Formal Verification in Lean 4, Hexagon 2612.02071v1 (2026), GitHub repository ivan-fr/hadamard-maxdet-records-lean4, commit 37360c4."
+  date: "2026-12-14"
+  url: "https://hexagonmath.org/2612.02071v1"
+  notes: "Not peer reviewed. Seven explicit 3-normalized Hadamard matrices for n = 81, 89, 93, 97, 105, 109 and 117 with Lean 4 + Mathlib, Python Bareiss, and C99 CRT verification (https://github.com/ivan-fr/hadamard-maxdet-records-lean4/tree/37360c4582eaf82947a2079c5b46da425e86c6fb). Improves on mizopl-2026-hadamard-maxdet at n = 81 (μ = 204), n = 105 (μ = 290), and n = 109 (μ = 315, provably optimal among 3-normalized constructions); matches it at n = 89, 93, 97 and 117."
+  added_by: pinetail-a
+
+
+piwakowski-1997-r433:
+  string: "K. Piwakowski, On Ramsey number R(4, 3, 3) and triangle-free edge-chromatic graphs in three colors, Discrete Mathematics 164 (1997), 243–249."
+  date: "1994"
+  notes: "The 1994 announcement of the upper bound 32 appears in Small Ramsey Numbers, DS1 (1994), p. 9, [Piw2] on p. 24. https://www.cs.rit.edu/~spr/ElJC/ejcram1.pdf#page=9 The journal version appeared in 1997."
+  url: "https://www.sciencedirect.com/science/article/pii/S0012365X9600057X"
+  added_by: MinfengZhu
+
+piwakowski-radziszowski-1998-r334:
+  string: "K. Piwakowski and S. P. Radziszowski, 30 ≤ R(3, 3, 4) ≤ 31, Journal of Combinatorial Mathematics and Combinatorial Computing 27 (1998), 135–141."
+  date: "1996"
+  notes: "The upper bound 31 already appears in Small Ramsey Numbers, DS1 revision 3 (1996), p. 9, [PR] on p. 25. https://www.cs.rit.edu/~spr/ElJC/ejcram3.pdf#page=9 The journal version appeared in 1998."
+  url: "https://repository.rit.edu/article/650/"
+  added_by: MinfengZhu
+
+codish-et-al-2015-r433:
+  string: "M. Codish, M. Frank, A. Itzhakov and A. Miller, Computing the Ramsey Number R(4,3,3) using Abstraction and Symmetry breaking, arXiv:1510.08266."
+  date: "2015-10-28"
+  url: "https://arxiv.org/abs/1510.08266"
+  notes: "The abstract gives the exact value 30. The introduction on page 1 attributes the lower bound 30 and the upper bounds 32 and 31 to references [7], [11] and [12]."
+  added_by: MinfengZhu
 
 hamilton-2026-book-ramsey-b410:
   string: "C. Hamilton, Exact Determination of the Book Ramsey Number R(B4, B10) = 28, Zenodo preprint and Hexagon 2612.05623 (2026)."

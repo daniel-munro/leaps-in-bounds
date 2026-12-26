@@ -1,0 +1,16 @@
+constant: book-ramsey-5-19
+bound: upper
+value: 48
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.BookRamsey519.Upper
+  theorem: LeapsInBounds.Proofs.BookRamsey519.book_ramsey_5_19_upper
+submitted_by: laserbear
+date: 2026-12-25
+notes: >-
+  OpenAI Codex, directed by laserbear, found and formalized this argument. It adapts
+  the rooted cut and short-cycle method of BookRamseyRow4 to red page cap four.
+  A counterexample on 48 vertices would have maximum red degree 19. A count
+  in that neighborhood gives a vertex with four neighbors each of local degree
+  four. Short cycles and the degree cost prevent the four disjoint branches
+  around this vertex from fitting the available budget.

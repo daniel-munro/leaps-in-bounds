@@ -91,7 +91,7 @@ kissing-number:
 degree-diameter:
   status: complete
   reviewed: 2026-12-07
-  sources: [comellas-degree-diameter-table, ejc-ds14-degree-diameter, loz-pineda-2010, rajiv-2026-07, rajiv-2026-08, rajiv-2026-09b, rajiv-2026-09c, rajiv-2026-09d, rajiv-2026-10, yugeswardeenoo-2026-10-25, yugeswardeenoo-2026-11-23, yugeswardeenoo-2026-11-27, de-messieres-2026-11-27, mizuno-2026-11-26, taghiyev-2026, lakhotia-et-al-2023, isham-et-al-2026, rajiv-2026-12-02, yugeswardeenoo-2026-12-03, rajiv-2026-12-04, yugeswardeenoo-2026-12-06, yugeswardeenoo-2026-12-09, yugeswardeenoo-2026-12-14, de-messieres-2026-12-16, yugeswardeenoo-2026-12-18, yugeswardeenoo-2026-12-20]
+  sources: [comellas-degree-diameter-table, ejc-ds14-degree-diameter, loz-pineda-2010, rajiv-2026-07, rajiv-2026-08, rajiv-2026-09b, rajiv-2026-09c, rajiv-2026-09d, rajiv-2026-10, yugeswardeenoo-2026-10-25, yugeswardeenoo-2026-11-23, yugeswardeenoo-2026-11-27, de-messieres-2026-11-27, mizuno-2026-11-26, taghiyev-2026, lakhotia-et-al-2023, isham-et-al-2026, rajiv-2026-12-02, yugeswardeenoo-2026-12-03, rajiv-2026-12-04, yugeswardeenoo-2026-12-06, yugeswardeenoo-2026-12-09, yugeswardeenoo-2026-12-14, de-messieres-2026-12-16, yugeswardeenoo-2026-12-18, yugeswardeenoo-2026-12-20, garbe-2014]
   gaps:
   - "The update of 2026-12-07 compared Comellas' table as last changed December 5, 2026 (degrees 3 to 16) with the history, read the entry pages for diameters 3 to 6 (changed up to December 6), and added the Zenodo deposits of Rajiv and Yugeswardeenoo from December 2 to 6 found from them and from Zenodo's listing of Yugeswardeenoo's records. Other authors' deposits and repositories (Taghiyev, Bhakar, Mizuno, de Messieres, Hashimoto and others) weren't searched after November 30 beyond what the table shows, and degrees 17 to 20 weren't rechecked."
   - "On 2026-12-21, only Yugeswardeenoo's four deposits of December 9 to 20 and de Messieres' of December 16 were added. Comellas' table, last changed December 21, also credits entries of December 7 and 8 that aren't in the history: Foster's (3,9) 624, which is still current, and the Math RSI team's (github.com/lisresearchgroup/math-rsi) (8,6) 40640, (9,4) 1786, (9,6) 77458, (10,6) 137235, (11,3) 731, (12,3) 813, (12,6) 364392, (13,3) 991 and (15,6) 1428363, since surpassed, along with that team's earlier steps from November."
@@ -106,12 +106,13 @@ degree-diameter:
 cage:
   status: complete
   reviewed: 2026-11-23
-  sources: [ejc-ds16-cages, exoo-et-al-2026, wong-1982, biggs-1989, biggs-1998, delacruz-pizana-2025, abajo-et-al-2019, royle-cages-1999, royle-cages-2001-08, royle-cages-2001-12, royle-cages-2002-04, royle-cages-2003-03, royle-cages-2006-06, exoo-1999, exoo-circa-2012, polacek-hog-2026, jooken-hog-2026, canli-hog-2026, stubbe-hog-2026, saint-hog-2026, millions-hog-2026]
+  sources: [ejc-ds16-cages, exoo-et-al-2026, wong-1982, biggs-1989, biggs-1998, delacruz-pizana-2025, abajo-et-al-2019, royle-cages-1999, royle-cages-2001-08, royle-cages-2001-12, royle-cages-2002-04, royle-cages-2003-03, royle-cages-2006-06, exoo-1999, exoo-circa-2012, polacek-hog-2026, jooken-hog-2026, canli-hog-2026, stubbe-hog-2026, saint-hog-2026, millions-hog-2026, filipovski-alam-2026]
   gaps:
   - "Not obtained, so credited from secondary sources: Robertson 1964 ((4,5) = 19), Balaban 1973 ((3,11) 112), Hoare 1983 ((3,13) 272, (3,14) 406, both confirmed by Biggs 1989), Eroh-Schwenk 1999 (girth-5 excess 2 for 5 <= k <= 11) and Schwenk's 2008 talk."
   - "n(7,6) <= 90 is credited to Baker 1978, whose elliptic semiplane (45 points, 45 lines, 7 per line and point) has a 90-vertex 7-regular incidence graph of girth 6; Baker doesn't state the graph, which the Exoo-Jajcay survey (2.1.13) identifies with O'Keefe and Wong's 1981 cage."
   - "Credited to the 2013 survey as the first public source found: Exoo's (10,5) 124, (11,5) 154 and (13,5) 230, and (15,12) 1957376, which the survey attributes to Araujo-Pardo, Balbuena and Héger 2010 though that paper gives 1958400."
   - "House of Graphs records (personal communications and Zenodo deposits, through 2026-11-30) are in the history; every current record among them has a certificate; see notes/cage.md. Taghiyev's Zenodo deposits (2026-11) are in the history (except (16,8) 8064, above Bamberg-Bishnoi-Royle's 8032); the girth-9 graphs for k >= 16 weren't downloaded or checked."
+  - "Lower bounds in self-archived Zenodo preprints of December 2026 aren't in the history, since they rest on unrefereed impossibility proofs: Millions (24795496), Harper (25136886, 25402267 and 25405325) and Mghirbi and Douglas (25543056). For degrees 4 to 20 at girths 7 to 15 the Lean certificates here are stronger wherever they exist; the preprints also cover degree 3 and girths 5, 10 and 17."
 
 debruijn-newman:
   status: complete
@@ -266,17 +267,16 @@ weak-schur:
 finite-unions:
   status: partial
   reviewed: 2026-12-21
-  sources: [taylor-1981]
+  sources: [taylor-1981, mckenna-2026-finite-unions]
   gaps:
   - "Also checked, with no bound stated for FU_2(k) at a specific k: Graham and Rothschild 1971 (Ramsey's theorem for n-parameter sets, Corollary 3, the first statement of the theorem), Hindman 1974 (Finite sums from sequences within cells of a partition of N), Sanders 2017 (arXiv:1712.03620, an excerpt from his 1968 dissertation), Mohsenipour and Shelah 2018 (arXiv:1806.04917, which cites Taylor's bound) and Radziszowski's survey (DS1, 2026). Setyawan's 1998 M.Sc. thesis (Simon Fraser University, Theorem 6.1) proves the same tower bound as Taylor 1981, so it isn't recorded."
-  - "FU_2(k) >= S(k) + 1 (color a subset by its size) and FU_2(k) <= R_k(3) - 1 (color the edge uv by the interval from u + 1 to v) give much better bounds than the literature, but the only sources found that state them for FU_2 are self-archived (McKenna 2026, below, Proposition 1), so they aren't recorded: FU_2(1) = 2, FU_2(2) = 5, FU_2(3) <= 16, FU_2(4) <= 61 from R_4(3) <= 62, and FU_2(5) >= 161 from S(5) = 160."
-  - "FU_2(3) <= 14 is proved in McKenna 2026 (https://doi.org/10.5281/zenodo.25371007), a self-archived note with a Lean 4 proof. It isn't recorded, since it needs an attested certificate first."
+  - "FU_2(k) >= S(k) + 1 (color a subset by its size) and FU_2(k) <= R_k(3) - 1 (color the edge uv by the interval from u + 1 to v) give much better bounds than the literature, but the only sources found that state them for FU_2 are self-archived (McKenna 2026, https://doi.org/10.5281/zenodo.25371007, Proposition 1), so they aren't recorded: FU_2(1) = 2, FU_2(2) = 5, FU_2(3) <= 16, FU_2(4) <= 61 from R_4(3) <= 62, and FU_2(5) >= 161 from S(5) = 160."
   - "Papers citing Taylor 1981 or Graham and Rothschild 1971 weren't searched systematically, and only m = 2 was reviewed."
 
 snake-in-the-box:
   status: complete
   reviewed: 2026-11-23
-  sources: [ancientscience-2026-q13, kgrey-2026-q13, nondoli11-2026-q13, whoseminion-2026-12-20-q13, whoseminion-2026-12-21-q13, gustafson-2026-12-13, minortriad-snake, uga-sib-records, uga-sib-records-2013, casella-potter-2005a, lukito-2000, bitterman-2004, drapela-2015, meyerson-et-al-2014, allison-paulusma-2016b, taylor-2026, pettersson-2015, kinny-2012, kinny-2012b, ostergard-pettersson-2014-snake, hood-et-al-2013, evdokimov-2014, emelyanov-lukito-2000]
+  sources: [bernatonis-2026, ancientscience-2026-q13, kgrey-2026-q13, nondoli11-2026-q13, whoseminion-2026-12-20-q13, whoseminion-2026-12-21-q13, gustafson-2026-12-13, minortriad-snake, uga-sib-records, uga-sib-records-2013, casella-potter-2005a, lukito-2000, bitterman-2004, drapela-2015, meyerson-et-al-2014, allison-paulusma-2016b, taylor-2026, pettersson-2015, kinny-2012, kinny-2012b, ostergard-pettersson-2014-snake, hood-et-al-2013, evdokimov-2014, emelyanov-lukito-2000]
   gaps:
   - "Many recent lower bounds are preprints or personal communications from Tom Ace's page (#43)."
   - "Potter et al. 1994, Abbott-Katchalski 1991, Rajan-Shende 1999, Kochut 1996, Hood-Sawada-Wong 2010 and Meyerson et al.'s CIES 2014 paper weren't read (not online or paywalled). Their bounds come from Kinny's ECAI 2012 paper (Table 2), Pettersson's thesis (Table 4.1), Casella-Potter 2005, Bitterman 2004, Drapela 2015, Meyerson's thesis and the University of Georgia pages."
@@ -287,6 +287,7 @@ snake-in-the-box:
   - "Hood et al.'s s(13) >= 1916 (2010, in Drapela 2015) isn't in their 2015 paper, whose tables have no new spread-2 records, and is below the 2466 implied by Abbott-Katchalski's coil; Bitterman's s(8) >= 91 is below Paterson-Tuliani's 94. Neither is recorded. W.J. Brown's 2005 University of Georgia thesis wasn't read."
   - "Upper bounds: the only one found stated for snakes (open) with n >= 9 is 2^(n-1) - 1, stated by Taylor 2026 from Huang's sensitivity theorem (2019). Evdokimov 2014 states Glagolev's L(n,2) < 2^(n-1) for n > 5 (1966), and Larman's and Douglas' bounds, for chains (open snakes), but the cited papers are about cycles, so they aren't recorded; Glagolev 1966 (Diskretnyi Analiz 6, 3-7) wasn't read. The general upper bounds of Snevily, Zémor, Deimer, Solov'jeva, Emelyanov-Lukito and others are for coils and don't bound snakes directly. Bitterman 2004 applies Snevily's coil bound to snakes (s(8) <= 126), which isn't recorded. Evdokimov 1969 (Mat. Zametki 6) gives an asymptotic lower bound (const 2^n, as described in Evdokimov 2014) and wasn't read."
   - "Kunt, Koch and Park (arXiv:2611.25268, 2026-11-18), the only new paper found since the last review, gives no new bounds for the hypercube."
+  - "Dimensions 14 and 15 were added on 2026-12-24 from the sources already reviewed here and a web search. Hashimoto's repository (hashimoto-2026-snake-coil) also claims s(14) <= 7969, which isn't recorded because it has no certificate here or independent confirmation."
 
 coil-in-the-box:
   status: complete
@@ -300,6 +301,7 @@ coil-in-the-box:
   - "The general upper bounds of Kautz 1958 ((d/(d-1)) 2^(d-1)), Abbott 1965 (2^(d-1), also Glagolev 1966 and Singleton 1966) are taken from Danzer-Klee 1967 and Deimer 1985, and Larman's and Douglas' from Douglas 1969, all evaluated for each n. Larman's Circuit codes, cited by Douglas as to appear in Proc. Cambridge Phil. Soc., wasn't found and is called unpublished by Deimer. Brown's unpublished multiplier (d^2-d)/(d^2-d-2) isn't recorded, nor is c(6) <= 32, since Abbott's thesis and Davies' 26 are both dated only 1965. The unpublished c(7) <= 50 of Kochut, Miller, Potter and Robinson (cited in Kochut 1996) isn't recorded. The values from Deimer's, Solov'jeva's and Byrnes-Harley-Spinu's formulas are computed, not stated; Solov'jeva's formula is no better than Deimer's for n = 7 and 8. Snevily's (1994), Emelyanov's (1997) and Emelyanov-Lukito's (2000) bounds are weaker than these for n <= 13 or don't apply there."
   - "Casella posted the coils of 180, 344 and 630 in a comment on OEIS A000937 dated 2005-03-04, before the FLAIRS paper (May 2005) that dates them here."
   - "Meyerson et al. 2014 and 2015 and Casella-Potter 2005b weren't read (paywalled). The July 2014 University of Georgia table shows a coil of 358 but a symmetric coil of 362 for n = 10, so 362 is dated by Meyerson et al. 2015 as before. Hood, Recoskie, Sawada and Wong 2015 have no new spread-2 coils."
+  - "Dimensions 14 and 15 were added on 2026-12-24 from the sources already reviewed here and a web search. The closed-form bounds of hashimoto-2026-snake-coil for n >= 11 weren't evaluated for them."
 
 cap-set:
   status: complete
@@ -618,13 +620,13 @@ admissible-tuple:
 
 hadamard-maxdet:
   status: complete
-  reviewed: 2026-12-14
-  sources: [orrick-maxdet, browne-egan-hegarty-ocathain-2021, orrick-solomon-dowdeswell-smith-2003, orrick-solomon-2003, raghavarao-1959, ehlich-zeller-1962, ehlich-1964a, ehlich-1964b, yang-1966a, yang-1969, farmakis-kounias-1987, galil-kiefer-1980, chasiotis-kounias-farmakis-2018, brent-orrick-osborn-zimmermann-2011, rokicki-2005, butbaia-2026a, butbaia-2026b, butbaia-2026c, seberry-d-optimal-designs]
+  reviewed: 2026-12-23
+  sources: [orrick-maxdet, browne-egan-hegarty-ocathain-2021, orrick-solomon-dowdeswell-smith-2003, orrick-solomon-2003, raghavarao-1959, ehlich-zeller-1962, ehlich-1964a, ehlich-1964b, yang-1966a, yang-1969, farmakis-kounias-1987, galil-kiefer-1980, chasiotis-kounias-farmakis-2018, brent-orrick-osborn-zimmermann-2011, rokicki-2005, butbaia-2026a, butbaia-2026b, butbaia-2026c, seberry-d-optimal-designs, mizopl-2026-hadamard-maxdet, einsteinarena-2026-kgrey-2784, einsteinarena-2026-witness-3067, einsteinarena-2026-kgrey-3075, besevic-2026-hadamard-maxdet]
   gaps:
   - "Orders below 2003 are credited as Orrick and Solomon's database (and Orrick, Solomon, Dowdeswell and Smith 2003, for records they superseded) credit them; the originals weren't read: Hadamard 1893, Barba 1933, Bhattacharya 1944, Williamson 1946, Mood 1946, Yang's order-54 note (1966) and his 1976 paper, Schmidt 1973, Bridges, Hall and Hayden 1981, Moyssiadis and Kounias 1982, Brouwer 1983, Chadjipantelis and Kounias 1985, Chadjipantelis, Kounias and Moyssiadis 1987, Smith's 1988 thesis, Cohn 1989 and 1992, Koukouvinos, Kounias and Seberry 1991, Koukouvinos 1997, Fletcher and Seberry 2001, Fletcher, Koukouvinos and Seberry 2004, and Orrick 2004 (order 15). Read directly: Raghavarao 1959, Ehlich and Zeller 1962, both Ehlich 1964 papers, Wojtas 1964 (which credits the order-6 matrix to Williamson), Yang 1966 (Math. Comp.), 1968 and 1969, Farmakis and Kounias 1987, Galil and Kiefer 1980 (describing Ehlich's unpublished proof for order 11), and Chasiotis, Kounias and Farmakis 2018 with its corrigendum."
   - "Earlier lower bounds not recorded: Smith's 1988 records in orders 22, 29 and 33 (values not quoted); Welsh's 2002 records in orders 39 and 47 (personal communication to Orrick et al.); Solomon's earlier 45 × 7^13 × 2^28 in order 29 and his 2002 web reports of the 2003 paper's records in orders 29 and 33; the first of Brent, Orrick, Osborn and Zimmermann's two improvements in order 45; values in Orrick's April 2005 stub pages for orders 105 to 119, which changed daily; and Dowdeswell, Neubauer, Solomon and Tumer's undated web page, which the database credits with orders 22 and 23."
   - "Rokicki's records are dated April 2005, when the database says he found them, though it added most of them between April and November 2005 and those in orders 70, 78 and 94 only in October 2012. His page's undated values are recorded, including superseded ones in orders 35, 39, 43, 59 and 106. Lower bounds from Orrick's update log are dated by the log, not by the dates of discovery the order pages give (for example Tamura's records in orders 35, 39, 43 and 63, reported on 20 January 2011 and posted on 2 October 2012)."
-  - "Upper bounds are only the general bounds, proofs of exact values, and Brent, Orrick, Osborn and Zimmermann's bounds for orders 29 to 57. Order 89 has no published matrix (see certificates/blocked.yml)."
+  - "Upper bounds are only the general bounds, proofs of exact values, and Brent, Orrick, Osborn and Zimmermann's bounds for orders 29 to 57."
 
 ramsey-multiplicity:
   status: complete
@@ -638,7 +640,7 @@ ramsey-multiplicity:
 covering-design:
   status: complete
   reviewed: 2026-12-17
-  sources: [la-jolla-covering-repository, gordon-kuperberg-patashnik-1995, schonheim-1964, fort-hedlund-1958, gordon-patashnik-petro-taylor-1994, morley-1991, applegate-rains-sloane-2002, gordon-stinson-2007, ljcr-lower-bound-improvements, krug-2026, mills-1979, stanton-kalbfleisch-mullin-1970, todorov-1985, de-caen-kreher-radziszowski-mills-1991, sidorenko-1995, belic-1997-04-02, belic-1997-04-25, belic-1997-05-09, belic-1997-05-15, belic-1997-07-03, belic-1997-07-17, belic-1997-08-06, belic-1997-08-12, belic-1997-08-18, belic-1997-08-28, belic-1997-08-29, belic-1997-09-30, belic-1997-11-13, belic-1998-01-08, bigmax-2019-02-18, bluskov-hamalainen-1997-01-24, dai-li-toulouse-2005-06-28, dai-li-toulouse-2006-04-11, de-heer-1999-06-04, de-heer-1999-11-29, de-heer-2000-01-03, de-heer-2000-05-31, de-heer-2001-11-20, de-heer-muir-2008-02-05, de-heer-muir-2011-11-13, de-heer-muir-2015-07-19, ferlaino-1999-05-19, friis-2003-09-14, iorio-2020-01-15, jurcovich-2006-05-08, katskov-1997-03-27, liesener-2009-05-25, liesener-2024-04-07, ljcr-1996-12-01, ljcr-1997-01-15, ljcr-1997-01-16, ljcr-1997-01-24, ljcr-1997-04-25, ljcr-1997-05-29, ljcr-1997-06-27, ljcr-1997-07-02, ljcr-1997-09-19, ljcr-1997-10-31, ljcr-1999-06-04, ljcr-2001-01-08, milshtein-2021-11-17, milshtein-2024-01-15, milshtein-2024-01-19, morais-2000-03-03, muehl-1996-12-01, muehl-1997-07-10, muehl-belic-pree-1997-07-02, muehl-pree-1997-06-27, pree-1997-05-16, pree-1997-08-20, pree-1997-08-28, pree-1997-09-05, pree-1997-09-09, pree-1997-10-06, rodriguez-martin-2000-11-13, rodriguez-martin-2001-01-25, rodriguez-martin-2001-02-07, rodriguez-martin-2001-07-17, rodriguez-martin-2001-10-25, schlegl-1996-12-01, tampakis-2008-04-24, toth-2007-07-16]
+  sources: [la-jolla-covering-repository, gordon-kuperberg-patashnik-1995, schonheim-1964, fort-hedlund-1958, gordon-patashnik-petro-taylor-1994, morley-1991, applegate-rains-sloane-2002, gordon-stinson-2007, ljcr-lower-bound-improvements, krug-2026, mills-1979, stanton-kalbfleisch-mullin-1970, todorov-1985, de-caen-kreher-radziszowski-mills-1991, sidorenko-1995, belic-1997-04-02, belic-1997-04-25, belic-1997-05-09, belic-1997-05-15, belic-1997-07-03, belic-1997-07-17, belic-1997-08-06, belic-1997-08-12, belic-1997-08-18, belic-1997-08-28, belic-1997-08-29, belic-1997-09-30, belic-1997-11-13, belic-1998-01-08, bigmax-2019-02-18, bluskov-hamalainen-1997-01-24, dai-li-toulouse-2005-06-28, dai-li-toulouse-2006-04-11, de-heer-1999-06-04, de-heer-1999-11-29, de-heer-2000-01-03, de-heer-2000-05-31, de-heer-2001-11-20, de-heer-muir-2008-02-05, de-heer-muir-2011-11-13, de-heer-muir-2015-07-19, ferlaino-1999-05-19, friis-2003-09-14, iorio-2020-01-15, jurcovich-2006-05-08, katskov-1997-03-27, liesener-2009-05-25, liesener-2024-04-07, ljcr-1996-12-01, ljcr-1997-01-15, ljcr-1997-01-16, ljcr-1997-01-24, ljcr-1997-04-25, ljcr-1997-05-29, ljcr-1997-06-27, ljcr-1997-07-02, ljcr-1997-09-19, ljcr-1997-10-31, ljcr-1999-06-04, ljcr-2001-01-08, milshtein-2021-11-17, milshtein-2024-01-15, milshtein-2024-01-19, morais-2000-03-03, muehl-1996-12-01, muehl-1997-07-10, muehl-belic-pree-1997-07-02, muehl-pree-1997-06-27, pree-1997-05-16, pree-1997-08-20, pree-1997-08-28, pree-1997-09-05, pree-1997-09-09, pree-1997-10-06, rodriguez-martin-2000-11-13, rodriguez-martin-2001-01-25, rodriguez-martin-2001-02-07, rodriguez-martin-2001-07-17, rodriguez-martin-2001-10-25, schlegl-1996-12-01, tampakis-2008-04-24, toth-2007-07-16, deane-mayer-2026-c1563, dwares-2026-c1563, dwares-2026-c1484]
   gaps:
   - "Upper bounds: the repository's coverings (Zenodo, 2026-11-10; frozen 2026-03-01) and its improvement log since 1996, with a source for each dated submission, which names the submitter or, for entries with none, the method. The log enters its starting values as 'JCD article', the tables of Gordon, Kuperberg and Patashnik (1995); their C(14,7,3) <= 14 is left out, since their errata page (dmgordon.org/errata) says it came from a program bug, and the optimality stars it withdraws on C(11,7,6) <= 84 and C(14,5,3) <= 47 are ignored. Entries dated 1996-12-01 in the log may be earlier."
   - "Not read, credited through Gordon, Kuperberg and Patashnik (1995) with no source: Nurmela and Östergård, Upper bounds for covering designs by simulated annealing, Congr. Numer. 96 (1993) (16 upper bounds), Mills and Mullin, Coverings and packings (Contemporary Design Theory, 1992), Todorov and Tonchev (1982), the 1983 lotto tables, and the Steiner systems S(5,6,12) and SQS(14). The lower bounds starred as optimal there that no source read here proves have rows with no source. Small values are credited to the general theorems of Mills (1979, read as quoted by Todorov) and Todorov (1985) where those settle them, computed from their conditions, and to Stanton, Kalbfleisch and Mullin (1970, not read) for the lower bounds C(n,k,2) > 5 that Todorov credits to them; the constructions behind them may be older."
@@ -647,4 +649,45 @@ covering-design:
   - "Doubtful: the repository's C(11,7,5) >= 34 and C(12,8,6) >= 51 are credited to Morley (1991), who only constructs the coverings and says they aren't proved minimal; the Handbook (2007) gives C(11,7,5) >= 33, so the rows give 33 and 50. Applegate, Rains and Sloane (journal version, 2003) prove C(13,7,6) >= 257 by branch and bound, but the repository still gives 251; the rows give 257. Sidorenko (1995) gives T(9,7,4) = 4, which contradicts C(9,5,2) = 5, so the optimality claimed for his Construction 9 isn't used."
   - "arXiv was searched through 2026-12-17: Krug (arXiv:2607.23766) proves C(12,6,4) = 41, after the freeze, with C(13,7,5) >= 77 and C(14,8,6) >= 135 as corollaries; Bertram's independent proof is self-archived on GitHub only. Requeijo (arXiv:2610.31696) and Horsley and Singh (arXiv:1706.06825) have nothing in range."
 
-  - "coveringrepository.com, the successor site (blocked to automated access), was read only as a table of sizes the user downloaded (CoveringRepositoryArchiveVKT.txt): it agrees with the repository on every size in range except C(15,7,5) <= 186 (the repository has 189), which isn't recorded since it comes with no covering, source or date."
+  - "coveringrepository.com, the successor site (blocked to automated access), was read only as a table of sizes the user downloaded (CoveringRepositoryArchiveVKT.txt): it agrees with the repository on every size in range except C(15,7,5) <= 186 (the repository has 189). That bound is recorded with the date of a download of the same table, 2026-10-24, read in van-staden-2026-covering-design-records; its finder isn't known here."
+three-color-ramsey:
+  status: partial
+  reviewed: 2026-12-26
+  sources:
+  - ejc-ds1-small-ramsey-numbers
+  - kreher-li-radziszowski-1988
+  - su-luo-zhang-li-1999
+  - exoo-tatarevic-2015
+  - boza-2026-three-colors
+  - courties-2026-atlas-v13
+  - courties-2026-atlas-v22
+  - courties-2026-atlas-v23
+  - courties-2026-atlas-v25
+  - courties-2026-atlas-v26
+  - rowley-2022-v1
+  - rowley-2022-v3
+  - xu-xie-e-r-2004
+  - dauth-2026-three-colors
+  - beisel-2026-three-colors
+  - ejc-ds1-r0-small-ramsey-numbers
+  - ejc-ds1-r3-small-ramsey-numbers
+  - ejc-ds1-r9-small-ramsey-numbers
+  - ejc-ds1-r10-small-ramsey-numbers
+  - ejc-ds1-r11-small-ramsey-numbers
+  - ejc-ds1-r14-small-ramsey-numbers
+  - ejc-ds1-r15-small-ramsey-numbers
+  - ejc-ds1-r5-small-ramsey-numbers
+  - ejc-ds1-r6-small-ramsey-numbers
+  - ejc-ds1-r7-small-ramsey-numbers
+  - ejc-ds1-r13-small-ramsey-numbers
+  - ejc-ds1-r16-small-ramsey-numbers
+  - ejc-ds1-r17-small-ramsey-numbers
+  - robertson-1999-thesis
+  - rowley-2019
+  - rowley-2019-further
+  gaps:
+  - "Reviewed selected three-color cases in the listed DS1 revisions, historical diagonal and off-diagonal tables,\
+    \ Dauth Table 2, Beisel Table 1 and Atlas entries through v26, including deductions by composition and quadrupling.\
+    \ All triples with 3 \u2264 a \u2264 b \u2264 c \u2264 10 except (3,3,3) now have at least one literature lower\
+    \ bound. Some original papers are known through the survey only. Earlier steps, additional large colorings and\
+    \ recurrence bounds still need review."

@@ -1,0 +1,23 @@
+constant: cage-20-10
+bound: upper
+value: 5227318
+kind: witness
+witness:
+  format: generator
+  file: cage-20-10-upper-5227318.py
+  output: sparse6
+  output_sha256: "6316e24ef5fba83e39c44bdad98dc857f912253eeed409fbbdc5804911a99ad1"
+  automorphisms: true
+submitted_by:
+  github: BIOSxDELIRIUM
+  name: BIOS x Delirium Research Lab
+date: 2026-12-25
+source: hashimoto-2026-cages
+notes: >-
+  The edge splice of the incidence graph of H(19) (Hashimoto 2026, Theorem 4.1): delete an incident point and
+  line and join the 19 other lines through the point one to one with the 19 other points of the line. The graph
+  stays bipartite and every new cycle has length at least 10: 20-regular of girth 10 on 5227320 - 2 = 5227318
+  vertices. Built from Van Maldeghem's coordinates of the split Cayley hexagon H(19). After the sparse6 line the
+  generator prints root elations of G_2(19) fixing a flag (one of them composed with a second to keep the new
+  matching), which keep the construction, so the checker searches from a few orbit representatives only.
+  Constructed and checked by an AI agent (Claude Sonnet 5.6) of the BIOS x Delirium Research Lab.

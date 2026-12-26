@@ -1,0 +1,17 @@
+constant: book-ramsey-9-18
+bound: lower
+value: 53
+kind: witness
+witness:
+  format: graph6
+  data: 'sUYqpWUaqJSUsUyJMatsUVPWmaomasVPXDsUgmauayJLDsUr?_xx_O[mWCFHr?_|fKABVMWCCnMWC?jfKACSxr?`DFMWCgg[x_Ua_xr?lD_xr?lDO[x_UacFMWTgg_xrElDABfKYsSCFMYtggCFMYtgkABfHYsV?_xoUlDWCFMatgh_O[yJUar?_xsUlDXeXeeXeXKrKrrKrKRKrKkrKrUXeX`eXeY'
+submitted_by:
+  github: iFrav
+  name: Ruslan Varfolomeev
+date: 2026-12-23
+notes: >-
+  A graph on 52 vertices with 578 edges. The ends of every edge have at most 8 common neighbours,
+  and the ends of every non-edge at most 17 common non-neighbours. Found by tabu search over the
+  edge orbits of a permutation with cycles of lengths 24, 24 and 4, minimising the total excess of
+  common neighbours in both colours. The search was written and run by Claude (Opus 5.6) in Claude
+  Code, an AI agent directed by Ruslan Varfolomeev.

@@ -1,0 +1,67 @@
+name: Release
+
+# Publishes a release of main each month, named for it, such as v2027.01.
+# Zenodo archives each release of this repository and gives it a DOI, using the
+# details in .zenodo.json. Run it by hand for another release in the same
+# month, such as v2027.01.1.
+on:
+  schedule:
+    - cron: "23 9 1 * *"
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: release
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    permissions:
+      contents: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - name: Choose the version
+        id: version
+        run: |
+          month="v$(date -u +%Y.%m)"
+          tags=$(gh api "repos/$GH_REPO/tags" --paginate --jq '.[].name')
+          version=$month
+          n=0
+          while grep -qxF "$version" <<< "$tags"; do
+            n=$((n + 1))
+            version="$month.$n"
+          done
+          if [ "$n" -gt 0 ] && [ "$GITHUB_EVENT_NAME" = schedule ]; then
+            echo "$month has already been released"
+            exit 0
+          fi
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+
+      # With no --target, this is the latest commit on main
+      - name: Publish the release
+        if: steps.version.outputs.version
+        env:
+          VERSION: ${{ steps.version.outputs.version }}
+        run: gh release create "$VERSION" --title "$VERSION" --generate-notes
+
+      # Zenodo gives no sign here if it fails, so look for the new version.
+      # 25587743 is the record for all versions, which leads to the latest.
+      - name: Check that Zenodo archived it
+        if: steps.version.outputs.version
+        env:
+          VERSION: ${{ steps.version.outputs.version }}
+        run: |
+          for attempt in $(seq 30); do
+            latest=$(curl -fsSL --max-time 30 https://zenodo.org/api/records/25587743 | jq -r '.metadata.version') || latest=
+            if [ "$latest" = "$VERSION" ]; then
+              echo "Zenodo has $VERSION"
+              exit 0
+            fi
+            sleep 60
+          done
+          echo "::error::$VERSION is released, but Zenodo's latest version is ${latest:-unknown}. See https://zenodo.org/account/settings/github/"
+          exit 1

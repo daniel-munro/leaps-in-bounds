@@ -1,0 +1,17 @@
+constant: three-color-ramsey-6-6-6
+bound: lower
+value: 1193
+kind: witness
+witness:
+  format: edge-coloring
+  file: three-color-ramsey-6-6-6-lower-1193.txt.xz
+submitted_by:
+  github: karabou1
+  name: Adam Karabatakis
+date: 2026-12-23
+notes: >-
+  This 1192-vertex coloring adapts the distance templates of Rowley (arXiv:2203.13476). A
+  search for offsets that add on every triangle avoiding color 0 gave the following rule.
+  Write the distance as 12b+r. Use color 0 except at residues 0, 2, 4, 5 and 11, where the
+  respective offsets are 0, 1, 2, 2 and 1. Use color 1 if b plus the offset is a nonzero
+  square modulo 101, and color 2 otherwise. Found by OpenAI Codex for Adam Karabatakis.

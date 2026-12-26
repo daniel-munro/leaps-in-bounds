@@ -1,0 +1,20 @@
+constant: degree-diameter-10-4
+bound: lower
+value: 2708
+kind: witness
+witness:
+  format: sparse6
+  file: degree-diameter-10-4-lower-2708.s6.xz
+submitted_by: weiwenlan
+date: 2026-12-23
+source: yugeswardeenoo-2026-12-18
+notes: >-
+  The graph deg10_diam4_n2708.txt in Dharunish Yugeswardeenoo's Zenodo record Large graphs of given maximum degree and diameter (Degree-Diameter Problem): 11 constructions, 17 December 2026
+  (https://doi.org/10.5281/zenodo.25387114, CC BY 4.0, https://creativecommons.org/licenses/by/4.0/;
+  SHA-256 of the file 726cc4da36a8c41bfb2261fd54d45bdf6ae630b899ecf848ce9332c3c561dc56, whose MD5 matches the record's listing), an adjacency list with
+  vertices numbered from 0, converted to sparse6 with the same numbering and compressed with xz
+  (13525 edges); the sparse6 was decoded again and compared with the list. Maximum degree 10 and
+  diameter at most 4 on 2708 vertices. Not a new result: the bound is the deposit's, and the record
+  doesn't say how the graph was found. Converted and checked (symmetric adjacency, no loops or repeated
+  edges, breadth-first search from every vertex, then this repository's checker) by GitHub Copilot CLI
+  (Claude Opus 5.5, an AI agent), for weiwenlan; the record's own checker wasn't run.

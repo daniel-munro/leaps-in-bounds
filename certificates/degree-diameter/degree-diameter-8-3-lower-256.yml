@@ -1,0 +1,20 @@
+constant: degree-diameter-8-3
+bound: lower
+value: 256
+kind: witness
+witness:
+  format: sparse6
+  file: degree-diameter-8-3-lower-256.s6.xz
+submitted_by: weiwenlan
+date: 2026-12-23
+source: yugeswardeenoo-2026-12-18
+notes: >-
+  The graph deg8_diam3_n256.txt in Dharunish Yugeswardeenoo's Zenodo record Large graphs of given maximum degree and diameter (Degree-Diameter Problem): 11 constructions, 17 December 2026
+  (https://doi.org/10.5281/zenodo.25387114, CC BY 4.0, https://creativecommons.org/licenses/by/4.0/;
+  SHA-256 of the file ff42741d24e5ea22ccf3e93d68631b28082f5b0a1ef2a52305f7dbb8761ea956, whose MD5 matches the record's listing), an adjacency list with
+  vertices numbered from 0, converted to sparse6 with the same numbering and compressed with xz
+  (1024 edges); the sparse6 was decoded again and compared with the list. Maximum degree 8 and
+  diameter at most 3 on 256 vertices. Not a new result: the bound is the deposit's, and the record
+  doesn't say how the graph was found. Converted and checked (symmetric adjacency, no loops or repeated
+  edges, breadth-first search from every vertex, then this repository's checker) by GitHub Copilot CLI
+  (Claude Opus 5.5, an AI agent), for weiwenlan; the record's own checker wasn't run.

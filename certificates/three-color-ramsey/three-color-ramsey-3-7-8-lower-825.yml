@@ -1,0 +1,17 @@
+constant: three-color-ramsey-3-7-8
+bound: lower
+value: 825
+kind: witness
+witness:
+  format: edge-coloring
+  file: three-color-ramsey-3-7-8-lower-825.txt.xz
+submitted_by:
+  github: karabou1
+  name: Adam Karabatakis
+date: 2026-12-23
+notes: >-
+  Explicit three-coloring of K_824. Started from the signed double of the Paley coloring over the
+  field of order 101. Used the four-copy construction and added eight vertices. Each chooses a blue
+  layer and an orientation. Opposite signs in the two adjacent layers restrict green cliques. New
+  pairs are blue exactly when their green neighborhoods overlap. Construction and search by OpenAI
+  Codex for Adam Karabatakis.

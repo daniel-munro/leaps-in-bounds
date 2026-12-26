@@ -36,24 +36,11 @@
           {% assign family = site.data.families[family_id] %}
           {% assign s = family.stats %}
           <tr>
-            <td><a href="/constants/#{{ family_id }}">{{ family.name }}</a></td>
+            <td><a href="{{ site.baseurl }}{{ family.page }}">{{ family.name }}</a></td>
             <td class="text-end">{{ s.total_constants }}</td>
             <td class="text-end">{{ s.exact_values }}</td>
             <td>
-              {% capture evidence_title %}{{ s.verified_bounds }} verified, {% if s.attested_bounds > 0 %}{{ s.attested_bounds }} attested, {% endif %}{{ s.source_bounds }} from the original source, {{ s.via_bounds }} from a survey or database only{% if s.unsourced_bounds > 0 %}, {{ s.unsourced_bounds }} unsourced{% endif %}, of {{ s.current_bounds }} bounds.{% unless family.certifiable %} This family doesn't accept certificates yet.{% endunless %}{% endcapture %}
-              <div class="evidence-cell" data-bs-toggle="tooltip" data-bs-placement="top" title="{{ evidence_title | strip }}">
-                <div class="evidence-bar">
-                  {% if s.current_bounds > 0 %}
-                    {% assign levels = "verified,attested,source,via,unsourced" | split: "," %}
-                    {% for level in levels %}
-                      {% assign key = level | append: "_bounds" %}
-                      {% assign n = s[key] %}
-                      {% if n > 0 %}<span class="evidence-{{ level }}" style="width: {{ n | times: 100.0 | divided_by: s.current_bounds }}%"></span>{% endif %}
-                    {% endfor %}
-                  {% endif %}
-                </div>
-                <span class="evidence-count">{% if family.certifiable %}{{ s.verified_bounds }} / {{ s.current_bounds }}{% else %}<span class="text-muted">no certificates</span>{% endif %}</span>
-              </div>
+              {% include evidence_bar.html family=family %}
             </td>
             <td>{% if s.last_improvement %}{{ s.last_improvement }}{% else %}<span class="text-muted">&ndash;</span>{% endif %}</td>
           </tr>

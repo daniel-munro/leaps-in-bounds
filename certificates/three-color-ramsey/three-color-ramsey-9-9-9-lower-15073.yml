@@ -1,0 +1,26 @@
+constant: three-color-ramsey-9-9-9
+bound: lower
+value: 15073
+kind: witness
+witness:
+  format: edge-coloring
+  file: three-color-ramsey-9-9-9-lower-15073.txt.xz
+submitted_by:
+  github: karabou1
+  name: Adam Karabatakis
+date: 2026-12-24
+notes: >-
+  Explicit three-coloring of K_15072. Applied two four-copy constructions to the 940-vertex cyclic
+  (3,8,8) coloring of Rowley (arXiv:2203.13476), from the distance vectors of J. Courties.
+  Searched for extra vertices using row and column shifts of the layer pattern
+  CCCC/BBAA/BBBB/AABB. Added two vertices of each of the 16 types. Construction and search by
+  OpenAI Codex for Adam Karabatakis.
+attestation:
+  by: OpenAI Codex (local run for Adam Karabatakis)
+  checker: https://github.com/karabou1/leaps-in-bounds/blob/e48dabefce4caf825f6237dc56fc9fb67626451c/ramsey/check.py
+  evidence: https://github.com/karabou1/leaps-in-bounds/blob/e48dabefce4caf825f6237dc56fc9fb67626451c/ramsey/witnesses/three-color-ramsey-9-9-9-lower-15073.txt.xz
+  command: python -B ramsey/check.py 9-9-9
+  notes: >-
+    The general check reached a local 110-second cutoff.
+    The construction-specific checker verifies the clique exclusions and compares
+    the full edge sequence with this witness. Run from the evidence repository root.

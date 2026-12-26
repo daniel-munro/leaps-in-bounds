@@ -1,0 +1,21 @@
+constant: coil-in-the-box-15
+bound: upper
+value: 15983
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.CoilShellLPFifteen
+  theorem: LeapsInBounds.Proofs.CoilShellLPFifteen.upper
+submitted_by: weiwenlan
+date: 2026-12-24
+source: byrnes-harley-spinu-2026
+notes: >-
+  Lean proof of the known bound c(15) <= 15983 (Byrnes, Harley and Spinu 2026;
+  it isn't a new result). It is a linear-programming dual certificate in the
+  style of pinetail-a's ShellLPBounds.coil_13_upper, built only from lemmas
+  already in the repository (the shell identities shell_sum and shell_deg1 and
+  the cuts c3_coil_sharp, zemor_c5_star_coil and f5_coil_p0_lower with t = 13,
+  from HypercubeShell, HypercubeF1Cuts and HypercubeStarCut, which follow
+  Hashimoto 2026); the multipliers -1, 45, 10, 1 and 2 give 859 m <= 13729792,
+  so m <= 15983. Those modules are imported unchanged. The proof was written
+  and checked by GitHub Copilot CLI (Claude Opus 5.5), an AI agent, for
+  weiwenlan, who submits it.

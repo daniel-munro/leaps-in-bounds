@@ -18,7 +18,7 @@ The hand-edited data is in three directories, one for what is tracked and two fo
 
 The build turns these into two generated layers, neither of which is committed:
 
-- `_data/`: The processed, Jekyll-consumable dataset. `scripts/build.sh` copies `literature/sources.yml` and `constants/categories.yml` here, then `scripts/process_data.py` generates `_data/constants.yml`, `_data/families.yml`, `_data/updates.yml`, `_data/history.yml`, `_data/discoveries.yml`, `_data/contributors.yml` (with `_data/contributor_items.yml`), `_data/certificates.yml`, `_data/unverified_bounds.yml`, and `_data/open_targets.yml` by expanding families into constants, assigning dates, merging bounds from the literature and certificates into each constant's history, computing stats, and attaching images/metadata. `scripts/generate_pages.py` then writes a page for each constant (`pages/constants/`) and each contributor (`pages/contributors/`), each family's table (`_includes/constant_tables/`), and the constants' hover cards (`assets/generated/`). Jekyll reads `_data/` directly for rendering.
+- `_data/`: The processed, Jekyll-consumable dataset. `scripts/build.sh` copies `literature/sources.yml` and `constants/categories.yml` here, then `scripts/process_data.py` generates `_data/constants.yml`, `_data/families.yml`, `_data/updates.yml`, `_data/history.yml`, `_data/discoveries.yml`, `_data/contributors.yml` (with `_data/contributor_items.yml`), `_data/certificates.yml`, `_data/unverified_bounds.yml`, and `_data/open_targets.yml` by expanding families into constants, assigning dates, merging bounds from the literature and certificates into each constant's history, computing stats, and attaching images/metadata. `scripts/generate_pages.py` then writes a page for each constant (`pages/constants/`), each family with more than one (`pages/families/`) and each contributor (`pages/contributors/`), each family's table (`_includes/constant_tables/`), and the constants' hover cards and families' chart data (`assets/generated/`), and `scripts/generate_feed.py` writes the RSS feed (`feed.xml`), a summary of each week's new bounds. Jekyll reads `_data/` directly for rendering.
 - `data/`: The public export layer for downloads. `scripts/convert_data.py` converts `_data/` into YAML/JSON/CSV/TSV in `data/` and flattens nested fields for tabular formats.
 
 In short: edit `constants/`, `literature/` or `certificates/` → run the build/test scripts → `_data/` powers the site → `data/` powers downloads.
@@ -102,6 +102,10 @@ Read https://github.com/daniel-munro/leaps-in-bounds/blob/main/certificates/READ
 ```
 Read https://github.com/daniel-munro/leaps-in-bounds/blob/main/literature/README.md and follow it to add missing bounds from the literature to Leaps in Bounds, for <family or topic>.
 ```
+
+## Citing
+
+See [how to cite Leaps in Bounds](https://leapsinbounds.org/about/#citing), or use "Cite this repository" on GitHub, which reads [`CITATION.cff`](CITATION.cff). [`.zenodo.json`](.zenodo.json) has the same details for [Zenodo](https://doi.org/10.5281/zenodo.25587743), which archives each [release](https://github.com/daniel-munro/leaps-in-bounds/releases) with its own DOI. [`release.yml`](.github/workflows/release.yml) publishes one each month. For a particular bound, please also cite the paper or certificate it comes from.
 
 ## Related Projects
 

@@ -220,6 +220,7 @@ def get_family_guide(family: str) -> dict[str, Any]:
         "family": family,
         "name": info.get("name"),
         "description": info.get("description"),
+        "background": info.get("background"),
         "id_template": info.get("id_template"),
         "witness_bound": spec.witness_bound,
         "values": spec.values,

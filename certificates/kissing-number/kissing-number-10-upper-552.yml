@@ -1,0 +1,23 @@
+constant: kissing-number-10
+bound: upper
+value: 552
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.KissingNumber10Upper552
+  theorem: LeapsInBounds.Proofs.KissingNumber10Upper552.kissing_10_upper_552
+submitted_by:
+  github: gameruchral71-ctrl
+  name: U. Nyam-Osor
+date: 2026-12-25
+source: nyam-osor-2026
+notes: >-
+  Found and formalized by AI agents (Anthropic's Claude models; the Lean proof by Claude Opus 5.5),
+  directed by U. Nyam-Osor.
+  A Bachoc-Vallentin three-point semidefinite bound at degree 21 with a 2x2 positive
+  semidefinite block, from the certificate of nyam-osor-2026 re-rounded to 48-bit dyadic LDL
+  factors, so that every block is positive semidefinite by construction (objective
+  552.99004...). The general three-point bound is ported from K. Hashimoto's
+  kissing-spherical-lean4 v1.0.0 (MIT, Zenodo 10.5281/zenodo.24816068) and extended with the
+  block. Its polynomial inequalities are proved by Bernstein subdivision covers checked with
+  decide +kernel; elaborators in Cover/Fast.lean only build literals, each tied to its value by
+  a kernel-checked equality. No native_decide.

@@ -236,6 +236,31 @@ A witness can give automorphisms of its graph (see the Cages section of `certifi
 - Garbe 2015: no excess 2 at girth 9 for odd k, and at girth 13 for k = 5, 7, 15, 19, giving M + 4 with parity.
 - Derivable but not stated in a source: n(11,6) >= 226 (Biggs-Ito 1980 with Adriaensen-Bamberg-Williford, arXiv:2611.17855, Cor. 2.9) and n(15,6) >= 426 (Bruck-Ryser with Biggs-Ito's k not 5, 7 mod 8 and parity).
 
+## Counting eigenvalues at odd girth in Lean
+
+The `CageRange_<k>_<g>` modules prove n(k,g) > M + E, where M is the Moore bound and g = 2D + 1 >= 7, by excluding every order M + e, 0 <= e <= E. The general part is in `CageWindow*` and `CageRange`. Bounding the integer numbers of eigenvalues in short intervals by exact linear certificates is Sitjar's method for diameter 3 below the Moore bound (Zenodo 10.5281/zenodo.25207252, sections 8 and 9); Garbe (arXiv:2611.26037) used the clusters of eigenvalues, with traces against the squared excess matrix, for girths 7 and 11.
+
+- **Intervals.** Let F_i be the non-backtracking walk polynomials and G = F_0 + ... + F_D. For girth at least 2D + 1 the matrices F_0(A), ..., F_D(A) are 0/1 with disjoint supports, so G(A) = J - B, where B is the 0/1 matrix of the pairs at distance more than D, with row sums e. So every eigenvalue x other than k has |G(x)| <= e, which leaves D short intervals around the roots of G.
+- **Traces.** tr F_i(A) = 0 for 1 <= i <= 2D and tr(F_i(A) B) = 0 for i <= D, exactly, for every e. The numbers m_i = tr(F_i(A) B²), 1 <= i <= D, are nonnegative, sum to at most (e² - e)n, and m_i <= e n F_i(k). Unlike below the Moore bound, no case analysis of short cycles is needed, and nothing limits e.
+- **Certificates.** A combination of F_i, F_i G and F_i (G² - e) that is at least w_s on interval s bounds Σ w_s n_s. Two with weights w and -w exclude the order if no integer lies between the bounds; or several leave a small box of integer points, each of which violates one. Joint use of several goes much further than pairs at girth 13 and 15.
+- **Ranges.** The intervals for e also serve for smaller e, with shifted coefficients, so positivity is checked once and only the bounds for each e. The range starts at e = 0, so the Moore graph needs no separate argument.
+- **Finding them.** Linear programs in the Hermite basis at the roots of G, as for degree-diameter upper bounds (see [degree-diameter.md](degree-diameter.md)).
+- **Controls.** The McGee graph, the (k,5) cages for k = 3 to 6 and other known graphs are not excluded; at (3,7) the search stops at the spectrum of the McGee graph.
+
+Where it stops: in nearly every pair, at an integer point that satisfies all these inequalities (floating point), so more excess needs a new inequality. For k = 3 the intervals merge at girth 9 and 15 or the bounds fall short of the known ones. At girth 5 it gives k² + 4 for k = 14, 16, 18, 20, which Mghirbi and Douglas (Zenodo 10.5281/zenodo.25543056) prove for all k >= 5 except 7 and 57.
+
+## Counting eigenvalues at even girth in Lean
+
+The `CageEven_<k>_<g>` modules prove the same kind of bound for girth g = 2D, here with D = 5, 7 and 8, by excluding every order M + e from the Moore bound M up. The general part is in `CageEvenGraph`, `CageEvenMat`, `CageEvenCert` and `CageEvenRange`. The method is that of the previous section (Sitjar's), with these changes:
+
+- **Bipartite first.** For an edge uv let T(uv) be the set of vertices at distance less than D from u or v; it has M vertices. If n is below 2M, any two of these sets meet, so the graph is connected, and an edge whose ends are equally far from a root lies on a closed walk of odd length at most 4D - 1. Along such a walk every vertex x is, for some edge, equally far from both ends, at distance at least D, so it lies outside T of that edge. Counting gives n <= (4D - 1)(n - M). So an excess below M/(4D) forces the graph to be bipartite. Biggs-Ito 1980 has this for e <= k - 2, and Filipovski (arXiv:2612.29653) a sharper bound in terms of the shortest odd cycle.
+- **Intervals.** Let H = F_(D-1) + F_(D-3) + ... Then H(A) = P - B, where P is the 0/1 matrix of the pairs whose distance has the parity of D - 1, and B is 0/1 with row sums h = e/2. So every eigenvalue other than k and -k has |H(x)| <= h. The spectrum is symmetric, so everything is a statement on y = x² and the counts of about (D - 1)/2 intervals, which halves the integer points and the certificates.
+- **Traces.** tr F_i(A) = 0 for 1 <= i <= 2D - 1. The numbers tr(F_i(A) B²), 1 <= i < D, vanish for odd i, are nonnegative, and sum to at most (h² - h)n.
+- **Girth 10.** There are only two counts and the traces fix them, so an order is excluded exactly when they aren't integers. Joint use of several certificates helps only from girth 14 on.
+- **Controls.** The Moore order at (3,8) and (3,12), where a generalized polygon exists, and a cubic graph of girth 8 on 34 vertices are not excluded.
+
+At girth 6, 8 and 12 the method can't exclude the Moore order, and must not, since generalized polygons exist there for prime powers k - 1.
+
 ## Pitfalls in the literature
 
 - Araujo-Pardo-Balbuena-Héger 2010, Theorem 4, gives 1958400 for (15,12), not the survey's 1957376.

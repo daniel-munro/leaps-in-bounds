@@ -2,6 +2,7 @@
 layout: default
 title: Unverified bounds
 permalink: /unverified/
+description: "Current bounds whose best evidence isn't a verified certificate yet."
 ---
 
 # Unverified bounds

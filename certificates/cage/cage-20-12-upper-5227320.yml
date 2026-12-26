@@ -1,0 +1,21 @@
+constant: cage-20-12
+bound: upper
+value: 5227320
+kind: witness
+witness:
+  format: generator
+  file: cage-20-12-upper-5227320.py
+  output: sparse6
+  output_sha256: "331874837283b978a92a1ccf6d930b4ba5efe120bdf5f3c14ba774afc6ad2453"
+  automorphisms: true
+submitted_by:
+  github: BIOSxDELIRIUM
+  name: BIOS x Delirium Research Lab
+date: 2026-12-25
+source: benson-1966
+notes: >-
+  The point-line incidence graph of H(19), built from Van Maldeghem's coordinates of the split Cayley hexagon
+  H(19): 20-regular of girth 12 on 2(19^6 - 1)/18 = 5227320 vertices, Benson's generalized hexagon (the Moore
+  bound). After the sparse6 line the generator prints root elations of G_2(19) fixing a flag, which keep the
+  construction, so the checker searches from a few orbit representatives only. Constructed and checked by an AI
+  agent (Claude Sonnet 5.6) of the BIOS x Delirium Research Lab.

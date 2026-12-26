@@ -1,0 +1,19 @@
+constant: book-ramsey-4-10
+bound: upper
+value: 28
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.B410.Upper
+  theorem: LeapsInBounds.Proofs.B410.upper28
+submitted_by:
+  github: hamiltoneyeinc
+  name: Christopher Hamilton
+date: 2026-12-25
+notes: >-
+  In a coloring of 28 vertices avoiding both books, every red degree
+  is at most 12. A Gram matrix argument and finite search exclude
+  11-regular graphs. At degree 12, we enumerate neighborhoods and
+  outside-edge counts, then use integer inequalities and a search of
+  outside neighborhoods. The degree and page-count arguments adapt
+  BookRamseyWeighted and BookRamseyRow4.
+  Found and formalised with AI agents; improves upper bound 29 and settles R(B_4,B_10) = 28.
