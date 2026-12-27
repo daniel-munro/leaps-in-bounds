@@ -1,0 +1,39 @@
+constant: book-ramsey-9-15
+bound: upper
+value: 49
+kind: lean
+lean:
+  url: "https://github.com/hamiltoneyeinc/book-ramsey-exact-lean/blob/3afed7b60a1a42b443e7d797b8df0ef1cb57da80/LeapsInBounds/Proofs/BookRamsey915/MathlibUpper.lean"
+  theorem: LeapsInBounds.Proofs.BookRamsey915.upper49_mathlib
+attestation:
+  by: hamiltoneyeinc
+  checker: https://github.com/hamiltoneyeinc/book-ramsey-exact-lean/blob/3afed7b60a1a42b443e7d797b8df0ef1cb57da80/scripts/check_lean.lean
+  evidence: "https://github.com/hamiltoneyeinc/book-ramsey-exact-lean/blob/3afed7b60a1a42b443e7d797b8df0ef1cb57da80/replays/book-ramsey-9-15.json"
+  command: lake exe cache get && lake build --wfail && python3 -B replays/check.py
+  notes: >-
+    Run from the pinned proof checkout on Lean 4.36.0 using the unmodified upstream
+    serial checker scripts/check_lean.lean from daniel-munro/leaps-in-bounds commit
+    5468efa62d8ed560899c8206859eeb33a53d5ee7 (SHA-256
+    671b5b0594e0d254be960607d185eff8048f878e5aa616d1b549fec0649978dd).
+    All 547 modules build with 0 warnings under lake build --wfail and pass 547/547
+    separate single-module lake env leanchecker replays, using only propext,
+    Classical.choice, and Quot.sound. The two upper-bound theorems (Bound.upper and
+    MathlibUpper.upper49_mathlib) and StatementMatch.statement passed at 49 (returning
+    literal {} in the positive-only pass in 5887.0 s / 14.30 GiB RSS), and the full
+    six-control replay accepted all three controls at 49 while rejecting all three at
+    48 with exact type mismatches in 5613.0 seconds (14.33 GiB peak RSS, 0 swaps).
+    See replays/author-result.json at the evidence commit.
+submitted_by:
+  github: hamiltoneyeinc
+  name: Christopher Hamilton
+date: "2026-12-27"
+source: hamilton-2026-book-ramsey-9-15
+notes: >-
+  BookRamsey915.upper49_mathlib states the upper bound directly in Mathlib predicates
+  on SimpleGraph (Fin 49) and Finset.card, matching BookRamsey915.upper.
+  StatementMatch.lean proves equivalence to UpperBound 9 15 49 by Iff.rfl. Together
+  with the existing order-48 avoiding graph by laserbear (book-ramsey-9-15-lower-49.yml),
+  this establishes the exact value R(B_9, B_15) = 49. The companion preprint is available
+  at https://doi.org/10.5281/zenodo.25687384.
+  Found and formalised with AI agents under the direction of the submitter, who ran
+  the verification checks.
