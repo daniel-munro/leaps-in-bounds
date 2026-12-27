@@ -52,11 +52,11 @@ layout: default
       {% if constant.exact_value.alt_display != null %}
         ({{ constant.exact_value.alt_display }})
       {% endif %}
-      {% if lower_event.evidence.tier == upper_event.evidence.tier and lower_event.evidence.kind == upper_event.evidence.kind %}
-        {% include evidence_badge.html evidence=lower_event.evidence %}
-      {% else %}
-        <span class="text-muted small">lower bound</span> {% include evidence_badge.html evidence=lower_event.evidence %}
-        <span class="text-muted small">upper bound</span> {% include evidence_badge.html evidence=upper_event.evidence %}
+      {% if lower_event.evidence.certificate %}
+        <span class="text-muted text-nowrap ms-2">lower bound {% include evidence_check.html event=lower_event certificates=constant.certificates %}</span>
+      {% endif %}
+      {% if upper_event.evidence.certificate %}
+        <span class="text-muted text-nowrap ms-2">upper bound {% include evidence_check.html event=upper_event certificates=constant.certificates %}</span>
       {% endif %}
     </p>
   {% else %}
@@ -67,7 +67,7 @@ layout: default
         {% if constant.lower_bound.alt_display != null %}
           ({{ constant.lower_bound.alt_display }})
         {% endif %}
-        {% include evidence_badge.html evidence=lower_event.evidence %}
+        {% include evidence_check.html event=lower_event certificates=constant.certificates %}
       {% else %}
         Unknown
       {% endif %}
@@ -78,7 +78,7 @@ layout: default
         {% if constant.upper_bound.alt_display != null %}
           ({{ constant.upper_bound.alt_display }})
         {% endif %}
-        {% include evidence_badge.html evidence=upper_event.evidence %}
+        {% include evidence_check.html event=upper_event certificates=constant.certificates %}
       {% else %}
         Unknown
       {% endif %}
@@ -89,10 +89,11 @@ layout: default
 <h2>History</h2>
 
 <p class="text-muted small">
-  Each bound that improved on the earlier ones, with the record of its discovery and its best evidence.
+  Each bound that improved on the earlier ones, with the record of its discovery.
   A bound is discovered in the literature, or by a certificate submitted here, and may appear in later sources too.
-  Its best evidence is a certificate checked here, if there is one at least as strong: a formal proof in Lean (<span class="badge bg-success">Lean proof</span>) or an explicit construction checked by a program (<span class="badge bg-success">Checked construction</span>).
-  Otherwise it's an <span class="badge bg-attested">Attested</span> certificate, which someone else checked with a published checker, or the <span class="badge text-bg-light border">Literature</span>.
+  The current bounds are marked with their best certificate, if they have one, which may be newer than the discovery:
+  a formal proof in Lean (<span class="badge bg-success">Lean proof</span>) or an explicit construction checked by a program (<span class="badge bg-success">Checked construction</span>),
+  or an <span class="badge bg-attested">Attested</span> certificate, which someone else checked with a published checker.
   {% if constant.certifiable %}
     <a href="{{ site.repository }}/blob/main/certificates/README.md">Submit a certificate</a>.
   {% endif %}
@@ -100,30 +101,50 @@ layout: default
 
 {% include suggest_correction.html %}
 
+{% comment %} Without an improvement on a first bound, there's no progress to draw {% endcomment %}
+{% assign improved = false %}{% if lower_events.size > 1 or upper_events.size > 1 %}{% assign improved = true %}{% endif %}
+
 {% if constant.history.size > 0 %}
-<div class="table-responsive">
-<table class="table table-sm history-table">
+{% if improved %}
+<div id="history-legend" class="viz-legend flex-wrap mb-2" hidden></div>
+<div id="history-chart"></div>
+{% endif %}
+<table id="history" class="table table-sm history-table"{% if constant.exact_value != null %} data-exact{% endif %}>
   <thead>
     <tr>
       <th>Date</th>
       <th>Bound</th>
+      {% if improved %}<th class="history-range">Range update</th>{% endif %}
       <th>Discovery</th>
-      <th>Best evidence</th>
     </tr>
   </thead>
   <tbody>
+    {% assign lower_left = lower_events.size %}{% assign upper_left = upper_events.size %}
     {% for event in constant.history %}
-      {% if event.type == "lower_bound" %}{% assign relation = "\ge" %}{% else %}{% assign relation = "\le" %}{% endif %}
+      {% assign current = false %}
+      {% if event.type == "lower_bound" %}
+        {% assign side = "lower" %}{% assign relation = "\ge" %}
+        {% assign lower_left = lower_left | minus: 1 %}{% if lower_left == 0 %}{% assign current = true %}{% endif %}
+      {% else %}
+        {% assign side = "upper" %}{% assign relation = "\le" %}
+        {% assign upper_left = upper_left | minus: 1 %}{% if upper_left == 0 %}{% assign current = true %}{% endif %}
+      {% endif %}
       {% assign strict = event.value.latex | slice: 0, 3 %}{% if strict == "\lt" or strict == "\gt" %}{% assign relation = "" %}{% endif %}
-      <tr>
+      <tr data-side="{{ side }}" data-date="{{ event.date }}" data-value="{{ event.value.decimal_approx }}">
         <td class="text-nowrap">{% if event.date %}{{ event.date }}{% else %}<span class="text-muted">undated</span>{% endif %}</td>
         <td class="text-nowrap">
-          ${{ relation }} {{ event.value.latex }}$
-          {% if event.value.alt_display != null %}
-            <span class="text-muted">({{ event.value.alt_display }})</span>
+          {% include bound_mark.html side=side %}
+          {% if event.value.latex.size > 40 and event.value.alt_display != null %}
+            <span title="{{ event.value.latex | escape }}">${{ relation }}$ {{ event.value.alt_display }}</span>
+          {% else %}
+            ${{ relation }} {{ event.value.latex }}$
+            {% if event.value.alt_display != null %}
+              <span class="text-muted">({{ event.value.alt_display }})</span>
+            {% endif %}
           {% endif %}
         </td>
-        <td>
+        {% if improved %}<td class="history-range"></td>{% endif %}
+        <td class="history-discovery">
           {% if event.discovery.kind == "certificate" %}
             {% assign cert = constant.certificates | where: "id", event.discovery.id | first %}
             {% include record_link.html certificate=cert %}
@@ -132,33 +153,21 @@ layout: default
           {% else %}
             <em>Reference unknown</em>
           {% endif %}
+          {% if current and event.evidence.certificate %}
+            {% assign cert = constant.certificates | where: "id", event.evidence.certificate | first %}
+            <a href="{{ site.repository }}/blob/main/{{ cert.path }}" title="Certificate {{ cert.id }}, submitted by {{ cert.submitted_by | escape }}, {{ cert.date }}">{% include evidence_badge.html evidence=event.evidence %}</a>
+          {% endif %}
           {% if event.discovery.via %}
             <br><span class="text-muted">[via {% include record_link.html source=event.discovery.via %}]</span>
           {% endif %}
           {% for record in event.also_in %}
             <br><span class="text-muted">[also {% if record.date %}on {{ record.date }} {% endif %}in {% include record_link.html source=record.source %}]</span>
           {% endfor %}
-        </td>
-        <td>
-          {% include evidence_badge.html evidence=event.evidence %}
-          {% if event.evidence.certificate %}
-            {% assign cert = constant.certificates | where: "id", event.evidence.certificate | first %}
-            {% if event.evidence.value %}
-              <br><span class="text-muted">via ${{ relation }} {{ event.evidence.value.latex }}$, <a href="{{ site.repository }}/blob/main/{{ cert.path }}">{{ cert.id }}</a></span>
+          {% if current and cert.attestation and event.evidence.certificate %}
+            {% if cert.lean_url %}
+              <br><span class="text-muted">[<a href="{{ cert.lean_url }}">Lean proof</a> checked by {{ cert.attestation.by }} with <a href="{{ cert.attestation.checker }}">their checker</a>, not here]</span>
             {% else %}
-              {% if event.evidence.certificate != event.discovery.id %}
-                <br>{% include record_link.html certificate=cert %}, {{ cert.date }}
-              {% endif %}
-              {% if cert.attestation %}
-                {% if cert.lean_url %}
-                  <br><span class="text-muted">[<a href="{{ cert.lean_url }}">Lean proof</a> checked by {{ cert.attestation.by }} with <a href="{{ cert.attestation.checker }}">their checker</a>, not here]</span>
-                {% else %}
-                  <br><span class="text-muted">[checked by {{ cert.attestation.by }} with <a href="{{ cert.attestation.checker }}">their checker</a>, not yet here]</span>
-                {% endif %}
-              {% endif %}
-              {% if cert.source %}
-                <br><span class="text-muted">[{% if cert.kind == "lean" %}proof{% else %}construction{% endif %} from {% include record_link.html source=cert.source %}]</span>
-              {% endif %}
+              <br><span class="text-muted">[checked by {{ cert.attestation.by }} with <a href="{{ cert.attestation.checker }}">their checker</a>, not yet here]</span>
             {% endif %}
           {% endif %}
         </td>
@@ -166,31 +175,39 @@ layout: default
     {% endfor %}
   </tbody>
 </table>
-</div>
 {% else %}
   <p><em>No bounds recorded.</em></p>
 {% endif %}
 
-{% assign superseded = constant.certificates | where: "role", "superseded" %}
-{% assign weaker = constant.certificates | where: "role", "weaker" %}
-{% assign other_certificates = superseded | concat: weaker %}
-{% if other_certificates.size > 0 %}
-<h3 class="h5 mt-4">Other certificates</h3>
-<p class="text-muted small">Certificates that aren't the best evidence for any bound above: other certificates are stronger evidence for the same bounds, or they prove only bounds weaker than any recorded.</p>
-<ul class="small">
-  {% for cert in other_certificates %}
+{% comment %} Every certificate but the current bounds' best, newest first {% endcomment %}
+{% capture superseded %}
+  {% assign newest_first = constant.certificates | reverse %}
+  {% for cert in newest_first %}
+    {% if cert.id == lower_event.evidence.certificate or cert.id == upper_event.evidence.certificate %}{% continue %}{% endif %}
     {% if cert.bound == "lower" %}{% assign relation = "\ge" %}{% else %}{% assign relation = "\le" %}{% endif %}
     <li>
       ${{ relation }} {{ cert.value }}$:
       <a href="{{ site.repository }}/blob/main/{{ cert.path }}">{{ cert.id }}</a>,
       submitted by {% include contributor_link.html name=cert.submitted_by github=cert.submitted_by_github %}, {{ cert.date }}
-      {% include certificate_role.html cert=cert %}
+      {% if cert.status == "attested" %}<span class="badge bg-attested">Attested</span>{% endif %}
     </li>
   {% endfor %}
+{% endcapture %}
+{% if superseded contains "<li>" %}
+<h3 class="h5 mt-4">Superseded certificates</h3>
+<p class="text-muted small">Certificates other than the best one for each current bound, newest first. Most prove a weaker bound than the current one.</p>
+<ul class="small superseded-certificates">
+{{ superseded }}
 </ul>
 {% endif %}
 
 {% if only_constant %}
 <h2 class="mt-4">Contributing</h2>
 {% include family_resources.html family=family family_id=constant.family %}
+{% endif %}
+
+{% if improved %}
+<script defer src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script>
+<script defer src="{{ site.baseurl }}/assets/js/visualizations/common.js"></script>
+<script defer src="{{ site.baseurl }}/assets/js/visualizations/history.js"></script>
 {% endif %}

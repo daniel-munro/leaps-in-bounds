@@ -425,6 +425,7 @@ def bound_events(
         candidates.sort(key=lambda c: (
             -EVIDENCE_RANK[c["status"]],
             -cert_approx(c) if side == "lower" else cert_approx(c),
+            -c["approx"] if side == "lower" else c["approx"],  # To full precision
             c["date"],
             c["id"],
         ))

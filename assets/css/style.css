@@ -247,6 +247,33 @@ h1 {
     color: #212529 !important;
 }
 
+/* A current bound's certificate, as a check mark beside it */
+.evidence-check svg { vertical-align: -0.15em; }
+.evidence-check path { fill: none; stroke: #fff; stroke-width: 2; }
+.evidence-check-verified circle { fill: #198754; }
+.evidence-check-attested circle { fill: #f0b400; }
+.evidence-check-attested path { stroke: #212529; }
+
+/* A constant's history. Bars in the range column, drawn by history.js, show
+   the values still possible and what each bound ruled out. */
+.history-table .bound-mark { margin-right: 0.3rem; }
+.history-table .history-discovery, .superseded-certificates li { overflow-wrap: anywhere; }
+.history-table th.history-range { width: 23%; }
+.history-table td.history-range { position: relative; padding: 0; }
+.history-range > div { position: absolute; inset: 0 0.5rem; }
+.history-range i { position: absolute; top: 0; bottom: 0; }
+.history-table tr.active > td { --bs-table-bg-state: #fff3bf; }
+.superseded-certificates { overflow-x: auto; }
+
+@media (max-width: 767.98px) {
+    .history-table, .history-table tbody { display: block; }
+    .history-table thead { display: none; }
+    .history-table tr { display: flex; flex-wrap: wrap; padding: 0.4rem 0; border-bottom: 1px solid #dee2e6; }
+    .history-table td { border: 0; }
+    .history-table td.history-range { width: 100%; height: 18px; margin: 0.2rem 0; }
+    .history-table td.history-discovery { width: 100%; }
+}
+
 /* Bounds first recorded by certificates, in columns within each family */
 .first-recorded {
     display: grid;

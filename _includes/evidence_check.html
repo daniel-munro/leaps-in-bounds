@@ -1,0 +1,17 @@
+{%- comment -%}
+Check mark for a current bound (include.event, the last event on its side) with
+a certificate, linked to it: green if verified, or yellow if attested. Shows
+nothing for a bound from the literature alone. include.certificates is the
+constant's certificates.
+{%- endcomment -%}
+{%- if include.event.evidence.certificate -%}
+{%- assign checked = include.certificates | where: "id", include.event.evidence.certificate | first -%}
+{%- if include.event.evidence.tier == "attested" -%}
+  {%- assign label = "Attested, checked by someone else with a published checker" -%}
+{%- elsif include.event.evidence.kind == "lean" -%}
+  {%- assign label = "Verified by a Lean proof" -%}
+{%- else -%}
+  {%- assign label = "Verified by a checked construction" -%}
+{%- endif -%}
+<a class="evidence-check evidence-check-{{ include.event.evidence.tier }}" href="{{ site.repository }}/blob/main/{{ checked.path }}" title="{{ label }}" aria-label="{{ label }}: view certificate"><svg width="17" height="17" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="8"/><path d="M4.3,8.3L6.9,10.9L11.8,5.5"/></svg></a>
+{%- endif -%}
