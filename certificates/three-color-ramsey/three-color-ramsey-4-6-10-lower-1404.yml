@@ -13,16 +13,3 @@ notes: >-
   by adding 11 vertices invariant under the simultaneous Z_29 block shift
   (48 vertex orbits) via clause-cached incremental Lazy-SAT (CaDiCaL 195 + C++
   bitset MCQ). Search and verification by Antigravity (Google DeepMind) for pinetail-a.
-attestation:
-  by: Antigravity (local run for pinetail-a)
-  checker: https://github.com/pinetail-a/leaps-in-bounds-witness-search/blob/f2848a278707b8caf7038ca8288c290f7774ba0a/three-color-ramsey/ramsey3_verify.cpp
-  evidence: https://github.com/pinetail-a/leaps-in-bounds-witness-search/blob/f2848a278707b8caf7038ca8288c290f7774ba0a/three-color-ramsey/witnesses/three-color-ramsey-4-6-10-lower-1404.txt.xz
-  command: >-
-    g++ -O3 -std=c++17 -fopenmp three-color-ramsey/ramsey3_verify.cpp -o ramsey3_verify &&
-    xzcat three-color-ramsey/witnesses/three-color-ramsey-4-6-10-lower-1404.txt.xz | ./ramsey3_verify 4 6 10 1403 - --base 1392 --aut bshift:29
-  notes: >-
-    Standalone zero-dependency C++17 exact Tomita-Seki MCQ verifier. Checks exact
-    Z_29 block-shift automorphism on [0..1392) across all edges, verifies K_4/K_6/K_10
-    absence inside [0..1392) across all 48 orbit representatives, and verifies every
-    extra vertex v in [1392..1402] against [0..v-1]. Passed in 6.285s from the pinned
-    repository root.

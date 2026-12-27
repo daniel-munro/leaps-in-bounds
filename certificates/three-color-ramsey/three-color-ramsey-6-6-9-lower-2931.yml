@@ -13,15 +13,3 @@ notes: >-
   vertex under the order-70 multiplier subgroup <196> (63 vertex orbits) via
   clause-cached incremental Lazy-SAT (CaDiCaL 195 + C++ bitset MCQ). Search and
   verification by Antigravity (Google DeepMind) for pinetail-a.
-attestation:
-  by: Antigravity (local run for pinetail-a)
-  checker: https://github.com/pinetail-a/leaps-in-bounds-witness-search/blob/f2848a278707b8caf7038ca8288c290f7774ba0a/three-color-ramsey/ramsey3_verify.cpp
-  evidence: https://github.com/pinetail-a/leaps-in-bounds-witness-search/blob/f2848a278707b8caf7038ca8288c290f7774ba0a/three-color-ramsey/witnesses/three-color-ramsey-6-6-9-lower-2931.txt.xz
-  command: >-
-    g++ -O3 -std=c++17 -fopenmp three-color-ramsey/ramsey3_verify.cpp -o ramsey3_verify &&
-    xzcat three-color-ramsey/witnesses/three-color-ramsey-6-6-9-lower-2931.txt.xz | ./ramsey3_verify 6 6 9 2930 - 2929
-  notes: >-
-    Standalone zero-dependency C++17 exact Tomita-Seki MCQ verifier. Checks exact
-    circulant symmetry on [0..2929) across all edges, verifies K_6/K_6/K_9 absence
-    inside [0..2929) via vertex 0, and verifies extra vertex 2929 against [0..2928].
-    Passed in 9.905s from the pinned repository root.
