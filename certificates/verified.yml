@@ -1743,6 +1743,12 @@ admissible-tuple-5-upper-12:
   checker: ccb7c594235874d7df1c06a40d71967ed6998834
   verified_by: daniel-munro
   date: '2026-12-13'
+admissible-tuple-50-lower-246:
+  sha256: edede9178ac096757eabb7231fb0a5b29e175ff813cd081e59ef900112abad78
+  checker: 77e7b3ac4386ab8cccb7cbe18a614688f225b316
+  verified_by: github-actions[bot]
+  date: '2026-12-27'
+  run: https://github.com/daniel-munro/leaps-in-bounds/actions/runs/52173657911
 admissible-tuple-50-upper-246:
   sha256: 416146794d0e26fc46135871375b6d457bd6820aa9fd454776ab7d96077f0bd1
   checker: ccb7c594235874d7df1c06a40d71967ed6998834
