@@ -1,0 +1,15 @@
+constant: zarankiewicz-29-3
+bound: upper
+value: 328
+kind: lean
+lean:
+  url: https://github.com/Aze-Sh/leaps-in-bounds/blob/4711a711957c27b6599977864f8edb572141deb8/Result29U328.lean
+  theorem: square29Upper328
+submitted_by: Aze-Sh
+date: 2026-12-27
+notes: "At weight 329 the argument projects onto marked neighbourhoods and eliminates critical packings by bounding the weight of the outside columns. Transfers of surplus between adjacent lines finish the degree count. OpenAI Codex developed and formalized the improvement. Cognition Devin assisted with earlier searches."
+attestation:
+  by: "OpenAI Codex (local checks for Aze-Sh)"
+  checker: https://github.com/Aze-Sh/leaps-in-bounds/blob/4711a711957c27b6599977864f8edb572141deb8/CheckBound.lean
+  command: bash check.sh 29
+  notes: "The submitting agent compiled the proof with Lean 4.31.0, compared the theorem with LeapsInBounds.Zarankiewicz.UpperBound 29 3 328 using the Lean kernel and checked its axiom dependencies. Only propext, Classical.choice and Quot.sound occur. A control comparison against 327 failed as expected. The proof exceeds the size and runtime limits for an in-tree check."

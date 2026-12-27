@@ -1,0 +1,22 @@
+constant: ramsey-9-15
+bound: lower
+value: 1189
+kind: witness
+witness:
+  format: graph6
+  file: ramsey-9-15-lower-1189.g6
+submitted_by:
+  github: StartupBros
+  name: Will Mitchell
+date: 2026-12-27
+notes: >-
+  A graph on 1188 vertices with 338,850 edges, made with the ordered six-label lift of J. A. Liu
+  (github.com/Jamesal1/ramsey_records, proofs/ORDERED.md), used twice. In one lift of a graph with ordered vertices,
+  vertex x becomes six vertices 6x + 3b + i, written (x, b, i), with b in {0, 1} and i in Z_3. Join two vertices of
+  the same x when their b differ. For an edge xy, join every vertex of x to every vertex of y. For a non-edge with x
+  < y, join (x, b, i) to (y, b, i + 1) only. The base is a triangle-free graph on 33 vertices with no independent
+  set of size 9, in graph6 `lEgLS@IihHSG@Cgh?GHCC_K@AGH?K?cS@?@G@Ak?c?h?HTG@?@C_Kih?IiO?PHS@GHG?@G@IK?ih?Ic?c?q?Y?QG
+  with its vertices in that order. It was grown from the 32-vertex base of Liu's K9_K15_n1152 (R(9,15) >= 1153) by
+  taking a few vertices out and letting a SAT solver put more back, a step Liu describes for other graphs. First
+  published on 2026-12-23 in doi:10.5281/zenodo.25579221. Found and checked by AI agents (Claude, Anthropic)
+  directed by Will Mitchell.

@@ -1,6 +1,8 @@
 # Search notes
 
-Working notes on searching for [verified bounds](../certificates/README.md): what has been tried, what worked, what didn't, and what might be worth trying next. They exist so that people and AI agents don't repeat the same searches or rediscover the same dead ends.
+Dead ends and pitfalls met in searching for [verified bounds](../certificates/README.md): what didn't work and why, how far methods reach, and what's easy to get wrong. They exist so that people and AI agents don't repeat them.
+
+Read a family's notes before starting a search. Adding to them is optional: a pull request doesn't need a notes edit.
 
 Notes are not on the site, and nothing in them is checked. A certificate is the only thing that counts as a verified bound.
 
@@ -10,30 +12,24 @@ One Markdown file per family of constants, named by the family's ID in [`constan
 
 ## What belongs in notes
 
-Notes record **how** bounds have been searched for or proved: the methods, and what each one could and couldn't do. They don't record **where things stand**. The site and [`open_targets.json`](https://leapsinbounds.org/data/open_targets.json) already give every constant's current bounds and their evidence, and keep them up to date. A note that repeats them goes stale with the next new bound.
+Add something only if it would save the next person a failed attempt:
 
-Record:
-
-- **Methods**, with enough detail to rerun or continue them: constructions, encodings, search algorithms, tools and versions, parameters, seeds, starting points.
-- **What each method reached**, as a fact about the method: "lifts of K_{k+1} reach girth 10 at most", "tabu search matched the published values up to n = 20 and fell 3 to 5% short beyond". Comparisons with published values are fine, since they don't change.
-- **Negative results**: searches that found nothing, with the constants they covered, the compute spent and why they stopped. These are the most useful notes, since nothing else on the site records them.
+- **Dead ends**: searches that found nothing or fell short, with the constants they covered, roughly how much was tried, and how close they came.
 - **Why something fails**, when known, such as a symmetry assumption that rules out improvements, or an obstruction that caps a family of constructions.
-- **Pitfalls**: conventions that are easy to get wrong, published constructions with errors, checks that are slow and how to speed them up.
-- **Ideas not yet tried**, as ideas: "lifts over non-abelian groups might avoid this", not "(5,9) is still uncertified".
+- **Limits**: where a method, a checker or a proof technique stops, and what would have to change.
+- **Pitfalls**: conventions that are easy to get wrong, published constructions with errors, files that aren't what they seem.
+- **Ideas not yet tried** that follow from these.
 
 Leave out:
 
-- **Current status**: current bounds or records, which constants are open, which are certified or uncertified, which certificate holds a bound, and to-do lists of bounds to certify.
-- **What was added**: logs of certificates submitted or sources imported. The certificates' own `notes` say how each was found, and [`literature/coverage.yml`](../literature/README.md#coverage) records literature reviews.
-- **Who did what, and when**, beyond what's needed to find a source. Git history has it.
+- **What worked.** How a construction or proof was found belongs in the certificate's own `notes`, and how a Lean proof goes in its comments. Mention a method that worked only as far as it takes to say where it stops.
+- **Current status**: current bounds or records, which constants are open or certified, and to-do lists. The site and [`open_targets.json`](https://leapsinbounds.org/data/open_targets.json) keep these up to date, and a note doesn't.
+- **What was added, by whom and when**, beyond what's needed to find a source. Git history has it.
+- **Gaps in the literature**, which go in [`literature/gaps.yml`](../literature/README.md#gaps).
 
 ## Writing notes
 
-A notes file is a reference, not a log. Organize it by approach, with headings like "Cyclic voltage lifts" or "SAT encodings", not by date. When a later attempt extends, fixes or contradicts an earlier one, edit the earlier text instead of adding a new section. Someone reading the file should be able to trust that it reflects what's known now without reading its history.
-
-Group results by approach, not by constant: "Tried X on Y1 to Y20; matched the published values for all, timed out on Y2 and Y3 after 48 hours" is one entry, not twenty.
-
-A new bound doesn't call for a notes edit. Update notes when you learn something about a method: a new technique, a dead end, a limit, a pitfall. Keep them short, and link to a certificate only to point to a construction's details, not to report a bound. Witnesses belong in certificates.
+Keep them short: a line or two for each dead end or pitfall is usually enough. Organize a file by approach, not by date or constant, so that "Tried X on Y1 to Y20: 3 to 5% short beyond Y12, and timed out on Y2 and Y3 after 48 hours" is one entry, not twenty. When a later attempt extends or contradicts an earlier one, edit the earlier text, and remove what's no longer true.
 
 Sources can be cited by their keys in [`literature/sources.yml`](../literature/sources.yml).
 

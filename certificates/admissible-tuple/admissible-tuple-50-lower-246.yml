@@ -1,0 +1,20 @@
+constant: admissible-tuple-50
+bound: lower
+value: 246
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.AdmissibleTuple50
+  theorem: LeapsInBounds.Proofs.AdmissibleTuple50.lower
+submitted_by:
+  github: LucaFrancoAtlas
+  name: Luca Franco
+date: 2026-12-27
+notes: >-
+  Lean proof found, written and checked by a Claude AI agent working in the ATLAS verification framework, and checked
+  by the Lean kernel. Translate the set so that its least element is 0. If its diameter were below 246 it would lie
+  in 0, ..., 245, and for each prime p up to 47 it would avoid a nonzero class modulo p. A search over the primes in
+  increasing order keeps the allowed positions as a bit mask. At each prime it moves on if some nonzero class is
+  already empty, and otherwise removes each nonzero class in turn, stopping a branch once fewer than 50 positions are
+  left. The search has 12,423 branches and returns false, which the kernel evaluates (decide +kernel; no native code).
+  Its soundness is proved in Lean. Positions are counted 14 bits at a time, and the 14-bit count is checked against
+  the bit-by-bit count for all 16,384 values. The same search with 248 in place of 246 returns true, as it must.

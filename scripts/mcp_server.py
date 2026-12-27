@@ -53,8 +53,8 @@ server = MCPServer(
         "Contribute a new or newly checked bound as a certificate: a witness (an explicit "
         "construction) or a Lean proof, in a YAML file under certificates/<family>/, submitted "
         "by pull request. Start with list_targets, read get_family_guide for the family's "
-        "format before searching, check your file with check_certificate, and record what you "
-        "tried in notes/<family>.md. AGENTS.md in the repository has the rules."
+        "format before searching, and check your file with check_certificate. AGENTS.md in the "
+        "repository has the rules."
     ),
 )
 
@@ -198,9 +198,8 @@ def get_family_guide(family: str) -> dict[str, Any]:
     """Get what's needed to write a certificate for a family: its definition, which bound a
     witness can certify, the certificate format for its witnesses and values (from
     certificates/README.md), and the Lean file with the formal statements every
-    certificate is checked against. Also when its literature was last reviewed and its known
-    gaps (literature/coverage.yml), and the bounds that can't be certified yet, with why
-    (certificates/blocked.yml).
+    certificate is checked against. Also what's known to be missing or doubtful in its
+    bounds from the literature (literature/gaps.yml).
 
     Args:
         family: the family's ID, such as "ramsey" or "square-packing".
@@ -211,11 +210,7 @@ def get_family_guide(family: str) -> dict[str, Any]:
     spec = FAMILIES[family]
     statement = statement_path(family)
     notes = ROOT / "notes" / f"{family}.md"
-    # BaseLoader keeps dates as strings, so the result serializes as JSON.
-    coverage = yaml.load((ROOT / "literature" / "coverage.yml").read_text(), Loader=yaml.BaseLoader) or {}
-    blocked = yaml.load((ROOT / "certificates" / "blocked.yml").read_text(), Loader=yaml.BaseLoader) or []
-    constants, _ = load_data("constants")
-    constant_ids = {c for c, data in constants.items() if data["family"] == family}
+    gaps = yaml.safe_load((ROOT / "literature" / "gaps.yml").read_text()) or {}
     return {
         "family": family,
         "name": info.get("name"),
@@ -229,18 +224,14 @@ def get_family_guide(family: str) -> dict[str, Any]:
         "statement_path": str(statement.relative_to(ROOT)),
         "statement": statement.read_text() if statement.exists() else None,
         "notes_path": str(notes.relative_to(ROOT)) if notes.exists() else None,
-        "literature_review": coverage.get(family),
-        "blocked": [entry for entry in blocked if any(c in constant_ids for c in entry.get("constants", []))],
-        "blocked_note": "Current bounds that can't be certified yet, and why (certificates/blocked.yml). "
-                        "Skip these unless you can remove the obstacle itself.",
+        "literature_gaps": gaps.get(family, []),
     }
 
 
 @server.tool()
 def get_notes(family: str) -> dict[str, Any]:
-    """Get the search notes for a family: what other contributors have tried, what worked and
-    what didn't. Read them before starting a search, and update notes/<family>.md afterwards,
-    whether or not the search found anything (see notes/README.md).
+    """Get the search notes for a family: dead ends and pitfalls that other contributors have
+    found. Read them before starting a search. Adding to them is optional (see notes/README.md).
 
     Args:
         family: the family's ID, such as "ramsey", or "general" for notes across families.

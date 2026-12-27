@@ -12,6 +12,7 @@ Contributions are credited on the [contributions page](https://leapsinbounds.org
 | --- | --- |
 | `bounds/<family>.csv` | One row per bound in a constant's history, one file per family (or several small families, as in `other.csv`). |
 | `sources.yml` | Every source cited by a bound, keyed by an ID. |
+| `gaps.yml` | What's known to be missing or doubtful in each family's history (see [Gaps](#gaps)). |
 
 ## Adding bounds
 
@@ -76,30 +77,16 @@ Whatever the source, a maintainer may hold a bound back until it has a certifica
 
 A self-archived bound that comes with a witness that can be checked here is best submitted as a [certificate](../certificates/README.md) too, which the site then shows as its verified evidence.
 
-## Coverage
+## Gaps
 
-[`coverage.yml`](coverage.yml) records how thoroughly each family's history has been reviewed, so that later reviews can start where the last one stopped instead of searching from scratch:
+[`gaps.yml`](gaps.yml) lists what's known to be missing or doubtful in each family's history: sources that couldn't be read, original sources that weren't found, dates that couldn't be confirmed, and bounds left out, with why.
 
 ```yaml
 ramsey:
-  status: partial   # or complete
-  reviewed: 2026-11-15
-  sources: [ejc-ds1-small-ramsey-numbers, radziszowski-2025-slides]
-  gaps:
-  - "Abbott 1965, Giraud 1967 and Irving 1973 lack full references."
+- "Abbott 1965, Giraud 1967 and Irving 1973 lack full references."
 ```
 
-- `status`: `complete` if the review was finished: every improvement in the listed sources, up to the review date, is in the history with its original source where it could be found, apart from the listed gaps. Otherwise `partial`. It records that the search was done, so that the next review doesn't repeat it, not that every relevant source was found or read. Sources that couldn't be read go in `gaps`, and don't keep a review `partial` by themselves.
-- `reviewed`: when the literature was last searched. The next review only needs what appeared after this date, such as new arXiv preprints and new revisions of the listed sources.
-- `sources`: the surveys, tables and databases read through for the review, by their IDs in `sources.yml`.
-- `gaps`: what's known to be missing or doubtful, such as a source that couldn't be found or a date that couldn't be confirmed.
-
-Families that aren't listed haven't been reviewed. When you review a family, update its entry in the same pull request, including the gaps you found, and remove gaps you've filled. Mark a family `complete` only after checking the history against its sources, not just adding to it. To see which families most need a review, build the data and run:
-
-```bash
-python scripts/coverage.py                  # every family, most in need of work first
-python scripts/coverage.py --family ramsey  # one family's sources, gaps and uncertified bounds
-```
+If you come across a gap that you can't fill, add it, and if you fill one, remove it. There's nothing to update otherwise. A family that isn't listed has no recorded gaps, which doesn't mean that its history is complete.
 
 ## Credit
 
@@ -135,4 +122,4 @@ Some publishers serve bot checks, CAPTCHAs or paywalls to automated clients. Don
 - In an interactive session, give them the URL and what you need from it, such as "Table 1 of Lunnon 1968: stamp-folding counts and the date received". They can attach the PDF or page.
 - In an unattended run, add a line to `sources-inbox/requests.md` in your clone: the URL, the source's key or citation, and what you need. This folder is ignored by git. The person drops the files they download into the same folder, and the next session reads them from there.
 
-Until the source is read, leave out the bounds that would cite it. Keep the review `partial` while a request is waiting on the person. If they can't get a copy either, list the source as a gap in [`coverage.yml`](coverage.yml) and mark the review `complete`, since that's as far as the search can go.
+Until the source is read, leave out the bounds that would cite it. If the person can't get a copy either, list the source in [`gaps.yml`](gaps.yml).

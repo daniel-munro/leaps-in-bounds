@@ -30,7 +30,7 @@ MAX_BYTES = 10_000_000
 README = "https://github.com/daniel-munro/leaps-in-bounds/blob/main"
 CERTIFICATE_FILE = re.compile(r"certificates/([a-z0-9-]+)/[A-Za-z0-9][\w.+-]*\.(yml|txt|g6|s6|h4l|json|csv|py|xz|gz)")
 PROOF_FILE = re.compile(r"formal/LeapsInBounds/Proofs/(?:\w+/)*(?:\w+\.lean|LICENSE[\w.-]*)")
-LITERATURE_FILE = re.compile(r"literature/(?:bounds/[a-z0-9-]+\.csv|sources\.yml|coverage\.yml)")
+LITERATURE_FILE = re.compile(r"literature/(?:bounds/[a-z0-9-]+\.csv|sources\.yml|gaps\.yml)")
 NOTES_FILE = re.compile(r"notes/[a-z0-9-]+\.md")
 FAMILY_FILES = re.compile(r"constants/")
 MANIFEST = "certificates/verified.yml"
@@ -56,6 +56,9 @@ class Facts:
     # The certificates it adds or changes, by ID
     certificates: dict[str, dict[str, Any]] = field(default_factory=dict)
     files: list[str] = field(default_factory=list)
+    # Which of those are attested, so their evidence isn't checked here. A
+    # maintainer has to accept them, after the review (see decide.py).
+    attested: list[str] = field(default_factory=list)
     # Whether a maintainer has approved this version
     approved: bool = False
 
@@ -143,8 +146,6 @@ def check_paths(facts: Facts, changed: list[Change], base: pathlib.Path, merged:
             facts.add("hold", f"`{path}` is a link or a submodule, not an ordinary file.")
         elif path == MANIFEST:
             facts.add("ask", f"Please leave `{MANIFEST}` as it is on `main`: only a verification run writes it.")
-        elif path == "certificates/blocked.yml":
-            kinds.add("notes")
         elif (match := CERTIFICATE_FILE.fullmatch(path)) and (base / "certificates" / match[1]).is_dir():
             kinds.add("generator" if path.endswith(".py") else "witness")
         elif PROOF_FILE.fullmatch(path):
@@ -204,7 +205,7 @@ def check_certificates(
                   if not same_account(submitter(cert["submitted_by"], path)[1], author)]
     not_theirs += [c.path for c in changed if c.status != "A" and not is_certificate(c.path)
                    and c.path.startswith(("certificates/", "formal/"))
-                   and c.path not in (MANIFEST, "certificates/blocked.yml")]
+                   and c.path != MANIFEST]
     if not_theirs:
         facts.add("hold", f"It changes or removes evidence that's here already ({listing(not_theirs)}).", waivable=True)
 
@@ -220,7 +221,7 @@ def check_certificates(
     with open(base / "constants/families.yml") as file:
         families = yaml.load(file, Loader=yaml.CSafeLoader)
     in_range = constant_filter(get_constants(families), families)
-    outside, attested = [], []
+    outside = []
     today = datetime.datetime.now(datetime.timezone.utc).date()
     for cert_id, cert in certificates.items():
         constant = str(cert["constant"])
@@ -248,14 +249,11 @@ def check_certificates(
         if isinstance(evidence, dict) and "/" in str(evidence.get("file", "")):
             facts.add("ask", f"The witness file of `{cert_id}` should be in the same directory as the certificate.")
         if "attestation" in cert:
-            attested.append(cert_id)
+            facts.attested.append(cert_id)
         facts.certificates[cert_id] = {
             "constant": constant, "bound": cert["bound"], "value": str(cert["value"]), "kind": cert["kind"],
             "path": cert["path"],
         }
-    if attested:
-        facts.add("hold", f"It has attested certificates ({listing(attested)}), which a maintainer has to accept.",
-                  waivable=True)
     if outside:
         names = listing(sorted(set(outside)))
         everything = len(outside) == len(certificates) and not {"literature"} & set(facts.kinds)
