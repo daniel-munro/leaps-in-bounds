@@ -284,24 +284,22 @@
     hadamard-maxdet-33, hadamard-maxdet-35, hadamard-maxdet-37, hadamard-maxdet-39,
     hadamard-maxdet-43, hadamard-maxdet-45, hadamard-maxdet-47, hadamard-maxdet-49,
     hadamard-maxdet-51, hadamard-maxdet-53, hadamard-maxdet-55, hadamard-maxdet-57,
-    hadamard-maxdet-59, hadamard-maxdet-63, hadamard-maxdet-65, hadamard-maxdet-67,
-    hadamard-maxdet-69, hadamard-maxdet-71, hadamard-maxdet-73, hadamard-maxdet-75,
-    hadamard-maxdet-77, hadamard-maxdet-79, hadamard-maxdet-81, hadamard-maxdet-83,
-    hadamard-maxdet-87, hadamard-maxdet-89, hadamard-maxdet-91, hadamard-maxdet-93,
-    hadamard-maxdet-95, hadamard-maxdet-97, hadamard-maxdet-99, hadamard-maxdet-101,
-    hadamard-maxdet-103, hadamard-maxdet-105, hadamard-maxdet-107, hadamard-maxdet-109,
-    hadamard-maxdet-111, hadamard-maxdet-115, hadamard-maxdet-117, hadamard-maxdet-119]
+    hadamard-maxdet-59, hadamard-maxdet-63, hadamard-maxdet-67, hadamard-maxdet-71,
+    hadamard-maxdet-75, hadamard-maxdet-79, hadamard-maxdet-83, hadamard-maxdet-87,
+    hadamard-maxdet-91, hadamard-maxdet-95, hadamard-maxdet-99, hadamard-maxdet-103,
+    hadamard-maxdet-107, hadamard-maxdet-111, hadamard-maxdet-115, hadamard-maxdet-119]
   bound: upper
   reason: out-of-reach
   checked: 2026-12-27
   detail: >-
     Upper bounds need Lean proofs. Hadamard's bound (orders 1 and 2), order 3, the exact-integer
     Barba bounds (orders 5, 13, 25, 41, 61, 85 and 113) and the Ehlich–Wojtas bounds for
-    n ≡ 2 mod 4 (except order 22) are now certified in Lean (#910). The remaining bounds either
-    involve Ehlich's optimization over block structures for n ≡ 3 mod 4, irrational Barba bounds
-    for n ≡ 1 mod 4 (n ≥ 65), or exact values and Brent, Orrick, Osborn and Zimmermann's bounds
-    (orders 7, 9, 11, 15, 17, 19, 21, 22, and 29 to 57) from computer searches that rule out
-    candidate Gram matrices, which a Lean proof would have to reproduce.
+    n ≡ 2 mod 4 (except order 22) are now certified in Lean (#910), and the remaining Barba bounds
+    for n ≡ 1 mod 4 (n ≥ 65) can be certified directly via barba_upperBound. The remaining 40
+    bounds either involve Ehlich's optimization over block structures for n ≡ 3 mod 4, or exact
+    values and Brent, Orrick, Osborn and Zimmermann's bounds (orders 7, 9, 11, 15, 17, 19, 21, 22,
+    and 29 to 57) from computer searches that rule out candidate Gram matrices, which a Lean proof
+    would have to reproduce.
 
 - constants: [ramsey-multiplicity-4, ramsey-multiplicity-5, ramsey-multiplicity-6, ramsey-multiplicity-7]
   bound: upper
