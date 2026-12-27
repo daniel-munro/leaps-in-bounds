@@ -30,7 +30,7 @@ MAX_BYTES = 10_000_000
 README = "https://github.com/daniel-munro/leaps-in-bounds/blob/main"
 CERTIFICATE_FILE = re.compile(r"certificates/([a-z0-9-]+)/[A-Za-z0-9][\w.+-]*\.(yml|txt|g6|s6|h4l|json|csv|py|xz|gz)")
 PROOF_FILE = re.compile(r"formal/LeapsInBounds/Proofs/(?:\w+/)*(?:\w+\.lean|LICENSE[\w.-]*)")
-LITERATURE_FILE = re.compile(r"literature/(?:bounds/[a-z0-9-]+\.csv|sources\.yml|coverage\.yml)")
+LITERATURE_FILE = re.compile(r"literature/(?:bounds/[a-z0-9-]+\.csv|sources\.yml|gaps\.yml)")
 NOTES_FILE = re.compile(r"notes/[a-z0-9-]+\.md")
 FAMILY_FILES = re.compile(r"constants/")
 MANIFEST = "certificates/verified.yml"
@@ -146,8 +146,6 @@ def check_paths(facts: Facts, changed: list[Change], base: pathlib.Path, merged:
             facts.add("hold", f"`{path}` is a link or a submodule, not an ordinary file.")
         elif path == MANIFEST:
             facts.add("ask", f"Please leave `{MANIFEST}` as it is on `main`: only a verification run writes it.")
-        elif path == "certificates/blocked.yml":
-            kinds.add("notes")
         elif (match := CERTIFICATE_FILE.fullmatch(path)) and (base / "certificates" / match[1]).is_dir():
             kinds.add("generator" if path.endswith(".py") else "witness")
         elif PROOF_FILE.fullmatch(path):
@@ -207,7 +205,7 @@ def check_certificates(
                   if not same_account(submitter(cert["submitted_by"], path)[1], author)]
     not_theirs += [c.path for c in changed if c.status != "A" and not is_certificate(c.path)
                    and c.path.startswith(("certificates/", "formal/"))
-                   and c.path not in (MANIFEST, "certificates/blocked.yml")]
+                   and c.path != MANIFEST]
     if not_theirs:
         facts.add("hold", f"It changes or removes evidence that's here already ({listing(not_theirs)}).", waivable=True)
 

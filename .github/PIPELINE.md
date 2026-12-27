@@ -8,7 +8,7 @@ Contributors' pull requests are checked, reviewed and merged automatically where
 2. **Review.** Claude reads the change and any sources it cites, and decides whether to merge it, ask you for something, or leave it to the maintainer. It reviews attested certificates too, but only the maintainer can accept those.
 3. **Merging.** If all is well, it's merged. The site shows a certificate once its verification is recorded, usually within the hour.
 
-**What's handled automatically:** new certificates for constants the site already covers, bounds from the literature that meet the [rules on sources](../literature/README.md#which-sources-count), and notes on methods.
+**What's handled automatically:** new certificates for constants the site already covers, bounds from the literature that meet the [rules on sources](../literature/README.md#which-sources-count), and notes on dead ends and pitfalls.
 
 **What waits for the maintainer:** attested certificates, changes to someone else's evidence, new families or a wider range of constants, changes to the checkers or the site, sources that couldn't be read or are in doubt, and unusually large pull requests. For new families, start a [Discussion](https://github.com/daniel-munro/leaps-in-bounds/discussions) first.
 

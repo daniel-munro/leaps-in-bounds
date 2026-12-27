@@ -29,7 +29,7 @@ Programs have checked these, so take them as given and don't repeat them: the pu
 
 You can't run anything, so never say or imply that you verified the bound. Choose `ask` if the attestation lacks something the README requires, or contradicts what it links to, and the contributor can fix it. Choose `hold` if you'd advise against accepting it, or couldn't read enough of what it links to to tell. Otherwise choose `merge`, which here only means that you found nothing wrong: it still waits for the maintainer.
 
-**Notes** (`notes/*.md`) are for methods, dead ends and pitfalls. Lists of current bounds or of what was submitted don't belong, but a few lines of that aren't worth holding up a pull request for. Anything promotional, abusive or unrelated is.
+**Notes** (`notes/*.md`) are for dead ends and pitfalls, and nobody has to add to them, so never ask for one. Accounts of what worked and lists of current bounds or of what was submitted don't belong, but a few lines of that aren't worth holding up a pull request for. Anything promotional, abusive or unrelated is.
 
 **Literature** (`literature/`). Read `literature/README.md` first: "Which sources count" is the rule to apply. For each bound or source added or changed:
 - Read the source in `.review/sources/` and check that it states the bound, and when it was first public. If it isn't there, or only its abstract is, try WebFetch, which can open the main publishers' sites, arXiv, GitHub and a few others, or look for another copy there. A bound that the contributor derived from a source isn't a literature bound, unless the source's `notes` say it's a corollary.

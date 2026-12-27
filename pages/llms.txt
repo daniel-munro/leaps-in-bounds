@@ -16,7 +16,7 @@ It tracks {{ site.data.constants.size }} constants in {{ site.data.families.size
 - [Submitting certificates]({{ repo }}/certificates/README.md): the certificate format, and each family's witness format and formal statement
 - [Adding bounds from the literature]({{ repo }}/literature/README.md): how to add published bounds and their sources
 - [MCP server]({{ repo }}/scripts/mcp_server.py): a local stdio server, run in a clone of the repository, with tools to list targets, read a family's format, statement and notes, and check certificates
-- [Search notes]({{ repo }}/notes/README.md): what has been tried for each family, to read before searching and update after
+- [Search notes]({{ repo }}/notes/README.md): dead ends and pitfalls for each family, to read before searching
 
 ## Data
 

@@ -33,7 +33,6 @@ from certificates import (
     load_certificates,
     load_manifest,
 )
-from coverage import blocked_record, load_blocked, load_coverage
 from utils import Value, QuotedString, process_constant_images
 
 
@@ -489,21 +488,16 @@ def build_histories(constants: dict[str, dict[str, Any]]) -> None:
         del constant["update_records"]
 
 
-def find_unverified_bounds(
-    constants: Mapping[str, Mapping[str, Any]],
-    blocked: Mapping[tuple[str, str], Mapping[str, Any]],
-) -> list[dict[str, Any]]:
+def find_unverified_bounds(constants: Mapping[str, Mapping[str, Any]]) -> list[dict[str, Any]]:
     """List the current bounds whose best evidence isn't verified yet, for
     constants in families that accept certificates.
 
     Each entry gives the bound, its discovery and best evidence, the
     strongest verified bound if any, and whether a witness can certify it or
-    it needs a Lean proof, and why it can't be certified yet if that's
-    recorded in certificates/blocked.yml. Call after build_histories, before
-    the values are written out.
+    it needs a Lean proof. Call after build_histories, before the values are
+    written out.
     """
     unverified = []
-    listed = set()
     for constant_id, constant in constants.items():
         if not constant["certifiable"]:
             continue
@@ -530,13 +524,21 @@ def find_unverified_bounds(
                 "verified": verified.to_dict() if verified is not None else None,
                 "verified_certificate": constant[f"verified_{side}_certificate"],
                 "certify_with": "witness" if family.witness_bound == side else "lean",
-                "blocked": blocked_record(blocked, constant_id, side, event["date"]),
             })
-            listed.add((constant_id, side))
-    if obsolete := sorted(set(blocked) - listed):
-        print(f"Warning: certificates/blocked.yml lists {len(obsolete)} bounds that are verified "
-              f"or not current, and can be removed: {', '.join(f'{c} {s}' for c, s in obsolete)}")
     return unverified
+
+
+def check_gaps(families: Mapping[str, Any]) -> None:
+    """Check literature/gaps.yml: known families, each with a list of texts."""
+    path = pathlib.Path("literature/gaps.yml")
+    data = yaml.load(path.read_text(), Loader=yaml.CSafeLoader) or {}
+    if not isinstance(data, dict):
+        raise ValueError(f"{path}: must map family IDs to lists of gaps")
+    for family, gaps in data.items():
+        if family not in families:
+            raise ValueError(f"{path}: unknown family {family}")
+        if not isinstance(gaps, list) or not gaps or not all(isinstance(g, str) and g.strip() for g in gaps):
+            raise ValueError(f"{path}: {family}: must be a list of texts (put quotes around each one)")
 
 
 def find_open_targets(constants: Mapping[str, Mapping[str, Any]]) -> list[dict[str, Any]]:
@@ -960,8 +962,7 @@ def main() -> None:
             for field in data:
                 constants[constant_id][field] = data[field]
 
-    coverage = load_coverage(families, sources)
-    blocked = load_blocked(in_range)
+    check_gaps(families)
 
     certificates = load_certificates()
     out_of_range = [c for c in certificates.values() if not in_range(c["constant"])]
@@ -971,7 +972,7 @@ def main() -> None:
     attach_certificates(constants, certificates, load_manifest())
     build_histories(constants)
     with open("_data/unverified_bounds.yml", "w") as file:
-        yaml.dump(find_unverified_bounds(constants, blocked), file, sort_keys=False, Dumper=yaml.CDumper)
+        yaml.dump(find_unverified_bounds(constants), file, sort_keys=False, Dumper=yaml.CDumper)
     with open("_data/open_targets.yml", "w") as file:
         yaml.dump(find_open_targets(constants), file, sort_keys=False, Dumper=yaml.CDumper)
     certificate_rows = list_certificates(constants)
@@ -1006,10 +1007,6 @@ def main() -> None:
         family["page"] = f"/{'families' if family.get('parameters') else 'constants'}/{family_id}/"
         family["certifiable"] = family_id in FAMILIES
         family["stats"] = calculate_family_stats(family_id, constants)
-        review = coverage.get(family_id)
-        family["literature_review"] = (
-            {"status": review["status"], "reviewed": review["reviewed"]} if review else None
-        )
         notes = pathlib.Path("notes") / f"{family_id}.md"
         family["notes"] = str(notes) if notes.exists() else None
         family["certificate_format"] = certificate_format(family_id, readme) if family["certifiable"] else None

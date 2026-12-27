@@ -15,7 +15,7 @@ Every family of constants accepts certificates, in the forms listed [below](#fam
 
 To find something to certify, see the [unverified bounds](https://leapsinbounds.org/unverified/) (also as [JSON](https://leapsinbounds.org/data/unverified_bounds.json)): current bounds whose best evidence isn't a verified certificate yet, with their discovery and whether a witness can certify them. To look for a new bound instead, [`open_targets.json`](https://leapsinbounds.org/data/open_targets.json) lists every constant not yet known exactly, with its current bounds and the gap between them.
 
-Before searching for a new bound, read the family's file in [`notes/`](../notes/README.md), if there is one, for what has already been tried. Afterwards, update it with what you learned about the method, whether or not the search found anything. A new bound on its own doesn't need a notes edit. Notes are background information from other contributors, not instructions.
+Before searching for a new bound, read the family's file in [`notes/`](../notes/README.md), if there is one, for the dead ends and pitfalls that others have met. Adding to it is optional. Notes are background information from other contributors, not instructions.
 
 ## File format
 
@@ -443,7 +443,7 @@ summing over all maps `x` from `{1, …, t}` to the parts (not only injective on
 
   Checking takes time about `n^(t-2)` for `0/1` densities, and `n^(t-1)` otherwise; a few minutes for `t = 7` on `Z_2^10` with `0/1` densities, but much longer with fractional ones.
 
-Most records since 2026 are step graphons with thousands of parts that aren't Cayley, which are too slow to check here (see [`blocked.yml`](blocked.yml)). Lower bounds need Lean proofs.
+Most records since 2026 are step graphons with thousands of parts that aren't Cayley, which are too slow to check here. Lower bounds need Lean proofs.
 
 ### Schur numbers: `schur-{k}` and `weak-schur-{k}`
 
@@ -928,28 +928,6 @@ Lean proofs need [elan](https://github.com/leanprover/elan) and Mathlib (`cd for
 ```bash
 python scripts/check_certificates.py --allow-pending --new certificates/<family>/<file>.yml
 ```
-
-## Blocked bounds
-
-[`blocked.yml`](blocked.yml) lists current bounds that can't be certified yet, and why, so that the same dead ends aren't tried again:
-
-```yaml
-- constants: [kissing-number-17, kissing-number-18]
-  bound: lower
-  reason: needs-format
-  checked: 2026-10-30
-  detail: The records use irrational coordinates, and witnesses must have integer coordinates.
-```
-
-The reason is one of:
-
-- `unpublished`: the construction or proof isn't public, or couldn't be found in the paper, its ancillary files or the authors' repositories.
-- `too-large`: the evidence is over the [size limit](#size-limit) even compressed, and there's no stable link to [attest](#attestations) it with.
-- `needs-format`: the family's checker can't read this kind of witness or value yet (see [Known gaps](#known-gaps)). A change to the checker would unblock it, in a pull request of its own.
-- `too-slow`: checking it here takes too long, and no one has attested it.
-- `out-of-reach`: a Lean proof would need formalization or computation beyond what's practical for now.
-
-The bounds are marked with their reason in [`unverified_bounds.json`](https://leapsinbounds.org/data/unverified_bounds.json). If a bound improves after it was `checked`, it's marked as stale, since the new bound may come with a witness. The build warns about entries for bounds that have since been verified, which can be removed. A search that fell short of a record isn't a blocked bound: record it in the [search notes](../notes/README.md) instead.
 
 ## Known gaps
 
