@@ -393,6 +393,8 @@ The clique search is much faster when it can use a symmetry of the graph, which 
 
 Any vertices after the first `m` can be joined in any way, but each one adds a search, as does each block, so symmetry helps most when there are few of both. The checker searches the whole graph instead when that looks faster. If a graph has such a symmetry under another numbering, renumber it, with the extra vertices last.
 
+For graphs of 100 vertices or more, the search is done by a C++ program, [`clique_search.cpp`](../scripts/certificates/clique_search.cpp), which the checker compiles when it needs it. That takes a C++ compiler, such as GCC or Clang. Without one, the checker does the same search in Python, which gives the same answer but is much slower.
+
 ### Three-color Ramsey numbers: `three-color-ramsey-{r}-{s}-{t}`
 
 Formal statements are in [`formal/LeapsInBounds/Statements/ThreeColorRamsey.lean`](../formal/LeapsInBounds/Statements/ThreeColorRamsey.lean), where an edge coloring of `K_n` is a function `c : Fin n → Fin n → Fin 3`, with `c a b` the color of the edge between `a < b`:

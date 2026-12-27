@@ -4,6 +4,7 @@ from typing import Any, Iterator, Mapping
 
 import numpy as np
 
+from .compiled import clique_search_program, find_clique
 from .errors import CertificateError
 from .witness import read_witness_data, witness_lines
 
@@ -179,17 +180,33 @@ def complement(adj: list[int]) -> list[int]:
 
 
 def has_clique(adj: list[int], k: int) -> bool:
-    """Check whether a graph has a clique with k vertices."""
+    """Check whether a graph has a clique with k vertices. Large graphs are
+    searched by a compiled program if there's a C++ compiler (see
+    compiled.py), which looks for the same cliques in the same way."""
+    if k <= 0:
+        return True
+    searches = clique_searches(adj, k)
+    if len(adj) >= MIN_COMPILED_VERTICES and (program := clique_search_program()):
+        return find_clique(program, list(searches))
+    return any(clique_search(graph, (1 << len(graph)) - 1, needed) for graph, needed in searches)
+
+
+# Smaller graphs mostly take less time in Python than compiling the program
+MIN_COMPILED_VERTICES = 100
+
+
+def clique_searches(adj: list[int], k: int) -> Iterator[tuple[list[int], int]]:
+    """Graphs, each with a size of clique to look for, one of which has such a
+    clique exactly when the graph has a k-clique, for k at least 1."""
     for candidates, needed in clique_roots(adj, k):
-        if candidates.bit_count() < needed:
-            continue
-        # Renumbering the vertices gives an isomorphic graph, with the same
-        # cliques, in which the colouring bound prunes more of the search
-        graph = induced_subgraph(adj, candidates)
-        graph = relabel(graph, degeneracy_order(graph))
-        if clique_search(graph, (1 << len(graph)) - 1, needed):
-            return True
-    return False
+        if needed == 0:
+            # A single vertex is a clique, whether or not it has neighbours
+            yield [0], 1
+        elif candidates.bit_count() >= needed:
+            # Renumbering the vertices gives an isomorphic graph, with the same
+            # cliques, in which the colouring bound prunes more of the search
+            graph = induced_subgraph(adj, candidates)
+            yield relabel(graph, degeneracy_order(graph)), needed
 
 
 def degeneracy_order(adj: list[int]) -> list[int]:
@@ -221,9 +238,9 @@ def induced_subgraph(adj: list[int], vertices: int) -> list[int]:
 
 def clique_roots(adj: list[int], k: int) -> list[tuple[int, int]]:
     """Searches, as (candidates, needed) pairs, that between them find a
-    k-clique if the graph has one: either one search of the whole graph, or
-    several that use a rotation of its first vertices (see find_rotation),
-    whichever looks faster.
+    k-clique, for k at least 1, if the graph has one: either one search of the
+    whole graph, or several that use a rotation of its first vertices (see
+    find_rotation), whichever looks faster.
 
     With a rotation, take a clique within the rotated vertices, and the first
     block it meets. Rotating moves it to one that contains that block's first
@@ -233,8 +250,6 @@ def clique_roots(adj: list[int], k: int) -> list[tuple[int, int]]:
     vertex's earlier neighbours.
     """
     n = len(adj)
-    if k <= 0:
-        return [(0, 0)]
     size, rotated = find_rotation(adj)
     roots = [adj[v] & ((1 << rotated) - (1 << v)) for v in range(0, rotated, size)]
     roots += [adj[v] & ((1 << v) - 1) for v in range(rotated, n)]
