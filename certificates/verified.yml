@@ -26890,6 +26890,11 @@ ramsey-6-15-lower-401:
   checker: 8aa9b1b4d5a8892de91c04189ba3679496b07a43
   verified_by: daniel-munro
   date: '2026-12-03'
+ramsey-6-15-lower-413:
+  sha256: 25ecbf5b34b2188067cd46c546ef3627306b9056c781f094f8abd33452154a6f
+  checker: 4bbb2520b6bdf0b8351c0db5f8c3abef1db20897
+  verified_by: daniel-munro
+  date: '2026-12-27'
 ramsey-6-15-lower-413-lean:
   sha256: 9516334e1a5db2e9dabc6729136aef1e051a7ececb87a6a6bcc7d7686fc93299
   checker: 2dd40167218709f66eb5ec83d530f787a456d2ab
@@ -27227,6 +27232,11 @@ ramsey-8-15-lower-563:
   checker: 5af057d28c18484643637ed3cb84d61047407389
   verified_by: daniel-munro
   date: '2026-11-11'
+ramsey-8-15-lower-617:
+  sha256: ac7c68df43a8b15fd6523ebc3bb9b4a084c49c1801dfa6cf4e10401ac0dee66b
+  checker: 4bbb2520b6bdf0b8351c0db5f8c3abef1db20897
+  verified_by: daniel-munro
+  date: '2026-12-27'
 ramsey-8-15-upper-104107:
   sha256: c6fccf3faa90d5019decf8d794c4fdf70ba257b75b028bdcad91a064424a9bbb
   checker: 5af057d28c18484643637ed3cb84d61047407389
@@ -27318,6 +27328,11 @@ ramsey-9-12-lower-563:
   checker: 5af057d28c18484643637ed3cb84d61047407389
   verified_by: daniel-munro
   date: '2026-11-11'
+ramsey-9-12-lower-729:
+  sha256: 1f8ed6ae26c0f428a34056f526a09b75edf7d17c45b3b3b013282e9eca13c46c
+  checker: 4bbb2520b6bdf0b8351c0db5f8c3abef1db20897
+  verified_by: daniel-munro
+  date: '2026-12-27'
 ramsey-9-12-upper-66967:
   sha256: 2077dc4fce7aa4d9a5c3fd50762ce92d51bd86a0bd2085bc7540e693ec6da646
   checker: 5af057d28c18484643637ed3cb84d61047407389
@@ -27328,6 +27343,11 @@ ramsey-9-13-lower-563:
   checker: 5af057d28c18484643637ed3cb84d61047407389
   verified_by: daniel-munro
   date: '2026-11-11'
+ramsey-9-13-lower-809:
+  sha256: fdff49df17dedb4c51c5e6387804ae4dd7159e9bf7c7c00b4f2d827b28cfa5f8
+  checker: 4bbb2520b6bdf0b8351c0db5f8c3abef1db20897
+  verified_by: daniel-munro
+  date: '2026-12-27'
 ramsey-9-13-upper-111838:
   sha256: a65e2369d1e01c31eaba58e671452bd29830e5d31acc8454aa6914958a74a47b
   checker: 5af057d28c18484643637ed3cb84d61047407389
@@ -34076,6 +34096,11 @@ three-color-ramsey-4-5-9-upper-24795:
   verified_by: github-actions[bot]
   date: '2026-12-26'
   run: https://github.com/daniel-munro/leaps-in-bounds/actions/runs/51960191724
+three-color-ramsey-4-6-10-lower-1393:
+  sha256: c9650ba5610242e96232df87fb9c79ff56a98010ad4cdfe6f9916e8e9564f821
+  checker: 4bbb2520b6bdf0b8351c0db5f8c3abef1db20897
+  verified_by: daniel-munro
+  date: '2026-12-27'
 three-color-ramsey-4-6-10-upper-109255:
   sha256: ca73040b9d5dbdce3a60999d83a51c6994aa4691c2cf5d71aa39446139214b2a
   checker: b45bdd072d2621d02fac2d7f3523a9cbc5388013
@@ -34160,6 +34185,11 @@ three-color-ramsey-4-6-9-upper-78773:
   verified_by: github-actions[bot]
   date: '2026-12-26'
   run: https://github.com/daniel-munro/leaps-in-bounds/actions/runs/51960191724
+three-color-ramsey-4-7-10-lower-1873:
+  sha256: f957f0f63a7f32de32595a159b17a727bc69e01af45ab252dada3f2991cb96c3
+  checker: 4bbb2520b6bdf0b8351c0db5f8c3abef1db20897
+  verified_by: daniel-munro
+  date: '2026-12-27'
 three-color-ramsey-4-7-10-upper-312113:
   sha256: cb9b772b6f056bbca191324f6698e3e9a4fb6815ef6eb5574a02422018747a90
   checker: b45bdd072d2621d02fac2d7f3523a9cbc5388013
