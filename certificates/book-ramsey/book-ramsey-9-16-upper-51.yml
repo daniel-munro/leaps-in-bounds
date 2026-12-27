@@ -1,0 +1,42 @@
+constant: book-ramsey-9-16
+bound: upper
+value: 51
+kind: lean
+lean:
+  url: "https://github.com/hamiltoneyeinc/book-ramsey-9-16-exact-lean/blob/20ef84bfd42b7f26aac4ced92fac50b8b4839c1a/LeapsInBounds/Proofs/BookRamsey916/Upper51.lean"
+  theorem: LeapsInBounds.Proofs.BookRamsey916.upper51_mathlib
+attestation:
+  by: hamiltoneyeinc
+  checker: https://github.com/hamiltoneyeinc/book-ramsey-9-16-exact-lean/blob/20ef84bfd42b7f26aac4ced92fac50b8b4839c1a/scripts/check_lean.lean
+  evidence: "https://github.com/hamiltoneyeinc/book-ramsey-9-16-exact-lean/blob/20ef84bfd42b7f26aac4ced92fac50b8b4839c1a/replays/book-ramsey-9-16.json"
+  command: lake exe cache get && lake build --wfail && python3 -B replays/check.py
+  notes: >-
+    Run from the pinned proof checkout on Lean 4.36.0 using the unmodified upstream
+    serial checker scripts/check_lean.lean from daniel-munro/leaps-in-bounds commit
+    f628f7cbddbf4679ccc87c8d48f2a3059a675995 (SHA-256
+    671b5b0594e0d254be960607d185eff8048f878e5aa616d1b549fec0649978dd).
+    All 1,493 modules build with 0 warnings under lake build --wfail and pass
+    1,493/1,493 separate single-module lake env leanchecker replays, using only
+    propext, Classical.choice, and Quot.sound. The two upper-bound theorems
+    (Upper51.upper and Upper51.upper51_mathlib) and StatementCheck.statement passed
+    at 51 (returning literal {} in the positive-only pass in 5816.0 s / 11.35 GiB
+    peak RSS, 0 swaps), and the full six-control replay accepted all three controls
+    at 51 while rejecting all three at 50 with exact type mismatches in 5854.0
+    seconds (11.35 GiB peak RSS, 0 swaps). See replays/author-result.json at the
+    evidence commit.
+submitted_by:
+  github: hamiltoneyeinc
+  name: Christopher Hamilton
+date: "2026-12-27"
+source: hamilton-2026-book-ramsey-9-16
+notes: >-
+  BookRamsey916.upper51_mathlib states the upper bound directly in Mathlib
+  predicates on SimpleGraph (Fin 51) and Finset.card, matching BookRamsey916.upper.
+  StatementCheck.lean defines statementMatch (m n size : Nat) and proves
+  equivalence to UpperBound 9 16 51 by Iff.rfl. Together with the existing
+  strongly regular (50, 21, 8, 9) avoiding graph of Maksimovic (2018) recorded in
+  book-ramsey-9-16-lower-51.yml (submitted by Ruslan Varfolomeev), this
+  establishes the exact value R(B_9, B_16) = 51. The companion preprint is
+  available at https://doi.org/10.5281/zenodo.25694288.
+  Found and formalised with AI agents under the direction of the submitter, who
+  ran the verification checks.

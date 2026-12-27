@@ -12715,3 +12715,9 @@ sitjar-2026-12:
   doi: "https://doi.org/10.5281/zenodo.25207252"
   notes: "Unrefereed preprint, version 1.0. Theorem A: no graph of maximum degree d >= 4, diameter 3 and defect 2, proved by hand, with a second, computer-assisted proof for d <= 58 (Theorem 9.1). Theorem B (computer-assisted): no defect 3 for d >= 4 other than 12. Corollary E: N(d,3) <= M(d,3) - 4 for every d >= 4 other than 12, and further improvements. These bounds aren't in the history, since they are self-archived and have no certificate here. Its method, integer eigenvalue counts with linear-programming certificates (Sections 8 and 9), is the one used by the DegreeDiameterWindow certificates."
   added_by: calderaprime
+
+hamilton-2026-book-ramsey-9-16:
+  string: "C. Hamilton, Exact Book Ramsey Number R(B_9, B_16) = 51 via Projected Eigenlattice Determinants, Six-Vertex Flags, and Lean 4 Verification, Zenodo."
+  date: "2026-12-27"
+  doi: "https://doi.org/10.5281/zenodo.25694288"
+  added_by: hamiltoneyeinc
