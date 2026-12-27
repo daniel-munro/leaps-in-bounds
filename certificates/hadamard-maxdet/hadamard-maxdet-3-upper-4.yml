@@ -1,0 +1,11 @@
+constant: hadamard-maxdet-3
+bound: upper
+value: 4
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.HadamardMaxdetUpper
+  theorem: LeapsInBounds.Proofs.HadamardMaxdetUpper.upper_3
+submitted_by: pinetail-a
+date: 2026-12-27
+source: williamson-1946
+notes: "Barba's bound ((det M)^2 <= 20) combined with 4 | det M for 3x3 ±1 matrices. Pure-kernel Lean 4 formalization (no native_decide), built with AI agent Antigravity."

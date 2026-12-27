@@ -1,0 +1,11 @@
+constant: hadamard-maxdet-82
+bound: upper
+value: 2153349353171563714104167437654158213120000000000000000000000000000000000000000
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.HadamardMaxdetUpper
+  theorem: LeapsInBounds.Proofs.HadamardMaxdetUpper.upper_82
+submitted_by: pinetail-a
+date: 2026-12-27
+source: ehlich-1964a
+notes: "Ehlich-Wojtas bound (1964) |det M| <= (2n - 2)(n - 2)^((n - 2)/2) for n = 82 ≡ 2 (mod 4), proved via row-parity partition, Fischer's inequality, and the unified spectral bound. Pure-kernel Lean 4 formalization (no native_decide), built with AI agent Antigravity."

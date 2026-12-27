@@ -1,0 +1,11 @@
+constant: hadamard-maxdet-106
+bound: upper
+value: 161418362854026917829729576111220940323266386614855253348662363998926541839036766239515503509141317862031360
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.HadamardMaxdetUpper
+  theorem: LeapsInBounds.Proofs.HadamardMaxdetUpper.upper_106
+submitted_by: pinetail-a
+date: 2026-12-27
+source: ehlich-1964a
+notes: "Ehlich-Wojtas bound (1964) |det M| <= (2n - 2)(n - 2)^((n - 2)/2) for n = 106 ≡ 2 (mod 4), proved via row-parity partition, Fischer's inequality, and the unified spectral bound. Pure-kernel Lean 4 formalization (no native_decide), built with AI agent Antigravity."
