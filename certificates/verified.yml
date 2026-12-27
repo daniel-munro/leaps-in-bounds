@@ -5369,6 +5369,12 @@ book-ramsey-7-13-lower-41:
   checker: b415826d303c2ae8d7ccc34b6fdaf8ea38ac8f4d
   verified_by: daniel-munro
   date: '2026-12-19'
+book-ramsey-7-13-upper-41:
+  sha256: c521ddd2472cddbc20e1507138d334aa138d9bf9c2373d01913ca582e8fc8711
+  checker: 32eaa539b753c3103d6d06955a8b43cabb7640a6
+  verified_by: github-actions[bot]
+  date: '2026-12-27'
+  run: https://github.com/daniel-munro/leaps-in-bounds/actions/runs/52030955270
 book-ramsey-7-13-upper-42:
   sha256: 17ed73efd9b4ff751a9e24031c6873a5f3d1a3407665bbced7c2c947161ce40a
   checker: dad25202bedcc007b55dd8eae18e68f910b764e1
