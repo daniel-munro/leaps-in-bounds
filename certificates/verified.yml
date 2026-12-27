@@ -14989,6 +14989,12 @@ degree-diameter-10-2-upper-101:
   checker: 5af057d28c18484643637ed3cb84d61047407389
   verified_by: daniel-munro
   date: '2026-11-11'
+degree-diameter-10-2-upper-98:
+  sha256: f8af14f997b827ff5483caba7fbeb96bcc10904ca99be354bfeb167663bc8645
+  checker: 77e7b3ac4386ab8cccb7cbe18a614688f225b316
+  verified_by: github-actions[bot]
+  date: '2026-12-27'
+  run: https://github.com/daniel-munro/leaps-in-bounds/actions/runs/52172913957
 degree-diameter-10-2-upper-99:
   sha256: a58f6dc5e5acdedc1542bad5be9b7133c5c21b34c7e870779c285dbb76240601
   checker: 2a4b388b32598221f45a49e60d58513110c2dc1f
@@ -15221,6 +15227,12 @@ degree-diameter-11-2-lower-98:
   checker: 0c795a5fe43ff18c5c0e79e8fa9f596ff5a4b746
   verified_by: daniel-munro
   date: '2026-11-08'
+degree-diameter-11-2-upper-118:
+  sha256: 8ebac80aa1a7fa1d67c9fb27c397d56fae12656eb9f9a05f912d7eb266f5c243
+  checker: 77e7b3ac4386ab8cccb7cbe18a614688f225b316
+  verified_by: github-actions[bot]
+  date: '2026-12-27'
+  run: https://github.com/daniel-munro/leaps-in-bounds/actions/runs/52172913957
 degree-diameter-11-2-upper-120:
   sha256: 8a67566d617f3cefb84a773a58d0e26a6507c63bc592d286f6875e585719f2e5
   checker: 2a4b388b32598221f45a49e60d58513110c2dc1f
@@ -15463,6 +15475,12 @@ degree-diameter-12-2-lower-133:
   checker: 0c795a5fe43ff18c5c0e79e8fa9f596ff5a4b746
   verified_by: daniel-munro
   date: '2026-11-08'
+degree-diameter-12-2-upper-142:
+  sha256: ddb97f76696fc94156f718e619e83a003846f76c2798eb24a754f1358d7e0cb4
+  checker: 77e7b3ac4386ab8cccb7cbe18a614688f225b316
+  verified_by: github-actions[bot]
+  date: '2026-12-27'
+  run: https://github.com/daniel-munro/leaps-in-bounds/actions/runs/52172913957
 degree-diameter-12-2-upper-143:
   sha256: 4aa439e930b8aad8bdc9bc5cc27cf1035979e67fbd22bd7b6ff4d193cdfa83bf
   checker: 2a4b388b32598221f45a49e60d58513110c2dc1f
@@ -15673,6 +15691,12 @@ degree-diameter-13-2-lower-162:
   checker: 0c795a5fe43ff18c5c0e79e8fa9f596ff5a4b746
   verified_by: daniel-munro
   date: '2026-11-08'
+degree-diameter-13-2-upper-166:
+  sha256: ce8dc7222032375d719723363ea6ab06ff88a8fedbea42002913dc374392fd7c
+  checker: 77e7b3ac4386ab8cccb7cbe18a614688f225b316
+  verified_by: github-actions[bot]
+  date: '2026-12-27'
+  run: https://github.com/daniel-munro/leaps-in-bounds/actions/runs/52172913957
 degree-diameter-13-2-upper-168:
   sha256: 974dcab4320b2cf7ad6c6fd9f083b142bb41640a21989be985e144c939b6a602
   checker: 2a4b388b32598221f45a49e60d58513110c2dc1f
@@ -15913,6 +15937,12 @@ degree-diameter-14-2-lower-183:
   checker: 0c795a5fe43ff18c5c0e79e8fa9f596ff5a4b746
   verified_by: daniel-munro
   date: '2026-11-08'
+degree-diameter-14-2-upper-194:
+  sha256: b5ee5a1c060e37bb0e5af32ee1b636282dc6da0f0e0114ca2b5132d318f86e60
+  checker: 77e7b3ac4386ab8cccb7cbe18a614688f225b316
+  verified_by: github-actions[bot]
+  date: '2026-12-27'
+  run: https://github.com/daniel-munro/leaps-in-bounds/actions/runs/52172913957
 degree-diameter-14-2-upper-195:
   sha256: 4db49892dd4bb4ade11caf7055066f38c0ce3338d1b203aac2a2655a5b84fd43
   checker: a8a638b18130472f0e31456f5784b331197356f2
@@ -16119,6 +16149,12 @@ degree-diameter-15-2-lower-190:
   checker: 87539d40b795e76fec6ade609f9ca099b926dac9
   verified_by: daniel-munro
   date: '2026-11-14'
+degree-diameter-15-2-upper-222:
+  sha256: de6338f8ae7dac12f4ebd9deba9ec31eafb8886d4e220d3a231f63c98b85de6b
+  checker: 77e7b3ac4386ab8cccb7cbe18a614688f225b316
+  verified_by: github-actions[bot]
+  date: '2026-12-27'
+  run: https://github.com/daniel-munro/leaps-in-bounds/actions/runs/52172913957
 degree-diameter-15-2-upper-224:
   sha256: 8694e756ff9d33a0203b616efbf2677d3dcf2fea3295d3a39eeb59cd320ab26f
   checker: 2a4b388b32598221f45a49e60d58513110c2dc1f
@@ -16344,6 +16380,12 @@ degree-diameter-16-2-lower-216:
   checker: 87539d40b795e76fec6ade609f9ca099b926dac9
   verified_by: daniel-munro
   date: '2026-11-14'
+degree-diameter-16-2-upper-254:
+  sha256: 4ae25aef5e212feb81f162b2fe31a8ce8ca909581b59a3442541a8c77559aabd
+  checker: 77e7b3ac4386ab8cccb7cbe18a614688f225b316
+  verified_by: github-actions[bot]
+  date: '2026-12-27'
+  run: https://github.com/daniel-munro/leaps-in-bounds/actions/runs/52172913957
 degree-diameter-16-2-upper-255:
   sha256: 140764ce19babba140c548661747d4e21375f2fa54cabc1ab4895bd7d5d02f27
   checker: 2a4b388b32598221f45a49e60d58513110c2dc1f
@@ -16550,6 +16592,12 @@ degree-diameter-17-2-lower-274:
   checker: 0c795a5fe43ff18c5c0e79e8fa9f596ff5a4b746
   verified_by: daniel-munro
   date: '2026-11-08'
+degree-diameter-17-2-upper-286:
+  sha256: a9780821f1902cb9a552c1cd7eed97c82b586071dc745c26289049351d6d2bd8
+  checker: 77e7b3ac4386ab8cccb7cbe18a614688f225b316
+  verified_by: github-actions[bot]
+  date: '2026-12-27'
+  run: https://github.com/daniel-munro/leaps-in-bounds/actions/runs/52172913957
 degree-diameter-17-2-upper-288:
   sha256: 5b1692223025f779348c7681ac0a6bb7b0e591afaf3187ffc215e6a0473420b5
   checker: 2a4b388b32598221f45a49e60d58513110c2dc1f
@@ -16795,6 +16843,12 @@ degree-diameter-18-2-lower-307:
   checker: 0c795a5fe43ff18c5c0e79e8fa9f596ff5a4b746
   verified_by: daniel-munro
   date: '2026-11-08'
+degree-diameter-18-2-upper-322:
+  sha256: 0293f3da0c35c39c672c1b2a41b1cc400071206f660844cfa3277d9e235f5ed8
+  checker: 77e7b3ac4386ab8cccb7cbe18a614688f225b316
+  verified_by: github-actions[bot]
+  date: '2026-12-27'
+  run: https://github.com/daniel-munro/leaps-in-bounds/actions/runs/52172913957
 degree-diameter-18-2-upper-323:
   sha256: dc26cf16c199f5acf31ad9a2a3d78c476b3d268857609dae8b92e104e6659765
   checker: 2a4b388b32598221f45a49e60d58513110c2dc1f
@@ -17031,6 +17085,12 @@ degree-diameter-19-2-lower-338:
   checker: 0c795a5fe43ff18c5c0e79e8fa9f596ff5a4b746
   verified_by: daniel-munro
   date: '2026-11-08'
+degree-diameter-19-2-upper-358:
+  sha256: fc59a6e0b4b3d5097ad8655fef68778e8b57c6634e69d7fc6fcbc828f0c27a80
+  checker: 77e7b3ac4386ab8cccb7cbe18a614688f225b316
+  verified_by: github-actions[bot]
+  date: '2026-12-27'
+  run: https://github.com/daniel-munro/leaps-in-bounds/actions/runs/52172913957
 degree-diameter-19-2-upper-360:
   sha256: a7334125191e8eb56ddb2c59b8c5cfd59bcd600bdaab287016d1703f62398e5d
   checker: a8a638b18130472f0e31456f5784b331197356f2
@@ -17276,6 +17336,12 @@ degree-diameter-20-2-lower-381:
   checker: 0c795a5fe43ff18c5c0e79e8fa9f596ff5a4b746
   verified_by: daniel-munro
   date: '2026-11-08'
+degree-diameter-20-2-upper-398:
+  sha256: a29ab597de16781f3b83304f2e422b2917dab61eefbcfbb9a46c20e0bf583766
+  checker: 77e7b3ac4386ab8cccb7cbe18a614688f225b316
+  verified_by: github-actions[bot]
+  date: '2026-12-27'
+  run: https://github.com/daniel-munro/leaps-in-bounds/actions/runs/52172913957
 degree-diameter-20-2-upper-399:
   sha256: b83010953886fae75af20fcfb38d9b80e8cd557aba1a93f110f27aa6906a0220
   checker: 2a4b388b32598221f45a49e60d58513110c2dc1f
@@ -18563,6 +18629,12 @@ degree-diameter-8-2-lower-57:
   checker: 0c795a5fe43ff18c5c0e79e8fa9f596ff5a4b746
   verified_by: daniel-munro
   date: '2026-11-08'
+degree-diameter-8-2-upper-62:
+  sha256: 7f123d9395098b3e56d3a5c74779ffe15d12d543cb67ae8416d85d4a205bd305
+  checker: 77e7b3ac4386ab8cccb7cbe18a614688f225b316
+  verified_by: github-actions[bot]
+  date: '2026-12-27'
+  run: https://github.com/daniel-munro/leaps-in-bounds/actions/runs/52172913957
 degree-diameter-8-2-upper-63:
   sha256: 1c584086b9ae6d35861ededed31e6419a29bebe4c0346c94e25d7705e4173ed6
   checker: 2a4b388b32598221f45a49e60d58513110c2dc1f
@@ -18786,6 +18858,12 @@ degree-diameter-9-2-lower-74:
   checker: 0c795a5fe43ff18c5c0e79e8fa9f596ff5a4b746
   verified_by: daniel-munro
   date: '2026-11-08'
+degree-diameter-9-2-upper-78:
+  sha256: 1ee7639dc6b8e2216b6fe1154fed569992c6f41f359dc848c63e138d7e6cf9e2
+  checker: 77e7b3ac4386ab8cccb7cbe18a614688f225b316
+  verified_by: github-actions[bot]
+  date: '2026-12-27'
+  run: https://github.com/daniel-munro/leaps-in-bounds/actions/runs/52172913957
 degree-diameter-9-2-upper-80:
   sha256: e741c7448b2c1e5d7a18f483349019c8963c35a249cc4bdec3a84dce6201d8bf
   checker: a8a638b18130472f0e31456f5784b331197356f2
