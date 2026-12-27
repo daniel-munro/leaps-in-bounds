@@ -20492,6 +20492,12 @@ heilbronn-square-10-upper-1over11:
   checker: 3af95fe3768699d44676c79c8b82c02884772d40
   verified_by: daniel-munro
   date: '2026-12-07'
+heilbronn-square-10-upper-2over23:
+  sha256: 53363b6fe61495a7e460d945473b11c65eb0c93abb6992d6a4feb5f933f69813
+  checker: 4ed82d2c9f9424c914f18add6e9ba1e7bb823314
+  verified_by: github-actions[bot]
+  date: '2026-12-27'
+  run: https://github.com/daniel-munro/leaps-in-bounds/actions/runs/52045855164
 heilbronn-square-11-lower-1over27:
   sha256: 3c524f2de585cd548e8e4531b1e8ec634596bcef2657d2c5beb374c5ecb26739
   checker: f151b8e99f1d23cf148ad6534f2b946508bdff6a
@@ -20507,11 +20513,23 @@ heilbronn-square-11-upper-1over13:
   checker: 3af95fe3768699d44676c79c8b82c02884772d40
   verified_by: daniel-munro
   date: '2026-12-07'
+heilbronn-square-11-upper-5over66:
+  sha256: bec4e12c00534b2568858aaaf0f2fbf8418edc8b5cc9a2cdcaad57177fc5554c
+  checker: 4ed82d2c9f9424c914f18add6e9ba1e7bb823314
+  verified_by: github-actions[bot]
+  date: '2026-12-27'
+  run: https://github.com/daniel-munro/leaps-in-bounds/actions/runs/52045855164
 heilbronn-square-12-lower-0p03259885869:
   sha256: c8ee015954574a1ba091ae7ab825d3205dda82760e96e7c5d5e4908800f81496
   checker: f151b8e99f1d23cf148ad6534f2b946508bdff6a
   verified_by: daniel-munro
   date: '2026-11-21'
+heilbronn-square-12-upper-10over151:
+  sha256: 382356e5d57d0d308d9a58ab4fd65a0f680aabcd03e029a3b4c9486b02c89b9b
+  checker: 4ed82d2c9f9424c914f18add6e9ba1e7bb823314
+  verified_by: github-actions[bot]
+  date: '2026-12-27'
+  run: https://github.com/daniel-munro/leaps-in-bounds/actions/runs/52045855164
 heilbronn-square-12-upper-1over15:
   sha256: 0f2a64aa51d333a6ba5dbbaaf30a9e49b0bf1d535f90cc34be6d4568e709e99b
   checker: 3af95fe3768699d44676c79c8b82c02884772d40
@@ -20537,11 +20555,23 @@ heilbronn-square-13-upper-1over16:
   checker: 3af95fe3768699d44676c79c8b82c02884772d40
   verified_by: daniel-munro
   date: '2026-12-07'
+heilbronn-square-13-upper-1over17:
+  sha256: 8d0ddd1eac4d84bfb2acf721e87f880a2ed246a98a129eb34061bdd7bdae9c3b
+  checker: 4ed82d2c9f9424c914f18add6e9ba1e7bb823314
+  verified_by: github-actions[bot]
+  date: '2026-12-27'
+  run: https://github.com/daniel-munro/leaps-in-bounds/actions/runs/52045855164
 heilbronn-square-14-lower-0p02430397962:
   sha256: a6af755fe1912403800efc3f2bd4a5f47e1e784abf5626ef2088ead6bbc4b99e
   checker: f151b8e99f1d23cf148ad6534f2b946508bdff6a
   verified_by: daniel-munro
   date: '2026-11-21'
+heilbronn-square-14-upper-10over187:
+  sha256: 08cb3e6e3e027793f1071d1ce76233d45bdb3f32d3f78b1cfde51a1ff581d756
+  checker: 4ed82d2c9f9424c914f18add6e9ba1e7bb823314
+  verified_by: github-actions[bot]
+  date: '2026-12-27'
+  run: https://github.com/daniel-munro/leaps-in-bounds/actions/runs/52045855164
 heilbronn-square-14-upper-1over18:
   sha256: e63eaa65cfcd56941b9a8d74286ec7fb19e81af64b495b581c5cb1823aa52165
   checker: 3af95fe3768699d44676c79c8b82c02884772d40
@@ -20567,11 +20597,23 @@ heilbronn-square-15-upper-1over20:
   checker: 3af95fe3768699d44676c79c8b82c02884772d40
   verified_by: daniel-munro
   date: '2026-12-07'
+heilbronn-square-15-upper-2over41:
+  sha256: ea9d544d181eddf43e552c19a047ccbf657b94623956128cad53c996b6230a9d
+  checker: 4ed82d2c9f9424c914f18add6e9ba1e7bb823314
+  verified_by: github-actions[bot]
+  date: '2026-12-27'
+  run: https://github.com/daniel-munro/leaps-in-bounds/actions/runs/52045855164
 heilbronn-square-16-lower-7over341:
   sha256: 12920d31aaf2aaadd1ed846bb257c52273f80347be324ad546fce9c55887af9e
   checker: f151b8e99f1d23cf148ad6534f2b946508bdff6a
   verified_by: daniel-munro
   date: '2026-11-21'
+heilbronn-square-16-upper-10over223:
+  sha256: 2d660efadb4b7c25992adbb90876dfc23aabc9af3613764a648173c4ed878098
+  checker: 4ed82d2c9f9424c914f18add6e9ba1e7bb823314
+  verified_by: github-actions[bot]
+  date: '2026-12-27'
+  run: https://github.com/daniel-munro/leaps-in-bounds/actions/runs/52045855164
 heilbronn-square-16-upper-1over18:
   sha256: 2095d0571d6f896d8ded76a5d85456f076df78a6cb72a1c95a25208720031bd1
   checker: 2fe60a1555a743a9ce29095afda036d7e53d0e77
@@ -20597,11 +20639,23 @@ heilbronn-square-17-upper-1over23:
   checker: 3af95fe3768699d44676c79c8b82c02884772d40
   verified_by: daniel-munro
   date: '2026-12-07'
+heilbronn-square-17-upper-5over121:
+  sha256: 1bf45981b705e0bca26b9d67a7ea7d877729da37c7e23e15ed13a726a6c60b2f
+  checker: 4ed82d2c9f9424c914f18add6e9ba1e7bb823314
+  verified_by: github-actions[bot]
+  date: '2026-12-27'
+  run: https://github.com/daniel-munro/leaps-in-bounds/actions/runs/52045855164
 heilbronn-square-18-lower-0p01552605994:
   sha256: cf1b2cc887912716a33e81831f0b2b30e0d4813a382b7bb64e7bb908901b661c
   checker: f151b8e99f1d23cf148ad6534f2b946508bdff6a
   verified_by: daniel-munro
   date: '2026-11-21'
+heilbronn-square-18-upper-10over261:
+  sha256: 04c589b466a374d8e327f2ea6cb27b5d92d8ae6b2ca5eb7755c12383e53de704
+  checker: 4ed82d2c9f9424c914f18add6e9ba1e7bb823314
+  verified_by: github-actions[bot]
+  date: '2026-12-27'
+  run: https://github.com/daniel-munro/leaps-in-bounds/actions/runs/52045855164
 heilbronn-square-18-upper-1over25:
   sha256: ee072a3c1f1bc1d98d374221a2d0985f122b4fddf83aae7d86d51989b2c393ba
   checker: 3af95fe3768699d44676c79c8b82c02884772d40
@@ -20627,6 +20681,12 @@ heilbronn-square-19-upper-1over27:
   checker: 3af95fe3768699d44676c79c8b82c02884772d40
   verified_by: daniel-munro
   date: '2026-12-07'
+heilbronn-square-19-upper-1over28:
+  sha256: a4db9278d6239ffc70b10a4c42d7f6ebb8966723c09cb69be6b7590a49fba49e
+  checker: 4ed82d2c9f9424c914f18add6e9ba1e7bb823314
+  verified_by: github-actions[bot]
+  date: '2026-12-27'
+  run: https://github.com/daniel-munro/leaps-in-bounds/actions/runs/52045855164
 heilbronn-square-20-lower-0p01293819671:
   sha256: acefe1259c6fe3220cf2a63063ce22d169e8cff32664dcd4301aa082b4c0edcf
   checker: f151b8e99f1d23cf148ad6534f2b946508bdff6a
@@ -20642,11 +20702,23 @@ heilbronn-square-20-upper-2over49:
   checker: 2fe60a1555a743a9ce29095afda036d7e53d0e77
   verified_by: daniel-munro
   date: '2026-11-29'
+heilbronn-square-20-upper-5over149:
+  sha256: fdfbc6f741bfe055d7df42d39b0d0c1a1f0b26290e1166f76e7a35ab02334225
+  checker: 4ed82d2c9f9424c914f18add6e9ba1e7bb823314
+  verified_by: github-actions[bot]
+  date: '2026-12-27'
+  run: https://github.com/daniel-munro/leaps-in-bounds/actions/runs/52045855164
 heilbronn-square-21-lower-0p01147376078:
   sha256: 03be7f04826838c7640c3208e74c7b9c23c64f5435e209cb099d402100bc69fc
   checker: f151b8e99f1d23cf148ad6534f2b946508bdff6a
   verified_by: daniel-munro
   date: '2026-11-21'
+heilbronn-square-21-upper-10over317:
+  sha256: adeccbab16588b4474da0e2272c5e4af3b31ef135201840f7a67c30928ea9978
+  checker: 4ed82d2c9f9424c914f18add6e9ba1e7bb823314
+  verified_by: github-actions[bot]
+  date: '2026-12-27'
+  run: https://github.com/daniel-munro/leaps-in-bounds/actions/runs/52045855164
 heilbronn-square-21-upper-1over26:
   sha256: 8b976f0011d638a2f691b52d06beac500b63ce5525497d27e4f1a932fd9a341f
   checker: 2fe60a1555a743a9ce29095afda036d7e53d0e77
@@ -20672,6 +20744,12 @@ heilbronn-square-22-upper-1over32:
   checker: 3af95fe3768699d44676c79c8b82c02884772d40
   verified_by: daniel-munro
   date: '2026-12-07'
+heilbronn-square-22-upper-5over168:
+  sha256: 9cbe8572f9ed0374300360036c8920e6265b210ee4e2d06c6972939df280d46b
+  checker: 4ed82d2c9f9424c914f18add6e9ba1e7bb823314
+  verified_by: github-actions[bot]
+  date: '2026-12-27'
+  run: https://github.com/daniel-munro/leaps-in-bounds/actions/runs/52045855164
 heilbronn-square-23-lower-0p009757289713:
   sha256: 35b5eb40119f77430694cf57d9e7fe76eb0380235a5ad053d43e90311adad79d
   checker: f151b8e99f1d23cf148ad6534f2b946508bdff6a
@@ -20687,6 +20765,12 @@ heilbronn-square-23-upper-1over34:
   checker: 3af95fe3768699d44676c79c8b82c02884772d40
   verified_by: daniel-munro
   date: '2026-12-07'
+heilbronn-square-23-upper-2over71:
+  sha256: 88c3da7aedc71c4421c1bba7f1cb731a5587bd04f820d491a2ef2bbf39c77b34
+  checker: 4ed82d2c9f9424c914f18add6e9ba1e7bb823314
+  verified_by: github-actions[bot]
+  date: '2026-12-27'
+  run: https://github.com/daniel-munro/leaps-in-bounds/actions/runs/52045855164
 heilbronn-square-24-lower-0p009120143020:
   sha256: 3b42b28ff968022da1d6a159f7f0700839c72e0700769fa33c400ae06c2b8fc4
   checker: f151b8e99f1d23cf148ad6534f2b946508bdff6a
@@ -20702,11 +20786,23 @@ heilbronn-square-24-upper-1over36:
   checker: 3af95fe3768699d44676c79c8b82c02884772d40
   verified_by: daniel-munro
   date: '2026-12-07'
+heilbronn-square-24-upper-5over187:
+  sha256: d6ecd4240d3c4bd0e8a4edbdec0cda713a457d0601a5feab2d27911aeda902ea
+  checker: 4ed82d2c9f9424c914f18add6e9ba1e7bb823314
+  verified_by: github-actions[bot]
+  date: '2026-12-27'
+  run: https://github.com/daniel-munro/leaps-in-bounds/actions/runs/52045855164
 heilbronn-square-25-lower-0p008261594546:
   sha256: e7e635218bf6eca1524a7c1a6ceaafcd8861e2ba8d0100e284c1a75de55beb81
   checker: f151b8e99f1d23cf148ad6534f2b946508bdff6a
   verified_by: daniel-munro
   date: '2026-11-21'
+heilbronn-square-25-upper-10over393:
+  sha256: bae1212f8ddccc49acb94183be685fb148d9b7ea894a66231c14ec6e6d9cece6
+  checker: 4ed82d2c9f9424c914f18add6e9ba1e7bb823314
+  verified_by: github-actions[bot]
+  date: '2026-12-27'
+  run: https://github.com/daniel-munro/leaps-in-bounds/actions/runs/52045855164
 heilbronn-square-25-upper-1over32:
   sha256: f90954ced19f273c263fbc95125bf912d6f2e88f35453123ae4d4a8ddae6c4d1
   checker: 2fe60a1555a743a9ce29095afda036d7e53d0e77
@@ -20722,6 +20818,12 @@ heilbronn-square-26-lower-0p007872707361:
   checker: f151b8e99f1d23cf148ad6534f2b946508bdff6a
   verified_by: daniel-munro
   date: '2026-11-21'
+heilbronn-square-26-upper-10over413:
+  sha256: 035a02a076f868a5d2e923706c9aa98d7f66e0ab1cc015d5b8a1c1efd1177762
+  checker: 4ed82d2c9f9424c914f18add6e9ba1e7bb823314
+  verified_by: github-actions[bot]
+  date: '2026-12-27'
+  run: https://github.com/daniel-munro/leaps-in-bounds/actions/runs/52045855164
 heilbronn-square-26-upper-1over34:
   sha256: 62faafd8fa943bcc783fd27de8b1e3475a60ac4c46355f36a02786fb6837c413
   checker: 2fe60a1555a743a9ce29095afda036d7e53d0e77
@@ -20747,11 +20849,23 @@ heilbronn-square-27-upper-32over1331:
   checker: 3af95fe3768699d44676c79c8b82c02884772d40
   verified_by: daniel-munro
   date: '2026-12-07'
+heilbronn-square-27-upper-5over216:
+  sha256: 62eeb563c0299da49aae6c245252711efd129d5b19b7da7d24842d3a1e7d429e
+  checker: 4ed82d2c9f9424c914f18add6e9ba1e7bb823314
+  verified_by: github-actions[bot]
+  date: '2026-12-27'
+  run: https://github.com/daniel-munro/leaps-in-bounds/actions/runs/52045855164
 heilbronn-square-28-lower-0p006971086212:
   sha256: 9bba4e14bc657cf8b27e022af61276ddb38476f72623aad646c307bd800a664f
   checker: f151b8e99f1d23cf148ad6534f2b946508bdff6a
   verified_by: daniel-munro
   date: '2026-11-21'
+heilbronn-square-28-upper-10over451:
+  sha256: ff00bec0d21ffe627541d5e822e9541b993ef295a4d270584f8c197db2454f4f
+  checker: 4ed82d2c9f9424c914f18add6e9ba1e7bb823314
+  verified_by: github-actions[bot]
+  date: '2026-12-27'
+  run: https://github.com/daniel-munro/leaps-in-bounds/actions/runs/52045855164
 heilbronn-square-28-upper-1over37:
   sha256: 520dda986e4ec7ddb648bc09ff4945c310ef3854838bb29c1ea9d3b0a8088eaa
   checker: 2fe60a1555a743a9ce29095afda036d7e53d0e77
@@ -20777,6 +20891,12 @@ heilbronn-square-29-upper-1over45:
   checker: 3af95fe3768699d44676c79c8b82c02884772d40
   verified_by: daniel-munro
   date: '2026-12-07'
+heilbronn-square-29-upper-1over47:
+  sha256: b7824041f8e0b1dd8f7ad1b8fe9a28e74aa5468fb5506a489341cb11708a22f2
+  checker: 4ed82d2c9f9424c914f18add6e9ba1e7bb823314
+  verified_by: github-actions[bot]
+  date: '2026-12-27'
+  run: https://github.com/daniel-munro/leaps-in-bounds/actions/runs/52045855164
 heilbronn-square-3-lower-1over2:
   sha256: 0c22bc9b32851a249bb7eff6adf03a3c52bb001b110eae84b5111f8601460f2f
   checker: f151b8e99f1d23cf148ad6534f2b946508bdff6a
@@ -20792,6 +20912,12 @@ heilbronn-square-30-lower-0p006072416303:
   checker: f151b8e99f1d23cf148ad6534f2b946508bdff6a
   verified_by: daniel-munro
   date: '2026-11-21'
+heilbronn-square-30-upper-10over489:
+  sha256: cc843770deb9f7dfbe00cdfa0f3c9ef58ed0a6b04e7e043349ab51281cbe2eed
+  checker: 4ed82d2c9f9424c914f18add6e9ba1e7bb823314
+  verified_by: github-actions[bot]
+  date: '2026-12-27'
+  run: https://github.com/daniel-munro/leaps-in-bounds/actions/runs/52045855164
 heilbronn-square-30-upper-1over47:
   sha256: 8cd13faf5d0c3ec9e1290310b0b45e86f2da6126e2369c83c3ced796932d02ec
   checker: 3af95fe3768699d44676c79c8b82c02884772d40
@@ -20817,11 +20943,23 @@ heilbronn-square-31-upper-1over49:
   checker: 3af95fe3768699d44676c79c8b82c02884772d40
   verified_by: daniel-munro
   date: '2026-12-07'
+heilbronn-square-31-upper-5over254:
+  sha256: b11bd62256fedd75e3af0ef0574855e56d9663ab704c4c14d4767b8fb5c8eee7
+  checker: 4ed82d2c9f9424c914f18add6e9ba1e7bb823314
+  verified_by: github-actions[bot]
+  date: '2026-12-27'
+  run: https://github.com/daniel-munro/leaps-in-bounds/actions/runs/52045855164
 heilbronn-square-32-lower-0p005810902207:
   sha256: da15255c9e56f94100e9b7b2f7efafd88d05b35b7b3dc21ca93469cf223f1a85
   checker: f151b8e99f1d23cf148ad6534f2b946508bdff6a
   verified_by: daniel-munro
   date: '2026-11-21'
+heilbronn-square-32-upper-10over527:
+  sha256: 8f0fbab9770e80a4faace7b68abd1e1a135b2f7dc6b2c9cf578e6625f70a2cb5
+  checker: 4ed82d2c9f9424c914f18add6e9ba1e7bb823314
+  verified_by: github-actions[bot]
+  date: '2026-12-27'
+  run: https://github.com/daniel-munro/leaps-in-bounds/actions/runs/52045855164
 heilbronn-square-32-upper-1over44:
   sha256: 3505c1907d31aec01946c9072861d5598aec45b96fb5421fef0bc8812da730f2
   checker: 2fe60a1555a743a9ce29095afda036d7e53d0e77
@@ -20842,6 +20980,12 @@ heilbronn-square-33-upper-1over53:
   checker: 3af95fe3768699d44676c79c8b82c02884772d40
   verified_by: daniel-munro
   date: '2026-12-07'
+heilbronn-square-33-upper-5over273:
+  sha256: 56619fca7edb57f99e57a673e65821c3996e2ed61dfe8093c3f7f0defbfb0d4a
+  checker: 4ed82d2c9f9424c914f18add6e9ba1e7bb823314
+  verified_by: github-actions[bot]
+  date: '2026-12-27'
+  run: https://github.com/daniel-munro/leaps-in-bounds/actions/runs/52045855164
 heilbronn-square-33-upper-8over361:
   sha256: ea16fa8eba610a2f080c4482c31f563735ff0daad5e4b72331bc0c18dde2f939
   checker: 2fe60a1555a743a9ce29095afda036d7e53d0e77
@@ -20862,6 +21006,12 @@ heilbronn-square-34-upper-1over54:
   checker: 3af95fe3768699d44676c79c8b82c02884772d40
   verified_by: daniel-munro
   date: '2026-12-07'
+heilbronn-square-34-upper-5over283:
+  sha256: 9cc38078d28150082743cd3819a160f5818304d5caea8f3d638c7a8454594202
+  checker: 4ed82d2c9f9424c914f18add6e9ba1e7bb823314
+  verified_by: github-actions[bot]
+  date: '2026-12-27'
+  run: https://github.com/daniel-munro/leaps-in-bounds/actions/runs/52045855164
 heilbronn-square-35-lower-0p004525331749:
   sha256: f931efbd334cdb50f2b7dbe193146a4d5b1d77326a14aac205ce71d794b95d84
   checker: f151b8e99f1d23cf148ad6534f2b946508bdff6a
@@ -20877,6 +21027,12 @@ heilbronn-square-35-upper-1over56:
   checker: 3af95fe3768699d44676c79c8b82c02884772d40
   verified_by: daniel-munro
   date: '2026-12-07'
+heilbronn-square-35-upper-2over117:
+  sha256: 0b81080dc8e57451d0a1349c9400de9d3b02bc01400387a1b165a4ffb35c2acf
+  checker: 4ed82d2c9f9424c914f18add6e9ba1e7bb823314
+  verified_by: github-actions[bot]
+  date: '2026-12-27'
+  run: https://github.com/daniel-munro/leaps-in-bounds/actions/runs/52045855164
 heilbronn-square-36-lower-0p004425363190:
   sha256: 6c26733e1ddf7b1c89ee7d3fd0ab9f869ba0e1808fff5e4aa8c04787c6f20a68
   checker: f151b8e99f1d23cf148ad6534f2b946508bdff6a
@@ -20887,6 +21043,12 @@ heilbronn-square-36-upper-1over50:
   checker: 2fe60a1555a743a9ce29095afda036d7e53d0e77
   verified_by: daniel-munro
   date: '2026-11-29'
+heilbronn-square-36-upper-2over121:
+  sha256: 042a5f850c964f2e7ff66a43628ce05b0320e73cb848b9e50e7e181535b74883
+  checker: 4ed82d2c9f9424c914f18add6e9ba1e7bb823314
+  verified_by: github-actions[bot]
+  date: '2026-12-27'
+  run: https://github.com/daniel-munro/leaps-in-bounds/actions/runs/52045855164
 heilbronn-square-4-lower-1over2:
   sha256: 415d29b53b7f643ad60b78d0472176fbb982e9649d8c1cf3ac317404e70deff6
   checker: f151b8e99f1d23cf148ad6534f2b946508bdff6a
@@ -20932,6 +21094,12 @@ heilbronn-triangle-10-lower-0p04337674067:
   checker: f151b8e99f1d23cf148ad6534f2b946508bdff6a
   verified_by: daniel-munro
   date: '2026-11-21'
+heilbronn-triangle-10-upper-10over121:
+  sha256: b6c3adb87e977c2ebe514930c37b0c1aba98277ccf80d2e1f1738d265f927efd
+  checker: 4ed82d2c9f9424c914f18add6e9ba1e7bb823314
+  verified_by: github-actions[bot]
+  date: '2026-12-27'
+  run: https://github.com/daniel-munro/leaps-in-bounds/actions/runs/52045855164
 heilbronn-triangle-10-upper-1over10:
   sha256: 24c4d5aebe6949d64585375d3b624e861091d45394d22a6ddfdc8eaea1b42486
   checker: 2a4b388b32598221f45a49e60d58513110c2dc1f
@@ -20957,11 +21125,23 @@ heilbronn-triangle-11-upper-1over12:
   checker: 2a4b388b32598221f45a49e60d58513110c2dc1f
   verified_by: daniel-munro
   date: '2026-12-09'
+heilbronn-triangle-11-upper-1over14:
+  sha256: e21a20372eed4bbeeccf26f19b6f36f449407eda488e3ba5ed07fbf8722df50d
+  checker: 4ed82d2c9f9424c914f18add6e9ba1e7bb823314
+  verified_by: github-actions[bot]
+  date: '2026-12-27'
+  run: https://github.com/daniel-munro/leaps-in-bounds/actions/runs/52045855164
 heilbronn-triangle-12-lower-0p03100478174:
   sha256: 89f6afe67fc62454ae3e7619811b54b4e84e1440a15ceca134914b04caa81956
   checker: f151b8e99f1d23cf148ad6534f2b946508bdff6a
   verified_by: daniel-munro
   date: '2026-11-21'
+heilbronn-triangle-12-upper-10over159:
+  sha256: ba39165ca42bae9d5a90e98877c622f343880f6d8ff24dd96dba5919b83b106b
+  checker: 4ed82d2c9f9424c914f18add6e9ba1e7bb823314
+  verified_by: github-actions[bot]
+  date: '2026-12-27'
+  run: https://github.com/daniel-munro/leaps-in-bounds/actions/runs/52045855164
 heilbronn-triangle-12-upper-1over12:
   sha256: 42960d0e973a7b1cf83afcfd98f9321edfa0df89579b44fdffc2b4cd6b7b460e
   checker: 2fe60a1555a743a9ce29095afda036d7e53d0e77
@@ -20982,6 +21162,12 @@ heilbronn-triangle-13-upper-1over15:
   checker: 2a4b388b32598221f45a49e60d58513110c2dc1f
   verified_by: daniel-munro
   date: '2026-12-09'
+heilbronn-triangle-13-upper-5over88:
+  sha256: ad812cdb22515cb21ce1d791e5f974300451c71703c6176c447e329961e7a295
+  checker: 4ed82d2c9f9424c914f18add6e9ba1e7bb823314
+  verified_by: github-actions[bot]
+  date: '2026-12-27'
+  run: https://github.com/daniel-munro/leaps-in-bounds/actions/runs/52045855164
 heilbronn-triangle-13-upper-9over121:
   sha256: a59946d4fcaadde151055e5f44ffe7c1bc1187ae3944f029106d20a92b8a93c0
   checker: 2fe60a1555a743a9ce29095afda036d7e53d0e77
@@ -21002,11 +21188,23 @@ heilbronn-triangle-14-upper-1over17:
   checker: 2a4b388b32598221f45a49e60d58513110c2dc1f
   verified_by: daniel-munro
   date: '2026-12-09'
+heilbronn-triangle-14-upper-2over39:
+  sha256: 7b2993736fa53714d6b5ff593f8808a7571e826844d5864c71d7d2a40922c635
+  checker: 4ed82d2c9f9424c914f18add6e9ba1e7bb823314
+  verified_by: github-actions[bot]
+  date: '2026-12-27'
+  run: https://github.com/daniel-munro/leaps-in-bounds/actions/runs/52045855164
 heilbronn-triangle-15-lower-0p02109076946:
   sha256: 41a6f0dcba1bbbe7bdfb0d661e53ec52dcc5098762b149cfb94e4c3d1d6391d0
   checker: f151b8e99f1d23cf148ad6534f2b946508bdff6a
   verified_by: daniel-munro
   date: '2026-11-21'
+heilbronn-triangle-15-upper-10over213:
+  sha256: b4b8767201f2df18eb2af2427dd3e9be534d3674eeecc8e68fc7a7e89fbb6169
+  checker: 4ed82d2c9f9424c914f18add6e9ba1e7bb823314
+  verified_by: github-actions[bot]
+  date: '2026-12-27'
+  run: https://github.com/daniel-munro/leaps-in-bounds/actions/runs/52045855164
 heilbronn-triangle-15-upper-1over16:
   sha256: f3e84a7ad16e78a52e96ae606454876cb7d513b6d325edad257bbd1d6081e180
   checker: 2fe60a1555a743a9ce29095afda036d7e53d0e77
@@ -21032,6 +21230,12 @@ heilbronn-triangle-16-upper-1over20:
   checker: 2a4b388b32598221f45a49e60d58513110c2dc1f
   verified_by: daniel-munro
   date: '2026-12-09'
+heilbronn-triangle-16-upper-5over116:
+  sha256: 6a8567548ae583ac9cae6de3fa6426a5fada4f8b7bc10763a5305c6627ef0373
+  checker: 4ed82d2c9f9424c914f18add6e9ba1e7bb823314
+  verified_by: github-actions[bot]
+  date: '2026-12-27'
+  run: https://github.com/daniel-munro/leaps-in-bounds/actions/runs/52045855164
 heilbronn-triangle-17-lower-0p01624232840:
   sha256: 7a9b5b56dba415e38cca8e459396bb657f0f5d527cf4f1045f928dc2edd65c4d
   checker: f151b8e99f1d23cf148ad6534f2b946508bdff6a
@@ -21047,11 +21251,23 @@ heilbronn-triangle-17-upper-1over22:
   checker: 2a4b388b32598221f45a49e60d58513110c2dc1f
   verified_by: daniel-munro
   date: '2026-12-09'
+heilbronn-triangle-17-upper-5over126:
+  sha256: 7219084d16ee08dae2a2d4d8dea623f949850b6bbd0959d4691603464699d4ab
+  checker: 4ed82d2c9f9424c914f18add6e9ba1e7bb823314
+  verified_by: github-actions[bot]
+  date: '2026-12-27'
+  run: https://github.com/daniel-munro/leaps-in-bounds/actions/runs/52045855164
 heilbronn-triangle-18-lower-0p01489434298:
   sha256: f44c44dbfee09d637880fcaf5b07e8041a83d9189429a9b16c2e1d137f9bbc17
   checker: f151b8e99f1d23cf148ad6534f2b946508bdff6a
   verified_by: daniel-munro
   date: '2026-11-21'
+heilbronn-triangle-18-upper-10over271:
+  sha256: 5bd2a6358bc74b4aadd757d0d67a71d9220e81bf7a64644a399043418cb3afe8
+  checker: 4ed82d2c9f9424c914f18add6e9ba1e7bb823314
+  verified_by: github-actions[bot]
+  date: '2026-12-27'
+  run: https://github.com/daniel-munro/leaps-in-bounds/actions/runs/52045855164
 heilbronn-triangle-18-upper-1over21:
   sha256: 88d2fda363251f69e14ac78cc1f1d00f079cf7d293b171db1d30d55901b95b3b
   checker: 2fe60a1555a743a9ce29095afda036d7e53d0e77
@@ -21067,6 +21283,12 @@ heilbronn-triangle-19-lower-0p01348189138:
   checker: f151b8e99f1d23cf148ad6534f2b946508bdff6a
   verified_by: daniel-munro
   date: '2026-11-21'
+heilbronn-triangle-19-upper-10over289:
+  sha256: 50ad7e548138efc50217e33c79f0d2a65177af07638f5ccb5667efd3f304c682
+  checker: 4ed82d2c9f9424c914f18add6e9ba1e7bb823314
+  verified_by: github-actions[bot]
+  date: '2026-12-27'
+  run: https://github.com/daniel-munro/leaps-in-bounds/actions/runs/52045855164
 heilbronn-triangle-19-upper-1over22:
   sha256: af30c3b1c7ae9f21b54d429be2223609606a5a0d3e3047dd288e862ec5926859
   checker: 2fe60a1555a743a9ce29095afda036d7e53d0e77
@@ -21092,11 +21314,23 @@ heilbronn-triangle-20-upper-1over27:
   checker: 2a4b388b32598221f45a49e60d58513110c2dc1f
   verified_by: daniel-munro
   date: '2026-12-09'
+heilbronn-triangle-20-upper-5over154:
+  sha256: 430e7a6c1f73a4832a0be57d057929cb1b2260cea056b656cdab9a7203521960
+  checker: 4ed82d2c9f9424c914f18add6e9ba1e7bb823314
+  verified_by: github-actions[bot]
+  date: '2026-12-27'
+  run: https://github.com/daniel-munro/leaps-in-bounds/actions/runs/52045855164
 heilbronn-triangle-21-lower-0p01144856789:
   sha256: 7c5bccf180342b9a8d554caf337d871ab49d1484fe4a7057c712423147ede909
   checker: f151b8e99f1d23cf148ad6534f2b946508bdff6a
   verified_by: daniel-munro
   date: '2026-11-21'
+heilbronn-triangle-21-upper-10over327:
+  sha256: 60f97da6806318a403fe3be3cf2cc6bb6ea30259b3a34f6928a06459be300f16
+  checker: 4ed82d2c9f9424c914f18add6e9ba1e7bb823314
+  verified_by: github-actions[bot]
+  date: '2026-12-27'
+  run: https://github.com/daniel-munro/leaps-in-bounds/actions/runs/52045855164
 heilbronn-triangle-21-upper-1over25:
   sha256: a2ec9d55dc882b28a5cb4a1c05f39ab07798bd90618b2a195fd2d61739a71e48
   checker: 2fe60a1555a743a9ce29095afda036d7e53d0e77
@@ -21122,6 +21356,12 @@ heilbronn-triangle-22-upper-1over31:
   checker: 2a4b388b32598221f45a49e60d58513110c2dc1f
   verified_by: daniel-munro
   date: '2026-12-09'
+heilbronn-triangle-22-upper-5over173:
+  sha256: 5df518f9ec747714cc414cf9bad98e308e52d496f57e37b02565564735e5c646
+  checker: 4ed82d2c9f9424c914f18add6e9ba1e7bb823314
+  verified_by: github-actions[bot]
+  date: '2026-12-27'
+  run: https://github.com/daniel-munro/leaps-in-bounds/actions/runs/52045855164
 heilbronn-triangle-23-lower-0p009279055872:
   sha256: 5e4327a8ddeae67d17ccb620f12d9825487a50276f745d06bdeb91116e287f07
   checker: f151b8e99f1d23cf148ad6534f2b946508bdff6a
@@ -21132,6 +21372,12 @@ heilbronn-triangle-23-upper-1over32:
   checker: 2a4b388b32598221f45a49e60d58513110c2dc1f
   verified_by: daniel-munro
   date: '2026-12-09'
+heilbronn-triangle-23-upper-2over73:
+  sha256: b17435d1253701bd0182083de92a358f9711fda0e9931cd92f3fbd762703caa8
+  checker: 4ed82d2c9f9424c914f18add6e9ba1e7bb823314
+  verified_by: github-actions[bot]
+  date: '2026-12-27'
+  run: https://github.com/daniel-munro/leaps-in-bounds/actions/runs/52045855164
 heilbronn-triangle-23-upper-9over256:
   sha256: 73059fdc577c0eceab062572add548e876cb7e96be88a21c2ce89e96f9ec973b
   checker: 2fe60a1555a743a9ce29095afda036d7e53d0e77
@@ -21152,6 +21398,12 @@ heilbronn-triangle-24-upper-1over34:
   checker: 2a4b388b32598221f45a49e60d58513110c2dc1f
   verified_by: daniel-munro
   date: '2026-12-09'
+heilbronn-triangle-24-upper-5over192:
+  sha256: cde31588f2666b32551b6e665659cfda0f716caa8d3e44010f384ed3113c61b3
+  checker: 4ed82d2c9f9424c914f18add6e9ba1e7bb823314
+  verified_by: github-actions[bot]
+  date: '2026-12-27'
+  run: https://github.com/daniel-munro/leaps-in-bounds/actions/runs/52045855164
 heilbronn-triangle-25-lower-0p008155975853:
   sha256: 24e319ff239cc6a59e16670f547536a73a918fb349e1ab3e9f47dccb5d53b700
   checker: f151b8e99f1d23cf148ad6534f2b946508bdff6a
@@ -21173,11 +21425,23 @@ heilbronn-triangle-25-upper-1over36:
   checker: 2a4b388b32598221f45a49e60d58513110c2dc1f
   verified_by: daniel-munro
   date: '2026-12-09'
+heilbronn-triangle-25-upper-5over202:
+  sha256: b90b233924f6577f4ce86d9beedd87a1c2af5f5cd3be6e42e348854640768cb7
+  checker: 4ed82d2c9f9424c914f18add6e9ba1e7bb823314
+  verified_by: github-actions[bot]
+  date: '2026-12-27'
+  run: https://github.com/daniel-munro/leaps-in-bounds/actions/runs/52045855164
 heilbronn-triangle-26-lower-0p007600121289:
   sha256: ae92c5012cbc61099b18ac94aff2e3e580996134360d3453029b3b87ecad7f5c
   checker: f151b8e99f1d23cf148ad6534f2b946508bdff6a
   verified_by: daniel-munro
   date: '2026-11-21'
+heilbronn-triangle-26-upper-10over423:
+  sha256: 5950c818b65bfd4cbdc95320e187a1c40cf11dc226890f18b6be8fede50d34e9
+  checker: 4ed82d2c9f9424c914f18add6e9ba1e7bb823314
+  verified_by: github-actions[bot]
+  date: '2026-12-27'
+  run: https://github.com/daniel-munro/leaps-in-bounds/actions/runs/52045855164
 heilbronn-triangle-26-upper-1over33:
   sha256: 7d0df9a97038f2d515619a82408909f7937b47a63306bda43b4a71c01903e22a
   checker: 2fe60a1555a743a9ce29095afda036d7e53d0e77
@@ -21193,6 +21457,12 @@ heilbronn-triangle-27-lower-0p007428705372:
   checker: f151b8e99f1d23cf148ad6534f2b946508bdff6a
   verified_by: daniel-munro
   date: '2026-11-21'
+heilbronn-triangle-27-upper-10over443:
+  sha256: 9c185b7e4871d112959dce1a018f3b4b61211eab48b026490400137930ba2c73
+  checker: 4ed82d2c9f9424c914f18add6e9ba1e7bb823314
+  verified_by: github-actions[bot]
+  date: '2026-12-27'
+  run: https://github.com/daniel-munro/leaps-in-bounds/actions/runs/52045855164
 heilbronn-triangle-27-upper-1over35:
   sha256: 2d4f336b5819f671e3e9bce9dc0c0f80db8c7b4776cfce4148cf8b29f9c77efd
   checker: 2fe60a1555a743a9ce29095afda036d7e53d0e77
@@ -21218,11 +21488,23 @@ heilbronn-triangle-28-upper-1over41:
   checker: 2a4b388b32598221f45a49e60d58513110c2dc1f
   verified_by: daniel-munro
   date: '2026-12-09'
+heilbronn-triangle-28-upper-5over231:
+  sha256: b3cc34e837434033af51f61a60f69f3e2de06fa0bdbcadcde11c7d46ad1ddd95
+  checker: 4ed82d2c9f9424c914f18add6e9ba1e7bb823314
+  verified_by: github-actions[bot]
+  date: '2026-12-27'
+  run: https://github.com/daniel-munro/leaps-in-bounds/actions/runs/52045855164
 heilbronn-triangle-29-lower-0p006123691184:
   sha256: 0e7c284fce705c49e691d70c38892ad4967855b10bf0e3c1ee70349a66146c9c
   checker: f151b8e99f1d23cf148ad6534f2b946508bdff6a
   verified_by: daniel-munro
   date: '2026-11-21'
+heilbronn-triangle-29-upper-10over481:
+  sha256: 92cae48f1f2112a2b61052a25bae2c97bf1d7473d1fecf2976321359e41de8ad
+  checker: 4ed82d2c9f9424c914f18add6e9ba1e7bb823314
+  verified_by: github-actions[bot]
+  date: '2026-12-27'
+  run: https://github.com/daniel-munro/leaps-in-bounds/actions/runs/52045855164
 heilbronn-triangle-29-upper-1over38:
   sha256: 9c866812d3b0d5c1031496c756a5a0a1c6aee49743e10f063fddf62c73847b82
   checker: 2fe60a1555a743a9ce29095afda036d7e53d0e77
@@ -21258,11 +21540,23 @@ heilbronn-triangle-30-upper-1over45:
   checker: 2a4b388b32598221f45a49e60d58513110c2dc1f
   verified_by: daniel-munro
   date: '2026-12-09'
+heilbronn-triangle-30-upper-1over50:
+  sha256: fcc7da525bf108bb33758f659d6a87c96af4e668825eef449d15e556cdeb3804
+  checker: 4ed82d2c9f9424c914f18add6e9ba1e7bb823314
+  verified_by: github-actions[bot]
+  date: '2026-12-27'
+  run: https://github.com/daniel-munro/leaps-in-bounds/actions/runs/52045855164
 heilbronn-triangle-31-lower-0p005465310894:
   sha256: bedc55e6228703e7a4f50ea71660bae867af8bb618c19ea8ec858db85fae4835
   checker: f151b8e99f1d23cf148ad6534f2b946508bdff6a
   verified_by: daniel-munro
   date: '2026-11-21'
+heilbronn-triangle-31-upper-10over519:
+  sha256: ae037c0cc7bb377c9c832eb3980193ff4465aefc28fb7175db9769a2e2edb052
+  checker: 4ed82d2c9f9424c914f18add6e9ba1e7bb823314
+  verified_by: github-actions[bot]
+  date: '2026-12-27'
+  run: https://github.com/daniel-munro/leaps-in-bounds/actions/runs/52045855164
 heilbronn-triangle-31-upper-1over41:
   sha256: 07271364580e129b2fa6171751709ee5d518626fedc92da67d624ea20ab56e75
   checker: 2fe60a1555a743a9ce29095afda036d7e53d0e77
@@ -21278,6 +21572,12 @@ heilbronn-triangle-32-lower-0p005119531455:
   checker: f151b8e99f1d23cf148ad6534f2b946508bdff6a
   verified_by: daniel-munro
   date: '2026-11-21'
+heilbronn-triangle-32-upper-10over539:
+  sha256: bed75e78870111826a49596172d82c9c11eb68343df044dbeb8f9ff1578d6ae9
+  checker: 4ed82d2c9f9424c914f18add6e9ba1e7bb823314
+  verified_by: github-actions[bot]
+  date: '2026-12-27'
+  run: https://github.com/daniel-munro/leaps-in-bounds/actions/runs/52045855164
 heilbronn-triangle-32-upper-1over43:
   sha256: 739c2179d98c4e03dc5b300aca557e547ccfdf1c1ae2ff2eb42763766ab00183
   checker: 2fe60a1555a743a9ce29095afda036d7e53d0e77
@@ -21298,6 +21598,12 @@ heilbronn-triangle-33-upper-27over1372:
   checker: 2a4b388b32598221f45a49e60d58513110c2dc1f
   verified_by: daniel-munro
   date: '2026-12-09'
+heilbronn-triangle-33-upper-5over279:
+  sha256: 24784f6da104fe22ce98c70ba3a9b24c4d0c7ef3bd66d716f16db4db6eee4ba2
+  checker: 4ed82d2c9f9424c914f18add6e9ba1e7bb823314
+  verified_by: github-actions[bot]
+  date: '2026-12-27'
+  run: https://github.com/daniel-munro/leaps-in-bounds/actions/runs/52045855164
 heilbronn-triangle-33-upper-9over400:
   sha256: 50fc1ec2e106be4d9dc910c45ab6373a00fd050543a8f4ab4384dff0c72d7ae9
   checker: 2fe60a1555a743a9ce29095afda036d7e53d0e77
@@ -21308,6 +21614,12 @@ heilbronn-triangle-34-lower-0p004736210559:
   checker: f151b8e99f1d23cf148ad6534f2b946508bdff6a
   verified_by: daniel-munro
   date: '2026-11-21'
+heilbronn-triangle-34-upper-10over577:
+  sha256: 77a09b2abfd493737615beaa42575b7afe4237ce4e9224fc38f6ac75f551b3a8
+  checker: 4ed82d2c9f9424c914f18add6e9ba1e7bb823314
+  verified_by: github-actions[bot]
+  date: '2026-12-27'
+  run: https://github.com/daniel-munro/leaps-in-bounds/actions/runs/52045855164
 heilbronn-triangle-34-upper-1over46:
   sha256: 35fedb160adbf5bca9f1d944df95ac5cb5652d63124be59ee519f72e1a8a3a05
   checker: 2fe60a1555a743a9ce29095afda036d7e53d0e77
@@ -21323,6 +21635,12 @@ heilbronn-triangle-35-lower-0p004354781153:
   checker: f151b8e99f1d23cf148ad6534f2b946508bdff6a
   verified_by: daniel-munro
   date: '2026-11-21'
+heilbronn-triangle-35-upper-10over597:
+  sha256: dbb547189df57631267c850164d51b6cfa8fa3f3004860deef20d9554585990e
+  checker: 4ed82d2c9f9424c914f18add6e9ba1e7bb823314
+  verified_by: github-actions[bot]
+  date: '2026-12-27'
+  run: https://github.com/daniel-munro/leaps-in-bounds/actions/runs/52045855164
 heilbronn-triangle-35-upper-1over48:
   sha256: 8346ec4cbfb27b065e837da88bebfdfe10c8e27bf48aaafe8e07e29567e6985c
   checker: 2fe60a1555a743a9ce29095afda036d7e53d0e77
@@ -21348,6 +21666,12 @@ heilbronn-triangle-36-upper-1over56:
   checker: 2a4b388b32598221f45a49e60d58513110c2dc1f
   verified_by: daniel-munro
   date: '2026-12-09'
+heilbronn-triangle-36-upper-5over308:
+  sha256: 68d7f0ad502e5e84524ba285d27b436dd6bcec624c69e99a12d07e15c624e909
+  checker: 4ed82d2c9f9424c914f18add6e9ba1e7bb823314
+  verified_by: github-actions[bot]
+  date: '2026-12-27'
+  run: https://github.com/daniel-munro/leaps-in-bounds/actions/runs/52045855164
 heilbronn-triangle-4-lower-1over3:
   sha256: 975d78dd1eb1b93385bb8de607512725ee5495c3014f7fa5f8cf8e27976a3990
   checker: f151b8e99f1d23cf148ad6534f2b946508bdff6a
@@ -21388,6 +21712,12 @@ heilbronn-triangle-9-lower-43over784:
   checker: f151b8e99f1d23cf148ad6534f2b946508bdff6a
   verified_by: daniel-munro
   date: '2026-11-21'
+heilbronn-triangle-9-upper-10over103:
+  sha256: 06a7e135a66a80b482c8eca3dd2e961c481d9e53da833d6e3ed51b67af04af4d
+  checker: 4ed82d2c9f9424c914f18add6e9ba1e7bb823314
+  verified_by: github-actions[bot]
+  date: '2026-12-27'
+  run: https://github.com/daniel-munro/leaps-in-bounds/actions/runs/52045855164
 heilbronn-triangle-9-upper-1over8:
   sha256: cb802f729f5dcdcada3db83ffa0e9e1319f5320659515119fe1f23e1b9b8cf13
   checker: 2fe60a1555a743a9ce29095afda036d7e53d0e77
