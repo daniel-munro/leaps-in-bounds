@@ -221,29 +221,41 @@ def induced_subgraph(adj: list[int], vertices: int) -> list[int]:
 
 def clique_roots(adj: list[int], k: int) -> list[tuple[int, int]]:
     """Searches, as (candidates, needed) pairs, that between them find a
-    k-clique if the graph has one.
+    k-clique if the graph has one: either one search of the whole graph, or
+    several that use a rotation of its first vertices (see find_rotation),
+    whichever looks faster.
 
-    If the graph has a rotation (see find_rotation), a clique within the
-    rotated vertices can be moved to contain the first vertex of a block, so
-    one search among the neighbours of each block's first vertex finds it. Any
-    other clique is found from its last vertex, among that vertex's earlier
-    neighbours.
+    With a rotation, take a clique within the rotated vertices, and the first
+    block it meets. Rotating moves it to one that contains that block's first
+    vertex, with its other vertices still in that block or later ones. So a
+    search among the later rotated neighbours of each block's first vertex
+    finds it. Any other clique is found from its last vertex, among that
+    vertex's earlier neighbours.
     """
     n = len(adj)
     if k <= 0:
         return [(0, 0)]
     size, rotated = find_rotation(adj)
-    firsts = range(0, rotated, size)
-    others = range(rotated, n)
-    # A search of the whole graph finds each clique once, but one among all the
-    # neighbours of a vertex finds each clique there from any of its k
-    # vertices, so it takes up to about k times as long as the vertex's share
-    # of the whole search. With too many searches, symmetry doesn't pay.
-    if (len(firsts) + len(others)) * k > n:
-        return [((1 << n) - 1, k)]
-    return [(adj[v] & ((1 << rotated) - 1), k - 1) for v in firsts] + [
-        (adj[v] & ((1 << v) - 1), k - 1) for v in others
-    ]
+    roots = [adj[v] & ((1 << rotated) - (1 << v)) for v in range(0, rotated, size)]
+    roots += [adj[v] & ((1 << v) - 1) for v in range(rotated, n)]
+    # The search of the whole graph amounts to a search from each vertex among
+    # its neighbours that come before it in degeneracy order
+    whole = []
+    before = 0
+    for v in degeneracy_order(adj):
+        whole.append(adj[v] & before)
+        before |= 1 << v
+    if search_estimate(roots, k) < search_estimate(whole, k):
+        return [(candidates, k - 1) for candidates in roots]
+    return [((1 << n) - 1, k)]
+
+
+def search_estimate(roots: list[int], k: int) -> float:
+    """A rough measure of how long it takes to search for a (k - 1)-clique
+    among each of some sets of candidates, for comparing ways to split up one
+    search. The power was chosen to fit the work counted on Ramsey witnesses
+    (see notes/ramsey.md). It affects only the speed, not the result."""
+    return sum(candidates.bit_count() ** ((k - 1) / 2) for candidates in roots)
 
 
 def clique_search(adj: list[int], candidates: int, needed: int) -> bool:

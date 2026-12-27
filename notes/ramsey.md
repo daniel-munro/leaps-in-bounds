@@ -10,7 +10,9 @@ Lexicographic products of circulants are circulant: for G on Z_n and H on Z_m, G
 
 ### Symmetry in the clique search
 
-`find_rotation` in `scripts/certificates/graphs.py` tries every block size for a rotation of equal blocks at the start of the vertex order. Cliques within the rotated vertices are searched for among the neighbours of each block's first vertex, and the rest among the earlier neighbours of each remaining vertex. The search among all of a vertex's neighbours finds each k-clique from any of its k vertices, so it costs up to about k times the vertex's share of a full search. The checker therefore uses symmetry only when the number of searches times k is at most the number of vertices.
+`find_rotation` in `scripts/certificates/graphs.py` tries every block size for a rotation of equal blocks at the start of the vertex order. Cliques within the rotated vertices are searched for among the later neighbours of each block's first vertex, and the rest among the earlier neighbours of each remaining vertex.
+
+Symmetry doesn't always pay. A search from an extra vertex covers all its earlier neighbours, so a few extra vertices of high degree can take longer than a search of the whole graph, where their neighbours come before them in degeneracy order only if they also have high degree. In a graph with 4 blocks of 127 and 24 extra vertices, the symmetric search for an 8-clique did 5 times the work of the whole one, but the search for an independent 13-set did 18 times less. The number of searches is a poor guide. The checker compares the sum of m^((k-1)/2) over the searches, where m is the number of candidates in each, with the same sum over each vertex's neighbours before it in degeneracy order. On 20 searches whose work was counted with a C port, this picked the faster way each time.
 
 Each search runs on the subgraph it needs, renumbered on its own in reverse degeneracy order. In the longer searches timed, circulants included, that was 1.2 to 7 times faster than the natural order.
 

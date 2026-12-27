@@ -391,7 +391,7 @@ The clique search is much faster when it can use a symmetry of the graph, which 
 - **Circulant:** `i -> i + 1 (mod m)` is a symmetry of the first `m` vertices.
 - **Block-circulant:** the first `m` vertices are split into consecutive blocks of equal size, and rotating every block by one place at once is a symmetry.
 
-Any vertices after the first `m` can be joined in any way, but each one adds a search, as does each block, so symmetry helps most when there are few of both. If a graph has such a symmetry under another numbering, renumber it, with the extra vertices last.
+Any vertices after the first `m` can be joined in any way, but each one adds a search, as does each block, so symmetry helps most when there are few of both. The checker searches the whole graph instead when that looks faster. If a graph has such a symmetry under another numbering, renumber it, with the extra vertices last.
 
 ### Three-color Ramsey numbers: `three-color-ramsey-{r}-{s}-{t}`
 
