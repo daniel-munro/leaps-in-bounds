@@ -19960,22 +19960,22 @@ hadamard-maxdet-1-lower-1:
   verified_by: daniel-munro
   date: '2026-12-14'
 hadamard-maxdet-1-upper-1:
-  sha256: ab49a07044d475bfe35ab05016b1872936185ae620ae7fde6802c30b81acc858
-  checker: 5468efa62d8ed560899c8206859eeb33a53d5ee7
+  sha256: e0edd97c33a6681b2321cb9b4c71734e1bcfaa2c1c31fa7c721b4b60117359ae
+  checker: 0e1cd46be9b96bb11a35e03332f83fc07d94e08c
   verified_by: github-actions[bot]
   date: '2026-12-27'
-  run: https://github.com/daniel-munro/leaps-in-bounds/actions/runs/52066616908
+  run: https://github.com/daniel-munro/leaps-in-bounds/actions/runs/52132052199
 hadamard-maxdet-10-lower-73728:
   sha256: 608857fa6afddf5dad3abe86e2a0029e7b89150f919bc85ea416f0343f5d0e9c
   checker: d54b7175c581b5d780ae42c55d3852929b127d3d
   verified_by: daniel-munro
   date: '2026-12-14'
 hadamard-maxdet-10-upper-73728:
-  sha256: 4448088c3cb2c479da4822744e9e5fb9a993fff868f73b297c1d76c70530767c
-  checker: 5468efa62d8ed560899c8206859eeb33a53d5ee7
+  sha256: 924f35d63c9f8e451750541995e3d6cd29d0da8f50424edf02b02d8feedbfb2f
+  checker: 0e1cd46be9b96bb11a35e03332f83fc07d94e08c
   verified_by: github-actions[bot]
   date: '2026-12-27'
-  run: https://github.com/daniel-munro/leaps-in-bounds/actions/runs/52066616908
+  run: https://github.com/daniel-munro/leaps-in-bounds/actions/runs/52132052199
 hadamard-maxdet-101-lower-7110x25pow48x2pow100:
   sha256: e85528565fa232cdcf467db5fd7386fb6b099acc477a28b1a47441b622933fb6
   checker: d54b7175c581b5d780ae42c55d3852929b127d3d
@@ -19986,17 +19986,23 @@ hadamard-maxdet-101-lower-7626x25pow48x2pow100:
   checker: f9d110b359e9b608f481bd19a50a2c1313085fa2
   verified_by: daniel-munro
   date: '2026-12-19'
+hadamard-maxdet-101-upper:
+  sha256: 87ada326121124bfbeccc712d24812e0c6f419a5926f2ef0775b55de8777de8b
+  checker: 0e1cd46be9b96bb11a35e03332f83fc07d94e08c
+  verified_by: github-actions[bot]
+  date: '2026-12-27'
+  run: https://github.com/daniel-munro/leaps-in-bounds/actions/runs/52132052199
 hadamard-maxdet-102-lower-2525x25pow49x2pow101:
   sha256: 52445bea16342b192195c24fda756d4c45d4621fc9b65299d828f7ffff76163a
   checker: d54b7175c581b5d780ae42c55d3852929b127d3d
   verified_by: daniel-munro
   date: '2026-12-14'
 hadamard-maxdet-102-upper:
-  sha256: 6a892fc93bdefe0e0c22fccba899d6fec80f33d0ceb3af253e4f3970aeb900c3
-  checker: 5468efa62d8ed560899c8206859eeb33a53d5ee7
+  sha256: e33393cd03f1d66105d8672735e21bee080b79026af69c80d91a84ef542da2e4
+  checker: 0e1cd46be9b96bb11a35e03332f83fc07d94e08c
   verified_by: github-actions[bot]
   date: '2026-12-27'
-  run: https://github.com/daniel-munro/leaps-in-bounds/actions/runs/52066616908
+  run: https://github.com/daniel-munro/leaps-in-bounds/actions/runs/52132052199
 hadamard-maxdet-103-lower-2p52662026e103:
   sha256: 27ebac41c45d64cab629599e669f80da86f2a2b9cb1ce438b3b7eb68e63b9f57
   checker: d54b7175c581b5d780ae42c55d3852929b127d3d
@@ -20012,17 +20018,23 @@ hadamard-maxdet-105-lower-7p80353027e105:
   checker: d54b7175c581b5d780ae42c55d3852929b127d3d
   verified_by: daniel-munro
   date: '2026-12-14'
+hadamard-maxdet-105-upper:
+  sha256: 179c1742c24302710171eefc0a3fa8318e6aeeab598056263d69fab85d742c58
+  checker: 0e1cd46be9b96bb11a35e03332f83fc07d94e08c
+  verified_by: github-actions[bot]
+  date: '2026-12-27'
+  run: https://github.com/daniel-munro/leaps-in-bounds/actions/runs/52132052199
 hadamard-maxdet-106-lower-2704x26pow51x2pow105:
   sha256: f0ca951b5f592d05235932d1f0442f87355c59e8682c460b5a2ce0cc587fff40
   checker: d54b7175c581b5d780ae42c55d3852929b127d3d
   verified_by: daniel-munro
   date: '2026-12-14'
 hadamard-maxdet-106-upper:
-  sha256: 0ef8d3a76ec7861ef90f1cd0d88c84f0fc94288d5869defd91713390b21c5e62
-  checker: 5468efa62d8ed560899c8206859eeb33a53d5ee7
+  sha256: 0ce460ef25bb909a9995cc731eef50f8cea26858dcc68e1774cf6b0d31abecd8
+  checker: 0e1cd46be9b96bb11a35e03332f83fc07d94e08c
   verified_by: github-actions[bot]
   date: '2026-12-27'
-  run: https://github.com/daniel-munro/leaps-in-bounds/actions/runs/52066616908
+  run: https://github.com/daniel-munro/leaps-in-bounds/actions/runs/52132052199
 hadamard-maxdet-107-lower-2p06110737e108:
   sha256: 0115d30cc64408342d25c6a2475a524d16ee1d56e3f552adf466bee99611a632
   checker: d54b7175c581b5d780ae42c55d3852929b127d3d
@@ -20043,6 +20055,12 @@ hadamard-maxdet-109-lower-7p30259997e110:
   checker: 94e7b93432916dc2839d1046f47f276072a58742
   verified_by: daniel-munro
   date: '2026-12-22'
+hadamard-maxdet-109-upper:
+  sha256: 05f78c89701d6585a226e474a83f06194b5c4fc0411e2d98b5b9e23adf5447f3
+  checker: 0e1cd46be9b96bb11a35e03332f83fc07d94e08c
+  verified_by: github-actions[bot]
+  date: '2026-12-27'
+  run: https://github.com/daniel-munro/leaps-in-bounds/actions/runs/52132052199
 hadamard-maxdet-11-lower-327680:
   sha256: 578dbcdad130b32d8b3e1c165a1a2dc4fa3613f13145819083a893b567c2e8f5
   checker: d54b7175c581b5d780ae42c55d3852929b127d3d
@@ -20054,11 +20072,11 @@ hadamard-maxdet-110-lower-2943x27pow53x2pow109:
   verified_by: daniel-munro
   date: '2026-12-14'
 hadamard-maxdet-110-upper:
-  sha256: 029c51ff7c56e7f2c727d24e5ddcb19a3690942ac07c68a8c5d7bcd978d66dde
-  checker: 5468efa62d8ed560899c8206859eeb33a53d5ee7
+  sha256: 99526367e93a05203e1b1f320cd955dc352b738f7b20b512a1b6e01e677d1015
+  checker: 0e1cd46be9b96bb11a35e03332f83fc07d94e08c
   verified_by: github-actions[bot]
   date: '2026-12-27'
-  run: https://github.com/daniel-munro/leaps-in-bounds/actions/runs/52066616908
+  run: https://github.com/daniel-munro/leaps-in-bounds/actions/runs/52132052199
 hadamard-maxdet-111-lower-1p81446967e113:
   sha256: 670a2433bcb26c4a2e72b2e32ecf0eb245688cbede11bec936c13e008f262336
   checker: d54b7175c581b5d780ae42c55d3852929b127d3d
@@ -20070,22 +20088,22 @@ hadamard-maxdet-113-lower-420x28pow55x2pow112:
   verified_by: daniel-munro
   date: '2026-12-14'
 hadamard-maxdet-113-upper:
-  sha256: 241b0a3e4bce8954e28c22700a90f1753d66e2bf554aa31598a2497ce34052b5
-  checker: 5468efa62d8ed560899c8206859eeb33a53d5ee7
+  sha256: e87bc70ebea277852cc41ec1d166a475e60962f9c7299f7abe194eb868f5d69a
+  checker: 0e1cd46be9b96bb11a35e03332f83fc07d94e08c
   verified_by: github-actions[bot]
   date: '2026-12-27'
-  run: https://github.com/daniel-munro/leaps-in-bounds/actions/runs/52066616908
+  run: https://github.com/daniel-munro/leaps-in-bounds/actions/runs/52132052199
 hadamard-maxdet-114-lower-3164x28pow55x2pow113:
   sha256: bb12e8eb09ab69f8a4706362046babee3abd40bf58c021be398a7e162a9e0aaf
   checker: d54b7175c581b5d780ae42c55d3852929b127d3d
   verified_by: daniel-munro
   date: '2026-12-14'
 hadamard-maxdet-114-upper:
-  sha256: ff00c8848f9f4f53ee24217057a0d50f6e5705438fb9742aaf59df245f2fac9e
-  checker: 5468efa62d8ed560899c8206859eeb33a53d5ee7
+  sha256: 7dd1a80343e7a58d3cbf2fcd8410e545bd762a8d67ebfa5d14de0a36212a8145
+  checker: 0e1cd46be9b96bb11a35e03332f83fc07d94e08c
   verified_by: github-actions[bot]
   date: '2026-12-27'
-  run: https://github.com/daniel-munro/leaps-in-bounds/actions/runs/52066616908
+  run: https://github.com/daniel-munro/leaps-in-bounds/actions/runs/52132052199
 hadamard-maxdet-115-lower-1p71569488e118:
   sha256: b5f83b8095334c8f3dcc845c60074ceaca86baa8e58c8537ad683fd01a8a6448
   checker: d54b7175c581b5d780ae42c55d3852929b127d3d
@@ -20101,17 +20119,23 @@ hadamard-maxdet-117-lower-6p00769467e120:
   checker: d54b7175c581b5d780ae42c55d3852929b127d3d
   verified_by: daniel-munro
   date: '2026-12-14'
+hadamard-maxdet-117-upper:
+  sha256: 6f9732a2fe83ad566ad55ff5d1e819d897d89ad5550ab3052cf870cfbd8393fd
+  checker: 0e1cd46be9b96bb11a35e03332f83fc07d94e08c
+  verified_by: github-actions[bot]
+  date: '2026-12-27'
+  run: https://github.com/daniel-munro/leaps-in-bounds/actions/runs/52132052199
 hadamard-maxdet-118-lower-3393x29pow57x2pow117:
   sha256: 784c1f676ef61702e3a39f7b2faa83fc7085b5ce747d52c0917b1601903f368d
   checker: d54b7175c581b5d780ae42c55d3852929b127d3d
   verified_by: daniel-munro
   date: '2026-12-14'
 hadamard-maxdet-118-upper:
-  sha256: f6fd0d24a1b710d7e687cfadd1cc748afb4863135c99e9b0b7bcba6945f177de
-  checker: 5468efa62d8ed560899c8206859eeb33a53d5ee7
+  sha256: 28e047991ea774bd45d083703a40181b86d177abfe444385eb226c5db6014e75
+  checker: 0e1cd46be9b96bb11a35e03332f83fc07d94e08c
   verified_by: github-actions[bot]
   date: '2026-12-27'
-  run: https://github.com/daniel-munro/leaps-in-bounds/actions/runs/52066616908
+  run: https://github.com/daniel-munro/leaps-in-bounds/actions/runs/52132052199
 hadamard-maxdet-119-lower-1p73824519e123:
   sha256: 65af7c82df379ad2291f981c213f8a0c0b6feec597c74ac6db4bd62d9f2bd6dd
   checker: d54b7175c581b5d780ae42c55d3852929b127d3d
@@ -20123,22 +20147,22 @@ hadamard-maxdet-13-lower-14929920:
   verified_by: daniel-munro
   date: '2026-12-14'
 hadamard-maxdet-13-upper-14929920:
-  sha256: cea1bd0096d637580863d286e090363074b741b19bf1eee62d7ce526efac67e5
-  checker: 5468efa62d8ed560899c8206859eeb33a53d5ee7
+  sha256: 2ddca90211641da5320ec576c50d05a02c55020ab01175f2d79cd19bf569fc1b
+  checker: 0e1cd46be9b96bb11a35e03332f83fc07d94e08c
   verified_by: github-actions[bot]
   date: '2026-12-27'
-  run: https://github.com/daniel-munro/leaps-in-bounds/actions/runs/52066616908
+  run: https://github.com/daniel-munro/leaps-in-bounds/actions/runs/52132052199
 hadamard-maxdet-14-lower-77635584:
   sha256: fcb8024e75ceff2c7f34f6e3f13094f6500b8516f0e0fcf4e21f7130c656d385
   checker: d54b7175c581b5d780ae42c55d3852929b127d3d
   verified_by: daniel-munro
   date: '2026-12-14'
 hadamard-maxdet-14-upper-77635584:
-  sha256: f32fd64364119d304aee313de0bd2407dab7fd97a2282b971325bc92116865f8
-  checker: 5468efa62d8ed560899c8206859eeb33a53d5ee7
+  sha256: 22f0147bc022a713eae4160ae224a8600c1045a73420620a0900e86b80cb8e29
+  checker: 0e1cd46be9b96bb11a35e03332f83fc07d94e08c
   verified_by: github-actions[bot]
   date: '2026-12-27'
-  run: https://github.com/daniel-munro/leaps-in-bounds/actions/runs/52066616908
+  run: https://github.com/daniel-munro/leaps-in-bounds/actions/runs/52132052199
 hadamard-maxdet-15-lower-418037760:
   sha256: 06d7982da1197eeab7702e601ca08954d574cc417490ed6ce68be723219ca1df
   checker: d54b7175c581b5d780ae42c55d3852929b127d3d
@@ -20155,11 +20179,11 @@ hadamard-maxdet-18-lower-146028888064:
   verified_by: daniel-munro
   date: '2026-12-14'
 hadamard-maxdet-18-upper-146028888064:
-  sha256: 887e6f987447b89414516a04dee8dadc60fd079cd9d5c552f26be22605aeef9c
-  checker: 5468efa62d8ed560899c8206859eeb33a53d5ee7
+  sha256: 3b491fd3378b296ced8018e3afeccf7805f09655fdaac5b2616d6a092f054087
+  checker: 0e1cd46be9b96bb11a35e03332f83fc07d94e08c
   verified_by: github-actions[bot]
   date: '2026-12-27'
-  run: https://github.com/daniel-munro/leaps-in-bounds/actions/runs/52066616908
+  run: https://github.com/daniel-munro/leaps-in-bounds/actions/runs/52132052199
 hadamard-maxdet-19-lower-894426939392:
   sha256: 9fe97717004662664f338833e7274e3bdb626a86641e0cafc260293723bf3825
   checker: d54b7175c581b5d780ae42c55d3852929b127d3d
@@ -20171,11 +20195,11 @@ hadamard-maxdet-2-lower-2:
   verified_by: daniel-munro
   date: '2026-12-14'
 hadamard-maxdet-2-upper-2:
-  sha256: 7fa27561ba3cd99fcf22ffd03f6db808d32a9ea0c857d3e07ec901c6a7a8e18a
-  checker: 5468efa62d8ed560899c8206859eeb33a53d5ee7
+  sha256: 9d101767eaeb7ce55e00af7e0b401aa00d963912693cdd57b30538b62e85ea33
+  checker: 0e1cd46be9b96bb11a35e03332f83fc07d94e08c
   verified_by: github-actions[bot]
   date: '2026-12-27'
-  run: https://github.com/daniel-munro/leaps-in-bounds/actions/runs/52066616908
+  run: https://github.com/daniel-munro/leaps-in-bounds/actions/runs/52132052199
 hadamard-maxdet-21-lower-29x5pow9x2pow20:
   sha256: 3dd322962bf24a953e8d5a8c95dce17bc913bf268819a72b00779159eae224ea
   checker: d54b7175c581b5d780ae42c55d3852929b127d3d
@@ -20197,22 +20221,22 @@ hadamard-maxdet-25-lower-42x6pow11x2pow24:
   verified_by: daniel-munro
   date: '2026-12-14'
 hadamard-maxdet-25-upper-255642432052396032:
-  sha256: fe10252e3ecd2266b4bfae61bb3272b17132d98c9a26a78660aaf337a0da3942
-  checker: 5468efa62d8ed560899c8206859eeb33a53d5ee7
+  sha256: b242ae70ba9e91bfc662b82b56612f19bad86229b87b154d07ef3a559376abf6
+  checker: 0e1cd46be9b96bb11a35e03332f83fc07d94e08c
   verified_by: github-actions[bot]
   date: '2026-12-27'
-  run: https://github.com/daniel-munro/leaps-in-bounds/actions/runs/52066616908
+  run: https://github.com/daniel-munro/leaps-in-bounds/actions/runs/52132052199
 hadamard-maxdet-26-lower-150x6pow11x2pow25:
   sha256: d417744581cb7bae179ddc2838b7278bf4c2fdf6c2dae9e19d37e43279b760dc
   checker: d54b7175c581b5d780ae42c55d3852929b127d3d
   verified_by: daniel-munro
   date: '2026-12-14'
 hadamard-maxdet-26-upper-1826017371802828800:
-  sha256: 2a4c3cddc1275f57d824027d1f7c1e74b7eaf41180f29138732bc78e062c76d8
-  checker: 5468efa62d8ed560899c8206859eeb33a53d5ee7
+  sha256: 8d18ea41ce91166247af5e3fa2b30fe12f37c294efa6abf61ccf909718d906ca
+  checker: 0e1cd46be9b96bb11a35e03332f83fc07d94e08c
   verified_by: github-actions[bot]
   date: '2026-12-27'
-  run: https://github.com/daniel-munro/leaps-in-bounds/actions/runs/52066616908
+  run: https://github.com/daniel-munro/leaps-in-bounds/actions/runs/52132052199
 hadamard-maxdet-27-lower-546x6pow11x2pow26:
   sha256: 8de46b5c9e077630e6a234abbe3620f262fc6de0b632e6d0077a81440beea4b4
   checker: d54b7175c581b5d780ae42c55d3852929b127d3d
@@ -20229,22 +20253,22 @@ hadamard-maxdet-3-lower-4:
   verified_by: daniel-munro
   date: '2026-12-14'
 hadamard-maxdet-3-upper-4:
-  sha256: a9fb15bd786df54f39286b56b0f8ed2555634af06e7c27c58aebbb63d569245e
-  checker: 5468efa62d8ed560899c8206859eeb33a53d5ee7
+  sha256: 438c077dc9c2c298f5d9f12846d98616dd6f927d927d90b9767952334d44916e
+  checker: 0e1cd46be9b96bb11a35e03332f83fc07d94e08c
   verified_by: github-actions[bot]
   date: '2026-12-27'
-  run: https://github.com/daniel-munro/leaps-in-bounds/actions/runs/52066616908
+  run: https://github.com/daniel-munro/leaps-in-bounds/actions/runs/52132052199
 hadamard-maxdet-30-lower-203x7pow13x2pow29:
   sha256: cbe692c3418362dccaa308d883d5e656ada54b2bd581674ae38898c8ae59730e
   checker: d54b7175c581b5d780ae42c55d3852929b127d3d
   verified_by: daniel-munro
   date: '2026-12-14'
 hadamard-maxdet-30-upper-10559428950136666980352:
-  sha256: 18db39a6e34a31d6ef58d9892d8aee488f463bf5f79f33afd3a00a887e686467
-  checker: 5468efa62d8ed560899c8206859eeb33a53d5ee7
+  sha256: 032a4986e9bca7f015f25644b1660bc20621b632a1f29f6d9f15c0afdfe2103a
+  checker: 0e1cd46be9b96bb11a35e03332f83fc07d94e08c
   verified_by: github-actions[bot]
   date: '2026-12-27'
-  run: https://github.com/daniel-munro/leaps-in-bounds/actions/runs/52066616908
+  run: https://github.com/daniel-munro/leaps-in-bounds/actions/runs/52132052199
 hadamard-maxdet-31-lower-784x7pow13x2pow30:
   sha256: 148ba1b0a69ef36272727d294baec128d16f39c519fe2cb6120f8576a2e22f99
   checker: d54b7175c581b5d780ae42c55d3852929b127d3d
@@ -20261,11 +20285,11 @@ hadamard-maxdet-34-lower-256x8pow15x2pow33:
   verified_by: daniel-munro
   date: '2026-12-14'
 hadamard-maxdet-34-upper-79789104094565525530607616:
-  sha256: a1d17c07cd714fe2317cb22f3b45efc0d955219a0ee05391edc6546031358b0c
-  checker: 5468efa62d8ed560899c8206859eeb33a53d5ee7
+  sha256: 874fc7aa1f7a79a164dbf7ee3b0bc68f0ee5f54bc6f8811fb5ec6150f9ee5ddc
+  checker: 0e1cd46be9b96bb11a35e03332f83fc07d94e08c
   verified_by: github-actions[bot]
   date: '2026-12-27'
-  run: https://github.com/daniel-munro/leaps-in-bounds/actions/runs/52066616908
+  run: https://github.com/daniel-munro/leaps-in-bounds/actions/runs/52132052199
 hadamard-maxdet-35-lower-1064x8pow15x2pow34:
   sha256: 90d87308630f687eb75f31e6b879580427f05d2b1794aab20c20db4433f8a92a
   checker: d54b7175c581b5d780ae42c55d3852929b127d3d
@@ -20282,11 +20306,11 @@ hadamard-maxdet-38-lower-333x9pow17x2pow37:
   verified_by: daniel-munro
   date: '2026-12-14'
 hadamard-maxdet-38-upper-763267435088299630416724230144:
-  sha256: 1da64a49c56f2d45b763b05fd588c7cdb95cb68f9c602821785cf5d384a10361
-  checker: 5468efa62d8ed560899c8206859eeb33a53d5ee7
+  sha256: 0055729d1181ff4a6f55bc96a41e894f1e812bc976cbcaf79fe435734e038729
+  checker: 0e1cd46be9b96bb11a35e03332f83fc07d94e08c
   verified_by: github-actions[bot]
   date: '2026-12-27'
-  run: https://github.com/daniel-munro/leaps-in-bounds/actions/runs/52066616908
+  run: https://github.com/daniel-munro/leaps-in-bounds/actions/runs/52132052199
 hadamard-maxdet-39-lower-1440x9pow17x2pow38:
   sha256: 5a19c657c62d4653ff9a3edd838d368004550fb094e829b2859281acc44f21b1
   checker: d54b7175c581b5d780ae42c55d3852929b127d3d
@@ -20298,22 +20322,22 @@ hadamard-maxdet-41-lower-90x10pow19x2pow40:
   verified_by: daniel-munro
   date: '2026-12-14'
 hadamard-maxdet-41-upper-989560464998400000000000000000000:
-  sha256: 487ddded7aef36c3bfe60d94edd4b4e7869affac3990d249806cf765338e7586
-  checker: 5468efa62d8ed560899c8206859eeb33a53d5ee7
+  sha256: 618111e7998235e94eb5db528192580198e39e0f3c4a0148bb50f6911ba4b27a
+  checker: 0e1cd46be9b96bb11a35e03332f83fc07d94e08c
   verified_by: github-actions[bot]
   date: '2026-12-27'
-  run: https://github.com/daniel-munro/leaps-in-bounds/actions/runs/52066616908
+  run: https://github.com/daniel-munro/leaps-in-bounds/actions/runs/52132052199
 hadamard-maxdet-42-lower-410x10pow19x2pow41:
   sha256: 8946df32370eded0d53a7d46f7536bc316ca0d00353aa94e548992a8c496cb72
   checker: d54b7175c581b5d780ae42c55d3852929b127d3d
   verified_by: daniel-munro
   date: '2026-12-14'
 hadamard-maxdet-42-upper-9015995347763200000000000000000000:
-  sha256: 508fe00d3be781293a18e03dc49afff0ba69d544cc20ed9f6f230ce1980d7486
-  checker: 5468efa62d8ed560899c8206859eeb33a53d5ee7
+  sha256: 71076b83accffae855d13f3087565c5533f2e2c384d3e62fc9889c2150b8caa5
+  checker: 0e1cd46be9b96bb11a35e03332f83fc07d94e08c
   verified_by: github-actions[bot]
   date: '2026-12-27'
-  run: https://github.com/daniel-munro/leaps-in-bounds/actions/runs/52066616908
+  run: https://github.com/daniel-munro/leaps-in-bounds/actions/runs/52132052199
 hadamard-maxdet-43-lower-1890x10pow19x2pow42:
   sha256: 1a9d3e82cb599295e6b120a850babc715895ae278fa0986e86a9b092e679d539
   checker: d54b7175c581b5d780ae42c55d3852929b127d3d
@@ -20336,11 +20360,11 @@ hadamard-maxdet-46-lower-495x11pow21x2pow45:
   verified_by: daniel-munro
   date: '2026-12-14'
 hadamard-maxdet-46-upper-128884708056622999182028644538373898240:
-  sha256: 9fd9987a436e017539b8d1abc4b00ba83a85a96c4258fd460d390aeecd6f8c54
-  checker: 5468efa62d8ed560899c8206859eeb33a53d5ee7
+  sha256: fd0c295ac9915ce48263d5a0bc8fb763e4f22abd3d1f7606f5a802a906c3edd9
+  checker: 0e1cd46be9b96bb11a35e03332f83fc07d94e08c
   verified_by: github-actions[bot]
   date: '2026-12-27'
-  run: https://github.com/daniel-munro/leaps-in-bounds/actions/runs/52066616908
+  run: https://github.com/daniel-munro/leaps-in-bounds/actions/runs/52132052199
 hadamard-maxdet-47-lower-3037500x11pow18x2pow46:
   sha256: ce2bd5fab52e7c1f431b0fed94409316e50205f8f6e75de70e8e1107b74bf8ca
   checker: d54b7175c581b5d780ae42c55d3852929b127d3d
@@ -20357,22 +20381,22 @@ hadamard-maxdet-5-lower-48:
   verified_by: daniel-munro
   date: '2026-12-14'
 hadamard-maxdet-5-upper-48:
-  sha256: 93736ab99f4306bf037cdcdcdd6c7baec98bd16862d8ba5af8fa2f3678d74cfd
-  checker: 5468efa62d8ed560899c8206859eeb33a53d5ee7
+  sha256: 0a09d5e8b0bc5f2b51d68d0e2030cfe66928ac311ec592860c2608a360b9045c
+  checker: 0e1cd46be9b96bb11a35e03332f83fc07d94e08c
   verified_by: github-actions[bot]
   date: '2026-12-27'
-  run: https://github.com/daniel-munro/leaps-in-bounds/actions/runs/52066616908
+  run: https://github.com/daniel-munro/leaps-in-bounds/actions/runs/52132052199
 hadamard-maxdet-50-lower-588x12pow23x2pow49:
   sha256: ca022fd74248b813861f4b4b7d8d78597722a2faebf21882a6732d35ff409947
   checker: d54b7175c581b5d780ae42c55d3852929b127d3d
   verified_by: daniel-munro
   date: '2026-12-14'
 hadamard-maxdet-50-upper-2192884575084211608890805845406820092346368:
-  sha256: 10dde31620861514f7e7eedd3c6e76ab14614f8e3f03602a5b5a09de95a13b91
-  checker: 5468efa62d8ed560899c8206859eeb33a53d5ee7
+  sha256: d023fb6a7096fa138674e2379b5fc69e30682ffbbe642878c5d25bd282319ffe
+  checker: 0e1cd46be9b96bb11a35e03332f83fc07d94e08c
   verified_by: github-actions[bot]
   date: '2026-12-27'
-  run: https://github.com/daniel-munro/leaps-in-bounds/actions/runs/52066616908
+  run: https://github.com/daniel-munro/leaps-in-bounds/actions/runs/52132052199
 hadamard-maxdet-51-lower-2p00141330e43:
   sha256: 1035dcc1418484f016986bd9c85ba9e3423d241fbdaa42c0ee0e344130497f55
   checker: d54b7175c581b5d780ae42c55d3852929b127d3d
@@ -20400,11 +20424,11 @@ hadamard-maxdet-54-lower-689x13pow25x2pow53:
   verified_by: daniel-munro
   date: '2026-12-14'
 hadamard-maxdet-54-upper-43791800317641076450467133126089881594242269184:
-  sha256: 3ed11aed9c0c925c6b45352499ffbd6d2d43c69353d218dca721d580bc86565a
-  checker: 5468efa62d8ed560899c8206859eeb33a53d5ee7
+  sha256: 0c4108f608f059539692b96457fcf63c0ed87554e15818e00161a5c76f6325ac
+  checker: 0e1cd46be9b96bb11a35e03332f83fc07d94e08c
   verified_by: github-actions[bot]
   date: '2026-12-27'
-  run: https://github.com/daniel-munro/leaps-in-bounds/actions/runs/52066616908
+  run: https://github.com/daniel-munro/leaps-in-bounds/actions/runs/52132052199
 hadamard-maxdet-55-lower-4p06626375e47:
   sha256: 41550d5a3f0fb6949f3de9e1f9601e573a506d6c5ccfecb5beba457abc87aa6a
   checker: d54b7175c581b5d780ae42c55d3852929b127d3d
@@ -20433,11 +20457,11 @@ hadamard-maxdet-58-lower-9p47899148e50:
   verified_by: daniel-munro
   date: '2026-12-14'
 hadamard-maxdet-58-upper-1014307431684176863024195831171585310498632419508224:
-  sha256: 30f2e71e4e3354024cf0ca2cacca02d59097cdf1b6ad567222be0f73e909b33e
-  checker: 5468efa62d8ed560899c8206859eeb33a53d5ee7
+  sha256: bf09a60bb1f875f4d40cbc79ec98096e792acd9d592415e471c89c798c20fbce
+  checker: 0e1cd46be9b96bb11a35e03332f83fc07d94e08c
   verified_by: github-actions[bot]
   date: '2026-12-27'
-  run: https://github.com/daniel-munro/leaps-in-bounds/actions/runs/52066616908
+  run: https://github.com/daniel-munro/leaps-in-bounds/actions/runs/52132052199
 hadamard-maxdet-59-lower-4312x14pow27x2pow58:
   sha256: 44fa9ae9cb8113062fbda84294bfad76abf9dc498d474e64b330dec5300f5438
   checker: d54b7175c581b5d780ae42c55d3852929b127d3d
@@ -20449,33 +20473,33 @@ hadamard-maxdet-6-lower-160:
   verified_by: daniel-munro
   date: '2026-12-14'
 hadamard-maxdet-6-upper-160:
-  sha256: 46c42282eefd336875fa0a1168cc4118f8fc0caf00c70cdad458fb44cd5b12ae
-  checker: 5468efa62d8ed560899c8206859eeb33a53d5ee7
+  sha256: 139e6915035046d46448181de6cd60b4c9d3a37dc5ddfc0f2a33ea05d8d97d34
+  checker: 0e1cd46be9b96bb11a35e03332f83fc07d94e08c
   verified_by: github-actions[bot]
   date: '2026-12-27'
-  run: https://github.com/daniel-munro/leaps-in-bounds/actions/runs/52066616908
+  run: https://github.com/daniel-munro/leaps-in-bounds/actions/runs/52132052199
 hadamard-maxdet-61-lower-165x15pow29x2pow60:
   sha256: 0051bf668c0d0e1eea8d091243b5e4fd473a6032768621c41026aeb7fecebdd7
   checker: d54b7175c581b5d780ae42c55d3852929b127d3d
   verified_by: daniel-munro
   date: '2026-12-14'
 hadamard-maxdet-61-upper-2431813116928066936897536000000000000000000000000000000:
-  sha256: 4549e16938d0107cf0b5f74908631e5d459f3822cfd6883247f1f348a887def0
-  checker: 5468efa62d8ed560899c8206859eeb33a53d5ee7
+  sha256: d963fc510c6d8528de1023a7d28aea7cf9a4b280456691027b0a8056bbdfa1ae
+  checker: 0e1cd46be9b96bb11a35e03332f83fc07d94e08c
   verified_by: github-actions[bot]
   date: '2026-12-27'
-  run: https://github.com/daniel-munro/leaps-in-bounds/actions/runs/52066616908
+  run: https://github.com/daniel-munro/leaps-in-bounds/actions/runs/52132052199
 hadamard-maxdet-62-lower-915x15pow29x2pow61:
   sha256: ce951521a3c6dfed4ce520d98baa6aea5b9a7c73d81f1486456c0e4bcc182006
   checker: d54b7175c581b5d780ae42c55d3852929b127d3d
   verified_by: daniel-munro
   date: '2026-12-14'
 hadamard-maxdet-62-upper-26971018205929469663772672000000000000000000000000000000:
-  sha256: 2c1d20f2b467a3d5714f617bdf8139e779a38f2e38e5f9bb138f0814ffa4a582
-  checker: 5468efa62d8ed560899c8206859eeb33a53d5ee7
+  sha256: 85f46bc99bbdadf8a07855d5e21df211b2f81461236bd9e148aaf505f1edb573
+  checker: 0e1cd46be9b96bb11a35e03332f83fc07d94e08c
   verified_by: github-actions[bot]
   date: '2026-12-27'
-  run: https://github.com/daniel-munro/leaps-in-bounds/actions/runs/52066616908
+  run: https://github.com/daniel-munro/leaps-in-bounds/actions/runs/52132052199
 hadamard-maxdet-63-lower-5115x15pow29x2pow62:
   sha256: 830ee96f62c7301b673c3c78b4926c12e038e13f578f19319ebc478d951d6038
   checker: d54b7175c581b5d780ae42c55d3852929b127d3d
@@ -20491,17 +20515,23 @@ hadamard-maxdet-65-lower-152x16pow31x2pow64:
   checker: 0fd307473eedf2124bba711c71e999085b496928
   verified_by: daniel-munro
   date: '2026-12-15'
+hadamard-maxdet-65-upper-71294170865049604126628997667558101807922424198377991307264:
+  sha256: eae22655d6827e78339b03504c32732ed7a1886ecd36cb1195798bfb24a6b1fb
+  checker: 0e1cd46be9b96bb11a35e03332f83fc07d94e08c
+  verified_by: github-actions[bot]
+  date: '2026-12-27'
+  run: https://github.com/daniel-munro/leaps-in-bounds/actions/runs/52132052199
 hadamard-maxdet-66-lower-1040x16pow31x2pow65:
   sha256: 6e15f9a5069eba13b35b0572a39d1e1d3bd626160d6b18833bed3ce625e87a5b
   checker: d54b7175c581b5d780ae42c55d3852929b127d3d
   verified_by: daniel-munro
   date: '2026-12-14'
 hadamard-maxdet-66-upper-816023225600268499298652625016996634093306207780324486676480:
-  sha256: 31e0a6c94cad6d1fe5408342c1e781bfbe1edf21917fcbad56c0c63cd5f7b8e1
-  checker: 5468efa62d8ed560899c8206859eeb33a53d5ee7
+  sha256: c2fc17dd0ffebb574f8388722ceb9515be065b0ef0cd92f324c152a9668b6093
+  checker: 0e1cd46be9b96bb11a35e03332f83fc07d94e08c
   verified_by: github-actions[bot]
   date: '2026-12-27'
-  run: https://github.com/daniel-munro/leaps-in-bounds/actions/runs/52066616908
+  run: https://github.com/daniel-munro/leaps-in-bounds/actions/runs/52132052199
 hadamard-maxdet-67-lower-8p41193732e60:
   sha256: 415d236f58d78a0e091118a5636d0383ceeef38d34c57eac85593ba9afc91c89
   checker: d54b7175c581b5d780ae42c55d3852929b127d3d
@@ -20512,6 +20542,12 @@ hadamard-maxdet-69-lower-155x17pow33x2pow68:
   checker: d54b7175c581b5d780ae42c55d3852929b127d3d
   verified_by: daniel-munro
   date: '2026-12-14'
+hadamard-maxdet-69-upper-2364086242025794902892194483218602202569373208312675758958968832:
+  sha256: a9efde3416aadc6476edf7dadaeebcfc607e194f4fa9294b0d41a9935171687f
+  checker: 0e1cd46be9b96bb11a35e03332f83fc07d94e08c
+  verified_by: github-actions[bot]
+  date: '2026-12-27'
+  run: https://github.com/daniel-munro/leaps-in-bounds/actions/runs/52132052199
 hadamard-maxdet-7-lower-576:
   sha256: 8e35adb1432ac4038601f9c2b377468fc35ced9b0b38bbf4b9ba7a0f51a7f592
   checker: d54b7175c581b5d780ae42c55d3852929b127d3d
@@ -20523,11 +20559,11 @@ hadamard-maxdet-70-lower-1156x17pow33x2pow69:
   verified_by: daniel-munro
   date: '2026-12-14'
 hadamard-maxdet-70-upper-27872897544410573415780530909147251003775233256588778499957850112:
-  sha256: 61638d78dc2cd9afe86e253b431b9b13c0f27f191df33548268d183b201ff56d
-  checker: 5468efa62d8ed560899c8206859eeb33a53d5ee7
+  sha256: 593f41152a9cfa0de4e9184f3d54bf92c404eb381ce98129a9aac720e6189f00
+  checker: 0e1cd46be9b96bb11a35e03332f83fc07d94e08c
   verified_by: github-actions[bot]
   date: '2026-12-27'
-  run: https://github.com/daniel-munro/leaps-in-bounds/actions/runs/52066616908
+  run: https://github.com/daniel-munro/leaps-in-bounds/actions/runs/52132052199
 hadamard-maxdet-71-lower-31186944x17pow30x2pow70:
   sha256: c605b93d4f6ca136c3e7766209060720823ef608a13220a74f3c22eddf06688e
   checker: d54b7175c581b5d780ae42c55d3852929b127d3d
@@ -20549,17 +20585,23 @@ hadamard-maxdet-73-lower-182x18pow35x2pow72:
   verified_by: github-actions[bot]
   date: '2026-12-25'
   run: https://github.com/daniel-munro/leaps-in-bounds/actions/runs/51690864939
+hadamard-maxdet-73-upper-88034696764216152620140476175316729100454443677347741029890300837888:
+  sha256: 02ba669f76398d2144d395140c5c2a88a80bc6dc34f446fb71423a155cf45777
+  checker: 0e1cd46be9b96bb11a35e03332f83fc07d94e08c
+  verified_by: github-actions[bot]
+  date: '2026-12-27'
+  run: https://github.com/daniel-munro/leaps-in-bounds/actions/runs/52132052199
 hadamard-maxdet-74-lower-1314x18pow35x2pow73:
   sha256: a6b98140005771fae27b49fe4bcab4c0ec11e97ae14b07d3d30c141c0254e0eb
   checker: d54b7175c581b5d780ae42c55d3852929b127d3d
   verified_by: daniel-munro
   date: '2026-12-14'
 hadamard-maxdet-74-upper-1067389010938171679876635228267395577694360463618903838889375239766016:
-  sha256: b22a4b20fac9083ac42ef33b6e3c5c6f00ac5aed4a7cd883b6363e50e6c371bf
-  checker: 5468efa62d8ed560899c8206859eeb33a53d5ee7
+  sha256: 431e6384c453526e8f047ea1b3ac03fbc1299e674302f435b936e8372f8ef77f
+  checker: 0e1cd46be9b96bb11a35e03332f83fc07d94e08c
   verified_by: github-actions[bot]
   date: '2026-12-27'
-  run: https://github.com/daniel-munro/leaps-in-bounds/actions/runs/52066616908
+  run: https://github.com/daniel-munro/leaps-in-bounds/actions/runs/52132052199
 hadamard-maxdet-75-lower-1p16192528e70:
   sha256: d2ba7ef9cf7bb79c06fb62dbb6cb21b581db790f3a80ec0a6908ac7b5fd6a63e
   checker: d54b7175c581b5d780ae42c55d3852929b127d3d
@@ -20570,17 +20612,23 @@ hadamard-maxdet-77-lower-183x19pow37x2pow76:
   checker: d54b7175c581b5d780ae42c55d3852929b127d3d
   verified_by: daniel-munro
   date: '2026-12-14'
+hadamard-maxdet-77-upper-3658156002529165507473548025849852073904064939064319837800948926456528896:
+  sha256: c3be71b558bbbebfe0b2bb4418dd9fcdc60ecd78408f418278e53929e897bfcf
+  checker: 0e1cd46be9b96bb11a35e03332f83fc07d94e08c
+  verified_by: github-actions[bot]
+  date: '2026-12-27'
+  run: https://github.com/daniel-munro/leaps-in-bounds/actions/runs/52132052199
 hadamard-maxdet-78-lower-4p38875220e73:
   sha256: c020d77e450d53e886afac76e37e9b010266d2cbc52a3c80f3df3da77680a503
   checker: d54b7175c581b5d780ae42c55d3852929b127d3d
   verified_by: daniel-munro
   date: '2026-12-14'
 hadamard-maxdet-78-upper-45544635164429653675574948342897279909942892330180475021212090518474850304:
-  sha256: 62a1bad09717a8e5bf3961b8d6a1c23acd60639d131f2b3504564db17316dfd4
-  checker: 5468efa62d8ed560899c8206859eeb33a53d5ee7
+  sha256: 8670efe2e0f1fdf1373fb6e279b9bf05628a29de87e2cea49126fd8b861050d3
+  checker: 0e1cd46be9b96bb11a35e03332f83fc07d94e08c
   verified_by: github-actions[bot]
   date: '2026-12-27'
-  run: https://github.com/daniel-munro/leaps-in-bounds/actions/runs/52066616908
+  run: https://github.com/daniel-munro/leaps-in-bounds/actions/runs/52132052199
 hadamard-maxdet-79-lower-5p07628598e74:
   sha256: b53c373de9c4b4948a734b9bb5531f7b70ecc48b803ac4bdb311b92728c28a6a
   checker: d54b7175c581b5d780ae42c55d3852929b127d3d
@@ -20596,17 +20644,23 @@ hadamard-maxdet-81-lower-204x20pow39x2pow80:
   checker: a6d1b619fdc88bf82f3d0709ca141d62d62bac5d
   verified_by: daniel-munro
   date: '2026-12-23'
+hadamard-maxdet-81-upper-168660124934532132897461827859446292542670246276127495275341051191515399847936:
+  sha256: b42b18bc7d89fa27d62106631a8e666e49e84af0dbcbde8a2fb2cc1df57c0b37
+  checker: 0e1cd46be9b96bb11a35e03332f83fc07d94e08c
+  verified_by: github-actions[bot]
+  date: '2026-12-27'
+  run: https://github.com/daniel-munro/leaps-in-bounds/actions/runs/52132052199
 hadamard-maxdet-82-lower-1620x20pow39x2pow81:
   sha256: 4e7992fe473edcfd86a10da3b8ef62552b53b8a7c42d2eeaa1173851f4975485
   checker: d54b7175c581b5d780ae42c55d3852929b127d3d
   verified_by: daniel-munro
   date: '2026-12-14'
 hadamard-maxdet-82-upper-2153349353171563714104167437654158213120000000000000000000000000000000000000000:
-  sha256: 21d6b33c10c78f154a7ae60e7c5a1f44f122387565b77f2ffed8c7812a35e154
-  checker: 5468efa62d8ed560899c8206859eeb33a53d5ee7
+  sha256: 459cbbd3a25af58a5087fee2e88e2a54597350987f380072359f5dd109dece04
+  checker: 0e1cd46be9b96bb11a35e03332f83fc07d94e08c
   verified_by: github-actions[bot]
   date: '2026-12-27'
-  run: https://github.com/daniel-munro/leaps-in-bounds/actions/runs/52066616908
+  run: https://github.com/daniel-munro/leaps-in-bounds/actions/runs/52132052199
 hadamard-maxdet-83-lower-2p45218260e79:
   sha256: ea6015089869ad9e0e62daf0b0be6bc123c2efd5a0b7c44dedfc9fe0c34eb9b2
   checker: d54b7175c581b5d780ae42c55d3852929b127d3d
@@ -20618,22 +20672,22 @@ hadamard-maxdet-85-lower-4509x21pow40x2pow84:
   verified_by: daniel-munro
   date: '2026-12-14'
 hadamard-maxdet-85-upper-8583676999038233456242721218021005388734586755668732299814395925856854624622870528:
-  sha256: 4b807a043383d757d868eafb34c5da909694c9e2291ecebea6b8e0609e98a33d
-  checker: 5468efa62d8ed560899c8206859eeb33a53d5ee7
+  sha256: ba18329f93341aa6e7755be89f5c2f189cafd550833ad585b42e00c1ad5a8db5
+  checker: 0e1cd46be9b96bb11a35e03332f83fc07d94e08c
   verified_by: github-actions[bot]
   date: '2026-12-27'
-  run: https://github.com/daniel-munro/leaps-in-bounds/actions/runs/52066616908
+  run: https://github.com/daniel-munro/leaps-in-bounds/actions/runs/52132052199
 hadamard-maxdet-86-lower-1785x21pow41x2pow85:
   sha256: 394226209fbebe78c77cb9b6bf33b103367500728f21d1a69c6b35494f88affe
   checker: d54b7175c581b5d780ae42c55d3852929b127d3d
   verified_by: daniel-munro
   date: '2026-12-14'
 hadamard-maxdet-86-upper-112248083833576899043174046697197762775759980651052653151419023645820406629683691520:
-  sha256: 9854cfc6e7f55f9977a59ba4277a3276e5b09ea93349479a357e777e729fa1b5
-  checker: 5468efa62d8ed560899c8206859eeb33a53d5ee7
+  sha256: aab49d7ffe3d23fdd92b0315a2d48eb3f97dc7be4e0d7c5c0232483d8503e11c
+  checker: 0e1cd46be9b96bb11a35e03332f83fc07d94e08c
   verified_by: github-actions[bot]
   date: '2026-12-27'
-  run: https://github.com/daniel-munro/leaps-in-bounds/actions/runs/52066616908
+  run: https://github.com/daniel-munro/leaps-in-bounds/actions/runs/52132052199
 hadamard-maxdet-87-lower-1p30376042e84:
   sha256: a24c283f26fde1cf4b8c61225586bff838c9969ae362e8377ebaeca4993f3662
   checker: d54b7175c581b5d780ae42c55d3852929b127d3d
@@ -20644,6 +20698,12 @@ hadamard-maxdet-89-lower-230x22pow43x2pow88:
   checker: 0fd307473eedf2124bba711c71e999085b496928
   verified_by: daniel-munro
   date: '2026-12-15'
+hadamard-maxdet-89-upper-479981178573604127283410950310536248749322336924627278908749546586298902484660449705984:
+  sha256: e8fb637228c99de3d01762cddd406b434200c2ac4a52f6a78e9d0239fbd376b7
+  checker: 0e1cd46be9b96bb11a35e03332f83fc07d94e08c
+  verified_by: github-actions[bot]
+  date: '2026-12-27'
+  run: https://github.com/daniel-munro/leaps-in-bounds/actions/runs/52132052199
 hadamard-maxdet-9-lower-14336:
   sha256: 1743d63153dfe2be6d62618633259408cdb258e20fb7f92ab0f2dbc37800be1f
   checker: d54b7175c581b5d780ae42c55d3852929b127d3d
@@ -20655,11 +20715,11 @@ hadamard-maxdet-90-lower-1958x22pow43x2pow89:
   verified_by: daniel-munro
   date: '2026-12-14'
 hadamard-maxdet-90-upper-6421811845759195598234679438496637175508399958810022627456920008104996494159246899806208:
-  sha256: b8a402ade95f7bea12c54690a315a8fd821e5c6343bbdbef59f9901cd9c33282
-  checker: 5468efa62d8ed560899c8206859eeb33a53d5ee7
+  sha256: 1d3471b138ce55893082fab0b4df4a26508480bc9344dd2d0338e971f5c3aee3
+  checker: 0e1cd46be9b96bb11a35e03332f83fc07d94e08c
   verified_by: github-actions[bot]
   date: '2026-12-27'
-  run: https://github.com/daniel-munro/leaps-in-bounds/actions/runs/52066616908
+  run: https://github.com/daniel-munro/leaps-in-bounds/actions/runs/52132052199
 hadamard-maxdet-91-lower-7p60685055e88:
   sha256: 2316c30c7cbfc84998770fb9748fec16f9ceb11ae4a5ece0c51054b429819dae
   checker: d54b7175c581b5d780ae42c55d3852929b127d3d
@@ -20675,17 +20735,23 @@ hadamard-maxdet-93-lower-245x23pow45x2pow92:
   checker: 0fd307473eedf2124bba711c71e999085b496928
   verified_by: daniel-munro
   date: '2026-12-15'
+hadamard-maxdet-93-upper:
+  sha256: 274f12f93e859b33346de8605251984b23dc383353777b018cbdcc896d002457
+  checker: 0e1cd46be9b96bb11a35e03332f83fc07d94e08c
+  verified_by: github-actions[bot]
+  date: '2026-12-27'
+  run: https://github.com/daniel-munro/leaps-in-bounds/actions/runs/52132052199
 hadamard-maxdet-94-lower-3p89323558e92:
   sha256: 4dcb59a1c2d0b3443f9d34d279f57e9572da0537b08c688061c5976d0c9b77fb
   checker: d54b7175c581b5d780ae42c55d3852929b127d3d
   verified_by: daniel-munro
   date: '2026-12-14'
 hadamard-maxdet-94-upper:
-  sha256: fd21599bc06a41fa961cfcf52680ff558101781f3d8cb82e92cc9cbb6ce22734
-  checker: 5468efa62d8ed560899c8206859eeb33a53d5ee7
+  sha256: 6b67fca80553f0dadfc18531e119d33ee19925a3a29fc533496ede010cd11209
+  checker: 0e1cd46be9b96bb11a35e03332f83fc07d94e08c
   verified_by: github-actions[bot]
   date: '2026-12-27'
-  run: https://github.com/daniel-munro/leaps-in-bounds/actions/runs/52066616908
+  run: https://github.com/daniel-munro/leaps-in-bounds/actions/runs/52132052199
 hadamard-maxdet-95-lower-4p83031811e93:
   sha256: 5740047c819a75683618f3eefa120e96176b8a6d64b61e7cdcaa977015c1ed11
   checker: d54b7175c581b5d780ae42c55d3852929b127d3d
@@ -20701,17 +20767,23 @@ hadamard-maxdet-97-lower-264x24pow47x2pow96:
   checker: a6d1b619fdc88bf82f3d0709ca141d62d62bac5d
   verified_by: daniel-munro
   date: '2026-12-23'
+hadamard-maxdet-97-upper:
+  sha256: 1e81a52db3e1deed80b6c21f1c34998dbd22292935d67d2644f40bdeda560d1b
+  checker: 0e1cd46be9b96bb11a35e03332f83fc07d94e08c
+  verified_by: github-actions[bot]
+  date: '2026-12-27'
+  run: https://github.com/daniel-munro/leaps-in-bounds/actions/runs/52132052199
 hadamard-maxdet-98-lower-2328x24pow47x2pow97:
   sha256: 5ae43b71b8839f0b2b0479eb360b593dcf81d87ad13720d761ba43006a42b62c
   checker: d54b7175c581b5d780ae42c55d3852929b127d3d
   verified_by: daniel-munro
   date: '2026-12-14'
 hadamard-maxdet-98-upper:
-  sha256: c937faf7542b22269d18c594682c031b66bdaa9bba5c70c3929df62022e95f03
-  checker: 5468efa62d8ed560899c8206859eeb33a53d5ee7
+  sha256: f4eb61abd0e812bdb408a8313ee32809524ed83f55fad65e1ac85ba8a1561079
+  checker: 0e1cd46be9b96bb11a35e03332f83fc07d94e08c
   verified_by: github-actions[bot]
   date: '2026-12-27'
-  run: https://github.com/daniel-munro/leaps-in-bounds/actions/runs/52066616908
+  run: https://github.com/daniel-munro/leaps-in-bounds/actions/runs/52132052199
 hadamard-maxdet-99-lower-114487974849x24pow42x2pow98:
   sha256: 86d310766c7206937fabe1db7aeeabb8766279474bc790e2fc12e908daeb2293
   checker: d54b7175c581b5d780ae42c55d3852929b127d3d
