@@ -180,11 +180,16 @@ def complement(adj: list[int]) -> list[int]:
 
 def has_clique(adj: list[int], k: int) -> bool:
     """Check whether a graph has a clique with k vertices."""
-    if k > 0 and not is_circulant(adj):
+    for candidates, needed in clique_roots(adj, k):
+        if candidates.bit_count() < needed:
+            continue
         # Renumbering the vertices gives an isomorphic graph, with the same
         # cliques, in which the colouring bound prunes more of the search
-        adj = relabel(adj, degeneracy_order(adj))
-    return any(clique_search(adj, candidates, needed) for candidates, needed in clique_roots(adj, k))
+        graph = induced_subgraph(adj, candidates)
+        graph = relabel(graph, degeneracy_order(graph))
+        if clique_search(graph, (1 << len(graph)) - 1, needed):
+            return True
+    return False
 
 
 def degeneracy_order(adj: list[int]) -> list[int]:
@@ -207,15 +212,38 @@ def relabel(adj: list[int], order: list[int]) -> list[int]:
     return [sum(1 << position[u] for u in bits(adj[v])) for v in order]
 
 
+def induced_subgraph(adj: list[int], vertices: int) -> list[int]:
+    """The subgraph on a set of vertices, renumbered from 0 in order."""
+    kept = bits(vertices)
+    position = {v: i for i, v in enumerate(kept)}
+    return [sum(1 << position[u] for u in bits(adj[v] & vertices)) for v in kept]
+
+
 def clique_roots(adj: list[int], k: int) -> list[tuple[int, int]]:
     """Searches, as (candidates, needed) pairs, that between them find a
-    k-clique if the graph has one."""
+    k-clique if the graph has one.
+
+    If the graph has a rotation (see find_rotation), a clique within the
+    rotated vertices can be moved to contain the first vertex of a block, so
+    one search among the neighbours of each block's first vertex finds it. Any
+    other clique is found from its last vertex, among that vertex's earlier
+    neighbours.
+    """
+    n = len(adj)
     if k <= 0:
         return [(0, 0)]
-    if is_circulant(adj):
-        # Vertex-transitive, so any clique can be moved to contain vertex 0
-        return [(adj[0], k - 1)] if adj else []
-    return [((1 << len(adj)) - 1, k)]
+    size, rotated = find_rotation(adj)
+    firsts = range(0, rotated, size)
+    others = range(rotated, n)
+    # A search of the whole graph finds each clique once, but one among all the
+    # neighbours of a vertex finds each clique there from any of its k
+    # vertices, so it takes up to about k times as long as the vertex's share
+    # of the whole search. With too many searches, symmetry doesn't pay.
+    if (len(firsts) + len(others)) * k > n:
+        return [((1 << n) - 1, k)]
+    return [(adj[v] & ((1 << rotated) - 1), k - 1) for v in firsts] + [
+        (adj[v] & ((1 << v) - 1), k - 1) for v in others
+    ]
 
 
 def clique_search(adj: list[int], candidates: int, needed: int) -> bool:
@@ -261,11 +289,46 @@ def clique_branches(adj: list[int], candidates: int, needed: int) -> Iterator[in
         candidates &= ~(1 << v)
 
 
-def is_circulant(adj: list[int]) -> bool:
-    """Check whether i -> i + 1 (mod n) is an automorphism of the graph."""
+def find_rotation(adj: list[int]) -> tuple[int, int]:
+    """Look for a symmetry of the graph on its first vertices: a block size
+    and a number of vertices, a multiple of it, such that rotating every block
+    of that many consecutive vertices by one place at once, i -> i + 1 within
+    the block and its last vertex to its first, is an automorphism of the
+    subgraph on those vertices. The remaining vertices can be joined in any
+    way. A circulant graph is a single block.
+
+    Of all such symmetries, this returns one that leaves the fewest vertices
+    to search from: one per block, and each remaining vertex. Every edge is
+    compared with its image, so the symmetry returned is exact. With a block
+    size of 1, the rotation is the identity, which always works.
+    """
     n = len(adj)
-    full = (1 << n) - 1
-    return all(((adj[i] << 1) | (adj[i] >> (n - 1))) & full == adj[(i + 1) % n] for i in range(n))
+    best = (1, n)
+    fewest = n
+    for size in range(n, 1, -1):
+        if n // size + n % size >= fewest:
+            continue  # even if every whole block rotates
+        rotated = 0
+        lasts = 0  # the last vertex of each block
+        while rotated + size <= n:
+            end = rotated + size
+            block_lasts = lasts | 1 << (end - 1)
+            within = (1 << end) - 1
+            # The rows of the new block, up to its end. The graph is
+            # undirected, so these cover its edges to the earlier blocks
+            for v in range(rotated, end):
+                row = adj[v] & within
+                image = (row & ~block_lasts) << 1 | (row & block_lasts) >> (size - 1)
+                if image != adj[v + 1 if v + 1 < end else rotated] & within:
+                    break
+            else:
+                rotated, lasts = end, block_lasts
+                continue
+            break
+        searches = rotated // size + n - rotated
+        if searches < fewest:
+            best, fewest = (size, rotated), searches
+    return best
 
 
 def bits(mask: int) -> list[int]:

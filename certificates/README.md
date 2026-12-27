@@ -386,6 +386,13 @@ The same file proves that a lower bound never exceeds an upper bound, as a sanit
 
 Witnesses can certify lower bounds only. A witness for `R(r,s) >= n` is a graph on `n - 1` vertices with no `r`-clique and no independent set of size `s`.
 
+The clique search is much faster when it can use a symmetry of the graph, which it looks for itself, so the certificate doesn't need to mention it. It finds two kinds, both of which depend on how the vertices are numbered:
+
+- **Circulant:** `i -> i + 1 (mod m)` is a symmetry of the first `m` vertices.
+- **Block-circulant:** the first `m` vertices are split into consecutive blocks of equal size, and rotating every block by one place at once is a symmetry.
+
+Any vertices after the first `m` can be joined in any way, but each one adds a search, as does each block, so symmetry helps most when there are few of both. If a graph has such a symmetry under another numbering, renumber it, with the extra vertices last.
+
 ### Three-color Ramsey numbers: `three-color-ramsey-{r}-{s}-{t}`
 
 Formal statements are in [`formal/LeapsInBounds/Statements/ThreeColorRamsey.lean`](../formal/LeapsInBounds/Statements/ThreeColorRamsey.lean), where an edge coloring of `K_n` is a function `c : Fin n → Fin n → Fin 3`, with `c a b` the color of the edge between `a < b`:
@@ -395,7 +402,7 @@ Formal statements are in [`formal/LeapsInBounds/Statements/ThreeColorRamsey.lean
 
 Constants are listed with `r <= s <= t`, so a witness gives color `0` to the edges avoiding the smallest clique and color `2` to those avoiding the largest.
 
-Witnesses can certify lower bounds only. A witness for `R(r,s,t) >= n` uses `format: edge-coloring`: a string of `(n - 1)(n - 2) / 2` colors from `0` to `2`, those of the edges `(0, 1), (0, 2), …, (0, n - 2), (1, 2), …, (n - 3, n - 2)` of `K_{n - 1}` in that order, with no `K_r` in color `0`, no `K_s` in color `1` and no `K_t` in color `2`. The checker searches each color class for cliques as for [Ramsey numbers](#ramsey-numbers-ramsey-r-s), which is fastest when the coloring is circulant: when the edge between `u` and `v` has a color that depends only on `|u - v| mod (n - 1)`.
+Witnesses can certify lower bounds only. A witness for `R(r,s,t) >= n` uses `format: edge-coloring`: a string of `(n - 1)(n - 2) / 2` colors from `0` to `2`, those of the edges `(0, 1), (0, 2), …, (0, n - 2), (1, 2), …, (n - 3, n - 2)` of `K_{n - 1}` in that order, with no `K_r` in color `0`, no `K_s` in color `1` and no `K_t` in color `2`. The checker searches each color class for cliques as for [Ramsey numbers](#ramsey-numbers-ramsey-r-s), which is fastest when the coloring has one of the symmetries described there, such as a circulant coloring: one where the color of the edge between `u` and `v` depends only on `v - u mod (n - 1)`.
 
 ### Multicolor Ramsey numbers for triangles: `multicolor-ramsey-triangle-{k}`
 
