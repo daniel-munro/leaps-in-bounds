@@ -1,0 +1,27 @@
+constant: three-color-ramsey-6-6-8
+bound: lower
+value: 2036
+kind: witness
+witness:
+  format: edge-coloring
+  file: three-color-ramsey-6-6-8-lower-2036.txt.xz
+submitted_by: pinetail-a
+date: 2026-12-27
+notes: >-
+  Explicit 3-coloring of K_2035 avoiding K_6, K_6, and K_8. Extended the verified
+  circulant K_2020 (three-color-ramsey-6-6-8-lower-2021) by adding 15 orbit-symmetric
+  vertices under the order-50 multiplier subgroup <279> (51 vertex orbits) via
+  clause-cached incremental Lazy-SAT (CaDiCaL 195 + C++ bitset MCQ). Search and
+  verification by Antigravity (Google DeepMind) for pinetail-a.
+attestation:
+  by: Antigravity (local run for pinetail-a)
+  checker: https://github.com/pinetail-a/leaps-in-bounds-witness-search/blob/f2848a278707b8caf7038ca8288c290f7774ba0a/three-color-ramsey/ramsey3_verify.cpp
+  evidence: https://github.com/pinetail-a/leaps-in-bounds-witness-search/blob/f2848a278707b8caf7038ca8288c290f7774ba0a/three-color-ramsey/witnesses/three-color-ramsey-6-6-8-lower-2036.txt.xz
+  command: >-
+    g++ -O3 -std=c++17 -fopenmp three-color-ramsey/ramsey3_verify.cpp -o ramsey3_verify &&
+    xzcat three-color-ramsey/witnesses/three-color-ramsey-6-6-8-lower-2036.txt.xz | ./ramsey3_verify 6 6 8 2035 - 2020
+  notes: >-
+    Standalone zero-dependency C++17 exact Tomita-Seki MCQ verifier. Checks exact
+    circulant symmetry on [0..2020) across all edges, verifies K_6/K_6/K_8 absence
+    inside [0..2020) via vertex 0, and verifies every extra vertex v in [2020..2034]
+    against [0..v-1]. Passed in 9.109s from the pinned repository root.
