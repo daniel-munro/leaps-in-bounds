@@ -5,7 +5,9 @@ kind: lean
 lean:
   module: LeapsInBounds.Proofs.BookRamsey613.Upper
   theorem: LeapsInBounds.Proofs.BookRamsey613.upper39
-submitted_by: hamiltoneyeinc
+submitted_by:
+  github: hamiltoneyeinc
+  name: Christopher Hamilton
 date: 2026-12-27
 notes: >-
   AI agents found and formalised this proof by splitting on the largest red degree.
