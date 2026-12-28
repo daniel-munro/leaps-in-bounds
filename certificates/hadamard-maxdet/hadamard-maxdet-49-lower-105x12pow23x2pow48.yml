@@ -62,9 +62,9 @@ notes: >-
   Found by AI agents (Gemini Carbon High strategy, Gemini Neon High x64 C# warm-started
   iterated local search with exact 4x4 Laplace ruin-and-recreate and Sherman-Morrison tabu,
   and GPT-6.3 Astra High algebraic audit) directed by the submitter. Starting from the
-  2026-12-27 order-49 witness (102 * 12^23 * 2^48), the new matrix removes all 18 off-diagonal
-  Gram entries of magnitude 9 (max|MM^T| = 7, max|M^T M| = 5). Independently reconstructed
-  deterministically by applying the orthogonal matrix Q = 1/2 * [[1,1,-1,-1],[-1,1,1,-1],
-  [1,-1,1,-1],[1,1,1,1]] to rows (42, 43, 44, 48) of the 102 witness and flipping entry (48, 48),
-  yielding exact ratio 35/34. |det| = 105 * 12^23 * 2^48, verified by full 49x49 integer Bareiss
-  elimination and 16-prime CRT.
+  2026-12-27 order-49 witness (102 * 12^23 * 2^48), this matrix removes all off-diagonal
+  Gram entries of magnitude 9 on both sides (max|MM^T| = 7, max|M^T M| = 5). Separately,
+  applying the orthogonal matrix Q = 1/2 * [[1,1,-1,-1],[-1,1,1,-1],[1,-1,1,-1],[1,1,1,1]]
+  to 0-indexed rows (42, 43, 44, 48) of the 102 witness and flipping entry (48, 48) yields
+  a different matrix with the same |det| = 105 * 12^23 * 2^48 (ratio 35/34). Exact value
+  verified by full 49x49 integer Bareiss elimination and 16-prime CRT.
