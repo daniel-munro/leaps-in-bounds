@@ -3726,6 +3726,12 @@ binary-nonoverlapping-code-30-upper-11190039:
   checker: 38855f6f15ad5cc22a03ef0e9faee6c41d4fb325
   verified_by: daniel-munro
   date: '2026-12-10'
+binary-nonoverlapping-code-30-upper-tail:
+  sha256: 4b18daf7e858e18efd51af24f3dec6296f0421db633669b01b89caf98a37d155
+  checker: b0333cc50e76c1795e3cf5c1f4a346a21facd3b9
+  verified_by: github-actions[bot]
+  date: '2026-12-28'
+  run: https://github.com/daniel-munro/leaps-in-bounds/actions/runs/52330545844
 binary-nonoverlapping-code-31-lower-14564533:
   sha256: 32dce9ce8f79a50eb4025a4302a4e7c23c580c02a237969307f5a9457156845a
   checker: 2b63028dbd182e386153e61ca61bdac29cc0c395
@@ -3736,6 +3742,12 @@ binary-nonoverlapping-code-31-upper-21644022:
   checker: 38855f6f15ad5cc22a03ef0e9faee6c41d4fb325
   verified_by: daniel-munro
   date: '2026-12-10'
+binary-nonoverlapping-code-31-upper-tail:
+  sha256: e29f2d5d6b86835d75b943cb67df4c20cb5b35440824cc40e04afc3611e01198
+  checker: b0333cc50e76c1795e3cf5c1f4a346a21facd3b9
+  verified_by: github-actions[bot]
+  date: '2026-12-28'
+  run: https://github.com/daniel-munro/leaps-in-bounds/actions/runs/52330545844
 binary-nonoverlapping-code-32-lower-28074040:
   sha256: 24a20f2ca3cacb505d1b56dcb68cf072933001472321d9df4802c1d1cbd421a2
   checker: 2b63028dbd182e386153e61ca61bdac29cc0c395
@@ -3746,6 +3758,12 @@ binary-nonoverlapping-code-32-upper-41909716:
   checker: 38855f6f15ad5cc22a03ef0e9faee6c41d4fb325
   verified_by: daniel-munro
   date: '2026-12-10'
+binary-nonoverlapping-code-32-upper-tail:
+  sha256: ea187731922bce96a3b3edb99e5467359b5ccad3e68abd800ec1add04f66d299
+  checker: b0333cc50e76c1795e3cf5c1f4a346a21facd3b9
+  verified_by: github-actions[bot]
+  date: '2026-12-28'
+  run: https://github.com/daniel-munro/leaps-in-bounds/actions/runs/52330545844
 binary-nonoverlapping-code-33-lower-54114452:
   sha256: b44809272600e72a45e56c5a45a6279a9dff5f838493631cff60907d5e99347c
   checker: 2b63028dbd182e386153e61ca61bdac29cc0c395
@@ -3756,6 +3774,12 @@ binary-nonoverlapping-code-33-upper-81232962:
   checker: 38855f6f15ad5cc22a03ef0e9faee6c41d4fb325
   verified_by: daniel-munro
   date: '2026-12-10'
+binary-nonoverlapping-code-33-upper-tail:
+  sha256: e5b9553a04d0c0c38d27361ae96e311054fc46d8c15b0aea06a6d9baafc84189
+  checker: b0333cc50e76c1795e3cf5c1f4a346a21facd3b9
+  verified_by: github-actions[bot]
+  date: '2026-12-28'
+  run: https://github.com/daniel-munro/leaps-in-bounds/actions/runs/52330545844
 binary-nonoverlapping-code-34-lower-104308960:
   sha256: f0ded9765d44c6bd45e519cb705e65a02251cf012c560a8deceb12d6f77a2daf
   checker: 2b63028dbd182e386153e61ca61bdac29cc0c395
@@ -3766,6 +3790,12 @@ binary-nonoverlapping-code-34-upper-157602775:
   checker: 38855f6f15ad5cc22a03ef0e9faee6c41d4fb325
   verified_by: daniel-munro
   date: '2026-12-10'
+binary-nonoverlapping-code-34-upper-tail:
+  sha256: 46030782aaf22b5b0af10cfc2e88d98f29806e987d83b48784edc3db40ee81d8
+  checker: b0333cc50e76c1795e3cf5c1f4a346a21facd3b9
+  verified_by: github-actions[bot]
+  date: '2026-12-28'
+  run: https://github.com/daniel-munro/leaps-in-bounds/actions/runs/52330545844
 binary-nonoverlapping-code-35-lower-201061985:
   sha256: 1e1a6164c43418da9b16af5f6c0b0d7e5cd6828fe3a7057e09caa59983b77323
   checker: ff99c892588f3b0b439303f970bfe6b143cd28db
@@ -3781,6 +3811,12 @@ binary-nonoverlapping-code-35-upper-306044776:
   checker: 38855f6f15ad5cc22a03ef0e9faee6c41d4fb325
   verified_by: daniel-munro
   date: '2026-12-10'
+binary-nonoverlapping-code-35-upper-tail:
+  sha256: da05e98f42d43089610b92b805beb0caac72438fb29047b877c5dc25a90f9a29
+  checker: b0333cc50e76c1795e3cf5c1f4a346a21facd3b9
+  verified_by: github-actions[bot]
+  date: '2026-12-28'
+  run: https://github.com/daniel-munro/leaps-in-bounds/actions/runs/52330545844
 binary-nonoverlapping-code-4-lower-1:
   sha256: 6373eebd1bf048dea74ef026355f8d8acfbd17c8824f1f9d5ffc87dbe71582ab
   checker: ff99c892588f3b0b439303f970bfe6b143cd28db
