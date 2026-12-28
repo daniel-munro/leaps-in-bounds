@@ -1,0 +1,207 @@
+module
+public import LeapsInBounds.Proofs.MapFoldingTranspose
+public import LeapsInBounds.Proofs.BandThreeSix.Part00
+public import LeapsInBounds.Proofs.BandThreeSix.Part01
+public import LeapsInBounds.Proofs.BandThreeSix.Part02
+public import LeapsInBounds.Proofs.BandThreeSix.Part03
+public import LeapsInBounds.Proofs.BandThreeSix.Part04
+public import LeapsInBounds.Proofs.BandThreeSix.Part05
+public import LeapsInBounds.Proofs.BandThreeSix.Part06
+public import LeapsInBounds.Proofs.BandThreeSix.Part07
+public import LeapsInBounds.Proofs.BandThreeSix.Part08
+public import LeapsInBounds.Proofs.BandThreeSix.Part09
+public import LeapsInBounds.Proofs.BandThreeSix.Part10
+public import LeapsInBounds.Proofs.BandThreeSix.Part11
+public import LeapsInBounds.Proofs.BandThreeSix.Part12
+
+@[expose] public section
+namespace LeapsInBounds.Proofs.BandThreeSix
+open Folding MapFoldingEnumeration Strip18Packed Strip18Intervals BandMasks18
+set_option maxRecDepth 100000
+set_option maxHeartbeats 10000000
+
+/- In the direction of width three there are 152 rooted stacks after
+   the ninth cell. Verify their full ordered list as well as each subtotal. -/
+private def plan : List (List ℕ × ℕ) :=
+   [(nodes0, 915),
+    (nodes1, 340),
+    (nodes2, 380),
+    (nodes3, 599),
+    (nodes4, 340),
+    (nodes5, 284),
+    (nodes6, 389),
+    (nodes7, 1342),
+    (nodes8, 599),
+    (nodes9, 1098),
+    (nodes10, 1342),
+    (nodes11, 389),
+    (nodes12, 915),
+    (nodes13, 1098),
+    (nodes14, 380),
+    (nodes15, 1272),
+    (nodes16, 284),
+    (nodes17, 1272),
+    (nodes18, 760),
+    (nodes19, 399),
+    (nodes20, 222),
+    (nodes21, 276),
+    (nodes22, 1846),
+    (nodes23, 427),
+    (nodes24, 1680),
+    (nodes25, 798),
+    (nodes26, 360),
+    (nodes27, 1397),
+    (nodes28, 253),
+    (nodes29, 747),
+    (nodes30, 1429),
+    (nodes31, 1328),
+    (nodes32, 1134),
+    (nodes33, 74),
+    (nodes34, 808),
+    (nodes35, 223),
+    (nodes36, 1047),
+    (nodes37, 418),
+    (nodes38, 1444),
+    (nodes39, 413),
+    (nodes40, 442),
+    (nodes41, 457),
+    (nodes42, 847),
+    (nodes43, 301),
+    (nodes44, 810),
+    (nodes45, 259),
+    (nodes46, 788),
+    (nodes47, 1846),
+    (nodes48, 399),
+    (nodes49, 1429),
+    (nodes50, 760),
+    (nodes51, 1328),
+    (nodes52, 276),
+    (nodes53, 747),
+    (nodes54, 1680),
+    (nodes55, 1397),
+    (nodes56, 360),
+    (nodes57, 222),
+    (nodes58, 253),
+    (nodes59, 427),
+    (nodes60, 798),
+    (nodes61, 1134),
+    (nodes62, 1047),
+    (nodes63, 259),
+    (nodes64, 788),
+    (nodes65, 810),
+    (nodes66, 442),
+    (nodes67, 847),
+    (nodes68, 457),
+    (nodes69, 1444),
+    (nodes70, 375),
+    (nodes71, 413),
+    (nodes72, 223),
+    (nodes73, 418),
+    (nodes74, 808),
+    (nodes75, 808),
+    (nodes76, 418),
+    (nodes77, 223),
+    (nodes78, 413),
+    (nodes79, 375),
+    (nodes80, 1444),
+    (nodes81, 457),
+    (nodes82, 847),
+    (nodes83, 442),
+    (nodes84, 810),
+    (nodes85, 788),
+    (nodes86, 259),
+    (nodes87, 1047),
+    (nodes88, 1134),
+    (nodes89, 798),
+    (nodes90, 427),
+    (nodes91, 253),
+    (nodes92, 222),
+    (nodes93, 360),
+    (nodes94, 1397),
+    (nodes95, 1680),
+    (nodes96, 747),
+    (nodes97, 276),
+    (nodes98, 1328),
+    (nodes99, 760),
+    (nodes100, 1429),
+    (nodes101, 399),
+    (nodes102, 1846),
+    (nodes103, 788),
+    (nodes104, 259),
+    (nodes105, 810),
+    (nodes106, 301),
+    (nodes107, 847),
+    (nodes108, 457),
+    (nodes109, 442),
+    (nodes110, 413),
+    (nodes111, 1444),
+    (nodes112, 418),
+    (nodes113, 1047),
+    (nodes114, 223),
+    (nodes115, 808),
+    (nodes116, 74),
+    (nodes117, 1134),
+    (nodes118, 1328),
+    (nodes119, 1429),
+    (nodes120, 747),
+    (nodes121, 253),
+    (nodes122, 1397),
+    (nodes123, 360),
+    (nodes124, 798),
+    (nodes125, 1680),
+    (nodes126, 427),
+    (nodes127, 1846),
+    (nodes128, 276),
+    (nodes129, 222),
+    (nodes130, 399),
+    (nodes131, 760),
+    (nodes132, 1272),
+    (nodes133, 284),
+    (nodes134, 1272),
+    (nodes135, 380),
+    (nodes136, 1098),
+    (nodes137, 915),
+    (nodes138, 389),
+    (nodes139, 1342),
+    (nodes140, 1098),
+    (nodes141, 599),
+    (nodes142, 1342),
+    (nodes143, 389),
+    (nodes144, 284),
+    (nodes145, 340),
+    (nodes146, 599),
+    (nodes147, 380),
+    (nodes148, 340),
+    (nodes149, 915)]
+
+private theorem cats : frontier front 1 0 18 = plan.flatMap Prod.fst := by decide +kernel
+
+private theorem checked : BlockCounts totals plan :=
+  ⟨sum0, sum1, sum2, sum3, sum4, sum5, sum6, sum7,
+    sum8, sum9, sum10, sum11, sum12, sum13, sum14, sum15,
+    sum16, sum17, sum18, sum19, sum20, sum21, sum22, sum23,
+    sum24, sum25, sum26, sum27, sum28, sum29, sum30, sum31,
+    sum32, sum33, sum34, sum35, sum36, sum37, sum38, sum39,
+    sum40, sum41, sum42, sum43, sum44, sum45, sum46, sum47,
+    sum48, sum49, sum50, sum51, sum52, sum53, sum54, sum55,
+    sum56, sum57, sum58, sum59, sum60, sum61, sum62, sum63,
+    sum64, sum65, sum66, sum67, sum68, sum69, sum70, sum71,
+    sum72, sum73, sum74, sum75, sum76, sum77, sum78, sum79,
+    sum80, sum81, sum82, sum83, sum84, sum85, sum86, sum87,
+    sum88, sum89, sum90, sum91, sum92, sum93, sum94, sum95,
+    sum96, sum97, sum98, sum99, sum100, sum101, sum102, sum103,
+    sum104, sum105, sum106, sum107, sum108, sum109, sum110, sum111,
+    sum112, sum113, sum114, sum115, sum116, sum117, sum118, sum119,
+    sum120, sum121, sum122, sum123, sum124, sum125, sum126, sum127,
+    sum128, sum129, sum130, sum131, sum132, sum133, sum134, sum135,
+    sum136, sum137, sum138, sum139, sum140, sum141, sum142, sum143,
+    sum144, sum145, sum146, sum147, sum148, sum149, True.intro⟩
+
+theorem exact_3_6 : count 3 6 = 2016432 := by
+  rw [MapFoldingTranspose.count_transpose 3 6]
+  apply count_from_table 6 3 (by decide) (by decide) (front ++ back) 112024 2016432
+  · exact (List.take_append_drop 8 tab).symm
+  · exact assembleMasked front back 9 198359290368 plan 112024 rfl rfl cats checked (by decide +kernel)
+  · rfl
+
+end LeapsInBounds.Proofs.BandThreeSix

@@ -1,0 +1,19 @@
+constant: map-folding-5-13
+bound: lower
+value: 77174205680
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.MapFoldingSixSeed
+  theorem: LeapsInBounds.Proofs.BoundaryBand.TwoEnds.SixSeed.lower_5_13
+submitted_by:
+  github: lostden
+  name: Manas Agarwal
+date: 2026-12-28
+notes: >-
+  Starting with the known 3 × 6 count of 2016432, checked here by a
+  width-three gap search in Lean, optimize the widths and orientations
+  in Tessera868's boundary-band inequalities. The rooted lower bound
+  is 1187295472. Cutting the cyclic orders gives the stated count.
+  Reuses the project's rank insertion, bit masks and stamp computations.
+  Manas Agarwal is the submitter. OpenAI Codex was the AI co-contributor
+  for the search, proof development, verification and submission.
