@@ -21,7 +21,10 @@ rules out one-point intersections. The resulting Gram sums disagree.
 For 287 words, parity of the character sums forces the XOR of all
 words to complete the code to 288 words, which has just been excluded.
 
-Adapted from the FirstSolve formalization, with assistance from OpenAI Codex.
+FirstSolve is the name and Lean namespace of my own research project
+(Tomimizu Sota, @Sota000-1). I developed the formalization with OpenAI
+ChatGPT and Codex. This file adapts that earlier work to the statement
+in LeapsInBounds.Statements.BinaryCode.
 -/
 
 namespace LeapsInBounds.Proofs.BinaryCode2812Upper286

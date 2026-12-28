@@ -8,6 +8,8 @@ lean:
 submitted_by: "Sota000-1"
 date: 2026-12-28
 notes: >-
-  Starting from the FirstSolve equality-case analysis, OpenAI Codex found and
+  FirstSolve is my own research project (Tomimizu Sota, @Sota000-1),
+  developed with ChatGPT and Codex. Building on its equality-case analysis,
+  OpenAI Codex found and
   formalized a parity obstruction for 288 words and an XOR completion argument
   for 287 words. The proof works for arbitrary binary codes.
