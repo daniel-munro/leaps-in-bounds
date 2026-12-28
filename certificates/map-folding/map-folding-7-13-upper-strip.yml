@@ -1,27 +1,28 @@
 constant: map-folding-7-13
 bound: upper
-value: 34514708626112857451673849962505460546749828157485885
+value: 34514708626109498672359620107607889545229905617028480
 kind: lean
 lean:
-  url: https://github.com/lostden/leaps-in-bounds/blob/17cd4f00b73dddc3923b23d3043ad60031866474/formal/LeapsInBounds/Proofs/MapFoldingStrip13To15.lean
-  theorem: LeapsInBounds.Proofs.MapFoldingStrip13To15.upper_7_13
+  url: https://github.com/lostden/leaps-in-bounds/blob/143d8ba3aa7870c47b6411651efcaec151104d2e/formal/LeapsInBounds/Proofs/MapFoldingCycles13To15.lean
+  theorem: LeapsInBounds.Proofs.MapFoldingCycles13To15.upper_7_13
 attestation:
   by: Manas Agarwal (@lostden) with OpenAI Codex
-  checker: https://github.com/lostden/leaps-in-bounds/blob/17cd4f00b73dddc3923b23d3043ad60031866474/verify_strips.py
-  command: python3 verify_strips.py
+  checker: https://github.com/lostden/leaps-in-bounds/blob/143d8ba3aa7870c47b6411651efcaec151104d2e/verify_cycles.py
+  command: python3 verify_cycles.py
   notes: >-
     Self-check. Run from the root of the linked checkout with PyYAML and
     the project dependencies. Lean 4.36.0 builds the proofs and leanchecker
-    replays all four new modules against their imports. Earlier upstream
+    replays all five new modules against their imports. Earlier upstream
     modules are trusted. The statement and axiom checks use the definitions
-    from scripts/check_lean.lean on all 21 bounds in three groups.
+    from scripts/check_lean.lean on all 36 bounds in three groups.
+    Run output is in cycle-replay.txt at the linked commit.
     The proof including its imports exceeds the 500 kB limit.
 submitted_by: lostden
 date: 2026-12-28
 notes: >-
   Reuses Ada Folio's paired-row bounds and reserve inequalities.
-  The exact stamp count at width 13 is from Deldor14.
-  Substituting 485914 for 2718144 in the three-row bound
-  improves the odd heights through 7 without changing the even heights.
-  Submitted by Manas Agarwal with OpenAI Codex, which developed the
-  substitution, wrote the proofs and ran the checks.
+  The strip count for width 13 is from Deldor14.
+  Substitute 485914 for 2718144 at one row. Apply the stack
+  divisibility lemmas at each height before going to the next one.
+  Submitted by Manas Agarwal with OpenAI Codex, which developed
+  the argument, wrote the proofs and ran the checks.

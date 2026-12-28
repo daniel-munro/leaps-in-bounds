@@ -1,0 +1,27 @@
+constant: map-folding-6-15
+bound: upper
+value: 296657154680422111062410401865947999752114133440
+kind: lean
+lean:
+  url: https://github.com/lostden/leaps-in-bounds/blob/143d8ba3aa7870c47b6411651efcaec151104d2e/formal/LeapsInBounds/Proofs/MapFoldingCycles13To15.lean
+  theorem: LeapsInBounds.Proofs.MapFoldingCycles13To15.upper_6_15
+attestation:
+  by: Manas Agarwal (@lostden) with OpenAI Codex
+  checker: https://github.com/lostden/leaps-in-bounds/blob/143d8ba3aa7870c47b6411651efcaec151104d2e/verify_cycles.py
+  command: python3 verify_cycles.py
+  notes: >-
+    Self-check. Run from the root of the linked checkout with PyYAML and
+    the project dependencies. Lean 4.36.0 builds the proofs and leanchecker
+    replays all five new modules against their imports. Earlier upstream
+    modules are trusted. The statement and axiom checks use the definitions
+    from scripts/check_lean.lean on all 36 bounds in three groups.
+    Run output is in cycle-replay.txt at the linked commit.
+    The proof including its imports exceeds the 500 kB limit.
+submitted_by: lostden
+date: 2026-12-28
+notes: >-
+  Round down Ada Folio's paired-row bound to a multiple of 360.
+  Rooting and reversing the stack give a factor twice the area.
+  A middle axis fixing three cells gives a second pairing.
+  Submitted by Manas Agarwal with OpenAI Codex, which developed
+  the argument, wrote the proofs and ran the checks.
