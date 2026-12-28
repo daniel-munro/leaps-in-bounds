@@ -2065,6 +2065,12 @@ affine-line-arrangements-10-upper-46pow45:
   checker: e4f7da30e3a295c6615a684d850d68cf7eb1b7ed
   verified_by: daniel-munro
   date: '2026-12-10'
+affine-line-arrangements-10-upper-sweep:
+  sha256: 0978ce2fdc4a3edba695bede124cf5b225b2b3a82b8bcf01a605405b936eb9b4
+  checker: 15e65aed2a28410e749f3e54a87b907b791761b3
+  verified_by: github-actions[bot]
+  date: '2026-12-28'
+  run: https://github.com/daniel-munro/leaps-in-bounds/actions/runs/52336250999
 affine-line-arrangements-11-lower-2700:
   sha256: a33fcc25a2f58346e8ca8bcf0855e91362593fe90e1ec919642bbd170fd0f7fe
   checker: 5af057d28c18484643637ed3cb84d61047407389
@@ -2080,6 +2086,12 @@ affine-line-arrangements-11-lower-96464831:
   checker: 4593f235f12620165ed0368e768eb62a0dd06fee
   verified_by: daniel-munro
   date: '2026-12-13'
+affine-line-arrangements-11-upper-sweep:
+  sha256: 059b70f8ab658e88111a9fe19174d3329230422e8893f20f6d554df05506d782
+  checker: 15e65aed2a28410e749f3e54a87b907b791761b3
+  verified_by: github-actions[bot]
+  date: '2026-12-28'
+  run: https://github.com/daniel-munro/leaps-in-bounds/actions/runs/52336250999
 affine-line-arrangements-12-lower-2000:
   sha256: b04b1791ecdf72c586a2247020e9ea2da77d8fb2d8bace1276214b72062cb29b
   checker: 5af057d28c18484643637ed3cb84d61047407389
@@ -2095,6 +2107,12 @@ affine-line-arrangements-12-lower-99940481:
   checker: 4593f235f12620165ed0368e768eb62a0dd06fee
   verified_by: daniel-munro
   date: '2026-12-13'
+affine-line-arrangements-12-upper-sweep:
+  sha256: b29e1829db317588c5daccb0c8dd68074c99315d835fe15e41be2017f9877f24
+  checker: 15e65aed2a28410e749f3e54a87b907b791761b3
+  verified_by: github-actions[bot]
+  date: '2026-12-28'
+  run: https://github.com/daniel-munro/leaps-in-bounds/actions/runs/52336250999
 affine-line-arrangements-2-lower-2:
   sha256: d54815c9509d0db42b6ccc35e73d56612ca1515f0bfdabec266e38c11175fecf
   checker: 0c795a5fe43ff18c5c0e79e8fa9f596ff5a4b746
