@@ -1,0 +1,19 @@
+constant: binary-nonoverlapping-code-35
+bound: upper
+value: 291408279
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.NonOverlappingTailBounds
+  theorem: LeapsInBounds.Proofs.WordTails.upper_35
+submitted_by: lostden
+date: 2026-12-28
+notes: >-
+  The interior pairs in Blackburn's Section 3 (arXiv:2611.21913v1)
+  need only half of each end entry on the first tail diagonal.
+  Combining the unused mass with the terms beyond the next diagonal
+  pays for the omitted boundary pairs. This gives (2+rho)m rho^n
+  <= 2(2 rho-1) for n >= 30. A rational tangent gives the integer
+  bound. I used pinetail-a's earlier formalization of Blackburn and
+  the repository's decomposition theorem. Submitted by Manas Agarwal
+  with OpenAI Codex, which found the refinement, wrote the Lean
+  proofs and checked the arithmetic.
