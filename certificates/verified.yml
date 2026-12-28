@@ -3384,6 +3384,12 @@ binary-code-28-10-upper-3200:
   checker: 1bbecc264e3cc6b5397f42c7ea294aeff9c967e7
   verified_by: daniel-munro
   date: '2026-12-06'
+binary-code-28-12-upper-286:
+  sha256: 80174d1be111ffb85be65a030b34338ef48b2cee5f83918ab805a24e33d68c7b
+  checker: 268014000c6ffc2c47b2d61181b057165c274d3e
+  verified_by: github-actions[bot]
+  date: '2026-12-28'
+  run: https://github.com/daniel-munro/leaps-in-bounds/actions/runs/52244126783
 binary-code-28-12-upper-288:
   sha256: 3932b53698380b3613ceed05c13182d40a00b7ecfed126b5f62c9b61716f0014
   checker: 1bbecc264e3cc6b5397f42c7ea294aeff9c967e7
