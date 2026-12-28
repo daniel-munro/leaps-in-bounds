@@ -1,0 +1,19 @@
+constant: admissible-tuple-105
+bound: lower
+value: 600
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.AdmissibleTuple105
+  theorem: LeapsInBounds.Proofs.AdmissibleTuple105.lower105
+submitted_by: z2164565329-byte
+date: 2026-12-28
+notes: >-
+  OpenAI Codex developed this Lean proof of the Clark and Jarvis lower bound
+  while studying the tuples used for bounded gaps between primes. Translate
+  the least element to zero and suppose all 105 points are in [0, 599].
+  For each prime through 53, discard one nonzero residue class. Encode
+  position i by a bit at 10i. Geometric series give the masks, intersection
+  is bitwise AND, and reduction modulo 1023 counts the remaining positions.
+  The first four primes split the search into 48 checks. Every branch leaves
+  fewer than 105 positions. The kernel verifies completeness, pruning and
+  the finite checks with no reliance on native computation.
