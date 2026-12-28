@@ -1,0 +1,16 @@
+constant: covering-design-15-6-4
+bound: lower
+value: 100
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.CoveringDesignPlane
+  theorem: LeapsInBounds.Proofs.CoveringDesignPlane.lower_15_6_4
+submitted_by:
+  github: lostden
+  name: Manas Agarwal
+date: 2026-12-28
+notes: >-
+  Delete a point and apply the 40-block lower bound for C(14,5,3). Counting incidences gives at least 100 blocks.
+  OpenAI Codex found the argument and formalized it in Lean for Manas Agarwal.
+  This certifies a bound independently of the stronger computational claim for C(14,5,3)
+  in Egor Demin's preprint (aiXiv 2611.02838).
