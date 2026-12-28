@@ -10698,6 +10698,36 @@ engelsma-2009f-k-tuples:
   notes: "Exhaustive search through width 2331 identifies all minimum-width k-tuples for k ≤ 342 (H(342) = 2328). The summary table of the same date (https://web.archive.org/web/20091121181745/http://www.opertech.com/primes/summary.txt) gives H(1000) ≤ 7802. The update history says the exhaustive search reached width 2331 on 12 September 2009."
   added_by: daniel-munro
 
+xfxie-2013-admissible-4029:
+  string: "xfxie, admissible 4029-tuple of diameter 36888, in Narrow admissible tuples: bounds on H(k) (MIT database, entry dated 2013-06-29)."
+  date: "2013-06-29"
+  url: "https://math.mit.edu/~primegaps/tuples/admissible_4029_36888.txt"
+  added_by: z2164565329-byte
+
+xfxie-2013-admissible-4030:
+  string: "xfxie, admissible 4030-tuple of diameter 36898, in Narrow admissible tuples: bounds on H(k) (MIT database, entry dated 2013-06-29)."
+  date: "2013-06-29"
+  url: "https://math.mit.edu/~primegaps/tuples/admissible_4030_36898.txt"
+  added_by: z2164565329-byte
+
+sutherland-2013-admissible-4031:
+  string: "A. V. Sutherland, admissible 4031-tuple of diameter 36916, in Narrow admissible tuples: bounds on H(k) (MIT database, entry dated 2013-06-27)."
+  date: "2013-06-27"
+  url: "https://math.mit.edu/~primegaps/tuples/admissible_4031_36916.txt"
+  added_by: z2164565329-byte
+
+sutherland-2013-admissible-4032:
+  string: "A. V. Sutherland, admissible 4032-tuple of diameter 36928, in Narrow admissible tuples: bounds on H(k) (MIT database, entry dated 2013-06-27)."
+  date: "2013-06-27"
+  url: "https://math.mit.edu/~primegaps/tuples/admissible_4032_36928.txt"
+  added_by: z2164565329-byte
+
+xfxie-2013-admissible-4033:
+  string: "xfxie, admissible 4033-tuple of diameter 36936, in Narrow admissible tuples: bounds on H(k) (MIT database, entry dated 2013-08-11)."
+  date: "2013-08-11"
+  url: "https://math.mit.edu/~primegaps/tuples/admissible_4033_36936.txt"
+  added_by: z2164565329-byte
+
 sutherland-2013-admissible-5000:
   string: "A. V. Sutherland, admissible 5000-tuple of diameter 46806, in Narrow admissible tuples: bounds on H(k) (MIT database, entry dated 2013-07-02)."
   date: "2013-07-02"
