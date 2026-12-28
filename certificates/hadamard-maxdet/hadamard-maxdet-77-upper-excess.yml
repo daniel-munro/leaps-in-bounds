@@ -1,0 +1,17 @@
+constant: hadamard-maxdet-77
+bound: upper
+value: 3639420555188489957246149120887248797260697006145678416658818839718395904
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.HadamardGapBounds
+  theorem: LeapsInBounds.Proofs.HadamardGapBounds.upper_77
+submitted_by: lostden
+date: 2026-12-28
+notes: >-
+  An excess of at least 240 in the squared off-diagonal entries of the
+  Gram matrix strengthens the second-moment input to pinetail-a's
+  spectral bound in HadamardMaxdetUpper. Projecting the error rows
+  away from differences of regular columns gives the excess estimate.
+  The last step rounds down to a multiple of 2^(77-1). Submitted
+  by Manas Agarwal with OpenAI Codex, which found the projection
+  argument, selected the parameters, wrote the proofs and ran the checks.

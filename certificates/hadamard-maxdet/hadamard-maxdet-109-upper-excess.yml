@@ -1,0 +1,17 @@
+constant: hadamard-maxdet-109
+bound: upper
+value: 936456966053822162662147187241597369751457418192816285435528311408036226114851098992504968192438974718205231104
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.HadamardGapBounds
+  theorem: LeapsInBounds.Proofs.HadamardGapBounds.upper_109
+submitted_by: lostden
+date: 2026-12-28
+notes: >-
+  An excess of at least 352 in the squared off-diagonal entries of the
+  Gram matrix strengthens the second-moment input to pinetail-a's
+  spectral bound in HadamardMaxdetUpper. Projecting the error rows
+  away from differences of regular columns gives the excess estimate.
+  The last step rounds down to a multiple of 2^(109-1). Submitted
+  by Manas Agarwal with OpenAI Codex, which found the projection
+  argument, selected the parameters, wrote the proofs and ran the checks.
