@@ -1,0 +1,19 @@
+constant: hadamard-maxdet-67
+bound: upper
+value: 9741181081402692562569279929372772993755351596910662668779520
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.ThirdBounds
+  theorem: LeapsInBounds.Proofs.Third.upper_67
+submitted_by: lostden
+date: 2026-12-28
+notes: >-
+  A two-row improvement gains at least 8/67^3 in relative Gram
+  determinant outside block form. Within block form, balancing or
+  merging two parts and checking the last move separates the 7-block
+  maximum from the other values. The maximum is not a square.
+  Submitted by Manas Agarwal with OpenAI Codex, which developed the
+  quantitative argument and wrote and tested the Lean proofs after
+  consulting the survey arXiv:2104.06756 and Ali Uyar's December 2026
+  preprint (10.5281/zenodo.25122096). Uyar reports a stronger
+  estimate. The purpose here is a full Lean certificate.
