@@ -1,0 +1,9 @@
+import LeapsInBounds.Proofs.Geo.Structural.K6N04
+namespace C1584.Geo.Structural
+open Packed StarTable
+set_option maxRecDepth 131072
+set_option maxHeartbeats 1500000000
+set_option Elab.async false
+
+gridBatch K1N03 ClassOne.catalog 0 90 19 126 0x1d5e7f5a7d5e7f5a7f5a7d5e7d5e7f5a73579fd69cd5e7f5a7d5e7f5a7d5e7f5a73579fd69cf5a7d5e7d5e7d5e7d5e7d5e7d5e7d5e7d5e7d5e7
+end C1584.Geo.Structural

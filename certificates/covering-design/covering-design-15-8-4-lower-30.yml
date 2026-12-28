@@ -1,0 +1,18 @@
+constant: covering-design-15-8-4
+bound: lower
+value: 30
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.Geo.Lower
+  theorem: C1584.Geo.lower30
+submitted_by: edwares
+date: 2026-12-28
+notes: >-
+  A 29-block covering would have two 15-block links sharing seven
+  blocks. Six residual blocks supply 48 incidences where at least
+  49 are required. The proof uses marked binary planes and checks
+  products of possible private columns against row templates.
+  Class 5 is excluded by row-capacity cuts.
+  Developed with OpenAI Codex. A Lean macro reconstructs the
+  ordered finite witnesses. The kernel checks the roster and all
+  decision trees.
