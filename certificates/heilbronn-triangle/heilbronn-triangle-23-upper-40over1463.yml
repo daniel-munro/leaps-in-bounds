@@ -1,0 +1,17 @@
+constant: heilbronn-triangle-23
+bound: upper
+value: '\frac{40}{1463}'
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.HeilbronnRationalTriangle
+  theorem: LeapsInBounds.Proofs.HeilbronnRationalTriangle.triangle_upper_23
+submitted_by: lostden
+date: 2026-12-28
+notes: >-
+  Uses calderaprime's weighted ear and triangulation inequalities in
+  HeilbronnTriangleAffineBounds. A rational upper bound for the swept angle
+  replaces integration by chords. The derivative error has the sign of
+  (1-u)^13, where u lies in (0,1]. The two weights were optimized separately
+  for each intermediate hull size and rounded to rationals. Manas Agarwal
+  submitted this with OpenAI Codex, which found the rational approximation,
+  searched the parameters, wrote the Lean proof and ran the checks.
