@@ -1,0 +1,17 @@
+constant: admissible-tuple-4030
+bound: upper
+value: 36890
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.AdmissibleTuple4033
+  theorem: LeapsInBounds.Proofs.AdmissibleTuple4033.upper4030
+submitted_by: z2164565329-byte
+date: 2026-12-28
+notes: >-
+  OpenAI Codex found an admissible 4033-tuple by sieving the integers from 1409 to
+  19876 by odd primes through 349, then using tabu search to change the omitted
+  classes for the remaining primes. Subtract 1409 and double. Taking the positions in
+  [28, 36918] and subtracting 28 gives 4030 positions of diameter 36890, improving on
+  36898 in the MIT table. Lean checks the ordered positions and a common translation
+  avoiding every prime up to 4033, then obtains all five bounds by taking subsets and
+  translating.
