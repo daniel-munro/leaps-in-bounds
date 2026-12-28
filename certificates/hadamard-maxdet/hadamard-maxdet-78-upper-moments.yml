@@ -1,0 +1,20 @@
+constant: hadamard-maxdet-78
+bound: upper
+value: 45540794166306489810532551376983319692485904568876909207645596920257183744
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.EvenDetBounds
+  theorem: LeapsInBounds.Proofs.EvenDetBounds.upper_78
+submitted_by: lostden
+date: 2026-12-28
+notes: >-
+  Apply the bound det(M)^2 <= 4n(n-2)^(n-1) for n at least 34,
+  n congruent to 2 mod 4, with 2n-2 not a sum of squares of two integers.
+  Uses pinetail-a's Fischer and spectral inequalities, compares the second
+  and third moments of the shifted Gram matrix, and bounds the derivative
+  of the log product. Rounds down to a multiple of 2^(78-1).
+  Sanchez, Table 1 (https://www.alphaxiv.org/abs/2612.hadamard-maxdet-algebraic-spectral),
+  reports a stronger numerical bound for this order. This is a uniform
+  Lean proof and improves on the previous certified upper bound here.
+  Submitted by Manas Agarwal with OpenAI Codex, which derived the
+  estimate, wrote the proofs and ran the checks.

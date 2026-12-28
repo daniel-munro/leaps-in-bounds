@@ -1,0 +1,18 @@
+constant: hadamard-maxdet-106
+bound: upper
+value: 161411042127346628838207543222634607979718327424420059914795647256590474609869039209143099364793914331496448
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.EvenDetBounds
+  theorem: LeapsInBounds.Proofs.EvenDetBounds.upper_106
+submitted_by: lostden
+date: 2026-12-28
+notes: >-
+  Apply the bound det(M)^2 <= 4n(n-2)^(n-1) for n at least 34,
+  n congruent to 2 mod 4, with 2n-2 not a sum of squares of two integers.
+  Uses pinetail-a's Fischer and spectral inequalities, compares the second
+  and third moments of the shifted Gram matrix, and bounds the derivative
+  of the log product. Rounds down to a multiple of 2^(106-1).
+  Order 106 is outside the finite list in Sanchez's Table 1.
+  Submitted by Manas Agarwal with OpenAI Codex, which derived the
+  estimate, wrote the proofs and ran the checks.
