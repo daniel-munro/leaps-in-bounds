@@ -12,8 +12,9 @@ notes: >-
   determinant outside block form. Within block form, balancing or
   merging two parts and checking the last move separates the 7-block
   maximum from the other values. The maximum is not a square.
-  Submitted by Manas Agarwal with OpenAI Codex, which developed the
-  quantitative argument and wrote and tested the Lean proofs after
-  consulting the survey arXiv:2104.06756 and Ali Uyar's December 2026
-  preprint (10.5281/zenodo.25122096). Uyar reports a stronger
-  estimate. The purpose here is a full Lean certificate.
+  The extension ratio and the quadratic form estimate giving 16/n
+  follow Lemmas 1 and 2 of Ali Uyar's December 2026 preprint
+  (10.5281/zenodo.25122096). Uyar reports a stronger estimate.
+  Submitted by Manas Agarwal with OpenAI Codex, which adapted the
+  argument and wrote and checked the Lean proofs. We also consulted
+  the survey arXiv:2104.06756.
