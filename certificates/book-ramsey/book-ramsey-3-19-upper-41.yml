@@ -1,0 +1,51 @@
+constant: book-ramsey-3-19
+bound: upper
+value: 41
+kind: lean
+lean:
+  url: "https://github.com/hamiltoneyeinc/book-ramsey-3-19-lean/blob/e4c73fef675725bbcfdc3c2e0f82c32678c484f6/LeapsInBounds/Proofs/B319/Upper41.lean"
+  theorem: LeapsInBounds.Proofs.B319.upper41_mathlib
+attestation:
+  by: hamiltoneyeinc
+  checker: https://github.com/hamiltoneyeinc/book-ramsey-3-19-lean/blob/e4c73fef675725bbcfdc3c2e0f82c32678c484f6/scripts/check_lean.lean
+  evidence: "https://github.com/hamiltoneyeinc/book-ramsey-3-19-lean/blob/e4c73fef675725bbcfdc3c2e0f82c32678c484f6/replays/author-result.json"
+  command: lake exe cache get && lake build --wfail && python3 -B replays/check.py
+  notes: >-
+    Run from the pinned proof checkout on Lean 4.36.0 using the unmodified upstream
+    serial checker scripts/check_lean.lean from daniel-munro/leaps-in-bounds commit
+    268014000c6ffc2c47b2d61181b057165c274d3e (SHA-256
+    671b5b0594e0d254be960607d185eff8048f878e5aa616d1b549fec0649978dd).
+    All 4,918 pure Lean modules build with 0 warnings under lake build --wfail,
+    pass per-module standalone leanchecker -v across all 4,918/4,918
+    LeapsInBounds.Proofs.B319.* modules (5,228 s; single-process multi-module
+    invocation segfaults in Lean 4.36.0), pass our stricter pure-kernel source
+    screen (zero meta import Lean, Lean.Elab, sorry, custom axiom, native_decide,
+    bv_decide), and use only propext, Classical.choice, and Quot.sound. The
+    unmodified six-control serial replay (8,549.357 s) accepts upper41,
+    upper41_mathlib, and StatementMatch.statement at order 41 while rejecting
+    all three order-40 negative controls with exact type mismatches. The complete
+    4,918-module raw leanchecker output is committed in replays/leanchecker.log
+    alongside replays/author-result.json at the pinned commit.
+submitted_by:
+  github: hamiltoneyeinc
+  name: Christopher Hamilton
+date: "2026-12-28"
+source: hamilton-2026-book-ramsey-3-19
+notes: >-
+  LeapsInBounds.Proofs.B319.upper41_mathlib formalizes the upper bound R(B_3, B_19) <= 41
+  directly in Mathlib predicates on SimpleGraph (Fin 41) and Finset.card, matching upper41.
+  StatementMatch.lean proves equivalence to UpperBound 3 19 41 by Iff.rfl. This tightens
+  the prior upper bound <= 42 by laserbear (building on tre1d and HITESH4577; itself
+  improving the classical <= 47 bound). Exact file-to-library reuse: BookRamseyMore
+  (laserbear, PR #589: Flags.lean, Subtotals.lean), BookRamseyWeighted + B315/Elementary
+  (Base.lean), BookRamseyMore + B315/Costs (Costs.lean), B315 + BookRamseyMore (Root.lean),
+  BookRamseyB3 (laserbear, MiddleWalks.lean: FlowWalkGram.lean), and B315 (dschobel,
+  building on laserbear, iFrav, tre1d, and HITESH4577: Prices.lean, Faces.lean, Counts.lean,
+  Strips.lean, Panel.lean, Ground.lean, Incidences.lean, Charts.lean, ChartLast.lean, and
+  MarchCore.lean from B315/March.lean).
+  Together with the existing independently verified 40-vertex complete bipartite witness
+  K_{20,20} recorded in book-ramsey-3-19-lower-41.yml (submitted by Ruslan Varfolomeev,
+  iFrav), this establishes the exact value R(B_3, B_19) = 41. The companion preprint is
+  available at https://doi.org/10.5281/zenodo.25722362.
+  Found and formalised with AI agents under the direction of the author, who
+  ran the verification checks.
