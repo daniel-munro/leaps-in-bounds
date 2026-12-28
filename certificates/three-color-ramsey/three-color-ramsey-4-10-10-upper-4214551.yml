@@ -1,0 +1,21 @@
+constant: three-color-ramsey-4-10-10
+bound: upper
+value: 4214551
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.RamseyPreciseBounds
+  theorem: LeapsInBounds.Proofs.RamseyPreciseBounds.upper_4_10_10
+submitted_by:
+  github: lostden
+  name: Manas Agarwal
+date: 2026-12-28
+notes: >-
+  Refines the registry certificate at 4214598 from calderaprime's
+  four-vertex flag table. Keep the edge lines at denominator 10000000,
+  optimize nonnegative combinations with additional squares, and propagate
+  smaller caps through the table. The Lean proof checks the resulting
+  integer rows from the same R(3,6) <= 18 starting theorem. This claim
+  concerns the registry's certified bound only. Stronger numerical bounds
+  may follow from literature inputs. Manas Agarwal submitted this result
+  with OpenAI Codex as AI co-contributor on the search, proof adaptation,
+  verification and submission.
