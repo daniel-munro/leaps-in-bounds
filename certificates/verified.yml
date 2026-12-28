@@ -31130,6 +31130,12 @@ rectilinear-crossing-72-lower-379998:
   checker: 38855f6f15ad5cc22a03ef0e9faee6c41d4fb325
   verified_by: daniel-munro
   date: '2026-12-10'
+rectilinear-crossing-72-upper-380893:
+  sha256: 0471342f275babffb87a667660e1fd8a0d06d14bcf77549081c61c2626b371d1
+  checker: b63fbb4b9b4abf9e95f2581d31c27fa02985f534
+  verified_by: github-actions[bot]
+  date: '2026-12-28'
+  run: https://github.com/daniel-munro/leaps-in-bounds/actions/runs/52407048831
 rectilinear-crossing-72-upper-380894:
   sha256: 43ac5fdf94d7506558790f54fc2f4544062f0bb51561a3c10127eb58ec76dd70
   checker: d0c6c90f6782000d65e1e920d2f60e1dea9a952d
