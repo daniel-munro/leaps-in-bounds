@@ -38,6 +38,12 @@ admissible-tuple-104-upper-590:
   checker: ccb7c594235874d7df1c06a40d71967ed6998834
   verified_by: daniel-munro
   date: '2026-12-13'
+admissible-tuple-105-lower-600:
+  sha256: 3c9763813f82aa753d91f38c67e91ba47d74ca0abb6190b41c7339fa3c5d70d7
+  checker: 1e939febe3753070c219613f464ad75a5fa5431a
+  verified_by: github-actions[bot]
+  date: '2026-12-28'
+  run: https://github.com/daniel-munro/leaps-in-bounds/actions/runs/52194302458
 admissible-tuple-105-upper-600:
   sha256: facdcbad5a5a28db18dc7876b6ed5e7ae0d2764ee1bc9705a696399541c96a6c
   checker: ccb7c594235874d7df1c06a40d71967ed6998834
