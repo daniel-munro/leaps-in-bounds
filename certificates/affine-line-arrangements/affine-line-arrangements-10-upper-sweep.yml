@@ -1,0 +1,20 @@
+constant: affine-line-arrangements-10
+bound: upper
+value: 2293724972960534000184190045860235783333478400000
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.AffineSweepBound
+  theorem: LeapsInBounds.Proofs.SweepSlots.upper_packed_10
+submitted_by: lostden
+date: 2026-12-28
+notes: >-
+  With m = 45 line pairs, the bound is 2^m m! divided by the
+  product of i! for i = 1 through 9. It refines Deldor14's
+  affine sweep proof. Translate the crossings to positive abscissae
+  and give parallels a dummy root at zero. One bit per pair marks
+  the parallel block and the successive ranks. The smaller line
+  label at each slot determines the crossing partners by induction
+  on the rank. Permuting the second labels gives the factorial
+  divisor. The estimates in the family notes are much smaller.
+  Submitted by Manas Agarwal with OpenAI Codex, which developed
+  the encoding and wrote and checked the Lean proofs.
