@@ -888,7 +888,7 @@ admissible-tuple:
   name_template: "Narrowest admissible ${k}$-tuple $H({k})$"
   description_template: "The smallest diameter of a set of ${k}$ integers that misses at least one residue class modulo every prime."
   parameters: [k]
-  parameter_values: [[50], [105], [[343, 400]], [632], [1000], [1783], [2000], [5000]]
+  parameter_values: [[50], [105], [[343, 400]], [632], [1000], [1783], [2000], [[4029, 4033]], [5000]]
   added_by: daniel-munro
 
 hadamard-maxdet:
