@@ -4372,6 +4372,12 @@ book-ramsey-2-6-lower-17:
   checker: 698b88a78e6ef5cdd9c3c2849b91879d3615fdbc
   verified_by: daniel-munro
   date: '2026-11-30'
+book-ramsey-2-6-upper-17:
+  sha256: d42ce8bb3fdf80ea483e86b709adcd555ab258bb9ef81c2f290e6e93a84d4413
+  checker: be052bf0155612b46f751626d7fc86c20008bbb7
+  verified_by: github-actions[bot]
+  date: '2026-12-28'
+  run: https://github.com/daniel-munro/leaps-in-bounds/actions/runs/52235564281
 book-ramsey-2-7-lower-18:
   sha256: f4608e06e6f2819c1144a9682ae3ace27502282bf0cbe4b5353e0d7e4e78f13b
   checker: 698b88a78e6ef5cdd9c3c2849b91879d3615fdbc
@@ -11486,6 +11492,12 @@ coil-in-the-box-6-lower-26:
   checker: 0c795a5fe43ff18c5c0e79e8fa9f596ff5a4b746
   verified_by: daniel-munro
   date: '2026-11-08'
+coil-in-the-box-6-upper-26:
+  sha256: d1408ebef6c1fed25b237b60ed47eb5e4a7e7335a94584f2c81863e65953bc1c
+  checker: be052bf0155612b46f751626d7fc86c20008bbb7
+  verified_by: github-actions[bot]
+  date: '2026-12-28'
+  run: https://github.com/daniel-munro/leaps-in-bounds/actions/runs/52235564281
 coil-in-the-box-6-upper-32:
   sha256: 7d83e927ad37e7daa036507db10f3c99515414d92a10e38ca4d2bcffa8d39a7a
   checker: 3af95fe3768699d44676c79c8b82c02884772d40
@@ -37535,6 +37547,12 @@ zarankiewicz-9-3-lower-49:
   checker: 5e3d8c96c11557045c86d9a486b6647a86ff62ea
   verified_by: daniel-munro
   date: '2026-12-07'
+zarankiewicz-9-3-upper-49:
+  sha256: 17bd36ef6f53609324944b8b1607ff82abe2b4529fc8f78b801f61fcd45a1116
+  checker: be052bf0155612b46f751626d7fc86c20008bbb7
+  verified_by: github-actions[bot]
+  date: '2026-12-28'
+  run: https://github.com/daniel-munro/leaps-in-bounds/actions/runs/52235564281
 zarankiewicz-9-4-lower-61:
   sha256: 38759911355d66bc17afb720121ed25a9e7879d4096bb5d0226ea94a633d8e9a
   checker: 5e3d8c96c11557045c86d9a486b6647a86ff62ea
