@@ -30769,6 +30769,12 @@ rectilinear-crossing-62-lower-205135:
   checker: 38855f6f15ad5cc22a03ef0e9faee6c41d4fb325
   verified_by: daniel-munro
   date: '2026-12-10'
+rectilinear-crossing-62-upper-205620:
+  sha256: 68ad383aedccf385848a660fc04e62f8aaa8b2596560a1db5b6e760eb4361108
+  checker: 0f0f4a4610e29251f675618bfb3e9b7044348df3
+  verified_by: github-actions[bot]
+  date: '2026-12-29'
+  run: https://github.com/daniel-munro/leaps-in-bounds/actions/runs/52463433464
 rectilinear-crossing-62-upper-205621:
   sha256: d6d88da219b189ea4d009956e23b58727cf3a12b68fd7aa76a46296c59461a18
   checker: 7f78718359595f110b8436848aa0f46c7b1408ca
