@@ -1,0 +1,19 @@
+constant: hadamard-maxdet-77
+bound: upper
+value: 3628311429807102872100529734195877001123053809520374916763223884914753536
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.HadamardContrastBounds
+  theorem: LeapsInBounds.Proofs.HadamardContrastBounds.upper_77
+submitted_by:
+  github: nbcctwya
+  name: Junwei Gan
+date: 2026-12-29
+notes: >-
+  A minimum-cost error row forces Gram excess at least 384, up from 304
+  in PR #1017. This refines Manas Agarwal's projection by accounting for
+  two independent directions, excluding small supports and using a
+  parity-constrained second moment on the chosen row. The final step
+  reuses spectral and divisibility lemmas from pinetail-a and Agarwal.
+  Junwei Gan initiated the project. OpenAI Codex developed the argument,
+  chose parameters, wrote the Lean proofs and ran the local checks.
