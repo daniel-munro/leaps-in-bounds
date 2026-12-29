@@ -1,0 +1,32 @@
+constant: rectilinear-crossing-28
+bound: lower
+value: 7234
+kind: lean
+lean:
+  url: https://github.com/devofthedark/rectilinear-crossing-28/blob/da5dabdafe6baced35a13f0c052c0329e28afea2/Challenge.lean
+  theorem: RectilinearCrossingK28.lower_bound
+attestation:
+  by: The author of the proof, on GitHub Actions
+  checker: https://github.com/devofthedark/rectilinear-crossing-28/blob/da5dabdafe6baced35a13f0c052c0329e28afea2/comparator.json
+  evidence: https://github.com/devofthedark/rectilinear-crossing-28/blob/da5dabdafe6baced35a13f0c052c0329e28afea2/Solution.lean
+  command: ./verify.sh (lake comparator --paranoid of Lean v4.37.0, on Linux with bubblewrap, from a fresh clone)
+  notes: >-
+    Run by the repository's own workflow on GitHub's servers on 2026-12-29:
+    https://github.com/devofthedark/rectilinear-crossing-28/actions/runs/52452154063. Comparator accepted the statement, the
+    axioms (propext, Classical.choice, Quot.sound) and the proof, with Lean's kernel and with lean4lean, nanoda, con-leche and
+    con-ron. The run also compared the 166 copied files with their originals, checked the statement against the one here
+    by Iff.rfl, and confirmed that the same proof is refused for 7235.
+submitted_by: devofthedark
+date: 2026-12-29
+notes: >-
+  With the upper bound 7234 this gives cr(K_28) = 7234. The proof combines two Lean proofs by others. The
+  halving-lines project (https://github.com/jiangshengdev/halving-lines-28, by Jiang Sheng and OpenAI Codex) shows that
+  28 points have at most 63 halving lines, so at least 378 - 63 = 315 of the 378 pairs of points are (<= 12)-edges. For
+  k <= 11 the bounds on (<= k)-edges are those of Ábrego, Balogh, Fernández-Merchant, Leaños and Salazar, from
+  RectilinearCrossingABFLS here (by pinetail-a). Both are copied unchanged. New are the step from HalfPeriod to the
+  sweeps of the halving-lines project (K28/Bridge.lean) and the final sum (K28/Main.lean). The statement is
+  LowerBound 28 7234 with the definitions of Statements/RectilinearCrossing.lean unfolded into Mathlib's, so it matches
+  the statement here by Iff.rfl (checked in K28/Match.lean with a copy of that file, under Lean v4.37.0). The proof is
+  built on another Lean version than this repository (v4.37.0) and is over the 500 kB limit, about 1 MB of Lean and
+  21 MB of tables, hence the attestation. The new part was written by an AI agent, Claude, directed by me. No human has
+  refereed the proof.
