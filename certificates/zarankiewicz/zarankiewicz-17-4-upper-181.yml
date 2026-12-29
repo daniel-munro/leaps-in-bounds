@@ -1,0 +1,51 @@
+constant: zarankiewicz-17-4
+bound: upper
+value: 181
+kind: lean
+lean:
+  url: https://github.com/waydelyle/zarankiewicz-16-17-4-lean/blob/db4edff897d40fc644a77e78db874810293686b2/official/Official.lean
+  theorem: Zarankiewicz1617.official_upper181
+submitted_by: waydelyle
+date: 2026-12-29
+notes: >-
+  From z(16; 4) <= 163 (and hence z(15; 4) <= 145, certificate
+  zarankiewicz-15-4-upper-145,
+  yuon145/zarankiewicz-15-4-lean@bf61568638dc4dde8e34e8462eccf5438e3e4729),
+  row/column deletion gives z(16, 17; 4, 4) <= 173, minimum degree >= 9, and
+  minRowDeg + minColDeg >= 19 at weight 182. A pure-kernel exhaustive
+  projection and completion refutation (Lemma 3: 64,877 walk nodes, 38,868
+  explicit symmetry cuts, 486 terminal projections, 1,329 completion cover
+  nodes) rules out 11 neighbors of a pivot row having column-degree sum >= 117,
+  forcing missed signed weight >= 6 on every degree >= 11 line. Degrees17.lean
+  then exhaustively refutes all valid row/column degree-sequence pairs inside
+  the Lean 4 kernel via top-4/top-3 common-neighbor filters, a Chvatal cut, and
+  9 pure-Nat Lagrangian dual quadruples. Developed, independently audited, and
+  formalized in Lean 4 with AI agents GPT-6.3-Astra and Gemini Neon under
+  waydelyle's direction. The theorem states LeapsInBounds.Zarankiewicz.UpperBound
+  17 4 181 directly by applying Zarankiewicz1617.upper181_of_upper145 to
+  Zarankiewicz15.official_upper145 with no conversion lemmas; official/DirectType.lean
+  checks Zarankiewicz1617.upper181_of_upper145 directly without conversion.
+attestation:
+  by: "Gemini Neon (local Lean 4.36.0 kernel checks for waydelyle)"
+  checker: https://github.com/waydelyle/zarankiewicz-16-17-4-lean/blob/db4edff897d40fc644a77e78db874810293686b2/verify.py
+  evidence: https://github.com/waydelyle/zarankiewicz-16-17-4-lean/blob/db4edff897d40fc644a77e78db874810293686b2/docs/VERIFICATION_LOG.txt
+  command: lake exe cache get && python3 verify.py
+  notes: >-
+    Project self-check run by Gemini Neon for waydelyle; full verbatim output
+    is published in docs/VERIFICATION_LOG.txt. Under Lean 4.36.0,
+    scripts/check_proofs.lean replayed all 5,908 declarations across 62 proof
+    modules through Environment.replay in 1,229.23 seconds and confirmed
+    Zarankiewicz1617.upper181_of_upper145 matches the verbatim trusted
+    LeapsInBounds.Statements.Zarankiewicz.UpperBound (SHA-256
+    310c3a6ed4de4ec0868e881f0d77ad22c26361030f2d19326f2d9cc4e66a3bca) using
+    only propext, Classical.choice, and Quot.sound (zero sorry, zero
+    native_decide, negative controls rejected). Separate checks verified
+    byte-identical C++20 regeneration of all 54 generated Lean certificate
+    files (36s) and compiled official/Official.lean with upstream
+    scripts/check_lean.lean against an interface stub matching
+    yuon145/zarankiewicz-15-4-lean@bf61568638dc4dde8e34e8462eccf5438e3e4729
+    (lean/optional/Official10.lean) without re-running yuon145's 4-hour
+    Board15.ndjson replay. One line (-R official) was fixed in verify.py's
+    optional --official10-dir helper after the main replay; no Lean proof file
+    or scripts/check_proofs.lean changed after the replay. Exceeds the 500 kB
+    in-tree size limit (11.54 MB of certificate shards).
