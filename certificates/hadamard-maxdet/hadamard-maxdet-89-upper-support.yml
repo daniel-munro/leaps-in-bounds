@@ -1,0 +1,18 @@
+constant: hadamard-maxdet-89
+bound: upper
+value: 477291570111034709858486190145650928639631614055014182748098806596883990954931887538176
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.HadamardSupportBounds
+  theorem: LeapsInBounds.Proofs.HadamardSupportBounds.upper_89
+submitted_by:
+  github: nbcctwya
+  name: Junwei Gan
+date: 2026-12-29
+notes: >-
+  A minimum nonempty error support and a count of mass-eight rows force
+  Gram excess at least 352, up from 272 in PR #975. The proof refines
+  Manas Agarwal's projection argument and uses the spectral and rounding
+  lemmas of pinetail-a and Agarwal. Junwei Gan directed the project.
+  OpenAI Codex developed the refinement, chose the parameters, wrote
+  the Lean proof and ran the checks.
