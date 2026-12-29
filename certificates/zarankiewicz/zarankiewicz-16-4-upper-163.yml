@@ -3,7 +3,7 @@ bound: upper
 value: 163
 kind: lean
 lean:
-  url: https://github.com/waydelyle/zarankiewicz-16-17-4-lean/blob/db4edff897d40fc644a77e78db874810293686b2/official/Official.lean
+  url: https://github.com/waydelyle/zarankiewicz-16-17-4-lean/blob/c1f7efebf4eba9cd3e8041da969e26e7edb9f44e/official/Official.lean
   theorem: Zarankiewicz1617.official_upper163
 submitted_by: waydelyle
 date: 2026-12-29
@@ -24,25 +24,38 @@ notes: >-
   checks Zarankiewicz1617.upper163_of_upper145 directly without conversion.
 attestation:
   by: "Gemini Neon (local Lean 4.36.0 kernel checks for waydelyle)"
-  checker: https://github.com/waydelyle/zarankiewicz-16-17-4-lean/blob/db4edff897d40fc644a77e78db874810293686b2/verify.py
-  evidence: https://github.com/waydelyle/zarankiewicz-16-17-4-lean/blob/db4edff897d40fc644a77e78db874810293686b2/docs/VERIFICATION_LOG.txt
-  command: lake exe cache get && python3 verify.py
+  checker: https://github.com/waydelyle/zarankiewicz-16-17-4-lean/blob/c1f7efebf4eba9cd3e8041da969e26e7edb9f44e/verify.py
+  evidence: https://github.com/waydelyle/zarankiewicz-16-17-4-lean/blob/c1f7efebf4eba9cd3e8041da969e26e7edb9f44e/docs/VERIFICATION_LOG.txt
+  command: >-
+    CACHE="$PWD" &&
+    lake exe cache get &&
+    lake build LeapsInBounds Zarankiewicz1617 &&
+    git clone https://github.com/yuon145/zarankiewicz-15-4-lean.git ../zarankiewicz-15-4-lean &&
+    git -C ../zarankiewicz-15-4-lean checkout bf61568638dc4dde8e34e8462eccf5438e3e4729 &&
+    (cd ../zarankiewicz-15-4-lean && python3 -B verify.py inspect && cd lean &&
+    python3 -B check.py build --work work -j 1 &&
+    python3 -B official/check_bridge.py . work/olean board-check --mathlib-cache "$CACHE") &&
+    python3 verify.py --official10-dir ../zarankiewicz-15-4-lean/lean/board-check --regenerate
   notes: >-
     Project self-check run by Gemini Neon for waydelyle; full verbatim output
-    is published in docs/VERIFICATION_LOG.txt. Under Lean 4.36.0,
-    scripts/check_proofs.lean replayed all 5,908 declarations across 62 proof
-    modules through Environment.replay in 1,229.23 seconds and confirmed
-    Zarankiewicz1617.upper163_of_upper145 matches the verbatim trusted
+    is published in docs/VERIFICATION_LOG.txt. Under Lean 4.36.0, Exact15.olean
+    (all 3,538 source files, built with -j 6 locally) and Official10.olean were
+    compiled from yuon145/zarankiewicz-15-4-lean@bf61568638dc4dde8e34e8462eccf5438e3e4729
+    (PASS Official10 and Z15BridgeAudit.certified), and verify.py ran end-to-end
+    with --official10-dir against that real Official10.olean.
+    scripts/check_proofs.lean --official replayed all 5,910 declarations across
+    63 proof modules (Zarankiewicz1617.* and Official) through Environment.replay
+    in 827.34 seconds and confirmed both Zarankiewicz1617.upper163_of_upper145
+    and Zarankiewicz1617.official_upper163 match the verbatim trusted
     LeapsInBounds.Statements.Zarankiewicz.UpperBound (SHA-256
-    310c3a6ed4de4ec0868e881f0d77ad22c26361030f2d19326f2d9cc4e66a3bca) using
-    only propext, Classical.choice, and Quot.sound (zero sorry, zero
-    native_decide, negative controls rejected). Separate checks verified
-    byte-identical C++20 regeneration of all 54 generated Lean certificate
-    files (36s) and compiled official/Official.lean with upstream
-    scripts/check_lean.lean against an interface stub matching
-    yuon145/zarankiewicz-15-4-lean@bf61568638dc4dde8e34e8462eccf5438e3e4729
-    (lean/optional/Official10.lean) without re-running yuon145's 4-hour
-    Board15.ndjson replay. One line (-R official) was fixed in verify.py's
-    optional --official10-dir helper after the main replay; no Lean proof file
-    or scripts/check_proofs.lean changed after the replay. Exceeds the 500 kB
-    in-tree size limit (11.54 MB of certificate shards).
+    310c3a6ed4de4ec0868e881f0d77ad22c26361030f2d19326f2d9cc4e66a3bca)
+    syntactically and by kernel definitional equality using only propext,
+    Classical.choice, and Quot.sound (zero sorry, zero native_decide, zero stub
+    axioms, all negative controls rejected). Verbatim upstream
+    scripts/check_lean.lean functions (Cert.ofJson, check, disallowedAxioms;
+    SHA-256 671b5b0594e0d254be960607d185eff8048f878e5aa616d1b549fec0649978dd)
+    returned {} in 132.34 seconds, and --regenerate verified byte-identical
+    C++20 regeneration of all 54 generated Lean files. No Lean proof file or
+    checker script changed after the run (only README.md and
+    docs/VERIFICATION_LOG.txt were updated to record the output). Exceeds the
+    500 kB in-tree size limit (11.54 MB of certificate shards).
