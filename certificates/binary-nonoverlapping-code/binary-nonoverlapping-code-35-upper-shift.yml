@@ -1,0 +1,17 @@
+constant: binary-nonoverlapping-code-35
+bound: upper
+value: 287166836
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.NonOverlappingShiftBounds
+  theorem: LeapsInBounds.Proofs.WordShift.upper_35
+submitted_by: waydelyle
+date: 2026-12-29
+notes: >-
+  A second application of Blackburn's local inequality, shifting
+  the central pairs by three, uses two more tail diagonals. A joint
+  last-row and last-column estimate pays for the omitted terms.
+  This yields (2 + rho + 2 rho^6) m rho^n <= 2(2 rho - 1).
+  The proof builds on the repository's Blackburn formalization
+  and Manas Agarwal's end-term refinement (PR #984). OpenAI Codex
+  found the argument, wrote the Lean proof and checked the bounds.
