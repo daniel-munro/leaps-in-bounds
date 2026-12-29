@@ -11858,6 +11858,13 @@ agarwal-2026-covering-14-6-3:
   notes: "Not peer reviewed. A computer-assisted proof that no covering has 24 blocks, so C(14,6,3) = 25: at least ten points would lie in exactly ten blocks, and the 30 possible links of such a point can't fit together (cover1463.cpp). C(15,7,4) >= 54 and C(16,8,5) >= 108 follow by point deletion (p. 4). Confirmed for this site on 2026-12-29 by Claude Code (Claude Opus 5.6), which reran the program and wrote a separate search: a count of all 717,984 labeled links matches the 30 types, and none of the 171,501 ways needed to add the blocks through a second point extends to 24 blocks."
   added_by: lostden
 
+agarwal-2026-covering-16-6-3:
+  string: "Manas Agarwal, with OpenAI Codex, At least 37 sets of six are needed on 16 points, GitHub repository lostden/recreational-math (2026-12-28)."
+  date: "2026-12-28"
+  url: "https://github.com/lostden/recreational-math/tree/a6df140d565b7a577f08d99d096ed3ecb36119ec/designs/covering-16-6-3"
+  notes: "Not peer reviewed. A computer-assisted proof that no covering has 36 blocks: at least eight points would lie in exactly 13 blocks, the link of such a point has one of five forms, and none of them fits with the links of seven other such points. Confirmed for this site on 2026-12-29 by Claude Code (Claude Opus 5.6), which reran the programs and wrote separate ones: a count of all labeled links around a point in four rows matches the five forms, and the 1,615,760 choices at a second point, enumerated without using the five forms for that point, are all eliminated by the note's agreement test."
+  added_by: lostden
+
 de-heer-2000-01-03:
   string: "J. de Heer, covering design submitted to the La Jolla Covering Repository (2000-01-03): C(12,7,6) <= 176."
   date: "2000-01-03"
