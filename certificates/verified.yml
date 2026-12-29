@@ -21152,6 +21152,18 @@ equiangular-lines-9-upper-28:
   checker: a8a638b18130472f0e31456f5784b331197356f2
   verified_by: daniel-munro
   date: '2026-12-06'
+finite-unions-2-1-lower-2:
+  sha256: a9fc71990fa1c461d6bd998a898f0db68dd2cb8d0aefab5ac02c5bab87d9e5c9
+  checker: 05ffbf13936c9009eda6d9512aa54b2c64085ce1
+  verified_by: github-actions[bot]
+  date: '2026-12-29'
+  run: https://github.com/daniel-munro/leaps-in-bounds/actions/runs/52551854293
+finite-unions-2-2-lower-5:
+  sha256: 90bd91a70530cafc106498a06adcbd46e165ee71fba949d6099a177358d3e6c7
+  checker: 05ffbf13936c9009eda6d9512aa54b2c64085ce1
+  verified_by: github-actions[bot]
+  date: '2026-12-29'
+  run: https://github.com/daniel-munro/leaps-in-bounds/actions/runs/52551854293
 finite-unions-2-3-lower-14:
   sha256: 55856b8c06c46f83ee4389c94597680107b53281aec927c75b92607bce7c5f93
   checker: e973ddb57cc6b38c8d3f8554ee4e62bd5e06aff7
@@ -21162,6 +21174,12 @@ finite-unions-2-4-lower-45:
   checker: e973ddb57cc6b38c8d3f8554ee4e62bd5e06aff7
   verified_by: daniel-munro
   date: '2026-12-21'
+finite-unions-2-5-lower-161:
+  sha256: b111f8db4b064f8e51179d57800804259afd70eebbd8a74bd7affc492efea0d2
+  checker: 05ffbf13936c9009eda6d9512aa54b2c64085ce1
+  verified_by: github-actions[bot]
+  date: '2026-12-29'
+  run: https://github.com/daniel-munro/leaps-in-bounds/actions/runs/52551854293
 golomb-ruler-1-lower-0:
   sha256: 4c9421d8ec71d4577c0832815dab51f16491af6aef1730b60327b887b91eac68
   checker: 5af057d28c18484643637ed3cb84d61047407389
