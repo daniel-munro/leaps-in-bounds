@@ -20982,6 +20982,12 @@ disk-covering-22-upper-0p25325145984:
   checker: 3bc1124e4414228d2cbf7002c1d64ceff1526178
   verified_by: daniel-munro
   date: '2026-12-10'
+disk-covering-23-lower-144over625:
+  sha256: aa6e079241efbcb32c87de99e7f527f05d7745dc521cda01beb0ce2d0c1225ea
+  checker: dda163f3093e0fabe8cf7ad5d98d56b3953660b9
+  verified_by: github-actions[bot]
+  date: '2026-12-30'
+  run: https://github.com/daniel-munro/leaps-in-bounds/actions/runs/52854790559
 disk-covering-23-lower-2149over10000:
   sha256: 52330dd0535333c6e332579bbb9080eb0f7a286411786f14bf04f0664b2c2605
   checker: 2a4b388b32598221f45a49e60d58513110c2dc1f
@@ -21034,6 +21040,12 @@ disk-covering-25-lower-2071over10000:
   checker: 2a4b388b32598221f45a49e60d58513110c2dc1f
   verified_by: daniel-munro
   date: '2026-12-09'
+disk-covering-25-lower-551over2500:
+  sha256: d8d2300a081b3c0861765efe11d1926517f6c9535f3b66deb1dd630ed882299e
+  checker: dda163f3093e0fabe8cf7ad5d98d56b3953660b9
+  verified_by: github-actions[bot]
+  date: '2026-12-30'
+  run: https://github.com/daniel-munro/leaps-in-bounds/actions/runs/52854790559
 disk-covering-25-lower-87over400:
   sha256: afda0d5429764ffd905ebc25c590abe617023ecc3ee613fc103f4ad45dc749e8
   checker: 237388aeaf7a8fd31e8da66f7f83e049ed8f85ba
