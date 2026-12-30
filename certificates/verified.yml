@@ -22154,6 +22154,12 @@ hadamard-maxdet-117-lower-339x29pow57x2pow116:
   checker: 0fd307473eedf2124bba711c71e999085b496928
   verified_by: daniel-munro
   date: '2026-12-15'
+hadamard-maxdet-117-lower-341x29pow57x2pow116:
+  sha256: 53b7e2d5f5e388962c1c4ddb1354d2b2af2132326c0855762471ff8435f448f0
+  checker: 9e860301297611fff61128586c56ee965950091d
+  verified_by: github-actions[bot]
+  date: '2026-12-30'
+  run: https://github.com/daniel-munro/leaps-in-bounds/actions/runs/52743451766
 hadamard-maxdet-117-lower-6p00769467e120:
   sha256: 175b1daed9f842b655fe2a0589d033aa098c2ca49ac84795bcd9b2fb1f0bee3e
   checker: d54b7175c581b5d780ae42c55d3852929b127d3d
