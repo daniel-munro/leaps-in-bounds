@@ -125,7 +125,7 @@ circle-in-circle:
 
 minimal-superpermutation:
 - "Ashlock and Tillotson 1993 (Congressus Numerantium 93, 91-98) isn't online; its construction and lower bound n! + (n-1)! + n - 2 are taken from Engen and Vatter (2018), Propositions 2.2 and 2.4. Who first showed L(4) = 33 by computer isn't clear (Johnston 2013 cites OEIS A180632, created by M. Hamm on 2010-09-13, whose early revisions weren't readable), so the lower bound 33 is credited to the 4chan bound of 2011."
-- "Most 2026 bounds are AI-assisted Lean proofs posted to the Superpermutators Google Group or submitted to the Superpermutation Almanac, not refereed. Several use native_decide (L(7) >= 5898, 5899 and 5900, L(8) >= 46134, L(9) >= 408470). L(7) >= 5900 isn't listed by the Almanac, which has 5899."
+- "Most 2026 bounds are AI-assisted Lean proofs posted to the Superpermutators Google Group or submitted to the Superpermutation Almanac, not refereed. Several use native_decide (L(7) >= 5898, 5899 and 5900, L(8) >= 46134 and 46135, L(9) >= 408470)."
 - "Claims left out: V. Gheorghe's L(7) >= 5896 (2026-07-29), stated as conditional on his n = 6 proof, which Lebar's post treats as the previous best; Halfar's partial proof of L(7) >= 5901 (2026-10-28); C. Fritsch's claim that L(6) = 872 (Superpermutators, 2021-02), whose proof had acknowledged errors; Z. Hunter's 2019 draft lower bound, later completed as Hunter-Raudvere 2026."
 - "Egan's L(9) <= 408966 is dated by the creation date of his page (2018-10-20), whose original version wasn't seen. The 5906 for n = 7 is dated 2019-02-27 from Egan's page, though the group announcement is 2019-03-02. Coanda's YouTube comment wasn't read. Group posts are dated in UTC; the group shows US Central time."
 

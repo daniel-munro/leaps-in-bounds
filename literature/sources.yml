@@ -3023,6 +3023,13 @@ echols-2026-10-19:
   notes: "An n = 8 word of length 46178, found with GPT-6.1 Sol from Pantone's construction. Halfar and Theo H. verified it the same day."
   added_by: daniel-munro
 
+halfar-2026-10-20:
+  string: "J. Halfar, n=8 superpermutation of length 46,174, Superpermutators Google Group (2026-10-20), github.com/jhalfar/superpermutations."
+  date: "2026-10-20"
+  url: "https://groups.google.com/g/superpermutators/c/a-oOgxxHHHg/m/T-RRiV0-AQAJ"
+  notes: "Posted at 21:55 UTC, about two hours before Theo H.'s word of length 46173 (tholsh-2026). Theo H. checked Halfar's eight words of this length on the thread. The Superpermutation Almanac has one as W-0077."
+  added_by: daniel-munro
+
 tholsh-2026:
   string: "Theo H. (GitHub Tholsh), reply in J. Halfar, n=8 superpermutation of length 46,174, Superpermutators Google Group (2026-10-20)."
   date: "2026-10-20"
@@ -3041,7 +3048,7 @@ echols-2026-11-10:
   string: "W. Echols, S(9) >= 408,470, Lean proof submitted to the Superpermutation Almanac (2026-11-10), github.com/williamechols/superpermutations."
   date: "2026-11-10"
   url: "https://superpermutations.com/b/45"
-  notes: "Checked by the Almanac at level 'native' (it uses native_decide), commit 464e5fa."
+  notes: "Checked by the Almanac at level 'native' (it uses native_decide), commit 464e5fa. The Almanac lists a later proof of the same bound, received 2026-12-29, that is checked by the Lean kernel without native_decide (https://superpermutations.com/b/73); its credits were pending on 2026-12-30."
   added_by: daniel-munro
 
 pantone-2026-11-10:
@@ -3114,9 +3121,16 @@ echols-2026-12-02:
   notes: "The same selection, continuing from the 408,690 word: an exact exchange search that also switches the orientation of groups of walks. The Almanac's note says it was found by an AI agent (Orchestrator (Neon)). Received by the Almanac on 2026-12-02 (07:57 UTC). The word was downloaded and checked here."
   added_by: himin397
 
+cesur-2026:
+  string: "O. K. Cesur, A lower bound of 46135 for superpermutations on eight symbols, preprint v1.1 with a Lean proof, submitted to the Superpermutation Almanac (2026-12-23), github.com/osmankaancesur/superpermutation-46135."
+  date: "2026-12-23"
+  url: "https://superpermutations.com/b/74"
+  notes: "Theorem AlmanacSubmission.lower_eight, at https://github.com/osmankaancesur/superpermutation-46135/blob/6ee53bf50085b4a677436456b0a45350b3e667a3/AlmanacSolution.lean. Builds on Halfar's structural theorem and the Hunter-Raudvere and Liu Lean libraries. The finite search is evaluated by 96 native_decide calls, so the proof trusts Lean's compiler. Checked by the Almanac at level 'native' on 2026-12-29; not rebuilt here. Developed with substantial OpenAI assistance, per the preprint."
+  added_by: osmankaancesur
+
 superpermutation-almanac:
-  string: "The Superpermutation Almanac (retrieved 2026-12-03)."
-  date: "2026-12-03"
+  string: "The Superpermutation Almanac (retrieved 2026-12-30)."
+  date: "2026-12-30"
   url: "https://superpermutations.com/"
   notes: "J. Pantone's database of superpermutation bounds for n = 3 to 14, launched 2026-11-10. It checks words automatically and builds Lean proofs, and its JSON API (/api/records, /api/bounds, /api/words, /api/events) lists every bound with its credit, date and evidence."
   added_by: daniel-munro
