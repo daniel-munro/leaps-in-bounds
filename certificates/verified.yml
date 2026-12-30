@@ -6611,6 +6611,12 @@ cage-12-10-lower-32222:
   verified_by: github-actions[bot]
   date: '2026-12-23'
   run: https://github.com/daniel-munro/leaps-in-bounds/actions/runs/51414311711
+cage-12-10-upper-346598:
+  sha256: f3ecae52a0c4e73acd8f238fc9737b90f7814fa37df4b5724db01971093492c9
+  checker: 67989c0231c0bb7c64729194055ba74a94f84f7d
+  verified_by: github-actions[bot]
+  date: '2026-12-30'
+  run: https://github.com/daniel-munro/leaps-in-bounds/actions/runs/52728987767
 cage-12-10-upper-346731:
   sha256: fb7157f52b35582d0471d73d98e2cfdd28f9ff53808b12bce60824573219be78
   checker: 2f5a962de189976245b6703f166d613aa62b4565
