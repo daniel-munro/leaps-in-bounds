@@ -32,6 +32,10 @@
               <a class="nav-link" href="{{ site.baseurl }}/about/">[About]</a>
             </li>
           </ul>
+          <div class="site-search ms-lg-auto" role="search">
+            <input type="search" id="site-search" class="form-control form-control-sm" placeholder="Search" title="Search families, constants (such as R(5,5)) and contributors. Press / to search." aria-label="Search families, constants and contributors" autocomplete="off" autocapitalize="off" spellcheck="false" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="site-search-results" data-baseurl="{{ site.baseurl }}">
+            <div id="site-search-results" class="dropdown-menu" role="listbox" aria-label="Search results"></div>
+          </div>
         </div>
       </div>
     </nav>
@@ -51,5 +55,6 @@
     </div>
     {% endif %}
   </main>
+  <script defer src="{{ site.baseurl }}/assets/js/search.js"></script>
 </body>
 </html>

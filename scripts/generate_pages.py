@@ -1,11 +1,12 @@
 """Generate constant and family page templates, constant tables, the hover cards
-shown for constants in the tables, the data for families' charts, and
-contributors' pages."""
+shown for constants in the tables, the data for families' charts,
+contributors' pages, and the search index."""
 
 import json
 import os
 import pathlib
 import re
+import unicodedata
 import yaml
 from html import escape
 from typing import Any, Mapping
@@ -662,3 +663,28 @@ for path in pathlib.Path("pages/contributors").glob("*.html"):
 for contributor in contributors:
     with open(f"pages/contributors/{contributor['slug']}.html", "w") as file:
         file.write(generate_contributor_page(contributor, contributor_items[contributor["slug"]], family_order, constant_order))
+
+# Index for the search box, loaded when it's first used. A family's keywords are
+# its ID and its constants' notation, such as WS, and its category is searched
+# with its description. Constants match their family's words too, by its
+# position in the list of families.
+search_families = {}
+for family_id, family in families.items():
+    example = next((c["name"] for c in constants.values() if c["family"] == family_id), "")
+    notation = re.sub("[0-9]+", " ", unicodedata.normalize("NFKD", plain_text(example)))
+    dimension = "dimension dimensions" if "ℝ" in plain_text(example) else ""
+    search_families[family_id] = {
+        "name": plain_text(family["name"]),
+        "url": family["page"],
+        "keywords": f"{family_id} {notation} {dimension}".strip(),
+        "description": family["category"] + " " + re.sub(r"\$[^$]*\$", " ", family["description"]),
+    }
+family_position = {family_id: i for i, family_id in enumerate(search_families)}
+with open("assets/generated/search.json", "w") as file:
+    json.dump({
+        "families": list(search_families.values()),
+        # A family of one constant has no page of its own, so it's only listed as a family
+        "constants": [[id, plain_text(c["name"]), family_position[c["family"]]]
+                      for id, c in constants.items() if families[c["family"]]["parameters"]],
+        "contributors": [[c["slug"], c["contributor"], c["github"] or ""] for c in contributors],
+    }, file, ensure_ascii=False, separators=(",", ":"))
