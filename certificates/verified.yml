@@ -36784,6 +36784,12 @@ three-color-ramsey-3-3-6-lower-61:
   verified_by: github-actions[bot]
   date: '2026-12-26'
   run: https://github.com/daniel-munro/leaps-in-bounds/actions/runs/51979548823
+three-color-ramsey-3-3-6-upper-85:
+  sha256: e7dfa734e22848d811fd6517aa0dd27862c8201a49c016f081d7d424c7fdebf1
+  checker: 54defdb5b0a4c709f1ea11c0d23f5485d9d9624a
+  verified_by: github-actions[bot]
+  date: '2026-12-30'
+  run: https://github.com/daniel-munro/leaps-in-bounds/actions/runs/52762203062
 three-color-ramsey-3-3-6-upper-89:
   sha256: d506fb1c7fb3fddb61b4436bbfa63fb7f7a176cda430991c2d2b8bff29289c85
   checker: b45bdd072d2621d02fac2d7f3523a9cbc5388013
@@ -36802,6 +36808,12 @@ three-color-ramsey-3-3-7-lower-85:
   verified_by: github-actions[bot]
   date: '2026-12-26'
   run: https://github.com/daniel-munro/leaps-in-bounds/actions/runs/51979548823
+three-color-ramsey-3-3-7-upper-134:
+  sha256: aba04fedb442b7f20877d28ccf782594f21aed964d8a0d6f5c1b766c1866a8a2
+  checker: 54defdb5b0a4c709f1ea11c0d23f5485d9d9624a
+  verified_by: github-actions[bot]
+  date: '2026-12-30'
+  run: https://github.com/daniel-munro/leaps-in-bounds/actions/runs/52762203062
 three-color-ramsey-3-3-7-upper-135:
   sha256: ae98d222e6a3c9a29dc0b266068f208b49fa0d930ff79c52d928caa8a19362be
   checker: dd2844e8659412eeec35109f2f33e798948b0829
@@ -37054,6 +37066,12 @@ three-color-ramsey-3-5-5-lower-147:
   verified_by: github-actions[bot]
   date: '2026-12-26'
   run: https://github.com/daniel-munro/leaps-in-bounds/actions/runs/51979548823
+three-color-ramsey-3-5-5-upper-307:
+  sha256: 4240625b35fdc77a367c8e4e7b3535e156f5bd95a4df87277f41e75d1ae09e34
+  checker: 54defdb5b0a4c709f1ea11c0d23f5485d9d9624a
+  verified_by: github-actions[bot]
+  date: '2026-12-30'
+  run: https://github.com/daniel-munro/leaps-in-bounds/actions/runs/52762203062
 three-color-ramsey-3-5-5-upper-326:
   sha256: 7f1a42ff70fea56c4fb5f989d9aeac05a57230a05f93c65733ac79f8233245d8
   checker: dd2844e8659412eeec35109f2f33e798948b0829
@@ -37545,6 +37563,12 @@ three-color-ramsey-4-4-4-lower-128:
   verified_by: github-actions[bot]
   date: '2026-12-26'
   run: https://github.com/daniel-munro/leaps-in-bounds/actions/runs/51979548823
+three-color-ramsey-4-4-4-upper-197:
+  sha256: 810dd7b855dfcf2b2f25d743b6fa2ea8647e3bc5c6d7c294ec560241ecc185f7
+  checker: 54defdb5b0a4c709f1ea11c0d23f5485d9d9624a
+  verified_by: github-actions[bot]
+  date: '2026-12-30'
+  run: https://github.com/daniel-munro/leaps-in-bounds/actions/runs/52762203062
 three-color-ramsey-4-4-4-upper-199:
   sha256: 460c973db49eab5245efc2e15584a4bc8924e3e782cd139f4d81c7a038c6a20e
   checker: dd2844e8659412eeec35109f2f33e798948b0829
@@ -37569,6 +37593,12 @@ three-color-ramsey-4-4-5-lower-161:
   verified_by: github-actions[bot]
   date: '2026-12-26'
   run: https://github.com/daniel-munro/leaps-in-bounds/actions/runs/51979548823
+three-color-ramsey-4-4-5-upper-414:
+  sha256: b6437a2b6694e34a9255547fded453e264fa604d11b60fef056f5d574235660a
+  checker: 54defdb5b0a4c709f1ea11c0d23f5485d9d9624a
+  verified_by: github-actions[bot]
+  date: '2026-12-30'
+  run: https://github.com/daniel-munro/leaps-in-bounds/actions/runs/52762203062
 three-color-ramsey-4-4-5-upper-440:
   sha256: 69ee74adee4b0cfa12fa9370cc0f3279b3e27922ca1ec3f2093ec75086418eb3
   checker: dd2844e8659412eeec35109f2f33e798948b0829
@@ -37724,6 +37754,12 @@ three-color-ramsey-4-5-5-lower-268:
   verified_by: github-actions[bot]
   date: '2026-12-26'
   run: https://github.com/daniel-munro/leaps-in-bounds/actions/runs/51979548823
+three-color-ramsey-4-5-5-upper-1053:
+  sha256: 84ec81d6f079c31137b6f6eef24c1bb2f5f4c216af38de752a8118f42b989cb0
+  checker: 54defdb5b0a4c709f1ea11c0d23f5485d9d9624a
+  verified_by: github-actions[bot]
+  date: '2026-12-30'
+  run: https://github.com/daniel-munro/leaps-in-bounds/actions/runs/52762203062
 three-color-ramsey-4-5-5-upper-1132:
   sha256: c5f949d2e9a34b018c1baca5cbbe290155e7d5f16005bcffec760355a497dc78
   checker: dd2844e8659412eeec35109f2f33e798948b0829
@@ -38256,6 +38292,12 @@ three-color-ramsey-5-5-5-lower-474:
   verified_by: github-actions[bot]
   date: '2026-12-26'
   run: https://github.com/daniel-munro/leaps-in-bounds/actions/runs/51979548823
+three-color-ramsey-5-5-5-upper-3012:
+  sha256: 9a7b11d28d5a93cc792002e71efaf002a089cf9c3a1780021bb4c113abb3480a
+  checker: 54defdb5b0a4c709f1ea11c0d23f5485d9d9624a
+  verified_by: github-actions[bot]
+  date: '2026-12-30'
+  run: https://github.com/daniel-munro/leaps-in-bounds/actions/runs/52762203062
 three-color-ramsey-5-5-5-upper-3267:
   sha256: 846d9e1d202c63eb97688b54b77eaafaf928532f12b28f0d130f4af59d9116d1
   checker: dd2844e8659412eeec35109f2f33e798948b0829
@@ -38754,6 +38796,12 @@ three-color-ramsey-6-6-6-lower-1193:
   verified_by: github-actions[bot]
   date: '2026-12-23'
   run: https://github.com/daniel-munro/leaps-in-bounds/actions/runs/51458449262
+three-color-ramsey-6-6-6-upper-58716:
+  sha256: e714b64a0a0df9f8ed89094d8df69a17ed46f5bea02f789a83537ed3e27a128d
+  checker: 54defdb5b0a4c709f1ea11c0d23f5485d9d9624a
+  verified_by: github-actions[bot]
+  date: '2026-12-30'
+  run: https://github.com/daniel-munro/leaps-in-bounds/actions/runs/52762203062
 three-color-ramsey-6-6-6-upper-62204:
   sha256: e47b1ae0569a36f9d42b354f21cc4656eaf94c78ae1aa6339fd125d4329713c9
   checker: dd2844e8659412eeec35109f2f33e798948b0829
