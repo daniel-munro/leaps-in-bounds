@@ -11369,11 +11369,23 @@ circle-in-equilateral-17-upper-6-4sqrt3:
   checker: c8435547446b47da2faf39a17fffd16ccb38b3fb
   verified_by: daniel-munro
   date: '2026-12-12'
+circle-in-equilateral-18-lower-6-4sqrt3:
+  sha256: e78c2e3b59d9d3f2ea2e93a0c2907ff410738e3c925709fcc0197355c39c615e
+  checker: 75df9a1b8e07e64380ba29f739f67ec722dd8d7a
+  verified_by: github-actions[bot]
+  date: '2026-12-30'
+  run: https://github.com/daniel-munro/leaps-in-bounds/actions/runs/52861351564
 circle-in-equilateral-18-upper-13p293790434223423646186824926089498337:
   sha256: dd0349603a81fdb0f52163ca558d5b1b04c99615eaed43492b33078dd2576975
   checker: c8435547446b47da2faf39a17fffd16ccb38b3fb
   verified_by: daniel-munro
   date: '2026-12-12'
+circle-in-equilateral-19-lower-6-4sqrt3:
+  sha256: 43d72211542ff5028fc6658cf50d584fda83bff0717e326bc46cf83a62e0bc29
+  checker: 75df9a1b8e07e64380ba29f739f67ec722dd8d7a
+  verified_by: github-actions[bot]
+  date: '2026-12-30'
+  run: https://github.com/daniel-munro/leaps-in-bounds/actions/runs/52861351564
 circle-in-equilateral-19-upper-13p448054458479138072371465306492031386:
   sha256: d49fd4207f4be793320f75e08ebe7ebbd86ad519fbb031cca63ec8e181d80a3b
   checker: c8435547446b47da2faf39a17fffd16ccb38b3fb
