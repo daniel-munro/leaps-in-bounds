@@ -1,0 +1,33 @@
+constant: cage-18-10
+bound: upper
+value: 2933454
+kind: witness
+witness:
+  format: generator
+  file: cage-18-10-upper-2933454.py
+  output: sparse6
+  output_sha256: "c9a7a17a9817185e1e948cd3f1326ee70ef181f50fe41ca1c3481fbf9718eaac"
+  automorphisms: true
+submitted_by:
+  github: kusmierekmikolaj-wq
+  name: Mikołaj Kuśmierek
+  affiliation: University of Szczecin
+date: 2026-12-31
+notes: >-
+  Found by an AI coding agent (Antigravity) directed by Mikołaj Kuśmierek.
+  Refines cage-18-10-upper-2933522.py by Junwei Gan (nbcctwya, PR #1125
+  lineage; adapting RadarAI's Hermitian chart of H(17) with i^2 = 3,
+  kappa = 6, lambda = 1, Exoo et al. arXiv:2511.07247, and Romio Gemeda
+  PR #877). Keeping the exact Stage-1 deletion of 18 nonzero-slope orbits
+  and 289 slope-zero lines at infinity (2,933,675 vertices), Stage 2
+  generalizes the h = H - 1 (b = 0) pole-spoke replacement in two ways:
+  (1) each spoke e independently chooses a shifted transversal
+  center_t = u_e * DIR[e] + t * S_e (S_e = -conj(r0)*Z[e], r0 = (0, 6))
+  rather than passing through the origin d = 0, and (2) each line uses an
+  arbitrary perfect matching on {1..16} rather than reflection only. Both
+  translations (1, (0, 6), 0) and (1, (0, 0), 1) remain exact automorphisms
+  (group order 17^2 = 289, 10,510 orbits). Exact depth-8 boundary BFS and
+  forward-checking branch-and-bound find 13 mutually compatible pole spokes
+  (versus 9 previously), saving 68 further vertices (2,933,522 -> 2,933,454).
+  Generator is vectorized with NumPy (~15s); verified locally with
+  scripts/certificates/graphs.py (~9 min total).
