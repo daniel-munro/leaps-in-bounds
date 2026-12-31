@@ -1,5 +1,8 @@
 name = "LeapsInBounds"
 defaultTargets = ["LeapsInBounds"]
+# Many proofs import Mathlib without using the module system. Lake warns of
+# each such import again for every path to it, which can come to gigabytes.
+allowNonModules = true
 
 [[require]]
 name = "mathlib"
