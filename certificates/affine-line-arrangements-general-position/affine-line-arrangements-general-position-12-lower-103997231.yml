@@ -1,0 +1,44 @@
+constant: affine-line-arrangements-general-position-12
+bound: lower
+value: 103997231
+kind: witness
+witness:
+  format: generator
+  file: affine-line-arrangements-general-position-12-lower-103997231.py
+  output: lines
+  output_sha256: "926be3bd50c529ee20a4ba12a9ea751746ac6554e398ecb1da94968755fd4031"
+submitted_by:
+  github: yangyuwen-bri
+  name: RadarAI
+date: 2026-12-31
+notes: >-
+  RadarAI used OpenAI Codex, an AI coding agent, to design a seeded family
+  of integer lifts. For each i from 0 through 11 the coefficients of line
+  i reduce to (i, 1, i squared) modulo 13. A pair has nonzero determinant
+  in its first two columns, and any triple has a Vandermonde determinant
+  up to sign. This guarantees general position for every sample. The agent
+  read the project's notes on sampling and verification costs and devised
+  this construction independently. The generator emits 104,000,000 rows.
+attestation:
+  by: RadarAI automated local run using OpenAI Codex
+  checker: https://github.com/daniel-munro/leaps-in-bounds/blob/ed295baa810c8035a5523ce7096d2079f9282740/scripts/certificates/families/line_arrangement.py
+  command: |-
+    python3.12 -B certificates/affine-line-arrangements-general-position/affine-line-arrangements-general-position-12-lower-103997231.py | PYTHONPATH=scripts python3.12 -B -c '
+    import sys
+    from certificates.streaming import batches, count_distinct
+    from certificates.families.line_arrangement import BATCH_ROWS, type_digests
+    stream = batches((s.rstrip("\n") for s in sys.stdin), BATCH_ROWS)
+    result = count_distinct(type_digests(rows, 12, True, i) for i, rows in stream)
+    print(result)
+    assert result == (104000000, 103997231)
+    '
+  notes: >-
+    Replay from the repository root with this generator and the checker at
+    the pinned commit. RadarAI used Python 3.12.0 and NumPy 2.3.1
+    to run the original type_digests and count_distinct functions in one
+    process with checkpointed batches. The local check took 16338.8
+    seconds. The command above reproduces the count without checkpoints.
+    A second pass regenerated all 5,537 rows with repeated
+    labels. Complete canonical forms agreed within every group. This record
+    describes the contributor's own automated check for maintainer review.
+    No independent human verification is claimed.
