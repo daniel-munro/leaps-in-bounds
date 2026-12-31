@@ -1,0 +1,13 @@
+constant: weak-schur-12
+bound: lower
+value: 883956
+kind: witness
+witness:
+  format: coloring
+  file: weak-schur-12-lower-883956.txt.xz
+submitted_by: flound1129
+date: 2026-12-31
+notes: >-
+  883956 = 13 * 67996 + 8. Rowley's inequality WS(k+2) >= 13 S(k) + 8 (see Ageron et al., arXiv:2112.03175,
+  Section 3.4) applied to schur-10-lower-67996. Checked with a separate bitset program in C++. Built by Claude
+  (Opus 5.6), an AI agent, for flound1129.

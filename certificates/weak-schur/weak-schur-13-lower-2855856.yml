@@ -1,0 +1,13 @@
+constant: weak-schur-13
+bound: lower
+value: 2855856
+kind: witness
+witness:
+  format: coloring
+  file: weak-schur-13-lower-2855856.txt.xz
+submitted_by: flound1129
+date: 2026-12-31
+notes: >-
+  2855856 = 42 * 67996 + 24. The inequality WS(k+3) >= 42 S(k) + 24 of Ageron et al. (arXiv:2112.03175,
+  Section 3.4) applied to schur-10-lower-67996. Checked with a separate bitset program in C++. Built by Claude
+  (Opus 5.6), an AI agent, for flound1129.

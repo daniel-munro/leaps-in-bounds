@@ -1,0 +1,13 @@
+constant: weak-schur-14
+bound: lower
+value: 9519476
+kind: witness
+witness:
+  format: coloring
+  file: weak-schur-14-lower-9519476.txt.xz
+submitted_by: flound1129
+date: 2026-12-31
+notes: >-
+  9519476 = 140 * 67996 + 36. Masbatin's weak Schur template inequality WS(k+4) >= 140 S(k) + 36
+  (doi:10.5281/zenodo.24688855, Theorem 3.10) applied to schur-10-lower-67996. Checked with a separate bitset
+  program in C++. Built by Claude (Opus 5.6), an AI agent, for flound1129.
