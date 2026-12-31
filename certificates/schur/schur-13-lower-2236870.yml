@@ -1,0 +1,15 @@
+constant: schur-13
+bound: lower
+value: 2236870
+kind: witness
+witness:
+  format: coloring
+  file: schur-13-lower-2236870.txt.xz
+submitted_by: flound1129
+date: 2026-12-31
+notes: >-
+  2236870 = 13944 * 160 + 5830. A new nine-color S-template of width 13944 (special color the last of the nine,
+  smallest special element 5831), so S(k+8) >= 13944 S(k) + 5830 by Theorem 2.3 of Ageron et al.
+  (arXiv:2112.03175), applied to schur-5-lower-160. The template is the same as in schur-14-lower-7605310, whose
+  notes say how it was found. Checked with a separate bitset program in C++. Found by Claude (Opus 5.6), an AI
+  agent, for flound1129.
