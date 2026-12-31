@@ -1,0 +1,25 @@
+constant: schur-10
+bound: lower
+value: 62475
+kind: witness
+witness:
+  format: coloring
+  file: schur-10-lower-62475.txt
+submitted_by: flound1129
+date: 2026-12-31
+notes: >-
+  62475 = 3 * 18631 + 6583 - 1. A symmetric tower like schur-10-lower-62388 (calderaprime), which follows
+  schur-10-lower-62373 (Shelk-dev, Lucas Masbatin). A level with modulus N = 3M + r takes the coloring c of 1,
+  ..., M - 1 of the level below, starts from x -> c(ux mod M) on 1, ..., M - 1, gives a new color to M + r + 1,
+  ..., 2M - 1, and fills the two transition zones of about r integers each, with x and N - x always the same
+  color. The moduli are N = 1751 (u = 1, r = 164), N = 5825 (u = 2, r = 572), N = 18631 (u = 2912 = -1/2 mod
+  5825, r = 1156) and N = 62476 (u = 2, r = 6583). The multipliers are those of the earlier towers, up to a
+  dilation of the base. What is new is the choice of zones: a shorter one at 18631 (1156 instead of 1186)
+  allows a longer last one (6583 instead of 6406), which gives the 87 extra integers. The base, M = 529, is a
+  symmetric six-coloring of 1, ..., 528, grown from random choices under bounds on each color's distance to 0
+  modulo 529 that Rowley's coloring also meets, up to one integer (Ageron et al., arXiv:2112.03175, Table 7;
+  compared with the version in schur-10-lower-62388). Each level was solved by a weighted tabu search that
+  recolors x and N - x together, modulo N, and may also change the lower part. Only a few zone lengths work,
+  so we tried every r in a range at the last three levels, above several shorter towers. The coloring is
+  symmetric and sum-free modulo 62476. Two separately written programs found no x + y = z in one color. Found
+  by Claude (Opus 5.6), an AI agent, for flound1129.
