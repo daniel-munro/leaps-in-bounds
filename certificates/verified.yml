@@ -29414,6 +29414,12 @@ ramsey-10-11-lower-798:
   checker: c0e2f027a1b8f73b4310726d521b43c689bdf10e
   verified_by: daniel-munro
   date: '2026-12-02'
+ramsey-10-11-lower-816-lean:
+  sha256: 31aefcb46907c44aade7287401e992ed949dc5e918fdacf2ed7b2366839bc4dc
+  checker: 8e2e9d68ef899e75c40e28f7e9323110d0f73ee2
+  verified_by: github-actions[bot]
+  date: '2026-12-31'
+  run: https://github.com/daniel-munro/leaps-in-bounds/actions/runs/52979192889
 ramsey-10-11-upper-35918:
   sha256: 93d4674b458529d1220d96c5cda7c0459b0ad867e0341de4b7123761477c6964
   checker: dd2844e8659412eeec35109f2f33e798948b0829
