@@ -41,7 +41,6 @@ Contributors' pull requests are checked, reviewed and merged automatically where
 | `handle-prs.yml`, `sources` | [Downloads](../scripts/pipeline/sources.py) the sources that pull requests cite, from any site, as text | Nothing: it has no secrets and a read-only token |
 | `handle-prs.yml`, `review` | Runs Claude with the [reviewer's instructions](../scripts/pipeline/review.md) | Nothing: it has no GitHub token |
 | `handle-prs.yml`, `act` | [Decides](../scripts/pipeline/decide.py) what to do and [does it](../scripts/pipeline/act.py), then records verifications in `verified.yml` | Everything on this repository, except its rules and settings |
-| [`weekly-summary.yml`](workflows/weekly-summary.yml) | Posts a summary for the maintainer | Issues |
 
 `handle-prs.yml` starts `verify-pr.yml` for each new version of a pull request. It runs whenever the `Site` workflow finishes on a pull request, after each check, and hourly. The hourly run picks up what the others miss: a version with no build because it conflicts with `main`, a build waiting for approval, a label, or a reply. To avoid the wait, run it from the Actions tab.
 
