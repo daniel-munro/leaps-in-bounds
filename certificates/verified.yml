@@ -40675,6 +40675,12 @@ weak-schur-11-lower-249554:
   verified_by: github-actions[bot]
   date: '2026-12-30'
   run: https://github.com/daniel-munro/leaps-in-bounds/actions/runs/52755556707
+weak-schur-11-lower-250247:
+  sha256: ff61c3177158cf650c62730926b5794bca2d294fe605bcc14c7cc958c7366e2d
+  checker: 3bed8c73c2d4bd8c484e92f6165a13c8be4e9e8a
+  verified_by: github-actions[bot]
+  date: '2026-12-31'
+  run: https://github.com/daniel-munro/leaps-in-bounds/actions/runs/52910667410
 weak-schur-11-upper-217010221:
   sha256: 7ba7dc39c9fc41635d88dc975ef3fc85b6e0b31a673cd527c9e7ea70e0547f64
   checker: 8fbab13dcd179269ed5f811a28313f98cfde306c
