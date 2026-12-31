@@ -14224,6 +14224,12 @@ covering-code-3-9-1-lower-1070:
   checker: 7d7b113b144d0b5aa3eb35ecb53d3db2775e4d4a
   verified_by: daniel-munro
   date: '2026-12-16'
+covering-code-3-9-1-lower-1083:
+  sha256: 600ffee2aabbab2f836773d5b7beacb5960004bd2343d64872b8b5c524919ba6
+  checker: 0164169f03e99f02b64f3452c2366582b2c7b0e3
+  verified_by: github-actions[bot]
+  date: '2026-12-31'
+  run: https://github.com/daniel-munro/leaps-in-bounds/actions/runs/52962125202
 covering-code-3-9-1-upper-1269:
   sha256: a960fbcf33cda31f066e18fa77ef47239a24e6ad3ebfc7d5dbe6fadf811c412a
   checker: 7d7b113b144d0b5aa3eb35ecb53d3db2775e4d4a
