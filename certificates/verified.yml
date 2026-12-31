@@ -28352,6 +28352,12 @@ minimum-overlap-upper-98531018124013948604279905over258710125397530643387121664:
   checker: ffdb36640fb16d93759d8b641dc4abe5f8a77e90
   verified_by: daniel-munro
   date: '2026-12-11'
+moving-sofa-lower-2p2074:
+  sha256: eac4365c3d7d24225819b9d63aa89eea1935ab257ba9f6360e7e5e4e7e6c159d
+  checker: a35d84dc61f3af84053261c5b429a9082089603c
+  verified_by: github-actions[bot]
+  date: '2026-12-31'
+  run: https://github.com/daniel-munro/leaps-in-bounds/actions/runs/52903415186
 multicolor-ramsey-triangle-3-lower-17:
   sha256: 730403ebabc68f9f173fe77ba3b8cb7445d95c076945ab18a4d35384f039ac9b
   checker: efe20a7f81d71a263d8ee6d23415819964d21de0
