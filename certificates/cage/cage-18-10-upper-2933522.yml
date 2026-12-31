@@ -1,0 +1,36 @@
+constant: cage-18-10
+bound: upper
+value: 2933522
+kind: witness
+witness:
+  format: generator
+  file: cage-18-10-upper-2933522.py
+  output: sparse6
+  output_sha256: "4ff13bcd9cb347fac4a47fd9e8ff39553b000bdf7ccd7ea8324cda8f0a503159"
+  automorphisms: true
+submitted_by:
+  github: nbcctwya
+  name: Junwei Gan
+date: 2026-12-31
+notes: >-
+  Found by OpenAI Codex agents directed by Junwei Gan (Alark).
+  We adapt RadarAI's Hermitian chart and sparse6 generator (PR 1125) to
+  H(17), taking i^2 = 3 and kappa = 6 of norm 2. The neighbour pairings
+  follow Exoo et al. (arXiv:2511.07247) and line orbits follow Romio
+  Gemeda (PR 877). See also Will Mitchell's earlier construction for
+  degree 18 (PR 1074). A packing search found 18 disjoint orbits of
+  4624 lines, one for every direction. Replace each deleted line by a
+  perfect matching on its 18 points. Since the incidence graph has
+  girth 12, a cycle shorter than 10 at this stage would use three
+  matching edges alternating with three two-edge incidence paths.
+  Enumerate the forbidden triples up to symmetry and use tabu search
+  to change two pairs at a time. All 4534489 distinct clauses are
+  satisfied. At slope zero, a compatible matching on one horizontal
+  line covers its full orbit of 289 lines. Finally keep the central
+  line at the pole and choose nine of its points. At each point,
+  replace all 17 other incident lines by matchings. Join the common
+  point to a transversal and pair the remaining points on each line
+  by reflection. We selected the nine directions by computing distances
+  between the boundary points after removing the pole and its leaves.
+  This gives 3017196 - 83232 - 289 - 153 = 2933522 vertices.
+  The generator supplies two automorphisms.

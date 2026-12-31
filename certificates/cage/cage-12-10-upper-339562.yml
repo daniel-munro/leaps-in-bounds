@@ -1,0 +1,30 @@
+constant: cage-12-10
+bound: upper
+value: 339562
+kind: witness
+witness:
+  format: generator
+  file: cage-12-10-upper-339562.py
+  output: sparse6
+  output_sha256: "c22db265fe90a43da2a59d6d3463a651e4faa9760049bceb8cd1f93eaa085649"
+  automorphisms: true
+submitted_by:
+  github: nbcctwya
+  name: Junwei Gan
+date: 2026-12-31
+notes: >-
+  Found by OpenAI Codex using parallel agents directed by Junwei Gan
+  (Alark). Start with RadarAI's graph from PR 1124. We reuse its
+  Hermitian coordinates, affine matching table, writer and symmetry
+  formulas. Replace 121 additional horizontal lines of finite slope
+  zero by matchings. Retain the exceptional central line, and replace
+  another 109 lines from ten pencils through its points.
+  Unlike the first replacements, lines in each such pencil meet.
+  Strip the central line and its pencils temporarily to compute
+  boundary distances. Choose a port on each replaced line and
+  connect it to the common point. Pair the rest on that line.
+  Require residual distance at least 9 for each such pair, 8 for
+  ports in the same pencil and 6 for ports in different pencils.
+  Search the port choices by local changes. The generator supplies
+  a translation of order 11. The final order is
+  354312 - 14520 - 121 - 109 = 339562.
