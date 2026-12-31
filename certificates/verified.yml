@@ -7232,6 +7232,12 @@ cage-14-10-lower-61892:
   verified_by: github-actions[bot]
   date: '2026-12-23'
   run: https://github.com/daniel-munro/leaps-in-bounds/actions/runs/51414311711
+cage-14-10-upper-782341:
+  sha256: 20d9e8fb4805b82e0cc7072bf797fe30fa5fa34833d3cce6c0699bd19b0d54ca
+  checker: 6e9c719d7b88f834e71703dfe170b4f1ac963066
+  verified_by: github-actions[bot]
+  date: '2026-12-31'
+  run: https://github.com/daniel-munro/leaps-in-bounds/actions/runs/53002982267
 cage-14-10-upper-782342:
   sha256: 784f55abdbcd9fc01e3228508023ecc6990e40e1050ef525ff2ba386be68d6a5
   checker: 01d3f2e13f0ad969e9546a67f9faafc9add8b307
@@ -28574,6 +28580,12 @@ moving-sofa-lower-2p2074:
   verified_by: github-actions[bot]
   date: '2026-12-31'
   run: https://github.com/daniel-munro/leaps-in-bounds/actions/runs/52903415186
+moving-sofa-upper-2sqrt2:
+  sha256: a4ee37d202956409daf8c6edd51c954f21cba803dcc51130ad6b1ec6827150ec
+  checker: 6e9c719d7b88f834e71703dfe170b4f1ac963066
+  verified_by: github-actions[bot]
+  date: '2026-12-31'
+  run: https://github.com/daniel-munro/leaps-in-bounds/actions/runs/53002985869
 multicolor-ramsey-triangle-3-lower-17:
   sha256: 730403ebabc68f9f173fe77ba3b8cb7445d95c076945ab18a4d35384f039ac9b
   checker: efe20a7f81d71a263d8ee6d23415819964d21de0
