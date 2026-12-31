@@ -24181,6 +24181,12 @@ heilbronn-square-5-lower-0p1924500897:
   checker: f151b8e99f1d23cf148ad6534f2b946508bdff6a
   verified_by: daniel-munro
   date: '2026-11-21'
+heilbronn-square-5-lower-sqrt3over9:
+  sha256: ecad3cbff6cc3cef7c1a8c164f1414e6742002774aabf36b2cab5419710ca5bc
+  checker: 78bc97a418c21d835eb925c7b2baa6e8c9be1f3a
+  verified_by: github-actions[bot]
+  date: '2026-12-31'
+  run: https://github.com/daniel-munro/leaps-in-bounds/actions/runs/52946460989
 heilbronn-square-6-lower-1over8:
   sha256: d58d2cd79803ad4df8cdc72d5a1037e86e7b2b1765ee9bcf0f0856be0b0d406b
   checker: f151b8e99f1d23cf148ad6534f2b946508bdff6a
@@ -24196,11 +24202,23 @@ heilbronn-square-8-lower-0p07237642431:
   checker: f151b8e99f1d23cf148ad6534f2b946508bdff6a
   verified_by: daniel-munro
   date: '2026-11-21'
+heilbronn-square-8-lower-sqrt13minus1over36:
+  sha256: d10de4570b60204218f28346b3b2abf9f1ad6e35c3ccc669a47d2cd633f2edcf
+  checker: 78bc97a418c21d835eb925c7b2baa6e8c9be1f3a
+  verified_by: github-actions[bot]
+  date: '2026-12-31'
+  run: https://github.com/daniel-munro/leaps-in-bounds/actions/runs/52946460989
 heilbronn-square-9-lower-0p05487599917:
   sha256: d165a21fe69cce70b647fc2f72c84f23af21932723e9c022ea3fb92e872886e8
   checker: f151b8e99f1d23cf148ad6534f2b946508bdff6a
   verified_by: daniel-munro
   date: '2026-11-21'
+heilbronn-square-9-lower-9sqrt65minus55over320:
+  sha256: 6b88efbfeab952d0a7eb93139fda9e70b511b09c2d4e6fb0227974ce911ce1b0
+  checker: 78bc97a418c21d835eb925c7b2baa6e8c9be1f3a
+  verified_by: github-actions[bot]
+  date: '2026-12-31'
+  run: https://github.com/daniel-munro/leaps-in-bounds/actions/runs/52946460989
 heilbronn-square-9-upper-1over10:
   sha256: b172cd9970fa4aa844c1bd3bd78279831a57af3252f8845132f0c826ccccf645
   checker: 3af95fe3768699d44676c79c8b82c02884772d40
@@ -24966,6 +24984,12 @@ heilbronn-triangle-5-lower-0p1715728752:
   checker: f151b8e99f1d23cf148ad6534f2b946508bdff6a
   verified_by: daniel-munro
   date: '2026-11-21'
+heilbronn-triangle-5-lower-3minus2sqrt2:
+  sha256: 3f5bf364ae82d495285b16c22933257a4acf256fc5ffcbd7560adf1e923e68df
+  checker: 78bc97a418c21d835eb925c7b2baa6e8c9be1f3a
+  verified_by: github-actions[bot]
+  date: '2026-12-31'
+  run: https://github.com/daniel-munro/leaps-in-bounds/actions/runs/52946460989
 heilbronn-triangle-5-upper-1over4:
   sha256: 614a0b855d2a721dcd94d7962460e3790d1dc7f3a307f1d47a8ef1043805d7a7
   checker: da8f6452ec0d7837e2b74c34f33cca49eb7bd0b4
