@@ -1,0 +1,23 @@
+constant: van-der-waerden-10-4
+bound: lower
+value: 51857
+kind: witness
+witness:
+  format: coloring
+  file: van-der-waerden-10-4-lower-51857.txt
+submitted_by:
+  github: rogeliomartinezmariche
+  name: Rogelio Martínez
+date: 2026-12-31
+notes: >-
+  Improves the lower bound W(10, 4) >= 48905 (van-der-waerden-10-4-lower-48905) by 2952. A width-5
+  palette product (kim-2026, Theorem 2.1) over a defective 6-color base. Take p = 3457 and color each
+  nonzero residue mod p by its discrete logarithm (base a primitive root) mod 6. The nonzero residues
+  contain no monochromatic 4-term progression mod p, but no color works for 0, so this prime fails
+  Rabung's criterion for 6 colors. Identify the 10 colors with the 3-subsets of Z_5; class x mod 5 uses
+  the 6 colors whose subset contains it, through a random bijection from the 6 base colors, chosen per
+  class. A progression whose difference is not a multiple of 5 meets 4 classes, so it can't be
+  monochromatic among the integers not divisible by p. Each of the 16 multiples of p in {0, ..., 51855}
+  then takes one of the colors outside its class palette that completes no progression. Length
+  3 * 5 * 3457 + 1 = 51856. Greedy extension at the ends adds nothing. Found by Claude (AI agent,
+  Anthropic), working with Rogelio Martínez, December 2026.
