@@ -289,6 +289,9 @@ def attach_certificates(
     checker instead (see scripts/check_certificates.py, which runs in CI).
     Certificates that are neither, awaiting verification, are left out.
 
+    Each constant's are in the order they were submitted, which decides which
+    were an improvement when several were submitted on the same day.
+
     Args:
         constants: Dictionary of constants.
         certificates: Dictionary of certificates.
@@ -299,14 +302,14 @@ def attach_certificates(
         constant["certificates"] = []
 
     left_out = 0
-    for cert in sorted(certificates.values(), key=lambda c: (c["date"], c["id"])):
+    for cert in sorted(certificates.values(), key=lambda c: (c["submitted"], c["id"])):
         if cert["constant"] not in constants:
             raise ValueError(f"Certificate {cert['id']} is for unknown constant {cert['constant']}")
         status = certificate_status(cert, manifest)
         if status not in ("verified", "attested"):
             left_out += 1
             continue
-        fields = ["id", "bound", "value", "kind", "submitted_by", "submitted_by_github", "date", "source", "notes", "path", "attestation"]
+        fields = ["id", "bound", "value", "kind", "submitted_by", "submitted_by_github", "date", "submitted", "source", "notes", "path", "attestation"]
         summary = {k: cert[k] for k in fields if k in cert}
         summary["status"] = status
         summary["approx"] = cert["approx"]
@@ -357,7 +360,8 @@ def bound_events(
     A record (an update citing a source, or a certificate) is a discovery when
     it improves on every earlier record. Ties in date go to the certificate,
     since a certificate checked here is the more direct record, and undated
-    updates come first. A literature update that doesn't improve on an
+    updates come first. Certificates with the same date stay in the order
+    given, by the time they were submitted. A literature update that doesn't improve on an
     earlier certificate isn't a discovery, but is listed in the also_in of
     the bound it states, such as a paper written up after its certificate.
     Updates that only match an earlier literature bound to the precision of
@@ -426,7 +430,7 @@ def bound_events(
             -EVIDENCE_RANK[c["status"]],
             -cert_approx(c) if side == "lower" else cert_approx(c),
             -c["approx"] if side == "lower" else c["approx"],  # To full precision
-            c["date"],
+            c["submitted"],
             c["id"],
         ))
         if candidates:
@@ -474,7 +478,7 @@ def build_histories(constants: dict[str, dict[str, Any]]) -> None:
             constant[f"{side}_bound"] = last["value"] if last else None
             constant[f"{side}_bound_evidence"] = last["evidence"]["tier"] if last else None
             cert = None
-            for c in certs:  # In date order, so ties go to the earliest
+            for c in certs:  # In the order submitted, so ties go to the earliest
                 if c["status"] == "verified" and (cert is None or is_better(side, cert_approx(c), cert_approx(cert))):
                     cert = c
             constant[f"verified_{side}_bound"] = Value(str(cert["value"])) if cert else None
@@ -622,6 +626,7 @@ def list_certificates(constants: Mapping[str, Mapping[str, Any]]) -> list[dict[s
                 "submitted_by": cert["submitted_by"],
                 "submitted_by_github": cert["submitted_by_github"],
                 "date": cert["date"],
+                "submitted": cert["submitted"],
                 "status": cert["status"],
                 "role": role,
                 "current": current,

@@ -3,7 +3,8 @@
 Credit for a bound goes to whoever pushed a certificate for it first, so when
 several open pull requests have certificates for the same bound, they're
 merged in the order those were pushed. Pull requests that don't compete can be
-merged in any order.
+merged in any order. The same time dates the certificate once it's merged (see
+submissions.py).
 
 When a commit was pushed is known from when GitHub created the site's build for
 it, which happens within seconds, even if the build has to wait for approval to
@@ -19,6 +20,8 @@ from dataclasses import dataclass, field
 from typing import Any, Iterable
 
 import yaml
+
+from certificates.manifest import HASHED_FIELDS
 
 from .github import api, git, statuses
 
@@ -87,29 +90,63 @@ def files_of(cert: dict[str, Any]) -> list[str]:
     return files
 
 
+def certificate_at(commit: str, path: str) -> dict[str, Any] | None:
+    """A certificate at a commit, or None if it isn't there or can't be read."""
+    try:
+        cert = yaml.load(git("show", f"{commit}:{path}", check=False), Loader=yaml.CSafeLoader)
+    except yaml.YAMLError:
+        return None
+    if not isinstance(cert, dict) or not {"bound", "value", "kind", "submitted_by"} <= set(cert):
+        return None
+    return {**cert, "path": path}
+
+
+def evidence_at(commit: str, path: str) -> tuple[dict[str, Any], list[str]] | None:
+    """What a certificate claims at a commit, and its evidence, for telling
+    whether it's the same certificate. Its notes, credit and attestation can
+    be edited, often by the maintainer, without making it another one."""
+    cert = certificate_at(commit, path)
+    if cert is None:
+        return None
+    files = files_of(cert)[1:]
+    return {field: cert[field] for field in HASHED_FIELDS if field in cert}, blobs(commit, files) if files else []
+
+
 def bounds_of(commit: str, main: str) -> dict[Bound, list[str]]:
-    """The bounds that a commit has certificates for, with their files."""
+    """The bounds that a commit has certificates for, with their paths."""
     result: dict[Bound, list[str]] = {}
     for cert in certificates_at(commit, main).values():
-        result.setdefault((cert["constant"], cert["bound"]), []).extend(files_of(cert))
+        result.setdefault((cert["constant"], cert["bound"]), []).append(cert["path"])
     return result
 
 
-def find_push_times(pr: PullRequest, bounds: dict[Bound, list[str]], main: str) -> None:
-    """Work out when each bound's certificate was pushed in its current form:
-    the first time a commit of the pull request with the same files was
-    received. So pushing something else later, or merging main, doesn't
-    change it, but replacing the certificate or force-pushing does."""
-    if not bounds:
-        return
+def receive_times(pr: PullRequest, main: str) -> dict[str, datetime.datetime]:
+    """When each of a pull request's commits was received, for those that
+    were the latest at some time, which are the ones there's a record of."""
     commits = git("rev-list", "--first-parent", f"{main}..{pr.head}").split()
-    received = {c: t for c in commits[:60] if (t := received_at(c)) is not None}
+    return {c: t for c in commits[:60] if (t := received_at(c)) is not None}
+
+
+def push_time(pr: PullRequest, path: str, received: dict[str, datetime.datetime]) -> datetime.datetime:
+    """When a certificate was pushed in its current form: the first time a
+    commit of the pull request with the same claim and evidence was received.
+    So pushing something else later, editing its notes or merging main doesn't
+    change it, but replacing the certificate or force-pushing does."""
     # Not received by the workflow, as when it was opened before there was one
     latest = received.get(pr.head) or max(pr.created, parse_time(git("log", "-1", "--format=%cI", pr.head).strip()))
-    for bound, files in bounds.items():
-        current = blobs(pr.head, files)
-        same = [t for c, t in received.items() if blobs(c, files) == current]
-        pr.pushed[bound] = min([latest, *same])
+    current = evidence_at(pr.head, path)
+    if current is None:
+        return latest
+    return min([latest, *(t for c, t in received.items() if evidence_at(c, path) == current)])
+
+
+def find_push_times(pr: PullRequest, bounds: dict[Bound, list[str]], main: str) -> None:
+    """Work out when each bound's certificate was pushed in its current form."""
+    if not bounds:
+        return
+    received = receive_times(pr, main)
+    for bound, paths in bounds.items():
+        pr.pushed[bound] = max(push_time(pr, path, received) for path in paths)
 
 
 def waits_for(pr: PullRequest, others: Iterable[PullRequest]) -> list[int]:

@@ -13,7 +13,7 @@ from unittest import mock
 
 from certificates import lean
 
-from . import act, check, queue
+from . import act, check, queue, submissions
 from .decide import MAX_ASKS, Conversation, Decision, decide
 from .github import git, merge_commit
 from .queue import PullRequest, waits_for
@@ -31,7 +31,6 @@ value: {value}
 kind: witness
 witness: {{format: graph6, data: 'A_'}}
 submitted_by: {by}
-date: {date}
 {extra}"""
 
 
@@ -189,7 +188,7 @@ class Act(unittest.TestCase):
                 mock.patch.object(act, "build_conclusion", return_value="failure"), \
                 mock.patch.object(act, "git") as git_, mock.patch.object(act, "gh") as gh:
             with self.assertRaises(RuntimeError):
-                act.record_verifications(pathlib.Path("."), "token")
+                act.record_merged(pathlib.Path("."), "token")
             git_.assert_not_called()
             gh.assert_not_called()
 
@@ -231,6 +230,111 @@ class Queue(unittest.TestCase):
         self.assertEqual(waits_for(other_side, everyone), [])
 
 
+class Submissions(unittest.TestCase):
+    """Each test commits to a small repository, as main, with each commit
+    taken to be merged from a pull request pushed an hour earlier."""
+
+    def setUp(self):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.addCleanup(os.chdir, os.getcwd())
+        os.chdir(tmp.name)
+        self.hour = 0
+        self.pushed = {}
+        git("init", "-q", "-b", "main")
+        self.commit({"certificates/verified.yml": ""})
+
+    def commit(self, files):
+        """Commit files, removing those given as None. Returns the time it
+        was pushed, as text."""
+        for path, text in files.items():
+            file = pathlib.Path(path)
+            if text is None:
+                file.unlink()
+            else:
+                file.parent.mkdir(parents=True, exist_ok=True)
+                file.write_text(text)
+        self.hour += 2
+        # Recent, since only recent commits are searched for replacements
+        merged = datetime.datetime.now(UTC).replace(microsecond=0) - datetime.timedelta(hours=48 - self.hour)
+        git("add", "-A")
+        subprocess.run(["git", "-c", "user.name=t", "-c", "user.email=t@t", "commit", "-q", "-m", "x"], check=True,
+                       env={**os.environ, "GIT_COMMITTER_DATE": merged.isoformat()})
+        time = merged - datetime.timedelta(hours=1)
+        self.pushed[git("rev-parse", "HEAD").strip()] = time
+        return submissions.format_time(time)
+
+    def update(self, submitted):
+        certificates = {p.stem: {"path": str(p)} for p in pathlib.Path("certificates").glob("*/*.yml")}
+        with mock.patch.object(submissions, "submission_time", lambda commit, path: self.pushed[commit]):
+            return submissions.update_submitted(submitted, certificates)
+
+    def cert(self, value, by="ann", data="'A_'", constant="ramsey-3-4"):
+        return CERT.format(constant=constant, value=value, by=by, extra="").replace("'A_'", data)
+
+    def test_added(self):
+        first = self.commit({"certificates/ramsey/a.yml": self.cert(8)})
+        second = self.commit({"certificates/ramsey/b.yml": self.cert(9)})
+        self.assertEqual(self.update({}), {"a": first, "b": second})
+        # Those recorded are left alone, and those no longer here are removed
+        self.assertEqual(self.update({"a": "by hand", "gone": "x"}), {"a": "by hand", "b": second})
+
+    def test_renamed(self):
+        old, new = "certificates/ramsey/a.yml", "certificates/ramsey/b.yml"
+        first = self.commit({old: self.cert(8)})
+        self.commit({old: None, new: self.cert(8, constant="ramsey-3-4-2")})
+        self.assertEqual(self.update({"a": first}), {"b": first})
+
+    def test_better_is_not_renamed(self):
+        """A better bound in place of a similar file is a new certificate, and
+        so is the same bound from someone else."""
+        old, new = "certificates/ramsey/a.yml", "certificates/ramsey/b.yml"
+        for changed in (dict(value=9), dict(value=8, by="bob")):
+            with self.subTest(changed):
+                first = self.commit({old: self.cert(8)})
+                second = self.commit({old: None, new: self.cert(**changed)})
+                self.assertEqual(self.update({"a": first}), {"b": second})
+                self.commit({new: None})
+
+    def test_replaced(self):
+        path = "certificates/ramsey/a.yml"
+        first = self.commit({path: self.cert(8)})
+        # A new name, a new credit, or the same person's own new evidence
+        self.commit({path: self.cert(8, by="{github: Ann, name: Ann A}")})
+        self.commit({path: self.cert(8, by="{github: Ann, name: Ann A}", data="'B_'")})
+        self.commit({path: self.cert(8, by="cat", data="'B_'")})
+        self.assertEqual(self.update({"a": first}), {"a": first})
+        second = self.commit({path: self.cert(8, by="bob", data="'C_'")})
+        self.assertEqual(self.update({"a": first}), {"a": second})
+
+    def test_edited(self):
+        """Its notes and credit can be edited without changing when it was
+        pushed, but not its value or evidence."""
+        path, first = "certificates/ramsey/a.yml", NOW - DAY
+        cert = self.cert(8).replace("{format: graph6, data: 'A_'}", "{format: graph6, file: a.g6}")
+        self.commit({path: cert, "certificates/ramsey/a.g6": "A_"})
+        old = git("rev-parse", "HEAD").strip()
+        for files, expected in (({path: cert.replace("by: ann", "by: {github: ann, name: A}") + "notes: x\n"}, first),
+                                ({path: cert.replace("value: 8", "value: 9")}, NOW),
+                                ({path: cert, "certificates/ramsey/a.g6": "B_"}, NOW)):
+            self.commit(files)
+            head = git("rev-parse", "HEAD").strip()
+            pr = PullRequest(1, "ann", head, "", first)
+            self.assertEqual(queue.push_time(pr, path, {old: first, head: NOW}), expected)
+
+    def test_submission_time(self):
+        """When it was pushed, but no later than it was merged."""
+        self.commit({"certificates/ramsey/a.yml": self.cert(8)})
+        commit = git("rev-parse", "HEAD").strip()
+        merged = self.pushed[commit] + datetime.timedelta(hours=1)
+        pr = PullRequest(1, "ann", commit, "", merged - DAY)
+        for received, expected in ((merged - 3 * DAY, merged - 3 * DAY), (merged + DAY, merged)):
+            with mock.patch.object(submissions, "merged_from", return_value=(pr, {commit: received})):
+                self.assertEqual(submissions.submission_time(commit, "certificates/ramsey/a.yml"), expected)
+        with mock.patch.object(submissions, "merged_from", return_value=None):
+            self.assertEqual(submissions.submission_time(commit, "certificates/ramsey/a.yml"), merged)
+
+
 class Rules(unittest.TestCase):
     """Each test commits a change on top of a small repository, merges it, and
     applies the rules."""
@@ -244,6 +348,7 @@ class Rules(unittest.TestCase):
         self.write("constants/families.yml", (root / "constants/families.yml").read_text())
         self.write("certificates/ramsey/ramsey-3-3-lower-6.yml", self.cert("ramsey-3-3", 6, by="someone"))
         self.write("certificates/verified.yml", "")
+        self.write("certificates/submitted.yml", "")
         self.write("literature/sources.yml", "")
         self.write("scripts/x.py", "")
         self.git("init", "-q", "-b", "main")
@@ -262,8 +367,8 @@ class Rules(unittest.TestCase):
         self.git("add", "-A")
         self.git("commit", "-q", "-m", "x")
 
-    def cert(self, constant, value, by="Ann", date="2026-12-23", extra=""):
-        return CERT.format(constant=constant, value=value, by=by, date=date, extra=extra)
+    def cert(self, constant, value, by="Ann", extra=""):
+        return CERT.format(constant=constant, value=value, by=by, extra=extra)
 
     def apply(self, files, approved=False):
         self.git("switch", "-q", "-C", "change", "main")
@@ -279,7 +384,7 @@ class Rules(unittest.TestCase):
         self.git("switch", "-q", "main")
         merged = self.tmp / "merged"
         self.assertEqual(merge_commit(self.repo, merged, "main", head), [])
-        facts = check_rules(self.repo, merged, "ann", NOW, approved)
+        facts = check_rules(self.repo, merged, "ann", approved)
         return sorted({p.action for p in facts.problems}), facts
 
     def test_good_certificate(self):
@@ -306,13 +411,12 @@ class Rules(unittest.TestCase):
 
     def test_manifest_and_research(self):
         self.assertEqual(self.apply({"certificates/verified.yml": "a: 1"})[0], ["ask"])
+        self.assertEqual(self.apply({"certificates/submitted.yml": "a: 1"})[0], ["ask"])
         self.assertEqual(self.apply({"scripts/research/a.py": "x"})[0], ["ask"])
 
     def test_wrong_details(self):
         path = "certificates/ramsey/ramsey-3-4-lower-9.yml"
-        for changed in [dict(by="bob"), dict(date="2026-11-01"), dict(date="2999-01-01"), dict(date="soon")]:
-            with self.subTest(changed):
-                self.assertEqual(self.apply({path: self.cert("ramsey-3-4", 9, **changed)})[0], ["ask"])
+        self.assertEqual(self.apply({path: self.cert("ramsey-3-4", 9, by="bob")})[0], ["ask"])
         self.assertEqual(self.apply({path: "- not\n- a certificate\n"})[0], ["ask"])
         outside = self.cert("ramsey-3-4", 9).replace("data: 'A_'", "file: ../../../etc/passwd")
         self.assertEqual(self.apply({path: outside})[0], ["ask"])

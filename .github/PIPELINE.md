@@ -14,7 +14,7 @@ Contributors' pull requests are checked, reviewed and merged automatically where
 
 **If you're asked for something,** push a fix to the same pull request, or reply if you disagree. A pull request with no answer for 14 days is closed, and you can reopen it. One that's only for constants outside the site's range is closed straight away.
 
-**Credit** goes by when a certificate was pushed. If several open pull requests have certificates for the same bound, they're merged in the order those were pushed, so each that was a record when it was pushed gets its place in the history. If you push more than one record for a bound with nobody else's in between, only the best is kept. Pushing something else or merging `main` doesn't change a certificate's place, but replacing the certificate or force-pushing does.
+**Credit** goes by when a certificate was pushed. If several open pull requests have certificates for the same bound, they're merged in the order those were pushed, so each that was a record when it was pushed gets its place in the history. If you push more than one record for a bound with nobody else's in between, only the best is kept. Pushing something else, editing its notes or merging `main` doesn't change a certificate's place, but replacing the certificate or force-pushing does. That time also dates the certificate on the site, so certificates don't give a date themselves.
 
 ## For the maintainer
 
@@ -32,6 +32,8 @@ Contributors' pull requests are checked, reviewed and merged automatically where
 
 **After adding a workflow,** GitHub seems not to let the pipeline merge branches made before it. Those that pass their checks and review are labelled `needs maintainer`, for you to merge by hand. Their verification is still recorded on the pipeline's next run.
 
+**Submission times.** `certificates/submitted.yml` gives when each certificate was [submitted](../certificates/README.md#submission-times). The pipeline adds any certificate on `main` that isn't there, however it was merged, including your own and attested ones, so there's no need to edit it when merging by hand. It doesn't change entries that are there, so you can correct one, such as to when a certificate was emailed to you, or first pushed if its evidence only changed because you asked for another form. The exceptions are a renamed certificate, which keeps its time, and one replaced under the same ID by someone else's, which gets a new one. `verified.yml` is different: only certificates that passed the pipeline's own check are added to it, so verify any others yourself.
+
 ### The parts
 
 | Workflow | What it does | What it can change |
@@ -40,7 +42,7 @@ Contributors' pull requests are checked, reviewed and merged automatically where
 | [`handle-prs.yml`](workflows/handle-prs.yml), `plan` | Finds what's ready to review | Nothing |
 | `handle-prs.yml`, `sources` | [Downloads](../scripts/pipeline/sources.py) the sources that pull requests cite, from any site, as text | Nothing: it has no secrets and a read-only token |
 | `handle-prs.yml`, `review` | Runs Claude with the [reviewer's instructions](../scripts/pipeline/review.md) | Nothing: it has no GitHub token |
-| `handle-prs.yml`, `act` | [Decides](../scripts/pipeline/decide.py) what to do and [does it](../scripts/pipeline/act.py), then records verifications in `verified.yml` | Everything on this repository, except its rules and settings |
+| `handle-prs.yml`, `act` | [Decides](../scripts/pipeline/decide.py) what to do and [does it](../scripts/pipeline/act.py), then records verifications in `verified.yml` and when certificates were submitted in `submitted.yml` | Everything on this repository, except its rules and settings |
 
 `handle-prs.yml` starts `verify-pr.yml` for each new version of a pull request. It runs whenever the `Site` workflow finishes on a pull request, after each check, and hourly. The hourly run picks up what the others miss: a version with no build because it conflicts with `main`, a build waiting for approval, a label, or a reply. To avoid the wait, run it from the Actions tab.
 

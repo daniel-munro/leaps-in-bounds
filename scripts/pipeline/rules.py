@@ -9,7 +9,6 @@ Each problem comes with what to do about it:
 - close: it's outside what the site covers
 """
 
-import datetime
 import pathlib
 import re
 from dataclasses import asdict, dataclass, field
@@ -33,7 +32,8 @@ PROOF_FILE = re.compile(r"formal/LeapsInBounds/Proofs/(?:\w+/)*(?:\w+\.lean|LICE
 LITERATURE_FILE = re.compile(r"literature/(?:bounds/[a-z0-9-]+\.csv|sources\.yml|gaps\.yml)")
 NOTES_FILE = re.compile(r"notes/[a-z0-9-]+\.md")
 FAMILY_FILES = re.compile(r"constants/")
-MANIFEST = "certificates/verified.yml"
+# Written by the pipeline or a maintainer after certificates are merged
+RECORDS = ("certificates/verified.yml", "certificates/submitted.yml")
 
 # In the order they'd be trusted to merge without a maintainer
 KINDS = ["notes", "witness", "generator", "lean", "literature"]
@@ -90,11 +90,9 @@ def changes(base: pathlib.Path, merged: pathlib.Path) -> list[Change]:
 
 
 def check_rules(
-    base: pathlib.Path, merged: pathlib.Path, author: str, received: datetime.datetime | None = None,
-    approved: bool = False,
+    base: pathlib.Path, merged: pathlib.Path, author: str, approved: bool = False,
 ) -> Facts:
-    """Apply the rules to a pull request by `author`, first received at a
-    time (to compare the certificates' dates with)."""
+    """Apply the rules to a pull request by `author`."""
     facts = Facts(approved=approved)
     changed = changes(base, merged)
     facts.files = [c.path for c in changed]
@@ -106,7 +104,7 @@ def check_rules(
     if any(p.action == "hold" and not p.waivable for p in facts.problems):
         return facts
     try:
-        check_certificates(facts, changed, base, merged, author, received)
+        check_certificates(facts, changed, base, merged, author)
     except (CertificateError, yaml.YAMLError, KeyError, TypeError, ValueError, AttributeError) as e:
         facts.add("ask", f"A certificate couldn't be read: {shorten(str(e))}")
     return facts
@@ -144,8 +142,8 @@ def check_paths(facts: Facts, changed: list[Change], base: pathlib.Path, merged:
         path = change.path
         if change.status != "D" and change.mode not in ("100644", "100755"):
             facts.add("hold", f"`{path}` is a link or a submodule, not an ordinary file.")
-        elif path == MANIFEST:
-            facts.add("ask", f"Please leave `{MANIFEST}` as it is on `main`: only a verification run writes it.")
+        elif path in RECORDS:
+            facts.add("ask", f"Please leave `{path}` as it is on `main`: it's only written after certificates are merged.")
         elif (match := CERTIFICATE_FILE.fullmatch(path)) and match[1] in FAMILIES:
             kinds.add("generator" if path.endswith(".py") else "witness")
         elif PROOF_FILE.fullmatch(path):
@@ -194,7 +192,6 @@ def load_from(tree: pathlib.Path, paths: list[str]) -> dict[str, dict[str, Any]]
 
 def check_certificates(
     facts: Facts, changed: list[Change], base: pathlib.Path, merged: pathlib.Path, author: str,
-    received: datetime.datetime | None,
 ) -> None:
     def is_certificate(path: str) -> bool:
         return path.startswith("certificates/") and path.count("/") == 2 and path.endswith(".yml")
@@ -205,7 +202,7 @@ def check_certificates(
                   if not same_account(submitter(cert["submitted_by"], path)[1], author)]
     not_theirs += [c.path for c in changed if c.status != "A" and not is_certificate(c.path)
                    and c.path.startswith(("certificates/", "formal/"))
-                   and c.path != MANIFEST]
+                   and c.path not in RECORDS]
     if not_theirs:
         facts.add("hold", f"It changes or removes evidence that's here already ({listing(not_theirs)}).", waivable=True)
 
@@ -222,7 +219,6 @@ def check_certificates(
         families = yaml.load(file, Loader=yaml.CSafeLoader)
     in_range = constant_filter(get_constants(families), families)
     outside = []
-    today = datetime.datetime.now(datetime.timezone.utc).date()
     for cert_id, cert in certificates.items():
         constant = str(cert["constant"])
         try:
@@ -234,17 +230,6 @@ def check_certificates(
         if not same_account(credited, author):
             facts.add("ask", f"`{cert_id}` has `submitted_by: {credited}`, but it should be the account that opened "
                              f"this pull request, `{author}`.")
-        try:
-            date = datetime.date.fromisoformat(str(cert["date"]))
-        except ValueError:
-            facts.add("ask", f"`{cert_id}` has the date `{shorten(str(cert['date']), 40)}`, which should be YYYY-MM-DD.")
-        else:
-            if date > today:
-                facts.add("ask", f"`{cert_id}` is dated {date}, which is in the future in UTC.")
-            # A day's leeway, for work submitted around midnight
-            elif received and date < received.date() - datetime.timedelta(days=1):
-                facts.add("ask", f"`{cert_id}` is dated {date}, but was submitted on {received.date()}. The date should "
-                                 "be the day it was submitted, in UTC.")
         evidence = cert.get(cert["kind"])
         if isinstance(evidence, dict) and "/" in str(evidence.get("file", "")):
             facts.add("ask", f"The witness file of `{cert_id}` should be in the same directory as the certificate.")

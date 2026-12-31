@@ -1,5 +1,6 @@
 """Load certificates and check their structure, short of their evidence."""
 
+import datetime
 import pathlib
 import re
 from typing import Any, Iterable, Mapping
@@ -7,11 +8,12 @@ from typing import Any, Iterable, Mapping
 import yaml
 
 from .errors import CertificateError
+from .submissions import SUBMITTED_FILE, format_time, load_submitted
 from .values import value_approx
 
 
 CERTIFICATES_DIR = pathlib.Path("certificates")
-REQUIRED_FIELDS = ["constant", "bound", "value", "kind", "submitted_by", "date"]
+REQUIRED_FIELDS = ["constant", "bound", "value", "kind", "submitted_by"]
 GITHUB_USERNAME = re.compile(r"[A-Za-z0-9](?:-?[A-Za-z0-9]){0,38}")
 
 # Most bytes of evidence a certificate can keep in the repository: its YAML
@@ -28,8 +30,15 @@ def load_certificates(certificates_dir: str | pathlib.Path = CERTIFICATES_DIR) -
     """Load all certificates, keyed by ID (the file name without extension).
 
     Only checks the structure of each file, not its evidence.
+
+    Each gets the time it was `submitted`, and that day as its `date`, from
+    submitted.yml. One that isn't there yet, as before it's merged, counts as
+    submitted now. A `date` in the certificate itself, which used to be
+    required, is ignored.
     """
     certificates = {}
+    submitted = load_submitted(pathlib.Path(certificates_dir) / SUBMITTED_FILE)
+    now = format_time(datetime.datetime.now(datetime.timezone.utc))
     for path in sorted(pathlib.Path(certificates_dir).glob("*/*.yml")):
         cert_id = path.stem
         if cert_id in certificates:
@@ -55,7 +64,8 @@ def load_certificates(certificates_dir: str | pathlib.Path = CERTIFICATES_DIR) -
         cert["approx"] = value_approx(cert["value"], path)
         cert["id"] = cert_id
         cert["path"] = str(path)
-        cert["date"] = str(cert["date"])
+        cert["submitted"] = submitted.get(cert_id, now)
+        cert["date"] = cert["submitted"][:10]
         certificates[cert_id] = cert
     return certificates
 
@@ -184,10 +194,10 @@ def best_certificates(
 ) -> dict[tuple[str, str], Mapping[str, Any]]:
     """Find the strongest certificate for each (constant, bound) pair.
     Ties go to certificates whose IDs are in preferred (such as verified
-    ones), then to the earliest date."""
+    ones), then to the earliest submitted."""
     preferred = set(preferred)
     best = {}
-    for cert in sorted(certificates.values(), key=lambda c: (c["id"] not in preferred, c["date"])):
+    for cert in sorted(certificates.values(), key=lambda c: (c["id"] not in preferred, c["submitted"])):
         key = (cert["constant"], cert["bound"])
         if key not in best or is_better(cert["bound"], cert["approx"], best[key]["approx"]):
             best[key] = cert

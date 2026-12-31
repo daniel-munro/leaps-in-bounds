@@ -17,6 +17,7 @@ manifest.certificate_status). See certificates/README.md for the file format.
 The modules:
 
 - loading: reading certificates and checking their structure
+- submissions: when each certificate was submitted
 - manifest: evidence hashes and the manifest of verified certificates
 - lean: checking Lean proofs against the formal statements
 - family: the Family record of how to check a family's certificates
@@ -44,6 +45,7 @@ from .manifest import (
     load_manifest,
     write_manifest,
 )
+from .submissions import SUBMITTED_PATH, format_time, load_submitted, write_submitted
 from .values import check_value_type
 
 __all__ = [
@@ -51,6 +53,7 @@ __all__ = [
     "GITHUB_USERNAME",
     "MANIFEST_PATH",
     "MAX_EVIDENCE_BYTES",
+    "SUBMITTED_PATH",
     "TRUSTED_VERIFIERS",
     "CertificateError",
     "best_certificates",
@@ -60,10 +63,13 @@ __all__ = [
     "check_witness",
     "evidence_files",
     "evidence_hash",
+    "format_time",
     "get_family",
     "is_better",
     "is_external",
     "load_certificates",
     "load_manifest",
+    "load_submitted",
     "write_manifest",
+    "write_submitted",
 ]

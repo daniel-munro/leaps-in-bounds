@@ -2,7 +2,7 @@
 
 Usage, from a checkout of the main branch:
     PYTHONPATH=scripts python -m pipeline.check --head SHA --author USER --worktree DIR
-        [--received TIME] [--approved] [--jobs N] [--no-verify] [--output FILE]
+        [--approved] [--jobs N] [--no-verify] [--output FILE]
 
 Merges the commit SHA, which must have been fetched, into the current commit
 in a new worktree at DIR, and compares the two. Writes what it found as JSON: the outcome
@@ -86,10 +86,10 @@ def verify(certificates: dict[str, dict[str, Any]], jobs: int) -> tuple[dict[str
 
 
 def check(
-    base: pathlib.Path, merged: pathlib.Path, author: str, received: datetime.datetime | None, jobs: int,
+    base: pathlib.Path, merged: pathlib.Path, author: str, jobs: int,
     evidence: bool = True, approved: bool = False,
 ) -> tuple[Facts, dict[str, str], list[str]]:
-    facts = check_rules(base, merged, author, received, approved)
+    facts = check_rules(base, merged, author, approved)
     new = [c["path"] for c in facts.certificates.values()]
     if any(p.action != "ask" for p in facts.problems):
         return facts, {}, []
@@ -132,7 +132,8 @@ def main() -> None:
     parser.add_argument("--head", required=True, help="commit of the pull request to check")
     parser.add_argument("--author", required=True)
     parser.add_argument("--worktree", type=pathlib.Path, required=True)
-    parser.add_argument("--received", type=datetime.datetime.fromisoformat)
+    # Still passed by verify-pr.yml, but no longer used
+    parser.add_argument("--received", help=argparse.SUPPRESS)
     parser.add_argument("--approved", action="store_true", help="a maintainer has approved this version")
     parser.add_argument("--jobs", type=int, default=os.cpu_count() or 1)
     parser.add_argument("--no-verify", action="store_true", help="apply the rules only")
@@ -150,7 +151,7 @@ def main() -> None:
         facts = Facts()
         facts.add("ask", conflict_message(conflicts))
     else:
-        facts, verified, warnings = check(base, merged, args.author, args.received, args.jobs, not args.no_verify, args.approved)
+        facts, verified, warnings = check(base, merged, args.author, args.jobs, not args.no_verify, args.approved)
     result = {
         "head": args.head,
         "checker": checker,

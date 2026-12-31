@@ -25,9 +25,12 @@ import subprocess
 import sys
 import tempfile
 import time
-from typing import Any
+from typing import Any, Mapping
 
-from certificates import certificate_status, evidence_hash, load_certificates, load_manifest, write_manifest
+from certificates import (
+    certificate_status, evidence_hash, load_certificates, load_manifest, load_submitted, write_manifest,
+    write_submitted,
+)
 from verify_certificates import CHECKER_PATHS
 
 from . import queue
@@ -37,6 +40,7 @@ from .github import (
     BOT, MAINTAINER, REPO, api, api_list, conflict_message, gh, git, merge_commit, run_url, set_status, statuses,
 )
 from .rules import KINDS, check_rules, listing, shorten
+from .submissions import update_submitted
 
 CHECKED = "contribution/checked"
 REVIEWED = "contribution/reviewed"
@@ -356,7 +360,6 @@ class Actor:
     def check_merged(self, state: State, base: pathlib.Path, merged: pathlib.Path) -> Decision | None:
         assert state.checks is not None
         facts = check_rules(base, merged, state.pr.author, approved=state.checks["approved"])
-        # The dates were checked when it was received, but not against that here
         for problem in facts.problems:
             return Decision(problem.action, problem.text)
         if facts.attested and not state.checks["approved"]:
@@ -408,23 +411,59 @@ def record_verdicts(folder: pathlib.Path, states: list[State]) -> None:
             state.statuses = statuses(state.pr.head)
 
 
-def record_verifications(artifacts: pathlib.Path, token: str) -> bool:
-    """Add recently merged certificates that passed their check to the
-    manifest, in a pull request of its own. Finds them from what's on main, so
-    that it makes up for a run that was cut off. Finishes one that's already
-    open first, rather than opening another for the same certificates."""
+def record_merged(artifacts: pathlib.Path, token: str) -> bool:
+    """Record recently merged certificates, in a pull request of its own: when
+    each was submitted, and the verification of those that passed their check.
+    Finds them from what's on main, so that it makes up for a run that was cut
+    off, and covers those merged by hand. Finishes one that's already open
+    first, rather than opening another for the same certificates."""
     finished = open_records()
     for data in finished:
         merge_record(data)
     git("fetch", "--quiet", "origin", "main")
     git("switch", "--quiet", "--detach", "origin/main")
+    certificates = load_certificates()
+    before = load_submitted()
+    submitted = update_submitted(before, certificates)
+    dated = sum(before.get(cert_id) != time_ for cert_id, time_ in submitted.items())
+    if submitted != before:
+        write_submitted(submitted)
+    added, numbers = record_verifications(certificates, artifacts)
+    if not added and submitted == before:
+        return bool(finished)
+    if added:
+        title = f"Record the verification of {added} certificate{'s' if added != 1 else ''}"
+        body = "The certificates from " + ", ".join(f"#{n}" for n in numbers) + " passed their checks."
+    else:
+        title = "Record when certificates were submitted"
+        body = ""
+    if dated:
+        body += f"\n\nIt also records when {dated} certificate{'s were' if dated != 1 else ' was'} submitted." if added \
+            else f"For {dated} certificate{'s' if dated != 1 else ''} merged since the last record."
+    branch = f"{RECORD_BRANCH}{os.environ.get('GITHUB_RUN_ID', int(time.time()))}"
+    git("switch", "--quiet", "-c", branch)
+    git("-c", f"user.name={BOT}", "-c", "user.email=41898282+github-actions[bot]@users.noreply.github.com",
+        "commit", "--quiet", "-am", title)
+    subprocess.run(["gh", "auth", "setup-git"], check=True)
+    git("push", "--quiet", "origin", branch)
+    # GitHub holds the builds of a pull request opened with the workflow's own
+    # token until someone approves them, so open it with another
+    data = api("pulls", "POST", token=token, base="main", head=branch, title=title,
+               body=body.strip() or "Removes the times of certificates that are no longer here.")
+    merge_record(data)
+    return True
+
+
+def record_verifications(certificates: Mapping[str, Mapping[str, Any]], artifacts: pathlib.Path) -> tuple[int, list[int]]:
+    """Add recently merged certificates that passed their check to the
+    manifest. Returns how many, and the pull requests they're from."""
     manifest = load_manifest()
     pending = {
-        cert_id: evidence_hash(cert) for cert_id, cert in load_certificates().items()
+        cert_id: evidence_hash(cert) for cert_id, cert in certificates.items()
         if certificate_status(cert, manifest) in ("pending", "stale")
     }
     if not pending:
-        return bool(finished)
+        return 0, []
     recent = json.loads(gh("pr", "list", "--repo", REPO, "--state", "merged", "--base", "main", "--limit", "60",
                            "--json", "number,headRefOid"))
     added, numbers = 0, []
@@ -444,26 +483,13 @@ def record_verifications(artifacts: pathlib.Path, token: str) -> bool:
             numbers.append(pr["number"])
     if pending:
         print(f"::warning::{len(pending)} certificates on main await verification: {sorted(pending)[:20]}")
-    if not added:
-        return bool(finished)
-    write_manifest(manifest)
-    branch = f"{RECORD_BRANCH}{os.environ.get('GITHUB_RUN_ID', int(time.time()))}"
-    git("switch", "--quiet", "-c", branch)
-    git("-c", f"user.name={BOT}", "-c", "user.email=41898282+github-actions[bot]@users.noreply.github.com",
-        "commit", "--quiet", "-am", f"Record the verification of {added} certificates")
-    subprocess.run(["gh", "auth", "setup-git"], check=True)
-    git("push", "--quiet", "origin", branch)
-    # GitHub holds the builds of a pull request opened with the workflow's own
-    # token until someone approves them, so open it with another
-    data = api("pulls", "POST", token=token, base="main", head=branch,
-               title=f"Record the verification of {added} certificate{'s' if added != 1 else ''}",
-               body="The certificates from " + ", ".join(f"#{n}" for n in numbers) + " passed their checks.")
-    merge_record(data)
-    return True
+    if added:
+        write_manifest(manifest)
+    return added, numbers
 
 
 def open_records() -> list[dict[str, Any]]:
-    """The open pull requests that record verifications, oldest first."""
+    """The open pull requests that record merged certificates, oldest first."""
     return [
         data for data in api_list("pulls?state=open&base=main&sort=created&direction=asc")
         if data["head"]["ref"].startswith(RECORD_BRANCH) and data["head"]["repo"]
@@ -472,7 +498,7 @@ def open_records() -> list[dict[str, Any]]:
 
 
 def merge_record(data: dict[str, Any]) -> None:
-    """Merge a pull request that records verifications, once it builds."""
+    """Merge a pull request that records merged certificates, once it builds."""
     number, sha = data["number"], data["head"]["sha"]
     deadline = time.monotonic() + BUILD_MINUTES * 60
     while (build := build_conclusion(sha)) in (None, "running"):
@@ -516,7 +542,7 @@ def run(verdicts: pathlib.Path, dry_run: bool) -> None:
                 print(f"::error::#{state.pr.number}: {e}")
                 actor.report(state, Decision("error", str(e)), True)
         if actor.allowed and not dry_run:
-            recorded = record_verifications(artifacts, token)
+            recorded = record_merged(artifacts, token)
             if actor.merged or recorded:
                 # A merge by a workflow doesn't start this, so start it to
                 # publish the site

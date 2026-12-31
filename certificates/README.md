@@ -4,7 +4,7 @@ A certificate claims a lower or upper bound on one constant and comes with evide
 
 Each bound in a constant's history has a discovery, the first record of it, and its best evidence. A certificate can be either, or both:
 
-- **Discovery:** when no earlier source or certificate has a bound as strong, the certificate is the bound's discovery, dated and credited by its `date` and `submitted_by`.
+- **Discovery:** when no earlier source or certificate has a bound as strong, the certificate is the bound's discovery, dated by when it was pushed (see [below](#submission-times)) and credited by its `submitted_by`.
 - **Evidence:** a verified certificate is the strongest evidence for its bound, and for every weaker bound, ahead of an attested certificate, which is ahead of the literature. So a certificate for a bound from the literature makes that bound verified, and a later certificate can't take credit for its discovery.
 
 A certificate doesn't need to cite a source for its bound, or a source a certificate: the site matches them by the bound they give.
@@ -30,7 +30,6 @@ witness:                  # for kind: witness (see the family's rules below)
   format: graph6
   data: 'PzlXWmJpZDeJEJbDgp\EJsWk'   # or `file: name.g6` for large witnesses (see Size limit)
 submitted_by: your-username   # GitHub username of the account submitting it
-date: 2026-10-22          # submission date, in UTC
 source: greenwood-gleason-1955   # optional: key in literature/sources.yml for where the construction comes from, if elsewhere
 notes: Paley graph of order 17.  # optional
 ```
@@ -44,7 +43,11 @@ lean:
   theorem: LeapsInBounds.Proofs.Ramsey33.upper
 ```
 
-`date` is the day you submit the certificate, in UTC (`date -u +%F`). A local date east of UTC can be a day ahead of the site's, which would date the bound in the future.
+### Submission times
+
+You don't give a date. A certificate counts as submitted when it was pushed to its pull request in the form that was merged, according to GitHub, and that dates any bound it discovers. After certificates are merged, the [pipeline](../.github/PIPELINE.md) records these times in [`submitted.yml`](submitted.yml), in UTC. Don't edit that file in a pull request that adds certificates. Older certificates had a `date`, which is ignored if you give one.
+
+### Credit
 
 `submitted_by` credits whoever submits the certificate. The site credits a bound's discovery to its earliest record, so a certificate for a bound from the literature doesn't need to cite it: it's matched by the bound. `source` is only for saying where a construction or proof was taken from, as background. Say in `notes` how a new construction or proof was found, including whether an AI agent found it.
 
