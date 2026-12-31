@@ -1,0 +1,36 @@
+constant: cage-20-10
+bound: upper
+value: 5138153
+kind: witness
+witness:
+  format: generator
+  file: cage-20-10-upper-5138153.py
+  output: sparse6
+  output_sha256: "7213c9bd19736da6ddf227822ecb13ad50d664c4ec40f9d973ec601cfb52fbf0"
+  automorphisms: true
+submitted_by:
+  github: kusmierekmikolaj-wq
+  name: Mikołaj Kuśmierek
+  affiliation: University of Szczecin
+date: 2026-12-31
+notes: >-
+  Found by an AI coding agent (Antigravity) directed by Mikołaj Kuśmierek.
+  Improves cage-20-10-upper-5155480 (PR #1146, Will Mitchell / StartupBros)
+  by 17,327 vertices, starting from the split Cayley hexagon H(19) (20-regular,
+  girth 12, 5,227,320 vertices) in the Hermitian chart (i^2 = 2,
+  kappa = (2, 1) of norm 2) and vectorized sparse6 writer from PR #1124 /
+  PR #1156 (yangyuwen-bri), with neighbour pairings following Exoo,
+  Goedgebeur, Jooken, Stubbe and Van den Eede (arXiv:2511.07247) and
+  disjoint-neighbourhood deletions following nbcctwya (PR #1058). Because
+  q = 19 ≡ 1 (mod 3) creates self-orbit unit clauses in multi-direction
+  packing, we apply single-direction pencil deletion in direction e = 0 across
+  all 19^3 = 6,859 affine points at infinity, deleting 12 nonzero finite
+  intercepts (a = 1..12, fixed spoke (1, 19)) together with all 6,859 affine
+  lines at infinity L + h (fixed spoke pairing e = 0 with e = 1): 13 * 6,859
+  = 89,167 deleted lines in total (5,227,320 - 89,167 = 5,138,153 vertices).
+  With the aligned spokes, all Type A 8-cycle clauses vanish and unit
+  propagation eliminates all 2-clauses; 48-thread elite-guided tabu search
+  satisfied all 1,327,664 remaining 3-clauses with zero violations in 10.2s.
+  Two Heisenberg translations (1, (1, 0), 0) and (1, (0, 1), 0) generate an
+  automorphism group of order 6,859 (809 orbits). Verified locally with
+  scripts/certificates/graphs.py (~3.8 min total).
