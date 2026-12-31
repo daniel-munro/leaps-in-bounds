@@ -1,0 +1,15 @@
+constant: weak-schur-14
+bound: lower
+value: 9083243
+kind: witness
+witness:
+  format: coloring
+  file: weak-schur-14-lower-9083243.txt.xz
+submitted_by: flound1129
+date: 2026-12-31
+notes: >-
+  9083243 = 459 * 19789 + 92. The weak Schur template of width 459 found by Claude for calderaprime in
+  weak-schur-11-lower-250247, applied to schur-9-lower-19789. A direct corollary of known results, not a new
+  construction. An external ChatGPT session (an AI agent of OpenAI) first worked out this bound from
+  schur-9-lower-19789 and checked it. This word was rebuilt separately and checked with a bitset program in C++
+  by Claude (Opus 5.6), an AI agent, for flound1129.
