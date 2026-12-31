@@ -1,0 +1,32 @@
+constant: schur-10
+bound: upper
+value: 9259300
+kind: lean
+source: fettes-kramer-radziszowski-2004
+lean:
+  url: https://github.com/mysticflounder/schur-numbers-research/blob/b79e2a850818c37e84bcfa7a39c0e56f9845182a/lean-bounds/SchurBounds/Catalog.lean
+  theorem: SchurBounds.schur_10_upper_9259300
+attestation:
+  by: flound1129
+  checker: https://github.com/mysticflounder/schur-numbers-research/blob/b79e2a850818c37e84bcfa7a39c0e56f9845182a/lean-bounds/SchurBounds.lean
+  command: cd lean-bounds && lake exe cache get && lake build && lake env lean SchurBounds.lean (Lean v4.37.0)
+  notes: >-
+    Run by the proof's author. All 106 modules of the package were built locally on 2026-12-31. Lake then confirmed
+    that the build is up to date with the sources at this commit, and SchurBounds.lean, run again, passed: no axioms
+    declared, and only propext, Classical.choice and Quot.sound used, by all 8,981 theorems checked.
+    check-catalog.sh, in the same directory, compiled this repository's Statements/Schur.lean and
+    Statements/MulticolorRamsey.lean, unmodified, under Lean v4.37.0 and accepted the linked theorem as a proof of
+    UpperBound 10 9259300. Not run through Comparator or a second kernel. An earlier audit is recorded in
+    https://github.com/mysticflounder/schur-numbers-research/blob/b79e2a850818c37e84bcfa7a39c0e56f9845182a/docs/skeptic-catalog-bounds-2026-12-31.md.
+submitted_by:
+  github: flound1129
+  name: Adam McKenna
+date: 2026-12-31
+notes: >-
+  The theorem is LeapsInBounds.Schur.UpperBound 10 9259300 with the definitions unfolded, using only natural numbers
+  and Fin, so it matches the statement here by definition. The proof formalizes R_4(3) <= 62, following Fettes,
+  Kramer and Radziszowski (2004), by a case analysis that the Lean kernel checks. The recurrence R_k(3) <=
+  k(R_(k-1)(3) - 1) + 2 then gives R_10(3) <= 9259302, and coloring each edge ab by the color of |a - b| gives S(10)
+  <= R_10(3) - 2. Its files are far over the size limit, hence the attestation. AI systems wrote the Lean code under
+  Adam McKenna's direction, with contributions from Gemini and Claude to the Ramsey part. Claude (Opus 5.6) prepared
+  this certificate.
