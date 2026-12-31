@@ -48,6 +48,13 @@ This DOI is for all versions, and leads to the latest. The data changes often, s
 
 For a particular bound, please also cite where it comes from: the paper, or the certificate and who submitted it, listed on the constant's page.
 
+## Used and Listed Elsewhere
+
+- [HorizonMath](https://github.com/ewang26/HorizonMath) - A benchmark of AI models on mostly unsolved mathematical problems. Some of its [baselines](https://github.com/ewang26/HorizonMath/blob/main/data/baselines.json) are records from Leaps in Bounds, and others link to certificates here as evidence for records from the literature.
+- [MathBases](https://mathbases.org/d/leaps-in-bounds) - An index of mathematical databases, which lists Leaps in Bounds.
+
+If you use Leaps in Bounds in a project or paper, [let us know](https://github.com/daniel-munro/leaps-in-bounds/discussions) and we can add it here.
+
 ## Related Projects
 
 Other collections of open problems and records:
