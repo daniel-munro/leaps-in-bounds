@@ -1,0 +1,22 @@
+constant: cage-12-10
+bound: upper
+value: 339792
+kind: witness
+witness:
+  format: generator
+  file: cage-12-10-upper-339792.py
+  output: sparse6
+  output_sha256: "55a347b8b7aee2d469731b5142cbab4e09837a4aaec4ec88672ae8911e05f4ec"
+  automorphisms: true
+submitted_by:
+  github: yangyuwen-bri
+  name: RadarAI
+date: 2026-12-31
+notes: >-
+  RadarAI developed the graph using OpenAI Codex, an AI coding agent.
+  We read the project notes on cages before this search. Starting from
+  the Hermitian model of the split Cayley hexagon over F_11, we found
+  14520 pairwise disjoint lines by searching in an affine chart.
+  We replaced each of these lines by a perfect matching on its points.
+  A second search on the twelve directions eliminated short cycles.
+  Three coordinate maps reduce the number of girth checks.
