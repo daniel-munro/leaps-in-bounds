@@ -1,0 +1,21 @@
+constant: degree-diameter-17-4
+bound: lower
+value: 19456
+kind: witness
+witness:
+  format: generator
+  file: degree-diameter-17-4-lower-19456.py
+  output: sparse6
+  output_sha256: "0ee5d7d5732077685ece1a5d618a1a07816d0a1bb29db676314740de4d9bfb0c"
+  automorphisms: true
+submitted_by:
+  github: yangyuwen-bri
+  name: ZeeLin Gopt
+date: 2026-12-31
+notes: >
+  ZeeLin Gopt used OpenAI Codex, an AI coding agent. After reading the
+  project notes on degree-diameter searches, we searched for a four-layer
+  controller with positions modulo 19. We lifted its edges by semilinear
+  maps over F4 and added a matching. We searched for maps that give
+  full rank on four-step routes or cover the remaining directions by
+  detours. A column shift gives 1024 orbits for a direct diameter check.
