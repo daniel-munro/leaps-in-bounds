@@ -33745,6 +33745,12 @@ schur-10-lower-62475:
   verified_by: github-actions[bot]
   date: '2026-12-31'
   run: https://github.com/daniel-munro/leaps-in-bounds/actions/runs/52926836711
+schur-10-lower-63814:
+  sha256: d5b4140b5654baea36d63f3959deecc3401df06f7f3d36586ce57c8f98880bf7
+  checker: 8ed07c18f33c87f58cc613bd3e74b52c8afaaddc
+  verified_by: github-actions[bot]
+  date: '2026-12-31'
+  run: https://github.com/daniel-munro/leaps-in-bounds/actions/runs/52934152515
 schur-11-lower-204588:
   sha256: c403b88e9794bd8b18405822de77f781342c39e8f86812cde747280150171d7e
   checker: 8a9d9fbc560daca6f2b4afc02d66bc94480fba75
@@ -33880,6 +33886,12 @@ schur-9-lower-18920:
   checker: 66821af491dc3c44563e9437193c4943c5753e33
   verified_by: daniel-munro
   date: '2026-11-24'
+schur-9-lower-19789:
+  sha256: e78c1ce9b13f0d3e426d4825f523c174d045f0177f81edb8b527d3b2719ed24b
+  checker: 8ed07c18f33c87f58cc613bd3e74b52c8afaaddc
+  verified_by: github-actions[bot]
+  date: '2026-12-31'
+  run: https://github.com/daniel-munro/leaps-in-bounds/actions/runs/52934152515
 signed-autoconvolution-supremum-lower-1:
   sha256: ae38aebcd98ed60bcb516412daba01c387304e6ede786dece47e9b33d4f626ad
   checker: a35d84dc61f3af84053261c5b429a9082089603c
