@@ -28319,6 +28319,12 @@ minimal-superpermutation-9-upper-409113:
   checker: 5af057d28c18484643637ed3cb84d61047407389
   verified_by: daniel-munro
   date: '2026-11-11'
+minimum-overlap-lower-75801over200000:
+  sha256: 9fa323bdfe4869587ac6756f0f248c7307903ba16b09a1505d23668064341931
+  checker: 3094abaed35a4afcbb1935bae1385c4944faea54
+  verified_by: github-actions[bot]
+  date: '2026-12-31'
+  run: https://github.com/daniel-munro/leaps-in-bounds/actions/runs/52879453598
 minimum-overlap-upper-1653076173370175382888207482794721over4340435655181457470724711775207424:
   sha256: 2a88ffa56c17082626a06ac0ae561e80199438d1c1abf9a2737b90a89b98d44f
   checker: c8435547446b47da2faf39a17fffd16ccb38b3fb
