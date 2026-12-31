@@ -6,7 +6,6 @@ lean:
   module: LeapsInBounds.Proofs.BinaryCodeDelsarteMixedShell
   theorem: LeapsInBounds.Proofs.BinaryCodeDelsarteMixedShell.upper_17_6
 submitted_by: Deldor14
-date: 2026-12-09
 source: best-et-al-1976
 notes: >-
   Formalizes the upper bound of Best, Brouwer, MacWilliams, Odlyzko

@@ -9,7 +9,6 @@ witness:
   output_sha256: "3931d858e74080913cefdd42fdd6a331f304485992f3e25cbd8b64290101fce9"
   automorphisms: true
 submitted_by: calderaprime
-date: 2026-12-23
 notes: >-
   A 7-regular graph of girth 13 obtained from the (7,14)-graph X of the certificate cage-7-14-upper-5419008 (the coset
   graph Cos(G; A, B) of G = SL(2, 7) x PSL(2, 7) x SL(2, 7) for two cyclic subgroups of order 7; 5,419,008 vertices)

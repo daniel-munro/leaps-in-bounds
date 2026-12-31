@@ -6,7 +6,6 @@ lean:
   module: LeapsInBounds.Proofs.ChromaticNumberPlaneSeven
   theorem: LeapsInBounds.Proofs.ChromaticNumberPlaneSeven.upper
 submitted_by: Deldor14
-date: 2026-12-10
 source: hadwiger-1945
 notes: >-
   A locally checkable proof of the classical seven-color upper bound.

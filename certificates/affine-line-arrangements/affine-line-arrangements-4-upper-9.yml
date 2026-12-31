@@ -6,7 +6,6 @@ lean:
   module: LeapsInBounds.Proofs.AffineLineFourAll
   theorem: LeapsInBounds.Proofs.AffineLineFourAll.upper
 submitted_by: Deldor14
-date: 2026-12-10
 source: finschi-2001
 notes: >-
   Table 8.1 of Finschi lists eight essential affine arrangements. This

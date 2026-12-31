@@ -6,7 +6,6 @@ lean:
   module: LeapsInBounds.Proofs.BinaryCodeSixteenSix
   theorem: LeapsInBounds.Proofs.BinaryCodeSixteenSix.upper_17
 submitted_by: Deldor14
-date: 2026-12-06
 notes: >-
   Formalized with Codex. After puncturing, weights five at distances zero
   and one and one at distances two and three give total weight 765 per

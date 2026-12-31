@@ -8,7 +8,6 @@ lean:
 submitted_by:
   github: StartupBros
   name: Will Mitchell
-date: 2026-12-16
 notes: >-
   Independent witness and first pure-kernel Lean 4 proof of R(10, 12) >= 862 (upgrading the
   attested lower bound of 862 to a verified Lean proof). Applies the Twin-Partition Gluing

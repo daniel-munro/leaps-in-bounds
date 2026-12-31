@@ -6,7 +6,6 @@ lean:
   module: LeapsInBounds.Proofs.K563
   theorem: LeapsInBounds.Proofs.K563.lower_6_3
 submitted_by: dkrotov
-date: 2026-12-26
 notes: >-
   Consider a radius-three covering of size 20. Choose two coordinates
   and a pair of symbols that no codeword realizes in those coordinates.

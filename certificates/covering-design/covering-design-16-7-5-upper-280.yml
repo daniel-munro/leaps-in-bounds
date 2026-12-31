@@ -286,5 +286,4 @@ witness:
     7 10 11 12 13 14 16
     8 9 11 12 13 14 15
 submitted_by: pinetail-a
-date: 2026-12-21
 notes: 'Found by an AI agent (Antigravity) using Z8-equivariant Softmax Focused SA (35 base blocks = 280 blocks, 3 uncovered orbits), +2 greedy patching to 282, All-Holes Softmax Focused SA closing (0.80s), and iterative block-drop reduction 282 -> 281 -> 280, improving the La Jolla Covering Repository upper bound (rodriguez-martin-2001-10-25) from 283 to 280.'

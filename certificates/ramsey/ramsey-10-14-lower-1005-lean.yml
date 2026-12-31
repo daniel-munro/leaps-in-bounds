@@ -8,7 +8,6 @@ lean:
 submitted_by:
   github: borisalmonacid
   name: Boris Almonacid
-date: 2026-12-31
 notes: >-
   Lean proof of R(10, 14) >= 1005, equal to the attested ramsey-10-14-lower-1005, so the bound
   becomes verified. It first proves R(7, 9) >= 252 in the kernel for the graph of ramsey-7-9-lower-252.g6

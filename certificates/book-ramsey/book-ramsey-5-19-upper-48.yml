@@ -6,7 +6,6 @@ lean:
   module: LeapsInBounds.Proofs.BookRamsey519.Upper
   theorem: LeapsInBounds.Proofs.BookRamsey519.book_ramsey_5_19_upper
 submitted_by: laserbear
-date: 2026-12-25
 notes: >-
   OpenAI Codex, directed by laserbear, found and formalized this argument. It adapts
   the rooted cut and short-cycle method of BookRamseyRow4 to red page cap four.

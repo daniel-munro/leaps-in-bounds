@@ -8,7 +8,6 @@ lean:
 submitted_by:
   github: iFrav
   name: Ruslan Varfolomeev
-date: 2026-12-22
 notes: >-
   Applying laserbear's theorem gapFour (#589) at s = 14 gives R(B_10, B_14) <= 49.
   The theorem gives R(B_(s-4), B_s) <= 4s - 7 for s >= 5 and s != 70.

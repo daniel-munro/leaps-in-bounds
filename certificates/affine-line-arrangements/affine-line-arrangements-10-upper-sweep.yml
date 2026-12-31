@@ -6,7 +6,6 @@ lean:
   module: LeapsInBounds.Proofs.AffineSweepBound
   theorem: LeapsInBounds.Proofs.SweepSlots.upper_packed_10
 submitted_by: lostden
-date: 2026-12-28
 notes: >-
   With m = 45 line pairs, the bound is 2^m m! divided by the
   product of i! for i = 1 through 9. It refines Deldor14's

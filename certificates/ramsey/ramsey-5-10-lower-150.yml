@@ -6,7 +6,6 @@ witness:
   format: graph6
   file: ramsey-5-10-lower-150.g6
 submitted_by: AlexxRussell
-date: 2026-12-08
 notes: >-
   A non-circulant graph on 149 vertices (4,324 edges, degrees 55 to 62; 6,702 non-edges, complement degrees 86 to 93)
   with no 5-clique and no independent set of size 10, improving Exoo and Tatarevic's 2015 bound R(5,10) >= 149 (DS1

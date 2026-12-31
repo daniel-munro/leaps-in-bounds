@@ -6,7 +6,6 @@ lean:
   module: LeapsInBounds.Proofs.DiskCoveringFour
   theorem: LeapsInBounds.Proofs.DiskCoveringFour.lower_four
 submitted_by: Deldor14
-date: 2026-12-06
 source: trivial
 notes: >-
   Specializing the regular-polygon boundary obstruction to four centers

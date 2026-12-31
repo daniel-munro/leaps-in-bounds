@@ -6,7 +6,6 @@ lean:
   module: LeapsInBounds.Proofs.CageIncidenceArithmetic
   theorem: LeapsInBounds.Proofs.CageIncidenceArithmetic.lower_fifteen_six
 submitted_by: Deldor14
-date: 2026-12-10
 notes: >-
   The Bruck–Ryser incidence obstruction excludes order 422. At order 424
   the missing pairs on either side form a matching whose Gram determinant

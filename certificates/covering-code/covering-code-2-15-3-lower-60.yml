@@ -6,7 +6,6 @@ lean:
   module: LeapsInBounds.Proofs.QaryCoveringShellLPQ2N15
   theorem: LeapsInBounds.Proofs.QaryCoveringShellLPQ2N15.lower_2_15_3
 submitted_by: calderaprime
-date: 2026-12-28
 notes: >-
   Lean proof of K2(15, 3) >= 60 (the published lower bound is 70; not a new
   result) by linear inequalities on local counts. For a word u let A_i be the

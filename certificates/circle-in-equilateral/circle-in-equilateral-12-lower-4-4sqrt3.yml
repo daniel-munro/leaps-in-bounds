@@ -6,7 +6,6 @@ lean:
   module: LeapsInBounds.Proofs.CircleInTrianglePartitions
   theorem: LeapsInBounds.Proofs.CircleInTrianglePartitions.Twelve.lower
 submitted_by: seshat1789
-date: 2026-12-12
 source: melissen-1993
 notes: >-
   Melissen (1993), section 2.5 proves the bound. OpenAI Codex derived

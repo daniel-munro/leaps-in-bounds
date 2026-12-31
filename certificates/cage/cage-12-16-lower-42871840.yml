@@ -6,7 +6,6 @@ lean:
   module: LeapsInBounds.Proofs.CageEven_12_16
   theorem: LeapsInBounds.Proofs.CageEven.lower_12_16
 submitted_by: calderaprime
-date: 2026-12-23
 notes: >-
   Lean proof found, written and checked by Claude AI agents (Claude Code), and checked by the Lean kernel. M is the
   Moore bound for degree k and girth g. Here g = 2D. Every order M + e from the Moore bound up to the bound is

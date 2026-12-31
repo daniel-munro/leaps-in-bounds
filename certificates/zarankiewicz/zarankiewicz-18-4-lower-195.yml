@@ -24,6 +24,5 @@ witness:
     100110010101101111
     010011001110110111
 submitted_by: pinetail-a
-date: 2026-12-10
 notes: >-
   Improves the lower bound z(18; 4) >= 193 (zarankiewicz-18-4-lower-193) by +2 to 195. Constructed as a 6x6 block-circulant matrix of 3x3 circulant blocks (Z_3-invariant, 108 binary generator variables) via steepest-descent tabu search minimizing K_{4,4} excess; every row and column has weight 10 or 11 (total 195 ones) with no 4x4 all-ones submatrix. Discovered with Google Gemini.

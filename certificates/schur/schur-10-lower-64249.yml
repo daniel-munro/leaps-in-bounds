@@ -6,7 +6,6 @@ witness:
   format: coloring
   file: schur-10-lower-64249.txt.xz
 submitted_by: calderaprime
-date: 2026-12-31
 notes: >-
   64249 = 3 * 18917 + 7499 - 1. A symmetric tower like schur-9-lower-19789 (flound1129). As there, a level
   with modulus N = 3M + r starts from x -> c(ux mod M) on 1, ..., M - 1 for the coloring c below, gives a new

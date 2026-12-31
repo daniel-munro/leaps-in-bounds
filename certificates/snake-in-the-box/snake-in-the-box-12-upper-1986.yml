@@ -6,7 +6,6 @@ lean:
   module: LeapsInBounds.Proofs.ShellLPBounds
   theorem: LeapsInBounds.Proofs.ShellLPBounds.snake_12_upper
 submitted_by: pinetail-a
-date: 2026-12-10
 source: hashimoto-2026-snake-coil
 notes: >-
   Formalized with Google Gemini. End-to-end complement-shell LP dual

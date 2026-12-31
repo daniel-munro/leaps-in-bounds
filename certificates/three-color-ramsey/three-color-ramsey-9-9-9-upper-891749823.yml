@@ -6,7 +6,6 @@ lean:
   module: LeapsInBounds.Proofs.RamseyFlagBounds
   theorem: LeapsInBounds.Proofs.RamseyFlagBounds.upper_9_9_9
 submitted_by: calderaprime
-date: 2026-12-27
 notes: >-
   Counting over four vertices with squares (flag algebra inequalities with the
   bounds of the smaller cells as constraints), with edge bounds from weighted

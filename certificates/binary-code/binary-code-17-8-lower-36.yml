@@ -42,5 +42,4 @@ witness:
     11111010001100010
     11111111111111111
 submitted_by: himin397
-date: 2026-12-05
 notes: 'A cyclic code in the sense of being closed under cyclic shifts of the 17 coordinates: the all-zero word, the all-one word, and the 17 shifts each of 00010111110100011 and 00100101110011101 (both of weight 9). Found by listing the orbits of words under the cyclic shift, keeping those whose words are pairwise at distance at least 8, and searching for compatible orbits; the 630 pairwise distances were then recounted by a separate program (minimum distance 8). The bound is from Best, Brouwer, MacWilliams, Odlyzko and Sloane (1976), whose code wasn''t looked up; this code may differ from theirs. Search and check by Claude Fable 5.2, an AI agent.'

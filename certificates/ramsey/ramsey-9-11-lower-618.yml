@@ -8,7 +8,6 @@ witness:
 submitted_by:
   github: l4rp7
   name: Shlok Bendkule
-date: 2026-12-09
 notes: >-
   A graph on 617 vertices (85,656 edges; degrees 38 to 323) with no 9-clique and no independent set of size 11,
   improving the literature lower bound of 617 by +1 and the certified lower bound of 593 by +25. Built via

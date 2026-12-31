@@ -6,7 +6,6 @@ lean:
   module: LeapsInBounds.Proofs.MapFoldingBlocksBounds
   theorem: LeapsInBounds.Proofs.MapFoldingBlocksBounds.upper_4_16
 submitted_by: yuiseki
-date: 2026-12-06
 notes: >-
   Proved in Lean 4 by sub-rectangle restriction and recursive guillotine
   block decomposition (4x(4x4)), combining previously certified small

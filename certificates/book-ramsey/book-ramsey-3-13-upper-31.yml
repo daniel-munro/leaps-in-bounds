@@ -6,7 +6,6 @@ lean:
   module: LeapsInBounds.Proofs.BookRamseyB3.Close31
   theorem: LeapsInBounds.Proofs.BookRamseyB3.At31.upper13
 submitted_by: laserbear
-date: 2026-12-18
 notes: >-
   An ordinary saturated triangle would continue across each side. The resulting cycle of
   length at most 11 has impossible adjacency words. Degree-dependent charges and a split on

@@ -103,7 +103,6 @@ witness:
     ---+-++---+--+++-++----+-+---+--++-+++-++-++---+---+--+++-++++++++---+++++----+++++-+-++-+-+++-+-
     -+++---++--+--++---++++++++-----++-+--+-----+-+++-++-++--++-+++-+--++++--+++--++--+--+++-+++++---
 submitted_by: pinetail-a
-date: 2026-12-23
 source: mizopl-2026-hadamard-maxdet
 notes: >-
   Matrix of order 97 from matrices/we_star_2026/n097.txt in mizopl/hadamard-maxdet (commit 3b2033d, 2026-11-11), attaining 264 * 24^47 * 2^96 (also independently attained by I. Besevic, Hexagon 2612.02071v1). Copied into a certificate and verified by an AI agent (Antigravity).

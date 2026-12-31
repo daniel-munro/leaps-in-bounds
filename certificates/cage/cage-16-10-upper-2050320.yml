@@ -9,7 +9,6 @@ witness:
   output_sha256: "8f83d46aab6a8bb07801e7b7f4edb5beab638b2e093760146be1666ed5a55ab9"
   automorphisms: true
 submitted_by: calderaprime
-date: 2026-12-30
 notes: >-
   Orbit excision of Hashimoto's graph H_1(16), the 16-regular induced subgraph of the incidence graph of the split
   Cayley hexagon H(16) with 2(q^5-3q^3-q^2) = 2,072,064 vertices and girth 12 (hashimoto-2026-cages, Theorem 3.1); the

@@ -6,7 +6,6 @@ witness:
   format: coloring
   file: schur-10-lower-62475.txt
 submitted_by: flound1129
-date: 2026-12-31
 notes: >-
   62475 = 3 * 18631 + 6583 - 1. A symmetric tower like schur-10-lower-62388 (calderaprime), which follows
   schur-10-lower-62373 (Shelk-dev, Lucas Masbatin). A level with modulus N = 3M + r takes the coloring c of 1,

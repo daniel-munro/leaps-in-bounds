@@ -6,7 +6,6 @@ lean:
   module: LeapsInBounds.Proofs.SquarePackingFortySix
   theorem: LeapsInBounds.Proofs.SquarePackingFortySix.lower_fortysix
 submitted_by: Deldor14
-date: 2026-12-09
 source: bentz-2010
 notes: >-
   The staggered lattice of 45 unavoidable points proves Bentz's lower bound.

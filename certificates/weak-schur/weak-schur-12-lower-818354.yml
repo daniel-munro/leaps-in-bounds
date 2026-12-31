@@ -6,7 +6,6 @@ witness:
   format: coloring
   file: weak-schur-12-lower-818354.txt.xz
 submitted_by: Shelk-dev
-date: 2026-11-28
 notes: >-
   818354 = 4 * 204588 + 2. A direct corollary of known results, not a new construction: Rowley's construction
   WS(k+1) >= 4 S(k) + 2 applied to the coloring behind S(11) >= 204588 = 380 * 538 + 148, which is Rowley's

@@ -32,5 +32,4 @@ witness:
     11101100011000000100101000
     11011000110000001001010001
 submitted_by: pinetail-a
-date: "2026-12-09"
 notes: "Diagonally symmetric 26 x 26 matrix obtained by Hankel-symmetrizing the 28 x 28 circulant matrix of zarankiewicz-28-3-lower-308 and deleting two rows and the same two columns whose 2 x 2 principal submatrix is all 1s (losing 22 + 22 - 4 = 40 ones), found by AI agent Antigravity (pinetail-a/zarankiewicz-lean)."

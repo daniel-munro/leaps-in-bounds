@@ -8,7 +8,6 @@ witness:
   output: sparse6
   output_sha256: "a4303e2851ce93d8bc1de98a12ca7218e9a1f6b7ed521bc51f594120cc0532e1"
 submitted_by: akfldk1028
-date: 2026-12-22
 notes: >-
   A 13-regular graph of girth 11 on 729040 vertices. Start from the 13-regular bipartite graph H_1(13) of girth 12 on
   729066 vertices, as printed by the generator of the certificate cage-13-12-upper-729066, which this generator runs

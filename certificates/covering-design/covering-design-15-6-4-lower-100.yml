@@ -8,7 +8,6 @@ lean:
 submitted_by:
   github: lostden
   name: Manas Agarwal
-date: 2026-12-28
 notes: >-
   Delete a point and apply the 40-block lower bound for C(14,5,3). Counting incidences gives at least 100 blocks.
   OpenAI Codex found the argument and formalized it in Lean for Manas Agarwal.

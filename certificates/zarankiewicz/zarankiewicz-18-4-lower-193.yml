@@ -24,5 +24,4 @@ witness:
     001111011101101000
     101010111000111100
 submitted_by: pinetail-a
-date: "2026-12-09"
 notes: "Diagonally symmetric 18 x 18 K_{4,4}-free matrix found by AI agent Antigravity (pinetail-a/zarankiewicz-lean) using multi-threaded bit-parallel simulated annealing restricted to symmetric matrices (A = A^T)."

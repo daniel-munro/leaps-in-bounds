@@ -6,7 +6,6 @@ lean:
   module: LeapsInBounds.Proofs.BinaryCodeDelsarteMixedShell
   theorem: LeapsInBounds.Proofs.BinaryCodeDelsarteMixedShell.upper_13_6
 submitted_by: Deldor14
-date: 2026-12-09
 source: best-et-al-1976
 notes: >-
   Certifies the classical upper bound matching the 32-word Nadler code.

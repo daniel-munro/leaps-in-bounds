@@ -6,5 +6,4 @@ lean:
   module: LeapsInBounds.Proofs.MapFoldingFactorial
   theorem: LeapsInBounds.Proofs.MapFoldingFactorial.upper_6_9
 submitted_by: daniel-munro
-date: 2026-11-16
 notes: 'The trivial bound (54)!: a folding is counted by its stack, an order of the 54 cells. Proof written by an AI agent (Claude).'

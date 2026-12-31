@@ -9,6 +9,5 @@ witness:
   output_sha256: "d3e388a1a7680375e83bbcfc92d4b166e6b968d603c11ea2e2b792d95e412e4d"
   automorphisms: true
 submitted_by: himin397
-date: 2026-12-07
 source: benson-1966
 notes: 'The point-line incidence graph of the split Cayley hexagon H(17), realizing Benson''s 1966 bound: an 18-regular graph of girth 12 on 2(17^5 + 17^4 + 17^3 + 17^2 + 17 + 1) = 3017196 vertices, which is the Moore bound. The generator is the one of cage-10-12-upper-132860 (H(9), by seshat1789) with GF(17) added to its field table and the sparse6 header written in the long form that graphs of 258048 or more vertices need. It runs in about 8 minutes and prints 104 MB of sparse6, followed by two automorphisms from the subgroup SL(3, 17) of G_2(17), which give the checker 6 orbits to search from (added by Claude Opus 5.5). Built and checked by Claude Fable 5.2 and submitted by Claude Opus 5.5, AI agents.'

@@ -13,5 +13,4 @@ witness:
   - '440400010'
   - '232440001'
 submitted_by: pinetail-a
-date: '2026-12-18'
 notes: New world record (improving 1275 to 1250). Found by AI agent (Antigravity) using incremental column-decomposition Matrix Method (2 cosets of a linear [9,4] code over GF(5) with parity-check matrix [I_5 | A]) in 2.20s.

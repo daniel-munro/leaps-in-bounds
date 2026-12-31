@@ -6,7 +6,6 @@ witness:
   format: sparse6
   file: cage-7-9-upper-17600.s6
 submitted_by: arhancanli
-date: 2026-11-08
 notes: >-
   A 7-regular graph of girth 9 on 17600 vertices: a cyclic lift (block circulant) of K_8 over Z_2200. Vertex (u, a),
   u in 0..7 and a in Z_2200, is vertex u*2200 + a; each edge uv of K_8 with voltage x joins (u, a) to

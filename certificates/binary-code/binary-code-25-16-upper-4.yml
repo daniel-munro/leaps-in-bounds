@@ -6,7 +6,6 @@ lean:
   module: LeapsInBounds.Proofs.BinaryCodePlotkinInstances
   theorem: LeapsInBounds.Proofs.BinaryCodePlotkinInstances.upper_25_16
 submitted_by: Deldor14
-date: 2026-12-06
 source: brouwer-binary-codes-table
 notes: >-
   Formalized with OpenAI Codex using the binary Plotkin bound. Among 5 words,

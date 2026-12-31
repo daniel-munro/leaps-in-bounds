@@ -6,7 +6,6 @@ lean:
   module: LeapsInBounds.Proofs.BookRamsey717.Bound
   theorem: LeapsInBounds.Proofs.BookRamsey717.upper
 submitted_by: calderaprime
-date: 2026-12-26
 notes: >-
   Split by the largest and smallest red degree. Degrees that are too small or too large give a book by
   counting. The other cases have certificates, nonnegative combinations of page caps, degree caps,

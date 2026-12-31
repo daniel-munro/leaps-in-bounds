@@ -6,7 +6,6 @@ lean:
   module: LeapsInBounds.Proofs.QaryCoveringGameQ5N9
   theorem: LeapsInBounds.Proofs.QaryCoveringGameQ5N9.lower
 submitted_by: calderaprime
-date: 2026-12-28
 source: haas-halupczok-schlage-puchta-2009
 notes: >-
   Lean proof of the published bound K_5(9, 5) >= 19 (Haas, Halupczok and

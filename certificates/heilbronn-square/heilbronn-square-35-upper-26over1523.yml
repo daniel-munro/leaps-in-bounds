@@ -6,7 +6,6 @@ lean:
   module: LeapsInBounds.Proofs.HeilbronnRationalSquare
   theorem: LeapsInBounds.Proofs.HeilbronnRationalSquare.square_upper_35
 submitted_by: lostden
-date: 2026-12-28
 notes: >-
   Uses calderaprime's weighted ear and triangulation inequalities in
   HeilbronnSquareAffineBounds. A rational upper bound for the swept angle

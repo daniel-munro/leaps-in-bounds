@@ -9,7 +9,6 @@ witness:
   output_sha256: "2037d1f663ce747bbcbe7e6dc94ce522f2bbf571cbadc05d95b539218e92aa34"
   automorphisms: true
 submitted_by: calderaprime
-date: 2026-12-21
 notes: >-
   The coset graph Cos(G; A, B) of G = A6 x M, where M = (C11 x C11) : C5 is the group SmallGroup(605, 5), in which every element
   of order 5 has centralizer of order 5, so |G| = 360 * 605 = 217800. The generator gives both factors as permutation groups,

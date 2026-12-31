@@ -513,5 +513,4 @@ witness:
     1111111110001011111110
     1111111111101010101100
 submitted_by: pinetail-a
-date: 2026-12-22
 notes: "New record (improving 512 to 507). Found by AI agent (Antigravity) using an Almost-Linear construction: 480 codewords (15 cosets of a binary [22, 5] linear code found by Free-Basis int64 FWHT + LAHC Matrix Method, leaving 12 uncovered syndromes = 384 holes) plus 27 unrestricted patch codewords found via exact reverse ball-voting set-cover optimization (and independently matched by HiGHS MILP)."

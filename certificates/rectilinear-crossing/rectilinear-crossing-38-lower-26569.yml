@@ -6,7 +6,6 @@ lean:
   module: LeapsInBounds.Proofs.RectilinearCrossingABFLSInstances
   theorem: LeapsInBounds.Proofs.RectilinearCrossingABFLSInstances.lower_38
 submitted_by: pinetail-a
-date: 2026-12-10
 source: aichholzer-crossing-page-2007-04
 notes: >-
   ABFLS (2007) Theorem 2 lower bound 26569 for cr_bar(K_38), proved for all n

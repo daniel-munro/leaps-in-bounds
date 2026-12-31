@@ -6,7 +6,6 @@ lean:
   module: LeapsInBounds.Proofs.CircleInCircleEight
   theorem: LeapsInBounds.Proofs.CircleInCircleEight.lower_eight
 submitted_by: Deldor14
-date: 2026-12-06
 notes: >-
   The Lean module proves Pirl's exact lower bound 1 + 1/sin(pi/7). At most
   one center can be in the inner third of the available center radius. The

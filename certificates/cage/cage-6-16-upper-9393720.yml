@@ -9,7 +9,6 @@ witness:
   output_sha256: "08fbe85da586d53e2018b34da2c39d8785d7393c272004c835007f00365b31af"
   automorphisms: true
 submitted_by: bardly123jsbn
-date: 2026-12-19
 notes: >-
   Bipartite Cayley graph of PGL(2, 211), of order 211 * (211^2 - 1) = 9393720, on the six icosahedral involutions
   i +- phi j, j +- phi k, k +- phi i (icosians of norm 2 + phi, phi = (1 + sqrt 5) / 2) reduced mod a prime over

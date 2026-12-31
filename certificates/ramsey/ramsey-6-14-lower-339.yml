@@ -8,7 +8,6 @@ witness:
 submitted_by:
   github: l4rp7
   name: Shlok Bendkule
-date: 2026-12-05
 notes: >-
   A 338-vertex graph (19,904 edges, degree range 116..120) with no 6-clique and no independent set of size 14,
   improving the leaps-in-bounds certified lower bound R(6, 14) >= 334 (ramsey-6-14-lower-334) by +5 and the

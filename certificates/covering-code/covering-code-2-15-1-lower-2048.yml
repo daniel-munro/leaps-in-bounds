@@ -6,7 +6,6 @@ lean:
   module: LeapsInBounds.Proofs.BinaryCoveringFifteen
   theorem: LeapsInBounds.Proofs.BinaryCoveringFifteen.lower
 submitted_by: weiwenlan
-date: 2026-12-23
 source: hamming-1950
 notes: >-
   Lean proof of the known bound K(15, 1) >= 2048 (the sphere-covering bound,

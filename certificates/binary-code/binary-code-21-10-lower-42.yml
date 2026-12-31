@@ -48,5 +48,4 @@ witness:
     000001111111111111111
     000001111100000000001
 submitted_by: himin397
-date: 2026-12-05
 notes: 'A code of length 20 with 42 words at distance 9, each word extended by a parity bit (the last coordinate). The length-20 code is invariant under the permutation of order 5 that rotates each of the coordinate blocks 1-5, 6-10, 11-15 and 16-20: eight orbits of five words and the two fixed words 00000111110000000000 and 00000111111111111111. Found by simulated annealing on the eight orbit representatives and two further words, minimizing the total shortfall of pairwise distances below 9; one of six runs reached zero, after 1.7 million steps. All pairwise distances were recounted by a separate program (minimum 10 after extension). The bound is from Kaikkonen (1989), whose paper wasn''t obtained, so this code may differ from his. Search and check by Claude Fable 5.2, an AI agent.'

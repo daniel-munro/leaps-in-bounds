@@ -6,7 +6,6 @@ lean:
   module: LeapsInBounds.Proofs.QaryCoveringShellLPQ2N17R2
   theorem: LeapsInBounds.Proofs.QaryCoveringShellLPQ2N17R2.lower_2_17_2
 submitted_by: calderaprime
-date: 2026-12-29
 notes: >-
   Lean proof of K2(17, 2) >= 854 (the published lower bound is 889; not a new
   result) by linear inequalities on local counts. It raises the verified lower

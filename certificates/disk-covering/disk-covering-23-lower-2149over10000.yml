@@ -6,7 +6,6 @@ lean:
   module: LeapsInBounds.Proofs.DiskCoveringPacking
   theorem: LeapsInBounds.Proofs.DiskCoveringPacking.lower_23
 submitted_by: pinetail-a
-date: 2026-12-09
 notes: >-
   Packing-obstruction lower bound r(23) >= 2149/10000 (= 0.2149), improving on
   the area bound 1/sqrt(23). By the pigeonhole principle, any 24 points in

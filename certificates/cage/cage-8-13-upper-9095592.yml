@@ -9,7 +9,6 @@ witness:
   output_sha256: "a0b6ac269a2936fa4e3fc45418e0bd44478d8f0476429af40a899deebe725373"
   automorphisms: true
 submitted_by: calderaprime
-date: 2026-12-19
 notes: >-
   Cayley graph of PSL(2, 263), of order 263 * (263^2 - 1) / 2 = 9095592, from the octahedral quaternion order over
   Q(sqrt2) (an LPS-type construction for degree 8). The quaternion algebra (-1, -1) over Q(sqrt2) is ramified only

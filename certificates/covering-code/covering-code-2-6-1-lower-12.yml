@@ -6,7 +6,6 @@ lean:
   module: LeapsInBounds.Proofs.QaryCoveringShellLPQ2N6
   theorem: LeapsInBounds.Proofs.QaryCoveringShellLPQ2N6.lower_2_6_1
 submitted_by: calderaprime
-date: 2026-12-28
 notes: >-
   Lean proof of K2(6, 1) >= 12 (equal to the exact value 12, so with the known
   code of that size it settles the constant; not a new result) by linear

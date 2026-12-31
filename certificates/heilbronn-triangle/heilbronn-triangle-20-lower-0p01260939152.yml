@@ -26,6 +26,5 @@ witness:
     0.707316523839629697602316314365, 0
     0.02017915051397608958744206531, 0.354446885931297163670467755417
 submitted_by: daniel-munro
-date: 2026-11-21
 source: gardiner-2026
 notes: "The best known configuration, found by Rob Gardiner (September 2026), from Stead's Heilbronn tables (https://math.tejstead.com/heilbronn/triangle/20/, points.txt, retrieved 2026-11-21), where it was verified in exact arithmetic. Coordinates are in the triangle (0, 0), (1, 0), (0, 1). Its coordinates are exact decimals, with least triangle area, as a fraction of the triangle's area, about 0.0126093915286413, rounded down to 0.01260939152. Transcribed by Claude (Opus 5.5), an AI agent."

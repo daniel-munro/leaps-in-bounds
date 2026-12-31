@@ -6,7 +6,6 @@ witness:
   format: coloring
   file: van-der-waerden-8-3-lower-568.txt
 submitted_by: Gusanidas
-date: 2026-12-10
 notes: >-
   An 8-coloring of 567 consecutive integers with no monochromatic 3-term arithmetic progression, improving
   W(8,3) >= 535 (van-der-waerden-8-3-lower-535) by 33. It is built in three layers modulo 273 = 3*7*13 and does not

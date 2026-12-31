@@ -6,7 +6,6 @@ lean:
   module: LeapsInBounds.Proofs.SnakeTwoUpper
   theorem: LeapsInBounds.Proofs.SnakeTwoUpper.upper
 submitted_by: ramuza0113-sketch
-date: 2026-12-07
 source: davies-1965
 notes: >-
   Pure-kernel Lean 4 certificate closing snake-in-the-box-2 = 2 via XOR

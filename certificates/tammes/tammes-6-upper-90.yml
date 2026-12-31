@@ -6,7 +6,6 @@ lean:
   module: LeapsInBounds.Proofs.TammesSix
   theorem: LeapsInBounds.Proofs.TammesSix.upper
 submitted_by: Deldor14
-date: 2026-12-05
 source: tammes-1930
 notes: >-
   Restricting to any five points yields a pair whose angle is at most

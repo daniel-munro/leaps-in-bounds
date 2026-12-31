@@ -6,7 +6,6 @@ lean:
   module: LeapsInBounds.Proofs.QaryCoveringExcessTable
   theorem: LeapsInBounds.Proofs.QaryCoveringExcessTable.lower_2_21_8
 submitted_by: calderaprime
-date: 2026-12-28
 source: van-wee-1988
 notes: >-
   Lean proof of K2(21, 8) >= 7 by the excess counting bound of van Wee,

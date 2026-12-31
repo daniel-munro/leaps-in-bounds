@@ -6,7 +6,6 @@ lean:
   module: LeapsInBounds.Proofs.QaryCoveringShellLPQ3N9R2
   theorem: LeapsInBounds.Proofs.QaryCoveringShellLPQ3N9R2.lower_3_9_2
 submitted_by: calderaprime
-date: 2026-12-29
 notes: >-
   Lean proof of K3(9, 2) >= 130 (the published lower bound is 133; not a new
   result) by linear inequalities on local counts. It raises the verified lower

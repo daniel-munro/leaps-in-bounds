@@ -6,7 +6,6 @@ lean:
   module: LeapsInBounds.Proofs.LineArrangementRestriction
   theorem: LeapsInBounds.Proofs.LineArrangementRestriction.general_one
 submitted_by: Deldor14
-date: 2026-12-09
 notes: >-
   The one-line entry in the general-position counts attributed to R. Klee
   (1938). Apply the unrestricted one-line certificate: any upper bound on

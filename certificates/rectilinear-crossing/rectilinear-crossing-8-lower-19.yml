@@ -6,7 +6,6 @@ lean:
   module: LeapsInBounds.Proofs.RectilinearCrossingABFLSInstances
   theorem: LeapsInBounds.Proofs.RectilinearCrossingABFLSInstances.lower_8
 submitted_by: pinetail-a
-date: 2026-12-10
 source: guy-1972
 notes: >-
   ABFLS (2007) Theorem 2 lower bound 19 for cr_bar(K_8), proved for all n

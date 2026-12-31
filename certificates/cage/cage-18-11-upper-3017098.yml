@@ -9,7 +9,6 @@ witness:
   automorphisms: true
   output_sha256: "00368dfb72990814dba97c2cc73207bfc04af7f57f9ede7d994896fc4f2148b3"
 submitted_by: calderaprime
-date: 2026-12-22
 notes: >-
   Excision of the incidence graph of the split Cayley hexagon H(17), which is 18-regular of girth 12 on 3,017,196
   vertices; the program builds it itself. Delete 98 pairwise opposite lines of H(17) (taken from the spread of 4,914 lines

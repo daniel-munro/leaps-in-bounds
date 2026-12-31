@@ -6,7 +6,6 @@ lean:
   module: LeapsInBounds.Proofs.CoveringDesignCentre
   theorem: LeapsInBounds.Proofs.CoveringDesignCentre.lower_11_7_3
 submitted_by: edwares
-date: 2026-12-22
 notes: >-
   Choose a block through a minimum-degree point. Count the pairs inside that
   block that must be covered together with each outside point, sharing the

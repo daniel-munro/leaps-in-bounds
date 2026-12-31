@@ -8,7 +8,6 @@ witness:
 submitted_by:
   github: hamiltoneyeinc
   name: Christopher Hamilton
-date: 2026-12-19
 notes: >-
   Explicit 115-vertex (6,7)-Ramsey graph (clique number 5, independence number 6) proving R(6,7) >= 116:
   3,115 red edges (degrees 35..59), 3,440 blue edges (degrees 55..79), |Aut(G)| = 1, 48,789 red K_5,

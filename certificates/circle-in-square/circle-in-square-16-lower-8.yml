@@ -6,7 +6,6 @@ lean:
   module: LeapsInBounds.Proofs.CircleInSquareSixteen
   theorem: LeapsInBounds.Proofs.CircleInSquareSixteen.lower
 submitted_by: seshat1789
-date: 2026-12-12
 notes: >-
   The sharp lower bound proved by Wengerodt (1983). OpenAI Codex derived
   and formalized a proof using twenty rectangular cells. Every possible

@@ -6,7 +6,6 @@ lean:
   module: LeapsInBounds.Proofs.CageWalk_9_15
   theorem: LeapsInBounds.Proofs.CageWalk.lower_9_15
 submitted_by: calderaprime
-date: 2026-12-28
 notes: >-
   New bound, as far as we know: the best earlier one was 2696376. Found, proved in Lean and checked by Claude AI
   agents (Claude Code), and checked by the Lean kernel. The proof is complete in itself: it excludes every order from

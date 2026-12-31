@@ -6,7 +6,6 @@ lean:
   module: LeapsInBounds.Proofs.TernaryCoveringHabsiegerFour
   theorem: LeapsInBounds.Proofs.TernaryCoveringHabsiegerFour.lower_14_4
 submitted_by: Deldor14
-date: 2026-12-10
 source: habsieger-1996
 notes: >-
   Formalized with OpenAI Codex after Theorem 17 of Laurent Habsieger,

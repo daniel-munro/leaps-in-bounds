@@ -8,7 +8,6 @@ lean:
 submitted_by:
   github: StartupBros
   name: Will Mitchell
-date: 2026-12-17
 notes: >-
   Pure-kernel Lean 4 proof of R(6, 8) >= 136, formally certifying the same explicit 135-vertex
   (6, 8)-Ramsey graph G_135 as ramsey-6-8-lower-136 (ramsey-6-8-lower-136.g6, SHA-256

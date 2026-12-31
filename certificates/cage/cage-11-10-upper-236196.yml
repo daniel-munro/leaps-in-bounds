@@ -7,7 +7,6 @@ witness:
   url: https://raw.githubusercontent.com/calderaprime/cage-witnesses/b9a16dbfff22dce1bbdc3cd0cc69080a75377162/cage-11-10-upper-236196.s6.gz
   sha256: d60c93fa1db39380d54fa97ccdd272cf0782e5f51f06f90a7fec6e82a6c4f6d5
 submitted_by: calderaprime
-date: 2026-12-19
 attestation:
   by: calderaprime
   checker: https://github.com/daniel-munro/leaps-in-bounds/blob/8cd50cc64cffc7e52ea35f20cd3c3adc7f8cd4a9/scripts/certificates/families/cage.py

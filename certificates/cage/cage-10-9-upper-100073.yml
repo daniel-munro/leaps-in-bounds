@@ -9,7 +9,6 @@ witness:
   output_sha256: "3f653ffbc64d551123d64834e91076680ad8443b3feb2e96fd088586d048a5cd"
   automorphisms: true
 submitted_by: calderaprime
-date: 2026-12-22
 notes: >-
   An arc-transitive coset graph of G = PSL(2,229), of order 6004380, given by 2x2 matrices modulo 229 up to scalars.
   X = [1,0;0,228] and Y = [1,1;103,28] satisfy X^2 = Y^3 = (XY)^5 = 1 and generate a subgroup A isomorphic to A5, of order 60;

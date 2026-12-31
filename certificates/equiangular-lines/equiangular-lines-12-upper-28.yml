@@ -6,7 +6,6 @@ lean:
   module: LeapsInBounds.Proofs.EquiangularThirdAngle
   theorem: LeapsInBounds.Proofs.EquiangularLines.upper_twelve
 submitted_by: Deldor14
-date: 2026-12-09
 source: lemmens-seidel-1973
 notes: >-
   Formalized with OpenAI Codex using the existing Glazyrin–Yu pivot projection

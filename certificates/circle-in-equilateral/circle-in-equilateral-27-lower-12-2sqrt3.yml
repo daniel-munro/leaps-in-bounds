@@ -21,7 +21,6 @@ attestation:
     object. This is the author's local check. The input files exceed
     the evidence size limit. The record is at https://github.com/seshat1789/leaps-in-bounds/blob/fd2ed6b871b750df7824e29a18039e5150d265b8/research/circle-in-equilateral-27/complete/receipt.json
 submitted_by: seshat1789
-date: 2026-12-12
 notes: >-
   OpenAI Codex searched for obstructions to a strictly smaller triangle
   by assigning arbitrary centers to 36 triangular cells. Weighted sums

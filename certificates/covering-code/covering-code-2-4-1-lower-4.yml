@@ -6,7 +6,6 @@ lean:
   module: LeapsInBounds.Proofs.BinaryCoveringFour
   theorem: LeapsInBounds.Proofs.BinaryCoveringFour.lower
 submitted_by: weiwenlan
-date: 2026-12-23
 source: taussky-todd-1948
 notes: >-
   Lean proof of the known bound K(4, 1) >= 4 (the sphere-covering bound,

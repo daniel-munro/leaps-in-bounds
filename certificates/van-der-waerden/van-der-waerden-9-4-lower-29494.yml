@@ -6,7 +6,6 @@ witness:
   format: coloring
   file: van-der-waerden-9-4-lower-29494.txt.xz
 submitted_by: Shelk-dev
-date: 2026-11-28
 notes: >-
   Construction of Blankenship, Cummings and Taranchuk with p = 3, from the 6-coloring of 9778 integers in
   van-der-waerden-6-4-lower-9779: each of the 9 colors is used on two of the three residues modulo 3 (each pair

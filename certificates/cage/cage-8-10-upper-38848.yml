@@ -8,7 +8,6 @@ witness:
   output: sparse6
   output_sha256: "41c5bcfe0fb950b9f3651b8456ac54fde9ebb78a8eaf51a82836f87dcebfc220"
 submitted_by: calderaprime
-date: 2026-12-18
 notes: >-
   An 8-regular graph of girth 10 on 38848 vertices: the incidence graph of the split Cayley hexagon H(7) (girth 12),
   after 184 of Hashimoto's bipartite edge-bijection splices (hashimoto-2026-cages, Theorem 4.1(c)) instead of one.

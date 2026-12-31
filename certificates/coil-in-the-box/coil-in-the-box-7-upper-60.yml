@@ -6,7 +6,6 @@ lean:
   module: LeapsInBounds.Proofs.ShellLPBounds
   theorem: LeapsInBounds.Proofs.ShellLPBounds.coil_7_upper
 submitted_by: pinetail-a
-date: 2026-12-10
 source: deimer-1985
 notes: >-
   Formalized with Google Gemini. End-to-end complement-shell LP dual

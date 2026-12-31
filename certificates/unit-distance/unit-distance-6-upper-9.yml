@@ -6,7 +6,6 @@ lean:
   module: LeapsInBounds.Proofs.UnitDistanceSix
   theorem: LeapsInBounds.Proofs.UnitDistanceSix.upper
 submitted_by: Deldor14
-date: 2026-12-05
 notes: >-
   The neighbours of a vertex form a forest on at most five points
   (Winkler, arXiv:2610.40725, section 2, property P2). Cubing the translated

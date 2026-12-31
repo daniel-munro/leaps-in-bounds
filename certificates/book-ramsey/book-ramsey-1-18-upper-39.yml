@@ -6,7 +6,6 @@ lean:
   module: LeapsInBounds.Proofs.BookTriangleEighteen
   theorem: LeapsInBounds.Proofs.BookTriangleEighteen.upper
 submitted_by: weiwenlan
-date: 2026-12-23
 source: rousseau-sheehan-1978
 notes: >-
   Lean proof of the known bound r(B1, B18) <= 39 (Rousseau and Sheehan 1978;

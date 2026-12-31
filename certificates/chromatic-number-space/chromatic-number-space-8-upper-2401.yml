@@ -6,7 +6,6 @@ lean:
   module: LeapsInBounds.Proofs.ChromaticNumberEight
   theorem: LeapsInBounds.Proofs.ChromaticNumberEight.upper
 submitted_by: Deldor14
-date: 2026-12-10
 source: arman-bondarenko-prymak-radchenko-2021
 notes: >-
   The norm-seven Eisenstein coloring of E8. The proof checks a rational

@@ -6,7 +6,6 @@ witness:
   format: coloring
   file: weak-schur-11-lower-250247.txt.xz
 submitted_by: calderaprime
-date: 2026-12-31
 notes: >-
   250247 = 459 * 545 + 92. A new weak Schur template of width 459 with 6 colors and tail 92, applied to
   schur-6-lower-545 (Onur Eşer) by Theorem 3.17 of Ageron et al. (arXiv:2112.03175). The template is the

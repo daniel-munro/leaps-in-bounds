@@ -6,7 +6,6 @@ lean:
   module: LeapsInBounds.Proofs.ThirdBounds
   theorem: LeapsInBounds.Proofs.Third.upper_51
 submitted_by: lostden
-date: 2026-12-28
 notes: >-
   A two-row improvement gains at least 8/51^3 in relative Gram
   determinant outside block form. Within block form, balancing or

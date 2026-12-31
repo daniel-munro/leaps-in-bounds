@@ -8,7 +8,6 @@ witness:
 submitted_by:
   github: hamiltoneyeinc
   name: Christopher Hamilton
-date: 2026-12-19
 notes: >-
   Explicit 137-vertex (6,8)-Ramsey graph (clique number 5, independence number 7) proving R(6,8) >= 138:
   4,080 red edges (degrees 36..68), 5,236 blue edges (degrees 68..100), |Aut(G)| = 1, 62,055 red K_5,

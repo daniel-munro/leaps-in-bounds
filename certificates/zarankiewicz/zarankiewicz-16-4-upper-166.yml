@@ -6,7 +6,6 @@ lean:
   module: LeapsInBounds.Proofs.ZarankiewiczDeletion147
   theorem: LeapsInBounds.Proofs.ZarankiewiczDeletion147.upper_16_4_166
 submitted_by: moshe48372
-date: 2026-12-22
 notes: >-
   Iterating the deletion lemma once more from UpperBound 15 4 147 gives
   UpperBound 16 4 166, improving the previous 167. Formalized in Lean

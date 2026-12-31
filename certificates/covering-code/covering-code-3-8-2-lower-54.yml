@@ -6,7 +6,6 @@ lean:
   module: LeapsInBounds.Proofs.TernaryCoveringTwoCoordinates
   theorem: LeapsInBounds.Proofs.TernaryCoveringTwoCoordinates.lower_8_2
 submitted_by: Deldor14
-date: 2026-12-10
 notes: >-
   Formalized with OpenAI Codex. This certifies the historical lower bound of
   Blass and Litsyn (1998). Fixing two symbols gives a slice of 729 words.

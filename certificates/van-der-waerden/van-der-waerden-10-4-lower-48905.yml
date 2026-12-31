@@ -6,7 +6,6 @@ witness:
   format: coloring
   file: van-der-waerden-10-4-lower-48905.txt
 submitted_by: pinetail-a
-date: 2026-12-14
 notes: >-
   Improves the lower bound W(10, 4) >= 48903 (van-der-waerden-10-4-lower-48903) by +2 to 48905.
   A width-5 palette product (kim-2026, Theorem 2.1) over the 6-coloring in

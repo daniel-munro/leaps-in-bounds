@@ -19,7 +19,6 @@ attestation:
     Formal Palomar registry intake (submit.palomar-registry.org) will follow; this certificate
     will be updated with the PALOMAR-YYYY-MM-DD-NNNNNN ID once registered.
 submitted_by: "pjrpjr"
-date: 2026-12-22
 notes: >-
   First machine-checked Lean 4 proof and first verified bound of R_K(<3,4,5>) >= 39 over every
   field K (no assumption on characteristic, finiteness, or algebraic closedness, including

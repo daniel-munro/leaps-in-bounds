@@ -9,7 +9,6 @@ witness:
   output_sha256: "66ef3d70e51003dd225a0bdb8fbc7d75b11c0c851bf23d28fe325224d94ace23"
   automorphisms: true
 submitted_by: calderaprime
-date: 2026-12-22
 notes: >-
   An 8-regular graph of girth 13 obtained from the 8-regular graph X of girth 14 of the certificate for cage-8-14 <= 8257536 by
   deleting 32768 vertices. X is a regular cover of a vertex-transitive graph B on 126 vertices, with covering group M of order

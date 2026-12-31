@@ -8,7 +8,6 @@ witness:
   output: lines
   output_sha256: d5e55545be0c35a2ca648f4211aac6912e043d1eee39181b7dcc8f9a47976408
 submitted_by: seshat1789
-date: 2026-12-01
 attestation:
   by: seshat1789
   checker: https://github.com/daniel-munro/leaps-in-bounds/blob/c200214d6a3450ea15ed583570a0fff9b4195e37/scripts/certificates/families/line_arrangement.py

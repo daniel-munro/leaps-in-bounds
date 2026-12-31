@@ -6,7 +6,6 @@ lean:
   module: LeapsInBounds.Proofs.BookRamseyCountMore
   theorem: LeapsInBounds.Proofs.BookRamseyCountMore.upper_6_13
 submitted_by: calderaprime
-date: 2026-12-25
 source: rousseau-sheehan-1978
 notes: >-
   A Lean proof of a bound known since 1978, not a new bound. It's Rousseau and Sheehan's counting of

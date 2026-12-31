@@ -6,7 +6,6 @@ lean:
   module: LeapsInBounds.Proofs.VanDerWaerden24
   theorem: LeapsInBounds.Proofs.VanDerWaerden24.upper
 submitted_by: Deldor14
-date: 2026-12-05
 notes: >-
   Codex adapted xor2k's cert24a and cert24b decision trees and the reflection
   argument from Left to Solve PR 54237. Each leaf supplies a four-term

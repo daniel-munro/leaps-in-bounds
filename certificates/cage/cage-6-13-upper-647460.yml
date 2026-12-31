@@ -9,7 +9,6 @@ witness:
   output_sha256: "ce19e87d1e94fca9a1092e6b2ceb0b25f4ec51ed51a3e034b6ca09572d72b17e"
   automorphisms: true
 submitted_by: bardly123jsbn
-date: 2026-12-19
 notes: >-
   Cayley graph of PSL(2, 109), of order 109 * (109^2 - 1) / 2 = 647460, on six quaternions of norm 5 in the maximal
   order Z + Z i + Z (1 + j)/2 + Z (i + k)/2 of the rational quaternion algebra with i^2 = -1, j^2 = -3 (ramified at

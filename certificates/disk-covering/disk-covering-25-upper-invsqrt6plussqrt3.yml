@@ -31,7 +31,6 @@ witness:
     \frac{\sqrt{6}}{6}, -\frac{2\sqrt{3}}{6}+\frac{\sqrt{6}}{6}
     \frac{\sqrt{6}}{6}, \frac{2\sqrt{3}}{6}-\frac{\sqrt{6}}{6}
 submitted_by: seshat1789
-date: 2026-12-02
 source: tan-2018
 notes: >-
   Certifies the covering credited to Jeremy Tan (2018) on Erich Friedman's Circles Covering Circles. OpenAI Codex (GPT-6.2 Astra) reconstructed the exact centers by recognizing coordinates of the form (a + b sqrt(2))/sqrt(3) in the eightfold-symmetric diagram on Erich Friedman's Circles Covering Circles. The diagram suggested the formulas; the exact checker verified the covering.

@@ -110,6 +110,5 @@ witness:
     111111110010110
     111111111111111
 submitted_by: pinetail-a
-date: 2026-12-22
 source: quantavane-2026-binary-covering-codes
 notes: "26 cosets of a binary [15, 2] linear code from Quantavane (arhancanli/quantavane-lean-records, commit a183e13, codes/K2_15_3/K15_3_9414860_M104.txt). Independently reproduced by Antigravity via Free-Basis FWHT Matrix Method."

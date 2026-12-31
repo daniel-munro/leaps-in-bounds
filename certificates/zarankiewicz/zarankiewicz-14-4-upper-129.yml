@@ -6,7 +6,6 @@ lean:
   module: LeapsInBounds.Proofs.Z14129
   theorem: LeapsInBounds.Proofs.Z14129.upper_14_4_129
 submitted_by: moshe48372
-date: 2026-12-22
 notes: >-
   Case split on minimum line degree with computer-checked profile
   exclusions, formalized as a Lean kernel-checked certificate

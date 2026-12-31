@@ -22,7 +22,6 @@ attestation:
 submitted_by:
   github: iFrav
   name: Ruslan Varfolomeev
-date: 2026-12-22
 notes: >-
   This certifies the upper bound recorded under varfolomeev-2026-book-ramsey. With book-ramsey-4-7-lower-22 it gives
   R(B4, B7) = 22. Solution.lean states the bound with UpperBound and HasBook unfolded into Mathlib and proves it by

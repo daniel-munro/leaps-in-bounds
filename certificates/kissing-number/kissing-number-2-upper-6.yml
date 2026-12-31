@@ -6,7 +6,6 @@ lean:
   module: LeapsInBounds.Proofs.KissingPlane
   theorem: LeapsInBounds.Proofs.KissingPlane.upper
 submitted_by: Deldor14
-date: 2026-12-05
 notes: >-
   Consecutive polar angles of separated unit vectors differ by at least
   pi/3, including the wraparound gap. The Lean proof is adapted with OpenAI

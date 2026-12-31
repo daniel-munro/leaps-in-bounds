@@ -20,5 +20,4 @@ witness:
   - '0010100010000010'
   - '0110100010000001'
 submitted_by: daniel-munro
-date: 2026-12-17
 notes: 'The direct sum, whose covering radius is the sum of the parts'' radii, of a code for K2(15,1) <= 2048: The binary Hamming code of length 15, a linear [15, 11] code; and all of GF(2) (a free coordinate). Combined by Claude Opus 5.5.'

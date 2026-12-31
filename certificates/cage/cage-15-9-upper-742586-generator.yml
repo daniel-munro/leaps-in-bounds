@@ -9,7 +9,6 @@ witness:
   output_sha256: "e95917fa96c85cfee566b50bc9bede3c85e6125e7013f19c54dcd698c99fb8b9"
   automorphisms: true
 submitted_by: calderaprime
-date: 2026-12-19
 notes: >-
   A 15-regular graph of girth 9 on 2 * 13^5 = 742586 vertices, the order of Taghiyev's graph (Zenodo 24114698, "H(13)
   opposite a flag + class cycles"), here as an explicit construction with a proof. Base: the incidence graph of the

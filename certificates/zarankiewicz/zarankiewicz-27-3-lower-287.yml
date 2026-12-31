@@ -33,5 +33,4 @@ witness:
     011000110000001001010001011
     101100011000000100101000101
 submitted_by: himin397
-date: 2026-12-08
 notes: "Found by Claude Opus 5.5 by deleting a row and a column that cross at a 1 from the 28 x 28 circulant matrix of zarankiewicz-28-3-lower-308, which loses 11 + 11 - 1 = 21 1s."

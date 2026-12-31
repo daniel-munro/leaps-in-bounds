@@ -6,7 +6,6 @@ lean:
   module: LeapsInBounds.Proofs.BinaryCodeEvenPacking
   theorem: LeapsInBounds.Proofs.BinaryCodeEvenPacking.upper
 submitted_by: Deldor14
-date: 2026-12-06
 source: best-et-al-1976
 notes: >-
   Formalized with Codex. Puncturing gives disjoint radius-one balls of size

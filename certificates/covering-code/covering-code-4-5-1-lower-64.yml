@@ -6,7 +6,6 @@ lean:
   module: LeapsInBounds.Proofs.QuaternaryCoveringFive
   theorem: LeapsInBounds.Proofs.QuaternaryCoveringFive.lower
 submitted_by: weiwenlan
-date: 2026-12-23
 source: keri-quaternary-quinary-covering-table
 notes: >-
   Lean proof of the known bound K4(5, 1) >= 64 (the sphere-covering bound,

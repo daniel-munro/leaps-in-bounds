@@ -9,7 +9,6 @@ witness:
   output_sha256: "2ebcb7763bc045812cac3bd26f1929edaf53735be3021ece222047b7debd3e25"
   automorphisms: true
 submitted_by: bardly123jsbn
-date: 2026-12-19
 notes: >-
   Bipartite Cayley graph of PGL(2, 103), of order 103 * (103^2 - 1) = 1092624, on six Hurwitz quaternions of norm 5
   reduced mod 103: (3 +- 3i +- (j + k)) / 2, two conjugate pairs, and the involutions 2j + k and j + 2k. The

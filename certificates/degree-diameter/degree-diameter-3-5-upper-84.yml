@@ -24,7 +24,6 @@ attestation:
     theorem (more than 100 GB by a straight line through two small runs, a guess) and the registry's scripts/check_lean.lean
     (it loads every proof at once, tens of GB). Comparator accepted N(3,5) <= 90 from the same development.
 submitted_by: calderaprime
-date: 2026-12-24
 notes: >-
   The theorem is UpperBound 3 5 84 of Statements/DegreeDiameter.lean with its definitions unfolded into Mathlib's, so it
   matches the statement here by Iff.rfl (Check.lean). The proof is about 2 GB of Lean, far over the size limit, hence the

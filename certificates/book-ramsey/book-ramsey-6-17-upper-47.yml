@@ -6,7 +6,6 @@ lean:
   module: LeapsInBounds.Proofs.BookRamsey617.Bound
   theorem: LeapsInBounds.Proofs.BookRamsey617.upper
 submitted_by: calderaprime
-date: 2026-12-26
 notes: >-
   Split by the largest red degree: few or many red neighbours give a book by counting, and every other
   degree has a certificate, a nonnegative combination of page caps, degree caps, squares and integer

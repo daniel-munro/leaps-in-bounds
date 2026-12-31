@@ -6,7 +6,6 @@ lean:
   module: LeapsInBounds.Proofs.TernaryCoveringShellBounds
   theorem: LeapsInBounds.Proofs.TernaryCoveringShellBounds.lower_14_2
 submitted_by: Deldor14
-date: 2026-12-10
 notes: >-
   OpenAI Codex found the nonnegative shell weights 6, 1, 2, 3 and the
   rounding divisor 15 while checking higher-radius inequalities. Applying

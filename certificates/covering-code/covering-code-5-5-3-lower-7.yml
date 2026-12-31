@@ -6,7 +6,6 @@ lean:
   module: LeapsInBounds.Proofs.QaryCoveringGreedy
   theorem: LeapsInBounds.Proofs.QaryCoveringGreedy.lower_5_5_3
 submitted_by: calderaprime
-date: 2026-12-28
 notes: >-
   Lean proof of K_5(5, 3) >= 7, above the sphere-covering / excess value and
   below the published bound. Module QaryCoveringGreedy (written for this

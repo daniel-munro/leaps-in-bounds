@@ -6,7 +6,6 @@ lean:
   module: LeapsInBounds.Proofs.BookRamseyB3.Tighter
   theorem: LeapsInBounds.Proofs.BookRamseyB3.Tighter.upper16
 submitted_by: laserbear
-date: 2026-12-18
 notes: >-
   Count paths of length two in the graph of zero-page red edges, which contains no
   four-cycle. Distribute the remaining red edge contributions among triangles and transfer

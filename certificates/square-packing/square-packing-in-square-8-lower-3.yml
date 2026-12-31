@@ -6,7 +6,6 @@ lean:
   module: LeapsInBounds.Proofs.SquarePackingEight
   theorem: LeapsInBounds.Proofs.SquarePackingEight.lower_eight
 submitted_by: Deldor14
-date: 2026-12-09
 source: ejc-ds7-1998
 notes: >-
   Friedman's seven unavoidable points in a square of side three. The

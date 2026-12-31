@@ -6,7 +6,6 @@ witness:
   format: tuple
   data: '0 2 8 14 18 20 24 30 32 38 42 44 48 50'
 submitted_by: daniel-munro
-date: 2026-12-14
 source: sutherland-narrow-admissible-tuples
 notes: >-
   Narrowest known admissible 14-tuple from Sutherland's database of narrow admissible tuples

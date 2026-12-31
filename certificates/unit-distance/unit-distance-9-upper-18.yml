@@ -6,7 +6,6 @@ lean:
   module: LeapsInBounds.Proofs.UnitDistanceNine
   theorem: LeapsInBounds.Proofs.UnitDistanceNine.upper
 submitted_by: Deldor14
-date: 2026-12-06
 notes: >-
   The sharp bound recorded by Schade (1993). Each unit pair survives seven
   of the nine single-point deletions. Each remaining eight-point set has

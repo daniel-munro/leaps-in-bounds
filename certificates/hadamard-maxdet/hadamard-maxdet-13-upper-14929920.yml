@@ -6,6 +6,5 @@ lean:
   module: LeapsInBounds.Proofs.HadamardMaxdetUpper
   theorem: LeapsInBounds.Proofs.HadamardMaxdetUpper.upper_13
 submitted_by: pinetail-a
-date: 2026-12-27
 source: barba-1933
 notes: "Barba's bound (1933) |det M|^2 <= (2n - 1)(n - 1)^(n - 1) for odd n = 13, proved via trace, Frobenius norm, weighted AM-GM, and a quadratic majorant for log. Pure-kernel Lean 4 formalization (no native_decide), built with AI agent Antigravity."

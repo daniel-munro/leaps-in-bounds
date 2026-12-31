@@ -8,7 +8,6 @@ witness:
 submitted_by:
   github: Hephaestus-Zero
   name: Onur Eşer
-date: 2026-12-12
 notes: >-
   677426 = 1242 * 545 + 536. Apply the template of Masbatin (doi:10.5281/zenodo.24688855, Theorem 3.7 and
   Appendix A.7) to schur-6-lower-545. The base coloring was found by an OpenAI Codex agent (Astra63 run).

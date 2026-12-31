@@ -6,7 +6,6 @@ lean:
   module: LeapsInBounds.Proofs.HadamardGapBounds
   theorem: LeapsInBounds.Proofs.HadamardGapBounds.upper_81
 submitted_by: lostden
-date: 2026-12-28
 notes: >-
   An excess of at least 256 in the squared off-diagonal entries of the
   Gram matrix strengthens the second-moment input to pinetail-a's

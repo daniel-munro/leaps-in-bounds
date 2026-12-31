@@ -6,7 +6,6 @@ lean:
   module: LeapsInBounds.Proofs.QuinaryCoveringSix
   theorem: LeapsInBounds.Proofs.QuinaryCoveringSix.lower
 submitted_by: weiwenlan
-date: 2026-12-23
 source: golay-1949
 notes: >-
   Lean proof of the known bound K5(6, 1) >= 625 (the sphere-covering bound,

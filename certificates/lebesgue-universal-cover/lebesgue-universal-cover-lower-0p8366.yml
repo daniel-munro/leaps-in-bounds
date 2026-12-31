@@ -6,7 +6,6 @@ lean:
   url: https://github.com/tejasvi/lebesgue-cover-bound/blob/10af98606c98ca9ffd0d9f402cae1e2efe74b792/formal/final/Root11K.lean
   theorem: LebesgueCover.K11.main5K
 submitted_by: daniel-munro
-date: 2026-12-22
 source: tomar-2026-lebesgue
 notes: >-
   Tejasvi S. Tomar's Lean 4 proof (Apache-2.0; Lean v4.35.0-rc3) that every convex universal cover,

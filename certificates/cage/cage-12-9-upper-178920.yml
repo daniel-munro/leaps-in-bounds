@@ -9,7 +9,6 @@ witness:
   output_sha256: "8a352db637e6a122fc572373430eabe6df224dd9198747dc52d7859dc2420499"
   automorphisms: true
 submitted_by: calderaprime
-date: 2026-12-22
 notes: >-
   A Cayley graph of PSL(2,71), given by 2x2 matrices modulo 71 up to scalars. X = [0,1;61,0] and Y = [1,6;59,0] generate a
   subgroup A isomorphic to A5; the connection set S is the set of the 12 conjugates under A of one element S0 (listed in the

@@ -11,7 +11,6 @@ witness:
 submitted_by:
   github: StartupBros
   name: Will Mitchell
-date: 2026-12-30
 notes: >-
   Starts from Hashimoto's 16-regular subgraph H_1(16) of the split Cayley hexagon H(16) (2026, Theorem 3.1), with a
   group of 24 collineations that keep it. Deletes 897 whole orbits of vertices (21528 vertices) so that no

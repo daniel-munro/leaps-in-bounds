@@ -8,7 +8,6 @@ lean:
 submitted_by:
   github: StartupBros
   name: Will Mitchell
-date: 2026-12-18
 notes: >-
   Proves R(9, 11) >= 623 via an explicit 622-vertex (9, 11)-Ramsey graph (87,017 red edges,
   106,114 blue edges, red degrees 43..317 with 29 distinct degrees, |Aut| = 1 via nauty,

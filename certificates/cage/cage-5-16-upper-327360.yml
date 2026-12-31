@@ -9,7 +9,6 @@ witness:
   output_sha256: "31859b5d7e47505ea212c4ac160dba0f239b577d0b3439042d8d013c94739ce1"
   automorphisms: true
 submitted_by: calderaprime
-date: 2026-12-19
 notes: >-
   The coset graph Cos(G; A, B) of G = PSL(2, 31) x M, where M = F_11 : C_5 is the group of maps v -> c v + d of
   F_11 with c in {1, 3, 4, 5, 9} (order 55, product (c1, d1)(c2, d2) = (c1 c2, c2 d1 + d2)), so |G| = 14880 * 55 =

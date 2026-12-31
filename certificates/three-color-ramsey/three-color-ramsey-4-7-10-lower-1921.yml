@@ -6,7 +6,6 @@ witness:
   format: edge-coloring
   file: three-color-ramsey-4-7-10-lower-1921.txt.xz
 submitted_by: pinetail-a
-date: 2026-12-27
 notes: >-
   Explicit 3-coloring of K_1920 avoiding K_4, K_7, and K_10. Started from a pure
   1D circulant K_1919 obtained via the Chinese Remainder Theorem isomorphism

@@ -744,6 +744,5 @@ witness:
 submitted_by:
   github: koriyoshi2041
   name: Shuaizhi Cheng
-date: '2026-12-19'
 notes: >-
   Extend the octacode in #595 (Maharaj, arXiv:2610.03760). A SAT coloring on 32 cosets assigns 00 and 11 to 32 prefixes. Each of the other 224 takes one of 00 or 11 together with either 22 and 33 or 23 and 32. Found with Codex.

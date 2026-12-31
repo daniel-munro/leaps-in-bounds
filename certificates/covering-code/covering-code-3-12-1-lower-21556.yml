@@ -6,7 +6,6 @@ lean:
   module: LeapsInBounds.Proofs.TernaryCoveringLineCredit12
   theorem: LeapsInBounds.Proofs.TernaryCoveringLineCredit12.lower_12_1
 submitted_by: cyanseek
-date: 2026-12-31
 notes: >-
   Found and formalized with OpenAI Codex. We refine the neighbouring
   excess argument for 21554. At a word of excess one with no excess

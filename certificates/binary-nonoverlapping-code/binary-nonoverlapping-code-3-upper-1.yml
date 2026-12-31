@@ -6,7 +6,6 @@ lean:
   module: LeapsInBounds.Proofs.NonOverlappingSmall
   theorem: LeapsInBounds.Proofs.NonOverlappingSmall.upper_3
 submitted_by: Deldor14
-date: 2026-12-09
 source: levenshtein-1964
 notes: >-
   Formalized with OpenAI Codex by coloring the compatibility graph.

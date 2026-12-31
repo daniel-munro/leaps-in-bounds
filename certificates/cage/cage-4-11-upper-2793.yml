@@ -6,7 +6,6 @@ witness:
   format: sparse6
   file: cage-4-11-upper-2793.s6.xz
 submitted_by: daniel-munro
-date: 2026-11-11
 notes: >-
   A cyclic voltage lift of the Robertson graph over Z_147: vertex (u,a), u in 0..18 and a in Z_147, is vertex
   u*147 + a, and a base edge uv with voltage x joins (u,a) and (v,a+x mod 147). The voltages were found by a

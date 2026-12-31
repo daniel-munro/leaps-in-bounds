@@ -8,7 +8,6 @@ lean:
 submitted_by:
   github: iFrav
   name: Ruslan Varfolomeev
-date: 2026-12-22
 notes: >-
   Every red-blue colouring of K_45 has a red B_4 or a blue B_19. The proof is a maximum-degree
   argument with local counting, and a spectral trace count for the regular case, checked in the Lean

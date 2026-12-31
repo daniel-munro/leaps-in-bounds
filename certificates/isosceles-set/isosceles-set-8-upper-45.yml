@@ -6,7 +6,6 @@ lean:
   module: LeapsInBounds.Proofs.IsoscelesEight
   theorem: LeapsInBounds.Proofs.IsoscelesEight.upper_eight
 submitted_by: Deldor14
-date: 2026-12-06
 notes: >-
   In dimension eight, Blokhuis's bound (d+2 choose 2) gives 45, matching the
   checked construction. Adapted from Eonwoo Yoo's Lean proof in

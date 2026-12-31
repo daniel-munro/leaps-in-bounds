@@ -6,7 +6,6 @@ lean:
   module: LeapsInBounds.Proofs.UnitDistanceFour
   theorem: LeapsInBounds.Proofs.UnitDistanceFour.upper
 submitted_by: Deldor14
-date: 2026-12-05
 notes: >-
   Four mutually unit-distant points would give three planar vectors with
   nonsingular Gram matrix. The proof first excludes a four-clique in the

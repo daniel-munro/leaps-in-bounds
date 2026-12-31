@@ -6,7 +6,6 @@ lean:
   module: LeapsInBounds.Proofs.CircleInCircleSix
   theorem: LeapsInBounds.Proofs.CircleInCircleSix.lower_six
 submitted_by: Deldor14
-date: 2026-12-06
 source: graham-1968
 notes: >-
   Sort the six center directions around the origin. A consecutive angular

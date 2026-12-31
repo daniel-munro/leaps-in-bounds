@@ -6,7 +6,6 @@ witness:
   format: sparse6
   file: cage-7-7-upper-1096.s6.xz
 submitted_by: daniel-munro
-date: 2026-11-11
 notes: >-
   A cyclic voltage lift of the complete graph K_8 over Z_137: vertex (u,a), u in 0..7 and a in Z_137, is
   vertex u*137 + a, and a base edge uv with voltage x joins (u,a) and (v,a+x mod 137). The voltages were found

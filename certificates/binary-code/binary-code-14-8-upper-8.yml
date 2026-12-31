@@ -6,7 +6,6 @@ lean:
   module: LeapsInBounds.Proofs.BinaryCodeShortening
   theorem: LeapsInBounds.Proofs.BinaryCodeShortening.upper_14_8
 submitted_by: Deldor14
-date: 2026-12-06
 source: best-et-al-1976
 notes: >-
   Formalized with OpenAI Codex. Among 9 words, the sum of pairwise distances would be at least

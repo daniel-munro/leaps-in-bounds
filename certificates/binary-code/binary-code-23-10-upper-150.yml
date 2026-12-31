@@ -6,7 +6,6 @@ lean:
   module: LeapsInBounds.Proofs.BinaryCodeDelsarteOdd
   theorem: LeapsInBounds.Proofs.BinaryCodeDelsarteOdd.upper_23_10
 submitted_by: Deldor14
-date: 2026-12-09
 source: best-et-al-1976
 notes: >-
   OpenAI Codex found rational Krawtchouk multipliers using the registry's

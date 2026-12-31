@@ -1030,5 +1030,4 @@ witness:
     021233332
     121033333
 submitted_by: daniel-munro
-date: 2026-12-17
 notes: 'Found by the matrix method: linear [9, 5] code over GF(4) with parity-check matrix [I | A], where the columns of A and the coset syndromes were found together by simulated annealing (moves change one syndrome or one column; the cost is the number of syndromes not within 2 columns of a coset), run by Claude Opus 5.5. The code is listed word by word, as the checker takes linear codes only over prime fields.'

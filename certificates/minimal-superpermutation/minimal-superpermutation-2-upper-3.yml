@@ -6,6 +6,5 @@ witness:
   format: string
   data: '121'
 submitted_by: daniel-munro
-date: 2026-10-28
 source: egan-superpermutations
 notes: The standard recursive construction, of length 1! + 2! + ... + n!.

@@ -8,7 +8,6 @@ lean:
 submitted_by:
   github: StartupBros
   name: Will Mitchell
-date: 2026-12-17
 notes: >-
   Pure-kernel Lean 4 proof of R(6, 15) >= 413, upgrading the attested witness bound
   ramsey-6-15-lower-413 to a verified Lean proof (preprint https://doi.org/10.5281/zenodo.25281579).

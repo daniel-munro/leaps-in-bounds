@@ -332,5 +332,4 @@ submitted_by:
   github: borkchop
   name: Dan Borkhus
   affiliation: Independent
-date: 2026-12-25
 notes: Found with AI-assisted search (Codex) by relaxing Latin-square suffix structure on explicit boundary seeds with focused local search and truncated-Yates rebuilds; independently checked by ball marking, exact BFS, and all-pairs distance audit.

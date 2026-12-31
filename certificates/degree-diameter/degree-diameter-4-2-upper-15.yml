@@ -6,7 +6,6 @@ lean:
   module: LeapsInBounds.Proofs.DegreeDiameterFourTwo
   theorem: LeapsInBounds.Proofs.DegreeDiameterFourTwo.upper
 submitted_by: Deldor14
-date: 2026-12-06
 source: elspasgraphs
 notes: >-
   Formalized with OpenAI Codex. At orders 16 and 17 the graph is regular

@@ -8,7 +8,6 @@ lean:
 submitted_by:
   github: StartupBros
   name: Will Mitchell
-date: 2026-12-18
 notes: >-
   Zero-dependency pure-kernel Lean 4.36.0 certification of R(5, 13) >= 241, formally
   proving symmetry, irreflexivity, and forbidden-clique exclusions (omega(G_240) < 5 and

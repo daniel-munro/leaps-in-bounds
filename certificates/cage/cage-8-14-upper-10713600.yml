@@ -9,7 +9,6 @@ witness:
   output_sha256: "6550652a9fb4d229373067fb3f88a3e3e4f783a52dcc88aa9b9eb76fce3a6e8b"
   automorphisms: true
 submitted_by: calderaprime
-date: 2026-12-19
 notes: >-
   Cayley graph from the octahedral quaternion order over Q(sqrt2), an LPS-type construction for degree 8. The
   quaternion algebra (-1, -1) over Q(sqrt2) is ramified only at the infinite places, and its maximal order, the

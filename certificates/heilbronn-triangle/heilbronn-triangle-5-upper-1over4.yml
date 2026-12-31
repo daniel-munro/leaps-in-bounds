@@ -6,7 +6,6 @@ lean:
   module: LeapsInBounds.Proofs.HeilbronnTriangleFive
   theorem: LeapsInBounds.Proofs.HeilbronnTriangleFive.upper
 submitted_by: Deldor14
-date: 2026-12-06
 source: soifer-1988
 notes: >-
   Certifies the historical one-quarter upper bound of A. Soifer, 1988.

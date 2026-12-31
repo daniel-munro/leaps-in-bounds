@@ -8,7 +8,6 @@ witness:
 submitted_by:
   github: hamiltoneyeinc
   name: Christopher Hamilton
-date: 2026-12-19
 notes: >-
   Explicit 460-vertex (8,11)-Ramsey graph (clique number <= 7, independence number <= 10) proving
   R(8,11) >= 461 (+4 over prior bound 457): 41,510 red edges (degrees 166..238), 64,060 blue edges

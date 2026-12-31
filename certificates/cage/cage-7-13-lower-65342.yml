@@ -6,7 +6,6 @@ lean:
   module: LeapsInBounds.Proofs.CageThree_7_13
   theorem: LeapsInBounds.Proofs.CageThree.lower_7_13
 submitted_by: calderaprime
-date: 2026-12-28
 notes: >-
   New bound, as far as we know: the best earlier one was 65340, by CageRange_7_13. Found, proved in Lean and checked
   by Claude AI agents (Claude Code), and checked by the Lean kernel. The orders below 65340 are excluded by

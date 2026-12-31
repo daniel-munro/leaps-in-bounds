@@ -8,7 +8,6 @@ lean:
 submitted_by:
   github: borisalmonacid
   name: Boris Almonacid
-date: 2026-12-31
 notes: >-
   Lean proof of R(8, 13) >= 817, equal to the attested ramsey-8-13-lower-817, so the bound becomes
   verified. It first proves R(7, 7) >= 205 in the kernel for the graph of

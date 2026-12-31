@@ -6,7 +6,6 @@ lean:
   module: LeapsInBounds.Proofs.QaryCoveringSphereTable
   theorem: LeapsInBounds.Proofs.QaryCoveringSphereTable.lower_2_17_2
 submitted_by: calderaprime
-date: 2026-12-28
 notes: >-
   Lean proof of the classical sphere-covering (ball-counting) bound K2(17, 2)
   >= 852 (not a new result; the published lower bound is 889). A Hamming ball

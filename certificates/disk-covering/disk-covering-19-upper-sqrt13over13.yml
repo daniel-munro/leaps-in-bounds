@@ -25,7 +25,6 @@ witness:
     \frac{3\sqrt{39}}{26}, -\frac{3\sqrt{13}}{26}
     \frac{4\sqrt{39}}{26}, 0
 submitted_by: seshat1789
-date: 2026-12-02
 source: tan-2018
 notes: >-
   Certifies the upper bound credited to Jeremy Tan on Erich Friedman's Circles Covering Circles. OpenAI Codex (GPT-6.2 Astra) independently reconstructed the centers as the radius-two patch of the triangular lattice with nearest-neighbor spacing sqrt(3/13).

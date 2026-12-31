@@ -6,7 +6,6 @@ witness:
   format: edge-coloring
   file: three-color-ramsey-4-7-7-lower-1225.txt.xz
 submitted_by: pinetail-a
-date: 2026-12-27
 notes: >-
   Explicit 3-coloring of K_1224 avoiding K_4, K_7, and K_7. Started from a pure
   1D circulant K_1212 obtained via the Chinese Remainder Theorem isomorphism

@@ -6,7 +6,6 @@ lean:
   module: LeapsInBounds.Proofs.QaryCoveringShellLPQ3N11R3
   theorem: LeapsInBounds.Proofs.QaryCoveringShellLPQ3N11R3.lower_3_11_3
 submitted_by: calderaprime
-date: 2026-12-29
 notes: >-
   Lean proof of K3(11, 3) >= 116 (the published lower bound is 129; not a new
   result) by linear inequalities on local counts. It raises the verified lower

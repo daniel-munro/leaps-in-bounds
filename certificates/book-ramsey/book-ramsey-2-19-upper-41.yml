@@ -6,7 +6,6 @@ lean:
   module: LeapsInBounds.Proofs.BookRamseyMore.RayTwo
   theorem: LeapsInBounds.Proofs.BookRamseyMore.Flags.upper_2_19
 submitted_by: laserbear
-date: 2026-12-18
 notes: >-
   Specialize a uniform inequality for a red two-page book versus a blue book with at least
   19 pages. Count induced subgraphs and combine page caps with squares of weighted extension

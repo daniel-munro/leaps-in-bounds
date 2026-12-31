@@ -6,7 +6,6 @@ lean:
   module: LeapsInBounds.Proofs.TernaryCoveringBlassLitsyn
   theorem: LeapsInBounds.Proofs.TernaryCoveringBlassLitsyn.lower_8_3
 submitted_by: Deldor14
-date: 2026-12-10
 notes: >-
   Formalized with OpenAI Codex from Theorem 4 of U. Blass and S. Litsyn,
   Several New Lower Bounds for Football Pool Systems (1998). Coordinate

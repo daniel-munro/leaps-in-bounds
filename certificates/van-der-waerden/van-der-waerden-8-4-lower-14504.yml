@@ -8,7 +8,6 @@ witness:
 submitted_by:
   github: l4rp7
   name: Shlok Bendkule
-date: 2026-12-04
 notes: >-
   Zipped Rabung coloring with prime p = 2417 (p = 1 mod 8), primitive root g = 3, zip factor m = 2,
   and offset vector s = [0, 4]. Each x in {0, ..., 14502} not divisible by 2417 receives color

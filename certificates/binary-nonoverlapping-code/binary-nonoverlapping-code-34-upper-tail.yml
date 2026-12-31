@@ -6,7 +6,6 @@ lean:
   module: LeapsInBounds.Proofs.NonOverlappingTailBounds
   theorem: LeapsInBounds.Proofs.WordTails.upper_34
 submitted_by: lostden
-date: 2026-12-28
 notes: >-
   The interior pairs in Blackburn's Section 3 (arXiv:2611.21913v1)
   need only half of each end entry on the first tail diagonal.

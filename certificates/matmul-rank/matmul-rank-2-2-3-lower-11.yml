@@ -6,7 +6,6 @@ lean:
   module: LeapsInBounds.Proofs.MatMulRank22m
   theorem: LeapsInBounds.Proofs.MatMulRank22m.lower_2_2_3
 submitted_by: pinetail-a
-date: 2026-12-11
 source: alekseyev-1985
 notes: >-
   Certifies R(⟨2,2,3⟩) ≥ 11 (originally proved by Alekseyev 1985) via the general ⟨2,2,m⟩ lower bound.

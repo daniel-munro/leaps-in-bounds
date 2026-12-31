@@ -6,7 +6,6 @@ lean:
   module: LeapsInBounds.Proofs.MapFoldingBandOverlapMediumExamples
   theorem: LeapsInBounds.Proofs.BoundaryBand.TwoEnds.OverlapMediumExamples.example_6_18
 submitted_by: Tessera868
-date: 2026-12-24
 notes: >-
   AI-assisted (ChatGPT Dot, GPT-6.2 Astra ultra). Both reflected and
   unreflected boundary-band injections are counted with a Lean-checked

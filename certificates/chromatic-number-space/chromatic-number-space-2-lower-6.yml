@@ -6,7 +6,6 @@ lean:
   url: https://github.com/punk01-shaka/hadwiger-nelson-audit/blob/3b57feb116e84228598e5217751d2b0d7f965536/Solution.lean
   theorem: euclidean_plane_not_five_colorable
 submitted_by: daniel-munro
-date: 2026-11-14
 source: openai-2026-plane
 notes: >-
   OpenAI's Lean proof (OAI.EuclideanFiveColor.no_proper_five_coloring in OAI/Geometry/PlaneColoring/Five.lean of

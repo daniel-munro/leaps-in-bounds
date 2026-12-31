@@ -9,7 +9,6 @@ witness:
   output_sha256: "9c7bfbc5c64bb07863da8e6f557c64ab2b5d8f7bcd6de45f386910d471b9bea5"
   automorphisms: true
 submitted_by: calderaprime
-date: 2026-12-19
 notes: >-
   The coset graph Cos(G; A, B) of G = SL(2, 7) x PSL(2, 7) x SL(2, 7) (order 336 * 168 * 336 = 18966528) for the cyclic
   subgroups of order 7 A = <(a1, a2, a3)> and B = <(b1, b2, b3)>, with a1 = [[0, 6], [1, 2]], a2 = [[2, 6], [1, 0]],

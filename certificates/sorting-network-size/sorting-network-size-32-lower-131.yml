@@ -6,7 +6,6 @@ lean:
   module: LeapsInBounds.Proofs.SortingNetworkVanVoorhis
   theorem: LeapsInBounds.Proofs.SortingNetworkVanVoorhis.lower_32
 submitted_by: Deldor14
-date: 2026-12-09
 source: van-voorhis-1972
 notes: >-
   Start from the checked lower bound of 19 on eight wires. Reticuli's

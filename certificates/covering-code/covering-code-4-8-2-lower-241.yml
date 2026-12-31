@@ -6,7 +6,6 @@ lean:
   module: LeapsInBounds.Proofs.QaryCoveringShellLPQ4N8R2
   theorem: LeapsInBounds.Proofs.QaryCoveringShellLPQ4N8R2.lower_4_8_2
 submitted_by: calderaprime
-date: 2026-12-29
 notes: >-
   Lean proof of K4(8, 2) >= 241 (the published lower bound is 251; not a new
   result) by linear inequalities on local counts. It raises the verified lower

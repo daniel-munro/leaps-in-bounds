@@ -6,7 +6,6 @@ witness:
   format: coloring
   file: weak-schur-12-lower-831162.txt.xz
 submitted_by: calderaprime
-date: 2026-12-31
 notes: >-
   831162 = 42 * 19789 + 24. The inequality WS(k+3) >= 42 S(k) + 24 of Ageron et al. (arXiv:2112.03175,
   Section 3.4) applied to S(9) >= 19789. The width-42 template used was recomputed with a SAT solver; the

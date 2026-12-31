@@ -6,7 +6,6 @@ lean:
   module: LeapsInBounds.Proofs.HeilbronnRationalTriangle
   theorem: LeapsInBounds.Proofs.HeilbronnRationalTriangle.triangle_upper_33
 submitted_by: lostden
-date: 2026-12-28
 notes: >-
   Uses calderaprime's weighted ear and triangulation inequalities in
   HeilbronnTriangleAffineBounds. A rational upper bound for the swept angle

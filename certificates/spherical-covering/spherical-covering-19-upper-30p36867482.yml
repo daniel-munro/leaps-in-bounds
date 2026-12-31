@@ -25,6 +25,5 @@ witness:
     403342310109004672640/8384323206950268364149, -4216172700301831275500/8384323206950268364149, -7235888223342752036051/8384323206950268364149
     91970450754321645926028/247765143236183293553953, 142010983699126824640680/247765143236183293553953, 181002438933014536168295/247765143236183293553953
 submitted_by: daniel-munro
-date: 2026-11-30
 source: hardin-sloane-smith-coverings
 notes: "The best known covering, from Hardin, Sloane and Smith's library (neilsloane.com/coverings, dim3/cover.3.19.txt, read in the Internet Archive), moved to exactly rational points of the unit sphere by rounding each point's stereographic projection to fractions with denominators up to 10^6, with the angle rounded up to 30.36867482, just above the covering radius of these points, about 30.3686748160°. Prepared with Claude Code (Claude Opus 5.5)."

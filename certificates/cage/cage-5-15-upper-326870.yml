@@ -8,7 +8,6 @@ witness:
   output: sparse6
   output_sha256: "ee042c65724d2ecc6d750bef2f48ecb104c14432bd9e4ef23a21d5fd70a0dabf"
 submitted_by: calderaprime
-date: 2026-12-21
 notes: >-
   A 5-regular graph of girth 15 obtained from a 5-regular graph X of girth 16 by deleting small trees. X is the coset graph
   Cos(G; A, B) of G = PSL(2, 31) x (F_11 : C5), |G| = 818400, with A = <a> and B = <b> cyclic of order 5: vertices are the

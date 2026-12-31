@@ -6,7 +6,6 @@ lean:
   module: LeapsInBounds.Proofs.QaryCoveringShellLPQ2N19R6
   theorem: LeapsInBounds.Proofs.QaryCoveringShellLPQ2N19R6.lower_2_19_6
 submitted_by: calderaprime
-date: 2026-12-29
 notes: >-
   Lean proof of K2(19, 6) >= 15 (the published lower bound is 17; not a new
   result) by linear inequalities on local counts. It raises the verified lower

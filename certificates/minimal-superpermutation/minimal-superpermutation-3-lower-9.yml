@@ -6,7 +6,6 @@ lean:
   module: LeapsInBounds.Proofs.SuperpermutationThree
   theorem: LeapsInBounds.Proofs.SuperpermutationThree.lower
 submitted_by: Deldor14
-date: 2026-12-05
 source: ashlock-tillotson-1993
 notes: >-
   The counting bound already rules out lengths below eight. At length eight

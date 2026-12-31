@@ -115,7 +115,6 @@ witness:
     ++-+++----+-+--++--++--+---+-++++--+--++--+-+--+-+++++--+++-+++-+---+---+++++-++---+++--+---+++++---+-+-++++-
     +--+--+-+++----+---++++-++--+--+-+-+-++++-+++--++---+-+-++-++-+--+++-+----+++--++++++--+++---++++++-+-++-----
 submitted_by: pinetail-a
-date: 2026-12-23
 source: besevic-2026-hadamard-maxdet
 notes: >-
   Matrix of order 109 built from the 3-normalized Hadamard matrix N_108_nu1044.txt (optimal 3-normalized excess 1044) of I. Besevic (Hexagon 2612.02071v1, ivan-fr/hadamard-maxdet-records-lean4) via Orrick and Solomon Theorem 3.1, attaining 315 * 27^53 * 2^108. Converted into a certificate and verified by an AI agent (Antigravity).

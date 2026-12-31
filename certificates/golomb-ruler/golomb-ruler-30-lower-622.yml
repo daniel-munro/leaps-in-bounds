@@ -6,7 +6,6 @@ lean:
   module: LeapsInBounds.Proofs.GolombWindowFive
   theorem: LeapsInBounds.Proofs.GolombWindowFive.lower_30
 submitted_by: bargainlandz-code
-date: '2026-11-15'
 notes: Self-contained five-window and endpoint-distance lower bound.
   Research contributor - Sami Hani Badaoui (GitHub bargainlandz-code).
   Formal proof developed with AI assistance from a human-directed research programme;

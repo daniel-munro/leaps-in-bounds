@@ -6,7 +6,6 @@ lean:
   module: LeapsInBounds.Proofs.AffineGeneralSix
   theorem: LeapsInBounds.Proofs.AffineGeneralSix.upper
 submitted_by: Deldor14
-date: 2026-12-10
 source: klee-1938
 notes: >-
   The six-line count attributed to R. Klee (1938) by G. Ringel (1956).

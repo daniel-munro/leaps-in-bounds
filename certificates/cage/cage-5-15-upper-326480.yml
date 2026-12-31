@@ -9,7 +9,6 @@ witness:
   output_sha256: "1511c49f92ce2ea4b7f06377a70802c512087f7d233fe22ec6b06e5e2480113d"
   automorphisms: true
 submitted_by: calderaprime
-date: 2026-12-22
 notes: >-
   A 5-regular graph of girth 15 obtained from a 5-regular graph X of girth 16 by deleting small trees (excision). X is
   the arc-transitive coset graph Cos(G; A, A t A) of G = AGL(1,11) x PSL(2,31), with A cyclic of order 5 and t an

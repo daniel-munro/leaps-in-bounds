@@ -6,7 +6,6 @@ lean:
   module: LeapsInBounds.Proofs.TammesTetrahedron
   theorem: LeapsInBounds.Proofs.TammesTetrahedron.upper
 submitted_by: Deldor14
-date: 2026-12-05
 source: fejes-toth-1942
 notes: >-
   The squared norm of the sum of four unit vectors forces a pair with inner

@@ -6,5 +6,4 @@ witness:
   format: codewords
   file: binary-code-12-4-lower-144.txt
 submitted_by: daniel-munro
-date: 2026-12-04
 notes: Found by tabu search among the words of even weight, run by Claude Opus 5.5.

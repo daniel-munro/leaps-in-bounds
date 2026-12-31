@@ -8,7 +8,6 @@ witness:
   output: sparse6
   output_sha256: "7397873f995852546582642894dbaabc36b5d043106e007299a09623976d701c"
 submitted_by: calderaprime
-date: 2026-12-23
 notes: >-
   Excision of the incidence graph of the split Cayley hexagon H(13), which is 14-regular of girth 12 on 804,468
   vertices; the program builds it itself. Delete 170 pairwise opposite lines of H(13) and join the 14 points of each

@@ -6,7 +6,6 @@ lean:
   module: LeapsInBounds.Proofs.DiskCoveringEight
   theorem: LeapsInBounds.Proofs.DiskCoveringEight.upper
 submitted_by: Deldor14
-date: 2026-12-10
 source: nagy-1975
 notes: >-
   The central disk and seven equally spaced outer disks realize the exact

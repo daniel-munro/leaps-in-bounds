@@ -28,5 +28,4 @@ witness:
     0000001000101000001000
     0000000000001110010010
 submitted_by: daniel-munro
-date: 2026-12-08
 notes: "Found by Claude Opus 5.5 by simulated annealing over 22 x 22 matrices of 0s and 1s, flipping one entry at a time, with a penalty for each 2 x 2 submatrix of 1s."

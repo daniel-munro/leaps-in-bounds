@@ -6,7 +6,6 @@ lean:
   module: LeapsInBounds.Proofs.AffineLineTriple
   theorem: LeapsInBounds.Proofs.AffineLineTriple.upper
 submitted_by: Deldor14
-date: 2026-12-09
 notes: >-
   The three-line case of the counts attributed in the registry to L. Finschi
   (2001). Classify triples as parallel, a parallel pair with a transversal,

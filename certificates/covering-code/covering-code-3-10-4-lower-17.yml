@@ -6,7 +6,6 @@ lean:
   module: LeapsInBounds.Proofs.TernaryCoveringGame
   theorem: LeapsInBounds.Proofs.TernaryCoveringGame.lower_10_4
 submitted_by: Deldor14
-date: 2026-12-10
 notes: >-
   Formalizes the historical lower bound in Table 1 of W. Haas, I. Halupczok
   and J.-C. Schlage-Puchta, Lower bounds for q-ary codes with large covering

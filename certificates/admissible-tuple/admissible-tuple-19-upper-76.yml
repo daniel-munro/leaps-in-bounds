@@ -6,7 +6,6 @@ witness:
   format: tuple
   data: '0 6 10 16 18 22 28 30 36 42 46 48 52 58 60 66 70 72 76'
 submitted_by: daniel-munro
-date: 2026-12-14
 source: sutherland-narrow-admissible-tuples
 notes: >-
   Narrowest known admissible 19-tuple from Sutherland's database of narrow admissible tuples

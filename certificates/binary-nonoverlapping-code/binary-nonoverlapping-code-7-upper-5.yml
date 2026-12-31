@@ -6,7 +6,6 @@ lean:
   module: LeapsInBounds.Proofs.NonOverlappingSeven
   theorem: LeapsInBounds.Proofs.NonOverlappingSeven.upper
 submitted_by: Deldor14
-date: 2026-12-09
 source: chee-kiah-purkayastha-wang-2012
 notes: >-
   Formalized with OpenAI Codex. A five-coloring of the compatibility graph

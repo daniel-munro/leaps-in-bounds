@@ -6,7 +6,6 @@ lean:
   module: LeapsInBounds.Proofs.CircleInTriangleThirteen
   theorem: T13.lower
 submitted_by: seshat1789
-date: 2026-12-12
 source: joos-2020
 notes: >-
   Joós (2020) proved the bound. OpenAI Codex derived an independent

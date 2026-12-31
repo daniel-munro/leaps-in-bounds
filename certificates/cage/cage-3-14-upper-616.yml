@@ -6,7 +6,6 @@ witness:
   format: sparse6
   file: cage-3-14-upper-616.s6.xz
 submitted_by: daniel-munro
-date: 2026-11-11
 notes: >-
   A cyclic voltage lift of the Heawood graph over Z_44: vertex (u,a), u in 0..13 and a in Z_44, is vertex u*44
   + a, and a base edge uv with voltage x joins (u,a) and (v,a+x mod 44). The voltages were found by a

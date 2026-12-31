@@ -6,7 +6,6 @@ lean:
   module: LeapsInBounds.Proofs.BookRamseyCountParity
   theorem: LeapsInBounds.Proofs.BookRamseyCountParity.upper_6_7
 submitted_by: weiwenlan
-date: 2026-12-25
 source: rousseau-sheehan-1978
 notes: >-
   Lean proof of the known bound r(B6, B7) <= 27 (it isn't a new result). It is

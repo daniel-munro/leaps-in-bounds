@@ -6,7 +6,6 @@ lean:
   module: LeapsInBounds.Proofs.BinaryCodeDelsarteLong
   theorem: LeapsInBounds.Proofs.BinaryCodeDelsarteLong.upper_25_6
 submitted_by: Deldor14
-date: 2026-12-09
 source: agrell-vardy-zeger-2001
 notes: >-
   OpenAI Codex found rational multipliers using the Delsarte and Johnson

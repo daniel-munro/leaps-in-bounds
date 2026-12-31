@@ -6,7 +6,6 @@ lean:
   module: LeapsInBounds.Proofs.BookRamseyB3.Upper40
   theorem: LeapsInBounds.Proofs.BookRamseyB3.At40.upper18
 submitted_by: laserbear
-date: 2026-12-18
 notes: >-
   Combine a cubic positive semidefinite kernel with degree-dependent charges on edges,
   triangles and four-cliques. Split according to whether a vertex has degree at least 19.

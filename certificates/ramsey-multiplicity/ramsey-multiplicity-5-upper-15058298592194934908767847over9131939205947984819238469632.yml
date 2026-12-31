@@ -6,7 +6,6 @@ witness:
   format: cayley
   file: ramsey-multiplicity-5-upper-15058298592194934908767847over9131939205947984819238469632.txt
 submitted_by: daniel-munro
-date: 2026-12-15
 source: pinho-2026-k5-round4
 notes: >-
   Pinho's step graphon on 256 parts indexed by Z_2^8, from the two masks in c5_cayley256_definition.json at commit

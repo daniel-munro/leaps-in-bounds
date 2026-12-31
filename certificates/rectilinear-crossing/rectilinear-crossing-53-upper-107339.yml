@@ -59,5 +59,4 @@ witness:
     55891954911761,76930493351982
     77059661225778,77352436611858
 submitted_by: pinetail-a
-date: 2026-12-23
 notes: Found via cascaded neighbor-transfer (drop-1/drop-2) + 64-replica 1D ray-sweep on Colab T4 GPU.

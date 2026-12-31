@@ -6,7 +6,6 @@ lean:
   module: LeapsInBounds.Proofs.MapFoldingParallel.TwoByEight
   theorem: LeapsInBounds.Proofs.MapFoldingParallel.TwoByEight.upper_2_8
 submitted_by: gimdusun384-ops
-date: 2026-12-04
 notes: >-
   Developed with OpenAI Codex from the preceding map-folding study.
   The proof computes the exact cardinality by relative-rank insertion,

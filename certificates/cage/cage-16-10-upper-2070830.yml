@@ -8,7 +8,6 @@ witness:
   output: sparse6
   output_sha256: "94f188db58a73df123851dac7dbd91447e9b9111f555fd7925fcd1b589a42da6"
 submitted_by: calderaprime
-date: 2026-12-20
 attestation:
   by: calderaprime
   checker: https://github.com/daniel-munro/leaps-in-bounds/blob/2c31a220eb37ba71a8dc1e6a85135c487e6c778a/scripts/verify_certificates.py

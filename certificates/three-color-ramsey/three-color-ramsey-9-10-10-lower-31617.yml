@@ -8,7 +8,6 @@ witness:
 submitted_by:
   github: karabou1
   name: Adam Karabatakis
-date: 2026-12-24
 notes: >-
   Explicit three-coloring of K_31616. Adapted the coloring of PR #683 by replacing the 101-element
   field with the 281-element field, retaining the seven layers and seven extra vertices to get

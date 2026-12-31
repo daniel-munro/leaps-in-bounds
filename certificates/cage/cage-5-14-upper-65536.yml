@@ -9,7 +9,6 @@ witness:
   output_sha256: "991eb01b357af925444b402ed3f781ac64e8a20a3b29e9932f6d8de503531d3a"
   automorphisms: true
 submitted_by: calderaprime
-date: 2026-12-21
 notes: >-
   A Cayley graph of a 2-group P of order 2^16 = 65536 on five involutions t_0, ..., t_4: the vertices are the elements x
   of P and x is joined to t_k x for k = 0..4. The generator gives the t_k as permutations of 88 = 5 * 16 + 8 points, built

@@ -8,7 +8,6 @@ witness:
 submitted_by:
   github: Hephaestus-Zero
   name: Onur Eşer
-date: 2026-12-12
 notes: >-
   8934102 = 4 * 2233525 + 2. Apply Rowley's construction WS(k+1) >= 4 S(k) + 2 (arXiv:2011.11292) to
   schur-13-lower-2233525. The base coloring was found by an OpenAI Codex agent (Astra63 run). AI agents

@@ -6,7 +6,6 @@ lean:
   url: https://github.com/yuon145/zarankiewicz-15-4-lean/blob/bf61568638dc4dde8e34e8462eccf5438e3e4729/lean/optional/Official10.lean
   theorem: Zarankiewicz15.official_upper145
 submitted_by: yuon145
-date: 2026-12-27
 notes: >-
   Using Barak's 14 x 14 upper bound of 129, the proof rules out weight 146
   in five degree cases. This matches pinetail-a's lower bound. ChatGPT

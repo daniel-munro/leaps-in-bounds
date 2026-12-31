@@ -6,7 +6,6 @@ lean:
   module: LeapsInBounds.Proofs.UnitDistanceThirteen
   theorem: LeapsInBounds.Proofs.UnitDistanceThirteen.upper
 submitted_by: seshat1789
-date: 2026-12-12
 notes: >-
   The sharp bound recorded by Schade (1993). OpenAI Codex derived and
   formalized a proof by examining the neighbors of a degree-five point.

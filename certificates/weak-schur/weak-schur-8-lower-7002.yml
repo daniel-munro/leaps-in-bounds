@@ -6,7 +6,6 @@ witness:
   format: coloring
   file: weak-schur-8-lower-7002.txt
 submitted_by: arhancanli
-date: 2026-11-08
 notes: >-
   A weak Schur partition of [1, 7002] into 8 sets: Rowley's second construction (rowley-2020, Theorem 1:
   WS(k+2) >= 13 S(k) + 8, from his partition of [1, 21] into {1, 2, 4, 8, 21}, {3, 5, 6, 7, 18, 19, 20} and [9, 17])

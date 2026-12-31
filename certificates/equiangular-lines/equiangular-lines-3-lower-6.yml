@@ -6,7 +6,6 @@ lean:
   module: LeapsInBounds.Proofs.EquiangularIcosahedron
   theorem: LeapsInBounds.Proofs.EquiangularIcosahedron.lower
 submitted_by: Deldor14
-date: 2026-12-05
 notes: >-
   The six lines through opposite icosahedron vertices (Haantjes, 1948).
   Lean verifies exact golden-ratio coordinates, normalizes the representatives

@@ -8,7 +8,6 @@ witness:
 submitted_by:
   github: karabou1
   name: Adam Karabatakis
-date: 2026-12-23
 notes: >-
   This 1192-vertex coloring adapts the distance templates of Rowley (arXiv:2203.13476). A
   search for offsets that add on every triangle avoiding color 0 gave the following rule.

@@ -6,7 +6,6 @@ lean:
   module: LeapsInBounds.Proofs.SnakeHuangFourteen
   theorem: LeapsInBounds.Proofs.SnakeHuangFourteen.upper
 submitted_by: weiwenlan
-date: 2026-12-24
 source: taylor-2026
 notes: >-
   Lean proof of the known bound s(14) <= 8191 = 2^13 - 1 (Taylor 2026, section

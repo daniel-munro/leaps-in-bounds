@@ -9,7 +9,6 @@ witness:
   output_sha256: "2220348d25306f95b75e6685823cf5ca7066ed143c15965dedfd4331defefbf5"
   automorphisms: true
 submitted_by: calderaprime
-date: 2026-12-19
 notes: >-
   The coset graph Cos(G; A, B) of G = SL(2, 41) x Z_5 for the cyclic subgroups A = <(a, 1)> and B = <(b, 2)> of
   order 5, with a = [[0, 40], [1, 6]] and b = [[23, 3], [6, 24]] of order 5 in SL(2, 41): the vertices are the left

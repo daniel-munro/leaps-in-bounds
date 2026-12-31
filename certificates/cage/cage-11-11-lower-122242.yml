@@ -6,7 +6,6 @@ lean:
   module: LeapsInBounds.Proofs.CageRange_11_11
   theorem: LeapsInBounds.Proofs.CageRange.lower_11_11
 submitted_by: calderaprime
-date: 2026-12-23
 notes: >-
   Lean proof found, written and checked by Claude AI agents (Claude Code), and checked by the Lean kernel. M is the
   Moore bound for degree k and odd girth g = 2D + 1. Every order M + e from the Moore bound up to the bound is

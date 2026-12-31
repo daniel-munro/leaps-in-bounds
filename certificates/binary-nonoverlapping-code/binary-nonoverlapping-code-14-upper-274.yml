@@ -6,7 +6,6 @@ lean:
   module: LeapsInBounds.Proofs.NonOverlappingExactUpper
   theorem: LeapsInBounds.Proofs.NonOverlappingExactUpper.upperBound_14
 submitted_by: pinetail-a
-date: 2026-12-10
 source: chee-kiah-purkayastha-wang-2012
 notes: >-
   Formalized with Google Gemini using the Fimmel et al. (2019) / Stanovnik-Moskon-Mraz (2024) /

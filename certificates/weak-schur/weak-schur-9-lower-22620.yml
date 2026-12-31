@@ -6,7 +6,6 @@ witness:
   format: coloring
   file: weak-schur-9-lower-22620.txt
 submitted_by: arhancanli
-date: 2026-11-08
 notes: >-
   A weak Schur partition of [1, 22620] into 9 sets: the WS-template construction of Ageron, Casteras, Pellerin,
   Portella, Rimmel and Tomasik (ageron-et-al-2021, Theorem 3.17 with their 23-WS-template of width 42 and 4 colours,

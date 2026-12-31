@@ -8,7 +8,6 @@ witness:
   output: sparse6
   output_sha256: "4963106ccb6c8a51c137bbdfcf4cb406a483078d918b5881256c65f4ce678c2e"
 submitted_by: calderaprime
-date: 2026-12-21
 notes: >-
   Excision of the incidence graph of the split Cayley hexagon H(11), which is 12-regular of girth 12 on 354312 vertices. Take the
   point u = 0 and a point v opposite to it (distance 6). Delete the 12 geodesics of length 6 from u to v except three of their

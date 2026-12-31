@@ -8,7 +8,6 @@ witness:
 submitted_by:
   github: karabou1
   name: Adam Karabatakis
-date: 2026-12-24
 notes: >-
   Explicit three-coloring of K_1442. Started from the signed double of the Paley coloring over the
   field of order 101. Used the seven-copy construction. Enumerated extra vertices by masks on

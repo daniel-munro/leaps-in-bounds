@@ -6,7 +6,6 @@ lean:
   module: LeapsInBounds.Proofs.QaryCoveringShellLPQ5N4
   theorem: LeapsInBounds.Proofs.QaryCoveringShellLPQ5N4.lower_5_4_1
 submitted_by: calderaprime
-date: 2026-12-28
 notes: >-
   Lean proof of K5(4, 1) >= 38 (the published lower bound is 46; not a new
   result) by linear inequalities on local counts. For a word u let A_i be the

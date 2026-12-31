@@ -9,7 +9,6 @@ witness:
   output_sha256: 7707a2d12624360f50d6128e2556a151c9ebdeb7e3b599271df73246ace9b857
   modulus: 1860373
 submitted_by: himin397
-date: 2026-12-11
 source: rabung-lotts-2012
 notes: >-
   Rabung's construction with p = 1860373, the prime that Table 2 of monroe-2017 lists for this bound, as a

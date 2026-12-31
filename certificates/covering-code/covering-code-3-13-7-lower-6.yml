@@ -6,7 +6,6 @@ lean:
   module: LeapsInBounds.Proofs.TernaryCoveringSmall
   theorem: LeapsInBounds.Proofs.TernaryCoveringSmall.lower_13_7
 submitted_by: Deldor14
-date: 2026-12-10
 notes: >-
   Formalized with OpenAI Codex. For any five centers, group coordinates
   into triples using the singleton and pair classes in each column.

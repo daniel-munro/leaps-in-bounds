@@ -6,7 +6,6 @@ lean:
   module: LeapsInBounds.Proofs.AffineGeneralFive
   theorem: LeapsInBounds.Proofs.AffineGeneralFive.upper
 submitted_by: Deldor14
-date: 2026-12-10
 notes: >-
   The five-line count attributed to R. Klee (1938) by G. Ringel (1956).
   Helly's theorem reduces each covector to the signs of ten triples of

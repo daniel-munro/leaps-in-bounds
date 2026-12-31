@@ -6,7 +6,6 @@ lean:
   module: LeapsInBounds.Proofs.SortingNetworkVanVoorhis
   theorem: LeapsInBounds.Proofs.SortingNetworkVanVoorhis.lower_15
 submitted_by: Deldor14
-date: 2026-12-09
 source: van-voorhis-1972
 notes: >-
   Apply Van Voorhis's one-value bound 7 times to the integrated

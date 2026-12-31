@@ -6,7 +6,6 @@ lean:
   module: LeapsInBounds.Proofs.BusyBeaver2Upper
   theorem: LeapsInBounds.Proofs.BusyBeaver2Upper.upper
 submitted_by: Deldor14
-date: 2026-12-05
 source: brady-1964
 notes: >-
   Formalizes Brady's known bound using ldy985's two-state table certificate

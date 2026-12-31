@@ -6,7 +6,6 @@ witness:
   format: graph6
   file: ramsey-8-14-lower-817.g6
 submitted_by: calderaprime
-date: 2026-12-15
 notes: >-
   The same graph as ramsey-8-13-lower-817, on 816 vertices with no K_8 and no independent set of size 13, so none
   of size 14 either. Improves the certified value; it follows from R(8,13) >= 817 and is not a new mathematical

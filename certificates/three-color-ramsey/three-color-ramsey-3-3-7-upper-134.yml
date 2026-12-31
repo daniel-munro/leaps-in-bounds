@@ -6,7 +6,6 @@ lean:
   module: LeapsInBounds.Proofs.RamseyThreeSix337
   theorem: LeapsInBounds.Proofs.RamseyPoints.six_upper_3_3_7
 submitted_by: calderaprime
-date: 2026-12-30
 notes: >-
   One step of the neighborhood recursion from R(3,3,6) <= 85, which counting
   over six points proves here, and R(3,7) <= 25. The method is not new: flag

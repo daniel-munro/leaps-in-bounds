@@ -6,7 +6,6 @@ lean:
   url: https://github.com/Aze-Sh/leaps-in-bounds/blob/47e1863868e1bae61d4a1be2f56e92d5c06bc06f/Result28U310.lean
   theorem: square28Upper310
 submitted_by: Aze-Sh
-date: 2026-12-27
 notes: "At weight 311 a critical degree-twelve line gives a projected packing of weight 119. The proof bounds gains of exterior supports and combines both orientations in a degree count. OpenAI Codex developed and formalized this refinement of the earlier projection approach, with preliminary search data from Cognition Devin."
 attestation:
   by: "OpenAI Codex (local checks for Aze-Sh)"

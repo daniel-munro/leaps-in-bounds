@@ -6,7 +6,6 @@ lean:
   module: LeapsInBounds.Proofs.TernaryCoveringParallelFaces
   theorem: LeapsInBounds.Proofs.TernaryCoveringParallelFaces.lower_10_1
 submitted_by: cyanseek
-date: 2026-12-15
 notes: >-
   Found and formalized with OpenAI Codex. Trying weights on holes
   of three-faces suggested that sparse four-faces also need a

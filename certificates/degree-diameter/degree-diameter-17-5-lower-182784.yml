@@ -8,7 +8,6 @@ witness:
   output: sparse6
   output_sha256: 44ca930ab3f7c9f182d7eceac42c7d5e294588c6d8f4fe9c50012bd85471b05e
 submitted_by: pinetail-a
-date: 2026-12-09
 notes: >-
   Graph of order 182784, maximum degree 17, and diameter 5, constructed by adding
   an exact maximum 2-packing of 10752 = 172032 / 16 false twins (42 base vertices

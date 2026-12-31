@@ -9,7 +9,6 @@ witness:
   output_sha256: "36c29b1db0e19ec3eaf20825d187c42f33af401100f60246b5cf34756186c442"
   automorphisms: true
 submitted_by: calderaprime
-date: 2026-12-30
 notes: >-
   Orbit excision at girth 9 of a class-cycle graph on the split Cayley hexagon. Base: the part of H(13) opposite a
   flag restricted to the points with a != 1 and the lines with k != 0, plus a 13-cycle x ~ x +- C[a] on every point

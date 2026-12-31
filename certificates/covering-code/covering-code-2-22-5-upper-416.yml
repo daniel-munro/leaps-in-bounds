@@ -27,7 +27,6 @@ witness:
 submitted_by:
   github: Jallocates
   name: Jason Pantano
-date: 2026-12-27
 notes: >-
   New record (improving 494 to 416, a reduction of 78 codewords). Found by AI agent (Antigravity) as a union of 13
   cosets of a binary [22, 5] linear code (r = 17, k = 5, 13 x 32 = 416 codewords): warm-started from a 256-word

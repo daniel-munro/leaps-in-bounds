@@ -6,7 +6,6 @@ lean:
   module: LeapsInBounds.Proofs.StampFoldingFifteen
   theorem: LeapsInBounds.Proofs.StampFoldingFifteen.upper_fifteen
 submitted_by: Deldor14
-date: 2026-12-09
 source: lunnon-1968
 notes: >-
   Extends the gap-insertion proof of gimdusun384-ops and the cyclic

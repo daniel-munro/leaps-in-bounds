@@ -6,7 +6,6 @@ lean:
   module: LeapsInBounds.Proofs.CoilFourUpper
   theorem: LeapsInBounds.Proofs.CoilFourUpper.upper
 submitted_by: Deldor14
-date: 2026-12-06
 source: kautz-1958
 notes: >-
   Formalized with OpenAI Codex. Removing one vertex gives an induced path,

@@ -6,7 +6,6 @@ lean:
   module: LeapsInBounds.Proofs.DegreeDiameterDamerell
   theorem: LeapsInBounds.Proofs.DegreeDiameterDamerell.upper_9_4
 submitted_by: nagayamath
-date: 2026-12-09
 source: damerell-1973
 notes: >-
   Damerell's proof that no graph of maximum degree d >= 3 and diameter

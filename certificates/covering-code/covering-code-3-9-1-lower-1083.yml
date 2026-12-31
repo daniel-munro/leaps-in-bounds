@@ -6,7 +6,6 @@ lean:
   module: LeapsInBounds.Proofs.TernaryCoveringFourFace9
   theorem: LeapsInBounds.Proofs.TernaryCoveringFourFace9.lower_9_1
 submitted_by: cyanseek
-date: 2026-12-31
 notes: >-
   Found and formalized with OpenAI Codex. Assign seven weights to holes
   in three-dimensional slices of a four-face according to the distances

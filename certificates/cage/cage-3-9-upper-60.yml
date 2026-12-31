@@ -6,7 +6,6 @@ witness:
   format: sparse6
   data: ':{fbHky@@`OwcULFcQXSmONccHPEUQeCxhQ[T_DgH]CW`eW`iIZbFGxu?PNOQP}CROOqaEGTPPQqMKVQPrAUOXRQRQ]SZSQraeW\TRPym[OU^'
 submitted_by: daniel-munro
-date: 2026-11-11
 notes: >-
   A cyclic voltage lift of the complete graph K_4 over Z_15: vertex (u,a), u in 0..3 and a in Z_15, is vertex
   u*15 + a, and a base edge uv with voltage x joins (u,a) and (v,a+x mod 15). The voltages were found by a

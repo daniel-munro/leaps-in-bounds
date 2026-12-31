@@ -6,7 +6,6 @@ lean:
   module: LeapsInBounds.Proofs.QaryCoveringShellLPQ4N7
   theorem: LeapsInBounds.Proofs.QaryCoveringShellLPQ4N7.lower_4_7_2
 submitted_by: calderaprime
-date: 2026-12-28
 notes: >-
   Lean proof of K4(7, 2) >= 80 (the published lower bound is 88; not a new
   result) by linear inequalities on local counts. For a word u let A_i be the

@@ -27,7 +27,6 @@ attestation:
     (check.py --plain), done here for N82_G7_3 only. Not run, for lack of memory: lake comparator on this theorem and the registry's
     scripts/check_lean.lean, which load every proof at once.
 submitted_by: calderaprime
-date: 2026-12-25
 notes: >-
   The theorem is UpperBound 3 5 80 of Statements/DegreeDiameter.lean with its definitions unfolded into Mathlib's, so it
   matches the statement here by Iff.rfl (Check80.lean). The proof is far over the size limit, hence the attestation. It builds on

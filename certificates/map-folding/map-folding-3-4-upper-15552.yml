@@ -6,7 +6,6 @@ lean:
   module: LeapsInBounds.Proofs.MapFoldingParallel.ThreeByFour
   theorem: LeapsInBounds.Proofs.MapFoldingParallel.ThreeByFour.upper_3_4
 submitted_by: gimdusun384-ops
-date: 2026-12-04
 notes: >-
   Developed with OpenAI Codex. The proof transposes the map, counts
   cyclically normalized stacks by relative-rank insertion, and uses

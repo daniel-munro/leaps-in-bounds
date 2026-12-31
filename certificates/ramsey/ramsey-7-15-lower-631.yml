@@ -8,7 +8,6 @@ witness:
 submitted_by:
   github: StartupBros
   name: Will Mitchell
-date: 2026-12-25
 notes: >-
   A graph on 630 vertices with 92,503 edges, made with the five-copy lift of C. Hamilton
   (doi:10.5281/zenodo.25579345, AntiHeptagonDeletion.lean). Take a graph G with no K_4 and no independent set

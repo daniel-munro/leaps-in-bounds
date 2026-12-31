@@ -6,7 +6,6 @@ lean:
   module: LeapsInBounds.Proofs.TernaryCoveringFourFace11
   theorem: LeapsInBounds.Proofs.TernaryCoveringFourFace11.lower_11_1
 submitted_by: cyanseek
-date: 2026-12-31
 notes: >-
   Found and formalized with OpenAI Codex. Weight holes in three-dimensional
   slices of a four-face according to the distances to up to two codewords,

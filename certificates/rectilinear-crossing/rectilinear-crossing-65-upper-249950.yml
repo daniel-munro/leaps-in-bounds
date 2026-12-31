@@ -71,6 +71,5 @@ witness:
     55349071,34601004
     42436990,35729373
 submitted_by: DreamingOfClouds
-date: 2026-12-07
 source: xia-2026-bounds
 notes: 'The point set of Hai Xia, from rectilinear-crossing-65-upper-249950.txt in the Zenodo record https://doi.org/10.5281/zenodo.24618870 (CC BY 4.0; SHA-256 of the file c8531919737b83b6eb3c0202a424068985d1927556ae9e33f6540ee1f365ecfd, as listed in the record''s SHA256SUMS), with its 65 points copied unchanged, one per line. The record says it is a modification of a point set published by O. Aichholzer, and doesn''t say how it was found. A separate count (exact orientation tests, C(65,4) minus the point-in-triangle incidences) gave no three points on a line and 249950 convex 4-subsets. Copied and checked by Claude Opus 5.5, an AI agent.'

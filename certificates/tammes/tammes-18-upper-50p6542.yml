@@ -11,7 +11,6 @@ attestation:
   command: Palomar's submission workflow (Comparator, with the Lean kernel and nanoda)
   notes: Registered as https://palomar-registry.org/entry?id=PALOMAR-2026-11-29-000030&version=1
 submitted_by: yuiseki
-date: 2026-11-29
 notes: >-
   Found and proved by an AI agent, Claude Opus 5.5 (in Claude Code), directed by yuiseki. A
   degree-8 Bachoc–Vallentin three-point semidefinite programming bound was solved numerically,

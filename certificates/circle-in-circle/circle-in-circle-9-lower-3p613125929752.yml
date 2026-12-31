@@ -6,7 +6,6 @@ lean:
   module: LeapsInBounds.Proofs.CircleInCircleNine
   theorem: LeapsInBounds.Proofs.CircleInCircleNine.lower_nine
 submitted_by: Deldor14
-date: 2026-12-06
 notes: >-
   The module proves Pirl's exact lower bound 1 + 1/sin(pi/8). It assigns
   angular half-widths pi/16 to two inner centers and pi/8 to the other seven

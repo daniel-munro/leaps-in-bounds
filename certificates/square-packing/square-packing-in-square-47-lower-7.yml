@@ -6,7 +6,6 @@ lean:
   module: LeapsInBounds.Proofs.SquarePackingFortySix
   theorem: LeapsInBounds.Proofs.SquarePackingFortySix.lower_fortyseven
 submitted_by: Deldor14
-date: 2026-12-09
 source: bentz-2010
 notes: >-
   Restrict the packing to 46 squares and apply Bentz's staggered-lattice

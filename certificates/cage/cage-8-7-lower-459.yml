@@ -6,7 +6,6 @@ lean:
   module: LeapsInBounds.Proofs.CageSevenAllDegrees
   theorem: LeapsInBounds.Proofs.CageSevenAllDegrees.lower_eight
 submitted_by: Deldor14
-date: 2026-12-10
 source: bannai-ito-1981
 notes: >-
   For every degree at least three, a regular graph of girth seven

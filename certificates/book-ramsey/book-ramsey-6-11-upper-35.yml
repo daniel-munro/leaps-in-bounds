@@ -14,7 +14,6 @@ attestation:
     The checker replays the proof through the Lean kernel, compares the
     theorem to UpperBound 6 11 35, and rejects 34 as a negative control.
 submitted_by: tre1d
-date: 2026-12-07
 notes: >-
   OpenAI Codex (Record Hunting) developed and formalized the upper bound.
   Degree and page deficits reduce the problem to 1,568 profiles. Incidence

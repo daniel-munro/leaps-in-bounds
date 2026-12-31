@@ -9,7 +9,6 @@ witness:
   output_sha256: "75f121a571059543ed5aca795b9b6947af5f09fc95990345f706d75c49ff38bf"
   automorphisms: true
 submitted_by: calderaprime
-date: 2026-12-19
 notes: >-
   The (6, 14)-graph X of cage-6-14-upper-475200 (the Cayley graph of the six icosahedral involutions
   phi j +- k, phi i +- j, i +- phi k modulo the composite ideal 3 * P11 of Z[phi], P11 = (11, phi - 4): the

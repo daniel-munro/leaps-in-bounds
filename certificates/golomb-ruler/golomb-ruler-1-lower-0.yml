@@ -6,5 +6,4 @@ lean:
   module: LeapsInBounds.Proofs.GolombCounting
   theorem: LeapsInBounds.Proofs.GolombCounting.lower_1
 submitted_by: daniel-munro
-date: 2026-11-11
 notes: Counting bound. A ruler with one mark has length at least 0. Proof written by an AI agent (Claude).

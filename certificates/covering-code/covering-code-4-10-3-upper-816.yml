@@ -825,5 +825,4 @@ submitted_by:
   github: sc0ttbr0wn
   name: Scott Brown
   affiliation: Presencis
-date: '2026-12-18'
 notes: 'Found by AI agent (Antigravity) using GF(4) Layer-DP Matrix Method simulated annealing (3 cosets of a GF(4)-linear [10,4] code = 768 codewords leaving 1 uncovered syndrome / 256 words) followed by exact radius-3 greedy ball-voting hole patching (+48 explicit patch words); independently checked over all 4^10 = 1,048,576 words.'

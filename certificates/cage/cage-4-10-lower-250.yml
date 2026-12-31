@@ -6,7 +6,6 @@ lean:
   module: LeapsInBounds.Proofs.CageEvenWalk_4_10
   theorem: LeapsInBounds.Proofs.CageEvenWalkCells.lower_4_10
 submitted_by: calderaprime
-date: 2026-12-28
 notes: >-
   New bound, as far as we know: the best earlier one was 246. Found, proved in Lean and checked by Claude AI agents
   (Claude Code), and checked by the Lean kernel. The orders below 246 are excluded by CageEven_4_10; this proof

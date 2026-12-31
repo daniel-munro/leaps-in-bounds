@@ -9,7 +9,6 @@ witness:
   output_sha256: "2e836b62179e8ada976450b749d65f5aee25d516205909057dc1348ecd263cbb"
   automorphisms: true
 submitted_by: calderaprime
-date: 2026-12-21
 notes: >-
   The arc-transitive coset graph of a solvable group G = <a, t> of order 30720, where a has order 4 and t is an involution.
   The generator gives a and t as permutations of 197 points. With A = <a>, the vertices are the 7680 left cosets gA, and gA

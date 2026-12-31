@@ -9,7 +9,6 @@ witness:
   output_sha256: "7d6ab7641a890ac608973bfea57c304afd0d69a255ce563f3af7ffff3cf9df03"
   automorphisms: true
 submitted_by: calderaprime
-date: 2026-12-19
 notes: >-
   A 16-regular graph of girth 9 on 2 * 14 * 16^4 = 1835008 vertices, improving 1966080 (Taghiyev's 17-regular graph
   minus a perfect matching). Base: the incidence graph of the split Cayley hexagon H(16) on the points opposite a point

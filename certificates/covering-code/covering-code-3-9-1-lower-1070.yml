@@ -6,7 +6,6 @@ lean:
   module: LeapsInBounds.Proofs.TernaryCoveringNineMatches
   theorem: LeapsInBounds.Proofs.TernaryCoveringNineMatches.lower_9_1
 submitted_by: cyanseek
-date: 2026-12-15
 notes: >-
   Found and formalized with OpenAI Codex. Exploring projections on
   ternary four-faces suggested weighting empty and singleton slices

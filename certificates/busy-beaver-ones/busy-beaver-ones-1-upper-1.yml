@@ -6,7 +6,6 @@ lean:
   module: LeapsInBounds.Proofs.BusyBeaverOnes1Upper
   theorem: LeapsInBounds.Proofs.BusyBeaverOnes1Upper.upper
 submitted_by: weiwenlan
-date: 2026-12-22
 notes: >-
   Lean proof of the trivial bound Sigma(1) <= 1 (Lin and Rado 1965, p. 198:
   "Trivially, Sigma(1) = 1"; it isn't a new result). A one-state machine

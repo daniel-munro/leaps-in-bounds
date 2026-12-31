@@ -6,7 +6,6 @@ lean:
   module: LeapsInBounds.Proofs.CageRegularOctagon
   theorem: LeapsInBounds.Proofs.CageRegularOctagon.lower_3_16
 submitted_by: Deldor14
-date: 2026-12-10
 source: biggs-ito-1980
 notes: >-
   Equal thick parameters are impossible for a generalized octagon.

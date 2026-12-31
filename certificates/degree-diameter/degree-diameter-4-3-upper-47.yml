@@ -6,7 +6,6 @@ lean:
   module: LeapsInBounds.Proofs.DegreeDiameterFourThree
   theorem: LeapsInBounds.Proofs.RegQ.upper_4_3
 submitted_by: calderaprime
-date: 2026-12-25
 notes: >-
   New bound, found and proved by Claude (Claude Code), an AI agent, directed by calderaprime, and checked by the Lean kernel. A graph with a vertex of degree
   at most 3 has at most 40 vertices, so for the orders 48 to 53 the graph is 4-regular. A shortest cycle and what lies within distance 3 of one of its vertices

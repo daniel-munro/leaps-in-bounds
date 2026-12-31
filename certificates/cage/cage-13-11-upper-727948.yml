@@ -9,7 +9,6 @@ witness:
   output_sha256: "d71bc1b012036f721a91681a3ee6b77a88e10fd7c1f6dfa91a8c9b94aae7952d"
   automorphisms: true
 submitted_by: calderaprime
-date: 2026-12-23
 notes: >-
   Excision of Hashimoto's graph H_1(13), the 13-regular induced subgraph of the incidence graph of the split Cayley
   hexagon H(13) with 2(q^5-3q^3-q^2) = 729,066 vertices and girth 12 (hashimoto-2026-cages, Theorem 3.1); the program

@@ -6,7 +6,6 @@ lean:
   module: LeapsInBounds.Proofs.BookRamseyB3.Upper38
   theorem: LeapsInBounds.Proofs.BookRamseyB3.At38.upper17
 submitted_by: laserbear
-date: 2026-12-18
 notes: >-
   Combine a cubic positive semidefinite kernel, a four-walk count and triangle charges. A
   saturated triangle of degrees 13,13,13 would force a cycle of length at most 13, excluded

@@ -6,7 +6,6 @@ lean:
   module: LeapsInBounds.Proofs.CircleInSquareNine
   theorem: LeapsInBounds.Proofs.CircleInSquareNine.lower
 submitted_by: Deldor14
-date: 2026-12-10
 source: schaer-1965
 notes: >-
   Schaer's three-by-three subdivision labels the nine centers. In each row

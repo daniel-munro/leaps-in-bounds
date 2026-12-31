@@ -6,7 +6,6 @@ lean:
   module: LeapsInBounds.Proofs.BookRamseyDiagonal
   theorem: LeapsInBounds.Proofs.BookRamseyDiagonal.upper_4_4
 submitted_by: Deldor14
-date: 2026-12-05
 notes: >-
   Codex formalized the diagonal upper bound of Rousseau and Sheehan (1978)
   for every positive book size, using the project's Goodman identity and

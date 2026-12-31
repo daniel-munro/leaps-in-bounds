@@ -9,7 +9,6 @@ witness:
   output_sha256: "8920b68dd3689ee825907e55f4eb0c805e84fbef78481f43a0084d3a8b109351"
   automorphisms: true
 submitted_by: bardly123jsbn
-date: 2026-12-19
 notes: >-
   Cayley graph of PSL(2, 239), of order 239 * (239^2 - 1) / 2 = 6825840, on the six icosahedral involutions
   i +- phi j, j +- phi k, k +- phi i (icosians of norm 2 + phi, phi = (1 + sqrt 5) / 2) reduced mod a prime over

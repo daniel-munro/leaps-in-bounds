@@ -8,7 +8,6 @@ witness:
 submitted_by:
   github: iFrav
   name: Ruslan Varfolomeev
-date: 2026-12-23
 notes: >-
   A graph on 37 vertices with 279 edges. The ends of every edge have at most 5 common neighbours,
   and the ends of every non-edge at most 12 common non-neighbours. Found by tabu search over the

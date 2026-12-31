@@ -9,7 +9,6 @@ witness:
   output_sha256: "74dde8f824b73df646ecae245be79f34b56c6efc5ec2319e0d649d26964afeaa"
   automorphisms: true
 submitted_by: calderaprime
-date: 2026-12-22
 notes: >-
   An arc-transitive coset graph in PGL(2,271), given by 2x2 matrices modulo 271 up to scalars. X = [0,1;181,0] and
   Y = [1,71;53,5] satisfy X^2 = Y^3 = (XY)^4 = 1 and generate a subgroup A isomorphic to S4, of order 24;

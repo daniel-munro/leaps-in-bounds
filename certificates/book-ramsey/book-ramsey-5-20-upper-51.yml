@@ -6,7 +6,6 @@ lean:
   module: LeapsInBounds.Proofs.BookRamseyMore.Finite
   theorem: LeapsInBounds.Proofs.BookRamseyMore.upper_5_20
 submitted_by: laserbear
-date: 2026-12-18
 notes: >-
   Count ordered pairs of pages on a red edge. A degree bound on red four-cliques controls
   the contribution of adjacent pages. Combining this with a weighted count of missing pages

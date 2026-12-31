@@ -31,5 +31,4 @@ witness:
     0000110000101001101111000
     0001000001010011011110001
 submitted_by: pinetail-a
-date: "2026-12-09"
 notes: "10-regular diagonally symmetric Cayley sum-matrix on Z_5 x Z_5 (A_{x,y} = 1[x+y in S]), found by AI agent Antigravity (pinetail-a/zarankiewicz-lean); an independent diagonally symmetric witness of weight 250 also arises by deleting a 3x3 principal submatrix of weight 8 from the Hankel-symmetrized 28x28 circulant matrix of weight 308."

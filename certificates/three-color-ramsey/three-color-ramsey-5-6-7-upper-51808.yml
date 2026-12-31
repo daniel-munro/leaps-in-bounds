@@ -6,7 +6,6 @@ lean:
   module: LeapsInBounds.Proofs.RamseyFive
   theorem: LeapsInBounds.Proofs.RamseyPoints.upper_5_6_7
 submitted_by: calderaprime
-date: 2026-12-29
 notes: >-
   Counting over five points with three-point bases: squares (flag algebra
   inequalities) and products of the limits that the bounds of smaller cells put

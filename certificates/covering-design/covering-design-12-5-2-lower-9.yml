@@ -6,7 +6,6 @@ lean:
   module: LeapsInBounds.Proofs.CoveringDesignMoments
   theorem: LeapsInBounds.Proofs.CoveringDesignMoments.lower_12_5_2
 submitted_by: edwares
-date: 2026-12-22
 notes: >-
   Split a unit of weight for each ordered pair of distinct blocks among
   their common points. At each point, bound its share using the second

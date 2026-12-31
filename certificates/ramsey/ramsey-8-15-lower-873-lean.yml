@@ -8,7 +8,6 @@ lean:
 submitted_by:
   github: borisalmonacid
   name: Boris Almonacid
-date: 2026-12-31
 notes: >-
   Lean proof of the known bound R(8, 15) >= 4 R(8, 7) - 3 = 873 (Theorem 9 of Xu, Xie, Exoo and
   Radziszowski, Electron. J. Combin. 11 (2004), #R35). It first proves R(7, 8) >= 219 in the

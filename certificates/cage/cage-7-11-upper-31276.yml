@@ -8,7 +8,6 @@ witness:
   output: sparse6
   output_sha256: "886fc6106125e7cba5b79f27b226db09ef40d56f56f9898aeb1a521ca2ea9b0a"
 submitted_by: calderaprime
-date: 2026-12-23
 notes: >-
   Excision of Hashimoto's graph H_1(7), the 7-regular induced subgraph of the incidence graph of the split Cayley
   hexagon H(7) with 2(q^5-3q^3-q^2) = 31,458 vertices and girth 12 (hashimoto-2026-cages, Theorem 3.1); the program

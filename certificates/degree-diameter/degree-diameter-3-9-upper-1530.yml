@@ -6,7 +6,6 @@ lean:
   module: LeapsInBounds.Proofs.DegreeDiameterCubicJorgensen
   theorem: LeapsInBounds.Proofs.DegreeDiameterCubicJorgensen.upper_3_9
 submitted_by: calderaprime
-date: 2026-12-16
 source: jorgensen-1992
 notes: >-
   Lean proof written by Claude (Claude Code), an AI agent, and checked by the Lean kernel. It follows Jørgensen's

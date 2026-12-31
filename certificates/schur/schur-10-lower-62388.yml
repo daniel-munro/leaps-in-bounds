@@ -6,7 +6,6 @@ witness:
   format: coloring
   file: schur-10-lower-62388.txt
 submitted_by: calderaprime
-date: 2026-12-30
 notes: >-
   62388 = 3 * 18661 + 6406 - 1. A tower in the style of schur-10-lower-62373 (Shelk-dev, Lucas Masbatin), whose
   shape was read off the colorings of Luca Amaru. A level with modulus N = 3M + r takes the coloring c of 1,

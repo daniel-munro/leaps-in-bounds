@@ -6,7 +6,6 @@ lean:
   module: LeapsInBounds.Proofs.SnakeHuangFifteen
   theorem: LeapsInBounds.Proofs.SnakeHuangFifteen.upper
 submitted_by: weiwenlan
-date: 2026-12-24
 source: taylor-2026
 notes: >-
   Lean proof of the known bound s(15) <= 16383 = 2^14 - 1 (Taylor 2026,

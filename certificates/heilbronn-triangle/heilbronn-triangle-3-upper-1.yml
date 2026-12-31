@@ -6,7 +6,6 @@ lean:
   module: LeapsInBounds.Proofs.HeilbronnTriangleArea
   theorem: LeapsInBounds.Proofs.HeilbronnTriangleArea.upper
 submitted_by: Deldor14
-date: 2026-12-06
 source: trivial
 notes: >-
   The three points span at most the area of the containing triangle. This

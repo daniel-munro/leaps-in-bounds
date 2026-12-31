@@ -9,7 +9,6 @@ witness:
 submitted_by:
   github: borisalmonacid
   name: Boris Almonacid
-date: 2026-12-29
 notes: >-
   Colors each subset of a 4-element set by the color of its size in the Schur coloring {1, 4}, {2, 3} of
   1, ..., 4 (the example in certificates/README.md). A CP-SAT search over all 2-colorings of the 31 nonempty

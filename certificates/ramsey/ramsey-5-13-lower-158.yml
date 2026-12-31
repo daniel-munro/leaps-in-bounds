@@ -6,7 +6,6 @@ witness:
   format: graph6
   file: ramsey-5-13-lower-158.g6
 submitted_by: daniel-munro
-date: 2026-11-11
 notes: >-
   A circulant graph on 157 vertices (clique number 4, independence number 12): the cyclotomic circulant on Z157 with
   x ~ y when x - y is in 5^0H, 5^1H, where H is the subgroup of the 6th powers mod 157, of index 6 in the

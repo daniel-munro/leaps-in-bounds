@@ -6,7 +6,6 @@ lean:
   module: LeapsInBounds.Proofs.QaryCoveringSphereTable
   theorem: LeapsInBounds.Proofs.QaryCoveringSphereTable.lower_5_9_1
 submitted_by: calderaprime
-date: 2026-12-28
 notes: >-
   Lean proof of the classical sphere-covering (ball-counting) bound K5(9, 1)
   >= 52788 (not a new result; the published lower bound is 53896). A Hamming

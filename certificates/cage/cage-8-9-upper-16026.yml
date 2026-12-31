@@ -8,7 +8,6 @@ witness:
   output: sparse6
   output_sha256: "e0ea4a101a87303a2c0116bc207c01a04cbac3237b71c93cb89c08694366789f"
 submitted_by: calderaprime
-date: 2026-12-21
 notes: >-
   An 8-regular graph of girth 9 obtained from an 8-regular graph X of girth 10 by deleting vertices. X is the Cayley graph
   of H = (F64 : C9) x (C7 : C4), of order 16128, where F64 = F2[x]/(x^6 + x^3 + 1), x has order 9 and acts on F64 by

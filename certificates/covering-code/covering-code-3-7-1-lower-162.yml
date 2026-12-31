@@ -6,7 +6,6 @@ lean:
   module: LeapsInBounds.Proofs.TernaryCoveringSevenMatches
   theorem: LeapsInBounds.Proofs.TernaryCoveringSevenMatches.lower_7_1
 submitted_by: cyanseek
-date: 2026-12-15
 notes: >-
   Found and formalized with OpenAI Codex. Starting from Haas's use of
   three-dimensional faces with at most one codeword, we counted losses

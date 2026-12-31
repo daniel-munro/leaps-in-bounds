@@ -8,7 +8,6 @@ witness:
   output: sparse6
   output_sha256: "9e0181d10d72e2e97c765016b5842431e7134815b0d6c3dfa2b23c7c0d0768c9"
 submitted_by: calderaprime
-date: 2026-12-23
 notes: >-
   An 8-regular graph of girth 9 obtained from an 8-regular graph X of girth 10 by deleting vertices (excision). X is
   the Cayley graph of H = (F64 : C9) x (C7 : C4), of order 16128, of the certificate cage-8-10-upper-16128; the

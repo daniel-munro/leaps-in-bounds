@@ -9,7 +9,6 @@ witness:
   output_sha256: "0653f4c2b08fae4a4233837a2a21a234a9605b2fce4028188bc1e6a0f8982572"
   automorphisms: true
 submitted_by: calderaprime
-date: 2026-12-21
 notes: >-
   The coset graph Cos(G; A, B) of G = 2.A7 x C7, where 2.A7 is the double cover of the alternating group A7 (the only perfect
   group of order 5040), given in the generator as a permutation group on 240 points, so |G| = 5040 * 7 = 35280.

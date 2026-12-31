@@ -54,6 +54,5 @@ witness:
     1111100111001011010011
     1111110010100101000000
 submitted_by: pinetail-a
-date: 2026-12-22
 source: quantavane-2026-binary-covering-codes
 notes: "12 cosets of a binary [22, 2] linear code from Quantavane (arhancanli/quantavane-lean-records, commit a183e13, codes/K2_22_7/K2_22_7_507629125_M48.txt). Also independently reproduced via ADS triplicating coordinate 0 of K_2(20, 6) <= 48 and by 2-column puncturing of McKay order-24 Hadamard matrix."

@@ -6,7 +6,6 @@ lean:
   module: LeapsInBounds.Proofs.BookRamsey520.Upper
   theorem: LeapsInBounds.Proofs.BookRamsey520.book_ramsey_5_20_upper
 submitted_by: laserbear
-date: 2026-12-25
 notes: >-
   OpenAI Codex, directed by laserbear, found and formalized this argument. It adapts
   the rooted cut and spectral sign estimate in BookRamseyRow4 to page cap four.

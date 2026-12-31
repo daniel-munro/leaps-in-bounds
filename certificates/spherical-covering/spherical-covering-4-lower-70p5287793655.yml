@@ -6,7 +6,6 @@ lean:
   module: LeapsInBounds.Proofs.SphericalCoveringTetrahedron
   theorem: LeapsInBounds.Proofs.SphericalCoveringTetrahedron.lower
 submitted_by: Deldor14
-date: 2026-12-05
 source: fejes-toth-1943-covering
 notes: >-
   For four unit centers there is a unit direction making inner product

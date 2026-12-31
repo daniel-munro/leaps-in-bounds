@@ -10,5 +10,4 @@ witness:
   - '12010000000'
   - '00001111111'
 submitted_by: daniel-munro
-date: 2026-12-04
 notes: 'The direct sum of the ternary Hamming code of length 4 (covering radius 1) and the repetition code of length 7 (covering radius 4, since some symbol fills at least a third of any word): a linear [11, 3] code.'

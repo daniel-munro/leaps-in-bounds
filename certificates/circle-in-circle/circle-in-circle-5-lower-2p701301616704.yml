@@ -6,7 +6,6 @@ lean:
   module: LeapsInBounds.Proofs.CircleInCircleFive
   theorem: LeapsInBounds.Proofs.CircleInCircleFive.lower_five
 submitted_by: Deldor14
-date: 2026-12-06
 source: graham-1968
 notes: >-
   The module proves the exact lower bound 1 + 1/sin(pi/5) from Graham's

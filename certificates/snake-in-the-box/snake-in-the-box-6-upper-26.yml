@@ -6,7 +6,6 @@ lean:
   module: LeapsInBounds.Proofs.SnakeSixUpper
   theorem: LeapsInBounds.Proofs.SnakeSixUpper.snake_six_upper
 submitted_by: pinetail-a
-date: 2026-12-10
 source: davies-1965
 notes: >-
   Formalized with Google Gemini. Exhaustive symmetry-reduced DFS with first-

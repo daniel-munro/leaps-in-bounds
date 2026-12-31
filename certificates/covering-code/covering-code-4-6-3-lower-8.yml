@@ -6,7 +6,6 @@ lean:
   module: LeapsInBounds.Proofs.QaryCoveringShellLPQ4N6
   theorem: LeapsInBounds.Proofs.QaryCoveringShellLPQ4N6.lower_4_6_3
 submitted_by: calderaprime
-date: 2026-12-28
 notes: >-
   Lean proof of K4(6, 3) >= 8 (the published lower bound is 11; not a new
   result) by linear inequalities on local counts. For a word u let A_i be the

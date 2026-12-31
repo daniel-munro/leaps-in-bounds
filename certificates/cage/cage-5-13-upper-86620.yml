@@ -8,7 +8,6 @@ witness:
   output: sparse6
   output_sha256: "11fd29d38652e5e3fec1ada08b7b4a0bd297ebfc2149924b186ca549ede04d35"
 submitted_by: calderaprime
-date: 2026-12-21
 notes: >-
   A 5-regular graph of girth 13 obtained from a 5-regular graph X of girth 14 by deleting small trees. X is the coset graph
   Cos(G; A, B) of G = A6 x M, where M = (C11 x C11) : C5 is the group SmallGroup(605, 5), so |G| = 217800, and A = <a> and

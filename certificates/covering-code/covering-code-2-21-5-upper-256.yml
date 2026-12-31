@@ -16,5 +16,4 @@ witness:
   - '001110100010110000010'
   - '111110101000100000001'
 submitted_by: daniel-munro
-date: 2026-12-17
 notes: 'Found by the matrix method: a union of 2 cosets of a linear [21, 7] code over GF(2) with parity-check matrix [I | A], where the columns of A and the coset syndromes were found together by simulated annealing (moves change one syndrome or one column; the cost is the number of syndromes not within 5 columns of a coset), run by Claude Opus 5.5.'

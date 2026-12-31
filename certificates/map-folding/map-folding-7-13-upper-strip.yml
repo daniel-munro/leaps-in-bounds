@@ -18,7 +18,6 @@ attestation:
     Run output is in cycle-replay.txt at the linked commit.
     The proof including its imports exceeds the 500 kB limit.
 submitted_by: lostden
-date: 2026-12-28
 notes: >-
   Reuses Ada Folio's paired-row bounds and reserve inequalities.
   The strip count for width 13 is from Deldor14.

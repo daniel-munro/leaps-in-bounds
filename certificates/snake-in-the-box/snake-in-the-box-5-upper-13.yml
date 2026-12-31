@@ -6,7 +6,6 @@ lean:
   module: LeapsInBounds.Proofs.SnakeFiveUpper
   theorem: LeapsInBounds.Proofs.SnakeFiveUpper.upper
 submitted_by: Deldor14
-date: 2026-12-06
 source: davies-1965
 notes: >-
   Formalized with OpenAI Codex. XOR translation and cyclic coordinate

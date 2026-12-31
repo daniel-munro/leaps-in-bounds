@@ -7,7 +7,6 @@ lean:
   theorem: LeapsInBounds.Proofs.StampFoldingEleven.upper_eleven
 submitted_by:
   github: Deldor14
-date: 2026-12-09
 notes: >-
   Formalized with OpenAI Codex using the gap-insertion count by gimdusun384-ops
   and the cyclic normalization used in Ada Folio's nine-stamp certificate.

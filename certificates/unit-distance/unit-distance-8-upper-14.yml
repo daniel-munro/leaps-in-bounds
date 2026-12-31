@@ -6,7 +6,6 @@ lean:
   module: LeapsInBounds.Proofs.UnitDistanceEight
   theorem: LeapsInBounds.Proofs.UnitDistanceEight.upper
 submitted_by: Deldor14
-date: 2026-12-06
 notes: >-
   The sharp bound recorded by Schade (1993). A seven-point maximizer has
   a universal centre. The proof uses the six-vertex obstruction F(6,9,1)

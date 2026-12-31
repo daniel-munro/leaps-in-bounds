@@ -6,6 +6,5 @@ lean:
   module: LeapsInBounds.Proofs.HadamardMaxdetUpper
   theorem: LeapsInBounds.Proofs.HadamardMaxdetUpper.upper_1
 submitted_by: pinetail-a
-date: 2026-12-27
 source: hadamard-1893
 notes: "Hadamard's inequality (1893) for ±1 matrices. Pure-kernel Lean 4 formalization (no native_decide), built with AI agent Antigravity."

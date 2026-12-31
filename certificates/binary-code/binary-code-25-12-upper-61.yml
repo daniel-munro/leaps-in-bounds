@@ -6,7 +6,6 @@ lean:
   module: LeapsInBounds.Proofs.BinaryCodeConstantWeightPlotkin
   theorem: LeapsInBounds.Proofs.BinaryCodeConstantWeightPlotkin.upper_25_12
 submitted_by: Deldor14
-date: 2026-12-09
 notes: >-
   The distance-20 shell reduces the distance-18 cap from five to three.
   Combining the two-outer-shell inequality with the disjoint shells at

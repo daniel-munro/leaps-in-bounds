@@ -6,7 +6,6 @@ lean:
   module: LeapsInBounds.Proofs.CircleInSquare12
   theorem: LeapsInBounds.Proofs.CircleInSquare12.lower_twelve
 submitted_by: cxh1145147
-date: 2026-11-29
 notes: >-
   Rescaling a strictly smaller packing of 12 unit circles into [0, 15]^2
   gives pairwise squared distances > 34. The six-point strip obstruction

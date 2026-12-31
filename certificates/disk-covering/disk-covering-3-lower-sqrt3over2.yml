@@ -6,7 +6,6 @@ lean:
   module: LeapsInBounds.Proofs.DiskCoveringRotatedPolygon
   theorem: LeapsInBounds.Proofs.DiskCoveringRotatedPolygon.lower_three
 submitted_by: Deldor14
-date: 2026-12-06
 source: trivial
 notes: >-
   The classical three-disk lower bound is the Euclidean case of the

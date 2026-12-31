@@ -9,7 +9,6 @@ witness:
   output_sha256: "301888d528e79a4e27b350169d56c01b921100eec393dbf33c2679d427aedc3b"
   automorphisms: true
 submitted_by: himin397
-date: 2026-12-10
 source: hashimoto-2026-cages
 notes: >-
   A 17-regular graph of girth 11 on 2236960 vertices: the incidence graph of the split Cayley hexagon H(16) (2236962 vertices, girth 12), after Hashimoto's double-matching splice (Theorem 4.1(b)): delete adjacent vertices u_0 and v_0, with v_0 on a 12-cycle and u_0 not, and pair the other neighbours of each, pairing the two neighbours of v_0 on the cycle so that it closes into an 11-cycle. The generator is the code of ramuza0113-sketch's generators cage-7-12-upper-31458, cage-7-11-upper-31456, cage-8-10-upper-39214 and cage-10-10-upper-132858, with GF(16) = GF(2)[t]/(t^4 + t + 1) added to the field table and the base graphs and splices as functions; with q = 7 and 9 these functions give the outputs of those four certificates exactly. Built and checked by Claude Opus 5.5, an AI agent. After the sparse6 line, the generator prints eight automorphisms, elements of G_2(16) that fix every neighbour of the deleted point and line, which give the checker 4890 orbits to search from (added by Claude Opus 5.5).

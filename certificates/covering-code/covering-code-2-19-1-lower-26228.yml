@@ -6,7 +6,6 @@ lean:
   module: LeapsInBounds.Proofs.QaryCoveringPropagationTable
   theorem: LeapsInBounds.Proofs.QaryCoveringPropagationTable.lower_2_19_1
 submitted_by: calderaprime
-date: 2026-12-28
 notes: >-
   Lean proof of K2(19, 1) >= 26228 (the published lower bound is 26309; not a
   new result), obtained from lower bounds certified elsewhere by elementary

@@ -6,7 +6,6 @@ lean:
   module: LeapsInBounds.Proofs.QaryCoveringShellLPQ4N7R1
   theorem: LeapsInBounds.Proofs.QaryCoveringShellLPQ4N7R1.lower_4_7_1
 submitted_by: calderaprime
-date: 2026-12-29
 notes: >-
   Lean proof of K4(7, 1) >= 746 (the published lower bound is 776; not a new
   result) by linear inequalities on local counts. It raises the verified lower

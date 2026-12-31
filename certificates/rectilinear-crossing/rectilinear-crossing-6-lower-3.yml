@@ -6,7 +6,6 @@ lean:
   module: LeapsInBounds.Proofs.RectilinearCrossingDeletion
   theorem: LeapsInBounds.Proofs.RectilinearCrossingDeletion.lower
 submitted_by: Deldor14
-date: 2026-12-05
 source: harary-hill-1963
 notes: >-
   Each of the six five-vertex subdrawings has a crossing. Each crossing

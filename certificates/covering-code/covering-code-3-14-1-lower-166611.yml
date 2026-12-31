@@ -6,7 +6,6 @@ lean:
   module: LeapsInBounds.Proofs.TernaryCoveringNeighborCredit
   theorem: LeapsInBounds.Proofs.TernaryCoveringNeighborCredit.neighboring_14_1
 submitted_by: cyanseek
-date: 2026-12-15
 notes: >-
   Found and formalized with OpenAI Codex. Changing the coefficient
   at the central word makes the same neighboring-excess argument

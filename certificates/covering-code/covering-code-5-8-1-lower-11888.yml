@@ -6,7 +6,6 @@ lean:
   module: LeapsInBounds.Proofs.QaryCoveringShellLPQ5N8R1
   theorem: LeapsInBounds.Proofs.QaryCoveringShellLPQ5N8R1.lower_5_8_1
 submitted_by: calderaprime
-date: 2026-12-29
 notes: >-
   Lean proof of K5(8, 1) >= 11888 (the published lower bound is 12134; not a new
   result) by linear inequalities on local counts. It raises the verified lower

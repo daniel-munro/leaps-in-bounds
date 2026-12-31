@@ -6,7 +6,6 @@ lean:
   module: LeapsInBounds.Proofs.DefectTwoFinal
   theorem: LeapsInBounds.Proofs.DefectTwoFinal.upper_10_2
 submitted_by: calderaprime
-date: 2026-12-27
 source: conde-gimbert-2008
 notes: >-
   Lean proof written and checked by Claude AI agents (Claude Code), and checked by the Lean kernel. It formalizes a

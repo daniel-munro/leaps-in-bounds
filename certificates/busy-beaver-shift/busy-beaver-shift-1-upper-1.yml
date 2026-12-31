@@ -6,7 +6,6 @@ lean:
   module: LeapsInBounds.Proofs.BusyBeaverShift1Upper
   theorem: LeapsInBounds.Proofs.BusyBeaverShift1Upper.upper
 submitted_by: weiwenlan
-date: 2026-12-22
 notes: >-
   Lean proof of the trivial bound BB(1) <= 1 (Ludewig, Schult and Wankmuller
   1983 list it; it isn't a new result). A one-state machine started on a blank

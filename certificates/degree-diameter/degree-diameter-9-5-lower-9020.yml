@@ -8,7 +8,6 @@ witness:
   output: sparse6
   output_sha256: "4535fefd57ebcc05399f4ee692a182a559f326d856631f9d3f382e8f12701b9a"
 submitted_by: tomo3141592653
-date: 2026-12-01
 source: bhakar-2026-10
 notes: >-
   Bhakar's metacyclic cayley graph, rebuilt from its construction.json

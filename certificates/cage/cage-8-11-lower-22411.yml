@@ -6,7 +6,6 @@ lean:
   module: LeapsInBounds.Proofs.CagePrimeGirth
   theorem: LeapsInBounds.Proofs.CagePrimeGirth.lower_eight_eleven
 submitted_by: Deldor14
-date: 2026-12-10
 source: bannai-ito-1981
 notes: >-
   An odd closed walk of length eleven splits at an edge of the

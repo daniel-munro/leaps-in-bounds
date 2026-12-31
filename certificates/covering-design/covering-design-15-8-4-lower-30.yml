@@ -6,7 +6,6 @@ lean:
   module: LeapsInBounds.Proofs.Geo.Lower
   theorem: C1584.Geo.lower30
 submitted_by: edwares
-date: 2026-12-28
 notes: >-
   A 29-block covering would have two 15-block links sharing seven
   blocks. Six residual blocks supply 48 incidences where at least

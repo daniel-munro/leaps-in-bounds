@@ -6,7 +6,6 @@ lean:
   module: LeapsInBounds.Proofs.QaryCoveringShellLPQ2N20
   theorem: LeapsInBounds.Proofs.QaryCoveringShellLPQ2N20.lower_2_20_2
 submitted_by: calderaprime
-date: 2026-12-28
 notes: >-
   Lean proof of K2(20, 2) >= 5052 (the published lower bound is 5330; not a new
   result) by linear inequalities on local counts. For a word u let A_i be the

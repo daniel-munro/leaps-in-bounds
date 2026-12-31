@@ -6,7 +6,6 @@ lean:
   module: LeapsInBounds.Proofs.BookNearDiagonal.BookUpper
   theorem: BookUpper.upper_4_8
 submitted_by: SatoriYoukai
-date: 2026-12-02
 notes: >-
   The proof rules out an avoiding coloring by counting monochromatic
   triangles and constraining vertex degrees. The research and Lean

@@ -6,7 +6,6 @@ lean:
   module: LeapsInBounds.Proofs.SquarePackingCenter
   theorem: LeapsInBounds.Proofs.SquarePackingCenter.lower_three
 submitted_by: Deldor14
-date: 2026-12-09
 source: ejc-ds7-packing-unit-squares
 notes: >-
   Restrict the packing to two of its three unit squares and apply the center

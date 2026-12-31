@@ -6,7 +6,6 @@ lean:
   module: LeapsInBounds.Proofs.ChromaticNumberTen
   theorem: LeapsInBounds.Proofs.ChromaticNumberTen.upper
 submitted_by: Deldor14
-date: 2026-12-10
 source: ivanov-glushkova-2026
 notes: >-
   Formalization of the product construction of Ivanov and Glushkova,

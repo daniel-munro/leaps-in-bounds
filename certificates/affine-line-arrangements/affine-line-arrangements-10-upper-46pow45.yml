@@ -6,7 +6,6 @@ lean:
   module: LeapsInBounds.Proofs.AffineLineSweep
   theorem: LeapsInBounds.Proofs.AffineLineSweep.upper_ten
 submitted_by: Deldor14
-date: 2026-12-10
 notes: >-
   The sweep counts at most 46^45 codes for the 45 line pairs. The
   code records the weak order of crossings and a separate value

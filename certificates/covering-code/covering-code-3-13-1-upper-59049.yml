@@ -17,5 +17,4 @@ witness:
   - '2100200000010'
   - '1100200000001'
 submitted_by: daniel-munro
-date: 2026-12-04
 notes: 'The ternary Hamming code of length 13, a linear [13, 10, 3] code with parity-check matrix whose columns are the 13 points of the projective plane over GF(3): a perfect code.'

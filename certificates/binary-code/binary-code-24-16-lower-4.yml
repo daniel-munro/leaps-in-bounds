@@ -10,5 +10,4 @@ witness:
     101101110101011001100111
     110111101110100111111001
 submitted_by: daniel-munro
-date: 2026-12-04
 notes: Found by simulated annealing (random words, flipping bits to remove pairs at distance less than 16), run by Claude Opus 5.5.

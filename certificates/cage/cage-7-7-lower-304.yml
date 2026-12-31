@@ -6,7 +6,6 @@ lean:
   module: LeapsInBounds.Proofs.CageOddMoore
   theorem: LeapsInBounds.Proofs.CageOddMoore.lower_7_7
 submitted_by: Deldor14
-date: 2026-12-10
 source: bannai-ito-1981
 notes: >-
   At the Moore order 302, a graph of girth seven would have diameter

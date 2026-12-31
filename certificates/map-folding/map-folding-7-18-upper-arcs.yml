@@ -6,7 +6,6 @@ lean:
   module: LeapsInBounds.Proofs.MapFoldingArcs
   theorem: LeapsInBounds.Proofs.MapFoldingArcs.upper_7_18
 submitted_by: xgbtxy
-date: 2026-12-14
 notes: >-
   OpenAI Codex (GPT-6) derived and formalized this bound by encoding
   the column creases as two noncrossing matchings. The ordered starts,

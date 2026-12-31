@@ -8,7 +8,6 @@ lean:
 submitted_by:
   github: iFrav
   name: Ruslan Varfolomeev
-date: 2026-12-22
 notes: >-
   Every red-blue colouring of K_35 has a red B_5 or a blue B_12. The proof is a computer-checked
   enumeration of degree histograms with a prefix bound, checked in the Lean kernel, plus short

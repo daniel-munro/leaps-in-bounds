@@ -6,7 +6,6 @@ lean:
   module: LeapsInBounds.Proofs.K362Lower16
   theorem: LeapsInBounds.Proofs.K362Lower16.lower_6_2
 submitted_by: dkrotov
-date: 2026-12-19
 notes: >-
   Developed with OpenAI Codex. A putative covering with at most 15 words
   has a coordinate layer with at most five centers. Explicit isometries

@@ -257,5 +257,4 @@ witness:
   - '0000000001000000000101'
   - '0000000000100000000011'
 submitted_by: daniel-munro
-date: 2026-12-17
 notes: 'The direct sum, whose covering radius is the sum of the parts'' radii, of a code for K2(21,1) <= 122880: Mollard''s construction K(2m+1,1) <= 2^m K(m,1), applied to a 120-word code of length 10 found by simulated annealing: the words (x, x + c, parity of x) for x of length 10 and c in the short code, a union of 120 cosets of a linear code. Run by Claude Opus 5.5; and all of GF(2) (a free coordinate). Combined by Claude Opus 5.5.'

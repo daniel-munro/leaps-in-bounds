@@ -6,7 +6,6 @@ lean:
   module: LeapsInBounds.Proofs.QaryCoveringShellLPQ2N22
   theorem: LeapsInBounds.Proofs.QaryCoveringShellLPQ2N22.lower_2_22_2
 submitted_by: calderaprime
-date: 2026-12-28
 notes: >-
   Lean proof of K2(22, 2) >= 17311 (the published lower bound is 17336; not a
   new result) by linear inequalities on local counts. For a word u let A_i be

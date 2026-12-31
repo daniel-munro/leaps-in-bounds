@@ -6,7 +6,6 @@ lean:
   module: LeapsInBounds.Proofs.MatMulRank22m
   theorem: LeapsInBounds.Proofs.MatMulRank22m.lower_2_2_4
 submitted_by: pinetail-a
-date: 2026-12-11
 source: shitov-2026
 notes: >-
   Certifies R(⟨2,2,4⟩) ≥ 14 (matching Hopcroft and Kerr 1971's upper bound 14; previously proved by Alekseev and Smirnov 2013 and via the general ⟨2,2,m⟩ proof by Shitov 2026).

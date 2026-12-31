@@ -6,7 +6,6 @@ lean:
   module: LeapsInBounds.Proofs.HeilbronnTriangleFour
   theorem: LeapsInBounds.Proofs.HeilbronnTriangleFour.upper
 submitted_by: Deldor14
-date: 2026-12-06
 source: trivial
 notes: >-
   The sharp one-third upper bound is recorded in T. Stead's table.

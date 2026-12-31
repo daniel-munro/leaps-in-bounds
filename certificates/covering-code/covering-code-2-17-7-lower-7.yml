@@ -6,7 +6,6 @@ lean:
   module: LeapsInBounds.Proofs.BinaryCoveringSixWords
   theorem: LeapsInBounds.Proofs.BinaryCoveringSixWords.lower_17_7
 submitted_by: calderaprime
-date: 2026-12-28
 source: cohen-lobstein-sloane-1986
 notes: >-
   Lean proof of K_2(17, 7) >= 7. The general theorem

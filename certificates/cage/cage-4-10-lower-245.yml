@@ -6,7 +6,6 @@ lean:
   module: LeapsInBounds.Proofs.CageEvenTwo
   theorem: LeapsInBounds.Proofs.CageEvenTwo.lower_four_ten
 submitted_by: Deldor14
-date: 2026-12-10
 source: biggs-ito-1980
 notes: >-
   At order 244 the four edges outside each radius-four ball form a

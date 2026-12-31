@@ -9,7 +9,6 @@ witness:
   output_sha256: "f1995eb34e3b758d19e57578d845def6c8b7b833ea580da8a192007d01b41178"
   automorphisms: true
 submitted_by: calderaprime
-date: 2026-12-19
 notes: >-
   The bipartite double cover (the tensor product with K_2) of a 15-regular graph of girth 9 on 2 * 13^5 = 742586
   vertices, so a 15-regular graph on 1485172 vertices. Base graph: the incidence graph of the split Cayley hexagon

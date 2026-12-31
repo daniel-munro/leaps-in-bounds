@@ -6,7 +6,6 @@ lean:
   module: LeapsInBounds.Proofs.BinaryCodeDelsarteTable
   theorem: LeapsInBounds.Proofs.BinaryCodeDelsarteTable.upper_27_10
 submitted_by: Deldor14
-date: 2026-12-09
 source: agrell-vardy-zeger-2001
 notes: >-
   OpenAI Codex used rational Krawtchouk multipliers and the existing

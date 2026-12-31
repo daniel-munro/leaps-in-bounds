@@ -6,7 +6,6 @@ lean:
   module: LeapsInBounds.Proofs.NonOverlappingBlackburn
   theorem: LeapsInBounds.Proofs.NonOverlappingBlackburn.upperBound_28
 submitted_by: pinetail-a
-date: 2026-12-10
 notes: >-
   Formalized with Google Gemini using Simon R. Blackburn's non-asymptotic upper bound
   (arXiv:2611.21913v1, Nov 2026, Section 3) built on NonOverlappingDecomposition,

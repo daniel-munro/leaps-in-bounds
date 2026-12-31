@@ -6,7 +6,6 @@ lean:
   module: LeapsInBounds.Proofs.HeilbronnSquareFour
   theorem: LeapsInBounds.Proofs.HeilbronnSquareFour.upper
 submitted_by: Deldor14
-date: 2026-12-05
 source: trivial
 notes: >-
   The elementary upper bound is listed via M. Goldberg (1972). Ordering

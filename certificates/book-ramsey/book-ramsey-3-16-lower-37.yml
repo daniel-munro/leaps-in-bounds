@@ -6,7 +6,6 @@ witness:
   format: graph6
   data: 'clh\IsRaQWCo?qAP`cGKdd?rA@bA@`oCaGeAPKOPCpOAHa_oHgQWKU@eBScK_YcdOPI^Gg_[{OgcL{CCQFy?DSNAdAiBoUd@|Sg?IFil??'
 submitted_by: laserbear
-date: 2026-12-18
 notes: >-
   OpenAI Codex found this 36-vertex coloring by a GPU tabu search on edge orbits directed by
   laserbear, after laserbear had found a 35-vertex witness in April 2026 without AI

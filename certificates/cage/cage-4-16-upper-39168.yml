@@ -9,7 +9,6 @@ witness:
   output_sha256: "38ab9ae732701568eda7e4e5385223a039ee6ca69f06bcdd4789f53b3cc447d5"
   automorphisms: true
 submitted_by: calderaprime
-date: 2026-12-19
 notes: >-
   The coset graph Cos(G; A, B) of G = PSL(2, 17) x M, where M = C8 : C4 is the group SmallGroup(32, 13), given in the
   generator as a permutation group on 12 points, so |G| = 2448 * 32 = 78336. A = <(a, a')> and B = <(b, b')> are cyclic

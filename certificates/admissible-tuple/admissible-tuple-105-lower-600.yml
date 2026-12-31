@@ -6,7 +6,6 @@ lean:
   module: LeapsInBounds.Proofs.AdmissibleTuple105
   theorem: LeapsInBounds.Proofs.AdmissibleTuple105.lower105
 submitted_by: z2164565329-byte
-date: 2026-12-28
 notes: >-
   OpenAI Codex developed this Lean proof of the Clark and Jarvis lower bound
   while studying the tuples used for bounded gaps between primes. Translate

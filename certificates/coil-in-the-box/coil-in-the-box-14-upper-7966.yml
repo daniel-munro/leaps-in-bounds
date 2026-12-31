@@ -6,7 +6,6 @@ lean:
   module: LeapsInBounds.Proofs.CoilShellILPFourteen
   theorem: LeapsInBounds.Proofs.CoilShellILPFourteen.upper
 submitted_by: weiwenlan
-date: 2026-12-25
 notes: >-
   New bound, found by solving exactly (in rational arithmetic) the
   complement-shell linear program over the cuts already in this repository and

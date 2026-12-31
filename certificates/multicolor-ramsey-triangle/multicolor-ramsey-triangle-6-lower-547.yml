@@ -8,7 +8,6 @@ witness:
 submitted_by:
   github: Hephaestus-Zero
   name: Onur Eşer
-date: 2026-12-12
 notes: >-
   Use the coloring in schur-6-lower-545 on differences between vertices 0 through 545 of K_546. The gaps
   of a triangle satisfy (b-a) + (c-b) = c-a. The base coloring was found by an OpenAI Codex agent (Astra63

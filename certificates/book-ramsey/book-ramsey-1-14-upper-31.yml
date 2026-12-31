@@ -6,7 +6,6 @@ lean:
   module: LeapsInBounds.Proofs.BookTriangleFourteen
   theorem: LeapsInBounds.Proofs.BookTriangleFourteen.upper
 submitted_by: weiwenlan
-date: 2026-12-23
 source: rousseau-sheehan-1978
 notes: >-
   Lean proof of the known bound r(B1, B14) <= 31 (Rousseau and Sheehan 1978;

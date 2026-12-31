@@ -16,7 +16,6 @@ attestation:
     certificates, on top of main at 5ee42dd with this repository's own checkers (check_lean.lean unchanged
     from the commit linked here): verify_certificates.py --dry-run passed 6 of 6 in 110 s.
 submitted_by: calderaprime
-date: 2026-12-20
 source: miller-pineda-2009
 notes: >-
   Lean proof written by Claude (Claude Code), an AI agent, and checked by the Lean kernel. The theorem is the

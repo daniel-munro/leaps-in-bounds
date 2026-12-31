@@ -7,7 +7,6 @@ lean:
   theorem: LeapsInBounds.Proofs.ZarankiewiczSixteen.upper
 submitted_by:
   github: Deldor14
-date: 2026-12-09
 source: nowakowski-1978
 notes: >-
   Use the 15 by 15 bound to control row deletion. At 68 entries all degrees

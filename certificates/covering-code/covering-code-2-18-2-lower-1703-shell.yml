@@ -6,7 +6,6 @@ lean:
   module: LeapsInBounds.Proofs.QaryCoveringShellLPQ2N18R2
   theorem: LeapsInBounds.Proofs.QaryCoveringShellLPQ2N18R2.lower_2_18_2
 submitted_by: calderaprime
-date: 2026-12-29
 notes: >-
   Lean proof of K2(18, 2) >= 1703 (the value of the attested certificate
   covering-code-2-18-2-lower-1703 by calderaprime, 2026-12-28, which is one more

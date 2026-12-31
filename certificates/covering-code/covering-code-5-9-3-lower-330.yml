@@ -6,7 +6,6 @@ lean:
   module: LeapsInBounds.Proofs.QaryCoveringShellLPQ5N9
   theorem: LeapsInBounds.Proofs.QaryCoveringShellLPQ5N9.lower_5_9_3
 submitted_by: calderaprime
-date: 2026-12-28
 notes: >-
   Lean proof of K5(9, 3) >= 330 (the published lower bound is 354; not a new
   result) by linear inequalities on local counts. For a word u let A_i be the

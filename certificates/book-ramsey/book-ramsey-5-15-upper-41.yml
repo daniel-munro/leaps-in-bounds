@@ -6,7 +6,6 @@ lean:
   module: LeapsInBounds.Proofs.BookRamseyMore.DensityM5S15N41
   theorem: LeapsInBounds.Proofs.BookRamseyMore.Flags.upper_5_15
 submitted_by: laserbear
-date: 2026-12-18
 notes: >-
   Use a linear combination of page caps and nonnegative quadratic expressions in counts of
   one-vertex extensions. The proof checks the transitions up to order 6 and the signs of the

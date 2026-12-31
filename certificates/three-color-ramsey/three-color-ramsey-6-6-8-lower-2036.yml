@@ -6,7 +6,6 @@ witness:
   format: edge-coloring
   file: three-color-ramsey-6-6-8-lower-2036.txt.xz
 submitted_by: pinetail-a
-date: 2026-12-27
 notes: >-
   Explicit 3-coloring of K_2035 avoiding K_6, K_6, and K_8. Extended the verified
   circulant K_2020 (three-color-ramsey-6-6-8-lower-2021) by adding 15 orbit-symmetric

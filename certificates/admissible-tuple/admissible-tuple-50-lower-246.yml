@@ -8,7 +8,6 @@ lean:
 submitted_by:
   github: LucaFrancoAtlas
   name: Luca Franco
-date: 2026-12-27
 notes: >-
   Lean proof found, written and checked by a Claude AI agent working in the ATLAS verification framework, and checked
   by the Lean kernel. Translate the set so that its least element is 0. If its diameter were below 246 it would lie

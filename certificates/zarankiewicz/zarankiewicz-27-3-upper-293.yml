@@ -6,7 +6,6 @@ lean:
   url: https://github.com/Aze-Sh/leaps-in-bounds/blob/8547eba3072b8a3b019f294212f1d3168eb58c78/Result27U293.lean
   theorem: square27Upper293
 submitted_by: Aze-Sh
-date: 2026-12-27
 notes: "A cover of the critical neighbourhood packings is combined with bounds for the supports outside the marked neighbourhood. The theorem unfolds the family statement to Mathlib definitions. Cognition Devin assisted with the search and OpenAI Codex refined the argument and formalized the proof."
 attestation:
   by: "OpenAI Codex (local checks for Aze-Sh)"

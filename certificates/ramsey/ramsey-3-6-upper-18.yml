@@ -6,7 +6,6 @@ lean:
   module: LeapsInBounds.Proofs.Ramsey36
   theorem: LeapsInBounds.Proofs.Ramsey36.upper
 submitted_by: Deldor14
-date: 2026-12-05
 notes: >-
   Classical upper bound of Kéry (1964). Adapted with OpenAI Codex from
   Mayank Kejriwal's MIT-licensed Lean proof (small-ramsey-lean, commit

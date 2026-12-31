@@ -6,7 +6,6 @@ lean:
   module: LeapsInBounds.Proofs.CageFiveTwo
   theorem: LeapsInBounds.Proofs.CageFiveTwo.lower_12_5
 submitted_by: calderaprime
-date: 2026-12-27
 source: mghirbi-douglas-2026-12
 notes: >-
   Lean proof written and checked by Claude AI agents (Claude Code), and checked by the Lean kernel. Not a new bound:

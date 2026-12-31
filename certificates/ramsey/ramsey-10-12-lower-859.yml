@@ -6,7 +6,6 @@ witness:
   format: graph6
   file: ramsey-10-12-lower-859.g6
 submitted_by: AlexxRussell
-date: 2026-12-08
 notes: >-
   A graph on 858 vertices (169,561 edges; degrees 43 to 445) with no 10-clique and no independent set of size 12,
   built by Xu-Xie-Radziszowski Construction 1 (xu-xie-radziszowski-2004, DS1 item 2.3.h) with parameters k = 10,

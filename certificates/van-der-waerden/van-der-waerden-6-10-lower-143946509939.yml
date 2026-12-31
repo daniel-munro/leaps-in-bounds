@@ -9,7 +9,6 @@ witness:
   output_sha256: 990b403ffcaa071e5305a60af513910e6cbded8e448c5afcd047414dc3905d9c
   modulus: 1391137
 submitted_by: akfldk1028
-date: 2026-12-22
 notes: >-
   A block of size 121 in which each residue leaves out two of six colors, so that for every color the
   residues leaving it out meet every 10-term progression of Z_121 (found by local search), applied to the

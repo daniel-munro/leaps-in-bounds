@@ -6,7 +6,6 @@ lean:
   module: LeapsInBounds.Proofs.CageSmallExcessBipartite
   theorem: LeapsInBounds.Proofs.CageSmallExcessBipartite.lower_six_ten
 submitted_by: Deldor14
-date: 2026-12-10
 source: biggs-ito-1980
 notes: >-
   At girth ten the Moore order and excesses one and two are impossible.

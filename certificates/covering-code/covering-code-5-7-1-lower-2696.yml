@@ -6,7 +6,6 @@ lean:
   module: LeapsInBounds.Proofs.QaryCoveringShellLPQ5N7R1
   theorem: LeapsInBounds.Proofs.QaryCoveringShellLPQ5N7R1.lower_5_7_1
 submitted_by: calderaprime
-date: 2026-12-29
 notes: >-
   Lean proof of K5(7, 1) >= 2696 (the published lower bound is 2765; not a new
   result) by linear inequalities on local counts. It raises the verified lower

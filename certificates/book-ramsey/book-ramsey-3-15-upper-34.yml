@@ -6,7 +6,6 @@ lean:
   module: LeapsInBounds.Proofs.B315.Upper
   theorem: LeapsInBounds.Proofs.B315.upper34
 submitted_by: dschobel
-date: 2026-12-21
 notes: >-
   Independent Lean proof of the value reported by Christopher Hamilton
   (doi:10.5281/zenodo.25467818, PR #634). The matching lower bound is

@@ -7,7 +7,6 @@ lean:
   theorem: LeapsInBounds.Proofs.ZarankiewiczSeventeen.upper
 submitted_by:
   github: Deldor14
-date: 2026-12-09
 source: nowakowski-1978
 notes: >-
   Use the 16 by 16 bound to show that a 71-entry 16 by 17 rectangle would

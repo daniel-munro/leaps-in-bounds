@@ -17,7 +17,6 @@ attestation:
     con-ron. The run also compared the 166 copied files with their originals, checked the statement against the one here
     by Iff.rfl, and confirmed that the same proof is refused for 7235.
 submitted_by: devofthedark
-date: 2026-12-29
 notes: >-
   With the upper bound 7234 this gives cr(K_28) = 7234. The proof combines two Lean proofs by others. The
   halving-lines project (https://github.com/jiangshengdev/halving-lines-28, by Jiang Sheng and OpenAI Codex) shows that

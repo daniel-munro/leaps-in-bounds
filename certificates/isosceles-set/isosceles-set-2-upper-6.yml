@@ -6,7 +6,6 @@ lean:
   module: LeapsInBounds.Proofs.IsoscelesPlane
   theorem: LeapsInBounds.Proofs.IsoscelesPlane.upper_two
 submitted_by: Deldor14
-date: 2026-12-06
 notes: >-
   Adaptation of Eonwoo Yoo's Lean proof of Kelly's 1947 upper bound, specifically
   OMA.E503R2.ncard_le_six in https://github.com/yooeonwoo/erdos-503-r2-lean

@@ -6,7 +6,6 @@ lean:
   module: LeapsInBounds.Proofs.QaryCoveringGameQ4N8
   theorem: LeapsInBounds.Proofs.QaryCoveringGameQ4N8.lower
 submitted_by: calderaprime
-date: 2026-12-28
 source: haas-halupczok-schlage-puchta-2009
 notes: >-
   Lean proof of K_4(8, 4) >= 12 by the partition-matrix game of Haas,

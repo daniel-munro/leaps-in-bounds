@@ -6,7 +6,6 @@ lean:
   module: LeapsInBounds.Proofs.EquiangularGerzonCorollaries
   theorem: LeapsInBounds.Proofs.EquiangularGerzonCorollaries.upper_three
 submitted_by: Deldor14
-date: 2026-12-05
 source: haantjes-1948
 notes: >-
   Specialization of Gerzon's absolute bound to dimension 3, giving

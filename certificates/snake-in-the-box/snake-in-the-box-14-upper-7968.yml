@@ -6,7 +6,6 @@ lean:
   module: LeapsInBounds.Proofs.SnakeShellLPFourteen
   theorem: LeapsInBounds.Proofs.SnakeShellLPFourteen.upper
 submitted_by: weiwenlan
-date: 2026-12-25
 source: hashimoto-2026-snake-coil
 notes: >-
   Lean proof of s(14) <= 7968, which isn't a new result: it follows from

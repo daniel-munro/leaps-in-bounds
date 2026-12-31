@@ -8,7 +8,6 @@ witness:
 submitted_by:
   github: l4rp7
   name: Shlok Bendkule
-date: 2026-12-09
 notes: >-
   A graph on 806 vertices (162,221 edges; degrees 398 to 406) with no 10-clique and no independent set of size 11,
   improving the certified lower bound of 798 by +9. Built by false-twin cloning a 9-clique Q = {0, 1, 10, 11, 25,

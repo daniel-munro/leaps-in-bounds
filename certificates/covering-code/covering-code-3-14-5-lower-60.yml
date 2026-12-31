@@ -6,7 +6,6 @@ lean:
   module: LeapsInBounds.Proofs.QaryCoveringShellLPQ3N14R5
   theorem: LeapsInBounds.Proofs.QaryCoveringShellLPQ3N14R5.lower_3_14_5
 submitted_by: calderaprime
-date: 2026-12-29
 notes: >-
   Lean proof of K3(14, 5) >= 60 (the published lower bound is 69; not a new
   result) by linear inequalities on local counts. It raises the verified lower

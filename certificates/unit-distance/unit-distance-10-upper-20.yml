@@ -6,7 +6,6 @@ lean:
   module: LeapsInBounds.Proofs.UnitDistanceTen
   theorem: LeapsInBounds.Proofs.UnitDistanceTen.upper
 submitted_by: seshat1789
-date: 2026-12-12
 notes: >-
   The sharp bound recorded by Schade (1993). OpenAI Codex derived and
   formalized a proof using the eight- and nine-point certificates. Deleting

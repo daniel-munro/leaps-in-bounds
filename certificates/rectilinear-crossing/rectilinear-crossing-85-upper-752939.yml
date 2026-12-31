@@ -91,6 +91,5 @@ witness:
     26246336583161,1498580233915
     5370088519937,8685986850160
 submitted_by: pinetail-a
-date: 2026-12-26
 notes: >-
   752939 crossings, 6 fewer than the bound of 752945 listed in Leaps in Bounds. Found by an NVIDIA L4 GPU CUDA C++ 1D full-line-sweep solver (116 parallel replicas, CUB BlockRadixSort, exact 128-bit integer geometry verification, exhaustive 1-pt/2-pt RELOCATE + DROP/SPLIT topology seeding, cyclic SA + T=0 plateau search), written and run by Antigravity. Independently verified with exact O(n^4) Python integer arithmetic and the repository checker.

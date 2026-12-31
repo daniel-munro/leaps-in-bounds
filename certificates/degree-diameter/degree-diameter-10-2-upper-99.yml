@@ -6,7 +6,6 @@ lean:
   module: LeapsInBounds.Proofs.DegreeDiameterSmallDefect
   theorem: LeapsInBounds.Proofs.DegreeDiameterSmallDefect.upper_10_two
 submitted_by: Deldor14
-date: 2026-12-09
 source: erdos-fajtlowicz-hoffman-1980
 notes: >-
   The coupled walk-trace recurrence excludes Moore defect zero at prime

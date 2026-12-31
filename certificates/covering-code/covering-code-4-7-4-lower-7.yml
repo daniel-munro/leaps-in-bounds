@@ -6,7 +6,6 @@ lean:
   module: LeapsInBounds.Proofs.QaryCoveringGame
   theorem: LeapsInBounds.Proofs.QaryCoveringGame.lower_4_7_4
 submitted_by: calderaprime
-date: 2026-12-28
 source: haas-halupczok-schlage-puchta-2009
 notes: >-
   Lean proof of K_4(7, 4) >= 7 by the partition-matrix game of Haas,

@@ -6,7 +6,6 @@ witness:
   format: coloring
   file: van-der-waerden-8-4-lower-11868.txt
 submitted_by: Shelk-dev
-date: 2026-11-28
 notes: >-
   Xu's recursion W(st,k) >= p (W(t,k) - 1) + 1 (xu-2013, Theorem 4) with s = 4, t = 2 and p = 349, from the
   2-coloring of 34 integers in van-der-waerden-2-4-lower-35: the integer 349 q + j gets a color given by the class

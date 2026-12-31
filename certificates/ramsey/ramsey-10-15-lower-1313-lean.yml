@@ -8,7 +8,6 @@ lean:
 submitted_by:
   github: borisalmonacid
   name: Boris Almonacid
-date: 2026-12-31
 notes: >-
   Lean proof of R(10, 15) >= 1313, equal to the attested ramsey-10-15-lower-1313, so the bound
   becomes verified. It first proves R(8, 9) >= 329 in the kernel for the graph of ramsey-8-9-lower-329.g6

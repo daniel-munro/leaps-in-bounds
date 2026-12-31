@@ -6,7 +6,6 @@ lean:
   module: LeapsInBounds.Proofs.MatMulRank22m
   theorem: LeapsInBounds.Proofs.MatMulRank22m.lower_2_2_2
 submitted_by: pinetail-a
-date: 2026-12-11
 source: winograd-1971
 notes: >-
   Certifies R(⟨2,2,2⟩) ≥ 7 (originally proved by Winograd 1971) via the general ⟨2,2,m⟩ lower bound.

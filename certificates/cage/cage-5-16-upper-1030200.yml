@@ -9,7 +9,6 @@ witness:
   output_sha256: "060ed5d6c2d49ba281de9da2d5be7e10ead482f250f286cdc70903bd6142740c"
   automorphisms: true
 submitted_by: bardly123jsbn
-date: 2026-12-19
 notes: >-
   Bipartite Cayley graph of PGL(2, 101), of order 101 * (101^2 - 1) = 1030200, on five icosians of norm 2 reduced
   mod a prime over 101 (an inverse pair and three involutions), 1855368 vertices fewer than the previous record

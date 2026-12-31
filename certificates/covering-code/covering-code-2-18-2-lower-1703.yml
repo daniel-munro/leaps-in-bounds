@@ -25,7 +25,6 @@ attestation:
     its type and axioms. Run on 2026-12-28: passed; build about 24 minutes, registry
     check about 20 minutes, peak memory 6.5 GB.
 submitted_by: calderaprime
-date: 2026-12-28
 notes: >-
   Lean proof of K2(18, 2) >= 1703, one more than the published lower bound
   1702 (Zhang 1991): a new bound. The proof modules take 11.5 MB, over the

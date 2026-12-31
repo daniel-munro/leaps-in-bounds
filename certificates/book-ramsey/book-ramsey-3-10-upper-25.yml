@@ -19,7 +19,6 @@ attestation:
     on type. The replay took 79241 seconds. The raw output is in
     replays/author-result.json at the evidence commit.
 submitted_by: Anchen0823
-date: 2026-12-14
 source: xu-2026-book-ramsey
 notes: >-
   Review.bookUpper expands UpperBound 3 10 25 and HasBook into Mathlib

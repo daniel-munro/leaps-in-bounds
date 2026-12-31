@@ -6,7 +6,6 @@ lean:
   module: LeapsInBounds.Proofs.SnakeEdgeLP
   theorem: LeapsInBounds.Proofs.SnakeEdgeLP.snake_12_upper
 submitted_by: weiwenlan
-date: 2026-12-25
 notes: >-
   New bound, from a linear program over the shell sizes and the edges between
   shells, as for coils in LeapsInBounds.Proofs.CoilEdgeLP, adapted to snakes.

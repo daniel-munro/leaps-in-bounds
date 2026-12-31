@@ -16,7 +16,6 @@ attestation:
     of 1,514 declarations. The replay log excerpt is at
     https://github.com/moro-no-kimi/leaps-in-bounds/blob/268e83e1714711756f07e2bfd49faf07be8f18fe/a25-replay/replay-log.txt
 submitted_by: moro-no-kimi
-date: 2026-12-19
 notes: >-
   A25.upper53 has exactly the type LeapsInBounds.BinaryCode.UpperBound 25 12 53.
   The proof takes 54 words from any counterexample and replaces one coordinate

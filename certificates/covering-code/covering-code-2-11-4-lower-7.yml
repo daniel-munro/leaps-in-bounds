@@ -6,7 +6,6 @@ lean:
   module: LeapsInBounds.Proofs.BinaryCoveringSixWords
   theorem: LeapsInBounds.Proofs.BinaryCoveringSixWords.lower_11_4
 submitted_by: calderaprime
-date: 2026-12-28
 source: cohen-lobstein-sloane-1986
 notes: >-
   Lean proof of K_2(11, 4) >= 7. The general theorem

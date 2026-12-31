@@ -6,7 +6,6 @@ lean:
   module: LeapsInBounds.Proofs.QaryCoveringShellLPQ4N9R3
   theorem: LeapsInBounds.Proofs.QaryCoveringShellLPQ4N9R3.lower_4_9_3
 submitted_by: calderaprime
-date: 2026-12-29
 notes: >-
   Lean proof of K4(9, 3) >= 109 (the published lower bound is 116; not a new
   result) by linear inequalities on local counts. It raises the verified lower

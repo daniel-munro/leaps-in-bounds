@@ -23,6 +23,5 @@ witness:
     10101110111000110
     11110000111100001
 submitted_by: pinetail-a
-date: 2026-12-10
 notes: >-
   Improves the lower bound z(17; 4) >= 176 (zarankiewicz-17-4-lower-176) by +1 to 177. Constructed as a Z_4-invariant bordered block-circulant matrix (4x4 blocks of 4x4 circulants plus 1 fixed border row and column, 73 orbit variables) via penalized simulated annealing on K_{4,4} excess; row and column weights are 9, 10, or 11 (total 177 ones) with no 4x4 all-ones submatrix. Discovered with Google Gemini.

@@ -6,7 +6,6 @@ lean:
   module: LeapsInBounds.Proofs.RamseyMultiplicityThree
   theorem: LeapsInBounds.Proofs.RamseyMultiplicityThree.lower
 submitted_by: xgbtxy
-date: 2026-12-15
 source: goodman-1959
 notes: >-
   OpenAI Codex (GPT-6) formalized Goodman's lower bound by summing

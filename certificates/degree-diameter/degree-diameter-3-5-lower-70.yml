@@ -6,7 +6,6 @@ witness:
   format: sparse6
   file: degree-diameter-3-5-lower-70.s6
 submitted_by: daniel-munro
-date: 2026-11-14
 source: afygraph
 notes: >-
   A graph on 70 vertices with maximum degree 3 and diameter 5, downloaded as

@@ -6,7 +6,6 @@ witness:
   format: sparse6
   file: cage-6-9-upper-5600.s6
 submitted_by: arhancanli
-date: 2026-11-08
 notes: >-
   A 6-regular graph of girth 9 on 5600 vertices: a cyclic lift (block circulant) of K_7 over Z_800. Vertex (u, a),
   u in 0..6 and a in Z_800, is vertex u*800 + a; each edge uv of K_7 with voltage x joins (u, a) to (v, a + x mod 800).

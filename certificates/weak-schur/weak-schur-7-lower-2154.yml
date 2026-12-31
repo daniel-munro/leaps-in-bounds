@@ -6,7 +6,6 @@ witness:
   format: coloring
   file: weak-schur-7-lower-2154.txt
 submitted_by: arhancanli
-date: 2026-11-08
 notes: >-
   A weak Schur partition of [1, 2154] into 7 sets: Rowley's first construction (rowley-2020, Theorem 1:
   WS(k+1) >= 4 S(k) + 2) applied to Adam McKenna's partition of [1, 538] into 6 sum-free sets ("The sixth Schur

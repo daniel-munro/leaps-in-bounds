@@ -6,7 +6,6 @@ lean:
   module: LeapsInBounds.Proofs.QaryCoveringShellLPQ2N18
   theorem: LeapsInBounds.Proofs.QaryCoveringShellLPQ2N18.lower_2_18_2
 submitted_by: calderaprime
-date: 2026-12-28
 notes: >-
   Lean proof of K2(18, 2) >= 1702 (equal to the published lower bound 1702; not
   a new result) by linear inequalities on local counts. For a word u let A_i be

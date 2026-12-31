@@ -6,7 +6,6 @@ lean:
   module: LeapsInBounds.Proofs.BinaryCodePuncturedPacking
   theorem: LeapsInBounds.Proofs.BinaryCodePuncturedPacking.upper_8_4
 submitted_by: Deldor14
-date: 2026-12-05
 source: best-et-al-1976
 notes: >-
   Formalized with Codex using the classical sphere-packing argument. Deleting

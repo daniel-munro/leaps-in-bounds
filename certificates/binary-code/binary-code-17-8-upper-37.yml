@@ -6,7 +6,6 @@ lean:
   module: LeapsInBounds.Proofs.BinaryCodeConstantWeightPlotkin
   theorem: LeapsInBounds.Proofs.BinaryCodeConstantWeightPlotkin.upper_17_8
 submitted_by: Deldor14
-date: 2026-12-09
 source: best-et-al-1976
 notes: >-
   Certifies the historical bound 37 of Best et al. Counting column ones

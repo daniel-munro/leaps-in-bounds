@@ -9,7 +9,6 @@ witness:
     A: [[1, 0, 0, 2080], [1, 1, 445, 746]]
     T: [1, 309, 586, 2080]
 submitted_by: calderaprime
-date: 2026-12-30
 notes: >-
   An arc-transitive coset graph of PSL(2,2081), given by 2x2 matrices modulo 2081 up to scalars. X = [1,0;0,2080] and
   Y = [1,1;445,746] generate a subgroup A isomorphic to S4, of order 24; T = [1,309;586,2080] is an involution, and A

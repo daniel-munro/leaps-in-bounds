@@ -137,5 +137,4 @@ witness:
   - '000000001000000000101'
   - '000000000100000000011'
 submitted_by: daniel-munro
-date: 2026-12-17
 notes: 'Mollard''s construction K(2m+1,1) <= 2^m K(m,1), applied to a 120-word code of length 10 found by simulated annealing: the words (x, x + c, parity of x) for x of length 10 and c in the short code, a union of 120 cosets of a linear code. Run by Claude Opus 5.5.'

@@ -7,7 +7,6 @@ lean:
   theorem: LeapsInBounds.Proofs.ZarankiewiczEight.upper
 submitted_by:
   github: Deldor14
-date: 2026-12-09
 source: guy-1967
 notes: >-
   Count column pairs after deleting one column to show that 25 ones would

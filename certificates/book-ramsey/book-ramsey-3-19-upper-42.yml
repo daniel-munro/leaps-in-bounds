@@ -6,7 +6,6 @@ lean:
   module: LeapsInBounds.Proofs.BookRamseyB3.Upper42
   theorem: LeapsInBounds.Proofs.BookRamseyB3.Series.upper19
 submitted_by: laserbear
-date: 2026-12-18
 notes: >-
   For order 42, the sum of degrees on an ordinary red triangle with two pages on each edge
   is at most 40. Use a cubic positive semidefinite kernel and transfer edge charges to

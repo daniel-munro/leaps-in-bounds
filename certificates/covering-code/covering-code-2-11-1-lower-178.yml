@@ -6,7 +6,6 @@ lean:
   module: LeapsInBounds.Proofs.QaryCoveringShellLPQ2N11R1
   theorem: LeapsInBounds.Proofs.QaryCoveringShellLPQ2N11R1.lower_2_11_1
 submitted_by: calderaprime
-date: 2026-12-29
 notes: >-
   Lean proof of K2(11, 1) >= 178 (the published lower bound is 180; not a new
   result) by linear inequalities on local counts. It raises the verified lower

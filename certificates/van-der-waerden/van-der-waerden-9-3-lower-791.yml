@@ -6,7 +6,6 @@ witness:
   format: coloring
   file: van-der-waerden-9-3-lower-791.txt
 submitted_by: Gusanidas
-date: 2026-12-10
 notes: >-
   A 9-coloring of 790 consecutive integers with no monochromatic 3-term arithmetic progression, improving
   W(9,3) >= 764 (van-der-waerden-9-3-lower-764) by 27. It does not start from an earlier certificate. Work modulo

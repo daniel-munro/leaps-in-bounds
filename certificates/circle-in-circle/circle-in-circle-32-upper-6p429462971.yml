@@ -38,6 +38,5 @@ witness:
     0.99999999999120123701, -5.33657831884136052144
     3.53123936185082446146, -4.11955544793010683354
 submitted_by: DreamingOfClouds
-date: 2026-12-07
 source: packomania-cci
 notes: 'The best known packing, with the coordinates from Packomania (https://www.packomania.com/cci/txt/cci32.txt, retrieved 2026-12-07, 12 decimal places, for circles of radius 0.155533985423 in a unit circle); the literature data credits this packing to Graham, Lubachevsky, Nurmela and Östergård (1998) (graham-et-al-1998). The centers were divided by that radius exactly, scaled by 2/d (1 + 10^-14), where d is the smallest distance between them, and rounded to 20 decimal places. The radius 6.429462971 is the value recorded in the literature data, Packomania''s ratio rounded up to 9 decimals; this witness''s largest center norm plus 1 is below it. Checked in exact rational arithmetic (every center within 6.429462971 - 1 of the origin, every pair at least 2 apart) by a separate script and by this family''s checker. Converted by Claude Opus 5.5, an AI agent.'

@@ -6,7 +6,6 @@ lean:
   module: LeapsInBounds.Proofs.CoilShellLPFourteen
   theorem: LeapsInBounds.Proofs.CoilShellLPFourteen.upper
 submitted_by: weiwenlan
-date: 2026-12-24
 source: byrnes-harley-spinu-2026
 notes: >-
   Lean proof of the known bound c(14) <= 7978 (Byrnes, Harley and Spinu 2026;

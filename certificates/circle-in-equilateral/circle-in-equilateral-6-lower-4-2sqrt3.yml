@@ -6,5 +6,4 @@ lean:
   module: LeapsInBounds.Proofs.CircleInTriangleBasic
   theorem: LeapsInBounds.Proofs.CircleInTriangleBasic.lower_six
 submitted_by: daniel-munro
-date: 2026-11-01
 notes: Follows from the bound for 5 circles.

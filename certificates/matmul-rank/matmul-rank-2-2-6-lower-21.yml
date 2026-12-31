@@ -6,7 +6,6 @@ lean:
   module: LeapsInBounds.Proofs.MatMulRank22m
   theorem: LeapsInBounds.Proofs.MatMulRank22m.lower_2_2_6
 submitted_by: pinetail-a
-date: 2026-12-11
 source: shitov-2026
 notes: >-
   Certifies R(⟨2,2,6⟩) ≥ 21 (matching Hopcroft and Kerr 1971's upper bound 21; proved for all m by Shitov 2026).

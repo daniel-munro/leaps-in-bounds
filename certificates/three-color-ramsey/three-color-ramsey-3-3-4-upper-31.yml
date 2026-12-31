@@ -6,7 +6,6 @@ lean:
   module: LeapsInBounds.Proofs.ThreeColorUpper31
   theorem: LeapsInBounds.Proofs.ThreeColorRamseyRecurrence.upper31
 submitted_by: MinfengZhu
-date: 2026-12-26
 notes: >-
   OpenAI Codex produced this formal proof by searching for integer
   flag inequalities and checking finite classifications in Lean.

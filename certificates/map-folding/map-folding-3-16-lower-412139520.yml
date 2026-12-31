@@ -6,7 +6,6 @@ lean:
   module: LeapsInBounds.Proofs.MapFoldingExtensionThreeByFive
   theorem: LeapsInBounds.Proofs.MapFoldingExtension.lower_3_16
 submitted_by: Tessera868
-date: 2026-12-23
 notes: >-
   Developed with ChatGPT Dot (GPT-6.2 Astra ultra). Starting from the
   existing Lean-verified exact 3 × 5 count of 201240, insert a copy

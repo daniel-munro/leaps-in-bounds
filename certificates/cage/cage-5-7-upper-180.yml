@@ -6,7 +6,6 @@ witness:
   format: sparse6
   file: cage-5-7-upper-180.s6.xz
 submitted_by: daniel-munro
-date: 2026-11-11
 notes: >-
   A cyclic voltage lift of the complete graph K_6 over Z_30: vertex (u,a), u in 0..5 and a in Z_30, is vertex
   u*30 + a, and a base edge uv with voltage x joins (u,a) and (v,a+x mod 30). The voltages were found by a

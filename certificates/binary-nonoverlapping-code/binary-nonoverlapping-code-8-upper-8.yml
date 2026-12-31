@@ -6,7 +6,6 @@ lean:
   module: LeapsInBounds.Proofs.NonOverlappingEight
   theorem: LeapsInBounds.Proofs.NonOverlappingEight.upper
 submitted_by: Deldor14
-date: 2026-12-09
 source: chee-kiah-purkayastha-wang-2012
 notes: >-
   Formalized with OpenAI Codex. A eight-coloring of the compatibility graph

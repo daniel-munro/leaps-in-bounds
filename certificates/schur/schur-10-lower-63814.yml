@@ -6,7 +6,6 @@ witness:
   format: coloring
   file: schur-10-lower-63814.txt
 submitted_by: flound1129
-date: 2026-12-31
 notes: >-
   63814 = 3 * 19790 + 4445 - 1. One more level of the symmetric tower on schur-9-lower-19789, built the same way,
   with N = 63815, M = 19790, u = 3 and r = 4445. Of the 17 multipliers a/b (a, b at most 5) that we sampled at

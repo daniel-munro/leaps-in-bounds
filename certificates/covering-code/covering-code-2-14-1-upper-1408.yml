@@ -1414,6 +1414,5 @@ witness:
     11111111111110
     11111111111111
 submitted_by: tenache
-date: 2026-12-25
 source: ostergard-weakley-1999
 notes: 'The 704-word code of covering-code-2-13-1 (Östergård and Weakley 1999, Section 4), with each word extended by 0 and by 1, since K(n+1,R) <= 2K(n,R) (their Remark 1), which notes that 1408 was already the best known bound. Built and checked by Claude Opus 5.5, an AI agent.'

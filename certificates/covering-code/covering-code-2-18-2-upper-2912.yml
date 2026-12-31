@@ -195,5 +195,4 @@ witness:
 submitted_by:
   github: Jallocates
   name: Jason Pantano
-date: '2026-12-27'
 notes: Found by AI agent (Antigravity) via a novel blockwise [7,4,3] Hamming-coset decomposition C = Union_{a=0..7} (A_a x P_a) subset F_2^{11} x F_2^7 (k=4 linear subspace {0^{11}} x [7,4,3] of size 16, 182 coset seeds -> 2912 codewords, beating the 1998 Ostergard-Kaikkonen record 2944 by 32 words), discovered via L1-cached focused simulated annealing + PAWS (M_A=183 -> 2928 in 3.98s) followed by warm-start remove-and-repair chaining (M_A=183 -> 182 -> 2912 in 0.19s).

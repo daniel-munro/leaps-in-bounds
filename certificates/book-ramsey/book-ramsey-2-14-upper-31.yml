@@ -21,7 +21,6 @@ attestation:
     and Quot.sound. The serial version is Check.lean in the same directory. The
     proof exceeds the repository size limit and takes several hours to check.
 submitted_by: laserbear
-date: 2026-12-19
 notes: >-
   The theorem states the upper bound using only Mathlib definitions. An example
   in the same file proves its equivalence to LeapsInBounds.BookRamsey.UpperBound

@@ -6,7 +6,6 @@ lean:
   module: LeapsInBounds.Proofs.QaryCoveringShellLPQ2N13
   theorem: LeapsInBounds.Proofs.QaryCoveringShellLPQ2N13.lower_2_13_3
 submitted_by: calderaprime
-date: 2026-12-28
 notes: >-
   Lean proof of K2(13, 3) >= 26 (the published lower bound is 28; not a new
   result) by linear inequalities on local counts. For a word u let A_i be the

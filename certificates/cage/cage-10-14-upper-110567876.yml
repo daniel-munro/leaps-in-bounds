@@ -9,7 +9,6 @@ witness:
     A: [[0, 1, 1253, 0], [1, 62, 939, 5]]
     T: [1, 473, 1095, 1878]
 submitted_by: calderaprime
-date: 2026-12-30
 notes: >-
   An arc-transitive coset graph of PGL(2,1879), given by 2x2 matrices modulo 1879 up to scalars. X = [0,1;1253,0] and
   Y = [1,62;939,5] generate a subgroup A isomorphic to A5, of order 60; T = [1,473;1095,1878] is an involution, and A

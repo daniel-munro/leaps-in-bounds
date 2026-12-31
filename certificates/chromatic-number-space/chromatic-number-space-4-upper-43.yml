@@ -6,7 +6,6 @@ lean:
   module: LeapsInBounds.Proofs.ChromaticNumberFour43
   theorem: LeapsInBounds.Proofs.ChromaticNumberFour43.upper
 submitted_by: Deldor14
-date: 2026-12-10
 source: ivanov-glushkova-2026
 notes: >-
   Formalizes a 43-color lattice construction after Ivanov and Glushkova,

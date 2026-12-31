@@ -6,7 +6,6 @@ lean:
   module: LeapsInBounds.Proofs.TernaryCoveringHigherRadius
   theorem: LeapsInBounds.Proofs.TernaryCoveringHigherRadius.lower_13_3
 submitted_by: Deldor14
-date: 2026-12-10
 source: habsieger-1996
 notes: >-
   Formalized with OpenAI Codex. Habsieger reported this lower bound in

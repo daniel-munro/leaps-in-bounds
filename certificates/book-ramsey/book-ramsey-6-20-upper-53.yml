@@ -6,7 +6,6 @@ lean:
   module: LeapsInBounds.Proofs.BookRamseyMore.DensityM6S20N53
   theorem: LeapsInBounds.Proofs.BookRamseyMore.Flags.upper_6_20
 submitted_by: laserbear
-date: 2026-12-18
 notes: >-
   Combine page caps with nonnegative quadratic expressions in counts of one-vertex
   extensions of induced subgraphs. The proof checks the extension tables and the integer

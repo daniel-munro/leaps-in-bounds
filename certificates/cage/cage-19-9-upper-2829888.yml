@@ -9,7 +9,6 @@ witness:
   output_sha256: "4722dfd0bb4b315f3ee96003e5247a2ab3e566f4e420d06660978bda13d74677"
   automorphisms: true
 submitted_by: calderaprime
-date: 2026-12-30
 notes: >-
   Excision at girth 9, with a parity fix for odd degree, of a class-cycle graph on the split Cayley hexagon H(17).
   Base: the incidence graph of H(17) on the points opposite a point and the lines opposite a line through it (Van

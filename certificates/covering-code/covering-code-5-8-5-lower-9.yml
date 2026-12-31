@@ -6,7 +6,6 @@ lean:
   module: LeapsInBounds.Proofs.QaryCoveringGreedy
   theorem: LeapsInBounds.Proofs.QaryCoveringGreedy.lower_5_8_5
 submitted_by: calderaprime
-date: 2026-12-28
 notes: >-
   Lean proof of K_5(8, 5) >= 9, above the sphere-covering / excess value and
   below the published bound. Module QaryCoveringGreedy (written for this

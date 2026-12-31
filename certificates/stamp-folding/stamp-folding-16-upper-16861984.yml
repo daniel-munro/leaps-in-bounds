@@ -6,7 +6,6 @@ lean:
   module: LeapsInBounds.Proofs.StampFoldingSixteen
   theorem: LeapsInBounds.Proofs.StampFoldingSixteen.upper_sixteen
 submitted_by: weiwenlan
-date: 2026-12-23
 source: lunnon-1968
 notes: >-
   Follows the n = 15 proof by Deldor14, which extends the gap-insertion

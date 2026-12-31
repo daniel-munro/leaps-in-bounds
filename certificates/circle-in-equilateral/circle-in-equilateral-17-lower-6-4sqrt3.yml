@@ -6,7 +6,6 @@ lean:
   module: LeapsInBounds.Proofs.CircleInTriangleSeventeen
   theorem: T17.lower
 submitted_by: seshat1789
-date: 2026-12-12
 notes: >-
   OpenAI Codex derived a lower proof matching the 1993 construction.
   Normalize a hypothetical improvement to 17 separated points. After

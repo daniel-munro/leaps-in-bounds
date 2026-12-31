@@ -6,7 +6,6 @@ lean:
   module: LeapsInBounds.Proofs.ChromaticNumberFive132
   theorem: LeapsInBounds.Proofs.ChromaticNumberFive132.upper
 submitted_by: Deldor14
-date: 2026-12-10
 source: ivanov-glushkova-2026
 notes: >-
   Formalizes a 132-color construction after Ivanov and Glushkova,

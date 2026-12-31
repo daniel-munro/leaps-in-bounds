@@ -6,7 +6,6 @@ lean:
   module: LeapsInBounds.Proofs.BookTriangleSeventeen
   theorem: LeapsInBounds.Proofs.BookTriangleSeventeen.upper
 submitted_by: weiwenlan
-date: 2026-12-23
 source: rousseau-sheehan-1978
 notes: >-
   Lean proof of the known bound r(B1, B17) <= 37 (Rousseau and Sheehan 1978;

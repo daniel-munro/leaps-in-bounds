@@ -9,7 +9,6 @@ witness:
   output_sha256: "571ced3e2655d1e6e9059aee3c13bf29eab64ddb224a579adb53fff74d479deb"
   automorphisms: true
 submitted_by: calderaprime
-date: 2026-12-22
 notes: >-
   An arc-transitive coset graph in PGL(2,191), given by 2x2 matrices modulo 191 up to scalars. X = [0,1;82,0] and
   Y = [1,1;190,0] satisfy X^2 = Y^3 = (XY)^5 = 1 and generate a subgroup A isomorphic to A5, of order 60;

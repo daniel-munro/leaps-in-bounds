@@ -25,6 +25,5 @@ witness:
   - [1, 15, -14, 16, -17, 18, -19, -20, 21, -3, 2, 5, -4, 6, 7, 8, -9, -10, 11, 13, 12, 22]
   - [1, -7, -6, -19, 18, -20, 21, 12, 13, 14, 15, -17, 16, 9, 8, -10, 11, 2, -3, -4, 5, 22]
 submitted_by: daniel-munro
-date: 2026-12-04
 source: laaksonen-ostergard-2016
 notes: Laaksonen and Östergård's (21, 81920, 3) code (arXiv:1604.06022v1), extended by a parity bit. Their group acts on 42 coordinates, the 21 of a word and their complements, so its two generators are signed permutations of the 21 coordinates, here with the parity coordinate complemented when an odd number of coordinates are; the seeds are the first 21 coordinates of their 16 orbit representatives, with a parity bit.

@@ -6,7 +6,6 @@ witness:
   format: coloring
   file: weak-schur-12-lower-836658.txt.xz
 submitted_by: calderaprime
-date: 2026-12-31
 notes: >-
   836658 = 4 * 209164 + 2. Rowley's construction WS(k+1) >= 4 S(k) + 2 (arXiv:2011.11292; template of
   width 4 with b = 2 as in Theorem 3.1 and Theorem 3.17 of Ageron et al., arXiv:2112.03175) applied to

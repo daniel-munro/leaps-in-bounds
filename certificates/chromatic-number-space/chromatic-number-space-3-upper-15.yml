@@ -6,7 +6,6 @@ lean:
   module: LeapsInBounds.Proofs.CoulsonFifteen
   theorem: LeapsInBounds.Proofs.CoulsonFifteen.upper
 submitted_by: Deldor14
-date: 2026-12-10
 source: coulson-2002
 notes: >-
   Formalizes Coulson's lattice coloring (Discrete Mathematics 256, section 5).

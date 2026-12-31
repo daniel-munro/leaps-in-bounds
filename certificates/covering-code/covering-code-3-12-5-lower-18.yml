@@ -6,7 +6,6 @@ lean:
   module: LeapsInBounds.Proofs.TernaryCoveringVanWee
   theorem: LeapsInBounds.Proofs.TernaryCoveringVanWee.lower_12_5
 submitted_by: Deldor14
-date: 2026-12-10
 notes: >
   Certifies the lower bound reported in G. Kéri’s tables of ternary covering codes, where the registry gives no original attribution.
   An integer excess inequality counts inward neighbours and uses the

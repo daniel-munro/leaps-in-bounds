@@ -8,7 +8,6 @@ lean:
 submitted_by:
   github: StartupBros
   name: Will Mitchell
-date: 2026-12-16
 notes: >-
   Proves R(9, 11) >= 622 via an explicit 621-vertex (9, 11)-Ramsey graph (86,696 red edges,
   degrees 43..315, |Aut| = 1, exact omega = 8 and alpha = 10) constructed by the Twin-Partition

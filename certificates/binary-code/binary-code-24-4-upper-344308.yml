@@ -6,7 +6,6 @@ lean:
   module: LeapsInBounds.Proofs.BinaryCodeJohnson24
   theorem: LeapsInBounds.Proofs.BinaryCodeJohnson24.upper
 submitted_by: Deldor14
-date: 2026-12-06
 source: johnson-1971
 notes: >-
   Formalized with OpenAI Codex using Johnson's punctured packing bound.

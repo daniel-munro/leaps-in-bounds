@@ -6,7 +6,6 @@ lean:
   module: LeapsInBounds.Proofs.QaryCoveringPairs
   theorem: LeapsInBounds.Proofs.QaryCoveringPairs.lower_10_4
 submitted_by: calderaprime
-date: 2026-12-28
 source: cohen-lobstein-sloane-1986
 notes: >-
   Lean proof of the known bound K_2(10, 4) >= 4, the lower half of K_2(2R+2,

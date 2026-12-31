@@ -8,7 +8,6 @@ witness:
   output: sparse6
   output_sha256: "a316bf784522ff54e1c38a5b7afb517099b89cbde387213ade1bf76acaae82d7"
 submitted_by: akfldk1028
-date: 2026-12-22
 notes: >-
   A 12-regular graph of girth 10 on 351372 vertices. Start from the 12-regular graph of girth 11 on 354253 vertices
   printed by the generator of the certificate cage-12-11-upper-354253 (an excision of the incidence graph of H(11)), which

@@ -6,7 +6,6 @@ lean:
   module: LeapsInBounds.Proofs.BookRamseyCountParity
   theorem: LeapsInBounds.Proofs.BookRamseyCountParity.upper_2_3
 submitted_by: weiwenlan
-date: 2026-12-25
 source: clancy-1977
 notes: >-
   Lean proof of the known bound r(B2, B3) <= 11 (it isn't a new result). It is

@@ -6,7 +6,6 @@ lean:
   module: LeapsInBounds.Proofs.ZarankiewiczUpperDGH
   theorem: LeapsInBounds.Proofs.ZarankiewiczUpperDGH.upper_18_4_204
 submitted_by: Tessera868
-date: 2026-12-24
 notes: >-
   Improves the previously verified upper bound 205 to 204. Extends the
   existing Roman / recursive asymmetric neighborhood-load proof by using

@@ -6,7 +6,6 @@ witness:
   format: steps
   file: minimum-overlap-upper-1653076173370175382888207482794721over4340435655181457470724711775207424.txt.xz
 submitted_by: himin397
-date: 2026-12-12
 notes: >-
   A step function with 6848 equal steps and heights over 2^50, found by sequential linear programming starting
   from QUANTÆGIS's 6848-step function (the certificate for 0.380854896856520233): at each step the overlaps at the

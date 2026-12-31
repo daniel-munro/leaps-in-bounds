@@ -6,7 +6,6 @@ witness:
   format: coloring
   file: van-der-waerden-10-3-lower-951.txt
 submitted_by: johnbaur8
-date: 2026-12-15
 notes: >-
   I used OpenAI Codex to find this coloring with GPU scoring, local search
   and SAT solving. I aligned four shorter colorings, kept the shared groups

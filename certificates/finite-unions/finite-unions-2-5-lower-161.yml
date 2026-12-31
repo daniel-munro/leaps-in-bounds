@@ -9,7 +9,6 @@ witness:
 submitted_by:
   github: borisalmonacid
   name: Boris Almonacid
-date: 2026-12-29
 notes: >-
   Colors each subset of a 160-element set by the color of its size in a Schur coloring of 1, ..., 160 with
   5 colors: Exoo's partition, the witness of the certificate schur-5-lower-160 here. Two disjoint subsets of

@@ -8,7 +8,6 @@ witness:
 submitted_by:
   github: karabou1
   name: Adam Karabatakis
-date: 2026-12-24
 notes: >-
   Explicit three-coloring of K_6866. Applied two four-copy constructions to the 714 vertices of PR
   #683. Searched for extra vertices using row and column shifts of the layer pattern

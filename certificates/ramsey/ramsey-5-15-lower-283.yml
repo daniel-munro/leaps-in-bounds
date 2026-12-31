@@ -6,7 +6,6 @@ witness:
   format: graph6
   file: ramsey-5-15-lower-283.g6
 submitted_by: arhancanli
-date: 2026-11-08
 notes: >-
   A circulant graph on 282 vertices with no 5-clique and no independent set of size 15: vertices 0 to 281, with i and
   j adjacent when min(|i-j|, 282-|i-j|) is one of 2, 6, 8, 9, 10, 13, 14, 21, 29, 30, 32, 33, 36, 39, 44, 45, 47, 52,

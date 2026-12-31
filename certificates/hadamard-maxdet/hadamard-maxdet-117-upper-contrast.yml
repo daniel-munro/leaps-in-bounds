@@ -8,7 +8,6 @@ lean:
 submitted_by:
   github: nbcctwya
   name: Junwei Gan
-date: 2026-12-29
 notes: >-
   A minimum-cost error row forces Gram excess at least 576, up from 464
   in PR #1017. This refines Manas Agarwal's projection by accounting for

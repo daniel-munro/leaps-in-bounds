@@ -6,7 +6,6 @@ lean:
   module: LeapsInBounds.Proofs.CoveringDesignTight
   theorem: LeapsInBounds.Proofs.CoveringDesignTight.lower_11_5_3
 submitted_by: edwares
-date: 2026-12-22
 notes: >-
   Apply the point-deletion theorem from PR #621 to C(10,4,2) ≥ 9. The
   ceiling of 11 × 9 / 5 is 20. OpenAI ChatGPT and Codex formalized the

@@ -8,7 +8,6 @@ lean:
 submitted_by:
   github: borisalmonacid
   name: Boris Almonacid
-date: 2026-12-31
 source: trivial
 notes: >-
   Lean proof written by an AI agent (Claude Opus 5.5). By Fubini (Mathlib's integral_convolution), the autoconvolution of an admissible f has integral (∫ f)^2 = 1, and it vanishes outside [-1/2, 1/2], an interval of length 1, so it is at least 1 somewhere. #print axioms gives only propext,

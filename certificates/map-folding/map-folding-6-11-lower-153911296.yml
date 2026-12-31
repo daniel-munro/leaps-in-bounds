@@ -6,7 +6,6 @@ lean:
   module: LeapsInBounds.Proofs.MapFoldingExtensionFourByFour
   theorem: LeapsInBounds.Proofs.MapFoldingExtension.lower_6_11
 submitted_by: Tessera868
-date: 2026-12-23
 notes: >-
   Developed with ChatGPT Dot (GPT-6.2 Astra ultra). Starting from the
   existing Lean-verified exact 4 × 4 count of 300608, insert a copy

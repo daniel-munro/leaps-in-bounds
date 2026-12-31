@@ -6,7 +6,6 @@ lean:
   module: LeapsInBounds.Proofs.SnakeHuang
   theorem: LeapsInBounds.Proofs.SnakeHuang.upper_twelve
 submitted_by: ramuza0113-sketch
-date: 2026-12-07
 source: taylor-2026
 notes: >-
   Formalized in Lean 4 via Huang's induced-subgraph degree theorem: any induced

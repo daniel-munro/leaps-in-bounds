@@ -8,7 +8,6 @@ witness:
 submitted_by:
   github: l4rp7
   name: Shlok Bendkule
-date: 2026-12-09
 notes: >-
   A graph on 966 vertices (175,191 edges; degrees 95 to 503) with no 10-clique and no independent set of size 14,
   improving the certified lower bound of 798 by +169. Built via Xu-Xie-Radziszowski Construction 1 (k = 10, p = 5,

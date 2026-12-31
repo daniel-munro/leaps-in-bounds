@@ -6,7 +6,6 @@ lean:
   module: LeapsInBounds.Proofs.DegreeDiameterThreeAllDegrees
   theorem: LeapsInBounds.Proofs.DegreeDiameterThreeAllDegrees.upper_twelve
 submitted_by: Deldor14
-date: 2026-12-10
 source: bannai-ito-1981
 notes: >-
   The full diameter-three theorem excludes both Moore orders and defect

@@ -6,7 +6,6 @@ lean:
   module: LeapsInBounds.Proofs.SuperpermutationFour
   theorem: LeapsInBounds.Proofs.SuperpermutationFour.lower_four
 submitted_by: Deldor14
-date: 2026-12-09
 source: anonymous-2011
 notes: >-
   Extends the rotation lower bound in SuperpermutationRotations. In a word

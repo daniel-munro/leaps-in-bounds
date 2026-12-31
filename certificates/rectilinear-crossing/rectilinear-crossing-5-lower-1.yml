@@ -6,7 +6,6 @@ lean:
   module: LeapsInBounds.Proofs.RectilinearCrossingFive
   theorem: LeapsInBounds.Proofs.RectilinearCrossingFive.lower
 submitted_by: Deldor14
-date: 2026-12-05
 source: trivial
 notes: >-
   The elementary bound is listed via Brodsky, Durocher and Gethner. Each

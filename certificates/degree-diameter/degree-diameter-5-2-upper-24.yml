@@ -6,7 +6,6 @@ lean:
   module: LeapsInBounds.Proofs.DegreeDiameterFiveTwo
   theorem: LeapsInBounds.Proofs.DegreeDiameterFiveTwo.upper
 submitted_by: Deldor14
-date: 2026-12-09
 source: elspasgraphs
 notes: >-
   Completes the checked 24-vertex construction. The radius-two ball forces

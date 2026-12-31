@@ -7,7 +7,6 @@ witness:
   blocks: [44]
   data: '03302222033011132201111110223311033022022330'
 submitted_by: flound1129
-date: 2026-12-21
 notes: >-
   Colors each subset of a 44-element set by the color of its size in a Schur coloring of 1, ..., 44. The
   coloring is the witness of the certificate schur-4-lower-44 here, found by daniel-munro by SAT search.

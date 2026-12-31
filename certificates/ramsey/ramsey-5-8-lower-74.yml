@@ -6,7 +6,6 @@ witness:
   format: graph6
   file: ramsey-5-8-lower-74.g6
 submitted_by: daniel-munro
-date: 2026-11-11
 notes: >-
   A circulant graph on 73 vertices (clique number 4, independence number 7): the cyclotomic circulant on Z73 with x ~
   y when x - y is in 5^0H, 5^1H, 5^3H, where H is the subgroup of the 6th powers mod 73, of index 6 in the

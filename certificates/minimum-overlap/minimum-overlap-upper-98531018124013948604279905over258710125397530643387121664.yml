@@ -6,7 +6,6 @@ witness:
   format: steps
   file: minimum-overlap-upper-98531018124013948604279905over258710125397530643387121664.txt.xz
 submitted_by: daniel-munro
-date: 2026-12-11
 source: quantaegis-2026
 notes: >-
   QUANTÆGIS's step function with 6848 equal steps and heights over 2^40, from construction.json in

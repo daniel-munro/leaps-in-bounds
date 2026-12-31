@@ -9,7 +9,6 @@ witness:
   output_sha256: "7ec938891e0d7d0bb84cfa5fe6d1aaf740fb9b17d75770e5ea0729e1817b8a76"
   automorphisms: true
 submitted_by: calderaprime
-date: 2026-12-18
 notes: >-
   The bipartite double cover of a Cayley graph of the Frobenius group Z_6869 x| Z_101 (order 693769, product
   (x, y)(u, v) = (x + u mod 101, y r^u + v mod 6869) with r = 3877 of order 101 mod 6869), that is, the Cayley graph

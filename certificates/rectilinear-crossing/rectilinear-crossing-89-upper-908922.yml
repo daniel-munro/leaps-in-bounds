@@ -95,7 +95,6 @@ witness:
     24146701220,90820481470
     18704351911,109847323835
 submitted_by: pinetail-a
-date: 2026-12-11
 notes: >-
   Found with Gemini using a C++20 1D arrangement ray-sweep search
   (exact O(n^2) Lovasz-Vesztergombi crossing updates with __int128

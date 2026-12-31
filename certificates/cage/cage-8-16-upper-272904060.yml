@@ -9,7 +9,6 @@ witness:
     A: [[0, 1, 802, 0], [1, 462, 992, 9]]
     T: [1, 1093, 326, 1870]
 submitted_by: calderaprime
-date: 2026-12-30
 notes: >-
   An arc-transitive coset graph of PGL(2,1871), given by 2x2 matrices modulo 1871 up to scalars. X = [0,1;802,0] and Y
   = [1,462;992,9] generate a subgroup A isomorphic to S4, of order 24; T = [1,1093;326,1870] is an involution, and A

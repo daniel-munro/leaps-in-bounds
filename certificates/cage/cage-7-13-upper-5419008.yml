@@ -9,7 +9,6 @@ witness:
   output_sha256: "337b1f18914a0be4bde5f6f578b006d3c89f3f4ea8c2cd4c44e297e0149831cf"
   automorphisms: true
 submitted_by: calderaprime
-date: 2026-12-19
 notes: >-
   An SL(2, 7)-equivariant edge switch of the (7, 14)-graph of certificate cage-7-14-upper-5419008. That graph is the
   coset graph X = Cos(G; A, B) of G = SL(2, 7) x PSL(2, 7) x SL(2, 7) (order 18966528) for cyclic subgroups A, B of

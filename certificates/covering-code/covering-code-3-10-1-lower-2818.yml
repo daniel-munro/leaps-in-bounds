@@ -6,7 +6,6 @@ lean:
   module: LeapsInBounds.Proofs.TernaryCoveringTenMatches
   theorem: LeapsInBounds.Proofs.TernaryCoveringTenMatches.lower_10_1
 submitted_by: Deldor14
-date: 2026-12-10
 notes: >
   Formalizes a lower bound of L. Habsieger (1994). Applying radial
   weights to the covering inequalities on four-coordinate prefixes forces

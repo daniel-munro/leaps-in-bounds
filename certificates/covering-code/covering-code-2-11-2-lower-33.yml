@@ -6,7 +6,6 @@ lean:
   module: LeapsInBounds.Proofs.QaryCoveringShellLPQ2N11
   theorem: LeapsInBounds.Proofs.QaryCoveringShellLPQ2N11.lower_2_11_2
 submitted_by: calderaprime
-date: 2026-12-28
 notes: >-
   Lean proof of K2(11, 2) >= 33 (the published lower bound is 37; not a new
   result) by linear inequalities on local counts. For a word u let A_i be the

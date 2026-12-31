@@ -8,7 +8,6 @@ lean:
 submitted_by:
   github: hamiltoneyeinc
   name: Christopher Hamilton
-date: 2026-12-20
 notes: >-
   Pure-kernel algebraic Lean 4 proof (zero SAT search, zero sorry, standard axioms
   [propext, Classical.choice, Quot.sound]) establishing R(B_6, B_12) <= 37, tightening the

@@ -6,7 +6,6 @@ lean:
   module: LeapsInBounds.Proofs.BookRamseyMore.GapFour
   theorem: LeapsInBounds.Proofs.BookRamseyMore.upper_9_13
 submitted_by: laserbear
-date: 2026-12-18
 notes: >-
   A degree and page-deficit identity followed by a parity obstruction gives an upper bound
   of 4s - 7 for B_(s-4) versus B_s for every s at least 5 other than 70. The proof also

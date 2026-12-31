@@ -6,7 +6,6 @@ witness:
   format: coloring
   file: weak-schur-14-lower-9083243.txt.xz
 submitted_by: flound1129
-date: 2026-12-31
 notes: >-
   9083243 = 459 * 19789 + 92. The weak Schur template of width 459 found by Claude for calderaprime in
   weak-schur-11-lower-250247, applied to schur-9-lower-19789. A direct corollary of known results, not a new

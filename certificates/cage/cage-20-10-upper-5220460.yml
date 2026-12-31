@@ -12,7 +12,6 @@ submitted_by:
   github: MinfengZhu
   name: Minfeng Zhu
   affiliation: ZJUVAI
-date: 2026-12-26
 notes: >-
   Adapted the hexagon and encoding routines of calderaprime's cage-18-11-upper-3016986. Excise all
   6860 lines of the elliptic section b=1e of H(19). On each generic line pair consecutive projective

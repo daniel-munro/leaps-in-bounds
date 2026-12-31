@@ -6,7 +6,6 @@ lean:
   module: LeapsInBounds.Proofs.VanDerWaerden23
   theorem: LeapsInBounds.Proofs.VanDerWaerden23.upper
 submitted_by: Deldor14
-date: 2026-12-05
 notes: >-
   Codex adapted xor2k's cert23 decision tree from Left to Solve PR 54237 to
   the registry statement. Each leaf exhibits a monochromatic triple.

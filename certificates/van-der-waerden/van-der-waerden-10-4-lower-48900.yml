@@ -6,7 +6,6 @@ witness:
   format: coloring
   file: van-der-waerden-10-4-lower-48900.txt.xz
 submitted_by: Shelk-dev
-date: 2026-11-28
 notes: >-
   A product of width 5 from the 6-coloring of 9778 integers in van-der-waerden-6-4-lower-9779. The 10 colors
   correspond to the 10 three-element subsets of Z_5; the integer 5 q + j gets a color whose subset contains j,

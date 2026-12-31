@@ -9,7 +9,6 @@ witness:
   output_sha256: "dbbcc55263b063511e4b9636d412a0301e493b667c5c4fc2d4134366b773bae2"
   automorphisms: true
 submitted_by: calderaprime
-date: 2026-12-19
 notes: >-
   Cayley graph of the six icosahedral involutions phi j +- k, phi i +- j, i +- phi k (icosians of norm 2 + phi,
   phi = (1 + sqrt 5)/2) reduced modulo the composite ideal P11 * P19 of Z[phi], P11 = (11, phi - 4),

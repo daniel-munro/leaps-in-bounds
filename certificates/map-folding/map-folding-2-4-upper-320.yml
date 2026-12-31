@@ -6,7 +6,6 @@ lean:
   module: LeapsInBounds.Proofs.MapFoldingSmall
   theorem: LeapsInBounds.Proofs.MapFoldingSmall.upper_2_4
 submitted_by: gimdusun384-ops
-date: 2026-12-04
 notes: >-
   Developed with OpenAI Codex. Lean counts distinct assignments of heights
   to labeled cells, checking each same-side crease pair as soon as its

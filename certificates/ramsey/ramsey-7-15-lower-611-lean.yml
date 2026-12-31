@@ -8,7 +8,6 @@ lean:
 submitted_by:
   github: StartupBros
   name: Will Mitchell
-date: 2026-12-18
 notes: >-
   Pure-kernel Lean 4.36.0 proof of R(7, 15) >= 611 (LeapsInBounds.Ramsey.LowerBound 7 15 611),
   formally proving symmetry, irreflexivity, and forbidden-clique exclusions (omega(G_610) < 7

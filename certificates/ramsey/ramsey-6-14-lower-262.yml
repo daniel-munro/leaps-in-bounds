@@ -6,7 +6,6 @@ witness:
   format: graph6
   file: ramsey-6-14-lower-262.g6
 submitted_by: daniel-munro
-date: 2026-11-11
 notes: >-
   A circulant graph on 261 vertices (clique number 5, independence number 12): the complement of the circulant on
   Z261 with x ~ y when x - y is in the orbit of one of 1, 6, 18, 29, 87 under multiplication by 4 and -1 mod 261.

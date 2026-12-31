@@ -6,7 +6,6 @@ lean:
   module: LeapsInBounds.Proofs.TammesThree
   theorem: LeapsInBounds.Proofs.TammesThree.upper
 submitted_by: Deldor14
-date: 2026-12-05
 source: fejes-toth-1943
 notes: >-
   The angular triangle inequality through the antipode of one vector bounds

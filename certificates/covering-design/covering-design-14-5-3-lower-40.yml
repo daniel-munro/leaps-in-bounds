@@ -8,7 +8,6 @@ lean:
 submitted_by:
   github: lostden
   name: Manas Agarwal
-date: 2026-12-28
 notes: >-
   Each of the blocks through a point of degree 13 gives a line after that point is removed. Counting repeated triples on these lines and reducing their multiplicities modulo three rules out 39 blocks.
   OpenAI Codex found the argument and formalized it in Lean for Manas Agarwal.

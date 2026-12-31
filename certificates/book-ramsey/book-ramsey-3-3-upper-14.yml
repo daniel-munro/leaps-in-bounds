@@ -6,7 +6,6 @@ lean:
   module: LeapsInBounds.Proofs.BookRamsey33
   theorem: LeapsInBounds.Proofs.BookRamsey33.upper
 submitted_by: Deldor14
-date: 2026-12-05
 notes: >-
   Codex formalized the upper bound of Rousseau and Sheehan (1978) using the
   project's Goodman triangle identity and book-counting lemmas. At each vertex

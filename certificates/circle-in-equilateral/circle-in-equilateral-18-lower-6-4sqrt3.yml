@@ -8,7 +8,6 @@ lean:
 submitted_by:
   github: borisalmonacid
   name: Boris Almonacid
-date: 2026-12-30
 notes: >-
   Removing disks from a packing leaves a packing in the same triangle, so
   s(n) is nondecreasing in n. The Lean proof keeps the first 17 centers of a

@@ -6,7 +6,6 @@ witness:
   format: graph6
   file: ramsey-4-11-lower-103.g6
 submitted_by: AlexxRussell
-date: 2026-12-08
 notes: >-
   A non-circulant graph on 102 vertices (1,583 edges, degrees 27 to 34; 3,568 non-edges, complement degrees 67 to 74)
   with no 4-clique and no independent set of size 11, improving Exoo and Tatarevic's 2015 bound R(4,11) >= 102 (DS1

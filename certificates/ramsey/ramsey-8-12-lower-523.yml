@@ -6,7 +6,6 @@ witness:
   format: graph6
   file: ramsey-8-12-lower-523.g6
 submitted_by: arhancanli
-date: 2026-11-08
 notes: >-
   A graph on 522 vertices with no 8-clique and no independent set of size 12. It grew from the 510-vertex graph for
   R(8,12) >= 511 in google-research/ramsey_number_bounds (improved_bounds), in three steps: to 511 vertices with

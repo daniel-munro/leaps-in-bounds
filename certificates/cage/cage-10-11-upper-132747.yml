@@ -8,7 +8,6 @@ witness:
   output: sparse6
   output_sha256: "ea7c996f37b62df8e8e9e9f24687267aa00dd1de3dea1230ad09191d87914f29"
 submitted_by: calderaprime
-date: 2026-12-23
 notes: >-
   Excision of the incidence graph of the split Cayley hexagon H(9), which is 10-regular of girth 12 on 132,860 vertices;
   the program builds it itself. Delete 113 pairwise opposite lines of H(9) and join the 10 points of each deleted line

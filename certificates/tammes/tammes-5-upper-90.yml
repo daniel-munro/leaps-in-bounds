@@ -6,7 +6,6 @@ lean:
   module: LeapsInBounds.Proofs.TammesOrthoplex
   theorem: LeapsInBounds.Proofs.TammesOrthoplex.upper
 submitted_by: Deldor14
-date: 2026-12-05
 source: tammes-1930
 notes: >-
   Any five vectors in real dimension three are affinely dependent. If all

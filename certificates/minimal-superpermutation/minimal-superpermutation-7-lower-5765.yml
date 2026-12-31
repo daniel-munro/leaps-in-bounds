@@ -6,7 +6,6 @@ lean:
   module: LeapsInBounds.Proofs.SuperpermutationRotations
   theorem: LeapsInBounds.Proofs.SuperpermutationRotations.lower_7
 submitted_by: Deldor14
-date: 2026-12-06
 source: ashlock-tillotson-1993
 notes: >-
   Formalized with OpenAI Codex. Selected occurrences of distinct permutations

@@ -9,7 +9,6 @@ witness:
   output_sha256: "991568c8cbff1edd9bc4885a49f6b86ccee7b2805a2b26e14a9d30afa211a049"
   automorphisms: true
 submitted_by: calderaprime
-date: 2026-12-21
 notes: >-
   A Cayley graph of H = (F64 : C9) x (C7 : C4), of order 16128. F64 = F2[x]/(x^6 + x^3 + 1), where x has order 9 and acts on
   F64 by multiplication, and the generator of C4 inverts C7. The connection set consists of the four elements (v, m, i, e)

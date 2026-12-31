@@ -6,7 +6,6 @@ lean:
   module: LeapsInBounds.Proofs.NonOverlappingShiftBounds
   theorem: LeapsInBounds.Proofs.WordShift.upper_32
 submitted_by: waydelyle
-date: 2026-12-29
 notes: >-
   A second application of Blackburn's local inequality, shifting
   the central pairs by three, uses two more tail diagonals. A joint

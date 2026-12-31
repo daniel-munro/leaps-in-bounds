@@ -6,7 +6,6 @@ lean:
   module: LeapsInBounds.Proofs.BusyBeaverOnes2Upper
   theorem: LeapsInBounds.Proofs.BusyBeaverOnes2Upper.upper
 submitted_by: weiwenlan
-date: 2026-12-23
 source: rado-1962
 notes: >-
   Lean proof of the classical bound Sigma(2) <= 4 (Rado 1962, p. 884; it isn't

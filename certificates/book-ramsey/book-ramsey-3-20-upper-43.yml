@@ -6,7 +6,6 @@ lean:
   module: LeapsInBounds.Proofs.BookRamseyB3.BookTwenty
   theorem: LeapsInBounds.Proofs.BookRamseyB3.At43.upper20
 submitted_by: laserbear
-date: 2026-12-18
 notes: >-
   The red complete bipartite graph with two parts of size 21 gives the matching lower bound.
   Five integer tables for a cubic sum of squares force an ordinary red triangle with three

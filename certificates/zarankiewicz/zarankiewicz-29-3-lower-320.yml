@@ -35,7 +35,6 @@ witness:
     00000110011000001011001101001
     00000110011000010100110010110
 submitted_by: waydelyle
-date: 2026-12-29
 notes: >-
   Constructed by deleting row 6 (weight 10) and column 0 (weight 11, with
   intersection entry 1) from the verified 30 x 30 K_{3,3}-free binary matrix

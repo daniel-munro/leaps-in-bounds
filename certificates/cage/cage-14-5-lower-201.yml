@@ -6,7 +6,6 @@ lean:
   module: LeapsInBounds.Proofs.CageFiveMore
   theorem: LeapsInBounds.Proofs.CageFiveMore.lower_14_5
 submitted_by: calderaprime
-date: 2026-12-27
 notes: >-
   New bound, as far as we know: the best earlier one was 200, from the exclusion of excess 2 by N. Mghirbi and S.
   Douglas (mghirbi-douglas-2026-12). Found, proved in Lean and checked by Claude AI agents (Claude Code), and checked

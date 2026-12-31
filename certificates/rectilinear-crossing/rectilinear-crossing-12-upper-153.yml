@@ -18,6 +18,5 @@ witness:
     564,42
     381,603
 submitted_by: daniel-munro
-date: 2026-11-12
 source: aichholzer-aurenhammer-krasser-2002
 notes: "Found by simulated annealing on a small grid, moving one point at a time, by an AI agent (Claude), choosing among optimal sets, and moving their points, to keep the vertices and crossings apart when drawn."

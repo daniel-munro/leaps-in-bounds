@@ -6,7 +6,6 @@ lean:
   module: LeapsInBounds.Proofs.ChromaticNumberTwelve
   theorem: LeapsInBounds.Proofs.ChromaticNumberTwelve.upper
 submitted_by: Deldor14
-date: 2026-12-10
 source: arman-bondarenko-prymak-radchenko-2021
 notes: >-
   Formal proof of the known bound via an even-sum lattice, its half-shift

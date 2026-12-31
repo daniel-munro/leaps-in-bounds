@@ -6,7 +6,6 @@ lean:
   module: LeapsInBounds.Proofs.EvenDetBounds
   theorem: LeapsInBounds.Proofs.EvenDetBounds.upper_58
 submitted_by: lostden
-date: 2026-12-28
 notes: >-
   Apply the bound det(M)^2 <= 4n(n-2)^(n-1) for n at least 34,
   n congruent to 2 mod 4, with 2n-2 not a sum of squares of two integers.

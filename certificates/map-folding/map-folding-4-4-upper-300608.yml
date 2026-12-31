@@ -6,7 +6,6 @@ lean:
   module: LeapsInBounds.Proofs.MapFoldingParallel.FourByFour
   theorem: LeapsInBounds.Proofs.MapFoldingParallel.FourByFour.upper_4_4
 submitted_by: gimdusun384-ops
-date: 2026-12-04
 notes: >-
   Developed with OpenAI Codex from the preceding map-folding study.
   The proof computes the exact cardinality by relative-rank insertion,

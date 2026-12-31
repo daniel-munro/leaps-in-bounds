@@ -6,7 +6,6 @@ lean:
   module: LeapsInBounds.Proofs.SquarePackingFifteen
   theorem: LeapsInBounds.Proofs.SquarePackingFifteen.lower_fifteen
 submitted_by: Deldor14
-date: 2026-12-09
 source: ejc-ds7-1998
 notes: >-
   Friedman's 14 unavoidable points in a square of side 4. The coordinate

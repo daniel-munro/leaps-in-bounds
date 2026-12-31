@@ -6,7 +6,6 @@ lean:
   module: LeapsInBounds.Proofs.MapFoldingBandFallback
   theorem: LeapsInBounds.Proofs.BoundaryBand.Fallback.lower_7_9
 submitted_by: Tessera868
-date: 2026-12-24
 notes: >-
   AI-assisted (ChatGPT Dot, GPT-6.2 Astra ultra).
   The arbitrary-width rooted boundary-band construction, normalized cyclic

@@ -8,7 +8,6 @@ witness:
   output: sparse6
   output_sha256: "f9aa5fed3e2556d9b3200434d7b9ab3fa0622ec3ab0a5b61eda8670be973fe9a"
 submitted_by: calderaprime
-date: 2026-12-18
 notes: >-
   A 11-regular graph of girth 10 on 312984 vertices: Hashimoto's 11-regular induced subgraph H_1(11) of the split Cayley hexagon H(11) (Theorem 3.1, lambda = 1, 313874 vertices, girth 12 as an induced subgraph of H(11)),
   after 445 of Hashimoto's bipartite edge-bijection splices (hashimoto-2026-cages, Theorem 4.1(c)) instead of one.

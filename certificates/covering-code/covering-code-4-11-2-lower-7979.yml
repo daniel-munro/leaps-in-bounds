@@ -6,7 +6,6 @@ lean:
   module: LeapsInBounds.Proofs.QaryCoveringShellLPQ4N11
   theorem: LeapsInBounds.Proofs.QaryCoveringShellLPQ4N11.lower_4_11_2
 submitted_by: calderaprime
-date: 2026-12-28
 notes: >-
   Lean proof of K4(11, 2) >= 7979 (the published lower bound is 8072; not a new
   result) by linear inequalities on local counts. For a word u let A_i be the

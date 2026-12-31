@@ -6,7 +6,6 @@ lean:
   module: LeapsInBounds.Proofs.QaryCoveringShellLPQ2N16
   theorem: LeapsInBounds.Proofs.QaryCoveringShellLPQ2N16.lower_2_16_5
 submitted_by: calderaprime
-date: 2026-12-28
 notes: >-
   Lean proof of K2(16, 5) >= 12 (the published lower bound is 14; not a new
   result) by linear inequalities on local counts. For a word u let A_i be the

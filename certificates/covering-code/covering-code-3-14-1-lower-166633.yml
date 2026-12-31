@@ -6,7 +6,6 @@ lean:
   module: LeapsInBounds.Proofs.TernaryCoveringParityExcess14
   theorem: LeapsInBounds.Proofs.TernaryCoveringParityExcess14.lower_14_1
 submitted_by: cyanseek
-date: 2026-12-31
 notes: >-
   Found and formalized with OpenAI Codex. We refine the neighbouring
   excess argument for 166611 by applying parity in the second shell.

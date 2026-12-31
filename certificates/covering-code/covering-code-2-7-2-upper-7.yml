@@ -13,5 +13,4 @@ witness:
     1110110
     1101001
 submitted_by: daniel-munro
-date: 2026-12-17
 notes: 'Found by simulated annealing on the codewords (pick an uncovered word, move a random codeword into its ball, Metropolis on the number of uncovered words), run by Claude Opus 5.5.'

@@ -8,7 +8,6 @@ witness:
 submitted_by:
   github: iFrav
   name: Ruslan Varfolomeev
-date: 2026-12-23
 notes: >-
   A graph on 55 vertices with 660 edges. The ends of every edge have at most 9 common neighbours,
   and the ends of every non-edge at most 17 common non-neighbours. Found by tabu search over the

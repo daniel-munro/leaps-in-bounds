@@ -35,5 +35,4 @@ witness:
     10001110000001000011001001100
     10100010011011010110000001000
 submitted_by: himin397
-date: 2026-12-08
 notes: "Found by Claude Opus 5.5. Adding a row and a column to the 28 x 28 circulant matrix of zarankiewicz-28-3-lower-308, each with 4 1s, the most that create no 3 x 3 submatrix of 1s (by exhaustive search), gives 316 1s. Simulated annealing from that matrix, flipping one entry at a time with a penalty for each 3 x 3 submatrix of 1s at temperatures between 0.05 and 0.25, reached 318 in each of 4 runs of 2 x 10^8 flips."

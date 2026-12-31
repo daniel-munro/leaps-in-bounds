@@ -6,7 +6,6 @@ lean:
   url: https://github.com/ethan-keller/moser-worm-improved-bounds/blob/9a3394130fe4f7b1df6ffdeffda16601795d9ce4/MoserWorm/LowerBound/Main.lean
   theorem: MoserWorm.lower_bound
 submitted_by: daniel-munro
-date: 2026-11-28
 source: keller-2026
 notes: >-
   Ethan Keller's Lean 4 proof (Apache-2.0; Lean v4.33.1) that every convex universal cover of unit arcs, with

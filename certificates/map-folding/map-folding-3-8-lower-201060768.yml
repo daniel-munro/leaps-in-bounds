@@ -8,7 +8,6 @@ witness:
   output: stacks
   output_sha256: d2f4d531bf0dcc380327f7f68b5ba8ee5f6d3e7d345b35d144a035d8f1b44aaf
 submitted_by: himin397
-date: 2026-12-11
 source: lunnon-irvine-2017
 notes: >-
   A generator that prints every folding of the 3 x 8 map, cells numbered row by row in base 36, one stack per

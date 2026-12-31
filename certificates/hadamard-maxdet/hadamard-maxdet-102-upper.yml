@@ -6,6 +6,5 @@ lean:
   module: LeapsInBounds.Proofs.HadamardMaxdetUpper
   theorem: LeapsInBounds.Proofs.HadamardMaxdetUpper.upper_102
 submitted_by: pinetail-a
-date: 2026-12-27
 source: ehlich-1964a
 notes: "Ehlich-Wojtas bound (1964) |det M| <= (2n - 2)(n - 2)^((n - 2)/2) for n = 102 ≡ 2 (mod 4), proved via row-parity partition, Fischer's inequality, and the unified spectral bound. Pure-kernel Lean 4 formalization (no native_decide), built with AI agent Antigravity."

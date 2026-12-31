@@ -13,5 +13,4 @@ witness:
     00110010010
     01100110011
 submitted_by: daniel-munro
-date: 2026-12-17
 notes: 'Found by simulated annealing on the codewords (moves replace a codeword by one that covers a word not yet covered; the cost is the number of words not covered), run by Claude Opus 5.5.'

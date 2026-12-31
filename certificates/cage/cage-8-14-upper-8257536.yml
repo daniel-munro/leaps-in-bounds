@@ -9,7 +9,6 @@ witness:
   output_sha256: "c406420f7f017965015affee5f9e9a690dfdc2007b9336368a31e707e4f13579"
   automorphisms: true
 submitted_by: calderaprime
-date: 2026-12-22
 notes: >-
   An 8-regular graph of girth 14 that is a regular cover of a vertex-transitive graph B on 126 vertices (504 edges, girth 6,
   group of automorphisms of order 7056 with vertex stabiliser C2^3 : C7) with covering group M, a 2-group of order 2^16 = 65536.
