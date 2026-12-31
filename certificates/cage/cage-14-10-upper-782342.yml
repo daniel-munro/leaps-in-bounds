@@ -1,0 +1,34 @@
+constant: cage-14-10
+bound: upper
+value: 782342
+kind: witness
+witness:
+  format: generator
+  file: cage-14-10-upper-782342.py
+  output: sparse6
+  output_sha256: "debb25ed098f8d88d156f87bbd69201ed814f5084e320d5eb0acd82919afb0b9"
+  automorphisms: true
+submitted_by:
+  github: nbcctwya
+  name: Junwei Gan
+date: 2026-12-31
+notes: >-
+  OpenAI Codex agents directed by Junwei Gan adapted ZeeLin Gopt's
+  construction in PR 1156, retaining its ten intercepts, affine
+  pairings, coordinate maps and sparse6 writer. Extend the pole
+  technique of our PR 1147 to the new graph. Detach the last
+  horizontal line, the 14 points on it and the other lines through
+  them. Compute distances between the 2366 boundary points in the
+  residual graph. Test fourteen subgroups of the translation group
+  and keep nine full pencils of ports from the shear by 1+i.
+  A joint search on directions 8, 9 and 10 gives 13, 13 and 12
+  additional ports. Retain the central shift. Replace each of the
+  155 selected lines by joining its common point to its port and
+  matching the other points at residual distance at least nine.
+  Require distance at least eight between ports in one pencil
+  and six between ports in different pencils. Omit point 4 on
+  the central line. Join that line to leaf 1 of its pencil and
+  pair off the remaining twelve leaf lines. Check distance at
+  least seven between outer points of paired lines and at least
+  six from leaf 1 to all ports. The order is
+  804468 - 21970 - 155 - 1 = 782342.

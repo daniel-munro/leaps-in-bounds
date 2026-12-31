@@ -1,0 +1,36 @@
+constant: cage-12-10
+bound: upper
+value: 339538
+kind: witness
+witness:
+  format: generator
+  file: cage-12-10-upper-339538.py
+  output: sparse6
+  output_sha256: "05510b108acfb906530d4159153a471f0b22544feaa9d88325391b32eb58a4cd"
+  automorphisms: true
+submitted_by:
+  github: nbcctwya
+  name: Junwei Gan
+date: 2026-12-31
+notes: >-
+  Found by OpenAI Codex with parallel agents directed by Junwei Gan
+  (Alark). We extend the construction of yangyuwen-bri in PRs 1124
+  and 1153. The Hermitian chart and sparse6 writer follow PRs 1124
+  and 1125, with neighbour pairings as in Exoo et al.
+  (arXiv:2511.07247) and symmetries as in PR 877.
+  Keep the packing of 12 affine orbits of 1210 lines each.
+  We changed the matchings on these lines and the 121 horizontal
+  lines of slope zero by a tabu search on 351760 constraints.
+  These include forbidden triples and distance tests on the zero
+  intercept leaves at the pole. Replace the central line by a
+  perfect matching, separating the 12 pencils into six components.
+  On every pencil choose a transversal through zero, joining it to
+  the centre. Within each of the 11 leaves pair the remaining
+  points by reflection about the transversal point.
+  A search over directions and centre pairings checks residual
+  distances of at least nine within a reflected pair, eight between
+  selected ports of one pencil, and seven between selected ports of
+  paired pencils. Distinct boundary points are at distance at least
+  five in the residual graph. The two automorphisms, a central
+  translation and a scaling, generate a group of order 110.
+  The order is 354312 - 14520 - 121 - 1 - 132 = 339538.

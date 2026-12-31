@@ -1,0 +1,38 @@
+constant: cage-18-10
+bound: upper
+value: 2933368
+kind: witness
+witness:
+  format: generator
+  file: cage-18-10-upper-2933368.py
+  output: sparse6
+  output_sha256: "a5e2c19acca7d9513d0b92daa057df7a35fba2ba6650303d1d5c2e935ee2b7e9"
+  automorphisms: true
+submitted_by:
+  github: nbcctwya
+  name: Junwei Gan
+date: 2026-12-31
+notes: >-
+  Found by OpenAI Codex with parallel agents directed by Junwei Gan
+  (Alark). We extend our PR 1147 on H(17), using the Hermitian
+  chart and writer adapted from yangyuwen-bri in PR 1125, matchings
+  as in Exoo et al. (arXiv:2511.07247) and orbits as in PR 877.
+  Keep the same packing of 18 affine orbits of 4624 lines each.
+  A joint search over affine and horizontal matchings first
+  provided a feasible table with 14 pencils. With that table
+  fixed, we allowed a different transversal through zero for
+  each of the 18 pencils, retaining scaling and central
+  translations. We can now replace all 306 noncentral lines
+  through the points of the central line. In each pencil join
+  the centre to its transversal, then reflect the remaining
+  points in each leaf about the chosen transversal point.
+  Also replace the central line by a matching of its 18
+  points, separating the pencils into nine components.
+  Require residual distances of at least nine within a reflected
+  pair, eight between selected ports of one pencil and seven
+  between selected ports of paired pencils. These tests use
+  intersections of closed balls in the residual graph. Distinct
+  boundary points are at distance at least five there. A cycle
+  with two residual segments therefore has length at least ten.
+  The two automorphisms generate a group of order 272.
+  The order is 3017196 - 83232 - 289 - 1 - 306 = 2933368.
