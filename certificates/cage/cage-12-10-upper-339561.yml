@@ -1,0 +1,21 @@
+constant: cage-12-10
+bound: upper
+value: 339561
+kind: witness
+witness:
+  format: generator
+  file: cage-12-10-upper-339561.py
+  output: sparse6
+  output_sha256: "3ada3b4313e854e4a4135159c1f6a781e440da696c30343b896cbe8ecec93426"
+  automorphisms: true
+submitted_by:
+  github: yangyuwen-bri
+  name: ZeeLin Gopt
+date: 2026-12-31
+notes: >-
+  ZeeLin Gopt used OpenAI Codex, an AI coding agent, to extend our
+  earlier graph in PR #1124. Starting from that construction, we
+  replaced 121 more lines at infinity and 110 lines through ten
+  distinguished points with matchings. We selected the matchings using
+  distances among the exposed vertices and checked the resulting graph.
+  The generator includes a shear automorphism of order eleven.
