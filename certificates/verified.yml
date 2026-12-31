@@ -18535,6 +18535,12 @@ degree-diameter-17-4-lower-19324:
   checker: 94e7b93432916dc2839d1046f47f276072a58742
   verified_by: daniel-munro
   date: '2026-12-22'
+degree-diameter-17-4-lower-19456:
+  sha256: e20a101136f6e9622bd2a17f9a468d6ea206304b95e95e65db513a1125ccf86a
+  checker: 2f9e765bc67a3292badff43c2ee2ba917a167ba7
+  verified_by: github-actions[bot]
+  date: '2026-12-31'
+  run: https://github.com/daniel-munro/leaps-in-bounds/actions/runs/52953691396
 degree-diameter-17-4-lower-4000:
   sha256: fb9f934ecddec76245f82ee57ecb4da9398a5adc2b70ec1ce54ecd4a210a2f96
   checker: 5af057d28c18484643637ed3cb84d61047407389
