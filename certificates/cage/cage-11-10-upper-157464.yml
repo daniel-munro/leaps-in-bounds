@@ -1,0 +1,22 @@
+constant: cage-11-10
+bound: upper
+value: 157464
+kind: witness
+witness:
+  format: generator
+  file: cage-11-10-upper-157464.py
+  output: sparse6
+  output_sha256: "cce5ed624030efe83c8071cfe3b790dd51c13e5073b761f038e2390e96977915"
+  automorphisms: true
+submitted_by:
+  github: yangyuwen-bri
+  name: RadarAI
+date: 2026-12-31
+notes: >-
+  RadarAI developed the graph using OpenAI Codex, an AI coding agent.
+  We read the project notes on cages before searching. We used four
+  copies of the 9-regular graph we submitted in PR #1110, and joined
+  consecutive copies cyclically. The perfect matchings encode the
+  shore and complementary digits of each vertex label in alternating
+  coordinates. Two constant offsets prevent short cycles around the
+  four layers. The seven translations give 72 vertex orbits.
