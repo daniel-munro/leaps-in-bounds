@@ -29451,6 +29451,12 @@ ramsey-10-12-upper-63449:
   verified_by: github-actions[bot]
   date: '2026-12-29'
   run: https://github.com/daniel-munro/leaps-in-bounds/actions/runs/52611404787
+ramsey-10-13-lower-1005-lean:
+  sha256: 533ce04d741344152b0869098cb2d2bab35b724b57ac67dae5f06189b5a68c2e
+  checker: 579379261e3ecc1afa3ad98bbda52632ac423c4a
+  verified_by: github-actions[bot]
+  date: '2026-12-31'
+  run: https://github.com/daniel-munro/leaps-in-bounds/actions/runs/52974235195
 ramsey-10-13-lower-686:
   sha256: 96802cc172f5601fb4d808178b5bdbd1ac857b96f27da2e4c7e76ad4a35d9629
   checker: 5af057d28c18484643637ed3cb84d61047407389
@@ -29484,6 +29490,12 @@ ramsey-10-13-upper-260447:
   checker: 5af057d28c18484643637ed3cb84d61047407389
   verified_by: daniel-munro
   date: '2026-11-11'
+ramsey-10-14-lower-1005-lean:
+  sha256: 755d7462315ff62b50c9a46fc2d0fec96a4a64149eb817fa54f9aaa695b8ac12
+  checker: 579379261e3ecc1afa3ad98bbda52632ac423c4a
+  verified_by: github-actions[bot]
+  date: '2026-12-31'
+  run: https://github.com/daniel-munro/leaps-in-bounds/actions/runs/52974235195
 ramsey-10-14-lower-686:
   sha256: 43587bc436f3dbd1b6667daeb5436cde382d3504e32fd41b2a780afc7c3c6ad8
   checker: 5af057d28c18484643637ed3cb84d61047407389
@@ -29517,6 +29529,12 @@ ramsey-10-14-upper-441502:
   checker: 5af057d28c18484643637ed3cb84d61047407389
   verified_by: daniel-munro
   date: '2026-11-11'
+ramsey-10-15-lower-1313-lean:
+  sha256: b1bcf4d3056c75fb9b08d85c9bb3d29674315e412282d1a2f185aa1e5d05a958
+  checker: 579379261e3ecc1afa3ad98bbda52632ac423c4a
+  verified_by: github-actions[bot]
+  date: '2026-12-31'
+  run: https://github.com/daniel-munro/leaps-in-bounds/actions/runs/52974235195
 ramsey-10-15-lower-686:
   sha256: 9956072ea43aaa2dbea35891b6821e47ccc58e248361ee533903da72dc1586fb
   checker: 5af057d28c18484643637ed3cb84d61047407389
