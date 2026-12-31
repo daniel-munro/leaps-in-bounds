@@ -1,0 +1,23 @@
+constant: schur-9
+bound: lower
+value: 19789
+kind: witness
+witness:
+  format: coloring
+  file: schur-9-lower-19789.txt
+submitted_by: flound1129
+date: 2026-12-31
+notes: >-
+  19789 = 3 * 5819 + 2333 - 1. A symmetric tower like schur-10-lower-62475. A level with modulus N = 3M + r
+  takes the coloring c of 1, ..., M - 1 of the level below, starts from x -> c(ux mod M) on 1, ..., M - 1, gives
+  a new color to M + r + 1, ..., 2M - 1, and fills the two transition zones of about r integers each, with x and
+  N - x always the same color. The moduli are N = 1751 (u = 1, r = 164), N = 5819 (u = 2, r = 566) and N = 19790
+  (u = 1940 = 1/3 mod 5819, r = 2333). What is new is the multiplier of the last level. Our earlier searches there
+  mostly used 2 and -1/2. With 1/3, much longer zones can be filled (2333, against 1156 at the same level
+  of schur-10-lower-62475). The six-coloring at the base, M = 529, was grown from random choices as described
+  in schur-10-lower-62475. Each level was solved by a weighted tabu search that recolors x and N - x together,
+  modulo N, and may also change the lower part. We tried many zone lengths above several lower levels and base
+  colorings; the last zone was solved from at least four of the eight bases tried. A ChatGPT session working on
+  the same problem reached 19780 with this multiplier, which led us to widen the search. The coloring is symmetric
+  and sum-free modulo 19790. Two separately written programs found no x + y = z in one color. Found by Claude
+  (Opus 5.6), an AI agent, for flound1129.

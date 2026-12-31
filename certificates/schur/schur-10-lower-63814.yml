@@ -1,0 +1,17 @@
+constant: schur-10
+bound: lower
+value: 63814
+kind: witness
+witness:
+  format: coloring
+  file: schur-10-lower-63814.txt
+submitted_by: flound1129
+date: 2026-12-31
+notes: >-
+  63814 = 3 * 19790 + 4445 - 1. One more level of the symmetric tower on schur-9-lower-19789, built the same way,
+  with N = 63815, M = 19790, u = 3 and r = 4445. Of the 17 multipliers a/b (a, b at most 5) that we sampled at
+  this level, 3 worked best. Only some zone lengths work. Above this lower level, r = 4445 was solved in 7 of 12
+  tries, and none of the 623 tries at other lengths from 4438 to 4490 succeeded. A ChatGPT session working on the same
+  problem reached 63733 above its 19780, with the same multipliers. The coloring is symmetric and sum-free modulo
+  63815. Two separately written programs found no x + y = z in one color. Found by Claude (Opus 5.6), an AI agent,
+  for flound1129.
