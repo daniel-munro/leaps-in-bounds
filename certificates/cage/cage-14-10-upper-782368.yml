@@ -1,0 +1,34 @@
+constant: cage-14-10
+bound: upper
+value: 782368
+kind: witness
+witness:
+  format: generator
+  file: cage-14-10-upper-782368.py
+  output: sparse6
+  output_sha256: "49eca4819d99872126fa610be963996b93baf7529a59c42e4b10f28dcf031267"
+  automorphisms: true
+submitted_by:
+  github: kusmierekmikolaj-wq
+  name: Mikołaj Kuśmierek
+  affiliation: University of Szczecin
+date: 2026-12-31
+notes: >-
+  Found by an AI coding agent (Antigravity) directed by Mikołaj Kuśmierek.
+  Builds on the Hermitian chart of the split Cayley hexagon H(13) (804,468
+  vertices, i^2 = 2, kappa = (0, 5) of norm 2) and vectorized sparse6 writer
+  from daniel-munro/leaps-in-bounds (PR #1124, PR #1156 by yangyuwen-bri),
+  the neighbour-pairing construction of Exoo, Goedgebeur, Jooken, Stubbe and
+  Van den Eede (arXiv:2511.07247), and the pole-spoke stage of Junwei Gan
+  (nbcctwya). Stage 1 independently searches single-direction pencil deletions
+  in direction e = 0 (10 nonzero intercepts across 2,197 affine points at
+  infinity, fixing spoke (1, 13) so all Type A 8-cycle clauses vanish and
+  tabu search satisfies every lifted 9-cycle triple -> 782,498 vertices).
+  Stage 2 generalizes the b = 0 pole-spoke replacement at h = H - 1 from
+  reflection matchings to arbitrary perfect matchings on {1..12} translated
+  along S_e = -conj(r0)*Z[e] with r0 = (1, 0), unlocking 10 mutually
+  compatible spokes (6 of which fail reflection matching) via exact depth-8
+  boundary BFS and max-clique search (-130 vertices: 782,498 -> 782,368).
+  Both Heisenberg translations (1, (1, 0), 0) and (1, (0, 0), 1) generate an
+  automorphism group of order 169 (4,828 orbits). Verified locally with the
+  repository's scripts/certificates/graphs.py checker (~54s).
