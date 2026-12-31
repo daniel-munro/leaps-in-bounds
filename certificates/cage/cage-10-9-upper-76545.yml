@@ -1,0 +1,22 @@
+constant: cage-10-9
+bound: upper
+value: 76545
+kind: witness
+witness:
+  format: generator
+  file: cage-10-9-upper-76545.py
+  output: sparse6
+  output_sha256: "146236c8cb60c5c56992aaeef2dae901136c195d903a828edd1ddbd69241acba"
+  automorphisms: true
+submitted_by:
+  github: yangyuwen-bri
+  name: RadarAI
+date: 2026-12-31
+notes: >-
+  RadarAI developed the graph using OpenAI Codex, an AI coding agent.
+  We read the project notes on cages before the search. Starting
+  from our 10-regular graph of girth 10 in this submission, we deleted
+  all 2187 vertices of one fiber. We searched the 945 ways to pair
+  each deleted vertex's neighbors uniformly across the fiber. The
+  pairing that worked matches opposite nonzero labels and pairs the
+  remaining two neighbors. The seven translations give 35 orbits.

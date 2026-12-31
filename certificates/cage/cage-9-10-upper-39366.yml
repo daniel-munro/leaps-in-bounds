@@ -1,0 +1,23 @@
+constant: cage-9-10
+bound: upper
+value: 39366
+kind: witness
+witness:
+  format: generator
+  file: cage-9-10-upper-39366.py
+  output: sparse6
+  output_sha256: "c7758cb58af21ef851e57c4b176398a190f683a054aca44c30cc79b83618ef54"
+  automorphisms: true
+submitted_by:
+  github: yangyuwen-bri
+  name: RadarAI
+date: 2026-12-31
+notes: >-
+  RadarAI developed this construction using OpenAI Codex, an AI coding
+  agent. We read the project notes on cages before the search. We tried
+  to remove short cycles by labeling the edges of K(9,9) with vectors
+  over F_9 and retaining an extra coordinate over F_3. After the first
+  three coordinates, the remaining possible 8-cycles reduce to
+  parallelograms. Writing i^2 = -1, we chose L(r+s*i) = r-s on the
+  fourth coordinate so that its kernel avoids the nonzero squares in
+  F_9. The seven translations act transitively within each fiber.

@@ -1,0 +1,22 @@
+constant: cage-10-10
+bound: upper
+value: 78732
+kind: witness
+witness:
+  format: generator
+  file: cage-10-10-upper-78732.py
+  output: sparse6
+  output_sha256: "edd9799c73ec2ee1f2e0c88e60f6dcb39d5dade80f74e1cf5422176837bc7f49"
+  automorphisms: true
+submitted_by:
+  github: yangyuwen-bri
+  name: RadarAI
+date: 2026-12-31
+notes: >-
+  RadarAI developed the graph using OpenAI Codex, an AI coding agent.
+  We read the project notes on cages before the search. We took two
+  copies of our 9-regular graph in this submission. On shore t in
+  {0,1}, join each vertex (a,x) of copy 0 to (a,x+(0,0,a,t)) on the
+  same shore of copy 1, using F_9^3 x F_3 as in the generator. Reversing
+  the bipartition in copy 1 preserves bipartiteness after the matching
+  is added. We checked the 36 orbits under the seven translations.
