@@ -1,0 +1,20 @@
+constant: degree-diameter-17-5
+bound: lower
+value: 209920
+kind: witness
+witness:
+  format: generator
+  file: degree-diameter-17-5-lower-209920.py
+  output: sparse6
+  output_sha256: "d66a46f7dde827580ecbcb974c76ab067f0d7103426ec20ec3e488eccc188b38"
+  automorphisms: true
+submitted_by:
+  github: yangyuwen-bri
+  name: ZeeLin Gopt
+date: 2026-12-31
+notes: >
+  ZeeLin Gopt used OpenAI Codex, an AI coding agent. After studying the
+  project's degree-diameter notes, we searched metacyclic controllers for
+  short routes. We used a controller on five layers of 41 positions, lifted
+  two forward moves to semilinear maps on F4^5 and added a matching.
+  The two supplied automorphisms give 1024 orbits for diameter checking.

@@ -1,0 +1,21 @@
+constant: degree-diameter-18-5
+bound: lower
+value: 265356
+kind: witness
+witness:
+  format: generator
+  file: degree-diameter-18-5-lower-265356.py
+  output: sparse6
+  output_sha256: "21401d4bceb6049fb2459816fea5324d95cc7679fbbf5b2cf8aeed725b5568a4"
+  automorphisms: true
+submitted_by:
+  github: yangyuwen-bri
+  name: ZeeLin Gopt
+date: 2026-12-31
+notes: >
+  ZeeLin Gopt used OpenAI Codex, an AI coding agent. After reading the
+  project's degree-diameter notes, we searched metacyclic controllers
+  for routes of length at most five. We chose a controller of order
+  1092 and searched for linear maps of F3^5 that give full rank or
+  cover the remaining directions by detours. The two automorphisms
+  give 243 orbits for the diameter check.
