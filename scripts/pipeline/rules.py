@@ -17,7 +17,7 @@ from typing import Any
 
 import yaml
 
-from certificates import CertificateError
+from certificates import FAMILIES, CertificateError
 from certificates.loading import submitter
 from process_data import constant_filter, get_constants
 
@@ -146,7 +146,7 @@ def check_paths(facts: Facts, changed: list[Change], base: pathlib.Path, merged:
             facts.add("hold", f"`{path}` is a link or a submodule, not an ordinary file.")
         elif path == MANIFEST:
             facts.add("ask", f"Please leave `{MANIFEST}` as it is on `main`: only a verification run writes it.")
-        elif (match := CERTIFICATE_FILE.fullmatch(path)) and (base / "certificates" / match[1]).is_dir():
+        elif (match := CERTIFICATE_FILE.fullmatch(path)) and match[1] in FAMILIES:
             kinds.add("generator" if path.endswith(".py") else "witness")
         elif PROOF_FILE.fullmatch(path):
             kinds.add("lean")

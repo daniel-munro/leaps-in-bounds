@@ -287,6 +287,11 @@ class Rules(unittest.TestCase):
                                      "notes/ramsey.md": "x"})
         self.assertEqual((actions, facts.kinds), ([], ["notes", "witness"]))
 
+    def test_first_in_family(self):
+        # The family has no certificates yet, so it has no directory
+        actions, facts = self.apply({"certificates/schur/schur-4-lower-44.yml": self.cert("schur-4", 44)})
+        self.assertEqual((actions, facts.kinds, list(facts.certificates)), ([], ["witness"], ["schur-4-lower-44"]))
+
     def test_other_files(self):
         for path in ["scripts/x.py", "scripts/certificates/families/ramsey.py", ".github/workflows/a.yml", "AGENTS.md",
                      ".gitattributes", "certificates/.gitattributes", "certificates/new-family/a.yml", "CLAUDE.md",
