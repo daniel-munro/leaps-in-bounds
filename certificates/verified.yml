@@ -2343,6 +2343,12 @@ affine-line-arrangements-general-position-9-lower-5500:
   checker: 5af057d28c18484643637ed3cb84d61047407389
   verified_by: daniel-munro
   date: '2026-11-11'
+autoconvolution-supremum-lower-1:
+  sha256: 781e1be2e9eb558bbcaf8d7cba4192a4bec5b392f8807a1b100442773f1a2bbe
+  checker: a35d84dc61f3af84053261c5b429a9082089603c
+  verified_by: github-actions[bot]
+  date: '2026-12-31'
+  run: https://github.com/daniel-munro/leaps-in-bounds/actions/runs/52903418984
 autoconvolution-supremum-upper-645423412969467179759478160871915520over429496729600000035389440000000000729:
   sha256: 00e1d6e7abd1bc2d422d6e589df92fc27a9480372d1fb91af5ee8d4658e0a9e1
   checker: 2dd40167218709f66eb5ec83d530f787a456d2ab
@@ -2353,6 +2359,12 @@ barnard-steinerberger-lower-5282641762424933775753216over12873173145647069582596
   checker: 2dd40167218709f66eb5ec83d530f787a456d2ab
   verified_by: daniel-munro
   date: '2026-12-17'
+barnard-steinerberger-upper-1over2:
+  sha256: fd8a461405dcf5a1078b27b47a47562fda45df8aef125cc6b8feb1f2b86a7e7d
+  checker: a35d84dc61f3af84053261c5b429a9082089603c
+  verified_by: github-actions[bot]
+  date: '2026-12-31'
+  run: https://github.com/daniel-munro/leaps-in-bounds/actions/runs/52903418984
 binary-code-10-4-lower-40:
   sha256: 7015e38efeba86a308a0da2f88fe39e9ee8ba13332344dbb41e97be9f168f2c7
   checker: 8f9d055b25ba778d334a49ed04d4692fc744ed38
@@ -33826,6 +33838,12 @@ schur-9-lower-18920:
   checker: 66821af491dc3c44563e9437193c4943c5753e33
   verified_by: daniel-munro
   date: '2026-11-24'
+signed-autoconvolution-supremum-lower-1:
+  sha256: ae38aebcd98ed60bcb516412daba01c387304e6ede786dece47e9b33d4f626ad
+  checker: a35d84dc61f3af84053261c5b429a9082089603c
+  verified_by: github-actions[bot]
+  date: '2026-12-31'
+  run: https://github.com/daniel-munro/leaps-in-bounds/actions/runs/52903418984
 signed-autoconvolution-supremum-upper-21267647941510998263770007610303168512over14626277862557668614837367632277156521:
   sha256: a2bc17645032353b2f93611e1ae949317d505b7db63a7d384adf317a80a33a5a
   checker: 2dd40167218709f66eb5ec83d530f787a456d2ab
