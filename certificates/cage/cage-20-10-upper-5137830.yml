@@ -1,0 +1,34 @@
+constant: cage-20-10
+bound: upper
+value: 5137830
+kind: witness
+witness:
+  format: generator
+  file: cage-20-10-upper-5137830.py
+  output: sparse6
+  output_sha256: "4b09d83163f522907ca14bd81fd925a82892a09c65d22a670b01e014a0f94b1e"
+  automorphisms: true
+submitted_by:
+  github: kusmierekmikolaj-wq
+  name: Mikołaj Kuśmierek
+  affiliation: University of Szczecin
+date: 2026-12-31
+notes: >-
+  Found by an AI coding agent (Antigravity) directed by Mikołaj Kuśmierek.
+  Refines our earlier cage-20-10-upper-5138153.py (PR #1178) by 323 further
+  vertices (-17,650 vertices relative to PR #1146). Keeping the exact Stage-1
+  single-direction pencil + affine infinity-line orbit deletion on H(19)
+  (i^2 = 2, kappa = (2, 1), 13 * 19^3 = 89,167 deleted lines -> 5,138,153
+  vertices), Stage 2 attaches 17 shifted-transversal generalized pole spokes
+  at h = H - 1 (b = 0) with r0 = (1, 12), S_e = -conj(r0) * Z[e],
+  center_t = u_e * DIR[e] + t * S_e, and arbitrary perfect matchings on
+  {1..18} found via exact depth-8 boundary BFS and forward-checking
+  branch-and-bound max-clique search (-17 * 19 = -323 vertices -> 5,137,830).
+  Two Heisenberg translations (1, (1, 12), 0) and (1, (0, 0), 1) generate an
+  automorphism group of order 19^2 = 361 (14,634 orbits, 351.1x reduction).
+  Attribution: Hermitian coordinates follow PR #1124/#1125/#1156
+  (yangyuwen-bri); the vectorized write_sparse6 function follows
+  cage-14-10-upper-784018.py (Will Mitchell / StartupBros); neighbour
+  pairings follow Exoo et al. (arXiv:2511.07247); pole-spoke reduction builds
+  on Junwei Gan (nbcctwya). Verified locally end-to-end with
+  scripts/certificates/graphs.py (girth = 10, ~23 min total).
