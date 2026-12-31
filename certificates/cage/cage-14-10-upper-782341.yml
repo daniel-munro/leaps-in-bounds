@@ -1,0 +1,22 @@
+constant: cage-14-10
+bound: upper
+value: 782341
+kind: witness
+witness:
+  format: generator
+  file: cage-14-10-upper-782341.py
+  output: sparse6
+  output_sha256: "d8f8f222c4c5406a037857a5d77e846c379e3c455403c7aee983f778288aa603"
+  automorphisms: true
+submitted_by:
+  github: yangyuwen-bri
+  name: ZeeLin Gopt
+date: 2026-12-31
+notes: >-
+  ZeeLin Gopt developed the graph using OpenAI Codex, an AI coding agent.
+  We read the project notes on cages before this search. Starting with
+  our Hermitian chart and matchings from #1156, we replaced the
+  exceptional chart by a tree with two adjacent junctions and six
+  separate pairs of hubs. A quotient by the central translation let us
+  screen distances between exposed vertices and choose transversals in
+  two different directions. The same translation speeds up verification.
