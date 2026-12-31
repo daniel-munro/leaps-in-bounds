@@ -1,0 +1,40 @@
+{% comment %}
+Table row for discoveries made together (include.group, a group in
+site.data.discoveries.latest with more than one): their date, family, number
+and first few bounds, their discovery, and their best evidence. The rest are
+on the contributor's page, or for a source, the family's.
+{% endcomment %}
+{% assign group = include.group %}
+{% assign family = site.data.families[group.family] %}
+{% assign more = group.size | minus: group.rows.size %}
+<tr>
+  <td class="text-nowrap">{{ group.date }}</td>
+  <td><a href="{{ site.baseurl }}{{ family.page }}">{{ family.name }}</a> <span class="text-muted">({{ group.size }} bounds)</span></td>
+  <td>
+    {% for row in group.rows %}
+      {% if row.bound == "lower" %}{% assign relation = "\ge" %}{% else %}{% assign relation = "\le" %}{% endif %}
+      {% assign strict = row.value.latex | slice: 0, 3 %}{% if strict == "\lt" or strict == "\gt" %}{% assign relation = "" %}{% endif %}
+      <div><a href="{{ site.baseurl }}/constants/{{ row.constant }}">{% assign constant = site.data.constants[row.constant] %}{{ constant.short_name | default: constant.name }}</a>
+        {% if row.previous %}${{ relation }} {{ row.previous.latex }} \to {{ row.value.latex }}${% else %}${{ relation }} {{ row.value.latex }}$ <span class="text-muted">(first recorded)</span>{% endif %}{% unless row.current %} <span class="text-muted">(since improved)</span>{% endunless %}</div>
+    {% endfor %}
+    {% if more > 0 %}
+      {% if group.discovery_kind == "certificate" %}{% capture more_url %}/contributors/{{ group.submitted_by_github | default: group.submitted_by | slugify }}/#new-bounds{% endcapture %}{% else %}{% assign more_url = family.page %}{% endif %}
+      <a href="{{ site.baseurl }}{{ more_url }}">and {{ more }} more</a>
+    {% endif %}
+  </td>
+  <td>
+    {% if group.discovery_kind == "certificate" %}
+      <span class="badge bg-verified-new">New bounds</span>
+      by {% include contributor_link.html name=group.submitted_by github=group.submitted_by_github %}
+    {% elsif group.discovery %}
+      {% include record_link.html source=group.discovery %}
+    {% else %}
+      <em>Reference unknown</em>
+    {% endif %}
+  </td>
+  <td>
+    {% for evidence in group.evidence %}
+      <div class="text-nowrap">{% include evidence_badge.html evidence=evidence %}{% if group.evidence.size > 1 %} <span class="text-muted">× {{ evidence.count }}</span>{% endif %}</div>
+    {% endfor %}
+  </td>
+</tr>

@@ -24,6 +24,7 @@ import re
 import string
 import yaml
 import csv
+from collections import Counter
 from typing import Any, Callable, Mapping, Sequence
 from certificates import (
     FAMILIES,
@@ -755,9 +756,41 @@ def in_literature(constant: Mapping[str, Any]) -> bool:
     return any(u["source"] != "trivial" for u in constant["updates"])
 
 
-def list_discoveries(constants: Mapping[str, Mapping[str, Any]], latest: int = 50) -> dict[str, list[dict[str, Any]]]:
-    """List discoveries for the contributions page: the `latest` dated ones,
-    newest first, and all those made by certificates, under "certificate".
+def group_discoveries(rows: list[dict[str, Any]], shown: int = 3) -> list[dict[str, Any]]:
+    """Group discoveries with the same date, family and contributor (for
+    certificates) or source, so that many added together take one row of the
+    contributions page. The groups are in the order of their first rows. Each
+    gives its size, the number with each kind of best evidence, and the first
+    `shown` of its rows, with current bounds first, and among those,
+    improvements before the first bounds recorded for a constant.
+    """
+    groups: dict[tuple, list[dict[str, Any]]] = {}
+    for row in rows:
+        if row["discovery_kind"] == "certificate":
+            record = row["submitted_by_github"] or row["submitted_by"]
+        else:
+            record = row["discovery"] or row["via"]
+        groups.setdefault((row["date"], row["family"], row["discovery_kind"], record), []).append(row)
+    result = []
+    for group in groups.values():
+        # The kind is only shown for verified evidence (see evidence_badge.html)
+        evidence = Counter((row["evidence"]["tier"], row["evidence"]["kind"] if row["evidence"]["tier"] == "verified" else None)
+                           for row in group)
+        first = group[0]
+        result.append({
+            **{key: first[key] for key in ["date", "family", "discovery_kind", "discovery",
+                                           "submitted_by", "submitted_by_github"]},
+            "size": len(group),
+            "evidence": [{"tier": tier, "kind": kind, "count": n} for (tier, kind), n in evidence.most_common()],
+            "rows": sorted(group, key=lambda row: (not row["current"], row["previous"] is None))[:shown],
+        })
+    return result
+
+
+def list_discoveries(constants: Mapping[str, Mapping[str, Any]], latest: int = 50) -> dict[str, Any]:
+    """List discoveries for the contributions page: the `latest` groups of
+    dated ones (see group_discoveries), newest first, and all those made by
+    certificates, under "certificate".
     Each gives the bound it improved on, if any. Discoveries for constants
     with no bound in the literature (see in_literature) are left out of both
     and counted under "certificate_unstudied". Discoveries by certificates
@@ -804,7 +837,7 @@ def list_discoveries(constants: Mapping[str, Mapping[str, Any]], latest: int = 5
     current = sorted((row for row in certificate if row["current"]),
                      key=lambda row: (order[row["constant"]], row["bound"]))
     return {
-        "latest": [row for row in rows if row["date"] is not None][:latest],
+        "latest": group_discoveries([row for row in rows if row["date"] is not None])[:latest],
         "certificate": current,
         "certificate_improved": len(improved),
         "certificate_unstudied": unstudied,

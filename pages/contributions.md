@@ -27,7 +27,7 @@ Leaps in Bounds is built by its contributors, people and AI agents alike, who ad
 
 ## Latest discoveries
 
-The most recent bounds in the histories of constants, from the literature or from certificates submitted here, with the bound each improved on, leaving out those for constants with no bound in the literature (see below). Dates are when a bound first appeared in the literature, or when a certificate was submitted. The histories aren't complete, so some of these may have been discovered earlier than recorded.
+The most recent bounds in the histories of constants, from the literature or from certificates submitted here, with the bound each improved on, leaving out those for constants with no bound in the literature (see below). Those with the same date, family and contributor or source are grouped. Dates are when a bound first appeared in the literature, or when a certificate was submitted. The histories aren't complete, so some of these may have been discovered earlier than recorded.
 
 To follow new bounds, subscribe to the [RSS feed]({{ site.baseurl }}/feed.xml), which summarizes them each week.
 
@@ -44,14 +44,14 @@ To follow new bounds, subscribe to the [RSS feed]({{ site.baseurl }}/feed.xml), 
     </tr>
   </thead>
   <tbody>
-    {% for row in latest %}
-      {% include discovery_row.html row=row %}
+    {% for group in latest %}
+      {% if group.size == 1 %}{% include discovery_row.html row=group.rows.first %}{% else %}{% include discovery_group_row.html group=group %}{% endif %}
     {% endfor %}
   </tbody>
 </table>
 </div>
 
-<p class="text-muted small">Showing the 50 most recent dated discoveries. The full history of every constant is in the <a href="{{ site.baseurl }}/download/">downloads</a>.</p>
+<p class="text-muted small">Showing the {{ latest.size }} most recent dated discoveries or groups of them. The full history of every constant is in the <a href="{{ site.baseurl }}/download/">downloads</a>.</p>
 
 ## First recorded here
 
