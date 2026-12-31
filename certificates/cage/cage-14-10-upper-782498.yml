@@ -1,0 +1,22 @@
+constant: cage-14-10
+bound: upper
+value: 782498
+kind: witness
+witness:
+  format: generator
+  file: cage-14-10-upper-782498.py
+  output: sparse6
+  output_sha256: "efa9cab29dff30b208ebc80e4a0bf0fad1ae424803c38fd61359ed873cfc40f7"
+  automorphisms: true
+submitted_by:
+  github: yangyuwen-bri
+  name: ZeeLin Gopt
+date: 2026-12-31
+notes: >-
+  ZeeLin Gopt developed the graph using OpenAI Codex, an AI coding agent.
+  We read the project notes on cages before this search. We reused our
+  Hermitian coordinates from #1125 and made a new selection of lines in
+  the split Cayley hexagon over F_13. In a single direction, we replaced
+  ten lines through each of 2197 points at infinity by perfect matchings.
+  A search over the intercepts selected compatible matchings. Two
+  translations reduce the number of girth checks.
