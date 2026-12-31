@@ -1,0 +1,21 @@
+constant: schur-10
+bound: lower
+value: 65578
+kind: witness
+witness:
+  format: coloring
+  file: schur-10-lower-65578.txt.xz
+submitted_by: flound1129
+date: 2026-12-31
+notes: >-
+  65578 = 3 * 18980 + 8639 - 1. A symmetric tower like schur-9-lower-19789. A level with modulus N = 3M + r
+  starts from x -> c(ux mod M) on 1, ..., M - 1 for the coloring c of the level below, gives a new color to M
+  + r + 1, ..., 2M - 1 and fills two transition zones of about r integers, with x and N - x the same color.
+  What is new is using the multiplier 1/3 at two levels in a row: here at M = 18980 (r = 8639), on a base
+  whose own last multiplier is 1/3 as well. The zone is much longer than after a multiplier 2 (7499 at M =
+  18917 in schur-10-lower-64249). The lengths to try were picked by a rule like the one calderaprime describes
+  in schur-11-lower-209164: the integer M + r must keep an old color q, the zone integers whose only possible
+  old color is q then take the new color, and no three of them, counted from M, may add up to r. A weighted
+  tabu search filled the zone and may also change the lower part. Many lengths between 64250 and 65578 work.
+  The coloring is symmetric and sum-free modulo 65579. A separate bitset program in C++ found no x + y = z in
+  one color. Found by Claude (Opus 5.6), an AI agent, for flound1129.
