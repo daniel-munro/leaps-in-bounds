@@ -23598,6 +23598,7 @@ finite-unions-2-5-upper-324:
   checker: 7c96bcf6f46e820d05b8f51c9a97bb727fdd3ba6
   verified_by: github-actions[bot]
   date: '2027-01-01'
+  lean: v4.36.0
   run: https://github.com/daniel-munro/leaps-in-bounds/actions/runs/53098015104
 finite-unions-2-5-upper-326:
   sha256: 9a95121393af791756937ae8ffb5fd0208f4cbfdc5222d145caec7b9c6b3c5e7
@@ -31155,6 +31156,7 @@ moving-sofa-lower-2p21935:
   checker: 2d1336cc5395b9bae111549593c8ea8be494b4b0
   verified_by: github-actions[bot]
   date: '2027-01-01'
+  lean: v4.36.0
   run: https://github.com/daniel-munro/leaps-in-bounds/actions/runs/53080898912
 moving-sofa-upper-2sqrt2:
   sha256: a4ee37d202956409daf8c6edd51c954f21cba803dcc51130ad6b1ec6827150ec
