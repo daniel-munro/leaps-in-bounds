@@ -31403,18 +31403,21 @@ moving-sofa-lower-2p2174:
   checker: e0ac60b22b7776517dc8fcba4efcc6132f180da0
   verified_by: github-actions[bot]
   date: '2026-12-31'
+  lean: v4.36.0
   run: https://github.com/daniel-munro/leaps-in-bounds/actions/runs/53036117055
 moving-sofa-lower-2p2189:
   sha256: b15ae8d12bde2f0beac641241b6f03aa52cccd01fc44c200d40008b40eb3ee25
   checker: 29e1f202083f0b6eb163a9d7fd7b8778d069f8d3
   verified_by: github-actions[bot]
   date: '2026-12-31'
+  lean: v4.36.0
   run: https://github.com/daniel-munro/leaps-in-bounds/actions/runs/53045515701
 moving-sofa-lower-2p21918:
   sha256: 747a44ebe28b79f282c1f692606871cabf05073225f6fa995480f5b97d555bed
   checker: 8432533bb6e560fc3112eb75d3b8eca62ece9416
   verified_by: github-actions[bot]
   date: '2027-01-01'
+  lean: v4.36.0
   run: https://github.com/daniel-munro/leaps-in-bounds/actions/runs/53064523804
 moving-sofa-upper-2sqrt2:
   sha256: a4ee37d202956409daf8c6edd51c954f21cba803dcc51130ad6b1ec6827150ec
