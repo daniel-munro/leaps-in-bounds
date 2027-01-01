@@ -7,8 +7,8 @@ witness:
   file: schur-14-lower-7968544.txt.xz
 submitted_by: flound1129
 notes: >-
-  7968544 = 3 * 2482348 + 521501 - 1. One more level on top of schur-13-lower-2482347 (flound1129), built as in
-  schur-14-lower-7957171 (calderaprime): a symmetric tower level with the multiplier 3, where the integer M + r
+  7968544 = 3 * 2482348 + 521501 - 1. One more level on top of a 13-coloring of 1, ..., 2482347 (flound1129,
+  submitted in pull request #1261), built as in schur-14-lower-7957171 (calderaprime): a symmetric tower level with the multiplier 3, where the integer M + r
   gets the newest color of the level below and r lies between 0.204 and 0.212 times M. Here M = 2482348 and
   r = 521501, which is 0.2101 times M. The S(13) coloring uses the coloring modulo 212899 and the level length
   719002 of schur-13-lower-2480277 (calderaprime). An integer of the lower part was left free to change its
