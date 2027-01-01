@@ -2912,12 +2912,13 @@ submitted_by:
   name: Aarav Shah
   affiliation: Qedent Research
 notes: >-
-  Found by computer search with the help of an AI agent, in two stages. First, a
-  local search over parity-check matrices gave 22 cosets of an [18, 7] linear
-  code (2816 words) that leave 8 of the 2048 syndromes uncovered. Passing to a
-  subcode of dimension 6 splits these into 44 cosets; with one more coset and
-  further search on the matrix, 45 cosets (2880 words) leave only 128 words
-  uncovered. Second, 22 words were added greedily and the resulting 2902 words
-  were treated as an unstructured code and improved by simulated annealing that
-  flips one bit of one word at a time, cooling from a temperature high enough to
-  break up the coset structure, until no word was uncovered.
+  Found by AI-assisted computer search (C++20, AVX-512) in two stages. First,
+  an evolutionary search over parity-check matrices of [18, 7] linear codes gave
+  22 cosets (2816 words) that leave 8 of the 2048 syndromes uncovered. Passing
+  to a subcode of codimension 1 splits these into 44 cosets; with one more coset
+  and further search on the matrix, 45 cosets (2880 words) leave only 2 of the
+  4096 syndromes uncovered, which is 128 words. Second, 22 words were added
+  greedily and all 2902 words were improved by simulated annealing that flips
+  one bit of one word at a time, starting hot enough to break up the coset
+  structure. It reached 0 uncovered words after 505.7 million proposals. Checked
+  separately, exhaustively, over all 262144 words of length 18.
