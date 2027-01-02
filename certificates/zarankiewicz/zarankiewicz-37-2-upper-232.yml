@@ -1,0 +1,18 @@
+constant: zarankiewicz-37-2
+bound: upper
+value: 232
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.Rim.Finish
+  theorem: LeapsInBounds.Proofs.EdgeNeighborhood.Cycle.Rim37.upper
+submitted_by: laserbear
+notes: >-
+  After trimming to 233 marks, integer inequalities leave two degree
+  profiles. One is impossible by a local count. In the other, the
+  missed pairs of rows split into at most six cliques. Adding one column per clique yields a partial plane
+  that extends to order six, excluded by CagePlaneSix in this registry.
+  The reduction uses the heavy lines of Gan, https://hexagonmath.org/2612.11180v1.
+  Theorem 1 of Davies, https://hexagonmath.org/2612.04024v1, gives 233.
+  For completion compare https://hexagonmath.org/2612.04037v1.
+  OpenAI Codex developed the reduction, the clique arguments, the
+  integer witnesses and the Lean proof under laserbear's direction.

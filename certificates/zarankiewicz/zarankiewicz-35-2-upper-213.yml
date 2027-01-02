@@ -1,0 +1,18 @@
+constant: zarankiewicz-35-2
+bound: upper
+value: 213
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.Z35Finish
+  theorem: LeapsInBounds.Proofs.EdgeNeighborhood.Cycle.Exact35.upper
+submitted_by: laserbear
+notes: >-
+  Formal proof of the 35 by 35 case reported in Theorem 1 of Junwei Gan,
+  Two exact Zarankiewicz numbers for rectangle-free squares of orders
+  34 and 35, https://hexagonmath.org/2612.11180v1. Use Gan's heavy
+  lines, missed meetings, and final two counting obstructions. A
+  different elimination argument uses 14 global linear inequalities
+  and 31 further inequalities on line types, with integer coefficients
+  checked by the kernel. This matches pinetail-a's lower construction.
+  OpenAI Codex developed this reduction, found the coefficients and
+  wrote the Lean proof under laserbear's direction.

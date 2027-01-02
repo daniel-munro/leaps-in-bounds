@@ -1,0 +1,14 @@
+constant: zarankiewicz-17-5
+bound: upper
+value: 211
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.ZJFinal
+  theorem: LeapsInBounds.Proofs.EdgeNeighborhood.Span.upper_17_5
+submitted_by: laserbear
+notes: >-
+  Double-count the degrees in each neighborhood. The proof uses
+  five projections onto 16 by 8 through 12, including the sharp
+  bound of 138 for 16 by 12. Lean checks all branches,
+  relabellings and integer inequalities. OpenAI Codex developed the
+  argument and wrote the Lean proof under laserbear's direction.

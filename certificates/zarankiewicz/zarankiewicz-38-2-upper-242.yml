@@ -1,0 +1,17 @@
+constant: zarankiewicz-38-2
+bound: upper
+value: 242
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.Fringe.Finish
+  theorem: LeapsInBounds.Proofs.EdgeNeighborhood.Cycle.Fringe38.upper
+submitted_by: laserbear
+notes: >-
+  After trimming to 243 marks, integer inequalities leave two degree
+  profiles. In both, the missed meetings of rows split into at most
+  five cliques. Adding one column per clique yields a partial plane
+  that extends to order six, excluded by CagePlaneSix in this registry.
+  The reduction uses the heavy lines of Gan, https://hexagonmath.org/2612.11180v1.
+  For completion arguments see also Davies, https://hexagonmath.org/2612.04037v1.
+  OpenAI Codex developed the reduction, the clique arguments, the
+  integer witnesses and the Lean proof under laserbear's direction.

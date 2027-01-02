@@ -1,0 +1,16 @@
+constant: zarankiewicz-18-5
+bound: upper
+value: 234
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.ZArcFinal
+  theorem: LeapsInBounds.Proofs.EdgeNeighborhood.Record.Apex.upper_18_5
+submitted_by: laserbear
+notes: >-
+  A bound of 145 on a 17-by-12 projection and a count of the degree
+  deviations from 13 exclude a degree-12 row. Packing four-sets rules
+  out the remaining case. The kernel checks 3,747 partial families,
+  including every relabelling and integer inequality in the projection.
+  This matches pinetail-a's construction and uses the DGH formalization
+  by pinetail-a and Tessera868. OpenAI Codex developed the proof and
+  wrote the Lean code under laserbear's direction.
