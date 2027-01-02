@@ -17356,6 +17356,13 @@ covering-design-13-6-3-lower-20:
   verified_by: daniel-munro
   date: '2026-12-22'
   lean: v4.36.0
+covering-design-13-6-3-lower-21:
+  sha256: 08bff1291b748920a3083c89ac5121a9fa16ba563a56d4ac2a85279e71a38e82
+  checker: d6863db00630ad39448b1eab257a191ecbea13fe
+  verified_by: github-actions[bot]
+  date: '2027-01-02'
+  lean: v4.37.1
+  run: https://github.com/daniel-munro/leaps-in-bounds/actions/runs/53273240517
 covering-design-13-6-3-upper-21:
   sha256: 6e30e3755577a1b06c1451400be9a0e0544aaf28d9993b00141f2ebc26685988
   checker: e3494d7230f7364d97422645cd6f90e2d02e7352
@@ -17583,6 +17590,13 @@ covering-design-14-7-4-lower-40:
   verified_by: daniel-munro
   date: '2026-12-22'
   lean: v4.36.0
+covering-design-14-7-4-lower-42:
+  sha256: ec22495e07c295469f0aa49d3a1f7053ac7f1924ac865280e1fdd3a827855733
+  checker: d6863db00630ad39448b1eab257a191ecbea13fe
+  verified_by: github-actions[bot]
+  date: '2027-01-02'
+  lean: v4.37.1
+  run: https://github.com/daniel-munro/leaps-in-bounds/actions/runs/53273240517
 covering-design-14-7-4-upper-44:
   sha256: ac424ccb4c4b1a9344e40c0ebd70482e8e5a8e518ec7dc42c4c08741da3a203e
   checker: e3494d7230f7364d97422645cd6f90e2d02e7352
@@ -17796,6 +17810,13 @@ covering-design-15-7-5-lower-161:
   verified_by: daniel-munro
   date: '2026-12-17'
   lean: v4.36.0
+covering-design-15-7-5-lower-172:
+  sha256: 8bb027adf2d5489144a0865a00c2ffdf38714e6fb7652895dd8e9007058b3403
+  checker: d6863db00630ad39448b1eab257a191ecbea13fe
+  verified_by: github-actions[bot]
+  date: '2027-01-02'
+  lean: v4.37.1
+  run: https://github.com/daniel-munro/leaps-in-bounds/actions/runs/53273240517
 covering-design-15-7-5-upper-186:
   sha256: 296f384874182aec536d2c0eb49eb5cb0e56197fb7ae3ab8024296d6f6bbb41d
   checker: 27a34d92d61c61ab29df592fc9e1ee57fad54fe8
@@ -17865,6 +17886,13 @@ covering-design-15-8-5-lower-75:
   verified_by: daniel-munro
   date: '2026-12-22'
   lean: v4.36.0
+covering-design-15-8-5-lower-79:
+  sha256: 37aa67bf203050e3b8259f56b62fa8d8856ecbbb584bcc7415590c248fa51267
+  checker: d6863db00630ad39448b1eab257a191ecbea13fe
+  verified_by: github-actions[bot]
+  date: '2027-01-02'
+  lean: v4.37.1
+  run: https://github.com/daniel-munro/leaps-in-bounds/actions/runs/53273240517
 covering-design-15-8-5-upper-89:
   sha256: 96ef2512e64fa62a8a87d42577e67ee5002e27a9531162e59d74e13ae9d22002
   checker: e3494d7230f7364d97422645cd6f90e2d02e7352
@@ -18113,6 +18141,13 @@ covering-design-16-8-6-lower-322:
   verified_by: daniel-munro
   date: '2026-12-17'
   lean: v4.36.0
+covering-design-16-8-6-lower-344:
+  sha256: 3a8408d819d0e587bb17482a8cb3f6c5bd70ce842f21be7b83a685961aaf1e75
+  checker: d6863db00630ad39448b1eab257a191ecbea13fe
+  verified_by: github-actions[bot]
+  date: '2027-01-02'
+  lean: v4.37.1
+  run: https://github.com/daniel-munro/leaps-in-bounds/actions/runs/53273240517
 covering-design-16-8-6-upper-390:
   sha256: 3e4f8b08d11b4ce892ca302c5c77b71952fc41a0f8bcbdbd9c84c0d5cf174899
   checker: e3494d7230f7364d97422645cd6f90e2d02e7352
