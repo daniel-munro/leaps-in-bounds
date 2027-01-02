@@ -12954,3 +12954,17 @@ jang-2026-layer-gluing:
   url: "https://github.com/8rulerstar/ramsey-lower-bounds/blob/a3d1a1c6d8d94cbe98b2b5879325cbf783eb0af2/layer-gluing-sweep/graphs/R8_15_876.txt.gz"
   notes: "Not peer reviewed. Self-archived explicit graph on 876 vertices (0/1 matrix) with no K_8 and no independent set of size 15, giving R(8,15) >= 877, from the author's four-position layer gluing of the 204-vertex (7,7)-graph H204 with a 20-vertex induced subgraph of it with no independent 3-set (layer-gluing-sweep/README.md, with checkers). Dated by the commit that first added the graph. The graph is also on ramseygraphs.org as 8-15-876-1, verified offline there by C. J. Beisel. The graph was not checked for this entry."
   added_by: borisalmonacid
+
+grok-shengtong-2026:
+  string: "Grok 5 with Shengtong, Heilbronn configuration for 30 points in the triangle (December 2026), as reported in Stead's Heilbronn tables."
+  date: "2026-12"
+  url: "https://math.tejstead.com/heilbronn/triangle/30/"
+  notes: "Credited and dated as the table names it: 'Found by Grok 5 with Shengtong, December 2026' (n = 30 page, retrieved 2027-01-02); no more precise date is known. The page says the search programs were written by Grok 5 and that the minimum over all 4060 triples was checked there in exact rational arithmetic. The index gives A = 0.0060055944467301... and the n = 30 page gives the exact value of the published coordinate literals (points.json) as 0.00600559444673013971629731514777."
+  added_by: CalciumArgon
+
+stead-heilbronn-triangle-2027-01-02:
+  string: "T. Stead, The Heilbronn problem: triangle, tables of the best known configurations of n points in a triangle of unit area for n = 3 to 100, with their record histories (linked from Erich Friedman's Packing Center), retrieved 2027-01-02."
+  date: "2027-01-02"
+  url: "https://math.tejstead.com/heilbronn/triangle/"
+  notes: "Read on 2027-01-02 for the n = 30 record only; the other n weren't compared with the 2026-11-23 retrieval."
+  added_by: CalciumArgon
