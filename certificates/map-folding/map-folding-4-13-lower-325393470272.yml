@@ -1,0 +1,30 @@
+constant: map-folding-4-13
+bound: lower
+value: 325393470272
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.BandFourSix.BoundsSeparate
+  theorem: LeapsInBounds.Proofs.BoundaryBand.TwoEnds.Linear.lower_4_13
+submitted_by: laserbear
+notes: >-
+  Use the known 4 by 6 folding count and smaller rectangles checked in
+  Lean. Combine the two boundary constructions of Tessera868 with an
+  unequal-width inequality. A linear program selects inequalities. Lean
+  proves the bound by integer arithmetic. The search and proofs were
+  developed with OpenAI Codex under laserbear's direction.
+attestation:
+  by: OpenAI Codex (local verification for laserbear)
+  checker: https://github.com/daniel-munro/leaps-in-bounds/blob/c8ff10168158df314764cc8a0bc293cba1044583/scripts/check_lean.lean
+  command: python scripts/verify_certificates.py --dry-run map-folding-4-13-lower-325393470272
+  notes: >-
+    This is a self-check. The command runs the full registry check for
+    this entry on a merged checkout with the repository dependencies.
+    The local check shared work across 38 bounds to handle the cost
+    of enumerating small rectangles. With Lean 4.37.1 we compiled
+    all 173 modules in the dependency closure and ran leanchecker -v
+    on each separately, including the 172 proof modules. We used the
+    pinned checker's check and disallowedAxioms functions on all 38
+    theorem statements. They passed, and the type check rejected all
+    38 controls in which the claimed lower bound was increased by one.
+    The proof files accompany this certificate. The kernel replay
+    tool is at https://github.com/leanprover/lean4/blob/6be762c4573d467cf3159beda61a8e74cc269a36/src/LeanChecker.lean
