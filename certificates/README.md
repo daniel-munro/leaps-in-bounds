@@ -312,7 +312,7 @@ witness:
 
 The checker checks that each automorphism maps the vertices one to one onto themselves and the edges onto themselves, finds the orbits of the group they generate, and searches only from the least vertex of each orbit. A search never finds a cycle shorter than the girth, and finds one as short from any vertex of a shortest cycle, which an automorphism moves to a shortest cycle through every other vertex of its orbit, so the girth found is the same. A group with up to a few hundred orbits costs about as much as a transitive one, since the searches run 512 at a time, and the automorphisms don't need to generate the whole automorphism group. Checking an automorphism costs about as much as sorting the edges. The lines are read one at a time, so a generator's output can be larger than the [size limit](#size-limit) for reading it all at once.
 
-Graphs too large to print can use `format: coset-pgl2` if they are arc-transitive coset graphs of `PSL(2,p)` or `PGL(2,p)`, as many of the records at girth 13 and up are. The witness is the group, as inline `data`, so its size doesn't grow with the graph:
+Graphs too large to print can use `format: coset-pgl2` if they are coset graphs of `PSL(2,p)` or `PGL(2,p)` whose connections are given by involutions, such as the arc-transitive ones that many of the records at girth 13 and up are. The witness is the group, as inline `data`, so its size doesn't grow with the graph:
 
 ```yaml
 witness:
@@ -324,6 +324,8 @@ witness:
 ```
 
 Each matrix is `[a, b, c, d]` for `[a b; c d]`, with entries from `0` to `p - 1`, and stands for all its multiples, so two matrices are the same element if one is a multiple of the other modulo `p`. `A` lists matrices that generate a finite group `A`, and `T` is an involution outside it: `T^2` is a multiple of the identity matrix, and `T` isn't a multiple of any matrix in `A`. `G` is `PSL(2,p)`, of order `p (p^2 - 1) / 2`, if the determinants of all of them are squares modulo `p`, and otherwise `PGL(2,p)`, of order `p (p^2 - 1)`. The vertices are the `|G| / |A|` cosets `gA`, and `gA` is joined to `g a T A` for each `a` in `A`.
+
+The optional `extra_T` key in `data` is a list of up to 19 further involutions, each outside `A`. The graph uses the union of the corresponding double cosets; its degree is the number of distinct cosets in that union. The same determinant and transitivity arguments apply, without requiring arc-transitivity.
 
 The checker lists `A`, checks that `T` is an involution and not in `A`, which makes the graph simple and undirected, and counts the distinct cosets `a T A`, which is the degree. Left multiplication by `G` is transitive on the vertices, so one search, from the coset `A`, settles the girth. It only goes as far as a shortest cycle needs, about half the girth, so it never lists the graph. `A` and `T` don't have to generate `G`: if they generate a smaller group, the graph is a union of copies of the coset graph of that group, which has the same degree and girth.
 
