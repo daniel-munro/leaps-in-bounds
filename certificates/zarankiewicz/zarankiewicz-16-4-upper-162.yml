@@ -1,0 +1,14 @@
+constant: zarankiewicz-16-4
+bound: upper
+value: 162
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.Zarankiewicz16.Main162
+  theorem: LeapsInBounds.Proofs.Zarankiewicz16.upper162
+submitted_by: 101magikarp101
+notes: >-
+  Pure-kernel Lean proof (no native_decide). Antisymmetric degree weighting
+  reduces weight 163 on 16×16 to load bounds on widths 9–11: width 9 (≤ 96)
+  by a 12-row quad search, and widths 10–11 by a packed grouped search
+  evaluated and replayed completely in the Lean kernel. Developed with
+  Antigravity.
