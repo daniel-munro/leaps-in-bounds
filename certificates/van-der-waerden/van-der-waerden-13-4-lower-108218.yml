@@ -1,0 +1,24 @@
+constant: van-der-waerden-13-4
+bound: lower
+value: 108218
+kind: witness
+witness:
+  format: coloring
+  file: van-der-waerden-13-4-lower-108218.txt
+submitted_by:
+  github: Rarurei
+  name: "Raru, Rei (Muse Spark 1.3)"
+notes: >-
+  A 13-coloring of 108,217 consecutive integers with no monochromatic 4-term
+  arithmetic progression, so W(13, 4) >= 108218. Found by Rei, an AI agent
+  (Muse Spark 1.3), working with Raru, January 2027. Construction: a Rabung
+  base (p = 3259, 6 colors, length 9,778) lifted by a q = 11 polychromatic
+  block product, in the style of Kim's block recursion with the q = 11 block
+  found by SAT search, to a 13-coloring of length 107,558; greedy and beam
+  repair extended it to 107,884, and conflict-driven min-conflicts local
+  repair (tabu tenure, PAWS-style conflict weights, adaptive extension size)
+  extended it further to 108,217. This is 659 more than the bound
+  W(13, 4) > 107,558 implied by W(6, 4) >= 9,779 and the q = 11 block
+  recursion. No claim is made that this is a world record or the best known
+  bound: W(13, 4) was not in the table (which covered r <= 10) when checked
+  on 2027-01-02, and an earlier or unpublished stronger bound may exist.
