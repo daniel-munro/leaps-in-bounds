@@ -1,0 +1,20 @@
+constant: coil-in-the-box-15
+bound: lower
+value: 11902
+kind: witness
+witness:
+  format: transitions
+  file: coil-in-the-box-15-lower-11902.txt
+submitted_by: RiverStream85
+notes: >-
+  Starting from a 11888-edge cycle built with a six-colour template cut from a
+  5952-edge Q14 cycle, a search exchanged blocks and re-filled windows of Q9
+  paths. AI agents found this construction. The path pool draws on Leaps in
+  Bounds data by Tessera868, MinfengZhu, pinetail-a and Seyed Rastin Aydin.
+  Aydin directed the work on the original Q12 and Q13 snakes
+  (https://github.com/rastinmajzoob/snake-in-the-box-2986). Source records and
+  credits at
+  https://github.com/daniel-munro/leaps-in-bounds/tree/d6863db00630ad39448b1eab257a191ecbea13fe/certificates.
+  The adapted transition data remain under CC BY 4.0
+  (https://creativecommons.org/licenses/by/4.0/). This does not relicense the
+  source data under MIT.
