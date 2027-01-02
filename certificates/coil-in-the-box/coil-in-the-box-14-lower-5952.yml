@@ -1,0 +1,19 @@
+constant: coil-in-the-box-14
+bound: lower
+value: 5952
+kind: witness
+witness:
+  format: transitions
+  file: coil-in-the-box-14-lower-5952.txt
+submitted_by: RiverStream85
+notes: >-
+  A reflected Gray code links 32 copies of Q9. A search over a pool of paths
+  chose compatible paths in these layers. AI agents found this construction. The
+  path pool draws on Leaps in Bounds data by Tessera868, MinfengZhu, pinetail-a
+  and Seyed Rastin Aydin. Aydin directed the work on the original Q12 and Q13
+  snakes (https://github.com/rastinmajzoob/snake-in-the-box-2986). Source
+  records and credits at
+  https://github.com/daniel-munro/leaps-in-bounds/tree/d6863db00630ad39448b1eab257a191ecbea13fe/certificates.
+  The adapted transition data remain under CC BY 4.0
+  (https://creativecommons.org/licenses/by/4.0/). This does not relicense the
+  source data under MIT.
