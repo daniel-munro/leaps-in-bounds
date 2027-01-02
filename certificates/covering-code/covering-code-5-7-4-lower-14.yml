@@ -1,0 +1,18 @@
+constant: covering-code-5-7-4
+bound: lower
+value: 14
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.QuinaryMore.Fourteen
+  theorem: LeapsInBounds.Proofs.QuinaryMore.lower
+submitted_by: laserbear
+notes: >-
+  Select three disjoint classes in different columns on at most
+  seven of thirteen rows. The proof includes the rainbow matching
+  result for seven matchings of size three. Mark seven rows containing
+  those classes. Each remaining column must be surjective on those
+  rows, by a small counting argument on the other three columns.
+  After the kernel checks the row and symbol permutations, 133000
+  cases remain. For each case it verifies a packing of seven holes
+  which the six unmarked rows cannot cover. OpenAI Codex developed
+  the argument, computation and Lean proof under laserbear's direction.

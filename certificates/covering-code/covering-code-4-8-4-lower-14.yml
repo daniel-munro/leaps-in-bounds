@@ -1,0 +1,19 @@
+constant: covering-code-4-8-4
+bound: lower
+value: 14
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.SymbolBounds
+  theorem: LeapsInBounds.Proofs.PairColumns.lower_4_8_4
+submitted_by: laserbear
+notes: >-
+  In the partition game of Haas, Halupczok and Schlage-Puchta
+  (2009), first force every symbol class to have size at least 3.
+  A second verified table excludes two disjoint classes of size 3
+  in distinct coordinates. Every coordinate has at least 3 such
+  classes. A class of size 3 therefore meets each minimum class
+  in any other coordinate exactly once. Counting partners of a fixed
+  row gives 8 times 2 <= 4 times 3, a contradiction.
+  This extends the registry's QaryCoveringGame proof. OpenAI Codex
+  developed the two-coordinate argument, tables and Lean proofs
+  under laserbear's direction.
