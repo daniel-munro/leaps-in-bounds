@@ -28247,6 +28247,12 @@ heilbronn-triangle-30-lower-0p005957401091:
   checker: f151b8e99f1d23cf148ad6534f2b946508bdff6a
   verified_by: daniel-munro
   date: '2026-11-21'
+heilbronn-triangle-30-lower-0p006005594772:
+  sha256: 7514aaba2207bc116b4e54d028bbd09ca787592e507b4164015b58b8d54d9dc4
+  checker: 6452f0d8d945ac3a4583f8012b1cd3a954041618
+  verified_by: github-actions[bot]
+  date: '2027-01-02'
+  run: https://github.com/daniel-munro/leaps-in-bounds/actions/runs/53309350572
 heilbronn-triangle-30-upper-10over501:
   sha256: e0e117925f3dfbc1dd6335de59b3a0b2341fed3751e9b1eb5978d47cb4774940
   checker: 6bef3fd3f06d48b0b180154ece9d089ef0eed8c5
