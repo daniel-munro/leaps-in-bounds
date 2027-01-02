@@ -961,25 +961,26 @@ class CosetGraph:
 
     Matrices are 2x2 over F_p up to scalars, and [a, b, c, d] acts on the
     projective line by z -> (a z + b)/(c z + d), with infinity written p. A is
-    a finite group of them and T an involution outside A. The group G is
+    a finite group of them and T one or more involutions outside A. The group G is
     PSL(2,p) if all of these have square determinants, and PGL(2,p) otherwise.
-    The vertices are the cosets g A of A in G, and g A is joined to g a T A for
-    a in A.
+    The vertices are the cosets g A of A in G, and g A is joined to g a t A for
+    each a in A and each connector t.
 
-    This is a simple undirected graph: T is outside A, so there are no loops,
-    and T^2 = 1 makes the relation symmetric. Its degree is the number of
-    cosets of A in A T A. Left multiplication by G is transitive on the
+    This is a simple undirected graph: every t is outside A, so there are no
+    loops, and t^2 = 1 makes the relation symmetric. Its degree is the number of
+    distinct cosets of A in the union of the double cosets A t A. Left multiplication by G is transitive on the
     vertices and preserves the edges, so every vertex sees the same
     distances. None of this needs A and T to generate G: if they don't, the
     graph is a union of copies of a smaller one, with the same degree and
     girth and still |G|/|A| vertices."""
 
-    def __init__(self, p: int, generators: list[tuple[int, ...]], T: tuple[int, ...]) -> None:
+    def __init__(self, p: int, generators: list[tuple[int, ...]], T: tuple[int, ...],
+                 extra_T: tuple[tuple[int, ...], ...] = ()) -> None:
         self.p = p
-        self.T = self.normalize(T)
+        connectors = sorted({self.normalize(t) for t in (T, *extra_T)})
         one = (1, 0, 0, 1)
-        if self.multiply(self.T, self.T) != one or self.T == one:
-            raise CertificateError("coset-pgl2 T must be an involution, up to scalars")
+        if any(self.multiply(t, t) != one or t == one for t in connectors):
+            raise CertificateError("coset-pgl2 each T must be an involution, up to scalars")
         gens = sorted({self.normalize(g) for g in generators})
         elements, members = [one], {one}
         for x in elements:
@@ -990,10 +991,10 @@ class CosetGraph:
                         raise CertificateError(f"coset-pgl2 A has more than {MAX_COSET_SUBGROUP} elements")
                     members.add(y)
                     elements.append(y)
-        if self.T in members:
+        if any(t in members for t in connectors):
             raise CertificateError("coset-pgl2 T must not be in A, which would be a loop")
         self.order_A = len(elements)
-        squares = all(self.is_square(m[0] * m[3] - m[1] * m[2]) for m in [*gens, self.T])
+        squares = all(self.is_square(m[0] * m[3] - m[1] * m[2]) for m in [*gens, *connectors])
         self.n = p * (p * p - 1) // (2 if squares else 1) // self.order_A
 
         # For the name of a coset: for each point w, an element of A taking the
@@ -1014,8 +1015,9 @@ class CosetGraph:
             if len(stabilizer) > 1:
                 self.stabilizers[r] = stabilizer
 
-        # The neighbors of g A are g s A, for one s in each coset in A T A
-        steps = [self.multiply(a, self.T) for a in elements]
+        # The neighbors of g A are g s A, one for each distinct coset in the
+        # union of the double cosets A t A for all the connectors t.
+        steps = [self.multiply(a, t) for t in connectors for a in elements]
         _, first = np.unique(self.name(np.array(steps, dtype=np.int64)), return_index=True)
         self.steps = np.array(steps, dtype=np.int64)[first]
         self.degree = len(first)
@@ -1094,18 +1096,21 @@ def read_coset_graph(cert: Mapping[str, Any]) -> tuple[CosetGraph, bool]:
     data = cert["witness"].get("data")
     if not isinstance(data, dict):
         raise CertificateError("coset-pgl2 witness needs data: a mapping with p, A and T")
-    if not {"p", "A", "T"} <= set(data) <= {"p", "A", "T", "double_cover"}:
-        raise CertificateError("coset-pgl2 data must have p, A and T, and can have double_cover")
+    if not {"p", "A", "T"} <= set(data) <= {"p", "A", "T", "extra_T", "double_cover"}:
+        raise CertificateError("coset-pgl2 data must have p, A and T, and can have extra_T and double_cover")
     p, A, T, cover = data["p"], data["A"], data["T"], data.get("double_cover", False)
     if not is_integer(p) or not 3 <= p <= MAX_COSET_PRIME or not is_prime(p):
         raise CertificateError(f"coset-pgl2 p must be an odd prime up to {MAX_COSET_PRIME}")
+    extra_T = data.get("extra_T", [])
+    if not isinstance(extra_T, list) or len(extra_T) > 19:
+        raise CertificateError("coset-pgl2 extra_T must be a list of at most 19 additional involutions")
     if not isinstance(A, list) or not A or not all(
-        isinstance(m, list) and len(m) == 4 and all(is_integer(x) and 0 <= x < p for x in m) for m in [*A, T]
+        isinstance(m, list) and len(m) == 4 and all(is_integer(x) and 0 <= x < p for x in m) for m in [*A, T, *extra_T]
     ):
-        raise CertificateError("coset-pgl2 needs A, a list of matrices, and T, a matrix: each [a, b, c, d] with entries from 0 to p - 1")
+        raise CertificateError("coset-pgl2 needs A, a list of matrices, and T, a matrix, optionally extra_T: each [a, b, c, d] with entries from 0 to p - 1")
     if not isinstance(cover, bool):
         raise CertificateError("coset-pgl2 double_cover must be true or false")
-    return CosetGraph(p, [tuple(m) for m in A], tuple(T)), cover
+    return CosetGraph(p, [tuple(m) for m in A], tuple(T), tuple(tuple(t) for t in extra_T)), cover
 
 
 def check_coset_graph_girth(graph: CosetGraph, g: int, cover: bool = False) -> None:

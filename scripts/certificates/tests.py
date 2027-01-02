@@ -124,7 +124,7 @@ class CosetGraphs(unittest.TestCase):
         data = {"p": p, "A": A, "T": T, **more}
         cage_check_witness({"k": k, "g": g}, "upper", n, {"id": "test", "witness": {"format": "coset-pgl2", "data": data}})
 
-    def build(self, p: int, A: list[list[int]], T: list[int], cover: bool) -> tuple[int, set[int], int]:
+    def build(self, p: int, A: list[list[int]], T: list[int], cover: bool, extra_T=()) -> tuple[int, set[int], int]:
         """The number of vertices, the degrees and the girth of the graph, from
         every element of the group and every edge."""
         def normal(m):
@@ -135,7 +135,7 @@ class CosetGraphs(unittest.TestCase):
             return normal([sum(m[2 * i + j] * n[2 * j + l] for j in range(2)) % p for i in range(2) for l in range(2)])
 
         squares = {x * x % p for x in range(1, p)}
-        special = all((m[0] * m[3] - m[1] * m[2]) % p in squares for m in [*A, T])
+        special = all((m[0] * m[3] - m[1] * m[2]) % p in squares for m in [*A, T, *extra_T])
         group = [
             m for m in itertools.product(range(p), repeat=4)
             if (d := (m[0] * m[3] - m[1] * m[2]) % p) and (d in squares or not special) and next(x for x in m if x) == 1
@@ -146,7 +146,7 @@ class CosetGraphs(unittest.TestCase):
         coset = {m: frozenset(times(m, a) for a in subgroup) for m in group}
         number = {c: i for i, c in enumerate(set(coset.values()))}
         n = len(number)
-        edges = {(number[coset[m]], number[coset[times(m, normal(T))]]) for m in group}
+        edges = {(number[coset[m]], number[coset[times(m, normal(t))]]) for m in group for t in [T, *extra_T]}
         if cover:
             edges = {(2 * u, 2 * v + 1) for u, v in edges}
         else:
@@ -188,6 +188,21 @@ class CosetGraphs(unittest.TestCase):
                         with self.assertRaisesRegex(CertificateError, error):
                             self.check(k, g, value, p, A, T, double_cover=cover)
             seen.add((p, graph.order_A, graph.degree, girth, cover))
+
+    def test_multiple_connectors_against_whole_graph(self) -> None:
+        p, A, T = 5, [[1, 0, 0, 1]], [0, 1, 1, 0]
+        extra = [[1, 0, 0, 4], [1, 1, 0, 4]]
+        for cover in (False, True):
+            n, degrees, g = self.build(p, A, T, cover, extra)
+            self.assertEqual(degrees, {3})
+            self.check(3, g, n, p, A, T, extra_T=extra, double_cover=cover)
+            # Repeating a double coset does not create a parallel edge.
+            self.check(3, g, n, p, A, T, extra_T=[*extra, T], double_cover=cover)
+            with self.assertRaisesRegex(CertificateError, "regular"):
+                self.check(4, g, n, p, A, T, extra_T=[*extra, T], double_cover=cover)
+            for bad in ([[1, 0, 0, 1]], [[1, 1, 0, 1]], [[1, 0, 0, 0]], None, [T]*20):
+                with self.assertRaises(CertificateError):
+                    self.check(3, g, n, p, A, T, extra_T=bad, double_cover=cover)
 
     def test_known_record(self) -> None:
         # n(10, 9) <= 100073, which a certificate here proves with the whole graph

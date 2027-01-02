@@ -1,0 +1,31 @@
+constant: cage-10-13
+bound: upper
+value: 68633815
+kind: witness
+witness:
+  format: coset-pgl2
+  data:
+    p: 1181
+    A: [[41, 1022, 1, 1140], [1146, 718, 1, 842]]
+    T: [1, 450, 582, 1180]
+    extra_T: [[1015, 780, 1, 166]]
+submitted_by:
+  github: Laurenz-Thuemmler
+  name: Laurenz Thümmler
+notes: >-
+  Coset graph of PGL(2,1181) with vertex stabilizer H of order 24 and two disjoint
+  inverse-closed adjacency double cosets giving degrees 6 and 4. The first involution
+  represents the original connector t1 = [977,504,1,686] in the same left H coset;
+  the second is the original t2. Independent exact enumeration gives Ht1H and Ht2H
+  sizes 144 and 96, no loops, and 68,633,815 vertices. The group generated is PGL:
+  writing x,y for the two H generators, x t1 t1 y t1 t2 y t1^{-1}
+  gives projective matrix [481,564,1058,119] of discriminant zero,
+  non-scalar with fixed line (181,1058), moved by x. Its powers and conjugates
+  give the two distinct unipotent root groups over the prime field, generating PSL;
+  det(x) = 840 is a nonsquare. The independent search from H found layer sizes
+  1,10,90,810,7290,65610,590490 through radius 6 without short-cycle collisions,
+  and checked a simple 13-cycle by double-coset membership.
+  Discovered through an AI-assisted computational search using Claude, directed by Laurenz Thümmler.
+  Independently reconstructed from the December 29 manuscript and verified using separate
+  computational checks assisted by ChatGPT. This proposed compact witness requires maintainer
+  review of the additive extra_T support; the existing main-branch checker does not support it.
