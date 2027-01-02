@@ -1,0 +1,18 @@
+constant: covering-code-4-10-6
+bound: lower
+value: 9
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.SymbolMatch
+  theorem: LeapsInBounds.Proofs.PairColumns.Matching.lower_4_10_6
+submitted_by: laserbear
+notes: >-
+  The partition game of Haas, Halupczok and Schlage-Puchta (2009)
+  first forces all four symbol classes in every coordinate of an
+  eight-word code to have size two. Treat coordinates as perfect
+  matchings. A second game allows a choice among three coordinates
+  in two exceptional states. There is either a low-low pair or a
+  choice of two disjoint low-middle pairs in different coordinates.
+  The tables reuse the registry's QaryCoveringGame formalization.
+  OpenAI Codex developed the argument, tables and Lean proofs
+  under laserbear's direction.

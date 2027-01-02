@@ -1,0 +1,20 @@
+constant: covering-code-4-7-4
+bound: lower
+value: 10
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.FourTen.Ten
+  theorem: LeapsInBounds.Proofs.FourTen.lower
+submitted_by: laserbear
+notes: >-
+  In a hypothetical nine-word code, choose disjoint symbol classes in
+  three coordinates with at most six rows in total. The balanced case
+  uses the size-three rainbow matching phenomenon of Aharoni, Berger,
+  Chudnovsky, Howard and Seymour, proved here for the required size.
+  The four remaining coordinates form a mixed covering problem.
+  Changing one chosen symbol gives a simultaneous three-color test on
+  any two rows in its class. Packing, symmetry reduction and the
+  compatibility tests are checked in the Lean kernel. Together with
+  pinetail-a's ten-word construction this gives equality.
+  OpenAI Codex found the reduction and developed the finite searches
+  and Lean proof under laserbear's direction.
