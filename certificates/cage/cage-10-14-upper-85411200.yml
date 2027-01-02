@@ -1,0 +1,32 @@
+constant: cage-10-14
+bound: upper
+value: 85411200
+kind: witness
+witness:
+  format: coset-product-pgl2
+  data:
+    fields: [{p: 41}, {p: 31}]
+    central_c2: true
+    A:
+      - [[3,30,1,38], [29,26,1,2], 1]
+      - [[1,9,1,8], [18,22,1,9], 0]
+    T:
+      - [[27,10,1,10], [7,25,1,25], 0]
+      - [[29,1,1,12], [30,1,1,1], 0]
+    cycle: [61506,25902231,12005374,218545727,23851191,220773525,48944024,36506551,101141930,98566523,854646740,49279119,18953488,837446165]
+submitted_by:
+  github: Laurenz-Thuemmler
+  name: Laurenz Thümmler
+notes: >-
+  Coset graph of a subgroup of PGL(2,41) x PGL(2,31) x C2.
+  Stabilizer H has order 24. Its two disjoint inverse-closed adjacency double
+  cosets have sizes 144 and 96, hence degree 10. The projections generate both PGL
+  groups; their commutator projects onto the distinct simple PSL factors,
+  and the image under the two determinant characters and C2 has order 4,
+  giving group order 2049868800. The first determinant character is trivial
+  on H and nontrivial on both connectors, giving bipartiteness.
+  Independent exact root search found layers 1,10,90,810,7290,65610,590490
+  without collisions; a 14-cycle was checked by double-coset membership.
+  Discovered through an AI-assisted computational search using Claude, directed by Laurenz Thümmler.
+  Independently reconstructed from the December 29 manuscript and verified using separate
+  computational checks assisted by ChatGPT.

@@ -1,0 +1,29 @@
+constant: cage-12-14
+bound: upper
+value: 402192000
+kind: witness
+witness:
+  format: coset-product-pgl2
+  data:
+    fields: [{p: 19}, {p: 5}, {p: 7, quadratic: [4, 1]}]
+    A:
+      - [[14,15,1,5], [4,3,0,1], [14,3,1,35]]
+      - [[11,8,1,3], [2,3,1,1], [13,42,1,2]]
+    T:
+      - [[0,11,1,17], [4,0,1,4], [32,2,1,3]]
+    cycle: [18127551,233661685,1807821815,1423126157,288357174,279648327,427704813,592183095,2683711913,2620306440,2418410888,3118427513,442702809,835405116]
+submitted_by:
+  github: Laurenz-Thuemmler
+  name: Laurenz Thümmler
+notes: >-
+  Coset graph of PGL(2,19) x PSL(2,5) x PSL(2,49), using a diagonal
+  stabilizer of order 60. Over F49 the encoding is u+7v for u+v alpha,
+  alpha^2=alpha+4. The generated projection groups have orders 6840, 60,
+  58800, giving group order 24131520000 by Goursat's lemma.
+  The inverse-closed adjacency double coset has 720 elements and avoids H;
+  the first determinant character makes the graph bipartite.
+  Independent exact root search found layers 1,12,132,1452,15972,175692,1932612
+  without collisions; the supplied 14-cycle was also checked by double-coset membership.
+  Discovered through an AI-assisted computational search using Claude, directed by Laurenz Thümmler.
+  Independently reconstructed from the December 29 manuscript and verified using separate
+  computational checks assisted by ChatGPT.

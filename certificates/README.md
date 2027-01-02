@@ -333,6 +333,41 @@ With `double_cover: true` in `data`, the witness is the bipartite double cover i
 
 The witness above, for `n(9,13) <= 57845546`, takes a second or two, and one with 14,888,909,616 vertices, for `n(12,16)`, takes about 2 minutes and 2.2 GB of memory. The limits, in `scripts/certificates/graphs.py`, are `p` up to 2^20, `A` up to 1000 elements, and up to 150 million neighbors to hold at a time (`MAX_COSET_LAYER`), which keeps the memory to about 4 GB. At the last distance, for even girth, they can be taken in up to 4 passes (`MAX_COSET_PASSES`), each with a different share of the neighbors. So all of them are compared for every girth here up to degree 13, and for girths up to 14 up to degree 18. Above that, up to degree 15 for girth 16 and degree 20 for girth 14, only 4 shares are compared, and a graph with no cycle of the given length among them is refused. That is unlikely for a true bound, as there are usually many such cycles.
 
+For connected bipartite coset graphs over two or three distinct small
+projective fields, use `format: coset-product-pgl2`. This avoids expanding
+hundreds of millions of vertices. Its `data` has:
+
+- `fields`: a list of mappings `{p: 19}` (the prime field) or
+  `{p: 7, quadratic: [4, 1]}` (the quadratic field with
+  a² = 4 + a). The quadratic must be irreducible; field orders must be
+  distinct, odd and between 5 and 49 inclusive. Elements of a quadratic
+  field are encoded as u + p v for u + v a.
+- `central_c2: true`, optional, adds a factor of order two with entries 0 or 1.
+- `A` and `T`: lists of product elements generating the stabilizer and
+  giving adjacency connectors. A product element is a list of row-major
+  matrices, one per field, followed by the C2 bit if present.
+- `cycle`: a list of g packed product names for a simple cycle of length g.
+  A normalized matrix [a,b,c,d] has name b q² + c q + d if a=1,
+  otherwise q³ + c q + d (a=0 and b=1). For product names, pack these
+  via successive multiplication by the next factor's q³+q² and adding
+  its matrix name, then multiplying by 2 and adding the central bit if
+  present. For each matrix name q is the field order.
+
+The checker enumerates the stabilizer, requires its first projection
+injective, and checks the union of the adjacency double cosets is
+inverse-closed, excludes the stabilizer and has the claimed degree.
+It verifies that each projection generates its full PSL or PGL.
+For distinct simple PSL factors the commutator of the generated group
+contains their full direct product by Goursat's lemma; the quotient is
+the generated image in the determinant characters and optional C2,
+so this calculates the exact group order and proves connectivity.
+A determinant or central character trivial on A and nontrivial on all
+connectors gives bipartiteness. An exact collision-free root ball
+through radius g/2-1 rules out shorter cycles, and the supplied cycle
+establishes exact girth. The limits are at most 120 stabilizer elements,
+20 generators and connectors each, an even girth from 4 to 16, and a
+ball of at most five million vertices.
+
 ### Degree-diameter problem: `degree-diameter-{d}-{k}`
 
 Formal statements are in [`formal/LeapsInBounds/Statements/DegreeDiameter.lean`](../formal/LeapsInBounds/Statements/DegreeDiameter.lean):

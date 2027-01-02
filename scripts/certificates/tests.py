@@ -257,6 +257,86 @@ class CosetGraphs(unittest.TestCase):
             self.check(13, 3, 84, **good)
 
 
+class CosetProductGraphs(unittest.TestCase):
+    def test_small_product_against_explicit_group(self):
+        # Independently enumerated example: four involutions generate all
+        # PGL(2,5) x PGL(2,7); stabilizer is trivial.
+        from .coset_product import check_product_coset
+        from copy import deepcopy
+        T = [[[1,4,4,4],[1,2,4,6]], [[1,2,3,4],[1,5,3,6]],
+             [[1,1,2,4],[1,4,2,6]], [[1,1,1,4],[1,3,4,6]]]
+        cycle = [393,27320,32522,40176,14296,9024,42470,54691,35618,48740]
+        identity = ((1,0,0,1),(1,0,0,1))
+
+        def multiply(m,n):
+            out=[]
+            for a,b,p in zip(m,n,(5,7)):
+                c=[sum(a[2*i+t]*b[2*t+j] for t in range(2)) % p
+                   for i in range(2) for j in range(2)]
+                inv=pow(next(x for x in c if x),-1,p)
+                out.append(tuple(x*inv%p for x in c))
+            return tuple(out)
+
+        vertices=[identity]; seen={identity:0}
+        for v in vertices:
+            for t in T:
+                w=multiply(v,t)
+                if w not in seen:
+                    seen[w]=len(vertices)
+                    vertices.append(w)
+        self.assertEqual(len(vertices),40320)
+        # Explicit shortest-cycle root search using actual tuple vertices.
+        layers={identity:0}; parents={identity:None}; queue=[identity]; shortest=None
+        for v in queue:
+            for t in T:
+                w=multiply(v,t)
+                if w==parents[v]:
+                    continue
+                if w in layers:
+                    shortest=layers[v]+layers[w]+1
+                    break
+                parents[w]=v
+                layers[w]=layers[v]+1
+                queue.append(w)
+            if shortest is not None:
+                break
+        self.assertEqual(shortest,10)
+        data={"fields":[{"p":5},{"p":7}],"A":[list(map(list,identity))],"T":T,"cycle":cycle}
+        cert={"witness":{"data":data}}
+        check_product_coset({"k":4,"g":10},40320,cert)
+        with self.assertRaisesRegex(CertificateError,"wrong graph order"):
+            check_product_coset({"k":4,"g":10},40319,cert)
+        with self.assertRaisesRegex(CertificateError,"wrong degree"):
+            check_product_coset({"k":5,"g":10},40320,cert)
+        wrong=deepcopy(cert)
+        wrong["witness"]["data"]["cycle"][1]=cycle[0]
+        with self.assertRaisesRegex(CertificateError,"repeats"):
+            check_product_coset({"k":4,"g":10},40320,wrong)
+        wrong=deepcopy(cert)
+        wrong["witness"]["data"]["cycle"][1],wrong["witness"]["data"]["cycle"][2]=cycle[2],cycle[1]
+        with self.assertRaisesRegex(CertificateError,"nonedge"):
+            check_product_coset({"k":4,"g":10},40320,wrong)
+        wrong=deepcopy(cert)
+        wrong["witness"]["data"]["T"].append(list(map(list,identity)))
+        with self.assertRaisesRegex(CertificateError,"loop"):
+            check_product_coset({"k":4,"g":10},40320,wrong)
+        wrong=deepcopy(cert)
+        wrong["witness"]["data"]["cycle"] = cycle+[cycle[0]]*2
+        with self.assertRaisesRegex(CertificateError,"short cycle"):
+            check_product_coset({"k":4,"g":12},40320,wrong)
+
+    def test_quadratic_field(self):
+        from .coset_product import ProjectiveField
+        f=ProjectiveField({"p":7,"quadratic":[4,1]})
+        self.assertEqual(f.mul[7,7],11)
+        self.assertEqual(len(f.valid),49*(49**2-1))
+        for a in range(1,49):
+            self.assertEqual(f.mul[a,f.inverse[a]],1)
+            self.assertEqual(f.add[a,f.neg[a]],0)
+        with self.assertRaisesRegex(CertificateError,"irreducible"):
+            ProjectiveField({"p":7,"quadratic":[1,0]})
+
+
 class CayleyAffineGraphs(unittest.TestCase):
     """The search of cayley-affine graphs, and the checks on their groups."""
 

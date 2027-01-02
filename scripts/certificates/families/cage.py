@@ -6,6 +6,7 @@ from typing import Any, Mapping
 import numpy as np
 
 from ..errors import CertificateError
+from ..coset_product import check_product_coset
 from ..family import Family
 from ..graphs import (
     check_coset_graph_girth,
@@ -31,6 +32,9 @@ def cage_check_witness(params: Mapping[str, int], bound: str, value: int, cert: 
         raise CertificateError("automorphisms must be true or false")
     if with_automorphisms:
         n, u, v, roots = read_graph_with_automorphisms(cert)
+    elif cert["witness"].get("format") == "coset-product-pgl2":
+        check_product_coset(params, value, cert)
+        return
     elif cert["witness"].get("format") == "coset-pgl2":
         # The graph is given by its group, so its edges are never built, and
         # one search settles the girth, as it's vertex-transitive
