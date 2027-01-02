@@ -15,4 +15,4 @@ notes: >-
   the others renumbered in order. The non-neighbours of any vertex of a (9, 11)-graph induce a (9, 10)-graph: vertex
   605 has 581 of them. A local search that adds a vertex, or swaps one for another, then reached 582, and 16 longer runs
   from there found no more. The 631-vertex graph was found by Olympus, a research harness running OpenAI GPT, Anthropic
-  Claude and Google Gemini models, and this subgraph by Claude Opus 5.6, all AI agents directed by Yufan Wang.
+  Claude and Google Gemini models, and this subgraph is also an Olympus result, by AI agents directed by Yufan Wang.
