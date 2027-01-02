@@ -1,0 +1,23 @@
+module
+public import LeapsInBounds.Proofs.BandFourSix.Work
+@[expose] public section
+namespace LeapsInBounds.Proofs.BandFourSix
+set_option maxRecDepth 100000
+set_option maxHeartbeats 30000000
+def u224 : List ℕ := [95040261789064224097153,104484994191853561103233]
+theorem v224 : block u224 = 2132 := by decide +kernel
+def u225 : List ℕ := [10482728835921551606785,19925155958651628340225]
+theorem v225 : block u225 = 4728 := by decide +kernel
+def u226 : List ℕ := [57704087812675257541633,67001246825824871556097,85890712757301304927105]
+theorem v226 : block u226 = 3054 := by decide +kernel
+def u227 : List ℕ := [95335409694243576390529]
+theorem v227 : block u227 = 3912 := by decide +kernel
+def u228 : List ℕ := [104780142097032913396609,104339691188036720706433]
+theorem v228 : block u228 = 1884 := by decide +kernel
+def u229 : List ℕ := [113784423590826057712513,104344302856462962049921]
+theorem v229 : block u229 = 3502 := by decide +kernel
+def u230 : List ℕ := [113789035259252299056001,104494182652061851108225,113938915054851188114305,94599953869628896756609]
+theorem v230 : block u230 = 4382 := by decide +kernel
+def u231 : List ℕ := [104044686272418233762689,113489383209360505226113,95040369875455180325761,104485102278244517331841,113929799215186788795265]
+theorem v231 : block u231 = 4926 := by decide +kernel
+end LeapsInBounds.Proofs.BandFourSix

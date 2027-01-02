@@ -1,0 +1,15 @@
+constant: map-folding-3-17
+bound: lower
+value: 1694606351520
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.BandFourSix.BoundsThree
+  theorem: LeapsInBounds.Proofs.BoundaryBand.TwoEnds.Linear.lower_3_17
+submitted_by: laserbear
+notes: >-
+  Use Lunnon's known 3 by 7 folding count and an upper bound on the 3 by
+  6 rooted count. Combine the two boundary constructions of Tessera868
+  with an unequal-width inequality. A linear program selects
+  inequalities. Lean proves the bound by integer arithmetic. The search
+  and proofs were developed with OpenAI Codex under laserbear's
+  direction.
