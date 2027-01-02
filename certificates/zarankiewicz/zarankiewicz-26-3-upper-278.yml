@@ -1,0 +1,15 @@
+constant: zarankiewicz-26-3
+bound: upper
+value: 278
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.ZThreeFinal
+  theorem: LeapsInBounds.Proofs.ZarankiewiczProjection.Z.Tighter.upper26
+submitted_by: laserbear
+notes: >-
+  Builds on the registry projection arguments and relabelings by Aze-Sh.
+  Each point of a five-set in a ten-point projection lies in at most
+  eight other blocks of size at least four. On eleven points we prove
+  2P + Q at most 31 for P at least seven pentads and Q four-sets.
+  The global estimate adds the two orientations. OpenAI Codex developed
+  the refinements and wrote the Lean proofs under laserbear's direction.

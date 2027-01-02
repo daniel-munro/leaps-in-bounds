@@ -1,0 +1,15 @@
+constant: zarankiewicz-40-2
+bound: upper
+value: 264
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.ZFortyEnd
+  theorem: LeapsInBounds.Proofs.EdgeNeighborhood.Cycle.Forty.upper
+submitted_by: laserbear
+notes: >-
+  Weight each vertex by a function of its degree. At most one common
+  neighbor for each pair bounds the second moment of the total weight
+  in a neighborhood. Apply integer linear inequalities repeatedly
+  with improved bounds on the total weight. At order 40 the only remaining degree pattern would yield a Latin square of order five with four disjoint triples at every cell. Lean rules this out on all 56 reduced squares. Lean checks all inequalities.
+  OpenAI Codex developed the argument and wrote the Lean code under
+  laserbear's direction.
