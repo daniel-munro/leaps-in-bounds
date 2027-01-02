@@ -21,6 +21,7 @@ Data on constants comes from data/ if the site's data has been built here
 """
 
 import json
+import os
 import pathlib
 import re
 import subprocess
@@ -58,20 +59,36 @@ server = MCPServer(
     ),
 )
 
-_data_cache: dict[str, tuple[Any, str]] = {}
+# A long-lived stdio server may outlive several local data builds. None
+# identifies the remote fallback, which is cached until a local build appears.
+_data_cache: dict[str, tuple[tuple[int, ...] | None, tuple[Any, str]]] = {}
 
 
 def load_data(name: str) -> tuple[Any, str]:
-    """Load data/<name>.json, built locally if it has been, or else from the site."""
-    if name not in _data_cache:
-        local = ROOT / "data" / f"{name}.json"
-        if local.exists():
-            _data_cache[name] = (json.loads(local.read_text()), f"local build ({local.relative_to(ROOT)})")
-        else:
-            url = f"{SITE}/data/{name}.json"
-            with urllib.request.urlopen(url, timeout=60) as response:
-                _data_cache[name] = (json.load(response), url)
-    return _data_cache[name]
+    """Prefer the current local build, reusing parsed data while it is unchanged."""
+    local = ROOT / "data" / f"{name}.json"
+    cached = _data_cache.get(name)
+    try:
+        stream = local.open(encoding="utf-8")
+    except FileNotFoundError:
+        if cached is not None and cached[0] is None:
+            return cached[1]
+        url = f"{SITE}/data/{name}.json"
+        with urllib.request.urlopen(url, timeout=60) as response:
+            result = (json.load(response), url)
+        _data_cache[name] = (None, result)
+        return result
+
+    with stream:
+        # Stat the open file so an atomic replacement cannot associate
+        # one build's data with another build's metadata.
+        stat = os.fstat(stream.fileno())
+        version = (stat.st_dev, stat.st_ino, stat.st_size, stat.st_mtime_ns, stat.st_ctime_ns)
+        if cached is not None and cached[0] == version:
+            return cached[1]
+        result = (json.load(stream), f"local build ({local.relative_to(ROOT).as_posix()})")
+    _data_cache[name] = (version, result)
+    return result
 
 
 def check_family(family: str) -> None:
