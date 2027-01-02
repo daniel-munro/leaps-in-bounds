@@ -1,0 +1,18 @@
+constant: book-ramsey-7-20
+bound: upper
+value: 55
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.BookRamsey720.Upper
+  theorem: LeapsInBounds.Proofs.BookRamsey720.book_ramsey_7_20_upper
+submitted_by: laserbear
+notes: >-
+  OpenAI Codex found and formalized the proof under laserbear's direction.
+  Counts of two-step walks inside neighbourhoods and sets of six pages force
+  maximum red degree 23. Counting three-step walks reduces the remaining
+  degrees to 22 and 23. There must be one, three or five vertices of degree
+  22. Double counting excludes three and five. With a single such vertex,
+  a fifth-degree approximation to the sign function puts an odd matrix
+  signature strictly between 29 and 31. The proof uses BookRamseyWeighted
+  and adapts arguments from BookRamseyRow4, BookRamsey520 and the spectral
+  proof in BookRamsey613.Signature.

@@ -1,0 +1,16 @@
+constant: book-ramsey-5-18
+bound: upper
+value: 46
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.BookRamsey518.Upper
+  theorem: LeapsInBounds.Proofs.BookRamsey518.book_ramsey_5_18_upper
+submitted_by: laserbear
+notes: >-
+  OpenAI Codex, directed by laserbear, found and formalized this proof. It adapts
+  the rooted neighborhood cut in BookRamseyRow4 to page cap four. The maximum
+  red degree in a hypothetical 46-vertex counterexample is 18. A vertex of that
+  degree has a triangle-free neighborhood. Counting local degree losses produces
+  a four-regular graph of girth at least five on at most eighteen vertices.
+  Its fifth adjacency trace contradicts the trace identity over the field of
+  five elements.

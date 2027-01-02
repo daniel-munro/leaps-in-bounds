@@ -1,0 +1,17 @@
+constant: book-ramsey-7-18
+bound: upper
+value: 51
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.BookRamsey718.Upper
+  theorem: LeapsInBounds.Proofs.BookRamsey718.book_ramsey_7_18_upper
+submitted_by: laserbear
+notes: >-
+  OpenAI Codex found and formalized the proof under laserbear's direction.
+  A degree and page count forces maximum red degree 22. An inequality
+  on six vertices shows that an edge joining two vertices of degree 22
+  and having six pages has at most three pages of degree 22. This forces
+  each vertex of degree 22 to have eight neighbours of smaller degree.
+  A three-step walk count gives an incompatible upper bound on the
+  number of edges between the two degree classes. The argument uses the
+  counting lemmas in BookRamseyWeighted, BookRamseyRow4 and BookRamsey520.

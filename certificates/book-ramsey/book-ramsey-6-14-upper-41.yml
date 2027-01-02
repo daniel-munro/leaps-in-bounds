@@ -1,0 +1,18 @@
+constant: book-ramsey-6-14
+bound: upper
+value: 41
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.BookRamsey614.Upper
+  theorem: LeapsInBounds.Proofs.BookRamsey614.book_ramsey_6_14_upper
+submitted_by: laserbear
+notes: >-
+  OpenAI Codex found and formalized this proof under laserbear's direction.
+  A hypothetical avoiding graph on 41 vertices has maximum red degree
+  18. Counting three-step walks and unused pages selects a vertex whose
+  neighbourhood is triangle-free and almost regular. Counting contacts
+  to four-cycles and copies of K(2,3) restricts the common-neighbour
+  counts. Lean proves the reduction to five cases and checks the
+  exhaustive search. The proof uses BookRamseyWeighted and
+  BookRamseyRow4. An earlier computational argument for this pair used
+  linear programming. The present proof needs only integer arithmetic.

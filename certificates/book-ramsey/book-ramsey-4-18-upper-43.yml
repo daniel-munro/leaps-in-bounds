@@ -1,0 +1,18 @@
+constant: book-ramsey-4-18
+bound: upper
+value: 43
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.BookRamsey418.Upper
+  theorem: LeapsInBounds.Proofs.BookRamsey418.book_ramsey_4_18_upper
+submitted_by: laserbear
+notes: >-
+  OpenAI Codex found and formalized this proof under laserbear's direction.
+  The row-four degree screen and a count of degree losses force a vertex
+  of degree 16 with a triangle-free red neighborhood. A discharging
+  argument produces a 14-vertex tree there. The Lean kernel checks the
+  remaining edges using parallel Boolean operations on integers. Each
+  possible neighborhood is excluded by weighted inequalities for how
+  the other 26 vertices can meet it. The search used nauty and linear
+  programming to find the cases and multipliers. The proof checks
+  coverage and all integer inequalities independently in Lean.
