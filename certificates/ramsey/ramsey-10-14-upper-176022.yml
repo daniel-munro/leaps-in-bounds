@@ -1,0 +1,18 @@
+constant: ramsey-10-14
+bound: upper
+value: 176022
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.GridProof13
+  theorem: LeapsInBounds.Proofs.FlagGrid.upper10_14
+submitted_by: laserbear
+notes: >-
+  OpenAI Codex developed these proofs under laserbear's direction.
+  The starting points are the registry's six-vertex machinery by
+  calderaprime and the classical Ramsey results, including the work
+  of Graver and Yackel and Mayank Kejriwal's formalization. The new
+  proofs combine a checked counting argument for R(3,7), degree
+  inequalities for the triangle cases and integer certificates
+  obtained by semidefinite and linear optimization. Each numerical
+  claim is relative to the registry's verified table. Some stronger
+  bounds are known outside that table.
