@@ -1,0 +1,17 @@
+constant: three-color-ramsey-3-3-7
+bound: upper
+value: 130
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.NextSeven
+  theorem: LeapsInBounds.Proofs.JointDegree.next_seven
+submitted_by: laserbear
+notes: >-
+  Added under laserbear's direction by OpenAI Codex. The ordinary
+  Ramsey bounds use a two-colour specialization of the joint degree
+  sum method. A five-times-order estimate for sparse triangle-free
+  graphs and the evenness of degree sums improve the recursion.
+  For the three-colour case the classical value R(3,7) = 23, now
+  proved in Lean using work of Mayank Kejriwal and Graver–Yackel,
+  combines with the registry's proof of R(3,3,6) ≤ 85.
+  These are registry improvements, with no claim to priority.

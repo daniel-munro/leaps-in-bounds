@@ -1,0 +1,25 @@
+constant: three-color-ramsey-3-3-8
+bound: upper
+value: 186
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.JointFinal
+  theorem: LeapsInBounds.Proofs.JointDegree.upper_33_8
+submitted_by: laserbear
+notes: >-
+  Count the union of red and blue edges as a graph. In a triangle of
+  this graph a vertex sees two edges of the same color. For each such
+  first edge at most k-1 third vertices are possible, since their mutual
+  edges must all be green. This gives an extension of the Graver-Yackel
+  degree sum estimate with a correction for triangles. A table of affine
+  inequalities, checked in the kernel, propagates degree sum lower bounds
+  through green neighborhoods. The first step also uses parity.
+  For independence number at most eight a deletion proof supplies
+  an additional edge bound of 5n - 10 alpha, as in Backelin
+  (arXiv:1410.1843, Section 2).
+  The proofs use calderaprime's counting and six-point results, including
+  R(3,3,6) <= 85. The two-color computation follows Kejriwal (arXiv:2612.04412,
+  Section 4.3). These improve registry values. No priority claim for the
+  method or the corresponding numerical bounds in the literature.
+  OpenAI Codex found and formalized the new estimates under laserbear's
+  direction.
