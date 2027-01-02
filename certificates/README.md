@@ -47,6 +47,10 @@ lean:
 
 You don't give a date. A certificate counts as submitted when it was pushed to its pull request in the form that was merged, according to GitHub, and that dates any bound it discovers. After certificates are merged, the [pipeline](../.github/PIPELINE.md) records these times in [`submitted.yml`](submitted.yml), in UTC. Don't edit that file in a pull request that adds certificates. Older certificates had a `date`, which is ignored if you give one.
 
+### One certificate for each search
+
+If you beat your own record within 24 hours, with nobody else's certificate for that bound in between, the two count as one search, and only the better one is kept once it's verified. That goes on for as long as each comes within 24 hours of the one before. See [how pull requests are handled](../.github/PIPELINE.md#one-certificate-for-each-search).
+
 ### Credit
 
 `submitted_by` credits whoever submits the certificate. The site credits a bound's discovery to its earliest record, so a certificate for a bound from the literature doesn't need to cite it: it's matched by the bound. `source` is only for saying where a construction or proof was taken from, as background. Say in `notes` how a new construction or proof was found, including whether an AI agent found it.
