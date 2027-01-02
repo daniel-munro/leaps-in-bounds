@@ -27,5 +27,4 @@ notes: >-
   and checked a simple 13-cycle by double-coset membership.
   Discovered through an AI-assisted computational search using Claude, directed by Laurenz Thümmler.
   Independently reconstructed from the December 29 manuscript and verified using separate
-  computational checks assisted by ChatGPT. This proposed compact witness requires maintainer
-  review of the additive extra_T support; the existing main-branch checker does not support it.
+  computational checks assisted by ChatGPT.

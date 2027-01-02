@@ -312,7 +312,7 @@ witness:
 
 The checker checks that each automorphism maps the vertices one to one onto themselves and the edges onto themselves, finds the orbits of the group they generate, and searches only from the least vertex of each orbit. A search never finds a cycle shorter than the girth, and finds one as short from any vertex of a shortest cycle, which an automorphism moves to a shortest cycle through every other vertex of its orbit, so the girth found is the same. A group with up to a few hundred orbits costs about as much as a transitive one, since the searches run 512 at a time, and the automorphisms don't need to generate the whole automorphism group. Checking an automorphism costs about as much as sorting the edges. The lines are read one at a time, so a generator's output can be larger than the [size limit](#size-limit) for reading it all at once.
 
-Graphs too large to print can use `format: coset-pgl2` if they are arc-transitive coset graphs of `PSL(2,p)` or `PGL(2,p)`, as many of the records at girth 13 and up are. The witness is the group, as inline `data`, so its size doesn't grow with the graph:
+Graphs too large to print can use `format: coset-pgl2` if they are coset graphs of `PSL(2,p)` or `PGL(2,p)` whose connections are given by involutions, such as the arc-transitive ones that many of the records at girth 13 and up are. The witness is the group, as inline `data`, so its size doesn't grow with the graph:
 
 ```yaml
 witness:
