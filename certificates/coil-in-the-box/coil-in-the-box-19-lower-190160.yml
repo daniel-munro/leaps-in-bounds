@@ -1,0 +1,21 @@
+constant: coil-in-the-box-19
+bound: lower
+value: 190160
+kind: witness
+witness:
+  format: transitions
+  file: coil-in-the-box-19-lower-190160.txt
+submitted_by: RiverStream85
+notes: >-
+  AI agents built this Q19 coil by joining Q13 layers in Gray order. They cut a
+  two-sided template from a 5952-edge Q14 coil, modified its ends and selected
+  connectors by a six-colour recursion. The source coil combines Q9 paths. The
+  blocks use Tessera868’s Q12 coil (1480), MinfengZhu’s Q12 and Q14 coils (1488
+  and 5944) and variants of Seyed Rastin Aydin’s Q12 snake (1496). The path pool
+  also drew on pinetail-a. Aydin directed the project that produced the original
+  Q12 and Q13 snakes (https://github.com/rastinmajzoob/snake-in-the-box-2986).
+  Source records and credits at
+  https://github.com/daniel-munro/leaps-in-bounds/tree/d6863db00630ad39448b1eab257a191ecbea13fe/certificates.
+  The adapted transitions remain under CC BY 4.0
+  (https://creativecommons.org/licenses/by/4.0/). This does not relicense the
+  source data under MIT.
