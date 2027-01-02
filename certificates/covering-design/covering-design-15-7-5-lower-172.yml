@@ -1,0 +1,19 @@
+constant: covering-design-15-7-5
+bound: lower
+value: 172
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.TripleFinal
+  theorem: LeapsInBounds.Proofs.TripleLinks.proved_15_7_5
+submitted_by: laserbear
+notes: >-
+  A cover of triples on 13 points by at most 33 blocks of size five
+  forces two points of degree 12. Classify the two links by their common
+  blocks. For each of the 144 compatible orders, a nonnegative integer
+  weighting of uncovered triples forces at least 14 further blocks.
+  The 36 weightings were found by optimization and checked in the Lean
+  kernel. This proves the catalogued C(13,5,3) >= 34 independently.
+  Use the registry's CoveringDesignCounts and CoveringDesignLift to
+  apply the Schonheim point-deletion bound three times.
+  OpenAI Codex developed the argument, weights, and Lean proofs under
+  laserbear's direction.
