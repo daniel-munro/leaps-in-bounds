@@ -376,7 +376,7 @@ snake-in-the-box:
   name_template: "Snake-in-the-box $s({n})$"
   description_template: "The length, in edges, of the longest induced path in the ${n}$-dimensional hypercube."
   parameters: [n]
-  parameter_values: [[[1, 15]]]
+  parameter_values: [[[1, 20]]]
   added_by: daniel-munro
 
 coil-in-the-box:
@@ -391,7 +391,7 @@ coil-in-the-box:
   name_template: "Coil-in-the-box $c({n})$"
   description_template: "The length, in edges, of the longest induced cycle in the ${n}$-dimensional hypercube."
   parameters: [n]
-  parameter_values: [[[2, 15]]]
+  parameter_values: [[[2, 20]]]
   added_by: daniel-munro
 
 cap-set:
