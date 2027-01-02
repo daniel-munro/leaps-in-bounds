@@ -12,8 +12,9 @@ import unittest
 from unittest import mock
 
 from certificates import evidence_hash, lean
+from certificates.manifest import evidence_files
 
-from . import act, check, queue, submissions
+from . import act, check, prune, queue, submissions
 from .decide import MAX_ASKS, Conversation, Decision, decide
 from .github import git, merge_commit
 from .queue import PullRequest, waits_for
@@ -226,6 +227,29 @@ class Act(unittest.TestCase):
             git_.assert_not_called()
             gh.assert_not_called()
 
+    def test_record_removes_beaten(self):
+        """Beaten certificates go in the same pull request, or in one of
+        their own if nothing else is new."""
+        def record(added, beaten):
+            with mock.patch.multiple(
+                act, open_records=lambda: [], git=mock.DEFAULT, merge_record=mock.DEFAULT, api=mock.DEFAULT,
+                load_certificates=dict, load_submitted=dict, load_manifest=dict, update_submitted=lambda *_: {},
+                record_verifications=lambda *_: (added, [7] * added), prune=lambda *_: beaten,
+                write_manifest=mock.DEFAULT, write_submitted=mock.DEFAULT, subprocess=mock.DEFAULT,
+            ) as mocks:
+                done = act.record_merged(pathlib.Path("."), "token")
+            call = mocks["api"].call_args
+            return done, mocks["write_manifest"].called, call and (call.kwargs["title"], call.kwargs["body"])
+
+        self.assertEqual(record(0, {}), (False, False, None))
+        done, written, (title, body) = record(0, {"a": "b"})
+        self.assertEqual((done, written, title), (True, True, "Remove 1 certificate beaten in the same search"))
+        self.assertIn("- `a`, for `b`", body)
+        _, written, (title, body) = record(1, {"a": "b"})
+        self.assertEqual((written, title), (True, "Record the verification of 1 certificate"))
+        self.assertIn("#7", body)
+        self.assertIn("- `a`, for `b`", body)
+
     def test_needs_token(self):
         with mock.patch.dict(os.environ, {"AUTOMERGE": "witness"}), mock.patch.object(act, "open_pull_requests") as opened:
             os.environ.pop("RECORD_TOKEN", None)
@@ -385,10 +409,10 @@ class Submissions(unittest.TestCase):
 
         def record():
             with mock.patch.object(act, "merged_pull", lambda c: {"number": commits.index(c) + 1, "head": {"sha": c}}), \
-                    mock.patch.object(act, "passed_checks", lambda n, head, _: (results[n], f"run/{n}")), \
-                    mock.patch.object(act, "write_manifest") as write:
-                added = act.record_verifications({"a": cert}, pathlib.Path("."))
-            return added, write.call_args and write.call_args.args[0]["a"]["run"]
+                    mock.patch.object(act, "passed_checks", lambda n, head, _: (results[n], f"run/{n}")):
+                manifest = {}
+                added = act.record_verifications({"a": cert}, manifest, pathlib.Path("."))
+            return added, manifest["a"]["run"] if manifest else None
 
         merge({path: text, witness: "A_"}, verified=True)
         merge({"certificates/ramsey/b.yml": self.cert(9)}, verified=False)
@@ -512,6 +536,116 @@ class Rules(unittest.TestCase):
         self.write("scripts/x.py", "two")
         self.commit()
         self.assertEqual(merge_commit(self.repo, self.tmp / "merged", "main", "other"), ["scripts/x.py"])
+
+
+class Prune(unittest.TestCase):
+    def setUp(self):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.addCleanup(os.chdir, os.getcwd())
+        os.chdir(tmp.name)
+        self.certificates, self.submitted, self.manifest = {}, {}, {}
+
+    def add(self, value, hours, by="Ann", status="verified", bound="lower", module=None):
+        cert_id = f"ramsey-5-5-{bound}-{value}-{by}".lower()
+        cert = {"id": cert_id, "constant": "ramsey-5-5", "bound": bound, "value": value, "submitted_by": by,
+                "submitted_by_github": by, "path": f"certificates/ramsey/{cert_id}.yml"}
+        if module:
+            cert |= {"kind": "lean", "lean": {"module": f"LeapsInBounds.Proofs.{module}", "theorem": "t"}}
+        else:
+            cert |= {"kind": "witness", "witness": {"file": f"{cert_id}.g6"}}
+        if status == "attested":
+            cert["attestation"] = {}
+        path = pathlib.Path(cert["path"])
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text("x")
+        for file in evidence_files(cert):
+            if not file.exists():
+                file.write_text("x")
+        self.certificates[cert_id] = cert
+        self.submitted[cert_id] = (NOW + datetime.timedelta(hours=hours)).strftime("%Y-%m-%dT%H:%M:%SZ")
+        if status == "verified":
+            self.manifest[cert_id] = {"sha256": evidence_hash(cert), "verified_by": "daniel-munro"}
+
+    def proof(self, module, *imports):
+        path = pathlib.Path(f"formal/LeapsInBounds/Proofs/{module}.lean")
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text("".join(f"public import LeapsInBounds.Proofs.{i}\n" for i in imports))
+
+    def removed(self):
+        beaten = prune.find_beaten(self.certificates, self.submitted, self.manifest)
+        return sorted(self.certificates[c]["value"] for c in beaten)
+
+    def test_run(self):
+        """A run goes on while each gap is at most a day, however long."""
+        for value, hours in [(40, 0), (41, 24), (42, 48), (43, 72)]:
+            self.add(value, hours)
+        self.assertEqual(prune.find_beaten(self.certificates, self.submitted, self.manifest),
+                         {f"ramsey-5-5-lower-{v}-ann": "ramsey-5-5-lower-43-ann" for v in (40, 41, 42)})
+
+    def test_gap(self):
+        self.add(40, 0)
+        self.add(41, 24.01)
+        self.assertEqual(self.removed(), [])
+
+    def test_someone_else_between(self):
+        self.add(40, 0)
+        self.add(41, 1, by="Bob")
+        self.add(42, 2)
+        self.add(43, 3, by="ann")
+        self.assertEqual(self.removed(), [42])
+
+    def test_best_not_last(self):
+        self.add(40, 0, bound="upper")
+        self.add(41, 1, bound="upper")
+        self.add(39, 1, bound="lower")
+        self.assertEqual(self.removed(), [41])
+
+    def test_equal(self):
+        self.add(40, 0)
+        other = {**self.certificates["ramsey-5-5-lower-40-ann"], "id": "other"}
+        self.certificates["other"] = other
+        self.submitted["other"] = self.submitted["ramsey-5-5-lower-40-ann"]
+        self.manifest["other"] = {"sha256": evidence_hash(other), "verified_by": "daniel-munro"}
+        self.assertEqual(self.removed(), [])
+
+    def test_exact(self):
+        self.add(2**60, 0)
+        self.add(2**60 + 1, 1)
+        self.assertEqual(self.removed(), [2**60])
+
+    def test_status(self):
+        """Nothing gives way to a certificate with less evidence behind it."""
+        self.add(40, 0)
+        self.add(41, 1, status="attested")
+        self.add(42, 2, status="attested")
+        self.add(43, 3, status="pending")
+        self.assertEqual(self.removed(), [41])
+
+    def test_no_time_yet(self):
+        self.add(40, 0)
+        self.add(41, 1)
+        self.add(42, 2, by="Bob")
+        del self.submitted["ramsey-5-5-lower-42-bob"]
+        self.assertEqual(self.removed(), [])
+
+    def test_files(self):
+        """Only files that nothing else needs go with a certificate."""
+        self.proof("Shared")
+        self.proof("Helper")
+        self.proof("Kept")
+        self.proof("Other", "Kept")
+        self.proof("Old", "Shared", "Helper", "Kept")
+        self.proof("New", "Shared")
+        self.add(40, 0, module="Old")
+        self.add(41, 1, module="New")
+        self.add(39, -1)
+        beaten = prune.prune(self.certificates, self.submitted, self.manifest)
+        self.assertEqual(set(beaten.values()), {"ramsey-5-5-lower-41-ann"})
+        self.assertEqual(sorted(p.stem for p in pathlib.Path("formal").rglob("*.lean")), ["Kept", "New", "Other", "Shared"])
+        self.assertEqual([p.name for p in pathlib.Path("certificates").rglob("*.*")], ["ramsey-5-5-lower-41-ann.yml"])
+        self.assertEqual(list(self.submitted), list(self.manifest))
+        self.assertEqual(list(self.submitted), ["ramsey-5-5-lower-41-ann"])
 
 
 class Verify(unittest.TestCase):

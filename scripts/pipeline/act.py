@@ -38,6 +38,7 @@ from .decide import Conversation, Decision, ask, decide
 from .github import (
     BOT, MAINTAINER, REPO, api, api_list, conflict_message, gh, git, merge_commit, run_url, set_status, statuses,
 )
+from .prune import prune
 from .rules import KINDS, check_rules, listing, shorten
 from .submissions import evidence_commits, merged_pull, update_submitted
 
@@ -440,6 +441,8 @@ def record_verdicts(folder: pathlib.Path, states: list[State]) -> None:
 def record_merged(artifacts: pathlib.Path, token: str) -> bool:
     """Record newly merged certificates, in a pull request of its own: when
     each was submitted, and the verification of those that passed their check.
+    The same pull request removes those that their contributor has since beaten
+    in the same search (see prune.py), now that the better one is verified.
     Finds them from what's on main, so that it makes up for a run that was cut
     off, and covers those merged by hand. Finishes one that's already open
     first, rather than opening another for the same certificates."""
@@ -452,20 +455,31 @@ def record_merged(artifacts: pathlib.Path, token: str) -> bool:
     before = load_submitted()
     submitted = update_submitted(before, certificates)
     dated = sum(before.get(cert_id) != time_ for cert_id, time_ in submitted.items())
+    manifest = load_manifest()
+    added, numbers = record_verifications(certificates, manifest, artifacts)
+    beaten = prune(certificates, submitted, manifest)
+    if not added and not beaten and submitted == before:
+        return bool(finished)
     if submitted != before:
         write_submitted(submitted)
-    added, numbers = record_verifications(certificates, artifacts)
-    if not added and submitted == before:
-        return bool(finished)
+    if added or beaten:
+        write_manifest(manifest)
     if added:
         title = f"Record the verification of {added} certificate{'s' if added != 1 else ''}"
         body = "The certificates from " + ", ".join(f"#{n}" for n in numbers) + " passed their checks."
+    elif beaten:
+        title = f"Remove {len(beaten)} certificate{'s' if len(beaten) != 1 else ''} beaten in the same search"
+        body = ""
     else:
         title = "Record when certificates were submitted"
         body = ""
     if dated:
         body += f"\n\nIt also records when {dated} certificate{'s were' if dated != 1 else ' was'} submitted." if added \
             else f"For {dated} certificate{'s' if dated != 1 else ''} merged since the last record."
+    if beaten:
+        body += ("\n\nIt removes these certificates, each beaten by the same contributor in the same search "
+                 f"([why](https://github.com/{REPO}/blob/main/.github/PIPELINE.md#one-certificate-for-each-search)):\n\n"
+                 + beaten_list(beaten))
     branch = f"{RECORD_BRANCH}{os.environ.get('GITHUB_RUN_ID', int(time.time()))}"
     git("switch", "--quiet", "-c", branch)
     git("-c", f"user.name={BOT}", "-c", "user.email=41898282+github-actions[bot]@users.noreply.github.com",
@@ -480,12 +494,18 @@ def record_merged(artifacts: pathlib.Path, token: str) -> bool:
     return True
 
 
-def record_verifications(certificates: Mapping[str, Mapping[str, Any]], artifacts: pathlib.Path) -> tuple[int, list[int]]:
-    """Add merged certificates that passed their check to the manifest.
-    Returns how many, and the pull requests they're from. Starts from the
+def beaten_list(beaten: Mapping[str, str], limit: int = 200) -> str:
+    lines = [f"- `{cert_id}`, for `{kept}`" for cert_id, kept in sorted(beaten.items())]
+    return "\n".join(lines[:limit] + ([f"- and {len(lines) - limit} more"] if len(lines) > limit else []))
+
+
+def record_verifications(
+    certificates: Mapping[str, Mapping[str, Any]], manifest: dict[str, dict[str, Any]], artifacts: pathlib.Path,
+) -> tuple[int, list[int]]:
+    """Add merged certificates that passed their check to the manifest, which
+    the caller writes. Returns how many, and the pull requests they're from. Starts from the
     certificates that aren't verified, and looks for a check in each pull
     request that added or changed their evidence, however long ago."""
-    manifest = load_manifest()
     pending = {
         cert_id: evidence_hash(cert) for cert_id, cert in certificates.items()
         if certificate_status(cert, manifest) in ("pending", "stale")
@@ -517,8 +537,6 @@ def record_verifications(certificates: Mapping[str, Mapping[str, Any]], artifact
             break
     if pending:
         print(f"::warning::{len(pending)} certificates on main await verification: {sorted(pending)[:20]}")
-    if added:
-        write_manifest(manifest)
     return added, sorted(numbers)
 
 

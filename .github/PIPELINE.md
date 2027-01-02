@@ -14,7 +14,11 @@ Contributors' pull requests are checked, reviewed and merged automatically where
 
 **If you're asked for something,** push a fix to the same pull request, or reply if you disagree. A pull request with no answer for 14 days is closed, and you can reopen it. One that's only for constants outside the site's range is closed straight away.
 
-**Credit** goes by when a certificate was pushed. If several open pull requests have certificates for the same bound, they're merged in the order those were pushed, so each that was a record when it was pushed gets its place in the history. If you push more than one record for a bound with nobody else's in between, only the best is kept. Pushing something else, editing its notes or merging `main` doesn't change a certificate's place, but replacing the certificate or force-pushing does. That time also dates the certificate on the site, so certificates don't give a date themselves.
+**Credit** goes by when a certificate was pushed. If several open pull requests have certificates for the same bound, they're merged in the order those were pushed, so each that was a record when it was pushed gets its place in the history. If you push several records for a bound in one search, only the best is kept: see [below](#one-certificate-for-each-search). Pushing something else, editing its notes or merging `main` doesn't change a certificate's place, but replacing the certificate or force-pushing does. That time also dates the certificate on the site, so certificates don't give a date themselves.
+
+### One certificate for each search
+
+If your search is still going, there's no need to submit each improvement as it comes. Certificates you push for the same side of a constant count as one search while each comes within 24 hours of the one before, with nobody else's in between, however long that goes on. Once the best of them is verified, the others are removed, and only the best is credited. A later improvement, after more than 24 hours, is a new discovery and both are kept. So are records that someone else beat in between.
 
 ## For the maintainer
 
@@ -34,6 +38,8 @@ Contributors' pull requests are checked, reviewed and merged automatically where
 
 **Submission times.** `certificates/submitted.yml` gives when each certificate was [submitted](../certificates/README.md#submission-times). The pipeline adds any certificate on `main` that isn't there, however it was merged, including your own and attested ones, so there's no need to edit it when merging by hand. It doesn't change entries that are there, so you can correct one, such as to when a certificate was emailed to you, or first pushed if its evidence only changed because you asked for another form. The exceptions are a renamed certificate, which keeps its time, and one replaced under the same ID by someone else's, which gets a new one. `verified.yml` is different: only certificates that passed the pipeline's own check are added to it, so verify any others yourself.
 
+**Removing beaten certificates.** The pull request that records verifications also removes certificates [beaten in the same search](#one-certificate-for-each-search), with any files that only they use, and lists them. A certificate gives way only to one that's verified, or attested if it isn't verified itself. To see what would go, or do it by hand: `PYTHONPATH=scripts python -m pipeline.prune --dry-run`.
+
 ### The parts
 
 | Workflow | What it does | What it can change |
@@ -42,7 +48,7 @@ Contributors' pull requests are checked, reviewed and merged automatically where
 | [`handle-prs.yml`](workflows/handle-prs.yml), `plan` | Finds what's ready to review | Nothing |
 | `handle-prs.yml`, `sources` | [Downloads](../scripts/pipeline/sources.py) the sources that pull requests cite, from any site, as text | Nothing: it has no secrets and a read-only token |
 | `handle-prs.yml`, `review` | Runs Claude with the [reviewer's instructions](../scripts/pipeline/review.md) | Nothing: it has no GitHub token |
-| `handle-prs.yml`, `act` | [Decides](../scripts/pipeline/decide.py) what to do and [does it](../scripts/pipeline/act.py), then records verifications in `verified.yml` and when certificates were submitted in `submitted.yml` | Everything on this repository, except its rules and settings |
+| `handle-prs.yml`, `act` | [Decides](../scripts/pipeline/decide.py) what to do and [does it](../scripts/pipeline/act.py), then records verifications in `verified.yml` and when certificates were submitted in `submitted.yml`, and [removes](../scripts/pipeline/prune.py) those beaten in the same search | Everything on this repository, except its rules and settings |
 
 `handle-prs.yml` starts `verify-pr.yml` for each new version of a pull request. It runs whenever the `Site` workflow finishes on a pull request, after each check, and hourly. The hourly run picks up what the others miss: a version with no build because it conflicts with `main`, a build waiting for approval, a label, or a reply. To avoid the wait, run it from the Actions tab.
 
