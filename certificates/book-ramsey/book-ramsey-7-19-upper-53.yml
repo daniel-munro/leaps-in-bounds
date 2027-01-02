@@ -1,0 +1,19 @@
+constant: book-ramsey-7-19
+bound: upper
+value: 53
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.BookRamsey719.Upper
+  theorem: LeapsInBounds.Proofs.BookRamsey719.book_ramsey_7_19_upper
+submitted_by: laserbear
+notes: >-
+  OpenAI Codex found and formalized the proof under laserbear's direction.
+  Degree and page counts force maximum red degree 23. At such a vertex,
+  consider the neighbours of degree 23 sharing six red pages with it.
+  Their induced graph has between 11 and 17 vertices, degrees three and
+  four, and no triangles or quadrilaterals. Lean checks the exhaustive
+  search, the relabellings to 50 representatives and the integer vectors
+  violating a necessary Gram matrix inequality. The search used nauty
+  and numerical optimization to obtain the certificates. The proof
+  builds on BookRamseyWeighted, BookRamseyRow4, BookRamsey520 and
+  BookRamseyRooted.Regular.
