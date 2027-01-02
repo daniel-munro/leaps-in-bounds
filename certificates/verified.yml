@@ -35090,6 +35090,12 @@ ramsey-9-14-lower-961-lean:
   verified_by: daniel-munro
   date: '2026-12-18'
   lean: v4.36.0
+ramsey-9-14-lower-973:
+  sha256: 7cb4262d1c61ae3109de5926e59cb785c19bc752e1d3b3cf33ff3cc3e16e124c
+  checker: ce9b85a754b651ddc2635eaf60a697e285f71430
+  verified_by: github-actions[bot]
+  date: '2027-01-02'
+  run: https://github.com/daniel-munro/leaps-in-bounds/actions/runs/53299310004
 ramsey-9-14-upper-107154:
   sha256: 5d363965adf230086d184e7f321724a30f834593bac0740d792240300b8cd384
   checker: 6e87b4a61b9643011d38bd2f26efedd595a63c69
