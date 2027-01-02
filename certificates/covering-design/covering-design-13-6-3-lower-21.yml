@@ -1,0 +1,20 @@
+constant: covering-design-13-6-3
+bound: lower
+value: 21
+kind: lean
+lean:
+  module: LeapsInBounds.Proofs.TripleSix.Final
+  theorem: LeapsInBounds.Proofs.TripleSix.lower_13_6_3
+submitted_by: laserbear
+notes: >-
+  Formalization of B. Little's C(13,6,3) = 21 (with Solly), also
+  established in Lemmas 3 and 4 of Eric Dwares' paper at
+  https://hexagonmath.org/2612.07004v1.
+  The kernel verifies 107 link types at a degree-nine point, the
+  admissible extensions through other degree-nine points and all
+  conflicts or block-budget contradictions. The last test uses
+  shared block variables. Lean metaprograms rebuild the lookup
+  tables and propose traces. Every step is checked by the kernel. Two point deletions propagate the bound.
+  Dwares gives stronger bounds of 44 and 83 for the larger designs.
+  OpenAI Codex developed the search and Lean proofs under laserbear's
+  direction using the registry's existing covering design results.

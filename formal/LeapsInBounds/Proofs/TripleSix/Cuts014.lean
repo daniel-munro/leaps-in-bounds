@@ -1,0 +1,16 @@
+module
+public meta import LeapsInBounds.Proofs.TripleSix.GenerateCases
+public import LeapsInBounds.Proofs.TripleSix.Fast
+
+@[expose] public section
+namespace LeapsInBounds.Proofs.TripleSix
+set_option maxRecDepth 100000
+set_option maxHeartbeats 0
+
+pinConflicts% 129 "C00G<90Lb41`AC60?>Q0|cT2`FC<0K>i0|b44`bCB0c<A1<iT5`hCH0m<Y1de47@SCN0]=12DcT8@UCT0U?I2Tc4:@VCZ0Y?a24iT;P?C`0N=93hh4=PKCf0
+f<Q3HiT>PiCl0j<i3Xi4@PjC21B>A4@aTA0kC81H@10l1U0`;D40?AI0l852`=D:0GAa0L9U3`9D@07A91|155`JDF0[BQ1|<U6`LDL0cBi1<=58`hDR0M@A
+2d2U9@CDX0e@Y2D55;@9D^0i@13T5U<@jDd0aCI3H25>PADj0NBa3X7U?P^D01JC94X>5APlD61TAQ4@:UB0aD<1XG10lAU0`;E40?EI0lH52`5E:0WDa0LD
+U3`6E@0[E91|J55`bEF0cDQ1<EU6`hEL0MDi1dB58@CER0EDA2DBU9@6EX0YGY24C5;P5E^0VD13hLU<P6Ed0ZGI38O5>0=Ej0DEa3@NU?06F00?H90LQ51`
+IF60WJQ0L|U2`6F<0[Ii0|Z54`bFB0cHA1<UU5`HFH0MHY1dR57@CFN0EH12D^U8@6FT0YKI24S5:P5"
+
+end LeapsInBounds.Proofs.TripleSix
